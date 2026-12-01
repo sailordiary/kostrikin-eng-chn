@@ -1,0 +1,20 @@
+\begin{tikzpicture}[book diagram]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5.65,0);
+  \coordinate (C) at (4.03,2.12);
+  \coordinate (D) at (4.03,0);
+  \draw (A)--(B)--(C)--cycle (C)--(D);
+  \draw ($(D)+(-.27,0)$)--($(D)+(-.27,.27)$)--($(D)+(0,.27)$)
+        ($(D)+(.15,0)$)--($(D)+(.15,.15)$)--($(D)+(0,.15)$);
+  \pic[draw,angle radius=6mm] {angle=D--A--C};
+  \pic[draw,angle radius=4.3mm] {angle=C--B--D};
+  \pic[draw,angle radius=5.5mm] {angle=C--B--D};
+  \pic[draw,angle radius=4.8mm] {angle=A--C--D};
+  \pic[draw,angle radius=3.1mm] {angle=D--C--B};
+  \pic[draw,angle radius=4.3mm] {angle=D--C--B};
+  \node[below] at (A) {$A$}; \node[below] at (B) {$B$};
+  \node[above right] at (C) {$C$}; \node[below] at (D) {$D$};
+  \node at (.98,.23) {$\alpha$}; \node at (3.72,1.51) {$\beta$};
+  \node at (4.27,1.38) {$\gamma$}; \node at (5.02,.21) {$\delta$};
+  \node at (3.46,.21) {$\lambda$}; \node at (4.43,.18) {$\mu$};
+\end{tikzpicture}

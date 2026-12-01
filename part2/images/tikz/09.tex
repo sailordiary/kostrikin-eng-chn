@@ -1,0 +1,7 @@
+\begin{tikzpicture}[book diagram]
+  \draw (0,0)--(5.45,0) (0,.67)--(5.45,2.50);
+  \foreach \x/\l in {1.23/p,2.43/q,4.06/r}
+    \fill (\x,{.67+1.83*\x/5.45}) circle[radius=1.15pt] node[above] {$\dot\l$};
+  \foreach \x/\l in {1.65/p,3.25/q,4.88/r}
+    \fill (\x,0) circle[radius=1.15pt] node[above] {$\dot\l'$};
+\end{tikzpicture}

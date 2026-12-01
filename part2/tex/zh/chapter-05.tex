@@ -1,0 +1,1615 @@
+\chapter[\BookHeading{二次超曲面}{二次超曲面}]{二次超曲面}
+\label{book:chapter:5}
+\OriginalAnchor{217}
+本章研究仿射几何和欧几里得几何中的图形，读者在解析几何课上已经见过这些图形。曲线、曲面等术语也与先前相同。不过，在上一章末尾我们已经看到，迫切需要超出三维空间的范围。用纯代数方法对多维空间中的二次超曲面作分类并不很难。我们已经具备所需的工具，尽管直观的几何想象可能要退居次要地位。本章还将着重从射影的角度考察几何对象。
+
+\section[\BookHeading{二次函数}{二次函数}]{二次函数}
+\BookSectionLabel{book:section:5:1}
+\refstepcounter{subsection}\label{book:subsection:5:1:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 仿射空间上的二次函数}{1 仿射空间上的二次函数}}
+\textbf{\thesubsection\quad 仿射空间上的二次函数}\quad 设 \(\mathbb{A}\) 是一个仿射空间，与向量空间 \(V\) 相联系，后者的维数为 \(n\)，定义在域 \(\mathfrak{K}\) 上。我们把 \(\mathfrak{K}\) 看作一维仿射空间 \(\mathfrak{K}_a\)。例如，实数集 \(\mathbb{R}\) 同时也是实仿射直线 \(\mathbb{R}_a=\mathbb{R}\)，一维仿射群作用在这条直线上（见第 \ref{book:chapter:4} 章第 \ref{book:section:4:3} 节第 \ref{book:subsection:4:3:1} 小节）。
+
+仿照双线性型 \(f\colon V\times V\to\mathfrak{K}\)，可以定义\Term{双仿射函数}{biaffine function}。
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:1:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 如果函数 \(\Phi\colon\mathbb{A}\times\mathbb{A}\to\mathfrak{K}\) 的值 \(\Phi(\dot{p},\dot{q})\) 在固定点 \(\dot{p}\in\mathbb{A}\) 或固定点 \(\dot{q}\) 后，分别给出仿射映射 \(\dot{q}\mapsto\alpha\in\mathfrak{K}_a\) 或 \(\dot{p}\mapsto\alpha\in\mathfrak{K}_a\)，就称该函数为\emph{双仿射的}。满足下式的双仿射函数称为\emph{对称的}。
+\begin{equation*}
+\Phi(\dot{p},\dot{q})=\Phi(\dot{q},\dot{p})\quad\forall\dot{p},\dot{q}\in\mathbb{A}.
+\end{equation*}
+取某一点 \(\dot{o}\in\mathbb{A}\) 为“原点”，并令 \(\dot{p}=\dot{o}+\mathbf{x}\)、\(\dot{q}=\dot{o}+\mathbf{y}\)，则任意双仿射函数 \(\Phi\) 都可以写成下列形式。这里省略证明。
+\begin{equation}\label{book:equation:5:1:1:1}
+\Phi(\dot{o}+\mathbf{x},\dot{o}+\mathbf{y})=f(\mathbf{x},\mathbf{y})+l(\mathbf{x})+l'(\mathbf{y})+\varphi_0,
+\end{equation}
+其中 \(f\) 是 \(V\) 上的双线性型，而 \(\varphi_0=\Phi(\dot{o},\dot{o})\) 是一个标量。固定向量 \(\mathbf{y}=\mathbf{a}\)，并令
+\begin{equation*}
+h(\dot{o})=l'(\mathbf{a})+\varphi_0,\qquad Dh(\mathbf{x})=f(\mathbf{x},\mathbf{a})+l(\mathbf{x}),
+\end{equation*}
+便不难看出，映射
+\begin{equation*}
+\dot{p}=\dot{o}+\mathbf{x}\mapsto h(\dot{o}+\mathbf{x})=h(\dot{o})+Dh(\mathbf{x})
+\end{equation*}
+\OriginalAnchor{218}
+确实是仿射映射，其线性部分为线性泛函 \(Dh\colon V\to\mathfrak{K}\)。
+
+为简便起见，我们以 (1) 作为双仿射函数的定义，前面的说明给出了这样定义的理由。现在容易验证，对称双仿射函数 \(\Phi\) 可以写成
+\begin{equation}\label{book:equation:5:1:2:1}
+\Phi(\dot{o}+\mathbf{x},\dot{o}+\mathbf{y})=f(\mathbf{x},\mathbf{y})+l(\mathbf{x})+l(\mathbf{y})+\varphi_0
+\end{equation}
+其中 \(f\colon V\times V\to\mathfrak{K}\) 是对称双线性型，\(l\colon V\to\mathfrak{K}\) 是线性泛函（\(l'=l\)），而 \(\varphi_0=\Phi(\dot{o},\dot{o})\in\mathfrak{K}\) 是标量。
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:1:definition:2}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 令 \(Q(\dot{p})=\Phi(\dot{p},\dot{p})\)，其中 \(\Phi\) 具有 \eqref{book:equation:5:1:2:1} 的形式，并称 \(Q\colon\mathbb{A}\to\mathfrak{K}\) 为 \(\mathbb{A}\) 上的二次函数。本节以下均假定 \(\operatorname{char}\mathfrak K\ne2\)。\footnote{译者注。 原书遗漏了特征限制。在特征为 \(2\) 时，式 \eqref{book:equation:5:1:6:1} 无法推出式 \eqref{book:equation:5:1:7:1}。例如，二维空间上的 \(f(x,y)=x_1y_2+x_2y_1\) 非退化，但其对角值 \(Q(x)=f(x,x)\) 恒为零。}
+
+设 \(q\) 是 \(V\) 上的二次型，即 \(q(\mathbf{x})=f(\mathbf{x},\mathbf{x})\)。由 \eqref{book:equation:5:1:2:1} 得
+\begin{equation}\label{book:equation:5:1:3:1}
+Q(\dot{o}+\mathbf{x})=q(\mathbf{x})+2l(\mathbf{x})+\varphi_0
+\end{equation}
+取坐标系 \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\)，在 \(\mathbb{A}\) 中以点 \(\dot{o}\) 为原点。这样，二次函数 \(Q\) 的值就可用坐标表示为
+\begin{equation}\label{book:equation:5:1:4:1}
+Q(\dot{o}+\mathbf{x})=\sum_{i,j=1}^n\varphi_{ij}x_ix_j+2\sum_{i=1}^n\varphi_ix_i+\varphi_0
+\end{equation}
+这里所取的点为 \(\dot{p}=\dot{o}+\mathbf{x}\)，其中 \(\mathbf{x}=x_1\mathbf{e}_1+\ldots+x_n\mathbf{e}_n\)。系数 \(\varphi_{ij}\) 组成对称矩阵 \(F=(\varphi_{ij})\)。比较 \eqref{book:equation:5:1:3:1} 和 \eqref{book:equation:5:1:4:1} 可见，在任何其他坐标系中，\(Q(\dot{p})\) 的表达式也有类似的形式，即为次数 \(\leqslant2\) 的多项式，只是系数可能不同。
+
+设 \(x_1',\ldots,\allowbreak x_n'\) 是点 \(\dot{p}=\dot{o}'+\mathbf{x}'\) 在坐标系 \(\{\dot{o}';\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_n'\}\) 中的坐标。由第 \ref{book:chapter:4} 章第 \ref{book:section:4:1} 节的式 \eqref{book:equation:4:1:3:1} 可知，旧坐标 \(x_1,\ldots,\allowbreak x_n\) 可由新坐标表示为
+\begin{equation*}
+x_i=\sum_{j=1}^n a_{ij}x_j'+b_i,\qquad i=1,\ldots,n,
+\end{equation*}
+其中 \(A=(a_{ij})\) 是非奇异矩阵。在新坐标下，二次型 \(q\) 的矩阵为 \(^t A\cdot F\cdot A\)，见第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节的式 \eqref{book:equation:1:4:5:1}。特别地，它的秩 \(r\) 在仿射变换下保持不变，因此可以定义\footnote{译者注。 原书误将坐标变换式的求和指标 \(j\) 印成了自由指标 \(i\)。}
+\begin{equation*}
+\operatorname{rank}Q:=\operatorname{rank}q=r.
+\end{equation*}
+\refstepcounter{subsection}\label{book:subsection:5:1:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 二次函数的中心点}{2 二次函数的中心点}}
+\textbf{\thesubsection\quad 二次函数的中心点}\quad 再引入一个有用的概念。为此，考察 \(Q\) 在点 \(\dot{q}=\dot{p}+\mathbf{y}=\dot{o}+\mathbf{x}+\mathbf{y}\in\mathbb{A}\) 处的值。直接由 \eqref{book:equation:5:1:3:1} 得
+\begin{equation*}
+Q(\dot{q})=Q(\dot{p}+\mathbf{y})=Q(\dot{o}+\mathbf{x}+\mathbf{y})=q(\mathbf{x}+\mathbf{y})+2l(\mathbf{x}+\mathbf{y})+\varphi_0,
+\end{equation*}
+即
+\begin{equation}\label{book:equation:5:1:5:1}
+Q(\dot{q})=Q(\dot{p})+q(\mathbf{y})+2\{f(\mathbf{x},\mathbf{y})+l(\mathbf{y})\}
+\end{equation}
+\OriginalAnchor{219}
+（回顾，\(f\) 是与 \(q\) 对应的极双线性型，它是对称的）。
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:1:definition:3}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 如果点 \(\dot{p}\in\mathbb{A}\) 满足下式，就称它为二次函数 \(Q\) 的\emph{中心}（或\textbf{中心点}，central point）。
+\begin{equation}\label{book:equation:5:1:6:1}
+Q(\dot{p}+\mathbf{y})=Q(\dot{p})+q(\mathbf{y})\qquad\forall\mathbf{y}\in V.
+\end{equation}
+二次函数 \(Q\) 的所有中心组成的集合记作 \(C(Q)\)。如果二次函数 \(Q\) 满足 \(C(Q)\ne\varnothing\)，就称它\emph{有中心}。
+
+比较 \eqref{book:equation:5:1:5:1} 和 \eqref{book:equation:5:1:6:1} 可知，条件 \(\dot{p}=\dot{o}+\mathbf{x}\in C(Q)\) 可写成
+\begin{equation}\label{book:equation:5:1:7:1}
+f(\mathbf{x},\mathbf{y})+l(\mathbf{y})=0\qquad\forall\mathbf{y}\in V.
+\end{equation}
+特别地，点 \(\dot{o}\) 在公式 \eqref{book:equation:5:1:3:1} 中的线性泛函 \(l\) 为零时是中心。换句话说，若坐标原点 \(\dot{o}\) 是中心点，则表达式 \(Q(\dot{o}+\mathbf{x})\) 中不含关于 \(x_1,\ldots,\allowbreak x_n\) 的一次项。当 \(\dot{o}\in C(Q)\) 时，点 \(\dot{o}'=\dot{o}+\mathbf{b}\) 成为中心的条件 \eqref{book:equation:5:1:7:1} 化为 \(f(\mathbf{b},\mathbf{y})=0\)。因此 \(q(\mathbf{b})=f(\mathbf{b},\mathbf{b})=0\)。注意到 \(\varphi_0=Q(\dot{o})\)，由 \eqref{book:equation:5:1:3:1} 得 \(Q(\dot{o}')=Q(\dot{o})\)。因此
+\begin{equation}\label{book:equation:5:1:8:1}
+\dot{o},\dot{o}'\in C(Q)\implies Q(\dot{o})=Q(\dot{o}').
+\end{equation}
+怎样判断由公式 \eqref{book:equation:5:1:3:1} 或 \eqref{book:equation:5:1:4:1} 给出的二次函数 \(Q\) 是否有中心？如果有中心，又怎样求出集合 \(C(Q)\)？\BookMarginHint{31}
+
+要回答这些问题，需要从条件 \eqref{book:equation:5:1:7:1} 出发。不难看出，它等价于方程组
+\begin{equation*}
+f(\mathbf{e}_i,\mathbf{x})+l(\mathbf{e}_i)=0,\qquad i=1,2,\ldots,n.
+\end{equation*}
+这样，向量 \(\mathbf{x}=x_1\mathbf{e}_1+\ldots+x_n\mathbf{e}_n\) 确定中心点 \(\dot{p}=\dot{o}+\mathbf{x}\)，而该向量的坐标满足线性方程组
+\begin{equation}\label{book:equation:5:1:9:1}
+\sum_{j=1}^n\varphi_{ij}x_j=-\varphi_i,\qquad i=1,\ldots,n,
+\end{equation}
+方程组是否有解，可用\Term{克罗内克–卡佩利定理}{Kronecker–Capelli theorem}判定。如果方程组 \eqref{book:equation:5:1:9:1} 有解，集合 \(C(Q)\) 或者是一个点（行列式满足 \(\det F\ne0\) 的情形），或者由上述定理可知，是一个维数为 \(n-r\) 的仿射子空间。这个子空间的方向子空间 \(U\) 就是线性方程组
+\begin{equation*}
+\sum_{j=1}^n\varphi_{ij}x_j=0,\qquad i=1,\ldots,n,
+\end{equation*}
+的解空间，因而
+\begin{equation*}
+U=\operatorname{Ker}q=\operatorname{Ker}f
+\end{equation*}
+\OriginalAnchor{220}
+（回顾，\(\operatorname{Ker}q=\{\mathbf{x}\in V\mid f(\mathbf{x},\mathbf{y})=0\ \forall\mathbf{y}\in V\}\)）。
+
+至此已证得下述定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:1:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设二次函数的中心集为 \(C(Q)\)，其中 \(Q\) 在坐标系 \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) 中由 \eqref{book:equation:5:1:4:1} 给出。该集合由线性方程组 \eqref{book:equation:5:1:9:1} 所确定的点 \(\dot{p}=\dot{o}+\mathbf{x}\) 组成。如果 \(\dot{o}'=\dot{o}+\mathbf{x}'\) 是中心点，则}
+\begin{equation*}
+C(Q)=\dot{o}'+U
+\end{equation*}
+\emph{是仿射空间，其方向子空间为 \(U=\operatorname{Ker}q\)。此外，\(C(Q)=\varnothing\implies r<n\)，而 \(C(Q)\) 是一个仅取决于函数 \(Q\) 的仿射不变量。}
+
+\refstepcounter{subsection}\label{book:subsection:5:1:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 将二次函数化为典范形}{3 将二次函数化为典范形}}
+\textbf{\thesubsection\quad 将二次函数化为典范形}\quad 如果两个二次函数 \(Q\) 和 \(Q'\) 定义在 \(\mathbb{A}\) 上，且存在仿射自同构 \(g\in\operatorname{Aff}(\mathbb{A})\) 使 \(Q'=Q\cdot g\)，就称这两个函数\Term{仿射等价}{affinely equivalent}。
+
+我们自然希望 \(Q(\dot{p})\) 的表达式尽可能简单。下面的定理给出了这样的表达式。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:1:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设 \(Q\) 是一个秩为 \(r\) 的二次函数，定义在 \(n\) 维仿射空间 \(\mathbb{A}\) 上，所用的域为 \(\mathfrak{K}\)。如果集合 \(C(Q)\) 为空，因而 \(r<n\)，则适当选取坐标系 \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\)，可将函数 \(Q\) 化为}
+\begin{equation}\label{book:equation:5:1:10:1}
+Q(\dot{o}+\mathbf{x})=\alpha_1x_1^2+\ldots+\alpha_rx_r^2+2x_{r+1}
+\end{equation}
+\emph{其中 \(\alpha_1,\ldots,\allowbreak \alpha_r\) 是非零标量。在这种情形下，核 \(\operatorname{Ker}q\) 是由方程组 \(x_1=\ldots=x_r=0\) 的解构成的向量子空间（\(q\) 是与 \(Q\) 关联的二次型）。}
+
+\emph{如果 \(Q\) 有中心，则适当选取以中心点 \(\dot{o}\) 为原点的坐标系，可将它化为}
+\begin{equation}\label{book:equation:5:1:11:1}
+Q(\dot{o}+\mathbf{x})=\alpha_1x_1^2+\ldots+\alpha_rx_r^2+\varphi_0;
+\end{equation}
+\emph{在这种情形下，\(Q(\dot{o}')=\varphi_0\) 对任意点 \(\dot{o}'\in C(Q)\) 成立。形如 \eqref{book:equation:5:1:10:1} 和 \eqref{book:equation:5:1:11:1} 的函数不仿射等价。}
+
+这一定理的\textbf{证明}比它的表述简单。先在 \(V\) 中选取二次型 \(q\) 的一个典范基（见第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节）。在相应的坐标系 \(\{\dot{o}';\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_n'\}\) 中，函数 \(Q\) 具有如下形式
+\begin{equation*}
+Q(\dot{o}'+\mathbf{x})=\alpha_1{x_1'}^2+\ldots+\alpha_r{x_r'}^2+2\beta_1'x_1'+\ldots+2\beta_n'x_n'+\gamma'
+\end{equation*}
+其中 \(\alpha_1\ne0,\ldots,\allowbreak \alpha_r\ne0\)。将原点平移到 \(\dot{o}''\)，等同于作坐标替换
+\begin{equation*}
+x_i''=x_i'+\beta_i'/\alpha_i,\qquad i=1,\ldots,r,
+\end{equation*}
+\begin{equation*}
+x_i''=x_i',\qquad i=r+1,\ldots,n,
+\end{equation*}
+这使线性部分中 \(x_1'',\ldots,\allowbreak x_r''\) 的系数为零，从而\footnote{译者注。 原书在第一个换元式中把 \(x_i''\) 误作 \(x_1''\)，并在平移后的展开式中遗漏了自变量中的 \(\mathbf{x}\) 和最后一个一次项的因子 \(2\)。}
+\begin{equation*}
+Q(\dot{o}''+\mathbf{x})=\alpha_1{x_1''}^2+\ldots+\alpha_r{x_r''}^2+2\beta_{r+k}''x_{r+k}''+\ldots+2\beta_n''x_n''+\gamma''.
+\end{equation*}
+\OriginalAnchor{221}
+如果各个 \(\beta_j''\) 不全为零（\(\beta_{r+k}''\ne0\)），那么再作一次仿射坐标变换
+\begin{equation*}
+\begin{gathered}
+x_i=x_i'',\qquad i=1,\ldots,r,\\
+x_{r+1}=\beta_{r+k}''x_{r+k}''+\ldots+\beta_n''x_n''+\gamma''/2,\\
+x_{r+2}=x_{r+1}'',\quad\ldots,\quad x_{r+k}=x_{r+k-1}'',\\
+x_{r+k+i}=x_{r+k+i}'',\qquad i\geqslant1,
+\end{gathered}
+\end{equation*}
+就能把 \(Q\) 化为 \eqref{book:equation:5:1:10:1} 的形式。否则，适当调整记号后，\(Q\) 就是 \eqref{book:equation:5:1:11:1} 的形式。
+
+这样，我们可以认为 \(Q\) 已经化为 \eqref{book:equation:5:1:10:1} 或 \eqref{book:equation:5:1:11:1} 的形式。由于 \(q(\mathbf{x})=\alpha_1x_1^2+\ldots+\alpha_rx_r^2\)，所以核 \(\operatorname{Ker}q\) 是一个 \((n-r)\) 维的向量子空间，位于 \(V\) 中，由方程 \(x_1=\ldots=x_r=0\) 给出。设 \(\dot{p}=\dot{o}+\mathbf{x}\) 是中心点，\(\dot{p}+\mathbf{y}\) 是任意一点。于是\footnote{译者注。 原书在形式 \eqref{book:equation:5:1:10:1} 的展开式中遗漏了 \(2y_{r+1}\)。}
+\begin{equation*}
+\begin{aligned}
+Q(\dot{p}+\mathbf{y})&=Q(\dot{o}+\mathbf{x}+\mathbf{y})=\sum_i\alpha_i(x_i+y_i)^2+2(x_{r+1}+y_{r+1})=\\
+&\qquad=Q(\dot{p})+q(\mathbf{y})+2\sum_{i=1}^r\alpha_ix_iy_i+2y_{r+1}
+\end{aligned}
+\end{equation*}
+对 (10) 型成立，而
+\begin{equation*}
+Q(\dot{p}+\mathbf{y})=Q(\dot{p})+q(\mathbf{y})+2\sum_{i=1}^r\alpha_ix_iy_i
+\end{equation*}
+对 (11) 型的 \(Q\) 成立。点 \(\dot{p}\) 成为中心点的条件 \eqref{book:equation:5:1:6:1} 必须对任意 \(\mathbf{y}\in V\) 成立。在后一种情形下，该条件化为 \(x_1,\ldots,\allowbreak x_r=0\)，也就是 \(\mathbf{x}\in\operatorname{Ker}q\)。在前一种情形下，条件式中的 \(2y_{r+1}\) 无法由含中心坐标的其余项抵消，所以该条件不能对所有方向同时成立，因此 \(C(Q)=\varnothing\)。 \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:5:1:corollary:unnumbered}{推论}\textbf{\BookStatementHead{result}{推论}。}\emph{在实数域 \(\mathbb{R}\) 上，任意二次函数 \(Q\) 都可以通过适当选取坐标系 \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\)（在 \(\mathbb{A}\) 中），唯一地化为下列典范形之一}
+\begin{equation}\label{book:equation:5:1:12:1}
+Q(\dot{o}+\mathbf{x})=x_1^2+\ldots+x_s^2-x_{s+1}^2-\ldots-x_r^2+2x_{r+1},
+\end{equation}
+\begin{equation}\label{book:equation:5:1:13:1}
+Q(\dot{o}+\mathbf{x})=x_1^2+\ldots+x_s^2-x_{s+1}^2-\ldots-x_r^2+\varphi_0.
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}正惯性指数 \(s\) 属于二次型 \(q\)，而这个二次型与 \(Q\) 相联系。这个指数和此二次型的秩 \(r\) 在非退化线性变换下都保持不变（第 \ref{book:chapter:1} 章 § \ref{book:section:1:4} 定理 \ref{book:statement:1:4:theorem:5}），所以定理 \ref{book:statement:5:1:theorem:2} 已经给出了所需的结论。 \BookProofEnd{}
+
+这个推论也可以换一种方式表述：
+
+\emph{两个二次函数 \(Q\)、\(Q'\) 在 \(\mathbb{A}\) 上仿射等价，当且仅当它们的秩和惯性指数对分别相同，并且两者都无中心，或两者都有中心且在各自中心点处取相同的值。}
+
+\OriginalAnchor{222}
+\refstepcounter{subsection}\label{book:subsection:5:1:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 欧几里得空间上的二次函数}{4 欧几里得空间上的二次函数}}
+\textbf{\thesubsection\quad 欧几里得空间上的二次函数}\quad 对于欧几里得点空间 \((\mathbb{E},V)\)，自然要研究二次函数在等距群 \(\operatorname{Iso}(\mathbb{E})\) 作用下的等价性。
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:1:definition:4}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}称 \(Q_1\)、\(Q_2\) 这两个定义在 \(\mathbb{E}\) 上的二次函数为 \emph{\(\operatorname{Iso}(\mathbb{E})\)-等价的}，如果存在一个运动 \(g\in\operatorname{Iso}(\mathbb{E})\)，使得 \(Q_2=Q_1\cdot g\)，也就是 \(Q_2(\dot{p})=Q_1(g(\dot{p}))\)。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:1:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{任意二次函数 \(Q\)，只要它定义在 \(n\) 维欧几里得空间 \(\mathbb{E}\) 上，就可以适当选取直角坐标系 \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\)（在 \(\mathbb{E}\) 中），将其化为下列形式之一：}
+\begin{equation}\label{book:equation:5:1:14:1}
+Q(\dot{o}+\mathbf{x})=\lambda_1x_1^2+\ldots+\lambda_rx_r^2+\varphi_0,\qquad \dot{o}\in C(Q),
+\end{equation}
+\begin{equation}\label{book:equation:5:1:15:1}
+Q(\dot{o}+\mathbf{x})=\lambda_1x_1^2+\ldots+\lambda_rx_r^2+2\mu x_{r+1},\qquad \mu>0.
+\end{equation}
+\emph{所有实数 \(\lambda_i\) 都不为零。将变量 \(x_i\) 的重新编号视为等价时，上述形式是唯一确定的。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(Q(\dot{o}'+\mathbf{x})=q(\mathbf{x})+2l'(\mathbf{x})+Q(\dot{o}')\)。先在欧几里得向量空间 \(V\) 中选取一组标准正交基 \((\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_n')\)，使 \(q\) 具有如下典范形：
+\begin{equation*}
+q(\mathbf{y})=\sum_{i=1}^r\lambda_iy_i^2,\qquad \lambda_i\ne0,\qquad \mathbf{y}=\sum_{i=1}^ny_i\mathbf{e}_i'.
+\end{equation*}
+第 \ref{book:chapter:3} 章 § \ref{book:section:3:3} 定理 \ref{book:statement:3:3:theorem:7} 保证了这种选取是可行的。若 \(Q\) 是有中心的函数，必要时可将 \(\dot{o}'\) 换成中心 \(\dot{o}\)（寻找中心的方法与仿射情形相同），便得到式 \eqref{book:equation:5:1:14:1}。函数无中心时，有
+\begin{equation*}
+Q(\dot{o}'+\mathbf{y})=\sum_{i=1}^r\lambda_iy_i^2+2\sum_{i=1}^n\varphi_i'y_i+\varphi_0'.
+\end{equation*}
+作如下坐标变换（平移原点）\footnote{译者注。 在前一个展开式中，原书将 \(\mathbf{y}\) 误放在 \(Q\) 的自变量括号外。}
+\begin{equation*}
+\begin{aligned}
+z_i&=y_i+\varphi_i'/\lambda_i,& i&=1,2,\ldots,r,\\
+z_i&=y_i,& i&=r+1,\ldots,n,
+\end{aligned}
+\end{equation*}
+得到
+\begin{equation*}
+Q(\dot{o}+\mathbf{z})=\sum_{i=1}^r\lambda_iz_i^2+2\sum_{i=r+1}^n\mu_iz_i+2\mu_0,
+\end{equation*}
+由于 \(Q\) 无中心，各个 \(\mu_i\)（\(i>r\)）不全为零。取
+\begin{equation*}
+\mu=\sqrt{\mu_{r+1}^2+\ldots+\mu_n^2}>0
+\end{equation*}
+\OriginalAnchor{223}
+为线性泛函 \(\sum_{i=r+1}^n\mu_iz_i\) 的范数，再作如下坐标变换
+\begin{equation*}
+x_i=z_i,\qquad i=1,2,\ldots,r,
+\end{equation*}
+\begin{equation*}
+x_{r+1}=\sum_{k=r+1}^n\frac{\mu_k}{\mu}z_k+\frac{\mu_0}{\mu},
+\end{equation*}
+\begin{equation*}
+x_i=\sum_{j=r+1}^n\alpha_{ij}z_j,\qquad i=r+2,\ldots,n,
+\end{equation*}
+这里用到矩阵 \(A\)，它的大小为 \((n-r)\times(n-r)\)：
+\begin{equation*}
+A=\begin{Vmatrix}
+\mu_{r+1}/\mu&\mu_{r+2}/\mu&\ldots&\mu_n/\mu\\
+\alpha_{r+2,r+1}&\alpha_{r+2,r+2}&\ldots&\alpha_{r+2,n}\\
+\hdotsfor{4}\\
+\alpha_{n,r+1}&\alpha_{n,r+2}&\ldots&\alpha_{n,n}
+\end{Vmatrix}.
+\end{equation*}
+因为我们只想使用直角标架，所以矩阵 \(A\) 必须是正交的。它的第一行各元素的平方和等于 1，符合要求，而元素 \(\alpha_{ij}\) 可以自由选取，所以能够构造出这样的正交矩阵 \(A\)（参见第 \ref{book:chapter:3} 章 § \ref{book:section:3:1} 第 \ref{book:subsection:3:1:5} 小节）。代入后得到
+\begin{equation*}
+Q(\dot{o}+\mathbf{x})=\sum_{i=1}^r\lambda_ix_i^2+2\mu x_{r+1},\qquad \mathbf{x}=\sum_{i=1}^nx_i\mathbf{e}_i,
+\end{equation*}
+这正是式 \eqref{book:equation:5:1:15:1} 所要求的形式。
+
+我们用下面的理由来证明 \eqref{book:equation:5:1:14:1} 和 \eqref{book:equation:5:1:15:1} 两种形式的唯一性。根据将二次型 \(q\) 化为主轴形式的定理，秩 \(r\) 和各数 \(\lambda_i\) 都唯一确定。数 \(\varphi_0=Q(\dot{o})\) 与中心 \(\dot{o}\) 的选取无关，见式 \eqref{book:equation:5:1:8:1}。
+
+最后还需证明式 \eqref{book:equation:5:1:15:1} 中的常数 \(\mu>0\) 是唯一确定的。假定在某个直角坐标系 \(\{\dot{o}';\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_n'\}\) 中有
+\begin{equation*}
+Q(\dot{o}'+\mathbf{x})=\sum_{i=1}^r\lambda_i(x_i')^2+2\mu'x_{r+1}',\qquad \mu'>0.
+\end{equation*}
+设 \(\mathcal{F}\) 是 \(V\) 上的对称算子，它对应于双线性型 \(f\)，也就是 \(q\) 的极双线性型（见第 \ref{book:chapter:3} 章 § \ref{book:section:3:3} 第 \ref{book:subsection:3:3:1} 小节）：
+\begin{equation*}
+f(\mathbf{x},\mathbf{y})=(\mathcal{F}\mathbf{x}\mid\mathbf{y}).
+\end{equation*}
+它的矩阵
+\begin{equation*}
+F=\operatorname{diag}(\lambda_1,\ldots,\lambda_r,0,\ldots,0)
+\end{equation*}
+在基 \((\mathbf{e}_i)\) 和基 \((\mathbf{e}_i')\) 中的形式相同。因此
+\begin{equation*}
+\operatorname{Im}\mathcal{F}=\langle\mathbf{e}_1,\ldots,\mathbf{e}_r\rangle=\langle\mathbf{e}_1',\ldots,\mathbf{e}_r'\rangle,
+\end{equation*}
+\OriginalAnchor{224}
+所以从 \((\mathbf{e}_i)\) 到 \((\mathbf{e}_i')\) 的换基矩阵具有如下形式
+\begin{equation*}
+B=\begin{Vmatrix}B_1&0\\0&B_2\end{Vmatrix}
+\end{equation*}
+其中 \(B_1\) 是大小为 \(r\times r\) 的正交矩阵，\(B_2\) 是大小为 \((n-r)\times(n-r)\) 的正交矩阵。考虑到坐标原点的平移，以及 \(Q\) 的表达式中没有编号 \(>r+1\) 的坐标，得到
+\begin{equation*}
+\sum_{i=1}^r\lambda_ix_i^2=\sum_{i=1}^r\lambda_i(x_i')^2+2\nu,
+\end{equation*}
+\begin{equation*}
+2\mu x_{r+1}=2\mu'x_{r+1}'-2\nu,\qquad \nu\in\mathbb{R}.
+\end{equation*}
+由此得
+\begin{equation*}
+x_{r+1}=\frac{\mu'}{\mu}\cdot x_{r+1}'-\frac{\nu}{\mu}.
+\end{equation*}
+由 \(B\) 的正交性可知，在表达式 \(x_{r+1}=\sum\alpha_jx_j'+\nu_0\) 中必须有 \(\sum\alpha_j^2=1\)。在这里，该条件化为
+\begin{equation*}
+(\mu'/\mu)^2=1.
+\end{equation*}
+由此得出所需的等式 \(\mu'=\mu\)，因为 \(\mu'\) 和 \(\mu\) 都为正。 \BookProofEnd{}
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\begin{enumerate}
+\item 
+设 \(2s\geqslant r>0\)。求 \(n\) 维实仿射空间上无中心二次函数的等价类个数。
+
+\item 
+求 \(C(Q)\)，其中二次函数 \(Q\) 在 \(\mathbb{R}\) 上定义，具有如下形式
+\begin{equation*}
+x_1^2+2\sum_{1\leqslant i<j\leqslant n}x_ix_j+2\sum_{i=1}^nx_i+1.
+\end{equation*}
+\end{enumerate}
+\section[\BookHeading{仿射空间和欧几里得空间中的二次超曲面}{仿射空间和欧几里得空间中的二次超曲面}]{仿射空间和欧几里得空间中的二次超曲面}
+\BookSectionLabel{book:section:5:2}
+\refstepcounter{subsection}\label{book:subsection:5:2:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 二次超曲面的一般概念}{1 二次超曲面的一般概念}}
+\textbf{\thesubsection\quad 二次超曲面的一般概念}\quad 对于每个二次函数 \(Q\)（定义在 \(\mathbb{A}\) 上），都对应着一个由点组成的空间构形 \(S_Q\)，称为二次超曲面（又称二次曲面）。它是所有点 \(\dot{p}\in\mathbb{A}\) 中满足方程 \(Q(\dot{p})=0\) 的那些点的“轨迹”（集合）。当 \(n=2\) 时，二次超曲面也称为圆锥曲线（又称二次曲线）。这类超曲面在各种问题中确实会出现，可以在任意\CJKglue
+\OriginalAnchor{225}%
+域 \(\mathfrak{K}\) 上研究。最自然的是把 \(\mathfrak{K}\) 取为代数闭域，例如 \(\mathfrak{K}=\mathbb{C}\)。不过，为了便于直观理解（这种直观性也多少带有约定性），我们只考虑域 \(\mathfrak{K}=\mathbb{R}\) 的情形。这里不妨一开始就暂时排除所谓的“\emph{空}”二次超曲面，这类超曲面上没有任何一点。例如，二次函数 \(x_1^2+x_2^2+1\) 所定义的就是一条空曲线。更确切地说，以下假定二次超曲面 \(S_Q\)（由方程 \(Q(\dot{p})=0\) 给出）是非空集合，并且
+\begin{equation*}
+\operatorname{rank}S_Q:=r=\operatorname{rank}Q=\operatorname{rank}q>0.
+\end{equation*}
+此外还假设 \(n\geqslant2\)。
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:2:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}如果一个二次超曲面恰好是 \(\mathbb{A}\) 的一个仿射子空间，就称它为\Term{二重子空间}{double subspace}。
+
+例如，方程 \(x_1^2+\ldots+x_r^2=0\) 在 \(n\) 维空间 \(\mathbb{A}\) 中等价于方程组 \(x_1=0,\ldots,\allowbreak x_r=0\)，因而确定一个 \((n-r)\) 维子空间。二重子空间的定义与坐标系的选取无关，所以二次函数 \(Q\)（它定义了二次超曲面 \(S_Q\)）可以取为典范形。定理 \ref{book:statement:5:2:theorem:2} 的推论表明，任意二重子空间都由前面讨论过的那类方程 \(x_1^2+\ldots+x_r^2=0\) 给出。注意，两个二重（线性）子空间 \(x_1^2+x_2^2=0\) 和 \(2x_1^2+3x_2^2=0\) 在三维空间中表示同一条直线 \(x_1=0,x_2=0\)。对于二重子空间之外的二次超曲面，情况就大不相同了，结果也更为理想。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:2:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}}（唯一性定理）。\emph{如果二次超曲面 \(S\) 不是二重子空间，那么在同一坐标系中，它的任意两个方程都成比例，即}
+\begin{equation*}
+S_{Q_1}=S=S_{Q_2}\implies Q_2=\lambda Q_1,\qquad \lambda\in\mathbb{R}^*.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}按照假设，二次超曲面 \(S\) 由两个方程给出：\(Q_1(\dot{p})=0\) 和 \(Q_2(\dot{p})=0\)。略看一眼 § \ref{book:section:5:1} 中的式 \eqref{book:equation:5:1:12:1} 和 \eqref{book:equation:5:1:13:1}，就可看出二次超曲面 \(S\) 上至少有两个不同的点。进一步说，至少存在两个不同的点 \(\dot{p},\dot{q}\in S\)，使得经过它们的直线 \(\Pi_{\dot{p},\dot{q}}\) 并非整条都包含在 \(S\) 中。否则，根据第 \ref{book:chapter:4} 章 § \ref{book:section:4:1} 定理 \ref{book:statement:4:1:theorem:4}，二次超曲面 \(S\) 就会归结为一个仿射子空间（平面），也就是一个二重子空间。容易看出，\(\Pi_{\dot{p},\dot{q}}\cap S=\{\dot{p},\dot{q}\}\) 是一个由两点组成的集合。\BookMarginHint{32}
+
+固定具有上述性质的两点 \(\dot{p},\dot{q}\in S\)，取 \(\dot{p}\) 为 \(\mathbb{A}\) 的坐标原点，并取向量 \(\overrightarrow{pq}\ne0\) 为基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 的最后一个向量，这里该基取自空间 \(V\)。于是直线 \(\Pi_{\dot{p},\dot{q}}\) 由坐标为 \((0,\ldots,\allowbreak 0,\beta)\) 的点组成。点 \(\dot{p}\) 的坐标为 \((0,\ldots,\allowbreak 0,0)\)，点 \(\dot{q}\) 的坐标为 \((0,\ldots,\allowbreak 0,1)\)。
+
+\OriginalAnchor{226}
+把 \(Q_1\) 按坐标 \(x_n\) 的幂展开：
+\begin{equation*}
+Q_1(\dot{p}+\mathbf{x})=\delta x_n^2+g(x_1,\ldots,x_{n-1})x_n+h(x_1,\ldots,x_{n-1}).
+\end{equation*}
+这里，\(g\)、\(h\) 都是变量 \(x_1,\ldots,\allowbreak x_{n-1}\) 的多项式，次数分别至多为一、二。由于 \(\Pi_{\dot{p},\dot{q}}\) 与 \(S\) 相交于两个不同的点，三项式
+\begin{equation*}
+\delta x_n^2+g(0)x_n+h(0)
+\end{equation*}
+有两个不同的实根，也就是 \(g(0)^2-4\delta h(0)>0\)（实际上，\(\delta\neq0\)，\(g(0)\neq0\)，\(h(0)=0\)）。除以 \(\delta\) 后，从一开始就可以假定 \(\delta=1\)。对 \(Q_2\) 同理。于是
+\begin{equation*}
+Q_i(\dot{p}+\mathbf{x})=x_n^2+g_i(x_1,\ldots,x_{n-1})x_n+h_i(x_1,\ldots,x_{n-1}),\qquad i=1,2,
+\end{equation*}
+其中 \(\Delta_1(0)>0\)，\(\Delta_2(0)>0\)，而
+\begin{equation*}
+\Delta_i(x_1,\ldots,x_{n-1})=g_i(x_1,\ldots,x_{n-1})^2-4h_i(x_1,\ldots,x_{n-1}),\qquad i=1,2,
+\end{equation*}
+是多项式 \(Q_i\) 的判别式，其中 \(x_n\) 为变量，系数取自 \(\mathbb{R}(x_1,\ldots,\allowbreak x_{n-1})\)。
+
+经过上述归一化，只需证明 \(Q_2=Q_1\)。任取一组固定的标量 \(\lambda_1,\ldots,\allowbreak \lambda_{n-1}\in\mathbb{R}\)，在 \(\mathbb{A}\) 中考虑下列平面：
+\begin{equation}\label{book:equation:5:2:1:1}
+x_1=t\lambda_1,\quad\ldots,\quad x_{n-1}=t\lambda_{n-1},\qquad t\in\mathbb{R}.
+\end{equation}
+于是，对于
+\begin{equation*}
+\mathbf{x}=t\lambda_1\mathbf{e}_1+\ldots+t\lambda_{n-1}\mathbf{e}_{n-1}+x_n\mathbf{e}_n
+\end{equation*}
+有
+\begin{equation}\label{book:equation:5:2:2:1}
+Q_i(\dot{p}+\mathbf{x})=x_n^2+\widetilde{g}_i(t)x_n+\widetilde{h}_i(t),
+\end{equation}
+其中
+\begin{equation}\label{book:equation:5:2:3:1}
+\widetilde{g}_i(t)=g_i(t\lambda_1,\ldots,t\lambda_{n-1}),\qquad \widetilde{h}_i(t)=h_i(t\lambda_1,\ldots,t\lambda_{n-1}).
+\end{equation}
+再令
+\begin{equation*}
+\widetilde{\Delta}_i(t)=\widetilde{g}_i(t)^2-4\widetilde{h}_i(t),\qquad i=1,2.
+\end{equation*}
+由假设，\(\widetilde{\Delta}_1(0)>0\)，\(\widetilde{\Delta}_2(0)>0\)。因此存在 \(\varepsilon>0\)，使得当 \(|t|<\varepsilon\) 时，有
+\begin{equation*}
+\widetilde{\Delta}_1(t)>0,\qquad \widetilde{\Delta}_2(t)>0.
+\end{equation*}
+换句话说，对任意 \(|t|<\varepsilon\)，式 \eqref{book:equation:5:2:2:1} 中的多项式都有两个不同的实根。由假设，固定 \(t\) 时，这两个多项式的根集相同，因为两者都由 \(S\) 与式 \eqref{book:equation:5:2:1:1} 中固定 \(t\)、让 \(x_n\) 变化所得直线的交集确定。两个二次首一多项式的根相同，它们的系数也就相同：\footnote{译者注。 原书误作与式 \eqref{book:equation:5:2:1:1} 所给的整个平面相交，并把 \(g,h\) 的次数上界误作确切次数。}
+\begin{equation}\label{book:equation:5:2:4:1}
+\widetilde{g}_1(t)=\widetilde{g}_2(t),\qquad \widetilde{h}_1(t)=\widetilde{h}_2(t),\qquad |t|<\varepsilon.
+\end{equation}
+\OriginalAnchor{227}
+由于满足 \(t\in\mathbb{R}\) 且 \(|t|<\varepsilon\) 的取值有无穷多个，等式 \eqref{book:equation:5:2:4:1} 对所有 \(t\) 都成立。特别地，对 \(t=1\) 也成立。在式 \eqref{book:equation:5:2:3:1} 中令 \(t=1\)，就可把等式 \eqref{book:equation:5:2:4:1} 改写成\Term{多项式函数}{polynomial function}之间的等式：\footnote{译者注。 原书在式 \eqref{book:equation:5:2:5:1} 的 \(h_1\) 的自变量中遗漏了 \(\lambda_1\) 后的逗号。}
+\begin{equation}\label{book:equation:5:2:5:1}
+\begin{array}{l}
+g_1(\lambda_1,\ldots,\lambda_{n-1})=g_2(\lambda_1,\ldots,\lambda_{n-1}),\\
+h_1(\lambda_1,\ldots,\lambda_{n-1})=h_2(\lambda_1,\ldots,\lambda_{n-1}).
+\end{array}
+\end{equation}
+由 [\BookOriginalScript{ВА} I] 可知，两个多项式函数 \(f_i:\lambda\mapsto f_i(\lambda)\) 的次数都是 \(m\)，如果它们在 \(k\geqslant m+1\) 个不同的 \(\lambda\) 值处相等，那么它们作为多项式也相等，即 \(f_1(X)=f_2(X)\)。以下命题把这一事实推广到多元多项式（见 [\BookOriginalScript{ВА} I] 第 6 章 § 1 习题 2）。若多项式 \(f_1(X_1,\ldots,\allowbreak X_{n-1})\) 和 \(f_2(X_1,\ldots,\allowbreak X_{n-1})\) 确定同一个多项式函数 \(\mathbb{R}^{n-1}\to\mathbb{R}\)，那么它们相等，即对应的系数相等。证明时，把多项式按其中一个变量的幂展开，再对 \(n\) 作归纳即可。
+
+应用这一命题，可由式 \eqref{book:equation:5:2:5:1} 得到等式
+\begin{equation*}
+\begin{array}{l}
+g_1(x_1,\ldots,x_{n-1})=g_2(x_1,\ldots,x_{n-1}),\\
+h_1(x_1,\ldots,x_{n-1})=h_2(x_1,\ldots,x_{n-1}),
+\end{array}
+\end{equation*}
+从而 \(Q_1=Q_2\)。\BookProofEnd{}
+
+\refstepcounter{subsection}\label{book:subsection:5:2:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 二次超曲面的中心}{2 二次超曲面的中心}}
+\textbf{\thesubsection\quad 二次超曲面的中心}\quad 从图 \ref{book:figure:10} 可以直接看出，图中的二次超曲面关于坐标原点对称。下面的定义描述了更一般的几何情形。
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:2:definition:2}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}设点 \(\dot{o}\) 位于仿射空间 \(\mathbb{A}\) 中。对于二次超曲面 \(S_Q\)，若每当点 \(\dot{o}+\mathbf{x}\) 属于 \(S_Q\) 时，点 \(\dot{o}-\mathbf{x}\) 也属于它，则称最初给定的点为该二次超曲面的\emph{中心}（或\textbf{对称中心}，center of symmetry）。如果二次超曲面 \(S\) 至少有一个中心，就称它为\emph{有心的}。如果没有中心，就称它为\emph{无心的}。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{10}
+\end{minipage}\end{figure}
+
+
+设 \(S\) 是以 \(\dot{o}\) 为中心的有心二次超曲面，且它不是二重子空间。设它的方程为
+\begin{equation*}
+Q(\dot{o}+\mathbf{x})=q(\mathbf{x})+2l(\mathbf{x})+\varepsilon_0=0
+\end{equation*}
+由于 \(S\) 有心，二次函数 \(Q_1(\dot{o}+\mathbf{x}):=Q(\dot{o}-\mathbf{x})\) 给出的是同一个二次超曲面 \(S\)：
+\begin{equation*}
+Q_1(\dot{o}+\mathbf{x})=q(\mathbf{x})-2l(\mathbf{x})+\varepsilon_0=0.
+\end{equation*}
+由定理 \ref{book:statement:5:2:theorem:1}，这两个函数成比例，
+\begin{equation*}
+Q_1=\lambda Q,\qquad \lambda\in\mathbb{R},
+\end{equation*}
+\OriginalAnchor{228}
+而 \(q\neq0\)，所以必有 \(\lambda=1\) 且 \(l=0\)。但由第 \ref{book:section:5:1} 节第 \ref{book:subsection:5:1:2} 小节已知，\(l=0\) 正是 \(\dot{o}\) 为 \(Q\) 的中心点的条件。由此可知，\emph{对于一个并非二重子空间的二次超曲面，它的中心恰好是定义它的二次函数} \(Q\) \emph{的中心点。集合} \(C(S_Q)\) \emph{（二次超曲面} \(S_Q\) \emph{的所有对称中心）与集合} \(C(Q)\) \emph{（二次函数} \(Q\) \emph{的所有中心点）相同，并且在非空时是一个仿射子空间}（§ \ref{book:section:5:1} 定理 \ref{book:statement:5:1:theorem:1}）。我们已经讨论过如何在任一坐标系中描述这个子空间，所以能够有效判断任意二次超曲面 \(S\) 是否有心。
+
+\refstepcounter{subsection}\label{book:subsection:5:2:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 仿射空间中二次超曲面的典范类型}{3 仿射空间中二次超曲面的典范类型}}
+\textbf{\thesubsection\quad 仿射空间中二次超曲面的典范类型}\quad 以下是基本定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:2:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{在} \(n\) \emph{维实仿射空间中，任一二次超曲面的方程都能通过仿射自同构化为以下\Term{典范类型}{canonical type}中的唯一一种。}
+
+\emph{以坐标原点为对称中心的有心二次超曲面只有以下类型：}
+\begin{equation*}
+\begin{array}{ll}
+I_{s,r}: x_1^2+\ldots+x_s^2-x_{s+1}^2-\ldots-x_r^2=1, & 0<s\leqslant r;\\
+I'_{s,r}: x_1^2+\ldots+x_s^2-x_{s+1}^2-\ldots-x_r^2=0, & r/2\leqslant s\leqslant r.
+\end{array}
+\end{equation*}
+\emph{无心二次超曲面只有以下类型：}
+\begin{equation*}
+II_{s,r}: x_1^2+\ldots+x_s^2-x_{s+1}^2-\ldots-x_r^2=-2x_{r+1},\qquad r/2\leqslant s\leqslant r.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}应用 § \ref{book:section:5:1} 定理 \ref{book:statement:5:1:theorem:2} 的\hyperref[book:statement:5:1:corollary:unnumbered]{推论}，再注意 \(S_{\lambda Q}=S_Q\)（\(\lambda\neq0\)），几乎可以直接得出结论。这样，若 § \ref{book:section:5:1} 式 \eqref{book:equation:5:1:13:1} 中的常数 \(\varphi_0\) 非零，就可以把它换成 \(-1\)。条件 \(s>0\)（在 \(I_{s,r}\) 中）排除了\Term{空二次超曲面}{empty quadric}。等式 \(s=r\)（在 \(I'_{s,r}\) 中）对应于二重子空间。\BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:2:definition:3}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} \(I_{n,n}\) 型的二次超曲面称为\Term{椭球面}{ellipsoid}；\(I_{s,n}\) 型中满足 \(s<n\) 的称为双曲面；\(II_{n-1,n-1}\) 型的称为\Term{椭圆抛物面}{elliptic paraboloid}；\(II_{s,n-1}\) 型中满足 \(0<s<n-1\) 的称为\Term{双曲抛物面}{hyperbolic paraboloid}。这些二次超曲面都是\emph{非退化的}。\footnote{译者注。 原书遗漏了双曲抛物面的条件 \(0<s<n-1\)。平方项同号时得到椭圆抛物面。}
+
+在 \(I_{s,r}\) 型和 \(I'_{s,r}\) 型中，满足 \(r<n\) 的二次超曲面称为\Term{柱面}{cylinder}。在 \(II_{s,r}\) 型中，满足 \(r<n-1\) 的也称为柱面。\(I'_{s,n}\) 型的二次超曲面称为锥面。锥面和柱面统称为\emph{退化}二次超曲面。
+
+锥面（图 \ref{book:figure:11}）可以用下面的性质来刻画。设二次超曲面 \(S\) 的小秩为 \(n\)，且其上有一点 \(\dot{o}\)，使得
+\begin{equation}\label{book:equation:5:2:6:1}
+\dot{o}+\mathbf{x}\in S\implies \dot{o}+\lambda\mathbf{x}\in S\quad\forall\lambda\in\mathbb{R}.
+\end{equation}
+此时，点 \(\dot{o}\) 称为\Term{锥面的顶点}{vertex of a cone}（它自然也是对称中心），直线 \(\dot{o}+\lambda\mathbf{x}\) 称为\Term{锥面的母线}{generator of a cone}。只有 \(I'_{s,r}\) 型的二次超曲面具有性质 \eqref{book:equation:5:2:6:1}，\allowbreak
+\OriginalAnchor{229}%
+也就是锥面所具有的性质（此时锥面的顶点是坐标原点）。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{11}
+\end{minipage}\end{figure}
+
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{12}
+\end{minipage}\end{figure}
+
+
+作为二次超曲面，柱面 \(S\)（图 \ref{book:figure:12}）的特征在于存在向量 \(\mathbf{u}\neq\mathbf{0}\)，使得
+\begin{equation}\label{book:equation:5:2:7:1}
+\dot{p}\in S\implies \dot{p}+\lambda\mathbf{u}\in S\quad\forall\lambda\in\mathbb{R}.
+\end{equation}
+换句话说，平移 \(t_{\lambda\mathbf{u}}\) 沿 \(\mathbf{u}\) 将柱面 \(S\) 映到自身，即 \(t_{\lambda\mathbf{u}}(S)=S\)。由于 \(t_{\mathbf{u}_1}\cdot t_{\mathbf{u}_2}=t_{\mathbf{u}_1+\mathbf{u}_2}\)，具有性质 \eqref{book:equation:5:2:7:1} 的向量全体构成一个向量子空间 \(U\subset V\)。形如 \(\dot{p}+U\) 的平面，其中 \(\dot{p}\in S\)，称为柱面 \(S\) 的\emph{生成平面}。若 \(V=U\oplus W\) 且 \(\dot{q}\in S\)，则每个生成平面 \(\dot{p}+U\) 与平面 \(\dot{q}+W\) 交于唯一一点 \(\dot{r}\)（因为 \(\overrightarrow{\dot{p}\dot{q}}=\mathbf{u}+\mathbf{w}\)，其中 \(\mathbf{u}\in U\)，\(\mathbf{w}\in W\)，所以 \(\dot{p}+\mathbf{u}=\dot{q}-\mathbf{w}=\dot{r}\)）。因此，给定向量子空间 \(U\subset V\) 和二次超曲面
+\begin{equation*}
+S^0=S\cap(\dot{q}+W)
+\end{equation*}
+便唯一确定了柱面 \(S\)。这个二次超曲面 \(S^0\) 称为柱面 \(S\) 的\emph{底面}。
+
+如果 \(\dot{p}=\dot{o}+\mathbf{x}\in S_Q\) 且 \(\dot{p}+\alpha\mathbf{u}\in S_Q\)，即 \(Q(\dot{p})=0\) 且 \(Q(\dot{p}+\alpha\mathbf{u})=0\)，那么由 § \ref{book:section:5:1} 的关系式 \eqref{book:equation:5:1:5:1} 可得
+\begin{equation*}
+q(\alpha\mathbf{u})+2\{f(\mathbf{x},\alpha\mathbf{u})+l(\alpha\mathbf{u})\}=0.
+\end{equation*}
+于是
+\begin{equation*}
+\alpha^2q(\mathbf{u})+2\alpha\{f(\mathbf{x},\mathbf{u})+l(\mathbf{u})\}=0\qquad\forall\alpha\in\mathbb{R},
+\end{equation*}
+由此得出
+\begin{equation}\label{book:equation:5:2:8:1}
+q(\mathbf{u})=0,\qquad f(\mathbf{x},\mathbf{u})+l(\mathbf{u})=0.
+\end{equation}
+设 \(\mathbf{u}\in U\)，且
+\begin{equation*}
+V=U\oplus W,\qquad W=\langle\mathbf{e}_1,\ldots,\mathbf{e}_m\rangle,\qquad U=\langle\mathbf{e}_{m+1},\ldots,\mathbf{e}_n\rangle.
+\end{equation*}
+若 \(S_Q\) 不是二重子空间，沿 \(\mathbf{u}\) 的平移保持 \(S_Q\)，由定理 \ref{book:statement:5:2:theorem:1} 可知 \(Q(\dot{p}+\mathbf{u})\) 是 \(Q(\dot{p})\) 的非零常数倍。两者的二次部分相同，故该常数为 \(1\)。比较一次项与常数项，得对所有 \(\mathbf{x}\) 都有 \(f(\mathbf{x},\mathbf{u})=0\)，且 \(l(\mathbf{u})=0\)。若 \(S_Q\) 是二重子空间，其典范方程为平方和等于零，保持这一子空间的平移恰好保持各平方项所用坐标。因此，在表达式
+\begin{equation*}
+Q(\dot{o}+\mathbf{x})=\sum_{i,j}\varphi_{ij}x_ix_j+2\sum_j\varphi_jx_j+\varphi_0
+\end{equation*}
+\OriginalAnchor{230}
+中，系数 \(\varphi_{i,j}\) 和 \(\varphi_j\) 在 \(j>m\) 时都为零。因此，二次超曲面 \(S_Q\) 的\Term{典范方程}{canonical equation}也不含与向量子空间 \(U\) 的基向量相对应的坐标。由此得出以下结论。\footnote{译者注。 原书遗漏了将系数比较从 \(S_Q\) 上的点推广到全空间的步骤，前页展开式也遗漏了系数 \(\varphi_{ij}\)。}
+
+\emph{设} \(r=\operatorname{rank}Q\)，\(S_Q\) \emph{是柱面} \(\Longleftrightarrow r<n\) \emph{（有心二次超曲面）或} \(r<n-1\) \emph{（无心二次超曲面）。此外，} \(\dim U=n-r\) \emph{或} \(n-r-1\)，\emph{分别对应上述两种情形。底面} \(S_Q^0\) \emph{（对应于柱面} \(S_Q\)\emph{）是仿射空间中的非退化二次超曲面或锥面，该空间的维数为} \(r\) \emph{（有心二次超曲面）或} \(r+1\) \emph{（无心二次超曲面）。}
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:2:definition:4}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}按照底面 \(S^0\) 的类型，柱面称为\Term{椭圆柱面}{elliptic cylinder}、\Term{双曲柱面}{hyperbolic cylinder}或\Term{锥型柱面}{conical cylinder}。也可称之为二次超曲面 \(S^0\) \emph{上的柱面}。
+
+锥形柱面也有满足式 \eqref{book:equation:5:2:6:1} 的有限顶点。若柱面的方向空间为 \(U\)，其各生成平面的射影闭包在无穷远处共有 \(\mathbb P(U)\)。当 \(\dim U=1\) 时，这个集合恰有一点。\footnote{译者注。 原书将有限顶点与无穷远顶点当作锥面和柱面的区分标准。各生成平面在无穷远处只有一个公共点的说法要求柱面的方向空间为一维。}
+
+\refstepcounter{subsection}\label{book:subsection:5:2:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 关于二次超曲面类型的一般说明}{4 关于二次超曲面类型的一般说明}}
+\textbf{\thesubsection\quad 关于二次超曲面类型的一般说明}\quad 我们曾把二次函数 \(Q\) 及其对应的二次超曲面 \(S_Q\) 的秩定义为 \(r=\operatorname{rank}q\)，其中 \(q\) 是与 \(Q\) 关联的二次型。通常也把这个数称为二次超曲面 \(S_Q\) 的\Term{小秩}{small rank}，并在 \(r\) 之外引入\Term{大秩}{large rank} \(\widetilde{r}\)。为了定义大秩，取二次超曲面 \(S_Q\) 在某个坐标系 \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) 中的一般方程
+\begin{equation}\label{book:equation:5:2:9:1}
+Q(\dot{o}+\mathbf{x})=\sum_{i,j=1}^n\varphi_{ij}x_ix_j+2\sum_{i=1}^n\varphi_ix_i+\varphi_0=0
+\end{equation}
+据此构造两个矩阵，一个是 \(F=(\varphi_{ij})\)，即二次型 \(q\) 的矩阵，另一个是\Term{增广矩阵}{augmented matrix}
+\begin{equation*}
+\widetilde{F}=\left\|\begin{array}{cccc}
+\varphi_{11} & \ldots & \varphi_{1n} & \varphi_1\\
+\cdot & \cdot & \cdot & \cdot\\
+\varphi_{n1} & \ldots & \varphi_{nn} & \varphi_n\\
+\varphi_1 & \ldots & \varphi_n & \varphi_0
+\end{array}\right\|.
+\end{equation*}
+按定义，\(r=\operatorname{rank}F\)，而 \(\widetilde{r}=\operatorname{rank}\widetilde{F}\)。为方便起见，令
+\begin{equation*}
+\varphi_{i,n+1}=\varphi_{n+1,i}:=\varphi_i,\qquad i=1,2,\ldots,n;\qquad \varphi_{n+1,n+1}:=\varphi_0,
+\end{equation*}
+于是 \(\widetilde{F}=(\varphi_{ij})_1^{n+1}\)，且 \(\widetilde{r}\) 是下列二次型 \(\widetilde{q}\) 的秩：
+\begin{equation*}
+\widetilde{q}(\mathbf{x})=\widetilde{Q}(\dot{o}+\mathbf{x})=\sum_{i,j=1}^{n+1}\varphi_{ij}x_ix_j.
+\end{equation*}
+可以令 \(x_{n+1}=1\)，并在从 \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) 到新标架 \(\{\dot{o}';\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_n'\}\) 的变换公式中也沿用这一约定，\allowbreak
+\OriginalAnchor{231}%
+也就是说，我们令
+\begin{equation*}
+\begin{array}{r@{\;}l}
+x_1 &= a_{11}x'_1+\ldots+a_{1n}x'_n+a_{1,n+1}x'_{n+1},\\
+\hdotsfor{2}\\
+x_n &= a_{n1}x'_1+\ldots+a_{nn}x'_n+a_{n,n+1}x'_{n+1},\\
+x_{n+1} &= x'_{n+1}
+\end{array}
+\end{equation*}
+\((x_{n+1}=x'_{n+1}=1)\)。换基矩阵 \(A=(a_{ij})_1^{n+1}\) 当然是非奇异的。在新的坐标下，二次型 \(\widetilde{q}\) 的矩阵显然变为
+\begin{equation*}
+\widetilde{F}'={}^{t}\!A\cdot\widetilde{F}\cdot A.
+\end{equation*}
+由于 \(\det A\neq 0\)，\(\widetilde{r}\) 是仿射变换下的不变量。特别地，\(\widetilde{r}\) 很容易由二次超曲面 \(S_Q\) 方程的典范形算出。当 \(S_Q\) 满足 \(\widetilde{r}<n+1\)，或者等价地满足 \(\det\widetilde{F}=0\) 时，它是退化的，即为锥面或柱面。
+
+我们先前已指出，小秩 \(r\) 在仿射变换下不变。典范形方程中系数为 \(\pm1\) 的平方项个数，由特征多项式 \(\chi_F(t)\) 的正根和负根的个数决定。二次超曲面有唯一中心的条件是 \(\det F\neq 0\)。写 \(b=(\varphi_1,\ldots,\allowbreak \varphi_n)^t\)，则中心方程为 \(Fx=-b\)。若 \(\det F=0\) 且 \(\operatorname{rank}[F\mid b]>\operatorname{rank}F\)，则无中心。若 \(\det F=0\) 且两秩相等，则有无穷多个中心，此时是柱形二次超曲面。判定有心二次超曲面的典范类型时，须把 \(F\) 的惯性指数与中心值 \(Q(\dot{o})\) 一同考察。若中心值非零，应先将整个方程同乘一个常数，使中心值归一为 \(-1\)，再数正平方项。\footnote{译者注。 原书将检验中心是否存在的增广矩阵 \([F\mid b]\) 误作完整的齐次化矩阵 \(\widetilde F\)。例如，\(Q=x_1^2-1\) 的增广矩阵秩为 \(1\)，齐次化矩阵秩为 \(2\)，其中心集为超平面 \(x_1=0\)。}
+
+下面引入研究二次超曲面时自然出现的几个概念。假设我们要找二次超曲面 \eqref{book:equation:5:2:9:1} 与经过点 \(\dot{p}_0=(x_1^0,\ldots,\allowbreak x_n^0)\) 的直线的交点：
+\begin{equation}\label{book:equation:5:2:10:1}
+x_i=x_i^0+\alpha_i t,\qquad i=1,2,\ldots,n.
+\end{equation}
+将 \eqref{book:equation:5:2:10:1} 代入 \eqref{book:equation:5:2:9:1}，得到关于 \(t\) 的二次方程
+\begin{equation}\label{book:equation:5:2:11:1}
+Q^{(0)}t^2+2Q^{(1)}t+Q^{(2)}=0
+\end{equation}
+其系数为
+\begin{equation*}
+Q^{(0)}=q(\alpha),
+\end{equation*}
+\begin{equation*}
+Q^{(1)}=\sum_{i=1}^n Q_i(\dot{p}_0)\alpha_i,\qquad
+Q_i(\dot{p})=\frac{1}{2}\frac{\partial Q}{\partial x_i}=\sum_{j=1}^n\varphi_{ij}x_j+\varphi_i,
+\end{equation*}
+\begin{equation*}
+Q^{(2)}=Q(\dot{p}_0).
+\end{equation*}
+这里，\(\alpha=(\alpha_1,\ldots,\allowbreak \alpha_n)\) 是直线 \eqref{book:equation:5:2:10:1} 的方向向量，\(x_1,\ldots,\allowbreak x_n\) 是动点 \(\dot{p}\) 的坐标。
+
+\OriginalAnchor{232}
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:2:definition:5}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}若 \(\alpha=(\alpha_1,\ldots,\allowbreak \alpha_n)\) 对二次超曲面 \(S_Q\) 满足 \(q(\alpha)=0\)，就称这个向量为该曲面的\Term{渐近向量}{asymptotic vector}。方程
+\begin{equation*}
+q(\alpha)=0
+\end{equation*}
+给出二次超曲面 \(S_Q\) 的所谓\Term{渐近方向锥面}{cone of asymptotic directions}。
+
+如果直线 \eqref{book:equation:5:2:10:1} 的方向不是\Term{渐近方向}{asymptotic direction}，即 \(q(\alpha)\neq 0\)，那么方程 \eqref{book:equation:5:2:11:1} 有两个根（可能互为复共轭），对应于该直线与二次超曲面的两个交点（可能是虚点）。渐近方向的直线与二次超曲面可能没有交点，可能只有一个交点，也可能整条直线都包含在 \(S_Q\) 中。在最后一种情形中，直线 \eqref{book:equation:5:2:10:1} 是二次超曲面 \(S_Q\) 的一条\Term{直母线}{straight-line generator}。\footnote{译者注。 原书将直线 \eqref{book:equation:5:2:10:1} 误引为直线 \eqref{book:equation:5:2:3:1}。}
+
+假设 \(\dot{p}_0=(x_1^0,\ldots,\allowbreak x_n^0)\) 是二次超曲面上的一点，即 \(Q^{(2)}=Q(\dot{p}_0)=0\)。如果点 \(\dot{p}_0\) 对二次超曲面 \(S_Q\) 满足 \(Q_i(\dot{p}_0)=0\)（\(i=1,\ldots,\allowbreak n\)），就称它为该曲面的\Term{奇点}{singular point}。奇点的坐标 \(x_1^0,\ldots,\allowbreak x_n^0\) 由下列线性方程组求得
+\begin{equation*}
+\sum_{j=1}^n\varphi_{ij}x_j+\varphi_i=0,\quad i=1,2,\ldots,n,\qquad
+\sum_{j=1}^n\varphi_j x_j+\varphi_0=0.
+\end{equation*}
+显然，只有退化二次超曲面才可能有奇点。当 \(\widetilde{r}=n\) 时，至多有一个奇点。一般而言，奇点位于一个 \((n-\widetilde{r})\) 维平面上。方程
+\begin{equation*}
+\sum_{i=1}^n Q_i(\dot{p}_0)(x_i-x_i^0)=0
+\end{equation*}
+给出二次超曲面 \(S_Q\) 在其非奇点 \(\dot{p}_0\) 处的\Term{切平面}{tangent plane}。
+
+\refstepcounter{subsection}\label{book:subsection:5:2:5}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 欧几里得点空间中的二次超曲面}{5 欧几里得点空间中的二次超曲面}}
+\textbf{\thesubsection\quad 欧几里得点空间中的二次超曲面}\quad 设 \(\mathbb{E}\) 是 \(n\) 维欧几里得点空间，\(V\) 是与之相联系的、定义在 \(\mathbb{R}\) 上的向量空间。与一般的仿射空间一样，二次超曲面 \(S_Q\subset\mathbb{E}\) 由方程 \(Q(\dot{p})=0\) 给出。
+
+§ \ref{book:section:5:1} 的定理 \ref{book:statement:5:1:theorem:3} 讨论了 \(\operatorname{Iso}(\mathbb{E})\) 作用下 \(\mathbb{E}\) 上的二次函数何时等价。换一种说法，就得到下面的定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:2:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{在 \(n\) 维欧几里得点空间 \(\mathbb{E}\) 中，适当选取直角坐标系 \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\)，可以把二次超曲面的方程化为唯一一种典范类型。具体来说，对称中心位于坐标原点 \(\dot{o}\) 的有心二次超曲面恰好有以下类型}
+\begin{equation}\label{book:equation:5:2:12:1}
+\frac{x_1^2}{a_1^2}+\ldots+\frac{x_s^2}{a_s^2}-\frac{x_{s+1}^2}{a_{s+1}^2}-\ldots-\frac{x_r^2}{a_r^2}=1,\quad 0<s\leqslant r,
+\end{equation}
+\begin{equation}\label{book:equation:5:2:13:1}
+\frac{x_1^2}{a_1^2}+\ldots+\frac{x_s^2}{a_s^2}-\frac{x_{s+1}^2}{a_{s+1}^2}-\ldots-\frac{x_r^2}{a_r^2}=0,\quad \frac{r}{2}\leqslant s<r;
+\end{equation}
+\OriginalAnchor{233}
+\emph{无心二次超曲面恰好有以下类型}
+\begin{equation}\label{book:equation:5:2:14:1}
+\frac{x_1^2}{a_1^2}+\ldots+\frac{x_s^2}{a_s^2}-\frac{x_{s+1}^2}{a_{s+1}^2}-\ldots-\frac{x_r^2}{a_r^2}+2x_{r+1}=0,\quad \frac{r}{2}\leqslant s\leqslant r
+\end{equation}
+（\emph{零二次超曲面和二重子空间除外}）。
+
+定理 \ref{book:statement:5:2:theorem:3} 的表述还应补充说明各个 \(a_i\) 的取值。在 \eqref{book:equation:5:2:12:1} 的情形中，
+\begin{equation*}\label{book:equation:5:2:12-prime:1}
+a_i=\sqrt{\left|\frac{\varphi_0}{\lambda_i}\right|}>0,\qquad i=1,\ldots,r,
+\tag{12'}
+\end{equation*}
+其中 \(0\neq\varphi_0=Q(\dot{o})\)，而 \(\lambda_1,\ldots,\allowbreak \lambda_r\) 是对称矩阵 \(F=(\varphi_{ij})\) 的特征根（特征值）。总可以给变量 \(x_i\) 适当编号，使表达式
+\begin{equation*}
+Q(\dot{o}+\mathbf{x})=\lambda_1 x_1^2+\ldots+\lambda_r x_r^2+\varphi_0
+\end{equation*}
+中的 \(\lambda_i\)、\(\varphi_0\) 满足以下不等式
+\begin{equation*}
+\lambda_1\varphi_0<0,\quad \ldots,\quad \lambda_s\varphi_0<0;\qquad \lambda_i\varphi_0>0,\quad i>s.
+\end{equation*}
+在 \eqref{book:equation:5:2:13:1} 的情形中，应取
+\begin{equation*}\label{book:equation:5:2:13-prime:1}
+a_i=\frac{1}{\sqrt{|\lambda_i|}}>0,\qquad i=1,2,\ldots,r,
+\tag{13'}
+\end{equation*}
+显然，要满足条件 \(s\geqslant r/2\)，必要时将方程两边同乘 \(-1\) 即可。
+
+在 \eqref{book:equation:5:2:14:1} 的情形中，取
+\begin{equation*}
+\lambda_1\mu>0,\quad \ldots,\quad \lambda_s\mu>0;\qquad \lambda_i\mu<0,\quad i>s,
+\end{equation*}
+从而
+\begin{equation*}\label{book:equation:5:2:14-prime:1}
+a_i=\sqrt{\left|\frac{\mu}{\lambda_i}\right|}>0,\quad i=1,\ldots,r.
+\tag{14'}
+\end{equation*}
+非退化二次超曲面在仿射情形下的名称，即椭球面〔(12)，\(s=n\)，图 \ref{book:figure:13}〕、双曲面〔(12)，\(0<s<r=n\)，图 \ref{book:figure:14}、\ref{book:figure:15}〕、椭圆抛物面〔(14)，\(s=n-1\)，图 \ref{book:figure:16}〕、双曲抛物面〔(14)，\(0<s<r=n-1\)〕，也适用于欧几里得二次超曲面。式 \eqref{book:equation:5:2:12:1}、\eqref{book:equation:5:2:14:1} 中的参数 \(a_i\) 是欧几里得不变量，同号组内可以重排。对于椭球面，\(a_i\) 就是各半轴。在式 \eqref{book:equation:5:2:13:1} 中，所有 \(a_i\) 同乘一个正数，锥面保持相同。锥面的不变量是这些参数的比，亦可取满足 \(\max_i a_i=1\) 的 \(a_i\) 作为归一化参数。式 \eqref{book:equation:5:2:13:1}、\eqref{book:equation:5:2:14:1} 的正负两组大小相同时，还可以互换这两组。例如，从仿射观点看，给定 \(n\)，所有椭球面都等价于“单位球面”。从欧几里得观点看，即使球面也有自己的不变量，即半径 \(R=a_1=\ldots=a_n\)（球面是各半轴相等的椭球面）。半轴满足 \(a_1\geqslant a_2\geqslant\ldots\geqslant a_n>0\) 的椭球面显然可以看作内接于半径为 \(a_1\) 的球面，因为从中心到椭球面上一点 \((x_1,\ldots,\allowbreak x_n)\) 的距离等于 \(\sqrt{x_1^2+\ldots+x_n^2}\)，并且\footnote{译者注。 原书遗漏了式 \eqref{book:equation:5:2:13:1} 的共同缩放自由度。式 \eqref{book:equation:5:2:13-prime:1} 给出的是选定定义函数 \(Q\) 后的数值。将 \(Q\) 乘以 \(c>0\)，各 \(a_i\) 均乘以 \(c^{-1/2}\)。}
+\begin{equation*}
+1=\frac{x_1^2}{a_1^2}+\ldots+\frac{x_n^2}{a_n^2}\geqslant\frac{1}{a_1^2}(x_1^2+\ldots+x_n^2),
+\end{equation*}
+\OriginalAnchor{234}
+也就是说，\(x_1^2+\ldots+x_n^2\leqslant a_1^2\)，且在点 \((a_1,0,\ldots,\allowbreak 0)\) 处取等号。类似地，\(a_n\) 是椭球面的内切球面的半径。
+
+对于双曲面，半轴 \(a_{s+1},\ldots,\allowbreak a_n\) 称为\Term{虚半轴}{imaginary semiaxis}。这个名称反映出双曲面与平面 \(x_1=\ldots=x_s=0\) 的截面没有实点。一般而言，用截面研究二次超曲面是一种常用的几何方法，可以让多维情形更直观。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedPanel{13}\hfill\BookNumberedPanel{14}\hfill\BookNumberedPanel{15}
+\par\medskip
+\BookNumberedPanel{16}\hspace{.07\linewidth}\BookNumberedPanel{17}
+\end{minipage}\end{figure}
+
+\OriginalAnchor{235}
+用超平面 \(x_i=c,\ |c|<a_i\) 截椭球面，得到的仍是维数为 \(n-1\) 的空间中的椭球面。双曲面的截面则有更多种类。我们可以画出 \(x_1^2/a_1^2-x_2^2/a_2^2=1\) 所给的双曲线（此时 \(n=2\)），以及下面的双叶双曲面和单叶双曲面\footnote{译者注。 原书误作 \(c<a_i\)。代入 \(x_i=c\) 后，其余平方项之和为 \(1-c^2/a_i^2\)。当 \(|c|=a_i\) 时截面为一点，当 \(|c|>a_i\) 时为空。}
+\begin{equation*}
+\frac{x_1^2}{a_1^2}-\frac{x_2^2}{a_2^2}-\frac{x_3^2}{a_3^2}=1,\qquad
+\frac{x_1^2}{a_1^2}+\frac{x_2^2}{a_2^2}-\frac{x_3^2}{a_3^2}=1
+\end{equation*}
+（此时 \(n=3\)，见图 \ref{book:figure:14}、\ref{book:figure:15}）。
+
+当 \(n=4\) 时，三种不同类型的双曲面都可借助截面化归为上述曲面和椭球面。例如，在相对论中出现的双叶双曲面
+\begin{equation*}
+\frac{x_1^2}{a_1^2}-\frac{x_2^2}{a_2^2}-\frac{x_3^2}{a_3^2}-\frac{x_4^2}{a_4^2}=1,
+\end{equation*}
+由两个\Term{连通分支}{connected component}组成，分别位于\Term{半空间}{half-space} \(x_1\geqslant a_1\) 和 \(x_1\leqslant-a_1\) 中。它与超平面 \(x_i=\mathrm{const},\,i>1\) 的截面是通常的双叶双曲面，与超平面 \(x_1=\mathrm{const},\,|x_1|>a_1\) 的截面则是椭球面。抛物面的种类也同样多样。这里略去对抛物面以及锥面和柱面（椭圆型、双曲型、抛物型）的详细分析。\footnote{译者注。 原书将第二个半空间误作 \(x_1\leqslant a_1\)。代入 \(x_i=c\) 且 \(i>1\)，所得仍为双叶双曲面，方程右端为 \(1+c^2/a_i^2\)。代入 \(x_1=c\) 时，若 \(|c|\) 大于、等于或小于 \(a_1\)，截面依次为椭球面、一点或空集。}
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\textbf{1.} 验证在三维仿射空间 \(\mathbb{A}\)（定义在 \(\mathbb{R}\) 上）中，适当选取坐标系后，任意二次超曲面都可用下列方程之一给出：\footnote{译者注。 这里列出的是二次部分秩为正的标准方程。第 6、9、16 项的实零点集均为空。按实点集的仿射等价计，共有十四个非空类及一个空集类。}
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+\(x_1^2+x_2^2+x_3^2=1\)；
+
+\item 
+\(x_1^2+x_2^2-x_3^2=1\)；
+
+\item 
+\(x_1^2+x_2^2-x_3^2=-1\)；
+
+\item 
+\(x_1^2-x_2^2=2x_3\)；
+
+\item 
+\(x_1^2+x_2^2=2x_3\)；
+
+\item 
+\(x_1^2+x_2^2+x_3^2=-1\)；
+
+\item 
+\(x_1^2+x_2^2-x_3^2=0\)；
+
+\item 
+\(x_1^2+x_2^2+x_3^2=0\)；
+
+\item 
+\(x_1^2+x_2^2=-1\)；
+
+\item 
+\(x_1^2+x_2^2=1\)；
+
+\item 
+\(x_1^2=2x_2\)；
+
+\item 
+\(x_1^2-x_2^2=1\)；
+
+\item 
+\(x_1^2-x_2^2=0\)；
+
+\item 
+\(x_1^2-1=0\)；
+
+\item 
+\(x_1^2+x_2^2=0\)；
+
+\item 
+\(x_1^2+1=0\)
+
+\item 
+\(x_1^2=0\)。
+
+\end{enumerate}
+\textbf{2.} 设 \(S\) 是欧几里得点空间 \(\mathbb{E}\) 中的二次超曲面。如果它在标准正交标架 \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) 下的方程为
+\begin{equation*}
+\sum_{i=1}^n\lambda_i x_i^2+2\sum_{i=1}^n\mu_i x_i+\mu_0=0,
+\end{equation*}
+就称该标架为二次超曲面 \(S\) 的\Term{主方向}{principal directions}标架（回想二次型的“主轴”）。求下列二次超曲面的主方向：
+
+\BookHangingLabel{3}{a)}\(2x^2+y^2-3z^2+12xy+4xz+8yz+18=0\)；
+
+\BookHangingLabel{3}{b)}\(6x^2+5y^2+7z^2+4xy-4xz-8x-10y+14z-6=0\)。
+
+\OriginalAnchor{236}
+\textbf{3.} 关于实二次型 \(q(\mathbf{x})\) 极值的练习 3.3.8 还可以作进一步的几何解释。回顾一下，这里讨论的是 \(q(\mathbf{v})\) 在 \(\|\mathbf{v}\|=1\) 时的值，或者等价地，\(q(\mathbf{v})/\|\mathbf{v}\|^2\) 的值。假设 \(q\) 在单位球面上能取正值，验证
+\begin{equation*}
+\frac{1}{\max_{\|\mathbf{v}\|=1}q(\mathbf{v})}=\min_{q(\mathbf{v})=1}\|\mathbf{v}\|^2
+\end{equation*}
+若 \(q\) 正定，交换 \(\max\) 与 \(\min\) 后也有相应的等式。例如，设 \(n=2\)，且 \(q(\mathbf{v})=\alpha x^2+2\beta xy+\gamma y^2=1\) 是一个椭圆的方程。设 \(\lambda_i\)（\(i=1,2\)）是特征多项式 \(\lambda^2-(\alpha+\gamma)\lambda+(\alpha\gamma-\beta^2)=0\) 的根，\((x_i,y_i)\) 是相应的极值点，则 \(x_i^2+y_i^2=1/\lambda_i\)。因此，两个根的倒数分别给出从坐标原点到椭圆的最近距离和最远距离的平方。由此还可得出椭圆的主轴（主方向）彼此正交的条件，以及其面积公式 \(\pi/\sqrt{\alpha\gamma-\beta^2}\)（请说明理由！）。\footnote{译者注。 原书遗漏了倒数和约束 \(q(v)=1\)。若单位向量 \(u\) 满足 \(q(u)>0\)，沿该射线与等值面相交于 \(v=u/\sqrt{q(u)}\)，故 \(\|v\|^2=1/q(u)\)。}
+
+\textbf{4.} 参数 \(t\) 取哪些值时，二次超曲面
+\begin{equation*}
+x_1^2+x_2^2+x_3^2+2tx_1x_2+2tx_1x_3+2tx_2x_3-4t=0
+\end{equation*}
+是椭球面？
+
+\textbf{5.} 求下述二次超曲面
+\begin{equation*}
+x_1^2+5x_2^2+x_3^2+2x_1x_2+2x_2x_3+6x_1x_3-2x_1+6x_2+2x_3=0
+\end{equation*}
+与平面 \(2x_1-x_2+x_3=0\) 相交所得曲线的\Term{仿射类型}{affine type}。
+
+\textbf{6.} 两个双曲面在什么条件下具有同一个渐近锥？这里把渐近锥视为仿射空间中的点集。
+
+\textbf{7.} 莫斯科的舒霍夫塔（图 \ref{book:figure:17}，以 \BookOriginalScript{Владимир Шухов} 命名）形似哪一种二次超曲面？
+
+\section[\BookHeading{射影空间}{射影空间}]{射影空间}
+\BookSectionLabel{book:section:5:3}
+\Term{射影几何}{projective geometry}的发展，特别是十九世纪上半叶的发展，对整个数学产生了深远影响。这里只介绍射影几何的几个基本事实，详情可参阅教材 [2] 和专门文献。
+
+\refstepcounter{subsection}\label{book:subsection:5:3:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 射影平面的模型}{1 射影平面的模型}}
+\textbf{\thesubsection\quad 射影平面的模型}\quad 在域 \(\mathfrak{K}\) 上的仿射平面内，任意两个不同的点都在唯一一条直线上，任意两条不平行的直线都相交于唯一一点。
+
+回顾解析几何中\Term{射影平面}{projective plane} \(\mathbb{P}^2=\mathfrak{K}\mathbb{P}^2\) 的构造。它具有以下性质。
+
+\BookHangingLabel{0}{i)}任意两个不同的点都在唯一一条直线上。
+
+\BookHangingLabel{0}{ii)}任意两条不同的直线都相交于唯一一点。
+
+为构造 \(\mathbb{P}^2\)，任取三维向量空间 \(V\)，其基域为 \(\mathfrak{K}\)。定义 \(\mathbb{P}^2=\mathbb{P}(V)\)，其中点 \(p\in\mathbb{P}(V)\) 是 \(V\) 的一维向量子空间（直线），直线 \(L\subset\mathbb{P}(V)\) 是 \(V\) 的二维向量子空间。若点 \(p\) 在\Term{射影直线}{projective line} \(L\) 上（或与 \(L\) 关联），其含义是向量子空间 \(p\) 包含于 \(L\)。关联性质 i) 显然成立。给定两个不同的点 \(p\ne q\)，它们也是 \(V\) 中两条不同的直线，故其和为二维向量子空间 \(L\)。这就是 \(\mathbb{P}(V)\) 中唯一一条\CJKglue
+\OriginalAnchor{237}%
+包含 \(p\) 和 \(q\) 的直线。再者，两条不同的射影直线 \(L\) 和 \(M\) 是 \(V\) 中两个不同的二维向量子空间，所以它们的和 \(L+M\) 必为整个空间 \(V\)（仍在 \(V\) 中取和）。由第 \ref{book:chapter:1} 章第 \ref{book:section:1:2} 节的公式 \eqref{book:equation:1:2:7:1}，有
+\begin{equation*}
+\dim(L\cap M)=\dim L+\dim M-\dim(L+M)=2+2-3=1.
+\end{equation*}
+这表明 \(L\cap M\) 是一维向量子空间，即唯一的点 \(p\in\mathbb{P}(V)\)，射影直线 \(L\) 和 \(M\) 相交于该点。因此，关联性质 ii) 也成立。\footnote{译者注。 原书将前页的 \(p\) 与这里的 \(L\cap M\) 都称作仿射子空间。它们是 \(V\) 中的一维向量子空间。}
+
+上面给出了一种射影平面的实现方式，与仿射空间中所谓的\Term{空间线面束}{bundle}相近。下面的模型能更直观地表示射影平面。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{18}
+\end{minipage}\end{figure}
+
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{19}
+\end{minipage}\end{figure}
+
+
+设 \(\mathfrak{K}=\mathbb{R}\) 为实数域。在欧几里得空间 \(\mathbb{E}=\mathbb{R}^3\) 中取二维球面
+\begin{equation*}
+S^2\colon x^2+y^2+z^2=1.
+\end{equation*}
+过原点 \(\dot{o}\) 的任一直线在 \(\mathbb{R}^3\) 中都与单位球面相交于两个\Term{对径点}{antipodal points}，过 \(\dot{o}\) 的任一平面则与球面相交于一个\Term{大圆}{great circle}。
+
+在\Term{射影空间}{projective space} \(\mathbb{RP}^2\) 中，可以把一对对径点 \((t,t')\) 当作一个点（图 \ref{book:figure:18}），把 \(S^2\) 上的大圆当作一条直线。若点 \(p=(t,t')\) 对应的两个对径点都在直线 \(L\) 所对应的大圆上，就说该点在 \(L\) 上，也就是这个大圆经过 \(t\) 和 \(t'\)。显然，两个不同的大圆在 \(S^2\) 上恰好相交于一对对径点 \((t,t')\)。关联性质 i) 和 ii) 都成立。
+
+可以只考虑下半球面 \(S_-^2\)。它由点 \((x,y,z)\) 组成，这些点在 \(\mathbb{R}^3\) 中满足 \(x^2+y^2+z^2=1\) 和 \(z\leqslant0\)（图 \ref{book:figure:19}）。它的边界是赤道 \(S^1\subset S^2\)，由方程 \(x^2+y^2=1\) 和 \(z=0\) 给出。球面 \(S^2\) 上的一对对径点中，\allowbreak
+\OriginalAnchor{238}%
+至少有一个位于 \(S_-^2\) 上。只有当它们是赤道 \(S^1\) 上的一对对径点时，两点才都在该半球面上。于是，点 \(p\in\mathbb{RP}^2\) 可视为半球面 \(S_-^2\) 上的一点，其中赤道上的每一对对径点都视为同一点。直线 \(L\) 在 \(\mathbb{RP}^2\) 中由 \(S_-^2\) 与 \(S^2\) 上任一个大圆的交集给出。特别地，把赤道 \(S^1\) 上的每一对对径点视为同一点后，赤道本身就是 \(\mathbb{RP}^2\) 中的一条直线。
+
+取仿射平面 \(\Pi\)，使它与半球面 \(S_-^2\) 相切于其南极 \((0,0,-1)\)。从原点 \(\dot{o}\) 把半球面投影到 \(\Pi\) 上。也就是说，把点 \(t\in S_-^2\setminus S^1\) 映到点 \(t^*\in\Pi\)，后者位于连接 \(\dot{o}\) 和 \(t\) 的直线上。显然，投影
+\begin{equation*}
+\sigma\colon S_-^2\setminus S^1\to\Pi
+\end{equation*}
+是一个双射。除 \(L_0\) 外，每条射影直线都由赤道以外的一个大圆表示。去掉它在 \(L_0\) 上的点后，\(\sigma\) 将它映成 \(\Pi\) 上的一条直线。映射 \(\sigma^{-1}\) 把点映为点，并保持\Term{关联关系}{incidence relation}。\(\sigma^{-1}\) 的像包含 \(\mathbb{RP}^2\) 中除直线 \(L_0\) 上的点以外的所有点。这条直线由赤道 \(S^1\)（半球面 \(S_-^2\) 的边界）表示。因此，给仿射平面添加一条新射影直线 \(L_0\) 上的所有点，就得到射影平面。这条直线称为\Term{无穷远直线}{line at infinity}。仿射平面内任意一族平行直线经 \(\sigma^{-1}\) 映为 \(S_-^2\) 上的一族大圆弧，它们都经过赤道 \(S^1\) 的某条直径的两个端点。这就确定了赤道上的一对对径点 \((t,t')\)，按约定，它们构成 \(L_0\) 上的一个点。因此，给仿射平面添加无穷远直线，就相当于给在 \(\Pi\) 内不相交的每对平行直线添加一个交点。注意，无穷远直线 \(L_0\) 不属于仿射直线。\footnote{译者注。 原书将投影记号 \(\sigma\) 误作 \(\pi\)，并遗漏了例外情形 \(L_0\)。表示 \(L_0\) 的向量平面与坐标卡平面平行，两者不相交。}
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{20}
+\end{minipage}\end{figure}
+
+
+与射影平面的情形不同，射影直线 \(\mathbb{RP}^1\) 可用圆周（一维球面）上的点表示，其中对径点仍是不同的点。实际上，\(\mathbb{RP}^1\) 就是通常平面上过某个定点 \(\dot{o}\) 的\Term{直线束}{pencil of lines}（图 \ref{book:figure:20}）。取一条固定的圆周 \(S^1\) 经过 \(\dot{o}\)，则直线束中的每条非切线对应它与 \(S^1\) 的第二个交点。点 \(\dot{o}\) 对应于 \(S^1\) 在 \(\dot{o}\) 处的切线。因此，圆周是射影直线的一个模型。\footnote{译者注。 原书遗漏了「第二个」。直线束中的每条直线都已通过定点 \(o\)。切线在 \(o\) 处有二重交点，与 \(o\) 本身对应。}
+
+\OriginalAnchor{239}
+\refstepcounter{subsection}\label{book:subsection:5:3:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 任意维数的射影空间}{2 任意维数的射影空间}}
+\textbf{\thesubsection\quad 任意维数的射影空间}\quad 对射影直线和射影平面有了直观认识之后，不难引入任意域上的更高维射影空间。可以把它看成一个点集，连同一些指定的子集。这些子集称为\Term{射影子空间}{projective subspace}，并满足自然的公理或关联关系。公理化方法（又称\emph{综合}方法）有其优点，但叙述起来较为曲折，更适合在专门的课程中讲解。因此，我们将采用直接的方法，它实质上等价于考察仿射空间中的空间线面束。
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:3:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 射影空间 \(\mathbb{P}^n=\mathfrak{K}\mathbb{P}^n=\mathbb{P}(V)\) 的维数为 \(n\)，它定义在域 \(\mathfrak{K}\) 上，由 \((n+1)\) 维向量空间 \(V\) 中过原点的所有直线（也就是一维向量子空间）组成，该向量空间也定义在 \(\mathfrak{K}\) 上。空间 \(V\) 中的直线称为\emph{空间的点}，该空间记作 \(\mathfrak{K}\mathbb{P}^n\)。设 \(U\subset V\) 是一个 \((m+1)\) 维向量子空间，位于 \(V\) 中。子集 \(\mathbb{P}(U)\subset\mathbb{P}(V)\) 由空间 \(V\) 中所有包含于 \(U\) 的直线组成，称为 \(m\) 维射影子空间（也称平面或\textbf{射影线性簇}，projective linear variety），属于 \(\mathbb{P}^n\)。若 \(m=n-1\)，则称其为\Term{射影超平面}{projective hyperplane}。约定 \(\mathbb{P}(\{\mathbf{o}\})=\varnothing\) 为空集。
+
+也可以换一种方式表达同一定义。由向量空间 \(V\) 生成的射影空间（其基域为 \(\mathfrak{K}\)）是\Term{商集}{quotient set} \(\mathbb{P}(V)\)。取商的对象是补集 \(V^*\)，即 \(\{\mathbf{0}\}\) 在 \(V\) 中的补集。下式给出元素 \(\mathbf{x}\) 和 \(\mathbf{y}\) 在 \(V^*\) 中的等价关系。\footnote{译者注。 原书将定义 \(V^*\) 时应去掉的 \(\{\mathbf{0}\}\) 误作 \(\{\mathbf{x}\}\)。}
+\begin{equation*}
+\mathbf{x}\sim\mathbf{y}\Longleftrightarrow\exists\lambda\in\mathfrak{K}^*,\quad\mathbf{x}=\lambda\mathbf{y}.
+\end{equation*}
+等价类 \(\widetilde{\mathbf{x}}\) 由元素 \(\mathbf{x}\in V^*\)（即非零向量 \(\mathbf{x}\in V\)）确定，它就是射影空间 \(\mathbb{P}(V)\) 的一个点。因此，按定义有
+\begin{equation}\label{book:equation:5:3:1:1}
+\widetilde{\lambda\mathbf{x}}=\widetilde{\mathbf{x}}\qquad\forall\lambda\in\mathfrak{K}^*.
+\end{equation}
+映射 \(\Pi\colon\mathbf{x}\mapsto\widetilde{\mathbf{x}}\) 称为从 \(V^*\) 到商集 \(\mathbb{P}(V)\) 的\Term{典范映射}{canonical map}。应当强调，\(\mathbb{P}(V)\) 上没有定义线性运算。例如，不能采用 \(\widetilde{\mathbf{x}}\oplus\widetilde{\mathbf{y}}=\widetilde{\mathbf{x}+\mathbf{y}}\) 作为加法规则。二维向量子空间 \(U\subset V\) 确定一条射影直线 \(\mathbb{P}(U)\)，三维向量子空间则确定一个射影平面。若 \(U\subset W\)，即 \(U\) 是另一个子空间 \(W\subset V\) 的向量子空间，则 \(\mathbb{P}(U)\subset\mathbb{P}(W)\)，因为 \(V\) 中包含于 \(U\) 的每一条直线也包含于 \(W\)。若 \(\mathbb{P}(U)\subset\mathbb{P}(W)\)，则称射影子空间 \(\mathbb{P}(U)\) \emph{位于} \(\mathbb{P}(W)\) 上，或与之\emph{关联}。我们可以\CJKglue
+\OriginalAnchor{240}%
+定义
+\begin{equation*}
+\mathbb{P}(U)\cap\mathbb{P}(U')=\mathbb{P}(U\cap U').
+\end{equation*}
+对于每个集合 \(S\subset\mathbb{P}(V)\)，都存在一个包含它的最小射影子空间 \(\mathbb{P}(U)\)。若 \(S=\{\widetilde{\mathbf{x}}_1,\widetilde{\mathbf{x}}_2,\ldots\}\)，则 \(U=\langle\mathbf{x}_1,\mathbf{x}_2,\ldots\rangle_{\mathfrak{K}}\)。称 \(S\) 为 \(\mathbb{P}(U)\) 的\Term{生成集}{generating set}。包含 \(\mathbb{P}(U)\) 和 \(\mathbb{P}(U')\) 的最小射影子空间显然是 \(\mathbb{P}(U+U')\)。每个子空间 \(\mathbb{P}(W)\) 本身也可视为一个射影空间，以 \(\mathbb{P}(U)\) 为指定的子集，其中 \(U\subset W\)。
+
+\refstepcounter{subsection}\label{book:subsection:5:3:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 齐次坐标}{3 齐次坐标}}
+\textbf{\thesubsection\quad 齐次坐标}\quad 设 \((\mathbf{e}_0,\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是向量空间 \(V\) 的一组基。若
+\begin{equation*}
+\mathbf{x}=\xi_0\mathbf{e}_0+\xi_1\mathbf{e}_1+\ldots+\xi_n\mathbf{e}_n\in V^*,
+\end{equation*}
+则通常称 \(\xi_0,\xi_1,\ldots,\allowbreak \xi_n\) 为点 \(\widetilde{\mathbf{x}}\) 在基 \((\mathbf{e}_i)\)（取自空间 \(V\)）下的\Term{齐次坐标}{homogeneous coordinates}。设 \((\xi_i)\) 是一个含 \(n+1\) 个数的数组。如果这些数都属于域 \(\mathfrak{K}\)，并且不全为零，它们就是 \(\mathbb{P}(V)\) 中某个点相对于 \((\mathbf{e}_i)\) 的齐次坐标（或\emph{射影坐标}）。两组这样的数组 \((\xi_i)\) 和 \((\mu_i)\) 是 \(\mathbb{P}(V)\) 中同一点在同一组基 \((\mathbf{e}_i)\) 下的齐次坐标，当且仅当 \(\mu_i=\lambda\xi_i\)（\(i=0,1,\ldots,\allowbreak n\)），其中 \(\lambda\ne0\) 取自 \(\mathfrak{K}\)。我们用下式表示这一事实。
+\begin{equation*}
+\widetilde{\mathbf{x}}=(\xi_0:\xi_1:\ldots:\xi_n),
+\end{equation*}
+这表示点 \(\widetilde{\mathbf{x}}\in\mathbb{P}(V)\) 与该点在给定基下互成比例的齐次坐标数组构成的类一一对应。
+
+设 \((\mathbf{e}_0',\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_n')\) 是空间 \(V\) 的另一组基，且
+\begin{equation*}
+\mathbf{e}_j'=\sum_{i=0}^n a_{ij}\mathbf{e}_i,\qquad 0\leqslant j\leqslant n,
+\end{equation*}
+则 \((\xi_0',\xi_1',\ldots,\allowbreak \xi_n')\) 是点 \(\widetilde{\mathbf{x}}\) 相对于基 \((\mathbf{e}_i')\) 的齐次坐标，当且仅当存在 \(\lambda\in\mathfrak{K}^*\)，使得
+\begin{equation}\label{book:equation:5:3:2:1}
+\lambda\xi_i=\sum_{j=0}^n a_{ij}\xi_j',\qquad 0\leqslant i\leqslant n.
+\end{equation}
+事实上，\footnote{译者注。 原书将式 \eqref{book:equation:5:3:2:1} 的求和指标 \(j\) 误作 \(i\)。}
+\begin{equation*}
+(\xi_0:\xi_1:\ldots:\xi_n)=\widetilde{\mathbf{x}}=(\xi_0':\xi_1':\ldots:\xi_n'),
+\end{equation*}
+只须回顾第 \ref{book:chapter:1} 章中由新坐标到旧坐标的换算规则即可。
+
+还要指出，由定理 \ref{book:statement:1:3:theorem:4}（第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节）可知，任意子空间 \(\mathbb{P}(U)\subset\mathbb{P}(V)\) 在给定基 \((\mathbf{e}_i)\) 下都由\CJKglue
+\OriginalAnchor{241}%
+一个齐次线性方程组给出
+\begin{equation}\label{book:equation:5:3:3:1}
+\begin{gathered}
+a_{10}\xi_0+a_{11}\xi_1+\ldots+a_{1n}\xi_n=0,\\
+\ldots\ldots\ldots\ldots\ldots\ldots\ldots\\
+a_{r0}\xi_0+a_{r1}\xi_1+\ldots+a_{rn}\xi_n=0.
+\end{gathered}
+\end{equation}
+\refstepcounter{subsection}\label{book:subsection:5:3:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 仿射坐标卡}{4 仿射坐标卡}}
+\textbf{\thesubsection\quad 仿射坐标卡}\quad 在向量空间 \(V\) 中，给定基 \((\mathbf{e}_i)\)，取向量子空间
+\begin{equation*}
+V_0=\langle\mathbf{e}_1,\mathbf{e}_2,\ldots,\mathbf{e}_n\rangle,
+\end{equation*}
+并在仿射空间 \((\mathbb{E}=V,V)\) 中取超平面
+\begin{equation*}
+\mathbb{E}_0=\mathbf{e}_0+V_0=\{\mathbf{e}_0+\mathbf{x}\mid\mathbf{x}\in V_0\}.
+\end{equation*}
+我们已经知道，要使二元组 \((\mathbb{E}_0,V_0)\) 成为仿射空间，只须对 \(\dot{a}:=\mathbf{a}=\mathbf{e}_0+\mathbf{a}'\) 和 \(\dot{b}=\mathbf{e}_0+\mathbf{b}'\) 规定
+\begin{equation*}
+\overrightarrow{ab}=\mathbf{b}'-\mathbf{a}'.
+\end{equation*}
+直线 \(\langle\mathbf{x}\rangle\subset V\) 若不包含在 \(V_0\) 中，就恰好与 \(\mathbb{E}_0\) 相交于一点。事实上，
+\begin{equation*}
+\mathbf{x}\notin V_0\Longrightarrow\mathbf{x}=\xi_0\mathbf{e}_0+\ldots+\xi_n\mathbf{e}_n,\qquad \xi_0\ne0.
+\end{equation*}
+因此，\(\lambda\mathbf{x}=\lambda\xi_0\mathbf{e}_0+\ldots+\lambda\xi_n\mathbf{e}_n=\mathbf{e}_0+\mathbf{y}\) 且 \(\mathbf{y}\in V_0\) 当且仅当 \(\lambda\xi_0=1\)。
+
+给直线 \(\langle\mathbf{x}\rangle\) 指派交点 \(\langle\mathbf{x}\rangle\cap\mathbb{E}_0\)，就得到一个双射
+\begin{equation*}
+\Phi\colon\langle\mathbf{x}\rangle\mapsto\langle\mathbf{x}\rangle\cap\mathbb{E}_0
+\end{equation*}
+它把直线 \(\langle\mathbf{x}\rangle\not\subseteq V_0\) 与仿射空间 \(\mathbb{E}_0\) 中的点一一对应起来。换句话说，\(\Phi\) 诱导出双射
+\begin{equation}\label{book:equation:5:3:4:1}
+\Phi_0\colon\mathbb{P}(V)\setminus\mathbb{P}(V_0)\longrightarrow\mathbb{E}_0.
+\end{equation}
+\(\mathbb{P}(V)\setminus\mathbb{P}(V_0)\) 指的是从射影空间 \(\mathbb{P}(V)\) 中去掉超平面 \(\mathbb{P}(V_0)\) 后得到的集合。
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:3:definition:2}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 将仿射空间 \(\mathbb{E}_0\) 连同映射 \(\Phi_0\)（有时也直接取 \(\mathbb{P}(V)\setminus\mathbb{P}(V_0)\) 并将它与 \(\mathbb{E}_0\) 等同），称为射影空间 \(\mathbb{P}(V)\) 的\Term{仿射坐标卡}{affine chart}。此时，\(\mathbb{P}(V_0)\) 称为相对于坐标卡 \(\mathbb{E}_0\) 的\Term{无穷远超平面}{hyperplane at infinity}。包含在 \(\mathbb{P}(V_0)\) 中的点和平面也分别视为\Term{无穷远点}{point at infinity}和无穷远平面。
+
+现在用坐标来表述同一构造。按其含义，\(\mathbb{P}(V)\setminus\mathbb{P}(V_0)\) 由点 \(\widetilde{\mathbf{x}}=(\xi_0:\xi_1:\ldots:\xi_n)\) 中满足 \(\xi_0\ne0\) 的那些点组成。在 \(\mathbb{E}_0\) 中选取仿射坐标系 \(\{\dot{e}_0;\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\)，其中 \(\dot{e}_0=\mathbf{e}_0\) 是 \(\mathbb{E}_0\) 中的一个点，\(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\) 是空间 \(V_0\) 的基向量，该空间与 \(\mathbb{E}_0\) 关联。要求点 \(\widetilde{\mathbf{x}}\) 的\Term{仿射坐标}{affine coordinates}，就要找出直线 \(\langle\mathbf{x}\rangle=\langle\xi_0\mathbf{e}_0+\xi_1\mathbf{e}_1+\ldots+\xi_n\mathbf{e}_n\rangle\) 与 \(\mathbb{E}_0\) 的交点。我们已经看到，该点可以写成\CJKglue
+\OriginalAnchor{242}%
+如下形式
+\begin{equation*}
+\mathbf{e}_0+\frac{\xi_1}{\xi_0}\mathbf{e}_1+\ldots+\frac{\xi_n}{\xi_0}\mathbf{e}_n.
+\end{equation*}
+因此，在坐标系 \(\{\dot{e}_0;\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\)（属于坐标卡 \(\mathbb{E}_0\)）中，点 \(\widetilde{\mathbf{x}}\) 的仿射坐标为 \(\xi_1/\xi_0,\ldots,\allowbreak \xi_n/\xi_0\)。
+
+这样，给点 \(\widetilde{\mathbf{x}}\in\mathbb{P}(V)\setminus\mathbb{P}(V_0)\) 赋予点 \(\Phi_0(\widetilde{\mathbf{x}})\in\mathbb{E}_0\) 的坐标，就在 \(\mathbb{P}(V)\) 中得到了一个仿射坐标系（这里使用的是\textbf{非齐次坐标}，inhomogeneous coordinates）。这个坐标系只在集合 \(\mathbb{P}(V)\setminus\mathbb{P}(V_0)\) 上有定义。该集合中的点与它们在固定基下的非齐次坐标一一对应。
+
+设 \(U\) 是 \(V\) 中维数为 \(m+1\) 的向量子空间。那么，\(m\) 维射影平面 \(\mathbb{P}(U)\) 要么位于坐标卡 \(\mathbb{E}_0\) 的无穷远处（当 \(U\subset V_0\) 时），要么它的像
+\begin{equation*}
+\Phi_0\bigl(\mathbb{P}(U)\bigr)=U\cap\mathbb{E}_0=\mathbf{u}_0+U_0,\qquad \mathbf{u}_0\in U\cap\mathbb{E}_0,\quad U_0=U\cap V_0
+\end{equation*}
+是一个 \(m\) 维仿射平面，位于坐标卡 \(\mathbb{E}_0\) 中。反过来，任意 \(m\) 维仿射平面 \(\mathbf{u}_0+U_0\subset\mathbb{E}_0\) 都对应着一个 \(m\) 维射影平面 \(\mathbb{P}(U)\)，其中 \(U=\langle\{\mathbf{u}_0\}\cup U_0\rangle\)。这个论证表明，\(\Phi_0\) 既给出 \(\mathbb{P}(V)\setminus\mathbb{P}(V_0)\) 与 \(\mathbb{E}_0\) 的点之间的双射，又给出相同维数的平面之间的对应。从这个意义上说，\(\mathbb{P}(V)\) 是在 \(\mathbb{E}_0\) 上添入无穷远超平面得到的。\footnote{译者注。 原书将仿射平面内所取的点 \(\mathbf u_0\) 误作坐标卡的固定原点 \(\mathbf e_0\)。坐标卡内的仿射平面未必经过这个原点。}
+
+把 \(\mathbf{e}_0\) 换成向量 \(\mathbf{e}_i\)，把 \(V_0\) 换成超平面
+\begin{equation*}
+V_i=\langle\mathbf{e}_0,\ldots,\mathbf{e}_{i-1},\mathbf{e}_{i+1},\ldots,\mathbf{e}_n\rangle,
+\end{equation*}
+就得到另一个仿射坐标卡 \((\mathbb{E}_i,\Phi_i)\)。它由点 \((\xi_0:\xi_1:\ldots:\xi_n)\) 中满足 \(\xi_i\ne0\) 的那些点组成。在 \(\mathbb{E}_i\) 的坐标系 \(\{\dot{e}_i;\mathbf{e}_0,\ldots,\allowbreak \mathbf{e}_{i-1},\mathbf{e}_{i+1},\ldots,\allowbreak \mathbf{e}_n\}\) 中，点 \((\xi_0:\xi_1:\ldots:\xi_n)\) 的仿射坐标为
+\begin{equation*}
+\left(\frac{\xi_0}{\xi_i},\ldots,\frac{\xi_{i-1}}{\xi_i},\frac{\xi_{i+1}}{\xi_i},\ldots,\frac{\xi_n}{\xi_i}\right).
+\end{equation*}
+依次取 \(\mathbf{e}_0,\mathbf{e}_1,\ldots\) 作为起始向量，得到 \(n+1\) 个坐标卡
+\begin{equation*}
+(\mathbb{E}_i,\Phi_i),\qquad i=0,1,\ldots,n.
+\end{equation*}
+它们的并集与 \(\mathbb{P}(V)\) “重合”。事实上，对于任意一点 \(\widetilde{\mathbf{x}}=(\xi_0,\xi_1,\ldots,\allowbreak \xi_n)\in\mathbb{P}(V)\)，至少有一个坐标 \(\xi_i\) 非零，因而 \(\Phi_i(\widetilde{\mathbf{x}})\in\mathbb{E}_i\)。按照我们把 \(\mathbb{P}(V)\setminus\mathbb{P}(V_i)\) 与 \(\mathbb{E}_i\) 等同起来的约定，可得
+\begin{equation*}
+\mathbb{P}^n=\mathbb{P}(V)=\bigcup_{i=0}^n\mathbb{E}_i.
+\end{equation*}
+容易看出，要覆盖 \(\mathbb{P}^n\)，至少需要这么多个坐标卡。\BookMarginHint{33}
+
+\OriginalAnchor{243}
+\refstepcounter{subsection}\label{book:subsection:5:3:5}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 代数簇的概念}{5 代数簇的概念}}
+\textbf{\thesubsection\quad 代数簇的概念}\quad 我们说多项式
+\begin{equation*}
+f(t_0,t_1,\ldots,t_n)\in\mathfrak{K}[t_0,t_1,\ldots,t_n]
+\end{equation*}
+在点 \(\widetilde{\mathbf{x}}=(\xi_0,\xi_1,\ldots,\allowbreak \xi_n)\in\mathbb{P}(V)\) 处为零，如果它在该点的每个代表向量上都为零，即 \(f(\lambda\xi_0,\lambda\xi_1,\ldots,\allowbreak \lambda\xi_n)=0\) 对所有 \(\lambda\ne0\)、\(\lambda\in\mathfrak{K}\) 成立。令
+\begin{equation*}
+f=f_0+f_1+\ldots+f_m,
+\end{equation*}
+其中 \(f_i\) 是将次数为 \(i\) 且出自 \(f\) 的全部单项式相加所得。由条件
+\begin{equation*}
+\begin{aligned}
+0=f(\lambda\xi_0,\ldots,\lambda\xi_n)&=\\
+&=f_0(\xi_0,\ldots,\xi_n)+\lambda f_1(\xi_0,\ldots,\xi_n)+\ldots+\lambda^m f_m(\xi_0,\ldots,\xi_n)
+\end{aligned}
+\end{equation*}
+可知，若 \(\mathfrak{K}\) 是无限域，那么等式 \(f_i(\xi_0,\ldots,\allowbreak \xi_n)=0\) 对 \(i=0,1,\ldots,\allowbreak m\) 成立。因此，如果 \(f\) 在某个点 \(\widetilde{\mathbf{x}}\in\mathbb{P}(V)\) 处为零，那么它的所有齐次分量也都在同一点处为零。由此自然得到下面的定义。\footnote{译者注。 原书在前一个展开式中将零次齐次部分 \(f_0\) 误作 \(f\)。}
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:3:definition:3}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 子集 \(S\subset\mathbb{P}^n\) 由点 \((\alpha_0:\alpha_1:\ldots:\alpha_n)\) 中满足下列代数方程组的那些点组成
+\begin{equation*}
+\begin{gathered}
+g_1(\alpha_0,\ldots,\alpha_n)=0,\\
+\ldots\ldots\ldots\ldots\\
+g_k(\alpha_0,\ldots,\alpha_n)=0,
+\end{gathered}
+\end{equation*}
+其中 \(g_1,\ldots,\allowbreak g_k\) 是\Term{齐次多项式}{homogeneous polynomial}。这样的子集称为\emph{（射影）代数簇}。
+
+更确切地说，这里应当称为 \(\mathbb{P}^n\) 中的\Term{闭代数集}{closed algebraic set}，因为用\Term{齐次素理想}{homogeneous prime ideal}与\Term{扎里斯基拓扑}{Zariski topology}的语言来定义簇更为合适。这里略去细节。代数簇，尤其是在 \(\mathfrak{K}=\mathbb{C}\) 时的复代数簇，是\Term{代数几何}{algebraic geometry}这门独立的数学分支的研究对象。
+
+为简单起见，只考虑一个方程的情形
+\begin{equation*}
+g(\alpha_0,\alpha_1,\ldots,\alpha_n)=0.
+\end{equation*}
+来求交集 \(S_0=S\cap\mathbb{E}_0\) 的方程。若 \(\dot{x}\in\mathbb{E}_0\)，\(\widetilde{\mathbf{x}}=(\alpha_0:\alpha_1:\ldots:\alpha_n)\)，则 \(\alpha_0\ne0\)。因此，条件 \(g(\alpha_0,\ldots,\allowbreak \alpha_n)=0\) 等价于
+\begin{equation*}
+g\left(1,\frac{\alpha_1}{\alpha_0},\ldots,\frac{\alpha_n}{\alpha_0}\right)=0.
+\end{equation*}
+因为 \(\alpha_1/\alpha_0,\ldots,\allowbreak \alpha_n/\alpha_0\) 就是点 \(\dot{x}\) 的仿射坐标，所以这正是“\emph{仿射}”簇 \(S_0\) 的方程，也就是簇 \(S\) 在 \(\mathbb{E}_0\) 中的方程。类似地，除以 \(\alpha_i\) 就可求出 \(S\) 在 \(\mathbb{E}_i\) 中的方程。
+
+\OriginalAnchor{244}
+反过来，设 \(\mathbb{E}_0\) 中各点的坐标记为 \(x_1,\ldots,\allowbreak x_n\)，集合 \(S_0\) 由方程
+\begin{equation*}
+f(x_1,\ldots,x_n)=0,
+\end{equation*}
+给出，其中 \(f\) 是任意一个次数为 \(m\) 的多项式，可以是非齐次的。那么
+\begin{equation*}
+g(\alpha_0,\alpha_1,\ldots,\alpha_n)=(\alpha_0)^m f\left(\frac{\alpha_1}{\alpha_0},\ldots,\frac{\alpha_n}{\alpha_0}\right)
+\end{equation*}
+是齐次多项式。事实上，单项式
+\begin{equation*}
+(x_1)^{k_1}\ldots(x_n)^{k_n},\qquad k_1+\ldots+k_n\leqslant m,
+\end{equation*}
+在 \(f\) 中出现时，会产生单项式 \((\alpha_0)^{m-k_1-\ldots-k_n}(\alpha_1)^{k_1}\ldots(\alpha_n)^{k_n}\)，它的次数为 \(m\)，并且属于 \(g\)。此外，
+\begin{equation*}
+g(1,x_1,\ldots,x_n)=f(x_1,\ldots,x_n).
+\end{equation*}
+所以，若 \(S\) 由方程 \(g=0\) 在 \(\mathbb{P}^n\) 中定义，则 \(S\cap\mathbb{E}_0=S_0\)。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:5:3:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}}（圆锥曲线）。以下设 \(\mathfrak{K}=\mathbb{R}\)。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+圆 \(S\) 在坐标卡 \(\mathbb{E}_0\) 中的方程是 \(x_1^2+x_2^2=1\)，在射影齐次坐标下由方程 \(\alpha_1^2+\alpha_2^2=\alpha_0^2\) 给出。要求交集 \(S\cap\mathbb{P}(V_0)\)，即它与直线 \(\mathbb{P}(V_0)\)（相对于坐标卡 \(\mathbb{E}_0\) 的无穷远直线）的交集，只须令 \(\alpha_0=0\)（这是 \(V_0\) 和 \(\mathbb{P}(V_0)\) 的方程）。由 \(\alpha_1^2+\alpha_2^2=0\) 可得 \(\alpha_1=\alpha_2=0\)。三个坐标都为零（\(\alpha_0=\alpha_1=\alpha_2=0\)）的点并不存在，故 \(S\cap\mathbb{P}(V_0)=\varnothing\)。
+
+\item 
+双曲线 \(S\) 的方程 \(x_1^2-x_2^2=1\) 在坐标卡 \(\mathbb{E}_0\) 中成立，改用齐次坐标，其方程为 \(\alpha_1^2-\alpha_2^2=\alpha_0^2\)。要找它与无穷远直线 \(\mathbb{P}(V_0)\) 的交点，只须令 \(\alpha_0=0\)，从而得到 \(\alpha_2=\pm\alpha_1\)。这里 \(\alpha_1\ne0\)，否则三个坐标都会为零。除以 \(\alpha_1\) 后，交集 \(S\cap\mathbb{P}(V_0)\) 中的两个点可写成 \((0:1:1)\) 和 \((0:1:-1)\)。另一方面，在坐标卡 \(\mathbb{E}_1\) 中有 \(\alpha_1\ne0\)，所以双曲线在坐标卡 \(\mathbb{E}_1\) 中的方程变为 \(x_0^2+x_2^2=1\)（\(x_0=\alpha_0/\alpha_1\)，\(x_2=\alpha_2/\alpha_1\)）。也就是说，\(S\cap\mathbb{E}_1\) 是一个圆，且 \(S\cap\mathbb{P}(V_1)=\varnothing\)。
+
+\item 
+\Term{抛物线}{parabola} \(x_1=x_2^2\)（这是它在 \(\mathbb{E}_0\) 中的方程）在 \(x_1=\alpha_1/\alpha_0\)、\(x_2=\alpha_2/\alpha_0\) 的代换下，由方程 \(\alpha_0\alpha_1=\alpha_2^2\) 给出。它与 \(\mathbb{P}(V_0)\)（\(\alpha_0=0\)）的交集只含一个\Term{二重点}{double point} \((0:1:0)\)。换用由 \(\alpha_0=\beta_0-\beta_1\)、\(\alpha_1=\beta_0+\beta_1\)、\(\alpha_2=\beta_2\) 给出的另一套坐标系后，得到方程 \(\beta_1^2+\beta_2^2=\beta_0^2\)，它在新的坐标卡 \(\mathbb{E}_0'\) 中表示一个圆。因此，圆（或椭圆）、双曲线和抛物线是射影平面上的同一条曲线，只是分别放在不同的仿射坐标卡里考察。这个解析几何中的已知结果，在这里用来说明所讨论的概念。
+
+\end{enumerate}
+\refstepcounter{subsection}\label{book:subsection:5:3:6}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 射影群}{6 射影群}}
+\textbf{\thesubsection\quad 射影群}\quad 设 \(\mathbb{P}(V)\) 是由向量空间 \(V\) 在域 \(\mathfrak{K}\) 上生成的射影空间，于是点 \(\widetilde{\mathbf{x}}\in\mathbb{P}(V)\) 就是向量直线 \(\langle\mathbf{x}\rangle\subset V\)。设 \(\mathcal{A}\colon V\to V\) 是 \(V\) 上的非奇异算子。它把直线映成直线，不会把直线映成 \(\mathbf{0}\)。因此可以作如下定义。
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:3:definition:4}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 每个非奇异算子 \(\mathcal{A}\) 在 \(V\) 上都诱导一个变换 \(\widetilde{\mathcal{A}}\colon\mathbb{P}(V)\to\mathbb{P}(V)\)，称为\Term{射影变换}{projective transformation}：
+\begin{equation}\label{book:equation:5:3:5:1}
+\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{x}}=\widetilde{\mathcal{A}\mathbf{x}}.
+\end{equation}
+\OriginalAnchor{245}
+等式 \eqref{book:equation:5:3:5:1} 与我们对点 \(\widetilde{\mathbf{x}}\) 的定义完全相符，因为
+\begin{equation}\label{book:equation:5:3:6:1}
+\widetilde{\mathcal{A}}\cdot\widetilde{\lambda\mathbf{x}}=\widetilde{\lambda\cdot\mathcal{A}\mathbf{x}}=\widetilde{\mathcal{A}\mathbf{x}}=\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{x}}.
+\end{equation}
+由 \eqref{book:equation:5:3:6:1} 还可得 \(\widetilde{\lambda\mathcal{A}}=\widetilde{\mathcal{A}}\)。事实上，有如下定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{等式 \(\widetilde{\mathcal{B}}=\widetilde{\mathcal{A}}\) 成立当且仅当 \(\mathcal{B}=\lambda\mathcal{A}\)。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 只需证明 \(\widetilde{\mathcal{B}}=\widetilde{\mathcal{A}}\Longrightarrow\mathcal{B}=\lambda\mathcal{A}\)。因为 \(\widetilde{\mathcal{B}\mathbf{x}}=\widetilde{\mathcal{B}}\widetilde{\mathbf{x}}=\widetilde{\mathcal{A}}\widetilde{\mathbf{x}}=\widetilde{\mathcal{A}\mathbf{x}}\)，所以 \(\mathcal{B}\mathbf{x}=\lambda_{\mathbf{x}}\cdot\mathcal{A}\mathbf{x}\) 对任意向量 \(\mathbf{x}\ne\mathbf{0}\)（取自 \(V\)）成立，其中标量 \(\lambda_{\mathbf{x}}\ne0\) 依赖于 \(\mathbf{x}\)。若 \(\mathbf{y}=\alpha\mathbf{x}\)，则
+\begin{equation*}
+\lambda_{\mathbf{y}}\cdot\mathcal{A}\mathbf{y}=\mathcal{B}\mathbf{y}=\alpha\mathcal{B}\mathbf{x}=\alpha\lambda_{\mathbf{x}}\mathcal{A}\mathbf{x}=\lambda_{\mathbf{x}}\mathcal{A}\mathbf{y},
+\end{equation*}
+从而 \(\lambda_{\mathbf{y}}=\lambda_{\mathbf{x}}\)。若 \(\mathbf{x}\) 和 \(\mathbf{y}\) 是线性无关的向量，则向量 \(\mathcal{A}\mathbf{x}\)、\(\mathcal{A}\mathbf{y}\) 也线性无关。由关系式
+\begin{equation*}
+\begin{aligned}
+\lambda_{\mathbf{x}}\cdot\mathcal{A}\mathbf{x}+\lambda_{\mathbf{y}}\cdot\mathcal{A}\mathbf{y}&=\mathcal{B}\mathbf{x}+\mathcal{B}\mathbf{y}=\\
+&=\mathcal{B}(\mathbf{x}+\mathbf{y})=\lambda_{\mathbf{x}+\mathbf{y}}\cdot\mathcal{A}(\mathbf{x}+\mathbf{y})=\\
+&=\lambda_{\mathbf{x}+\mathbf{y}}\mathcal{A}\mathbf{x}+\lambda_{\mathbf{x}+\mathbf{y}}\mathcal{A}\mathbf{y}
+\end{aligned}
+\end{equation*}
+可得 \(\lambda_{\mathbf{x}}=\lambda_{\mathbf{x}+\mathbf{y}}=\lambda_{\mathbf{y}}\)。这说明 \(\lambda_{\mathbf{x}}=\lambda\) 是一个与 \(\mathbf{x}\) 无关的标量，因而 \(\mathcal{B}=\lambda\cdot\mathcal{A}\)。 \BookProofEnd{}
+
+为了把射影变换 \(\widetilde{\mathcal{A}}\) 写成坐标形式，选取基 \((\mathbf{e}_0,\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 来表示空间 \(V\) 中的向量，并用 \(A=(a_{ij})\) 表示线性算子 \(\mathcal{A}\) 在该基下的矩阵：
+\begin{equation*}
+\mathcal{A}\mathbf{e}_j=\sum_{i=0}^n a_{ij}\mathbf{e}_i.
+\end{equation*}
+若 \(\widetilde{\mathbf{x}}=(\alpha_0:\alpha_1:\ldots:\alpha_n)\) 且 \(\widetilde{\mathcal{A}}\widetilde{\mathbf{x}}=(\beta_0:\beta_1:\ldots:\beta_n)\)，则
+\begin{equation}\label{book:equation:5:3:7:1}
+\beta_i=\lambda\sum_{j=0}^n a_{ij}\alpha_j,\qquad i=0,1,\ldots,n,
+\end{equation}
+其中 \(\lambda\ne0\) 是某个标量。这可以从等式
+\begin{equation*}
+\lambda^{-1}\sum_{i=0}^n\beta_i\mathbf{e}_i=\mathcal{A}\mathbf{x}=\sum_{j=0}^n\alpha_j\mathcal{A}\mathbf{e}_j=\sum_{j=0}^n\sum_{i=0}^n\alpha_j a_{ij}\mathbf{e}_i
+\end{equation*}
+直接看出，也与线性算子作用下向量的坐标变换规律一致（见第 \ref{book:chapter:2} 章）。\footnote{译者注。 原书在前一式的双重求和中遗漏了系数 \(\alpha_j\)。}
+
+现在设 \(\mathbb{E}_0\) 是 \(\mathbb{P}(V)\) 中的一个仿射坐标卡。它由点 \(\widetilde{\mathbf{x}}=(\alpha_0:\alpha_1:\ldots:\alpha_n)\) 中满足 \(\alpha_0\ne0\) 的那些点组成。若 \eqref{book:equation:5:3:7:1} 中 \(\beta_0\ne0\)，则 \(\widetilde{\mathcal{A}}\widetilde{\mathbf{x}}\in\mathbb{E}_0\)。点 \(\widetilde{\mathbf{x}}\) 的仿射坐标是 \(x_j=\alpha_j/\alpha_0\)，\(1\leqslant j\leqslant n\)。点 \(\widetilde{\mathcal{A}}\widetilde{\mathbf{x}}\) 的仿射坐标是 \(y_j=\beta_j/\beta_0\)，\(1\leqslant j\leqslant n\)。\allowbreak
+\OriginalAnchor{246}%
+把编号为 \(i=1,2,\ldots,\allowbreak n\) 的等式 \eqref{book:equation:5:3:7:1} 分别除以 \(\beta_0\)，再把各式右端的分子和分母都除以 \(\alpha_0\)，便得到射影变换 \(\widetilde{\mathcal{A}}\) 在仿射坐标卡 \(\mathbb{E}_0\) 的仿射坐标下的表达式：
+\begin{equation}\label{book:equation:5:3:8:1}
+y_i=\frac{a_{i1}x_1+\ldots+a_{in}x_n+a_{i0}}{a_{01}x_1+\ldots+a_{0n}x_n+a_{00}},\qquad 1\leqslant i\leqslant n.
+\end{equation}
+这些公式有一个共同的分母。不定因子 \(\lambda\) 消去了。
+
+\BookStatementStart\BookStatementLabel{book:statement:5:3:remark:unnumbered}{注}\textbf{\BookStatementHead{neutral}{注}。}当然要注意，射影变换 \(\widetilde{\mathcal{A}}\) 完全可能把 \(\mathbb{E}_0\) 中的一点（确切地说，是集合 \(\Phi_0^{-1}(\mathbb{E}_0)\) 中的一点）映到该仿射坐标卡之外，即映到一个无穷远点（也就是 \(\mathbb{P}(V_0)\) 中的一点）。此时公式 \eqref{book:equation:5:3:8:1} 失去意义。若 \(a_{0j}=0\)（\(1\leqslant j\leqslant n\)）且 \(a_{00}=1\)，则一定不会发生这种情况。这时便得到仿射坐标卡 \(\mathbb{E}_0\) 的仿射变换的熟知公式。因此，仿射变换是射影变换的特例。
+
+任取向量 \(\mathbf{y}\ne\mathbf{0}\)（属于 \(V\)）。由于 \(\mathcal{A}\) 是非奇异算子，存在向量 \(\mathbf{x}\) 使得 \(\mathcal{A}\mathbf{x}=\mathbf{y}\)。因此，任一点 \(\widetilde{\mathbf{y}}\in\mathbb{P}(V)\) 都是某点 \(\widetilde{\mathbf{x}}\) 在射影变换 \(\widetilde{\mathcal{A}}\) 下的像，即 \(\widetilde{\mathbf{y}}=\widetilde{\mathcal{A}\mathbf{x}}=\widetilde{\mathcal{A}}\widetilde{\mathbf{x}}\)。类似地，任意两个不同的点 \(\widetilde{\mathbf{x}}\)、\(\widetilde{\mathbf{z}}\) 所对应的像也不同，因为 \(\widetilde{\mathcal{A}}\widetilde{\mathbf{x}}=\widetilde{\mathcal{A}}\widetilde{\mathbf{z}}\Longrightarrow\widetilde{\mathcal{A}\mathbf{x}}=\widetilde{\mathcal{A}\mathbf{z}}\Longrightarrow\mathcal{A}\mathbf{z}=\lambda\mathcal{A}\mathbf{x}\Longrightarrow\mathcal{A}(\mathbf{z}-\lambda\mathbf{x})=\mathbf{0}\Longrightarrow\mathbf{z}=\lambda\mathbf{x}\Longrightarrow\widetilde{\mathbf{z}}=\widetilde{\mathbf{x}}\)。
+
+因此，每个射影变换都是双射。
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:3:definition:5}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}在所有双射 \(\mathbb{P}(V)\to\mathbb{P}(V)\) 构成的群中，射影变换组成一个子群，记为 \(PGL(V)\)，称为\Term{射影群}{projective group}。
+
+采用记号 \(PGL(V)\)，是因为这个群是一般线性群 \(GL(V)=GL_{n+1}(\mathfrak{K})\) 在某个同态下的像。事实上，映射 \(\pi\colon\mathcal{A}\mapsto\widetilde{\mathcal{A}}\) 满足同态条件 \(\pi(\mathcal{AB})=\pi(\mathcal{A})\pi(\mathcal{B})\)，因为
+\begin{equation*}
+\widetilde{\mathcal{AB}}\widetilde{\mathbf{x}}=\widetilde{\mathcal{AB}\mathbf{x}}=\widetilde{\mathcal{A}}\widetilde{\mathcal{B}\mathbf{x}}=\widetilde{\mathcal{A}}(\widetilde{\mathcal{B}}\widetilde{\mathbf{x}})=(\widetilde{\mathcal{A}}\widetilde{\mathcal{B}})\widetilde{\mathbf{x}}.
+\end{equation*}
+由定理 \ref{book:statement:5:3:theorem:1} 可知，核 \(\operatorname{Ker}\pi\) 由缩放算子 \(\lambda\mathcal{E}\) 组成：\(\widetilde{\mathcal{A}}=\widetilde{\mathcal{E}}\Longrightarrow\mathcal{A}=\lambda\mathcal{E}\)。映射 \(\Psi\colon\lambda\mapsto\lambda\mathcal{E}\) 显然是群 \(\mathfrak{K}^*\) 和 \(\operatorname{Ker}\pi=\{\lambda\mathcal{E}\mid\lambda\in\mathfrak{K}^*\}\) 之间的同构。综合以上各点，得到\footnote{译者注。 前式中，原书将复合射影变换的作用对象 \(\widetilde{\mathbf{x}}\) 误作向量 \(\mathbf{x}\)。}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{空间 \(\mathbb{P}(V)\) 的所有射影变换组成射影群 \(PGL(V)\)，它是一般线性群 \(GL(V)\) 在某个同态下的像。同态 \(\pi\) 的核与 \(\mathfrak{K}^*\)（域 \(\mathfrak{K}\) 的乘法群）同构，并且有如下“短正合列”}
+\begin{equation}\label{book:equation:5:3:9:1}
+1\to\mathfrak{K}^*\xrightarrow{\Psi}GL(V)\xrightarrow{\pi}PGL(V)\to1.
+\end{equation}
+\OriginalAnchor{247}
+这里其实可以省去正合列 \eqref{book:equation:5:3:9:1}。它只表示 \(\Psi\) 是\Term{同构嵌入}{isomorphic embedding}，\(\operatorname{Im}\Psi=\operatorname{Ker}\pi\)，而 \(\pi\) 是满同态。我们借此机会再次引入正合列的概念，因为它在现代数学中有广泛的应用。
+
+\refstepcounter{subsection}\label{book:subsection:5:3:7}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 射影几何}{7 射影几何}}
+\textbf{\thesubsection\quad 射影几何}\quad 我们已经知道，射影群 \(PGL(V)\) 在 \(\mathbb{P}(V)\) 上的作用具有传递性，也就是说，它能把任意一点映到任意另一点。按照一般观点（见第 \ref{book:chapter:4} 章 § \ref{book:section:4:3} 第 \ref{book:subsection:4:3:4} 小节），群 \(PGL(V)\) 对应于一种几何，称为射影几何。射影几何研究 \(\mathbb{P}(V)\) 中的空间图形在 \(PGL(V)\) 中的变换作用下保持不变的性质。这些性质也称为\Term{射影性质}{projective property}。直线或平面之间的平行关系显然没有射影不变性。勾股定理涉及长度和角度，也没有射影不变性。要求射影不变性会排除欧几里得几何和仿射几何中的许多定理。即便如此，射影几何仍是一门内容丰富、十分重要的几何学。稍后我们将考察四个共线点的一项重要射影性质。这里先指出射影群 \(PGL(V)\) 的\emph{若干性质}。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+根据公式 \eqref{book:equation:5:3:8:1} 后的注，\emph{群 \(PGL(V)\) 包含仿射群 \(\operatorname{Aff}(\mathbb{E}_0)\) 作为子群。该仿射群作用在仿射坐标卡 \(\mathbb{E}_0\) 上。其他仿射群 \(\operatorname{Aff}(\mathbb{E}_i)\)（\(i=1,2,\ldots,\allowbreak n\)）也都是该射影群的子群。}
+
+\item 
+若点 \(\widetilde{\mathbf{x}}_0,\widetilde{\mathbf{x}}_1,\ldots,\allowbreak \widetilde{\mathbf{x}}_{n+1}\) 属于 \(n\) 维射影空间 \(\mathbb{P}(V)\)，且其中任意 \(n+1\) 个点都不在同一个射影超平面上，就说这些点处于一般位置。换言之，任取 \(n+1\) 个向量组成的组
+\begin{equation*}
+\mathbf{x}_0,\mathbf{x}_1,\ldots,\mathbf{x}_{i-1},\mathbf{x}_{i+1},\ldots,\mathbf{x}_{n+1}
+\end{equation*}
+都是线性无关的。
+
+\end{enumerate}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{设 \(\widetilde{\mathbf{x}}_0,\widetilde{\mathbf{x}}_1,\ldots,\allowbreak \widetilde{\mathbf{x}}_{n+1}\) 与 \(\widetilde{\mathbf{y}}_0,\widetilde{\mathbf{y}}_1,\ldots,\allowbreak \widetilde{\mathbf{y}}_{n+1}\) 是 \(\mathbb{P}(V)\) 中处于一般位置的两组点。则存在唯一的射影变换 \(\widetilde{\mathcal{A}}\in PGL(V)\)，使得 \(\widetilde{\mathcal{A}}\widetilde{\mathbf{x}}_i=\widetilde{\mathbf{y}}_i\)，\(i=0,1,\ldots,\allowbreak n+1\)。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}根据定义，
+\begin{equation*}
+\langle\mathbf{x}_1,\mathbf{x}_2,\ldots,\mathbf{x}_{n+1}\rangle=V=\langle\mathbf{y}_1,\mathbf{y}_2,\ldots,\mathbf{y}_{n+1}\rangle,
+\end{equation*}
+因此，存在一个非奇异的线性算子 \(\mathcal{A}'\)，使得
+\begin{equation}\label{book:equation:5:3:10:1}
+\mathcal{A}'\mathbf{x}_i=\mathbf{y}_i,\qquad 1\leqslant i\leqslant n+1.
+\end{equation}
+乍看起来，似乎已经没有任何自由度来确定\CJKecglue
+\OriginalAnchor{248}%
+\(\mathcal{A}\)。不过，条件 \(\widetilde{\mathcal{A}}\widetilde{\mathbf{x}}_i=\widetilde{\mathbf{y}}_i\) 用向量 \(\mathbf{x}_i,\mathbf{y}_i\in V\) 表示就是
+\begin{equation*}
+\mathcal{A}\mathbf{x}_i=\lambda_i\mathbf{y}_i,\qquad \lambda_i\ne0,\qquad 0\leqslant i\leqslant n+1.
+\end{equation*}
+由于 \(\widetilde{\lambda_0^{-1}\mathcal{A}}=\widetilde{\mathcal{A}}\)，我们对 \(\mathcal{A}\) 作归一化，令 \(\lambda_0=1\)。
+
+现在定义线性算子 \(\mathcal{B}\)：
+\begin{equation}\label{book:equation:5:3:11:1}
+\mathcal{B}\mathbf{y}_i=\lambda_i\mathbf{y}_i,\qquad 1\leqslant i\leqslant n+1,
+\end{equation}
+这里的标量 \(\lambda_i\) 可以自由选择。选取它们使下列条件成立：
+\begin{equation}\label{book:equation:5:3:12:1}
+\mathcal{B}\mathcal{A}'\mathbf{x}_0=\mathbf{y}_0.
+\end{equation}
+由点组处于一般位置的定义可知，
+\begin{equation}\label{book:equation:5:3:13:1}
+\mathbf{x}_0=\sum_{i=1}^{n+1}\alpha_i\mathbf{x}_i,\qquad
+\mathbf{y}_0=\sum_{i=1}^{n+1}\beta_i\mathbf{y}_i,
+\end{equation}
+其中各系数 \(\alpha_i\)、\(\beta_i\) 均不为零。由 \eqref{book:equation:5:3:10:1} 得
+\begin{equation*}
+\mathcal{B}\mathcal{A}'\mathbf{x}_0
+=\mathcal{B}\Bigl(\sum_{i=1}^{n+1}\alpha_i\mathcal{A}'\mathbf{x}_i\Bigr)
+=\mathcal{B}\Bigl(\sum_{i=1}^{n+1}\alpha_i\mathbf{y}_i\Bigr)
+=\sum_{i=1}^{n+1}\alpha_i\mathcal{B}\mathbf{y}_i
+=\sum_{i=1}^{n+1}\alpha_i\lambda_i\mathbf{y}_i.
+\end{equation*}
+由 \eqref{book:equation:5:3:13:1} 可知，只需令 \(\alpha_i\lambda_i=\beta_i\)，\(1\leqslant i\leqslant n+1\)，即可满足条件 \eqref{book:equation:5:3:12:1}。标量 \(\lambda_i=\alpha_i^{-1}\beta_i\) 由此完全确定，(11) 中的变换也随之确定。现在令
+\begin{equation*}
+\mathcal{A}=\mathcal{B}\mathcal{A}',
+\end{equation*}
+这样就得到一个唯一确定的线性算子，它所对应的射影变换 \(\widetilde{\mathcal{A}}\) 具有所要求的性质。\BookProofEnd{}
+
+显然，定理 \ref{book:statement:5:3:theorem:3} 类似于第 \ref{book:chapter:4} 章 § \ref{book:section:4:3} 中关于仿射变换的定理 \ref{book:statement:4:3:theorem:8}。
+
+\BookStatementStart\BookStatementLabel{book:statement:5:3:corollary:unnumbered}{推论}\textbf{\BookStatementHead{result}{推论}。}\emph{任取两组三点 \(\widetilde{\mathbf{x}}_0,\widetilde{\mathbf{x}}_1,\widetilde{\mathbf{x}}_2\) 和 \(\widetilde{\mathbf{y}}_0,\widetilde{\mathbf{y}}_1,\widetilde{\mathbf{y}}_2\)，每组都是射影直线 \(\mathbb{P}^1\) 上两两不同的点。它们唯一确定一个射影变换 \(\mathbb{P}^1\to\mathbb{P}^1\)，将 \(\widetilde{\mathbf{x}}_i\) 分别映到 \(\widetilde{\mathbf{y}}_i\)，\(i=0,1,2\)。}
+
+这特别说明，一点位于另两点之间这一性质没有射影不变性。定理中关于 \(\widetilde{\mathcal{A}}\) 的唯一性还说明，射影直线上的任意一组四点未必能映到给定的一组四点。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{2}
+\item 
+\emph{设 \(\mathbb{P}(U)\)、\(\mathbb{P}(W)\) 是两个 \(m\) 维平面，都在 \(\mathbb{P}(V)\) 中。那么它们关于 \(PGL(V)\) 全等，即可以用射影变换将它们彼此映射。}
+
+\end{enumerate}
+事实上，设
+\begin{equation*}
+U=\langle\mathbf{u}_0,\mathbf{u}_1,\ldots,\mathbf{u}_m\rangle,\qquad
+W=\langle\mathbf{w}_0,\mathbf{w}_1,\ldots,\mathbf{w}_m\rangle.
+\end{equation*}
+\OriginalAnchor{249}
+把 \(\{\mathbf{u}_0,\ldots,\allowbreak \mathbf{u}_m\}\) 扩充为基 \((\mathbf{u}_0,\ldots,\allowbreak \mathbf{u}_m,\ldots,\allowbreak \mathbf{u}_n)\)，把 \(\{\mathbf{w}_0,\ldots,\allowbreak \mathbf{w}_m\}\) 扩充为基 \((\mathbf{w}_0,\ldots,\allowbreak \mathbf{w}_m,\ldots,\allowbreak \mathbf{w}_n)\)；这两组都是空间 \(V\) 的基。考虑线性算子 \(\mathcal{A}\colon V\to V\)，使得 \(\mathcal{A}\mathbf{u}_i=\mathbf{w}_i\)，\(i=0,1,\ldots,\allowbreak n\)。于是 \(\widetilde{\mathcal{A}}\widetilde{\mathbf{u}}_i=\widetilde{\mathbf{w}}_i\)，\(\widetilde{\mathcal{A}}\widetilde{\sum_i\alpha_i\mathbf{u}_i}=\widetilde{\mathcal{A}\left(\sum_i\alpha_i\mathbf{u}_i\right)}=\widetilde{\sum_i\alpha_i\mathbf{w}_i}\)，从而 \(\widetilde{\mathcal{A}}(\mathbb{P}(U))=\mathbb{P}(W)\)。\footnote{译者注。 原书混用了 \(V\) 上的线性算子 \(\mathcal A\) 与其在 \(\mathbb P(V)\) 上诱导的变换 \(\widetilde{\mathcal A}\) 的记号。}
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{3}
+\item 
+\emph{任一射影变换 \(\widetilde{\mathcal{D}}\)，若定义在平面 \(\mathbb{P}(U)\subset\mathbb{P}(V)\) 上，都可以延拓为整个空间 \(\mathbb{P}(V)\) 上的射影变换。}
+
+\end{enumerate}
+事实上，和 \(\mathbf{u}_0,\mathbf{u}_1,\ldots,\allowbreak \mathbf{u}_m\) 一样，向量 \(\mathcal{D}\mathbf{u}_0,\mathcal{D}\mathbf{u}_1,\ldots,\allowbreak \mathcal{D}\mathbf{u}_m\) 也构成向量子空间 \(U\subset V\) 的一组基。设
+\begin{equation*}
+(\mathbf{u}_0,\ldots,\mathbf{u}_m,\mathbf{u}_{m+1},\ldots,\mathbf{u}_n),\qquad
+(\mathcal{D}\mathbf{u}_0,\ldots,\mathcal{D}\mathbf{u}_m,\mathbf{w}_{m+1},\ldots,\mathbf{w}_n)
+\end{equation*}
+是 \(V\) 的两组基，分别由 \(U\) 中上述两组基扩充而得。令
+\begin{equation*}
+\mathcal{A}\mathbf{u}_i=\mathcal{D}\mathbf{u}_i,\qquad 0\leqslant i\leqslant m,
+\end{equation*}
+\begin{equation*}
+\mathcal{A}\mathbf{u}_i=\mathbf{w}_i,\qquad m+1\leqslant i\leqslant n,
+\end{equation*}
+便得到线性算子 \(\mathcal{A}\colon V\to V\)，它所对应的射影变换 \(\widetilde{\mathcal{A}}\colon\mathbb{P}(V)\to\mathbb{P}(V)\) 与 \(\widetilde{\mathcal{D}}\) 在 \(\mathbb{P}(U)\) 上一致。
+
+\refstepcounter{subsection}\label{book:subsection:5:3:8}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 交比}{8 交比}}
+\textbf{\thesubsection\quad 交比}\quad 设 \(\mathbb{P}^n=\mathbb{P}(V)\) 是射影空间，\(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4\) 是 \(\mathbb{P}(V)\) 中位于射影直线 \(\mathbb{P}^1=\mathbb{P}(U)\) 上的四个点，并且
+\begin{equation*}
+\widetilde{\mathbf{a}}_1\ne\widetilde{\mathbf{a}}_3,\quad
+\widetilde{\mathbf{a}}_1\ne\widetilde{\mathbf{a}}_4,\quad
+\widetilde{\mathbf{a}}_2\ne\widetilde{\mathbf{a}}_3,\quad
+\widetilde{\mathbf{a}}_2\ne\widetilde{\mathbf{a}}_4.
+\end{equation*}
+这就是说，
+\begin{equation*}
+\langle\mathbf{a}_1,\mathbf{a}_3\rangle
+=\langle\mathbf{a}_1,\mathbf{a}_4\rangle
+=U
+=\langle\mathbf{a}_2,\mathbf{a}_3\rangle
+=\langle\mathbf{a}_2,\mathbf{a}_4\rangle.
+\end{equation*}
+用
+\begin{equation}\label{book:equation:5:3:14:1}
+\left(\frac{\mathbf{a},\mathbf{b}}{\mathbf{c},\mathbf{d}}\right)
+=\begin{vmatrix}\alpha&\beta\\\gamma&\delta\end{vmatrix}
+\end{equation}
+表示从二维向量空间的一组基 \((\mathbf{c},\mathbf{d})\) 到它的另一组基 \((\mathbf{a},\mathbf{b})\) 的换基矩阵的行列式，其中
+\begin{equation*}
+\mathbf{a}=\alpha\mathbf{c}+\beta\mathbf{d},\qquad
+\mathbf{b}=\gamma\mathbf{c}+\delta\mathbf{d}.
+\end{equation*}
+根据点 \(\widetilde{\mathbf{a}}_i\) 满足的条件，可以写出表达式
+\begin{equation}\label{book:equation:5:3:15:1}
+[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
+=\left(\frac{\mathbf{a}_1,\mathbf{a}_3}{\mathbf{a}_1,\mathbf{a}_4}\right)
+ \left(\frac{\mathbf{a}_2,\mathbf{a}_3}{\mathbf{a}_2,\mathbf{a}_4}\right)^{-1}.
+\end{equation}
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:3:definition:6}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}表达式 \eqref{book:equation:5:3:15:1} 称为四点 \(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4\) 的\Term{交比}{cross-ratio}。
+
+当然，还须验证 \([\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]\) 只取决于点 \(\widetilde{\mathbf{a}}_i\)，与代表它们的向量 \(\mathbf{a}_i\) 的选取无关（回想 \(\widetilde{\lambda\mathbf{a}_i}=\widetilde{\mathbf{a}}_i\)）。也就是说，把 \(\mathbf{a}_i\) 换成 \(\lambda_i\mathbf{a}_i\) 不会改变该值。\BookMarginHint{34}
+
+\OriginalAnchor{250}
+事实上，把 \(\mathbf{a}_1\) 换成 \(\mathbf{b}_1=\lambda\mathbf{a}_1\)。若 \(\mathbf{a}_1=\mathbf{a}_1\)，\(\mathbf{a}_3=\gamma\mathbf{a}_1+\delta\mathbf{a}_4\)，则 \(\mathbf{b}_1=\mathbf{b}_1\)，\(\mathbf{a}_3=\gamma\lambda^{-1}\mathbf{b}_1+\delta\mathbf{a}_4\)，因而
+\begin{equation*}
+\left(\frac{\mathbf{a}_1,\mathbf{a}_3}{\mathbf{a}_1,\mathbf{a}_4}\right)
+=\begin{vmatrix}1&0\\\gamma&\delta\end{vmatrix}
+=\begin{vmatrix}1&0\\\gamma\lambda^{-1}&\delta\end{vmatrix}
+=\left(\frac{\mathbf{b}_1,\mathbf{a}_3}{\mathbf{b}_1,\mathbf{a}_4}\right).
+\end{equation*}
+因子
+\begin{equation*}
+\left(\frac{\mathbf{a}_2,\mathbf{a}_3}{\mathbf{a}_2,\mathbf{a}_4}\right)^{-1}
+\end{equation*}
+在这一步中显然也不变。把 \(\mathbf{a}_2\) 换成 \(\lambda\mathbf{a}_2\) 时情形相同。
+
+现在把 \(\mathbf{a}_4\) 换成 \(\mathbf{b}_4=\lambda\mathbf{a}_4\)。若
+\begin{equation*}
+\begin{alignedat}{2}
+\mathbf{a}_1&=\mathbf{a}_1,\qquad &\mathbf{a}_2&=\mathbf{a}_2,\\
+\mathbf{a}_3&=\gamma\mathbf{a}_1+\delta\mathbf{a}_4,\qquad
+&\mathbf{a}_3&=\gamma'\mathbf{a}_2+\delta'\mathbf{a}_4,
+\end{alignedat}
+\end{equation*}
+则
+\begin{equation*}
+\begin{alignedat}{2}
+\mathbf{a}_1&=\mathbf{a}_1,\qquad &\mathbf{a}_2&=\mathbf{a}_2,\\
+\mathbf{a}_3&=\gamma\mathbf{a}_1+\delta\lambda^{-1}\mathbf{b}_4,\qquad
+&\mathbf{a}_3&=\gamma'\mathbf{a}_2+\delta'\lambda^{-1}\mathbf{b}_4,
+\end{alignedat}
+\end{equation*}
+因此
+\begin{equation*}
+\left(\frac{\mathbf{a}_1,\mathbf{a}_3}{\mathbf{a}_1,\mathbf{a}_4}\right)
+=\begin{vmatrix}1&0\\\gamma&\delta\end{vmatrix}
+=\lambda\begin{vmatrix}1&0\\\gamma&\delta\lambda^{-1}\end{vmatrix}
+=\lambda\left(\frac{\mathbf{a}_1,\mathbf{a}_3}{\mathbf{a}_1,\mathbf{b}_4}\right),
+\end{equation*}
+\begin{equation*}
+\left(\frac{\mathbf{a}_2,\mathbf{a}_3}{\mathbf{a}_2,\mathbf{a}_4}\right)
+=\begin{vmatrix}1&0\\\gamma'&\delta'\end{vmatrix}
+=\lambda\begin{vmatrix}1&0\\\gamma'&\delta'\lambda^{-1}\end{vmatrix}
+=\lambda\left(\frac{\mathbf{a}_2,\mathbf{a}_3}{\mathbf{a}_2,\mathbf{b}_4}\right).
+\end{equation*}
+此时 (15) 右端的比值保持不变。把 \(\mathbf{a}_3\) 换成 \(\lambda\mathbf{a}_3\) 时也是如此。同时把各 \(\mathbf{a}_i\) 换成 \(\lambda\mathbf{a}_i\)，可以逐个进行。因此，公式 \eqref{book:equation:5:3:15:1} 所给出的四点交比定义明确。\footnote{译者注。 前面两式的右端，原书误将分子中的 \(\mathbf a_3\) 印成 \(\mathbf b_3\)，并遗漏了把分母中的 \(\mathbf a_4\) 换成 \(\mathbf b_4\)。}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{交比在射影变换下保持不变，即}
+\begin{equation}\label{book:equation:5:3:16:1}
+[\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_3,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_4]
+=[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
+\end{equation}
+\emph{对任意 \(\widetilde{\mathcal{A}}\in PGL(V)\)，上式都成立。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(\mathcal{A}\in GL(V)\)，\(U\) 是 \(V\) 中的一个二维向量子空间，\(U'=\mathcal{A}(U)\)。由于 \(\mathcal{A}\) 是非奇异算子，任意两个线性无关的向量在 \(\mathcal{A}\) 的作用下仍然线性无关。现在若
+\begin{equation*}
+\langle\mathbf{a},\mathbf{b}\rangle=U=\langle\mathbf{c},\mathbf{d}\rangle,
+\end{equation*}
+则
+\begin{equation*}
+\langle\mathcal{A}\mathbf{a},\mathcal{A}\mathbf{b}\rangle=U'=\langle\mathcal{A}\mathbf{c},\mathcal{A}\mathbf{d}\rangle,
+\end{equation*}
+而联系两组基 \((\mathbf{a},\mathbf{b})\) 与 \((\mathbf{c},\mathbf{d})\) 的关系式
+\begin{equation*}
+\mathbf{a}=\alpha\mathbf{c}+\beta\mathbf{d},\qquad
+\mathbf{b}=\gamma\mathbf{c}+\delta\mathbf{d},
+\end{equation*}
+在平面 \(U'\) 中对应于完全相同的关系式
+\begin{equation*}
+\mathcal{A}\mathbf{a}=\alpha\mathcal{A}\mathbf{c}+\beta\mathcal{A}\mathbf{d},\qquad
+\mathcal{A}\mathbf{b}=\gamma\mathcal{A}\mathbf{c}+\delta\mathcal{A}\mathbf{d}.
+\end{equation*}
+\OriginalAnchor{251}
+这就是说
+\begin{equation*}
+\left(\frac{\mathbf{a},\mathbf{b}}{\mathbf{c},\mathbf{d}}\right)
+=\begin{vmatrix}\alpha&\beta\\\gamma&\delta\end{vmatrix}
+=\left(\frac{\mathcal{A}\mathbf{a},\mathcal{A}\mathbf{b}}{\mathcal{A}\mathbf{c},\mathcal{A}\mathbf{d}}\right).
+\end{equation*}
+因此，在这里有
+\begin{equation*}
+\begin{gathered}
+[\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_3,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_4]
+=[\widetilde{\mathcal{A}\mathbf{a}_1},\widetilde{\mathcal{A}\mathbf{a}_2},\widetilde{\mathcal{A}\mathbf{a}_3},\widetilde{\mathcal{A}\mathbf{a}_4}]=\\
+=\left(\frac{\mathcal{A}\mathbf{a}_1,\mathcal{A}\mathbf{a}_3}{\mathcal{A}\mathbf{a}_1,\mathcal{A}\mathbf{a}_4}\right)
+\left(\frac{\mathcal{A}\mathbf{a}_2,\mathcal{A}\mathbf{a}_3}{\mathcal{A}\mathbf{a}_2,\mathcal{A}\mathbf{a}_4}\right)^{-1}
+=\left(\frac{\mathbf{a}_1,\mathbf{a}_3}{\mathbf{a}_1,\mathbf{a}_4}\right)
+\left(\frac{\mathbf{a}_2,\mathbf{a}_3}{\mathbf{a}_2,\mathbf{a}_4}\right)^{-1}=\\
+= [\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4].\;\square
+\end{gathered}
+\end{equation*}
+\refstepcounter{subsection}\label{book:subsection:5:3:9}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 交比的坐标表达式}{9 交比的坐标表达式}}
+\textbf{\thesubsection\quad 交比的坐标表达式}\quad 在直线 \(\mathbb{P}(U)\) 上，给定可以定义交比的四点 \(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4\)，选取一套齐次坐标。具体来说，设 \(U=\langle\mathbf{e},\mathbf{f}\rangle\)，且 \(\mathbf{a}_i=\alpha_i\mathbf{e}+\beta_i\mathbf{f}\)，其中 \(i=1,2,3,4\)。于是
+\begin{equation}\label{book:equation:5:3:17:1}
+\widetilde{\mathbf{a}}_i=(\alpha_i:\beta_i),\qquad i=1,2,3,4.
+\end{equation}
+根据射影空间中齐次坐标的一般定义，不难看出 \eqref{book:equation:5:3:17:1} 的含义。若 \(\mathbf{a}_1=\mathbf{a}_1\)，\(\mathbf{a}_3=\gamma\mathbf{a}_1+\delta\mathbf{a}_4\)，则
+\begin{equation}\label{book:equation:5:3:18:1}
+\left(\frac{\mathbf{a}_1,\mathbf{a}_3}{\mathbf{a}_1,\mathbf{a}_4}\right)=\delta.
+\end{equation}
+此外，由关系式
+\begin{equation*}
+\alpha_3\mathbf{e}+\beta_3\mathbf{f}=\gamma(\alpha_1\mathbf{e}+\beta_1\mathbf{f})+\delta(\alpha_4\mathbf{e}+\beta_4\mathbf{f})
+\end{equation*}
+得 \(\alpha_3=\gamma\alpha_1+\delta\alpha_4\)、\(\beta_3=\gamma\beta_1+\delta\beta_4\)。因此
+\begin{equation*}
+\begin{vmatrix}\alpha_1&\beta_1\\\alpha_3&\beta_3\end{vmatrix}
+=\begin{vmatrix}\alpha_1&\beta_1\\\gamma\alpha_1+\delta\alpha_4&\gamma\beta_1+\delta\beta_4\end{vmatrix}
+=\begin{vmatrix}\alpha_1&\beta_1\\\delta\alpha_4&\delta\beta_4\end{vmatrix}
+=\delta\begin{vmatrix}\alpha_1&\beta_1\\\alpha_4&\beta_4\end{vmatrix},
+\end{equation*}
+再结合 \eqref{book:equation:5:3:18:1}，得
+\begin{equation*}
+\left(\frac{\mathbf{a}_1,\mathbf{a}_3}{\mathbf{a}_1,\mathbf{a}_4}\right)
+=\begin{vmatrix}\alpha_1&\beta_1\\\alpha_3&\beta_3\end{vmatrix}
+\cdot\begin{vmatrix}\alpha_1&\beta_1\\\alpha_4&\beta_4\end{vmatrix}^{-1}.
+\end{equation*}
+同理，
+\begin{equation*}
+\left(\frac{\mathbf{a}_2,\mathbf{a}_3}{\mathbf{a}_2,\mathbf{a}_4}\right)
+=\begin{vmatrix}\alpha_2&\beta_2\\\alpha_3&\beta_3\end{vmatrix}
+\cdot\begin{vmatrix}\alpha_2&\beta_2\\\alpha_4&\beta_4\end{vmatrix}^{-1}.
+\end{equation*}
+于是，根据定义交比的公式 \eqref{book:equation:5:3:15:1}，有\footnote{译者注。 原书将交比的定义式 \eqref{book:equation:5:3:15:1} 误引为式 \eqref{book:equation:5:3:6:1}。}
+\begin{equation}\label{book:equation:5:3:19:1}
+[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
+=\frac{\begin{vmatrix}\alpha_1&\beta_1\\\alpha_3&\beta_3\end{vmatrix}
+\cdot\begin{vmatrix}\alpha_2&\beta_2\\\alpha_4&\beta_4\end{vmatrix}}
+{\begin{vmatrix}\alpha_1&\beta_1\\\alpha_4&\beta_4\end{vmatrix}
+\cdot\begin{vmatrix}\alpha_2&\beta_2\\\alpha_3&\beta_3\end{vmatrix}}.
+\end{equation}
+\OriginalAnchor{252}
+若 \(\alpha_i\ne0\)（\(1\leqslant i\leqslant4\)），并令 \(x_i=\beta_i/\alpha_i\)，则由 \eqref{book:equation:5:3:19:1} 得
+\begin{equation*}
+[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
+=\frac{\begin{vmatrix}1&x_1\\1&x_3\end{vmatrix}
+\cdot\begin{vmatrix}1&x_2\\1&x_4\end{vmatrix}}
+{\begin{vmatrix}1&x_1\\1&x_4\end{vmatrix}
+\cdot\begin{vmatrix}1&x_2\\1&x_3\end{vmatrix}},
+\end{equation*}
+即
+\begin{equation}\label{book:equation:5:3:20:1}
+[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
+=\frac{(x_3-x_1)(x_4-x_2)}{(x_4-x_1)(x_3-x_2)}.
+\end{equation}
+可以用表达式 \eqref{book:equation:5:3:20:1} 或与之等价的表达式
+\begin{equation*}
+[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
+=\frac{x_3-x_1}{x_2-x_3}:\frac{x_4-x_1}{x_2-x_4}
+\end{equation*}
+来定义交比。这样做不太方便，因为这些表达式在形式上依赖于仿射坐标卡的选取（须满足 \(\alpha_i\ne0\)，\(1\leqslant i\leqslant4\)）。而等式 \eqref{book:equation:5:3:19:1} 的右端在某个点 \(\widetilde{\mathbf{a}}_i\) 为\Term{非固有点}{improper point}（无穷远点）时仍有意义。
+
+若选取相对于坐标卡 \(\mathbb{E}_0\) 的无穷远点为 \(\widetilde{\mathbf{a}}_4=(0:1)\)，则由 \eqref{book:equation:5:3:19:1} 得
+\begin{equation*}
+[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
+=\frac{x_3-x_1}{x_3-x_2}.
+\end{equation*}
+若再选 \(\widetilde{\mathbf{a}}_3\) 为坐标原点 \((1:0)\)，选 \(\widetilde{\mathbf{a}}_2\) 为\Term{单位点}{unit point} \((1:1)\)，则 \(x_3=0\)、\(x_2=1\)，且
+\begin{equation}\label{book:equation:5:3:21:1}
+[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
+=x_1.
+\end{equation}
+这正是点 \(\widetilde{\mathbf{a}}_1\) 在上述坐标系中的坐标，其中 \(\widetilde{\mathbf{a}}_4\) 为无穷远点，\(\widetilde{\mathbf{a}}_3\) 为原点，\(\widetilde{\mathbf{a}}_2\) 为单位点。
+
+也可以固定各点，在 \(\mathbb{P}^1=\mathbb{P}(U)\) 上选取一套齐次坐标。设 \(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3\) 为直线 \(\mathbb{P}^1\) 上三个固定且两两不同的点。令 \(\mathbf{e}=\nu\mathbf{a}_1\)、\(\mathbf{f}=\mu\mathbf{a}_2\)，选取标量 \(\nu,\mu\) 使 \(\widetilde{\mathbf{a}}_3=\widetilde{\mathbf{e}+\mathbf{f}}\)。于是 \(\widetilde{\mathbf{a}}_1=(1:0)\)、\(\widetilde{\mathbf{a}}_2=(0:1)\)、\(\widetilde{\mathbf{a}}_3=(1:1)\)。现在取 \(\widetilde{\mathbf{a}}_4=(\alpha:\beta)\) 为 \(\mathbb{P}^1\) 上异于 \(\widetilde{\mathbf{a}}_1\) 和 \(\widetilde{\mathbf{a}}_2\) 的一点，在公式 \eqref{book:equation:5:3:19:1} 中代入\footnote{译者注。 原书只要求前两点互异。第三点须异于这两点，才能使 \(\nu,\mu\) 都非零。}
+\begin{equation*}
+\begin{array}{llll}
+\alpha_1=1,&\beta_1=0;&\alpha_2=0,&\beta_2=1;\\
+\alpha_3=1,&\beta_3=1;&\alpha_4=\alpha,&\beta_4=\beta,
+\end{array}
+\end{equation*}
+便得
+\begin{equation*}
+[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
+=\alpha/\beta.
+\end{equation*}
+可见，齐次坐标 \(\alpha\) 与 \(\beta\) 的比值确定了点 \(\widetilde{\mathbf{a}}_4\)，而这个比值本身由交比 \([\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]\) 唯一确定。由此得到下述定理。
+
+\OriginalAnchor{253}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:5}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{给定三个两两不同的固定点 \(\widetilde{\mathbf{a}}_1\)、\(\widetilde{\mathbf{a}}_2\)、\(\widetilde{\mathbf{a}}_3\)，都在射影直线 \(\mathbb{P}^1\) 上，则异于前两点的第四个点 \(\widetilde{\mathbf{a}}_4\in\mathbb{P}^1\) 由交比 \([\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]\) 唯一确定。}\footnote{译者注。 原书遗漏了式 \eqref{book:equation:5:3:15:1} 对第四点的限制。若把交比扩充为射影值 \([\alpha:\beta]\)，第四点与第一点、第二点重合时分别取 \(\infty\)、\(0\)。}
+
+现在可以证明一个结果，它对定理 \ref{book:statement:5:3:theorem:3} 的\hyperref[book:statement:5:3:corollary:unnumbered]{推论}作了进一步的刻画。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:6}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{两组四点 \(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4\) 和 \(\widetilde{\mathbf{b}}_1,\widetilde{\mathbf{b}}_2,\widetilde{\mathbf{b}}_3,\widetilde{\mathbf{b}}_4\)（每组四点共线且两两不同）在 \(n\) 维射影空间中关于 \(PGL(V)\) 全等（即在射影几何意义下等价），当且仅当}\footnote{译者注。 原书遗漏了互异条件。式 \eqref{book:equation:5:3:15:1} 允许 \((\infty,\infty,0,1)\) 与 \((\infty,1,0,0)\)，两组的交比均为 \(1\)，但第一组的前两点重合，第二组的前两点不同，因而不存在逐点对应的射影变换。}
+\begin{equation}\label{book:equation:5:3:22:1}
+[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
+=[\widetilde{\mathbf{b}}_1,\widetilde{\mathbf{b}}_2,\widetilde{\mathbf{b}}_3,\widetilde{\mathbf{b}}_4].
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}若 \(\widetilde{\mathbf{b}}_i=\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_i\)，由 \eqref{book:equation:5:3:16:1} 可知条件 \eqref{book:equation:5:3:22:1} 是必要的。
+
+现设条件 \eqref{book:equation:5:3:22:1} 成立。根据射影群的性质 3)，存在射影变换 \(\widetilde{\mathcal{B}}\colon\mathbb{P}(V)\to\mathbb{P}(V)\)，将直线 \(\mathbb{P}(U)\)（点 \(\widetilde{\mathbf{a}}_i\) 所在的直线）映到直线 \(\mathbb{P}(W)\)（点 \(\widetilde{\mathbf{b}}_i\) 所在的直线）。由定理 \ref{book:statement:5:3:theorem:3} 的\hyperref[book:statement:5:3:corollary:unnumbered]{推论}，存在射影变换 \(\widetilde{\mathcal{D}}\)，它在直线 \(\mathbb{P}(W)\) 上将 \(\widetilde{\mathcal{B}}\widetilde{\mathbf{a}}_i\) 映到 \(\widetilde{\mathbf{b}}_i\)，其中 \(i=1,2,3\)。利用射影群的性质 4)，将 \(\widetilde{\mathcal{D}}\) 延拓为射影变换 \(\widetilde{\mathcal{A}}_1\)，使其作用于整个空间 \(\mathbb{P}(V)\)。变换 \(\widetilde{\mathcal{A}}=\widetilde{\mathcal{A}}_1\widetilde{\mathcal{B}}\) 将点 \(\widetilde{\mathbf{a}}_i\) 分别映到点 \(\widetilde{\mathbf{b}}_i\)（\(i=1,2,3\)），并将 \(\widetilde{\mathbf{a}}_4\) 映到某个点 \(\widetilde{\mathbf{c}}_4\)，该点在直线 \(\mathbb{P}(W)\) 上。由定理 \ref{book:statement:5:3:theorem:4} 得
+\begin{equation*}
+[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
+=[\widetilde{\mathbf{b}}_1,\widetilde{\mathbf{b}}_2,\widetilde{\mathbf{b}}_3,\widetilde{\mathbf{c}}_4],
+\end{equation*}
+再由 \eqref{book:equation:5:3:22:1} 得
+\begin{equation*}
+[\widetilde{\mathbf{b}}_1,\widetilde{\mathbf{b}}_2,\widetilde{\mathbf{b}}_3,\widetilde{\mathbf{b}}_4]
+=[\widetilde{\mathbf{b}}_1,\widetilde{\mathbf{b}}_2,\widetilde{\mathbf{b}}_3,\widetilde{\mathbf{c}}_4].
+\end{equation*}
+根据定理 \ref{book:statement:5:3:theorem:5}，可知 \(\widetilde{\mathbf{c}}_4=\widetilde{\mathbf{b}}_4\)。\BookProofEnd{}
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\textbf{1.} 著名的长度为 7 的\Term{汉明码}{Hamming code} \(H\) 以射影平面 \(\mathbb{F}_2\mathbb{P}^2\) 中七个点和七条直线构成的构形为基础（\(7=2^2+2+1\)）。图 \ref{book:figure:21} 给出了这一构形的示意图。
+
+\Term{关联矩阵}{incidence matrix} \(J\) 的每一行有三个 1，对应于同一条直线上的三个点。每一行也是 \(H\) 中一个重量为 3 的\Term{码字}{codeword}。重量为 4 的码字组成矩阵 \(\widetilde{J}\)。
+\begin{equation*}
+J=\begin{Vmatrix}
+0&1&1&0&1&0&0\\
+0&0&1&1&0&1&0\\
+0&0&0&1&1&0&1\\
+1&0&0&0&1&1&0\\
+0&1&0&0&0&1&1\\
+1&0&1&0&0&0&1\\
+1&1&0&1&0&0&0
+\end{Vmatrix},
+\qquad
+\widetilde{J}=\begin{Vmatrix}
+1&0&0&1&0&1&1\\
+1&1&0&0&1&0&1\\
+1&1&1&0&0&1&0\\
+0&1&1&1&0&0&1\\
+1&0&1&1&1&0&0\\
+0&1&0&1&1&1&0\\
+0&0&1&0&1&1&1
+\end{Vmatrix}.
+\end{equation*}
+\OriginalAnchor{254}
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{21}
+\end{minipage}\end{figure}
+
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{22}
+\end{minipage}\end{figure}
+
+
+矩阵 \(\widetilde{J}\) 由 \(J\) 交换其中的 0 和 1 得到。\(H\) 共有 16 个码字，其中 14 个已列出，余下两个为 \((0\,0\,0\,0\,0\,0\,0)\) 和 \((1\,1\,1\,1\,1\,1\,1)\)。
+
+\BookHangingLabel{3}{a)}验证汉明码 \(H\) 是 \(\mathbb{F}_2^7\) 中的一个四维向量子空间，由以下线性方程组确定
+\begin{equation*}
+x_1+x_3+x_4+x_5=0,\qquad x_1+x_2+x_3+x_6=0,\qquad x_2+x_3+x_4+x_7=0
+\end{equation*}
+（每个方程中的变量都位于图 \ref{book:figure:22} 的三个圆中的同一个圆内。）
+
+\BookHangingLabel{3}{b)}证明 \(PGL(\mathbb{F}_2\mathbb{P}^2)\) 是一个 168 阶非阿贝尔群，可以用作用在射影平面的点集上的 7 元置换来实现。
+
+\BookHangingLabel{3}{c)}证明
+\begin{equation*}
+PGL(\mathbb{F}_2\mathbb{P}^2)=\operatorname{Aut}(H):=\{\sigma\in S_7\mid\sigma(H)=H\}.
+\end{equation*}
+\textbf{2.} 设 \(\Pi=\mathbb{F}_2\mathbb{P}^2\) 是由七个点组成的射影平面，\(\widetilde{p}\) 和 \(\widetilde{q}\) 是平面 \(\Pi\) 上的两个不同的点。将 \(\widetilde{p}\) 映到 \(\widetilde{q}\) 的自同构有多少个？
+
+\textbf{3.} 证明在域 \(\mathbb{C}\) 上，任何射影变换都至少有一个不动点。
+
+\section[\BookHeading{射影空间中的二次超曲面}{射影空间中的二次超曲面}]{射影空间中的二次超曲面}
+\BookSectionLabel{book:section:5:4}
+\refstepcounter{subsection}\label{book:subsection:5:4:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 分类}{1 分类}}
+\textbf{\thesubsection\quad 分类}\quad 设 \(V\) 是实向量空间，其维数为 \(n+1\geqslant2\)，\(q\) 为 \(V\) 上的二次型，\(f\) 为与 \(q\) 对应的对称双线性型，即其极型。设集合 \(C\) 由向量 \(\mathbf{x}\in V\) 中满足方程 \(q(\mathbf{x})=0\) 的那些向量组成。这个集合称为以 \(\mathbf{0}\) 为顶点的\Term{迷向锥面}{isotropic cone}。若该集合还含有 \(\mathbf{0}\) 以外的向量，则将像 \(\widetilde{C}\) 称为\emph{射影二次超曲面}。这是 \(C\setminus\{\mathbf{0}\}\) 在映射 \(\pi\) 下的像，该映射从 \(V\setminus\{\mathbf{0}\}\) 到射影空间 \(\mathbb{P}(V)\)（见第 \ref{book:section:5:3} 节）。当 \(n=2\) 时，称其为\emph{射影圆锥曲线}。这与前面给出的射影代数簇的一般定义完全一致。只需用一套齐次坐标来表示 \(q(\mathbf{x})\)。若二次型 \(q\) 非退化，则称 \(\widetilde{C}\) 为\Term{非退化二次超曲面}{nondegenerate quadric}。若 \(\widetilde{C}\) 作为\Term{点的轨迹}{locus of points}\CJKecglue
+\OriginalAnchor{255}%
+是一个 \(n-r-1\) 维的射影平面，其中 \(r<n\)（由方程 \(x_0^2+\dots+x_r^2=0\) 给出），则与仿射情形一样，称 \(\widetilde{C}\) 为二重子空间。\footnote{译者注。 原书误作 \(n-r\)。方程 \(x_0=\cdots=x_r=0\) 给出 \(n-r\) 维向量子空间，射影化后维数再减一。}
+
+在 \(V\) 中任取一组基 \((\mathbf{e}_0,\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\)。在相应的坐标系中，以 \(\mathbf{0}\) 为原点，锥面 \(C\) 的方程形如
+\begin{equation}\label{book:equation:5:4:1:1}
+q(\mathbf{x})=\sum_{i,j=0}^{n}\varphi_{ij}x_ix_j=0.
+\end{equation}
+方程 \eqref{book:equation:5:4:1:1} 也是二次超曲面 \(\widetilde{C}\) 在齐次坐标下的方程。我们知道，可以选取基 \((\mathbf{e}_i)\)，使二次型 \(q\) 化为标准形。从一组基到另一组基的变换由线性算子 \(\mathcal{A}\in GL(V)\) 给出，它对应于射影变换 \(\widetilde{\mathcal{A}}\in PGL(V)\)（见第 \ref{book:section:5:3} 节）。还可以把方程 \eqref{book:equation:5:4:1:1} 两边同乘 \(-1\)，因此可以设二次型 \(q\) 的标准形中至少一半平方项的系数为正。再根据实二次型的惯性定律，得到以下结果。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:4:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{任取二次超曲面 \(\widetilde{C}\)，它位于 \(n\) 维射影空间 \(\mathbb{P}(V)\) 中且不为二重子空间，则它与具有以下典范方程的二次超曲面（射影）等价}
+\begin{equation}\label{book:equation:5:4:2:1}
+x_0^2+\dots+x_s^2-x_{s+1}^2-\dots-x_r^2=0,\qquad [r/2]\leqslant s<r.
+\end{equation}
+\emph{\(\mathbb{P}(V)\) 中的两个二次超曲面\Term{射影等价}{projective equivalence}的充要条件是，它们方程左端的秩和惯性指数对分别相同（假定已满足归一化条件 \(s\geqslant[r/2]\)）。}
+
+\refstepcounter{subsection}\label{book:subsection:5:4:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 射影二次超曲面的例子与表示}{2 射影二次超曲面的例子与表示}}
+\textbf{\thesubsection\quad 射影二次超曲面的例子与表示}\quad 射影二次超曲面的分类比仿射几何中的分类简单，比欧几里得几何中的分类更简单。第 \ref{book:section:5:3} 节的例 \ref{book:statement:5:3:example:1} 很好地说明了这一点。椭圆、双曲线和抛物线在仿射意义下彼此不同，却是同一条\Term{射影曲线}{projective curve}在不同仿射坐标卡中的表示。在更高维的情形中也有类似的现象。例如，\(\mathbb{P}^3\) 中有两个不同的非退化二次超曲面，分别由下列方程定义
+\begin{equation}\label{book:equation:5:4:3:1}
+\alpha_0^2+\alpha_1^2+\alpha_2^2-\alpha_3^2=0,\qquad
+\alpha_0^2+\alpha_1^2-\alpha_2^2-\alpha_3^2=0.
+\end{equation}
+二次超曲面 \(\widetilde{C}\) 的方程为 \(\alpha_0^2+\alpha_1^2+\alpha_2^2-\alpha_3^2=0\)。它包括椭球面、双叶双曲面和椭圆抛物面。第一个对应于坐标卡 \(\mathbb{E}_3=\mathbf{e}_3+V_3\)，第二个对应于坐标卡 \(\mathbb{E}_0\)、\(\mathbb{E}_1\) 或 \(\mathbb{E}_2\)，第三个对应的坐标卡便于在新的坐标系中选取
+\begin{equation*}
+\beta_0=\alpha_0,\qquad \beta_1=\alpha_1,\qquad \beta_2=\alpha_2-\alpha_3,\qquad \beta_3=\alpha_2+\alpha_3.
+\end{equation*}
+\OriginalAnchor{256}
+于是，二次超曲面 \(\widetilde{C}\) 的方程变为
+\begin{equation*}
+\beta_0^2+\beta_1^2+\beta_2\beta_3=0,
+\end{equation*}
+它在仿射坐标卡 \(\mathbb{E}'=\mathbf{e}_3'+V_3'\) 中对应于椭圆抛物面。这三种情形可由射影二次超曲面 \(\widetilde{C}\) 与无穷远射影平面 \(\mathbb{P}(V_i)\) 的交集区分：
+
+\(\widetilde{C}\cap\mathbb{P}(V_3)=\varnothing\)，对应于 \(C_a\) 为椭球面的情形。
+
+\(\widetilde{C}\cap\mathbb{P}(V_2)\) 为圆，对应于 \(C_a\) 为双叶双曲面的情形。
+
+\(\widetilde{C}\cap\mathbb{P}(V_3')\) 恰含一个实点 \((0:0:1:0)\)，对应于 \(C_a\) 为椭圆抛物面的情形。\footnote{译者注。 原书误将取无穷远截面的对象写成仿射部分 \(C_a\)，并把最后一种截面称为二重点。复化后，\(\beta_3=0\) 内的方程 \(\beta_0^2+\beta_1^2=0\) 描述经过该实点的两条共轭直线。}
+
+同理可证，式 \eqref{book:equation:5:4:3:1} 中第二个方程对应的二次超曲面包括单叶双曲面和双曲抛物面。一般而言，也不难求出 (1) 所给的\Term{射影二次超曲面}{projective quadric}在仿射坐标卡 \((\mathbb{E},\Phi)\) 中的像，这里假定它既非空二次超曲面，也非二重子空间。总可以选取这样一组基 \((\mathbf{e}_0,\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 来张成空间 \(V\)，使超平面 \(\mathbb{E}\) 与 \(\mathbb{E}_0=\mathbf{e}_0+V_0\) 重合。于是 \(\Phi=\Phi_0\)，在坐标系 \(\{\mathbf{e}_0;\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) 中，二次超曲面 \(S=\widetilde{C}\cap\mathbb{E}=\Phi_0(\widetilde{C})\) 由下列方程确定：\footnote{译者注。 原书在式 \eqref{book:equation:5:4:4:1} 中遗漏了 \(=0\)，后面的求和式将 \(z_i^2\) 误作 \(z_0^2\)。}
+\begin{equation}\label{book:equation:5:4:4:1}
+Q(\mathbf{e}_0+\mathbf{y})=\sum_{i,j=1}^{n}\varphi_{ij}y_iy_j+2\sum_{i=1}^{n}\varphi_{i0}y_i+\varphi_{00}=0.
+\end{equation}
+在上述对 \(\widetilde{C}\) 的假设下，条件 \((\varphi_{ij})_{i,j=1}^{n}\ne(0)\) 足以保证方程 \eqref{book:equation:5:4:4:1} 所给的仿射二次超曲面 \(S\) 既非空二次超曲面，也非二重子空间。否则，二次函数 \(Q\) 在某个坐标系 \(\{\mathbf{f}_0;\mathbf{f}_1,\ldots,\allowbreak \mathbf{f}_n\}\) 中便会取如下形式：
+\begin{equation*}
+\pm\Bigl(\sum_{i=1}^{r}z_i^2+\varepsilon\Bigr),
+\end{equation*}
+其中 \(\varepsilon=0\) 或 \(\varepsilon=1\)。这样，射影二次超曲面在对应于基 \((\mathbf{f}_i)\) 的齐次坐标中的方程便会是 \(\sum_{i=1}^{r}z_i^2=0\) 或 \(\sum_{i=0}^{r}z_i^2=0\)，与假定矛盾。
+
+反过来，任给一个既非空二次超曲面也非二重子空间的仿射二次超曲面 \(S\)，比如由方程 \eqref{book:equation:5:4:4:1} 给出，它恰好是 \(\mathbb{P}(V)\) 中一个射影二次超曲面的像。事实上，二次超曲面 \(S\) 在坐标系 \(\{\mathbf{e}_0;\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) 中的方程 \eqref{book:equation:5:4:4:1} 对应于形如 \eqref{book:equation:5:4:1:1} 的二次型 \(q\) 及锥面 \(C\)。因为 \((\varphi_{ij})_1^n\ne0\)，所以也有 \((\varphi_{ij})_0^n\ne0\)。如果在某个坐标系中有 \(q(\mathbf{z})=\pm\sum_{i=0}^{r}z_i^2\)，那么 \(C\) 就是线性子空间，故 \(S=C\cap\mathbb{E}\) 为空集或仿射子空间，与对 \(S\) 的假设矛盾。因此，\(q(\mathbf{x})=0\) 是射影二次超曲面 \(\widetilde{C}\) 的方程，而 \(S\) 是 \(\widetilde{C}\) 在仿射坐标卡 \(\mathbb{E}\) 中的像。如果 \(S\) 同时也是射影二次超曲面 \(\widetilde{C}'\subset\mathbb{P}(V)\) 的像，其方程为 \(q_1(\mathbf{x})=0\)，那么由第 \ref{book:section:5:2} 节定理 \ref{book:statement:5:2:theorem:1} 可知，\allowbreak
+\OriginalAnchor{257}%
+相应的二次函数 \(Q\) 和 \(Q_1\) 成比例。因此 \(q\) 和 \(q_1\) 也成比例，从而 \(\widetilde{C}=\widetilde{C}'\)。
+
+在射影空间中，柱面与锥面之间的区别消失了。仿射柱面的各生成平面射影化后，在无穷远处共有一个射影子空间，由柱面的方向空间确定。例如，在三维仿射空间中，锥面 \(x_1^2+x_2^2-x_3^2=0\)、椭圆柱面、\Term{抛物柱面}{parabolic cylinder}和双曲柱面，都是三维射影空间中同一个射影锥面 \(\alpha^2+\beta^2-\gamma^2=0\) 在不同仿射坐标卡中的像。\footnote{译者注。 用坐标 \([\alpha:\beta:\gamma:\delta]\) 时，该齐次方程定义顶点为 \([0:0:0:1]\) 的射影锥面。坐标卡 \(\delta=1\) 含顶点，得到仿射锥面。在 \(\gamma=1\) 或 \(\alpha=1\) 的坐标卡中，顶点在无穷远处，且 \(\delta\) 自由，分别得到椭圆柱面与双曲柱面。把方程写成 \(\alpha^2+(\beta+\gamma)(\beta-\gamma)=0\)，再令 \(\beta+\gamma=1\)，即得抛物柱面。}
+
+\refstepcounter{subsection}\label{book:subsection:5:4:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 直线与射影二次超曲面的交集}{3 直线与射影二次超曲面的交集}}
+\textbf{\thesubsection\quad 直线与射影二次超曲面的交集}\quad 在 \(\mathbb{R}\) 上，直线与射影二次超曲面的交集可能为空。在 \(\mathbb{C}\) 上，直线或者整条包含在曲面中，或者与曲面相交于两个点，交点按重数计。\footnote{译者注。 原书误称实射影直线与实二次超曲面必有交点。例如将 \(x_2=0\) 代入 \(x_0^2+x_1^2=x_2^2\)，只得到齐次坐标全为零的解。}
+
+设二次超曲面 \(\widetilde{C}\) 由方程 \eqref{book:equation:5:4:1:1} 给出，直线则由下列方程给出：
+\begin{equation}\label{book:equation:5:4:5:1}
+x_i=\mu a_i+\nu b_i,\qquad i=0,1,\ldots,n.
+\end{equation}
+这里 \(\widetilde{\mathbf{a}}=(a_0:a_1:\ldots:a_n)\) 和 \(\widetilde{\mathbf{b}}=(b_0:b_1:\ldots:b_n)\) 是这条直线上的两点。将式 \eqref{book:equation:5:4:5:1} 代入式 \eqref{book:equation:5:4:1:1}，得到方程
+\begin{equation}\label{book:equation:5:4:6:1}
+q(\mathbf{a})\mu^2+2f(\mathbf{a},\mathbf{b})\mu\nu+q(\mathbf{b})\nu^2=0.
+\end{equation}
+我们所求的解满足 \((\mu,\nu)\ne(0,0)\)，因为坐标 \(x_0,\ldots,\allowbreak x_n\) 不能同时为零。
+
+令
+\begin{equation*}
+D=f(\mathbf{a},\mathbf{b})^2-q(\mathbf{a})q(\mathbf{b}),
+\end{equation*}
+若 \(D>0\)，则有两个不同的实交点。若 \(D<0\)，则没有实交点，复化后得到两个互为共轭的交点。
+
+若 \(D=0\)，而 \(q(\mathbf{a})\)、\(q(\mathbf{b})\)、\(f(\mathbf{a},\mathbf{b})\) 不全为零，则直线与二次超曲面有一个公共二重点。若这一点 \(\widetilde{p}\) 不是奇点，即 \(\left.\dfrac{\partial q}{\partial x_i}\right|_{\widetilde{p}}\ne0\) 对至少一个 \(i\) 成立，则直线 \eqref{book:equation:5:4:5:1} 在该点与二次超曲面相切。
+
+最后，若
+\begin{equation*}
+q(\mathbf{a})=q(\mathbf{b})=f(\mathbf{a},\mathbf{b})=0
+\end{equation*}
+则方程 \eqref{book:equation:5:4:6:1} 成为恒等式，直线 \eqref{book:equation:5:4:5:1} 整条都在二次超曲面 \(\widetilde{C}\) 上，是它的一条直母线。
+
+由此可见，对射影二次超曲面而言，渐近方向这一概念没有意义。
+
+\OriginalAnchor{258}
+\refstepcounter{subsection}\label{book:subsection:5:4:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 关于射影二次超曲面的一般说明}{4 关于射影二次超曲面的一般说明}}
+\textbf{\thesubsection\quad 关于射影二次超曲面的一般说明}\quad 1) 考察点 \(\widetilde{a}\in\mathbb{P}(V)\) 以及方程
+\begin{equation}\label{book:equation:5:4:7:1}
+f(\mathbf{a},\mathbf{x})=\sum_{i,j=0}^{n}\varphi_{ij}a_ix_j=0,
+\end{equation}
+其中 \(f\) 是 \(q\) 的极型，也是一个双线性型。若所有 \(x_j\) 的系数均为零，则
+\begin{equation}\label{book:equation:5:4:8:1}
+\begin{array}{c}
+\varphi_{00}a_0+\varphi_{10}a_1+\ldots+\varphi_{n0}a_n=0,\\
+\cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\\
+\varphi_{0n}a_0+\varphi_{1n}a_1+\ldots+\varphi_{nn}a_n=0,
+\end{array}
+\end{equation}
+对所给点 \([a]\)，方程组 \eqref{book:equation:5:4:8:1} 就是条件 \(Fa=0\)，其中 \(F=(\varphi_{ij})_{i,j=0}^n\)。此时 \(q(a)=0\)，且 \([a]\) 是奇点。奇点集为 \(\mathbb P(\ker F)\)，它非空当且仅当 \(\det F=0\)。\footnote{译者注。 原书误将固定点满足式 \eqref{book:equation:5:4:8:1} 与 \(\det F=0\) 等同。行列式条件只表示存在一个非零代表满足式 \eqref{book:equation:5:4:8:1}。}
+
+排除上述情形后，方程 \eqref{book:equation:5:4:7:1} 在 \(\mathbb{P}(V)\) 中确定一个超平面 \(\Pi\)，称为点 \(\widetilde{a}\) 关于二次超曲面 \(\widetilde{C}\) 的\Term{极超平面}{polar}。点 \(\widetilde{a}\) 称为其极超平面 \(\Pi\) 的\Term{极点}{pole}。显然，极超平面 \(\Pi\) 以 \(\widetilde{a}\) 为极点，它经过 \(\widetilde{a}\) 当且仅当 \(\widetilde{a}\in\widetilde{C}\)。
+
+任一超平面 \(\Pi\)，其方程为
+\begin{equation*}
+p_0x_0+p_1x_1+\ldots+p_nx_n=0
+\end{equation*}
+关于任一非退化二次超曲面 \(\widetilde{C}\subset\mathbb{P}(V)\) 都有唯一的极点。事实上，当 \(\det(\varphi_{ij})_0^n\ne0\) 时，方程组
+\begin{equation*}
+\varphi_{0j}a_0+\varphi_{1j}a_1+\ldots+\varphi_{nj}a_n=p_j,\qquad 0\leqslant j\leqslant n,
+\end{equation*}
+有且仅有一个解。
+
+\BookHangingLabel{0}{2)}与研究一般的代数簇一样，研究二次超曲面也自然会用到复数。嵌入在 \(\mathbb{CP}^n\) 中的复射影簇，有助于弄清许多在实数情形下无法解决的细节。这类似于求实系数多项式的根的问题。由 [\BookOriginalScript{ВА} I] 可知，只有引入域 \(\mathbb{C}\)，才能彻底解决这个问题。教材 [2] 的第 3 部分具体比较了 \(\mathbb{RP}^n\) 和 \(\mathbb{CP}^n\)。复化所得的空间 \(\mathbb{P}(V^{\mathbb{C}})\) 在其中起着重要作用。它由射影空间 \(\mathbb{P}(V)\)（定义在 \(\mathbb{R}\) 上）按第 \ref{book:chapter:3} 章第 \ref{book:section:3:4} 节的方法复化得到。借助\Term{典范嵌入}{canonical embedding} \(V\subset V^{\mathbb{C}}\)，每条 \(\mathbb{R}\)-直线在 \(V\) 中取定后，都可通过复化得到 \(\mathbb{C}\)-直线，它位于 \(V^{\mathbb{C}}\) 中。由此确定了嵌入 \(\mathbb{P}(V)\subset\mathbb{P}(V^{\mathbb{C}})\)。\(\mathbb{P}(V^{\mathbb{C}})\) 中的点就是实射影空间 \(\mathbb{P}(V)\) 的“复点”。
+
+\OriginalAnchor{259}
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\textbf{1.} 验证在空间 \(\mathbb{RP}^3\) 中，非零二次型的实零点集按射影等价恰有 8 个等价类，包括空二次超曲面、\Term{退化二次超曲面}{degenerate quadric}和二重子空间。在适当的齐次坐标下，各类的代表由下列方程给出：
+\begin{equation*}
+\begin{array}{ll}
+1:\ \xi_0^2+\xi_1^2+\xi_2^2+\xi_3^2=0; & 2:\ \xi_0^2+\xi_1^2+\xi_2^2-\xi_3^2=0;\\
+3:\ \xi_0^2+\xi_1^2-\xi_2^2-\xi_3^2=0; & 4:\ \xi_0^2+\xi_1^2+\xi_2^2=0;\\
+5:\ \xi_0^2+\xi_1^2-\xi_2^2=0; & 6:\ \xi_0^2+\xi_1^2=0;\\
+7:\ \xi_0^2-\xi_1^2=0; & 8:\ \xi_0^2=0.
+\end{array}
+\end{equation*}
+\textbf{2.} 利用习题 1 和习题 5.2.1，指出第 1 至第 3 类二次超曲面的仿射像。
+

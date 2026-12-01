@@ -1,0 +1,19 @@
+\begin{tikzpicture}[book diagram]
+  \draw (-1.95,-1.89)--(0,0)--(1.95,-1.89);
+  \draw (1.95,-1.89) arc[start angle=0,end angle=-180,x radius=1.95,y radius=.45];
+  \draw[book hidden] (1.95,-1.89) arc[start angle=0,end angle=180,x radius=1.95,y radius=.45];
+  \draw[book surface] (-3.12,.43)--(3.19,.43)--(4.26,1.43)--(-2,1.43)--cycle;
+  \path[fill=white] (-.92,.88)--(-1.95,1.94)--(1.95,1.94)--(.92,.88)
+       arc[start angle=0,end angle=-180,x radius=.92,y radius=.24]--cycle;
+  \draw (-1.95,1.94)--(0,0)--(1.95,1.94);
+  \draw[book surface] (0,1.94) ellipse[x radius=1.95,y radius=.49];
+  \draw[book hidden] (.92,.88) arc[start angle=0,end angle=180,x radius=.92,y radius=.24];
+  \draw (.92,.88) arc[start angle=0,end angle=-180,x radius=.92,y radius=.24];
+  \draw[book hidden] (0,.88)--(0,1.77);
+  \draw (0,1.77)--(0,2.79);
+  \draw[book arrow] (0,0)--(0,.88) node[right] {$\mathbf e_0$};
+  \draw (1.57,0)--(3.04,0) (-2.9,-.99)--(-1.68,-.57);
+  \draw[book arrow] (0,0)--(1.57,0) node[below] {$\mathbf e_2$};
+  \draw[book arrow] (0,0)--(-1.68,-.57) node[below right] {$\mathbf e_1$};
+  \node at (3.24,.99) {$E_0$};
+\end{tikzpicture}

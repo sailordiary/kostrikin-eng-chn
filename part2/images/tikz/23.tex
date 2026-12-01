@@ -1,0 +1,23 @@
+% Feasible region and level lines in the RB/MB production example.
+\begin{tikzpicture}[book diagram,x=.47cm,y=.33cm]
+  \coordinate (A) at (0,{100/17});
+  \coordinate (B) at ({(100-13*100/17)/9},{100/17});
+  \coordinate (C) at ({125/21},{25/7});
+  \coordinate (D) at ({100/15},2.5);
+  \coordinate (E) at ({100/15},0);
+  \path[book surface] (0,0)--(A)--(B)--(C)--(D)--(E)--cycle;
+  \draw[book arrow] (-.72,0)--(16.8,0) node[above left] {$MB$};
+  \draw[book arrow] (0,-.68)--(0,15.3) node[right] {$RB$};
+  \draw (0,12.5)--({100/12},0) (0,{100/13})--({100/9},0)
+    (A)--(11.4,{100/17}) (E)--({100/15},10.6);
+  \draw[book hidden] (0,7.2)--(8,0) (0,9)--(10,0);
+  \foreach \y in {7.2,7.6923,9,12} \draw (-.16,\y)--(.12,\y);
+  \foreach \x in {8,10} \draw (\x,.23)--(\x,0) node[below] {$\x$};
+  \node[left] at (0,12) {$12$};
+  \node[below left] at (0,0) {$0$};
+  \node[below right] at (A) {$A$};
+  \node[below left] at (B) {$B$};
+  \node[above right] at (C) {$C$};
+  \node[above right] at (D) {$D$};
+  \node[below left] at (E) {$E$};
+\end{tikzpicture}

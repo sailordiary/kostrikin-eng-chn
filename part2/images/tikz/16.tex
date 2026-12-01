@@ -1,0 +1,11 @@
+% Elliptic paraboloid tangent to a plane at the vertex.
+\begin{tikzpicture}[book diagram]
+  \draw[book surface] (-1.62,-.54)--(1,-.54)--(1.43,.31)--(-1.16,.31)--cycle;
+  \draw[book arrow] (0,-.10)--(1.70,-.10);
+  \draw[book arrow] (0,-.10)--(-.36,-.89);
+  \draw[fill=white] (-.89,1.06) .. controls (-.64,.47) and (-.33,-.10) .. (0,-.10)
+    .. controls (.33,-.10) and (.64,.47) .. (.89,1.06)--cycle;
+  \draw[book surface] (0,1.06) ellipse[x radius=.89,y radius=.35];
+  \draw[book arrow] (0,1.06)--(0,1.73);
+  \draw[book hidden] (0,1.06)--(0,-.10);
+\end{tikzpicture}

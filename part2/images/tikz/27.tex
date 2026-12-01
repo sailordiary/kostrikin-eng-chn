@@ -1,0 +1,17 @@
+\begin{tikzpicture}[book diagram]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (1.7,0);
+  \coordinate (B) at (0,1.36);
+  \coordinate (P) at (-1.28,1.03);
+  \pgfmathsetmacro{\chordEnd}{sqrt(2.08^2-1.28^2)}
+  \draw (O) circle[radius=2.08];
+  \draw (-2.08,0)--(2.08,0);
+  \draw (0,-2.08) node[below right] {$D_1$}--(0,2.08) node[above right] {$D_2$};
+  \draw (-1.28,-\chordEnd) node[below left] {$C_1$}--(-1.28,\chordEnd) node[above left] {$C_2$};
+  \draw (P)--(O) (A)--(B);
+  \node[above right] at (B) {$B$};
+  \node[above] at (A) {$A$};
+  \node[above right] at (P) {$\varphi(B)$};
+  \node[below right] at (-1.28,0) {$\varphi(O)$};
+  \node[below right] at (O) {$O=\varphi(A)$};
+\end{tikzpicture}

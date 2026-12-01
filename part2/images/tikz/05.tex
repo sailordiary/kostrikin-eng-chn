@@ -1,0 +1,16 @@
+\begin{tikzpicture}[book diagram]
+  \coordinate (o) at (0,0);
+  \coordinate (q) at (5.02,1.65);
+  \coordinate (p) at (1.27,2.62);
+  \draw[book arrow] (o)--(-1.05,-1.06) node[left] {$\mathbf e_1$};
+  \draw[book arrow] (o)--(1.6,0) node[below] {$\mathbf e_2$};
+  \draw[book arrow] (o)--(0,1.58) node[right] {$\mathbf e_3$};
+  \draw[book arrow] (q)--++(-1.03,-1.06) node[above left] {$\mathbf e'_1$};
+  \draw[book arrow] (q)--++(1.02,-1.02) node[below right] {$\mathbf e'_2$};
+  \draw[book arrow] (q)--++(0,1.55) node[right] {$\mathbf e'_3$};
+  \draw[book arrow] (o)--(q);
+  \draw[book arrow] (o)--(p) node[above] {$\dot p$};
+  \draw[book arrow] (q)--(p);
+  \node[above left] at (o) {$\dot o$};
+  \node[above right] at (q) {$\dot o'$};
+\end{tikzpicture}

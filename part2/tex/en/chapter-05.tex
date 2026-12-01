@@ -1,0 +1,1823 @@
+\chapter[\BookHeading{Quadrics}{Quadrics}]{Quadrics}
+\label{book:chapter:5}
+\OriginalAnchor{217}
+The figures from affine and Euclidean geometry that we study in this chapter will be familiar to the reader from analytic geometry. The terminology, including curves, surfaces, and so on, is the same. But we already saw at the end of the preceding chapter that there is a pressing need to go beyond three-dimensional space. The purely algebraic classification of second-degree surfaces in higher-dimensional spaces is fairly straightforward. We have the necessary tools at our disposal, although geometric intuition will probably play a lesser role. The study of geometric objects from a projective point of view will have an important place.
+
+\section[\BookHeading{Quadratic functions}{Quadratic functions}]{Quadratic functions}
+\BookSectionLabel{book:section:5:1}
+\refstepcounter{subsection}\label{book:subsection:5:1:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Quadratic functions on an affine space.}{1. Quadratic functions on an affine space.}}
+\textbf{\thesubsection. Quadratic functions on an affine space.} Let \(\mathbb{A}\) be an affine space associated with a vector space \(V\) of dimension \(n\) over a field \(\mathfrak{K}\). We regard \(\mathfrak{K}\) as a one-dimensional affine space \(\mathfrak{K}_a\). For example, the set \(\mathbb{R}\) of real numbers is also the real affine line \(\mathbb{R}_a=\mathbb{R}\), on which the one-dimensional affine group acts (see Subsection \ref{book:subsection:4:3:1} of § \ref{book:section:4:3} in Chapter \ref{book:chapter:4}).
+
+Biaffine functions are defined by analogy with bilinear forms \(f\colon V\times V\to\mathfrak{K}\).
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:1:definition:1}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A function \(\Phi\colon\mathbb{A}\times\mathbb{A}\to\mathfrak{K}\) is called \emph{biaffine} if \(\Phi(\dot{p},\dot{q})\), with the point \(\dot{p}\in\mathbb{A}\) fixed or with the point \(\dot{q}\) fixed, gives an affine map \(\dot{q}\mapsto\alpha\in\mathfrak{K}_a\) or \(\dot{p}\mapsto\alpha\in\mathfrak{K}_a\), respectively. A biaffine function is called \emph{symmetric} if
+
+\begin{equation*}
+\Phi(\dot{p},\dot{q})=\Phi(\dot{q},\dot{p})\quad\forall\dot{p},\dot{q}\in\mathbb{A}.
+\end{equation*}
+We omit the proof that if we choose a point \(\dot{o}\in\mathbb{A}\) as the “origin” and set \(\dot{p}=\dot{o}+\mathbf{x}\) and \(\dot{q}=\dot{o}+\mathbf{y}\), then any biaffine function \(\Phi\) can be written in the form
+
+\begin{equation}\label{book:equation:5:1:1:1}
+\Phi(\dot{o}+\mathbf{x},\dot{o}+\mathbf{y})=f(\mathbf{x},\mathbf{y})+l(\mathbf{x})+l'(\mathbf{y})+\varphi_0,
+\end{equation}
+where \(f\) is a bilinear form on \(V\) and \(\varphi_0=\Phi(\dot{o},\dot{o})\) is a scalar. Fixing the vector \(\mathbf{y}=\mathbf{a}\) and setting
+
+\begin{equation*}
+h(\dot{o})=l'(\mathbf{a})+\varphi_0,\qquad Dh(\mathbf{x})=f(\mathbf{x},\mathbf{a})+l(\mathbf{x}),
+\end{equation*}
+we readily see that the map
+
+\begin{equation*}
+\dot{p}=\dot{o}+\mathbf{x}\mapsto h(\dot{o}+\mathbf{x})=h(\dot{o})+Dh(\mathbf{x})
+\end{equation*}
+\OriginalAnchor{218}
+is indeed affine-linear, with the linear functional \(Dh\colon V\to\mathfrak{K}\) as its linear part.
+
+For simplicity we take (1) as the definition of a biaffine function, as justified by the preceding remarks. It is now easy to check that a symmetric biaffine function \(\Phi\) has the form
+
+\begin{equation}\label{book:equation:5:1:2:1}
+\Phi(\dot{o}+\mathbf{x},\dot{o}+\mathbf{y})=f(\mathbf{x},\mathbf{y})+l(\mathbf{x})+l(\mathbf{y})+\varphi_0
+\end{equation}
+with a symmetric bilinear form \(f\colon V\times V\to\mathfrak{K}\), a linear functional \(l\colon V\to\mathfrak{K}\) (\(l'=l\)), and a scalar \(\varphi_0=\Phi(\dot{o},\dot{o})\in\mathfrak{K}\).
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:1:definition:2}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Set \(Q(\dot{p})=\Phi(\dot{p},\dot{p})\), where \(\Phi\) has the form \eqref{book:equation:5:1:2:1}, and call \(Q\colon\mathbb{A}\to\mathfrak{K}\) a \emph{quadratic function} on \(\mathbb{A}\). In the rest of this section assume \(\operatorname{char}\mathfrak K\ne2\).\footnote{Translator’s note. The original omitted the characteristic restriction. In characteristic two the equality of \eqref{book:equation:5:1:6:1} does not imply (7). For instance, \(f(x,y)=x_1y_2+x_2y_1\) on a two-dimensional space gives the zero diagonal function \(Q(x)=f(x,x)\), but \(f\) is nondegenerate.}
+
+Let \(q\) be the quadratic form on \(V\) given by \(q(\mathbf{x})=f(\mathbf{x},\mathbf{x})\). From \eqref{book:equation:5:1:2:1} we have
+
+\begin{equation}\label{book:equation:5:1:3:1}
+Q(\dot{o}+\mathbf{x})=q(\mathbf{x})+2l(\mathbf{x})+\varphi_0
+\end{equation}
+Choose a coordinate system \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) in \(\mathbb{A}\) with origin \(\dot{o}\). In these coordinates the value of the quadratic function \(Q\) is
+
+\begin{equation}\label{book:equation:5:1:4:1}
+Q(\dot{o}+\mathbf{x})=\sum_{i,j=1}^n\varphi_{ij}x_ix_j+2\sum_{i=1}^n\varphi_ix_i+\varphi_0
+\end{equation}
+at the point \(\dot{p}=\dot{o}+\mathbf{x}\), where \(\mathbf{x}=x_1\mathbf{e}_1+\ldots+x_n\mathbf{e}_n\). Here the coefficients \(\varphi_{ij}\) form a symmetric matrix \(F=(\varphi_{ij})\). Comparing \eqref{book:equation:5:1:3:1} and \eqref{book:equation:5:1:4:1}, we see that in any other coordinate system \(Q(\dot{p})\) is written in the same way, as a polynomial of degree \(\leqslant2\), though possibly with different coefficients.
+
+Let \(x_1',\ldots,\allowbreak x_n'\) be the coordinates of the point \(\dot{p}=\dot{o}'+\mathbf{x}'\) in the coordinate system \(\{\dot{o}';\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_n'\}\). By equation \eqref{book:equation:4:1:3:1} in § \ref{book:section:4:1} of Chapter \ref{book:chapter:4}, the old coordinates \(x_1,\ldots,\allowbreak x_n\) are expressed in terms of the new ones by the formulas
+
+\begin{equation*}
+x_i=\sum_{j=1}^n a_{ij}x_j'+b_i,\qquad i=1,\ldots,n,
+\end{equation*}
+with a nonsingular matrix \(A=(a_{ij})\). In the new coordinates the matrix of the quadratic form \(q\) is \(^t A\cdot F\cdot A\), by equation \eqref{book:equation:1:4:5:1} in § \ref{book:section:1:4} of Chapter \ref{book:chapter:1}. In particular, its rank \(r\) is invariant under affine transformations, so we may define\footnote{Translator’s note. The original used \(i\) as both the free index and the summation index in the change of coordinates.}
+
+\begin{equation*}
+\operatorname{rank}Q:=\operatorname{rank}q=r.
+\end{equation*}
+\refstepcounter{subsection}\label{book:subsection:5:1:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Central points of a quadratic function.}{2. Central points of a quadratic function.}}
+\textbf{\thesubsection. Central points of a quadratic function.} To introduce another useful concept, consider the value of \(Q\) at the point \(\dot{q}=\dot{p}+\mathbf{y}=\dot{o}+\mathbf{x}+\mathbf{y}\in\mathbb{A}\). Directly from \eqref{book:equation:5:1:3:1} we obtain
+
+\begin{equation*}
+Q(\dot{q})=Q(\dot{p}+\mathbf{y})=Q(\dot{o}+\mathbf{x}+\mathbf{y})=q(\mathbf{x}+\mathbf{y})+2l(\mathbf{x}+\mathbf{y})+\varphi_0,
+\end{equation*}
+that is,
+
+\begin{equation}\label{book:equation:5:1:5:1}
+Q(\dot{q})=Q(\dot{p})+q(\mathbf{y})+2\{f(\mathbf{x},\mathbf{y})+l(\mathbf{y})\}
+\end{equation}
+\OriginalAnchor{219}
+(recall that \(f\) is the symmetric bilinear form polar to \(q\)).
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:1:definition:3}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A point \(\dot{p}\in\mathbb{A}\) is called a \emph{center} (or \emph{central point}) of the quadratic function \(Q\) if
+
+\begin{equation}\label{book:equation:5:1:6:1}
+Q(\dot{p}+\mathbf{y})=Q(\dot{p})+q(\mathbf{y})\qquad\forall\mathbf{y}\in V.
+\end{equation}
+The set of all centers of a quadratic function \(Q\) is denoted by \(C(Q)\). A quadratic function \(Q\) with \(C(Q)\ne\varnothing\) is called \emph{central}.
+
+Comparing \eqref{book:equation:5:1:5:1} and \eqref{book:equation:5:1:6:1}, we see that the condition \(\dot{p}=\dot{o}+\mathbf{x}\in C(Q)\) can be written as
+
+\begin{equation}\label{book:equation:5:1:7:1}
+f(\mathbf{x},\mathbf{y})+l(\mathbf{y})=0\qquad\forall\mathbf{y}\in V.
+\end{equation}
+In particular, the point \(\dot{o}\) is central when the linear functional \(l\) in \eqref{book:equation:5:1:3:1} is zero. In other words, if the origin \(\dot{o}\) is a central point, the expression \(Q(\dot{o}+\mathbf{x})\) has no terms of degree one in \(x_1,\ldots,\allowbreak x_n\). When \(\dot{o}\in C(Q)\), condition \eqref{book:equation:5:1:7:1} for the point \(\dot{o}'=\dot{o}+\mathbf{b}\) to be central takes the form \(f(\mathbf{b},\mathbf{y})=0\). Hence \(q(\mathbf{b})=f(\mathbf{b},\mathbf{b})=0\). Recalling that \(\varphi_0=Q(\dot{o})\), we obtain the equality \(Q(\dot{o}')=Q(\dot{o})\) from \eqref{book:equation:5:1:3:1}. Thus
+
+\begin{equation}\label{book:equation:5:1:8:1}
+\dot{o},\dot{o}'\in C(Q)\implies Q(\dot{o})=Q(\dot{o}').
+\end{equation}
+How can we tell whether the quadratic function \(Q\) given by \eqref{book:equation:5:1:3:1} or \eqref{book:equation:5:1:4:1} is central? If it is central, how can we find the set \(C(Q)\)?
+
+To answer these questions, we start from condition \eqref{book:equation:5:1:7:1}, which is readily seen to be equivalent to the system of equations
+
+\begin{equation*}
+f(\mathbf{e}_i,\mathbf{x})+l(\mathbf{e}_i)=0,\qquad i=1,2,\ldots,n.
+\end{equation*}
+Thus the coordinates of the vector \(\mathbf{x}=x_1\mathbf{e}_1+\ldots+x_n\mathbf{e}_n\) that determines the central point \(\dot{p}=\dot{o}+\mathbf{x}\) satisfy the system of linear equations
+
+\begin{equation}\label{book:equation:5:1:9:1}
+\sum_{j=1}^n\varphi_{ij}x_j=-\varphi_i,\qquad i=1,\ldots,n,
+\end{equation}
+whose consistency can be checked using the Kronecker–Capelli theorem. If system \eqref{book:equation:5:1:9:1} is consistent, the set \(C(Q)\) is either a point (when \(\det F\ne0\)) or, as the theorem implies, an affine subspace of dimension \(n-r\). The direction subspace \(U\) of this affine subspace is the solution space of the linear system
+
+\begin{equation*}
+\sum_{j=1}^n\varphi_{ij}x_j=0,\qquad i=1,\ldots,n,
+\end{equation*}
+so that
+
+\begin{equation*}
+U=\operatorname{Ker}q=\operatorname{Ker}f
+\end{equation*}
+\OriginalAnchor{220}
+(recall that \(\operatorname{Ker}q=\{\mathbf{x}\in V\mid f(\mathbf{x},\mathbf{y})=0\ \forall\mathbf{y}\in V\}\)).
+
+We have proved the following theorem.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:1:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The set of centers \(C(Q)\) of the quadratic function \(Q\) given by \eqref{book:equation:5:1:4:1} in the coordinate system \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) consists of the points \(\dot{p}=\dot{o}+\mathbf{x}\) determined by the linear system \eqref{book:equation:5:1:9:1}. If \(\dot{o}'=\dot{o}+\mathbf{x}'\) is a central point, then}
+
+\begin{equation*}
+C(Q)=\dot{o}'+U
+\end{equation*}
+\emph{is an affine space with direction subspace \(U=\operatorname{Ker}q\). Furthermore, \(C(Q)=\varnothing\implies r<n\), and \(C(Q)\) is an affine invariant that depends only on the function \(Q\).}
+
+\refstepcounter{subsection}\label{book:subsection:5:1:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Reduction of a quadratic function to canonical form.}{3. Reduction of a quadratic function to canonical form.}}
+\textbf{\thesubsection. Reduction of a quadratic function to canonical form.} Two quadratic functions \(Q\) and \(Q'\) on \(\mathbb{A}\) are \emph{affinely equivalent} if there is an affine automorphism \(g\in\operatorname{Aff}(\mathbb{A})\) such that \(Q'=Q\cdot g\).
+
+The natural desire for the simplest possible expression for \(Q(\dot{p})\) is met by the following theorem.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:1:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \(Q\) be a quadratic function of rank \(r\) on an \(n\)-dimensional affine space \(\mathbb{A}\) over \(\mathfrak{K}\). If the set \(C(Q)\) is empty, so that \(r<n\), then a suitable choice of coordinate system \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) reduces the function \(Q\) to the form}
+
+\begin{equation}\label{book:equation:5:1:10:1}
+Q(\dot{o}+\mathbf{x})=\alpha_1x_1^2+\ldots+\alpha_rx_r^2+2x_{r+1}
+\end{equation}
+\emph{with nonzero scalars \(\alpha_1,\ldots,\allowbreak \alpha_r\). In this case \(\operatorname{Ker}q\) is the solution subspace of the system \(x_1=\ldots=x_r=0\) (\(q\) is the quadratic form associated with \(Q\)).}
+
+\emph{If \(Q\) is central, a suitable choice of coordinate system with origin at a central point \(\dot{o}\) reduces it to the form}
+
+\begin{equation}\label{book:equation:5:1:11:1}
+Q(\dot{o}+\mathbf{x})=\alpha_1x_1^2+\ldots+\alpha_rx_r^2+\varphi_0;
+\end{equation}
+\emph{in this case \(Q(\dot{o}')=\varphi_0\) for any point \(\dot{o}'\in C(Q)\). Functions of forms \eqref{book:equation:5:1:10:1} and \eqref{book:equation:5:1:11:1} are affinely inequivalent.}
+
+The \textbf{proof} of the theorem is simpler than its statement. First choose in \(V\) a canonical basis for the quadratic form \(q\) (see § \ref{book:section:1:4} of Chapter \ref{book:chapter:1}). In the corresponding coordinate system \(\{\dot{o}';\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_n'\}\) the function \(Q\) takes the form
+
+\begin{equation*}
+Q(\dot{o}'+\mathbf{x})=\alpha_1{x_1'}^2+\ldots+\alpha_r{x_r'}^2+2\beta_1'x_1'+\ldots+2\beta_n'x_n'+\gamma'
+\end{equation*}
+with \(\alpha_1\ne0,\ldots,\allowbreak \alpha_r\ne0\). Moving the origin to \(\dot{o}''\), which amounts to the coordinate change
+
+\begin{equation*}
+x_i''=x_i'+\beta_i'/\alpha_i,\qquad i=1,\ldots,r,
+\end{equation*}
+\begin{equation*}
+x_i''=x_i',\qquad i=r+1,\ldots,n,
+\end{equation*}
+sets the coefficients of \(x_1'',\ldots,\allowbreak x_r''\) in the linear part to zero, so that\footnote{Translator’s note. The original printed \(x_1''\) in place of \(x_i''\) in the first substitution, omitted \(\mathbf{x}\) in the argument of the translated expansion, and omitted the factor \(2\) on its last linear term.}
+
+\begin{equation*}
+Q(\dot{o}''+\mathbf{x})=\alpha_1{x_1''}^2+\ldots+\alpha_r{x_r''}^2+2\beta_{r+k}''x_{r+k}''+\ldots+2\beta_n''x_n''+\gamma''.
+\end{equation*}
+\OriginalAnchor{221}
+If some \(\beta_j''\) is nonzero (\(\beta_{r+k}''\ne0\)), one more affine change of coordinates
+
+\begin{equation*}
+\begin{gathered}
+x_i=x_i'',\qquad i=1,\ldots,r,\\
+x_{r+1}=\beta_{r+k}''x_{r+k}''+\ldots+\beta_n''x_n''+\gamma''/2,\\
+x_{r+2}=x_{r+1}'',\quad\ldots,\quad x_{r+k}=x_{r+k-1}'',\\
+x_{r+k+i}=x_{r+k+i}'',\qquad i\geqslant1,
+\end{gathered}
+\end{equation*}
+brings \(Q\) into form \eqref{book:equation:5:1:10:1}. Otherwise \(Q\) has form \eqref{book:equation:5:1:11:1}, up to notation.
+
+We may therefore assume that \(Q\) has been reduced to form \eqref{book:equation:5:1:10:1} or \eqref{book:equation:5:1:11:1}. Since \(q(\mathbf{x})=\alpha_1x_1^2+\ldots+\alpha_rx_r^2\), \(\operatorname{Ker}q\) is the \((n-r)\)-dimensional subspace of \(V\) defined by the equations \(x_1=\ldots=x_r=0\). Suppose \(\dot{p}=\dot{o}+\mathbf{x}\) is a central point and \(\dot{p}+\mathbf{y}\) is any point. Then\footnote{Translator’s note. The original omitted the term \(2y_{r+1}\) from the expansion for form \eqref{book:equation:5:1:10:1}.}
+
+\begin{equation*}
+\begin{aligned}
+Q(\dot{p}+\mathbf{y})&=Q(\dot{o}+\mathbf{x}+\mathbf{y})=\sum_i\alpha_i(x_i+y_i)^2+2(x_{r+1}+y_{r+1})=\\
+&\qquad=Q(\dot{p})+q(\mathbf{y})+2\sum_{i=1}^r\alpha_ix_iy_i+2y_{r+1}
+\end{aligned}
+\end{equation*}
+for form \eqref{book:equation:5:1:10:1}, and
+
+\begin{equation*}
+Q(\dot{p}+\mathbf{y})=Q(\dot{p})+q(\mathbf{y})+2\sum_{i=1}^r\alpha_ix_iy_i
+\end{equation*}
+for \(Q\) of form \eqref{book:equation:5:1:11:1}. For \(\dot{p}\) to be a central point, condition \eqref{book:equation:5:1:6:1} must hold for every \(\mathbf{y}\in V\). In the latter case it reduces to \(x_1,\ldots,\allowbreak x_r=0\), that is, \(\mathbf{x}\in\operatorname{Ker}q\). In the former case the term \(2y_{r+1}\) cannot be canceled by any choice of center, so the condition cannot hold in every direction, so \(C(Q)=\varnothing\). \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:5:1:corollary:unnumbered}{Corollary}\textbf{\BookStatementHead{result}{Corollary}.} \emph{Over the field \(\mathbb{R}\) of real numbers, every quadratic function \(Q\) can be reduced to exactly one of the canonical forms below by choosing a suitable coordinate system \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) in \(\mathbb{A}\).}
+
+\begin{equation}\label{book:equation:5:1:12:1}
+Q(\dot{o}+\mathbf{x})=x_1^2+\ldots+x_s^2-x_{s+1}^2-\ldots-x_r^2+2x_{r+1},
+\end{equation}
+\begin{equation}\label{book:equation:5:1:13:1}
+Q(\dot{o}+\mathbf{x})=x_1^2+\ldots+x_s^2-x_{s+1}^2-\ldots-x_r^2+\varphi_0.
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The positive index of inertia \(s\) of the quadratic form \(q\) associated with \(Q\) and its rank \(r\) are invariant under nonsingular linear transformations (Theorem \ref{book:statement:1:4:theorem:5} in § \ref{book:section:1:4} of Chapter \ref{book:chapter:1}). Theorem \ref{book:statement:5:1:theorem:2} therefore gives the desired result. \BookProofEnd{}
+
+The corollary can also be stated as follows.
+
+\emph{Two quadratic functions \(Q\) and \(Q'\) on \(\mathbb{A}\) are affinely equivalent if and only if they have the same rank and signature and are either both noncentral or both central with the same value at their respective central points.}
+
+\OriginalAnchor{222}
+\refstepcounter{subsection}\label{book:subsection:5:1:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Quadratic functions on Euclidean space.}{4. Quadratic functions on Euclidean space.}}
+\textbf{\thesubsection. Quadratic functions on Euclidean space.} For a Euclidean point space \((\mathbb{E},V)\), it is natural to study the equivalence of quadratic functions under the action of the isometry group \(\operatorname{Iso}(\mathbb{E})\).
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:1:definition:4}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Two quadratic functions \(Q_1\) and \(Q_2\) on \(\mathbb{E}\) are called \(\operatorname{Iso}(\mathbb{E})\)-\emph{equivalent} if there exists a motion \(g\in\operatorname{Iso}(\mathbb{E})\) such that \(Q_2=Q_1\cdot g\), that is, \(Q_2(\dot{p})=Q_1(g(\dot{p}))\).
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:1:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Every quadratic function \(Q\) on an \(n\)-dimensional Euclidean space \(\mathbb{E}\) can be reduced to one of the forms below by choosing a suitable rectangular coordinate system \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) in \(\mathbb{E}\).}
+
+\begin{equation}\label{book:equation:5:1:14:1}
+Q(\dot{o}+\mathbf{x})=\lambda_1x_1^2+\ldots+\lambda_rx_r^2+\varphi_0,\qquad \dot{o}\in C(Q),
+\end{equation}
+\begin{equation}\label{book:equation:5:1:15:1}
+Q(\dot{o}+\mathbf{x})=\lambda_1x_1^2+\ldots+\lambda_rx_r^2+2\mu x_{r+1},\qquad \mu>0.
+\end{equation}
+\emph{The real numbers \(\lambda_i\) are all nonzero. The indicated forms are uniquely determined up to renumbering the variables \(x_i\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Let \(Q(\dot{o}'+\mathbf{x})=q(\mathbf{x})+2l'(\mathbf{x})+Q(\dot{o}')\). Start by choosing an orthonormal basis in the Euclidean vector space \(V\), say \((\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_n')\), in which \(q\) has the canonical form
+
+\begin{equation*}
+q(\mathbf{y})=\sum_{i=1}^r\lambda_iy_i^2,\qquad \lambda_i\ne0,\qquad \mathbf{y}=\sum_{i=1}^ny_i\mathbf{e}_i'.
+\end{equation*}
+Theorem \ref{book:statement:3:3:theorem:7} in § \ref{book:section:3:3} of Chapter \ref{book:chapter:3} guarantees such a choice. If \(Q\) is central, we obtain (14) by replacing \(\dot{o}'\) with a center \(\dot{o}\) if necessary. The center is found in the same way as in the affine case. For a noncentral function we have
+
+\begin{equation*}
+Q(\dot{o}'+\mathbf{y})=\sum_{i=1}^r\lambda_iy_i^2+2\sum_{i=1}^n\varphi_i'y_i+\varphi_0'.
+\end{equation*}
+Making the following change of coordinates, which translates the origin,\footnote{Translator’s note. In the preceding expansion the original placed \(\mathbf{y}\) outside the argument of \(Q\).}
+
+\begin{equation*}
+\begin{aligned}
+z_i&=y_i+\varphi_i'/\lambda_i,& i&=1,2,\ldots,r,\\
+z_i&=y_i,& i&=r+1,\ldots,n,
+\end{aligned}
+\end{equation*}
+we obtain
+
+\begin{equation*}
+Q(\dot{o}+\mathbf{z})=\sum_{i=1}^r\lambda_iz_i^2+2\sum_{i=r+1}^n\mu_iz_i+2\mu_0,
+\end{equation*}
+where, because \(Q\) is noncentral, the coefficients \(\mu_i\) with \(i>r\) cannot all be zero. Introduce the “norm”
+
+\begin{equation*}
+\mu=\sqrt{\mu_{r+1}^2+\ldots+\mu_n^2}>0
+\end{equation*}
+\OriginalAnchor{223}
+of the linear functional \(\sum_{i=r+1}^n\mu_iz_i\) and make the following change of coordinates,
+
+\begin{equation*}
+x_i=z_i,\qquad i=1,2,\ldots,r,
+\end{equation*}
+\begin{equation*}
+x_{r+1}=\sum_{k=r+1}^n\frac{\mu_k}{\mu}z_k+\frac{\mu_0}{\mu},
+\end{equation*}
+\begin{equation*}
+x_i=\sum_{j=r+1}^n\alpha_{ij}z_j,\qquad i=r+2,\ldots,n,
+\end{equation*}
+using the matrix \(A\) of size \((n-r)\times(n-r)\).
+
+\begin{equation*}
+A=\begin{Vmatrix}
+\mu_{r+1}/\mu&\mu_{r+2}/\mu&\ldots&\mu_n/\mu\\
+\alpha_{r+2,r+1}&\alpha_{r+2,r+2}&\ldots&\alpha_{r+2,n}\\
+\hdotsfor{4}\\
+\alpha_{n,r+1}&\alpha_{n,r+2}&\ldots&\alpha_{n,n}
+\end{Vmatrix}.
+\end{equation*}
+Since we want to use only rectangular frames, we must choose the matrix \(A\) to be orthogonal. The squares of the entries in its first row add up to 1, as required, and we are free to choose the entries \(\alpha_{ij}\). Thus we can construct an orthogonal matrix \(A\) (see subsection \ref{book:subsection:3:1:5} in § \ref{book:section:3:1} of Chapter \ref{book:chapter:3}). Substitution yields
+
+\begin{equation*}
+Q(\dot{o}+\mathbf{x})=\sum_{i=1}^r\lambda_ix_i^2+2\mu x_{r+1},\qquad \mathbf{x}=\sum_{i=1}^nx_i\mathbf{e}_i,
+\end{equation*}
+as required by \eqref{book:equation:5:1:15:1}.
+
+We prove the uniqueness of forms \eqref{book:equation:5:1:14:1} and \eqref{book:equation:5:1:15:1} as follows. By the theorem on reducing a quadratic form to its principal axes, the form \(q\) uniquely determines the rank \(r\) and the numbers \(\lambda_i\). The value \(\varphi_0=Q(\dot{o})\) is independent of the choice of center \(\dot{o}\), as equation \eqref{book:equation:5:1:8:1} shows.
+
+It remains to show that the constant \(\mu>0\) in \eqref{book:equation:5:1:15:1} is uniquely determined. Suppose some rectangular coordinate system \(\{\dot{o}';\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_n'\}\) gives
+
+\begin{equation*}
+Q(\dot{o}'+\mathbf{x})=\sum_{i=1}^r\lambda_i(x_i')^2+2\mu'x_{r+1}',\qquad \mu'>0.
+\end{equation*}
+Let \(\mathcal{F}\) be the symmetric linear operator on \(V\) corresponding to the bilinear form \(f\) polar to \(q\) (see subsection \ref{book:subsection:3:3:1} in § \ref{book:section:3:3} of Chapter \ref{book:chapter:3}). Thus
+
+\begin{equation*}
+f(\mathbf{x},\mathbf{y})=(\mathcal{F}\mathbf{x}\mid\mathbf{y}).
+\end{equation*}
+Its matrix
+
+\begin{equation*}
+F=\operatorname{diag}(\lambda_1,\ldots,\lambda_r,0,\ldots,0)
+\end{equation*}
+has the same form in the basis \((\mathbf{e}_i)\) as in the basis \((\mathbf{e}_i')\). Hence
+
+\begin{equation*}
+\operatorname{Im}\mathcal{F}=\langle\mathbf{e}_1,\ldots,\mathbf{e}_r\rangle=\langle\mathbf{e}_1',\ldots,\mathbf{e}_r'\rangle,
+\end{equation*}
+\OriginalAnchor{224}
+so the change-of-basis matrix from \((\mathbf{e}_i)\) to \((\mathbf{e}_i')\) has the form
+
+\begin{equation*}
+B=\begin{Vmatrix}B_1&0\\0&B_2\end{Vmatrix}
+\end{equation*}
+where \(B_1\) is an orthogonal matrix of size \(r\times r\) and \(B_2\) is an orthogonal matrix of size \((n-r)\times(n-r)\). Taking into account the translation of the origin and the fact that the expressions for \(Q\) have no coordinates with indices \(>r+1\), we obtain
+
+\begin{equation*}
+\sum_{i=1}^r\lambda_ix_i^2=\sum_{i=1}^r\lambda_i(x_i')^2+2\nu,
+\end{equation*}
+\begin{equation*}
+2\mu x_{r+1}=2\mu'x_{r+1}'-2\nu,\qquad \nu\in\mathbb{R}.
+\end{equation*}
+It follows that
+
+\begin{equation*}
+x_{r+1}=\frac{\mu'}{\mu}\cdot x_{r+1}'-\frac{\nu}{\mu}.
+\end{equation*}
+Since \(B\) is orthogonal, the expression \(x_{r+1}=\sum\alpha_jx_j'+\nu_0\) must satisfy \(\sum\alpha_j^2=1\). In our case this reduces to
+
+\begin{equation*}
+(\mu'/\mu)^2=1.
+\end{equation*}
+This gives the desired equality \(\mu'=\mu\) because \(\mu'\) and \(\mu\) are positive. \BookProofEnd{}
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{enumerate}
+\item 
+Assuming \(2s\geqslant r>0\), find the number of equivalence classes of noncentral quadratic functions on an \(n\)-dimensional real affine space.
+
+\item 
+Find \(C(Q)\) for the quadratic function \(Q\) over \(\mathbb{R}\) of the form
+
+\begin{equation*}
+x_1^2+2\sum_{1\leqslant i<j\leqslant n}x_ix_j+2\sum_{i=1}^nx_i+1.
+\end{equation*}
+\end{enumerate}
+\section[\BookHeading{Quadrics in Affine and Euclidean Spaces}{Quadrics in Affine and Euclidean Spaces}]{Quadrics in Affine and Euclidean Spaces}
+\BookSectionLabel{book:section:5:2}
+\refstepcounter{subsection}\label{book:subsection:5:2:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. The general notion of a quadric.}{1. The general notion of a quadric.}}
+\textbf{\thesubsection. The general notion of a quadric.} To each quadratic function \(Q\) on \(\mathbb{A}\) we associate a configuration of points \(S_Q\) called a \emph{quadric} (also called a \emph{second-degree surface} or \emph{hypersurface}). It is defined as the “locus” (the set) of all points \(\dot{p}\in\mathbb{A}\) satisfying the equation \(Q(\dot{p})=0\). For \(n=2\), quadrics are also called \emph{conic sections} (second-degree curves). Quadrics can be studied, and in fact arise in various problems, over an arbitrary
+\OriginalAnchor{225}
+field \(\mathfrak{K}\). It is most natural to take \(\mathfrak{K}\) to be an algebraically closed field, for example \(\mathfrak{K}=\mathbb{C}\). For ease of visualization, though this is also somewhat a matter of convention, we restrict ourselves to the field \(\mathfrak{K}=\mathbb{R}\). From the outset it is convenient to set aside the so-called “\emph{empty}” quadrics, which contain no points. For example, the quadratic function \(x_1^2+x_2^2+1\) defines an empty curve. More precisely, we assume from now on that the quadric \(S_Q\) defined by the equation \(Q(\dot{p})=0\) is nonempty and that
+
+\begin{equation*}
+\operatorname{rank}S_Q:=r=\operatorname{rank}Q=\operatorname{rank}q>0.
+\end{equation*}
+We also assume \(n\geqslant2\).
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:2:definition:1}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A quadric is called a \emph{double subspace} if it coincides with an affine subspace of \(\mathbb{A}\).
+
+For example, the equation \(x_1^2+\ldots+x_r^2=0\) in an \(n\)-dimensional space \(\mathbb{A}\) is equivalent to the system \(x_1=0,\ldots,\allowbreak x_r=0\) and thus defines an \((n-r)\)-dimensional subspace. The definition of a double subspace is independent of the coordinate system, so the quadratic function \(Q\) defining \(S_Q\) may be taken in canonical form. The corollary to Theorem \ref{book:statement:5:2:theorem:2} shows that every double subspace is defined by an equation of the type considered above, \(x_1^2+\ldots+x_r^2=0\). Note that the double (linear) subspaces \(x_1^2+x_2^2=0\) and \(2x_1^2+3x_2^2=0\) represent the same line \(x_1=0,x_2=0\) in three-dimensional space. For quadrics other than double subspaces the situation changes completely and is much more satisfactory.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:2:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}} (uniqueness theorem). \emph{If a quadric \(S\) is not a double subspace, any two equations defining it in the same coordinate system are proportional, that is,}
+
+\begin{equation*}
+S_{Q_1}=S=S_{Q_2}\implies Q_2=\lambda Q_1,\qquad \lambda\in\mathbb{R}^*.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By hypothesis the quadric \(S\) is defined by two equations, \(Q_1(\dot{p})=0\) and \(Q_2(\dot{p})=0\). A glance at \eqref{book:equation:5:1:12:1} and \eqref{book:equation:5:1:13:1} in § \ref{book:section:5:1} suffices to see that the quadric \(S\) has at least two distinct points. Moreover, there are at least two distinct points \(\dot{p},\dot{q}\in S\) such that the line \(\Pi_{\dot{p},\dot{q}}\) through them is not wholly contained in \(S\). Indeed, otherwise Theorem \ref{book:statement:4:1:theorem:4} in § \ref{book:section:4:1} of Chapter \ref{book:chapter:4} would imply that the quadric \(S\) is an affine subspace (a plane), hence a double subspace. It is easy to see that \(\Pi_{\dot{p},\dot{q}}\cap S=\{\dot{p},\dot{q}\}\) is a set of two points.
+
+Fix two points \(\dot{p},\dot{q}\in S\) with this property. Choose \(\dot{p}\) as the origin in \(\mathbb{A}\) and take the vector \(\overrightarrow{pq}\ne0\) as the last vector of the basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) of the space \(V\). Then the line \(\Pi_{\dot{p},\dot{q}}\) consists of points with coordinates \((0,\ldots,\allowbreak 0,\beta)\). The point \(\dot{p}\) has coordinates \((0,\ldots,\allowbreak 0,0)\) and \(\dot{q}\) has coordinates \((0,\ldots,\allowbreak 0,1)\).
+
+\OriginalAnchor{226}
+Expand \(Q_1\) in powers of the coordinate \(x_n\):
+
+\begin{equation*}
+Q_1(\dot{p}+\mathbf{x})=\delta x_n^2+g(x_1,\ldots,x_{n-1})x_n+h(x_1,\ldots,x_{n-1}).
+\end{equation*}
+Here \(g\) is a polynomial of degree at most one and \(h\) is a polynomial of degree at most two in \(x_1,\ldots,\allowbreak x_{n-1}\). Since \(\Pi_{\dot{p},\dot{q}}\) meets \(S\) at two distinct points, the trinomial
+
+\begin{equation*}
+\delta x_n^2+g(0)x_n+h(0)
+\end{equation*}
+has two distinct real roots, so \(g(0)^2-4\delta h(0)>0\) (in fact, \(\delta\neq0\), \(g(0)\neq0\), and \(h(0)=0\)). Dividing by \(\delta\), we may assume from the outset that \(\delta=1\). The same applies to \(Q_2\). Thus
+
+\begin{equation*}
+Q_i(\dot{p}+\mathbf{x})=x_n^2+g_i(x_1,\ldots,x_{n-1})x_n+h_i(x_1,\ldots,x_{n-1}),\qquad i=1,2,
+\end{equation*}
+with \(\Delta_1(0)>0\) and \(\Delta_2(0)>0\), where
+
+\begin{equation*}
+\Delta_i(x_1,\ldots,x_{n-1})=g_i(x_1,\ldots,x_{n-1})^2-4h_i(x_1,\ldots,x_{n-1}),\qquad i=1,2,
+\end{equation*}
+is the discriminant of the polynomial \(Q_i\) in the variable \(x_n\) with coefficients in \(\mathbb{R}(x_1,\ldots,\allowbreak x_{n-1})\).
+
+With this normalization, we must show that \(Q_2=Q_1\). Fix arbitrary scalars \(\lambda_1,\ldots,\allowbreak \lambda_{n-1}\in\mathbb{R}\) and consider the plane in \(\mathbb{A}\) given by
+
+\begin{equation}\label{book:equation:5:2:1:1}
+x_1=t\lambda_1,\quad\ldots,\quad x_{n-1}=t\lambda_{n-1},\qquad t\in\mathbb{R}.
+\end{equation}
+For
+
+\begin{equation*}
+\mathbf{x}=t\lambda_1\mathbf{e}_1+\ldots+t\lambda_{n-1}\mathbf{e}_{n-1}+x_n\mathbf{e}_n
+\end{equation*}
+we then have
+
+\begin{equation}\label{book:equation:5:2:2:1}
+Q_i(\dot{p}+\mathbf{x})=x_n^2+\widetilde{g}_i(t)x_n+\widetilde{h}_i(t),
+\end{equation}
+where
+
+\begin{equation}\label{book:equation:5:2:3:1}
+\widetilde{g}_i(t)=g_i(t\lambda_1,\ldots,t\lambda_{n-1}),\qquad \widetilde{h}_i(t)=h_i(t\lambda_1,\ldots,t\lambda_{n-1}).
+\end{equation}
+Also set
+
+\begin{equation*}
+\widetilde{\Delta}_i(t)=\widetilde{g}_i(t)^2-4\widetilde{h}_i(t),\qquad i=1,2.
+\end{equation*}
+By hypothesis, \(\widetilde{\Delta}_1(0)>0\) and \(\widetilde{\Delta}_2(0)>0\). Therefore there exists an \(\varepsilon>0\) such that for \(|t|<\varepsilon\) we have
+
+\begin{equation*}
+\widetilde{\Delta}_1(t)>0,\qquad \widetilde{\Delta}_2(t)>0.
+\end{equation*}
+In other words, for every \(|t|<\varepsilon\) the polynomials \eqref{book:equation:5:2:2:1} have two distinct real roots. By hypothesis, for fixed \(t\) the root sets of these polynomials coincide, since both are given by the intersection of \(S\) with the line obtained by fixing \(t\) in \eqref{book:equation:5:2:1:1} and letting \(x_n\) vary. Monic polynomials of degree two with the same roots have the same coefficients:\footnote{Translator’s note. The original gave the intersection with the whole plane (1) and stated the degrees of \(g,h\) as exact.}
+
+\begin{equation}\label{book:equation:5:2:4:1}
+\widetilde{g}_1(t)=\widetilde{g}_2(t),\qquad \widetilde{h}_1(t)=\widetilde{h}_2(t),\qquad |t|<\varepsilon.
+\end{equation}
+\OriginalAnchor{227}
+There are infinitely many values \(t\in\mathbb{R}\) with \(|t|<\varepsilon\), so the equalities \eqref{book:equation:5:2:4:1} hold for every \(t\). In particular, they hold for \(t=1\). Setting \(t=1\) in \eqref{book:equation:5:2:3:1}, we can rewrite \eqref{book:equation:5:2:4:1} as equalities of polynomial functions:\footnote{Translator’s note. The original omitted the comma after \(\lambda_1\) in the arguments of \(h_1\) in \eqref{book:equation:5:2:5:1}.}
+
+\begin{equation}\label{book:equation:5:2:5:1}
+\begin{array}{l}
+g_1(\lambda_1,\ldots,\lambda_{n-1})=g_2(\lambda_1,\ldots,\lambda_{n-1}),\\
+h_1(\lambda_1,\ldots,\lambda_{n-1})=h_2(\lambda_1,\ldots,\lambda_{n-1}).
+\end{array}
+\end{equation}
+From [ВА I] we know that two polynomial functions \(f_i:\lambda\mapsto f_i(\lambda)\) of degree \(m\) that agree at \(k\geqslant m+1\) distinct values of \(\lambda\) agree as polynomials, so \(f_1(X)=f_2(X)\). The following statement generalizes this fact to polynomials in several variables (see [ВА I, Chapter 6, § 1, Exercise 2]). If the polynomials \(f_1(X_1,\ldots,\allowbreak X_{n-1})\) and \(f_2(X_1,\ldots,\allowbreak X_{n-1})\) define the same polynomial function \(\mathbb{R}^{n-1}\to\mathbb{R}\), then the polynomials are equal, meaning that their coefficients are equal. To prove this, expand the polynomials in powers of one variable and use induction on \(n\).
+
+Applying this statement, we pass from \eqref{book:equation:5:2:5:1} to the equalities
+
+\begin{equation*}
+\begin{array}{l}
+g_1(x_1,\ldots,x_{n-1})=g_2(x_1,\ldots,x_{n-1}),\\
+h_1(x_1,\ldots,x_{n-1})=h_2(x_1,\ldots,x_{n-1}),
+\end{array}
+\end{equation*}
+which show that \(Q_1=Q_2\). \BookProofEnd{}
+
+\refstepcounter{subsection}\label{book:subsection:5:2:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. The center of a quadric.}{2. The center of a quadric.}}
+\textbf{\thesubsection. The center of a quadric.} The quadric shown in Fig. \ref{book:figure:10} is visibly symmetric about the origin. The following definition captures the more general geometric situation.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:2:definition:2}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A point \(\dot{o}\) of the affine space \(\mathbb{A}\) is called a \emph{center} (or a \emph{center of symmetry}) of the quadric \(S_Q\) if, whenever a point \(\dot{o}+\mathbf{x}\) belongs to \(S_Q\), the point \(\dot{o}-\mathbf{x}\) also belongs to it. A quadric \(S\) is called \emph{central} if it has at least one center and \emph{noncentral} if it has no center.
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{10}
+\end{minipage}\end{figure}
+
+
+Suppose that a central quadric \(S\) with center \(\dot{o}\) is not a double subspace. Let
+
+\begin{equation*}
+Q(\dot{o}+\mathbf{x})=q(\mathbf{x})+2l(\mathbf{x})+\varepsilon_0=0
+\end{equation*}
+be its equation. Since \(S\) is central, the quadratic function \(Q_1(\dot{o}+\mathbf{x}):=Q(\dot{o}-\mathbf{x})\) defines the same quadric \(S\):
+
+\begin{equation*}
+Q_1(\dot{o}+\mathbf{x})=q(\mathbf{x})-2l(\mathbf{x})+\varepsilon_0=0.
+\end{equation*}
+By Theorem \ref{book:statement:5:2:theorem:1} the two functions are proportional,
+
+\begin{equation*}
+Q_1=\lambda Q,\qquad \lambda\in\mathbb{R},
+\end{equation*}
+\OriginalAnchor{228}
+and since \(q\neq0\), this is possible only when \(\lambda=1\) and \(l=0\). We already know from Subsection \ref{book:subsection:5:1:2} of § \ref{book:section:5:1} that \(l=0\) is the condition for \(\dot{o}\) to be a central point of \(Q\). We conclude that \emph{for a quadric other than a double subspace, its centers are precisely the central points of the quadratic function} \(Q\) \emph{that defines it. The set} \(C(S_Q)\) \emph{of centers of symmetry of the quadric} \(S_Q\) \emph{coincides with the set} \(C(Q)\) \emph{of central points of the quadratic function} \(Q\) \emph{and, when nonempty, is an affine subspace} (Theorem \ref{book:statement:5:1:theorem:1} of § \ref{book:section:5:1}). We have already seen how to describe this subspace in any coordinate system, so there is an effective way to decide whether a given quadric \(S\) is central.
+
+\refstepcounter{subsection}\label{book:subsection:5:2:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Canonical types of quadrics in affine space.}{3. Canonical types of quadrics in affine space.}}
+\textbf{\thesubsection. Canonical types of quadrics in affine space.} The following theorem is fundamental.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:2:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The equation of a quadric in an} \(n\)\emph{-dimensional real affine space can be reduced by an affine automorphism to exactly one of the following canonical types.}
+
+\emph{For a central quadric with a center of symmetry at the origin, the possible types are}
+
+\begin{equation*}
+\begin{array}{ll}
+I_{s,r}: x_1^2+\ldots+x_s^2-x_{s+1}^2-\ldots-x_r^2=1, & 0<s\leqslant r;\\
+I'_{s,r}: x_1^2+\ldots+x_s^2-x_{s+1}^2-\ldots-x_r^2=0, & r/2\leqslant s\leqslant r.
+\end{array}
+\end{equation*}
+\emph{For a noncentral quadric, the possible types are}
+
+\begin{equation*}
+II_{s,r}: x_1^2+\ldots+x_s^2-x_{s+1}^2-\ldots-x_r^2=-2x_{r+1},\qquad r/2\leqslant s\leqslant r.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The result is almost immediate. Apply the \hyperref[book:statement:5:1:corollary:unnumbered]{corollary} to Theorem \ref{book:statement:5:1:theorem:2} of § \ref{book:section:5:1} and observe that \(S_{\lambda Q}=S_Q\) for \(\lambda\neq0\). This lets us replace the constant \(\varphi_0\) in expression \eqref{book:equation:5:1:13:1} of § \ref{book:section:5:1} by \(-1\), provided it is nonzero. The condition \(s>0\) in \(I_{s,r}\) excludes the empty quadric. The equality \(s=r\) in \(I'_{s,r}\) corresponds to a double subspace. \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:2:definition:3}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A quadric of type \(I_{n,n}\) is called an \emph{ellipsoid}, one of type \(I_{s,n}\) with \(s<n\) a \emph{hyperboloid}, one of type \(II_{n-1,n-1}\) an \emph{elliptic paraboloid}, and one of type \(II_{s,n-1}\) with \(0<s<n-1\) a \emph{hyperbolic paraboloid}. All these quadrics are \emph{nondegenerate}.\footnote{Translator’s note. The original omitted the requirement \(0<s<n-1\) for a hyperbolic paraboloid. When all the squares have the same sign, the paraboloid is elliptic.}
+
+Quadrics of types \(I_{s,r}\) and \(I'_{s,r}\) with \(r<n\), and of type \(II_{s,r}\) with \(r<n-1\), are called \emph{cylinders}. Quadrics of type \(I'_{s,n}\) are called \emph{cones}. Cones and cylinders are collectively called \emph{degenerate} quadrics.
+
+A cone (Fig. \ref{book:figure:11}) is a quadric \(S\) of full small rank having a point \(\dot{o}\) with the property that
+
+\begin{equation}\label{book:equation:5:2:6:1}
+\dot{o}+\mathbf{x}\in S\implies \dot{o}+\lambda\mathbf{x}\in S\quad\forall\lambda\in\mathbb{R}.
+\end{equation}
+In this case the point \(\dot{o}\) is called the \emph{vertex of the cone} (it is automatically a center of symmetry), and the lines \(\dot{o}+\lambda\mathbf{x}\) are called its \emph{generators}. Only quadrics of type \(I'_{s,r}\) have the defining property \eqref{book:equation:5:2:6:1}
+\OriginalAnchor{229}
+of cones (in this case the vertex is the origin).
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{11}
+\end{minipage}\end{figure}
+
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{12}
+\end{minipage}\end{figure}
+
+
+A cylinder \(S\) (Fig. \ref{book:figure:12}) is characterized as a quadric for which there exists a vector \(\mathbf{u}\neq\mathbf{0}\) such that
+
+\begin{equation}\label{book:equation:5:2:7:1}
+\dot{p}\in S\implies \dot{p}+\lambda\mathbf{u}\in S\quad\forall\lambda\in\mathbb{R}.
+\end{equation}
+In other words, translation \(t_{\lambda\mathbf{u}}\) along \(\mathbf{u}\) maps the cylinder \(S\) to itself, so \(t_{\lambda\mathbf{u}}(S)=S\). Since \(t_{\mathbf{u}_1}\cdot t_{\mathbf{u}_2}=t_{\mathbf{u}_1+\mathbf{u}_2}\), all the vectors with property \eqref{book:equation:5:2:7:1} form a vector subspace \(U\subset V\). The planes \(\dot{p}+U\) with \(\dot{p}\in S\) are called the \emph{generators of the cylinder} \(S\). If \(V=U\oplus W\) and \(\dot{q}\in S\), then each generator \(\dot{p}+U\) meets the plane \(\dot{q}+W\) at a unique point \(\dot{r}\) (\(\overrightarrow{\dot{p}\dot{q}}=\mathbf{u}+\mathbf{w}\), with \(\mathbf{u}\in U\) and \(\mathbf{w}\in W\), so that \(\dot{p}+\mathbf{u}=\dot{q}-\mathbf{w}=\dot{r}\)). Thus the subspace \(U\subset V\) and the quadric
+
+\begin{equation*}
+S^0=S\cap(\dot{q}+W)
+\end{equation*}
+determine the cylinder \(S\) uniquely. The quadric \(S^0\) is called the \emph{base of the cylinder} \(S\).
+
+If \(\dot{p}=\dot{o}+\mathbf{x}\in S_Q\) and \(\dot{p}+\alpha\mathbf{u}\in S_Q\), so that \(Q(\dot{p})=0\) and \(Q(\dot{p}+\alpha\mathbf{u})=0\), then relation \eqref{book:equation:5:1:5:1} of § \ref{book:section:5:1} gives
+
+\begin{equation*}
+q(\alpha\mathbf{u})+2\{f(\mathbf{x},\alpha\mathbf{u})+l(\alpha\mathbf{u})\}=0.
+\end{equation*}
+Hence
+
+\begin{equation*}
+\alpha^2q(\mathbf{u})+2\alpha\{f(\mathbf{x},\mathbf{u})+l(\mathbf{u})\}=0\qquad\forall\alpha\in\mathbb{R},
+\end{equation*}
+and therefore
+
+\begin{equation}\label{book:equation:5:2:8:1}
+q(\mathbf{u})=0,\qquad f(\mathbf{x},\mathbf{u})+l(\mathbf{u})=0.
+\end{equation}
+Let \(\mathbf{u}\in U\) and let
+
+\begin{equation*}
+V=U\oplus W,\qquad W=\langle\mathbf{e}_1,\ldots,\mathbf{e}_m\rangle,\qquad U=\langle\mathbf{e}_{m+1},\ldots,\mathbf{e}_n\rangle.
+\end{equation*}
+For a quadric other than a double subspace, the translation by \(\mathbf{u}\) preserves \(S_Q\), so Theorem \ref{book:statement:5:2:theorem:1} makes \(Q(\dot{p}+\mathbf{u})\) a scalar multiple of \(Q(\dot{p})\). The quadratic parts agree, so the multiple is \(1\). Comparing the linear and constant terms now gives \(f(\mathbf{x},\mathbf{u})=0\) for every \(\mathbf{x}\) and \(l(\mathbf{u})=0\). For a double subspace, its canonical equation is a sum of squares, and a translation preserves the subspace precisely when those coordinates are unchanged. Thus, in the expression
+
+\begin{equation*}
+Q(\dot{o}+\mathbf{x})=\sum_{i,j}\varphi_{ij}x_ix_j+2\sum_j\varphi_jx_j+\varphi_0
+\end{equation*}
+\OriginalAnchor{230}
+the coefficients \(\varphi_{i,j}\) and \(\varphi_j\) with \(j>m\) vanish. Thus the canonical equation of the quadric \(S_Q\) will contain none of the coordinates corresponding to the basis vectors of the subspace \(U\). This yields the following conclusion.\footnote{Translator’s note. The original omitted the step that extends the coefficient comparison from points of \(S_Q\) to all points, and the preceding display omitted the coefficients \(\varphi_{ij}\).}
+
+\emph{If} \(r=\operatorname{rank}Q\), \emph{then} \(S_Q\) \emph{is a cylinder} \(\Longleftrightarrow r<n\) \emph{for a central quadric and} \(r<n-1\) \emph{for a noncentral quadric. Furthermore,} \(\dim U=n-r\) \emph{or} \(n-r-1\), \emph{respectively, and the base} \(S_Q^0\) \emph{of the cylinder} \(S_Q\) \emph{is a nondegenerate quadric or a cone in an affine space of dimension} \(r\) \emph{(central quadric) or} \(r+1\) \emph{(noncentral quadric).}
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:2:definition:4}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} According to the type of its base \(S^0\), a cylinder is called \emph{elliptic}, \emph{hyperbolic}, or \emph{conical}. We also speak of the \emph{cylinder over the quadric} \(S^0\).
+
+A conical cylinder also has finite vertices in the sense of \eqref{book:equation:5:2:6:1}. If the space of cylinder directions is \(U\), then the projective closures of its generating planes share the set \(\mathbb P(U)\) at infinity. This is a single point when \(\dim U=1\).\footnote{Translator’s note. The original distinguished cones from cylinders solely by whether the vertex was finite or at infinity. The statement about a single common point at infinity assumes a one-dimensional space of cylinder directions.}
+
+\refstepcounter{subsection}\label{book:subsection:5:2:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. General remarks on types of quadrics.}{4. General remarks on types of quadrics.}}
+\textbf{\thesubsection. General remarks on types of quadrics.} We defined the rank of a quadratic function \(Q\) and of its corresponding quadric \(S_Q\) as the number \(r=\operatorname{rank}q\), where \(q\) is the quadratic form associated with \(Q\). This number is often called the \emph{small rank} of the quadric \(S_Q\). In addition to \(r\), we introduce the \emph{large rank} \(\widetilde{r}\). To define it, start with the general equation of the quadric \(S_Q\) in some coordinate system \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\),
+
+\begin{equation}\label{book:equation:5:2:9:1}
+Q(\dot{o}+\mathbf{x})=\sum_{i,j=1}^n\varphi_{ij}x_ix_j+2\sum_{i=1}^n\varphi_ix_i+\varphi_0=0
+\end{equation}
+and form two matrices, the matrix \(F=(\varphi_{ij})\) of the quadratic form \(q\) and the augmented matrix
+
+\begin{equation*}
+\widetilde{F}=\left\|\begin{array}{cccc}
+\varphi_{11} & \ldots & \varphi_{1n} & \varphi_1\\
+\cdot & \cdot & \cdot & \cdot\\
+\varphi_{n1} & \ldots & \varphi_{nn} & \varphi_n\\
+\varphi_1 & \ldots & \varphi_n & \varphi_0
+\end{array}\right\|.
+\end{equation*}
+By definition, \(r=\operatorname{rank}F\) and \(\widetilde{r}=\operatorname{rank}\widetilde{F}\). For convenience, set
+
+\begin{equation*}
+\varphi_{i,n+1}=\varphi_{n+1,i}:=\varphi_i,\qquad i=1,2,\ldots,n;\qquad \varphi_{n+1,n+1}:=\varphi_0,
+\end{equation*}
+so that \(\widetilde{F}=(\varphi_{ij})_1^{n+1}\) and \(\widetilde{r}\) is the rank of the quadratic form \(\widetilde{q}\) given by
+
+\begin{equation*}
+\widetilde{q}(\mathbf{x})=\widetilde{Q}(\dot{o}+\mathbf{x})=\sum_{i,j=1}^{n+1}\varphi_{ij}x_ix_j.
+\end{equation*}
+We can set \(x_{n+1}=1\) and keep this convention in the formulas for passing from \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) to a new frame \(\{\dot{o}';\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_n'\}\),
+\OriginalAnchor{231}
+that is, we set
+
+\begin{equation*}
+\begin{array}{r@{\;}l}
+x_1 &= a_{11}x'_1+\ldots+a_{1n}x'_n+a_{1,n+1}x'_{n+1},\\
+\hdotsfor{2}\\
+x_n &= a_{n1}x'_1+\ldots+a_{nn}x'_n+a_{n,n+1}x'_{n+1},\\
+x_{n+1} &= x'_{n+1}
+\end{array}
+\end{equation*}
+\((x_{n+1}=x'_{n+1}=1)\). The change-of-basis matrix \(A=(a_{ij})_1^{n+1}\) is, of course, nonsingular. In the new coordinates the matrix of the form \(\widetilde{q}\) is evidently
+
+\begin{equation*}
+\widetilde{F}'={}^{t}\!A\cdot\widetilde{F}\cdot A.
+\end{equation*}
+Since \(\det A\neq 0\), \(\widetilde{r}\) is invariant under affine transformations. In particular, \(\widetilde{r}\) is readily computed from the equation of the quadric \(S_Q\) in canonical form. We see that the quadric \(S_Q\) is degenerate, that is, a cone or a cylinder, if \(\widetilde{r}<n+1\), or equivalently, if \(\det\widetilde{F}=0\).
+
+We have already noted that the small rank \(r\) is an affine invariant. The numbers of squares with coefficients \(\pm1\) in the canonical equation are determined by the numbers of positive and negative roots of the characteristic polynomial \(\chi_F(t)\). The quadric has a unique center precisely when \(\det F\neq 0\). Write \(b=(\varphi_1,\ldots,\allowbreak \varphi_n)^t\). The center equation is \(Fx=-b\). If \(\det F=0\), there are no centers when \(\operatorname{rank}[F\mid b]>\operatorname{rank}F\), and infinitely many when the ranks are equal. In the latter case the quadric is cylindrical. To read off the canonical type of a central quadric, use the inertia of \(F\) together with the center value \(Q(\dot{o})\). If this value is nonzero, normalize it to \(-1\) by scaling the whole equation before counting positive squares.\footnote{Translator’s note. The original used the full homogenized matrix \(\widetilde F\) in place of \([F\mid b]\) in the rank test for centers. For \(Q=x_1^2-1\), their ranks are \(2\) and \(1\), respectively, and the centers form the hyperplane \(x_1=0\).}
+
+Let us introduce a few more notions that arise naturally in the study of a quadric. Suppose we want to find the intersection of the quadric \eqref{book:equation:5:2:9:1} with a line through the point \(\dot{p}_0=(x_1^0,\ldots,\allowbreak x_n^0)\), given by
+
+\begin{equation}\label{book:equation:5:2:10:1}
+x_i=x_i^0+\alpha_i t,\qquad i=1,2,\ldots,n.
+\end{equation}
+Substituting \eqref{book:equation:5:2:10:1} into \eqref{book:equation:5:2:9:1} gives a quadratic equation in \(t\)
+
+\begin{equation}\label{book:equation:5:2:11:1}
+Q^{(0)}t^2+2Q^{(1)}t+Q^{(2)}=0
+\end{equation}
+with coefficients
+
+\begin{equation*}
+Q^{(0)}=q(\alpha),
+\end{equation*}
+\begin{equation*}
+Q^{(1)}=\sum_{i=1}^n Q_i(\dot{p}_0)\alpha_i,\qquad
+Q_i(\dot{p})=\frac{1}{2}\frac{\partial Q}{\partial x_i}=\sum_{j=1}^n\varphi_{ij}x_j+\varphi_i,
+\end{equation*}
+\begin{equation*}
+Q^{(2)}=Q(\dot{p}_0).
+\end{equation*}
+Here \(\alpha=(\alpha_1,\ldots,\allowbreak \alpha_n)\) is the direction vector of the line \eqref{book:equation:5:2:10:1}, and \(x_1,\ldots,\allowbreak x_n\) are the coordinates of a variable point \(\dot{p}\).
+
+\OriginalAnchor{232}
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:2:definition:5}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A vector \(\alpha=(\alpha_1,\ldots,\allowbreak \alpha_n)\) is called \emph{asymptotic} for a quadric \(S_Q\) if \(q(\alpha)=0\). The equation
+
+\begin{equation*}
+q(\alpha)=0
+\end{equation*}
+defines what is called the \emph{cone of asymptotic directions} of the quadric \(S_Q\).
+
+If line \eqref{book:equation:5:2:10:1} has a nonasymptotic direction, so that \(q(\alpha)\neq 0\), equation \eqref{book:equation:5:2:11:1} has two roots (possibly complex conjugates) corresponding to two points (possibly imaginary) where the line intersects the quadric. A line with an asymptotic direction can miss the quadric, meet it at one point, or lie entirely in \(S_Q\). In the last case, line \eqref{book:equation:5:2:10:1} is a straight-line generator of the quadric \(S_Q\).\footnote{Translator’s note. The original referred to line \eqref{book:equation:5:2:3:1} in place of line \eqref{book:equation:5:2:10:1}.}
+
+Suppose \(\dot{p}_0=(x_1^0,\ldots,\allowbreak x_n^0)\) is a point on the quadric, so that \(Q^{(2)}=Q(\dot{p}_0)=0\). The point \(\dot{p}_0\) is called a \emph{singular point} of the quadric \(S_Q\) if \(Q_i(\dot{p}_0)=0\) for \(i=1,\ldots,\allowbreak n\). The coordinates \(x_1^0,\ldots,\allowbreak x_n^0\) of a singular point are found from the system of linear equations
+
+\begin{equation*}
+\sum_{j=1}^n\varphi_{ij}x_j+\varphi_i=0,\quad i=1,2,\ldots,n,\qquad
+\sum_{j=1}^n\varphi_j x_j+\varphi_0=0.
+\end{equation*}
+Clearly, singular points can occur only on degenerate quadrics, and when \(\widetilde{r}=n\) there is at most one. In general the singular points lie in an \((n-\widetilde{r})\)-dimensional plane. The equation
+
+\begin{equation*}
+\sum_{i=1}^n Q_i(\dot{p}_0)(x_i-x_i^0)=0
+\end{equation*}
+defines the tangent plane to the quadric \(S_Q\) at its nonsingular point \(\dot{p}_0\).
+
+\refstepcounter{subsection}\label{book:subsection:5:2:5}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Quadrics in Euclidean space.}{5. Quadrics in Euclidean space.}}
+\textbf{\thesubsection. Quadrics in Euclidean space.} Let \(\mathbb{E}\) be an \(n\)-dimensional Euclidean space and let \(V\) be its associated vector space over \(\mathbb{R}\). As in a general affine space, a quadric \(S_Q\subset\mathbb{E}\) is given by an equation \(Q(\dot{p})=0\).
+
+The following is a direct restatement of Theorem \ref{book:statement:5:1:theorem:3} of § \ref{book:section:5:1} on \(\operatorname{Iso}(\mathbb{E})\)-equivalence of quadratic functions on \(\mathbb{E}\).
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:2:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The equation of a quadric in an \(n\)-dimensional Euclidean space \(\mathbb{E}\) can be reduced to exactly one canonical type by a suitable choice of rectangular coordinate system \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\). Specifically, central quadrics whose center of symmetry is at the origin \(\dot{o}\) fall into the following types}
+
+\begin{equation}\label{book:equation:5:2:12:1}
+\frac{x_1^2}{a_1^2}+\ldots+\frac{x_s^2}{a_s^2}-\frac{x_{s+1}^2}{a_{s+1}^2}-\ldots-\frac{x_r^2}{a_r^2}=1,\quad 0<s\leqslant r,
+\end{equation}
+\begin{equation}\label{book:equation:5:2:13:1}
+\frac{x_1^2}{a_1^2}+\ldots+\frac{x_s^2}{a_s^2}-\frac{x_{s+1}^2}{a_{s+1}^2}-\ldots-\frac{x_r^2}{a_r^2}=0,\quad \frac{r}{2}\leqslant s<r;
+\end{equation}
+\OriginalAnchor{233}
+\emph{and noncentral quadrics fall into the following types}
+
+\begin{equation}\label{book:equation:5:2:14:1}
+\frac{x_1^2}{a_1^2}+\ldots+\frac{x_s^2}{a_s^2}-\frac{x_{s+1}^2}{a_{s+1}^2}-\ldots-\frac{x_r^2}{a_r^2}+2x_{r+1}=0,\quad \frac{r}{2}\leqslant s\leqslant r
+\end{equation}
+(\emph{null quadrics and double subspaces are excluded}).
+
+The statement of Theorem \ref{book:statement:5:2:theorem:3} should be supplemented by specifying the quantities \(a_i\). In case (12),
+
+\begin{equation*}\label{book:equation:5:2:12-prime:1}
+a_i=\sqrt{\left|\frac{\varphi_0}{\lambda_i}\right|}>0,\qquad i=1,\ldots,r,
+\tag{12'}
+\end{equation*}
+where \(0\neq\varphi_0=Q(\dot{o})\) and \(\lambda_1,\ldots,\allowbreak \lambda_r\) are the characteristic roots (eigenvalues) of the symmetric matrix \(F=(\varphi_{ij})\). The variables \(x_i\) can always be numbered so that, in the expression
+
+\begin{equation*}
+Q(\dot{o}+\mathbf{x})=\lambda_1 x_1^2+\ldots+\lambda_r x_r^2+\varphi_0
+\end{equation*}
+the quantities \(\lambda_i\) and \(\varphi_0\) satisfy the inequalities
+
+\begin{equation*}
+\lambda_1\varphi_0<0,\quad \ldots,\quad \lambda_s\varphi_0<0;\qquad \lambda_i\varphi_0>0,\quad i>s.
+\end{equation*}
+In case (13) we set
+
+\begin{equation*}\label{book:equation:5:2:13-prime:1}
+a_i=\frac{1}{\sqrt{|\lambda_i|}}>0,\qquad i=1,2,\ldots,r,
+\tag{13'}
+\end{equation*}
+The condition \(s\geqslant r/2\) can always be met by multiplying both sides of the equation by \(-1\) if necessary.
+
+In case (14) we take
+
+\begin{equation*}
+\lambda_1\mu>0,\quad \ldots,\quad \lambda_s\mu>0;\qquad \lambda_i\mu<0,\quad i>s,
+\end{equation*}
+so that
+
+\begin{equation*}\label{book:equation:5:2:14-prime:1}
+a_i=\sqrt{\left|\frac{\mu}{\lambda_i}\right|}>0,\quad i=1,\ldots,r.
+\tag{14'}
+\end{equation*}
+The affine names for nondegenerate quadrics are also used for Euclidean quadrics. These are the \emph{ellipsoid} in \eqref{book:equation:5:2:12:1} with \(s=n\), shown in Fig. \ref{book:figure:13}, the \emph{hyperboloid} in \eqref{book:equation:5:2:12:1} with \(0<s<r=n\), shown in Figs. \ref{book:figure:14} and \ref{book:figure:15}, the \emph{elliptic paraboloid} in \eqref{book:equation:5:2:14:1} with \(s=n-1\), shown in Fig. \ref{book:figure:16}, and the \emph{hyperbolic paraboloid} in \eqref{book:equation:5:2:14:1} with \(0<s<r=n-1\). The parameters \(a_i\) in \eqref{book:equation:5:2:12:1} and \eqref{book:equation:5:2:14:1} are Euclidean invariants up to permutation within each sign group. For an ellipsoid they are its \emph{semiaxes}. In \eqref{book:equation:5:2:13:1}, simultaneous positive scaling of all \(a_i\) leaves the cone unchanged. The invariant parameters for the cone are their ratios, or the \(a_i\) after imposing \(\max_i a_i=1\). In \eqref{book:equation:5:2:13:1} and \eqref{book:equation:5:2:14:1}, if the positive and negative groups have the same size, the two groups may be exchanged. From the affine point of view, for example, for any given \(n\) all ellipsoids are equivalent to the “unit sphere.” From the Euclidean point of view, even a sphere has an invariant of its own, its radius \(R=a_1=\ldots=a_n\) (a sphere is an ellipsoid with equal semiaxes). An ellipsoid whose semiaxes satisfy \(a_1\geqslant a_2\geqslant\ldots\geqslant a_n>0\) can clearly be regarded as inscribed in a sphere of radius \(a_1\), since the distance from the center to a point \((x_1,\ldots,\allowbreak x_n)\) on the ellipsoid is \(\sqrt{x_1^2+\ldots+x_n^2}\) and\footnote{Translator’s note. The original omitted the common rescaling freedom in \eqref{book:equation:5:2:13:1}. The values in \eqref{book:equation:5:2:13-prime:1} are for a fixed defining function \(Q\). Multiplying \(Q\) by \(c>0\) multiplies every \(a_i\) in \eqref{book:equation:5:2:13-prime:1} by \(c^{-1/2}\).}
+
+\begin{equation*}
+1=\frac{x_1^2}{a_1^2}+\ldots+\frac{x_n^2}{a_n^2}\geqslant\frac{1}{a_1^2}(x_1^2+\ldots+x_n^2),
+\end{equation*}
+\OriginalAnchor{234}
+that is, \(x_1^2+\ldots+x_n^2\leqslant a_1^2\), with equality at the point \((a_1,0,\ldots,\allowbreak 0)\). Similarly, \(a_n\) is the radius of the sphere inscribed in the ellipsoid.
+
+In the case of a hyperboloid, the semiaxes \(a_{s+1},\ldots,\allowbreak a_n\) are called \emph{imaginary semiaxes}. The name reflects the fact that the section of the hyperboloid by the plane \(x_1=\ldots=x_s=0\) contains no real points. In general, studying quadrics by means of sections is a standard geometric technique that helps visualize the higher-dimensional picture.
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedPanel{13}\hfill\BookNumberedPanel{14}\hfill\BookNumberedPanel{15}
+\par\medskip
+\BookNumberedPanel{16}\hspace{.07\linewidth}\BookNumberedPanel{17}
+\end{minipage}\end{figure}
+
+\OriginalAnchor{235}
+Sections of an ellipsoid by hyperplanes \(x_i=c,\ |c|<a_i\) are again ellipsoids, in a space of dimension \(n-1\). Sections of hyperboloids are more varied. We can draw the hyperbola \(x_1^2/a_1^2-x_2^2/a_2^2=1\) for \(n=2\) and the two-sheeted and one-sheeted hyperboloids\footnote{Translator’s note. The original printed \(c<a_i\) in place of \(|c|<a_i\). After substituting \(x_i=c\), the remaining squared terms sum to \(1-c^2/a_i^2\). At \(|c|=a_i\) the section is one point, and at \(|c|>a_i\) it is empty.}
+
+\begin{equation*}
+\frac{x_1^2}{a_1^2}-\frac{x_2^2}{a_2^2}-\frac{x_3^2}{a_3^2}=1,\qquad
+\frac{x_1^2}{a_1^2}+\frac{x_2^2}{a_2^2}-\frac{x_3^2}{a_3^2}=1
+\end{equation*}
+for \(n=3\) (Figs. \ref{book:figure:14}, \ref{book:figure:15}).
+
+For \(n=4\), the three different types of hyperboloids can be reduced to these surfaces and to ellipsoids by taking sections. For example, the two-sheeted hyperboloid
+
+\begin{equation*}
+\frac{x_1^2}{a_1^2}-\frac{x_2^2}{a_2^2}-\frac{x_3^2}{a_3^2}-\frac{x_4^2}{a_4^2}=1,
+\end{equation*}
+which occurs in relativity theory, consists of two connected components lying in the half-spaces \(x_1\geqslant a_1\) and \(x_1\leqslant-a_1\). Its sections by the hyperplanes \(x_i=\mathrm{const},\,i>1\) are ordinary two-sheeted hyperboloids, and a section by a hyperplane \(x_1=\mathrm{const},\,|x_1|>a_1\) is an ellipsoid. The family of paraboloids is just as varied. We omit a detailed analysis of paraboloids as well as of cones and cylinders (elliptic, hyperbolic, and parabolic).\footnote{Translator’s note. The original printed \(x_1\leqslant a_1\) for the second half-space. Setting \(x_i=c\) for \(i>1\) gives another two-sheeted hyperboloid with right side \(1+c^2/a_i^2\). Setting \(x_1=c\) instead gives a section that is an ellipsoid, a point, or empty according as \(|c|\) is greater than, equal to, or less than \(a_1\).}
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:5:2:exercise:1}Verify that in a three-dimensional affine space \(\mathbb{A}\) over \(\mathbb{R}\), any quadric can be given by one of the following equations in a suitable coordinate system.\footnote{Translator’s note. These are standard equations of positive quadratic rank. Entries 6, 9, and 16 all have empty real zero sets. Counting real point sets up to affine equivalence therefore gives fourteen nonempty classes and one empty class.}
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+\(x_1^2+x_2^2+x_3^2=1\);
+
+\item 
+\(x_1^2+x_2^2-x_3^2=1\);
+
+\item 
+\(x_1^2+x_2^2-x_3^2=-1\);
+
+\item 
+\(x_1^2-x_2^2=2x_3\);
+
+\item 
+\(x_1^2+x_2^2=2x_3\);
+
+\item 
+\(x_1^2+x_2^2+x_3^2=-1\);
+
+\item 
+\(x_1^2+x_2^2-x_3^2=0\);
+
+\item 
+\(x_1^2+x_2^2+x_3^2=0\);
+
+\item 
+\(x_1^2+x_2^2=-1\);
+
+\item 
+\(x_1^2+x_2^2=1\);
+
+\item 
+\(x_1^2=2x_2\);
+
+\item 
+\(x_1^2-x_2^2=1\);
+
+\item 
+\(x_1^2-x_2^2=0\);
+
+\item 
+\(x_1^2-1=0\);
+
+\item 
+\(x_1^2+x_2^2=0\);
+
+\item 
+\(x_1^2+1=0\)
+
+\item 
+\(x_1^2=0\).
+
+\end{enumerate}
+\BookExerciseStart{2}{}{book:statement:5:2:exercise:2}Let \(S\) be a quadric in a Euclidean point space \(\mathbb{E}\). If its equation in the orthonormal frame \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) is
+
+\begin{equation*}
+\sum_{i=1}^n\lambda_i x_i^2+2\sum_{i=1}^n\mu_i x_i+\mu_0=0,
+\end{equation*}
+\BookExerciseContinue{}we call this a frame of \emph{principal directions} of the quadric \(S\) (recall the “principal axes” of a quadratic form). Find the principal directions of the following quadrics.
+
+\BookHangingLabel{2}{a)}\(2x^2+y^2-3z^2+12xy+4xz+8yz+18=0\);
+
+\BookHangingLabel{2}{b)}\(6x^2+5y^2+7z^2+4xy-4xz-8x-10y+14z-6=0\).
+
+\OriginalAnchor{236}
+\BookExerciseStart{3}{}{book:statement:5:2:exercise:3}Exercise \hyperref[book:statement:3:3:exercise:8]{3.3.8}, on the extreme values of a real quadratic form \(q(\mathbf{x})\), can be given a more geometric interpretation. Recall that we are considering the values of \(q(\mathbf{v})\) for \(\|\mathbf{v}\|=1\), or equivalently, the values of \(q(\mathbf{v})/\|\mathbf{v}\|^2\). Suppose \(q\) has a positive value on the unit sphere. Verify that
+
+\begin{equation*}
+\frac{1}{\max_{\|\mathbf{v}\|=1}q(\mathbf{v})}=\min_{q(\mathbf{v})=1}\|\mathbf{v}\|^2
+\end{equation*}
+\BookExerciseContinue{}If \(q\) is positive definite, the analogous identity holds with \(\max\) and \(\min\) interchanged. Suppose, for instance, that \(n=2\) and \(q(\mathbf{v})=\alpha x^2+2\beta xy+\gamma y^2=1\) is the equation of an ellipse. Let \(\lambda_i\), \(i=1,2\), be the roots of the characteristic polynomial \(\lambda^2-(\alpha+\gamma)\lambda+(\alpha\gamma-\beta^2)=0\) and let \((x_i,y_i)\) be the corresponding extremal points. Then \(x_i^2+y_i^2=1/\lambda_i\), so the reciprocals of the two roots give the squares of the minimum and maximum distances from the origin to the ellipse. This also yields the perpendicularity condition for the principal axes (directions) of the ellipse and the formula \(\pi/\sqrt{\alpha\gamma-\beta^2}\) for its area (justify this!).\footnote{Translator’s note. The original omitted the reciprocal and the constraint \(q(v)=1\). For unit \(u\) with \(q(u)>0\), the ray through \(u\) meets the level set at \(v=u/\sqrt{q(u)}\), so \(\|v\|^2=1/q(u)\).}
+
+\BookExerciseStart{4}{}{book:statement:5:2:exercise:4}For which values of the parameter \(t\) is the quadric
+
+\begin{equation*}
+x_1^2+x_2^2+x_3^2+2tx_1x_2+2tx_1x_3+2tx_2x_3-4t=0
+\end{equation*}
+\BookExerciseContinue{}an ellipsoid?
+
+\BookExerciseStart{5}{}{book:statement:5:2:exercise:5}Find the affine type of the curve obtained by intersecting the quadric
+
+\begin{equation*}
+x_1^2+5x_2^2+x_3^2+2x_1x_2+2x_2x_3+6x_1x_3-2x_1+6x_2+2x_3=0
+\end{equation*}
+\BookExerciseContinue{}with the plane \(2x_1-x_2+x_3=0\).
+
+\BookExerciseStart{6}{}{book:statement:5:2:exercise:6}When do two hyperboloids have the same asymptotic cone as a subset of affine space?
+
+\BookExerciseStart{7}{}{book:statement:5:2:exercise:7}Which quadric does the Shukhov Tower in Moscow (Fig. \ref{book:figure:17}) resemble?
+
+\section[\BookHeading{Projective spaces}{Projective spaces}]{Projective spaces}
+\BookSectionLabel{book:section:5:3}
+The development of projective geometry, especially in the first half of the nineteenth century, had a substantial influence on all of mathematics. We will touch on only a few facts about it and refer the reader to the textbook [2] and the specialist literature for details.
+
+\refstepcounter{subsection}\label{book:subsection:5:3:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Models of the projective plane.}{1. Models of the projective plane.}}
+\textbf{\thesubsection. Models of the projective plane.} In an affine plane over a field \(\mathfrak{K}\), any two distinct points lie on a unique line, and any two nonparallel lines meet at a unique point.
+
+Recall from analytic geometry the construction of the projective plane \(\mathbb{P}^2=\mathfrak{K}\mathbb{P}^2\), which has the following properties.
+
+\BookHangingLabel{0}{i)}Any two distinct points lie on a unique line.
+
+\BookHangingLabel{0}{ii)}Any two distinct lines meet at a unique point.
+
+To construct \(\mathbb{P}^2\), start with an arbitrary three-dimensional vector space \(V\) over \(\mathfrak{K}\) and define \(\mathbb{P}^2=\mathbb{P}(V)\) by taking a point \(p\in\mathbb{P}(V)\) to be a one-dimensional vector subspace (a line) in \(V\), and a line \(L\subset\mathbb{P}(V)\) to be a two-dimensional vector subspace in \(V\). A point \(p\) lies on the projective line \(L\) (or is incident with \(L\)) when the vector subspace \(p\) is contained in \(L\). Incidence property i) clearly holds. For two distinct points \(p\ne q\), the corresponding lines in \(V\) are distinct, so their sum is a two-dimensional subspace \(L\). This is a line in \(\mathbb{P}(V)\) and the only
+\OriginalAnchor{237}
+line containing \(p\) and \(q\). Furthermore, distinct projective lines \(L\) and \(M\) are distinct two-dimensional subspaces in \(V\), so their sum \(L+M\) in \(V\) must be the whole space \(V\). Formula \eqref{book:equation:1:2:7:1} in § \ref{book:section:1:2} of Chapter \ref{book:chapter:1} therefore gives
+
+\begin{equation*}
+\dim(L\cap M)=\dim L+\dim M-\dim(L+M)=2+2-3=1.
+\end{equation*}
+This means that \(L\cap M\) is a one-dimensional vector subspace, hence the unique point \(p\in\mathbb{P}(V)\) at which the projective lines \(L\) and \(M\) intersect. Thus incidence property ii) also holds.\footnote{Translator’s note. The original called \(p\) on the preceding page and \(L\cap M\) here affine subspaces. Both are one-dimensional vector subspaces of \(V\).}
+
+The model of the projective plane given above is closely related to what is called a bundle in affine space. The following model makes it easier to visualize the projective plane.
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{18}
+\end{minipage}\end{figure}
+
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{19}
+\end{minipage}\end{figure}
+
+
+Let \(\mathfrak{K}=\mathbb{R}\) be the field of real numbers. In the Euclidean space \(\mathbb{E}=\mathbb{R}^3\), take the two-dimensional sphere
+
+\begin{equation*}
+S^2\colon x^2+y^2+z^2=1.
+\end{equation*}
+Every line through the origin \(\dot{o}\) in \(\mathbb{R}^3\) intersects the unit sphere at two antipodal points, and every plane containing \(\dot{o}\) intersects the sphere in a great circle.
+
+In the projective space \(\mathbb{RP}^2\), take a point to be a pair \((t,t')\) of antipodal points (Fig. \ref{book:figure:18}), and a line to be a great circle on \(S^2\). The point \(p=(t,t')\) lies on the line \(L\) when the great circle \(L\) passes through \(t\) and \(t'\). Clearly, any two distinct great circles intersect on \(S^2\) in exactly one pair \((t,t')\) of antipodal points. Incidence properties i) and ii) hold.
+
+We can restrict our attention to the lower hemisphere \(S_-^2\), which consists of all points \((x,y,z)\) in \(\mathbb{R}^3\) with \(x^2+y^2+z^2=1\) and \(z\leqslant0\) (Fig. \ref{book:figure:19}). Its boundary is the equator \(S^1\subset S^2\) with equations \(x^2+y^2=1\) and \(z=0\). Of two antipodal points on the sphere \(S^2\),
+\OriginalAnchor{238}
+at least one must lie on \(S_-^2\). Both lie there only when they are antipodal points of the equator \(S^1\). A point \(p\in\mathbb{RP}^2\) is therefore a point of the hemisphere \(S_-^2\), with antipodal points of its equator identified. A line \(L\) in \(\mathbb{RP}^2\) is the intersection of \(S_-^2\) with any great circle on \(S^2\). In particular, the equator \(S^1\) itself, with antipodal points identified, is a line in \(\mathbb{RP}^2\).
+
+Consider the affine plane \(\Pi\) tangent to the hemisphere \(S_-^2\) at its south pole \((0,0,-1)\), and project the hemisphere from the origin \(\dot{o}\) onto \(\Pi\). That is, the point \(t\in S_-^2\setminus S^1\) is sent to the point \(t^*\in\Pi\) on the line joining \(\dot{o}\) and \(t\). The projection
+
+\begin{equation*}
+\sigma\colon S_-^2\setminus S^1\to\Pi
+\end{equation*}
+is clearly a bijection. Every projective line other than \(L_0\) is represented by a great circle other than the equator. After its point on \(L_0\) is omitted, \(\sigma\) maps it to a line in \(\Pi\). The map \(\sigma^{-1}\) sends points to points and preserves incidence. The image of \(\sigma^{-1}\) consists of all points in \(\mathbb{RP}^2\) except those of the line \(L_0\) represented by the equator \(S^1\) of the hemisphere \(S_-^2\). Thus the projective plane can be obtained from the affine plane by adjoining all points of a new projective line \(L_0\), called the \emph{line at infinity}. Under \(\sigma^{-1}\), any family of parallel lines in the affine plane maps to arcs of great circles on \(S_-^2\) that pass through the endpoints of some diameter of the equator \(S^1\). This determines a pair \((t,t')\) of antipodal points on the equator, which by convention is one point on \(L_0\). Adjoining the line at infinity to the affine plane therefore supplies intersection points for all pairs of parallel lines that do not intersect in \(\Pi\). Note that the line at infinity \(L_0\) is not an affine line.\footnote{Translator’s note. The original changed the projection symbol from \(\sigma\) to \(\pi\) and omitted the exception \(L_0\). The vector plane representing \(L_0\) is parallel to the chart plane and does not meet it.}
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{20}
+\end{minipage}\end{figure}
+
+
+For the projective line \(\mathbb{RP}^1\), the points of a circle (a one-dimensional sphere) provide a model directly, with antipodal points kept distinct. Indeed, \(\mathbb{RP}^1\) is the pencil of lines through a fixed point \(\dot{o}\) of the ordinary plane (Fig. \ref{book:figure:20}). On a fixed circle \(S^1\) through \(\dot{o}\), each nontangent line of the pencil corresponds to its second intersection with \(S^1\). The point \(\dot{o}\) corresponds to the tangent to \(S^1\) at \(\dot{o}\). Thus the circle is a model of the projective line.\footnote{Translator’s note. The original omitted the word “second.” Every line of the pencil already contains the fixed point \(o\). The tangent is represented by the double intersection at \(o\).}
+
+\OriginalAnchor{239}
+\refstepcounter{subsection}\label{book:subsection:5:3:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Projective space of arbitrary dimension.}{2. Projective space of arbitrary dimension.}}
+\textbf{\thesubsection. Projective space of arbitrary dimension.} Once we have a picture of the projective line and the projective plane, we can readily introduce projective spaces of higher dimension over any field. We can view such a space as a set of points together with certain distinguished subsets called \emph{projective subspaces}, subject to natural axioms, or incidence relations. The axiomatic approach, also known as the \emph{synthetic} approach, has its advantages, but it is rather roundabout and better suited to a separate course. We will take a direct approach, essentially equivalent to considering a bundle in affine space.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:3:definition:1}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The \emph{projective space} \(\mathbb{P}^n=\mathfrak{K}\mathbb{P}^n=\mathbb{P}(V)\) of dimension \(n\) over the field \(\mathfrak{K}\) is the set of (homogeneous or vector) lines of an \((n+1)\)-dimensional vector space \(V\) over \(\mathfrak{K}\). The lines of \(V\) are called \emph{points of the space} \(\mathfrak{K}\mathbb{P}^n\). If \(U\subset V\) is an \((m+1)\)-dimensional vector subspace of \(V\), the subset \(\mathbb{P}(U)\subset\mathbb{P}(V)\) consisting of all lines of \(V\) contained in \(U\) is called a \emph{projective subspace} (or a \emph{projective linear variety} or \emph{plane}) of dimension \(m\) in \(\mathbb{P}^n\). When \(m=n-1\), it is called a \emph{projective hyperplane}. By convention, \(\mathbb{P}(\{\mathbf{o}\})=\varnothing\) is the empty set.
+
+Equivalently, the \emph{projective space} generated by a vector space \(V\) over \(\mathfrak{K}\) is the quotient set \(\mathbb{P}(V)\) of the complement \(V^*\) of \(\{\mathbf{0}\}\) in \(V\) under the equivalence relation on \(\mathbf{x}\) and \(\mathbf{y}\) in \(V^*\) given by\footnote{Translator’s note. The original defined \(V^*\) as the complement of \(\{\mathbf{x}\}\) in place of \(\{\mathbf{0}\}\).}
+
+\begin{equation*}
+\mathbf{x}\sim\mathbf{y}\Longleftrightarrow\exists\lambda\in\mathfrak{K}^*,\quad\mathbf{x}=\lambda\mathbf{y}.
+\end{equation*}
+The equivalence class \(\widetilde{\mathbf{x}}\) determined by an element \(\mathbf{x}\in V^*\) (a nonzero vector \(\mathbf{x}\in V\)) is a point of the projective space \(\mathbb{P}(V)\). Thus, by definition,
+
+\begin{equation}\label{book:equation:5:3:1:1}
+\widetilde{\lambda\mathbf{x}}=\widetilde{\mathbf{x}}\qquad\forall\lambda\in\mathfrak{K}^*.
+\end{equation}
+The map \(\Pi\colon\mathbf{x}\mapsto\widetilde{\mathbf{x}}\) is called the \emph{canonical map} from \(V^*\) onto the quotient set \(\mathbb{P}(V)\). Note that \(\mathbb{P}(V)\) has no defined linear operations. For example, the rule \(\widetilde{\mathbf{x}}\oplus\widetilde{\mathbf{y}}=\widetilde{\mathbf{x}+\mathbf{y}}\) is unavailable. A two-dimensional vector subspace \(U\subset V\) determines a projective line \(\mathbb{P}(U)\), and a three-dimensional vector subspace determines a projective plane. If \(U\subset W\), meaning that \(U\) is a vector subspace of another subspace \(W\subset V\), then \(\mathbb{P}(U)\subset\mathbb{P}(W)\), since every line of \(V\) contained in \(U\) is also contained in \(W\). If \(\mathbb{P}(U)\subset\mathbb{P}(W)\), we say that the projective subspace \(\mathbb{P}(U)\) \emph{lies on} or \emph{is incident with} \(\mathbb{P}(W)\). It makes
+\OriginalAnchor{240}
+sense to set
+
+\begin{equation*}
+\mathbb{P}(U)\cap\mathbb{P}(U')=\mathbb{P}(U\cap U').
+\end{equation*}
+For every set \(S\subset\mathbb{P}(V)\), there is a smallest projective subspace \(\mathbb{P}(U)\) containing it. If \(S=\{\widetilde{\mathbf{x}}_1,\widetilde{\mathbf{x}}_2,\ldots\}\), then \(U=\langle\mathbf{x}_1,\mathbf{x}_2,\ldots\rangle_{\mathfrak{K}}\). We call \(S\) a \emph{generating set} for \(\mathbb{P}(U)\). The smallest projective subspace containing \(\mathbb{P}(U)\) and \(\mathbb{P}(U')\) is clearly \(\mathbb{P}(U+U')\). Each subspace \(\mathbb{P}(W)\) can itself be regarded as a projective space with distinguished subsets \(\mathbb{P}(U)\) for \(U\subset W\).
+
+\refstepcounter{subsection}\label{book:subsection:5:3:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Homogeneous coordinates.}{3. Homogeneous coordinates.}}
+\textbf{\thesubsection. Homogeneous coordinates.} Let \((\mathbf{e}_0,\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) be a basis of the vector space \(V\). If
+
+\begin{equation*}
+\mathbf{x}=\xi_0\mathbf{e}_0+\xi_1\mathbf{e}_1+\ldots+\xi_n\mathbf{e}_n\in V^*,
+\end{equation*}
+then \(\xi_0,\xi_1,\ldots,\allowbreak \xi_n\) are called the \emph{homogeneous coordinates} of the point \(\widetilde{\mathbf{x}}\) with respect to the basis \((\mathbf{e}_i)\) of \(V\). Any tuple \((\xi_i)\) of \(n+1\) elements of the field \(\mathfrak{K}\) with at least one nonzero entry is a system of \emph{homogeneous} (or \emph{projective}) coordinates of some point in \(\mathbb{P}(V)\) with respect to \((\mathbf{e}_i)\). Two such tuples \((\xi_i)\) and \((\mu_i)\) are homogeneous coordinates of the same point in \(\mathbb{P}(V)\) with respect to the same basis \((\mathbf{e}_i)\) if and only if \(\mu_i=\lambda\xi_i\), \(i=0,1,\ldots,\allowbreak n\), for some \(\lambda\ne0\) in \(\mathfrak{K}\). We express this by writing
+
+\begin{equation*}
+\widetilde{\mathbf{x}}=(\xi_0:\xi_1:\ldots:\xi_n),
+\end{equation*}
+which indicates a one-to-one correspondence between the point \(\widetilde{\mathbf{x}}\in\mathbb{P}(V)\) and the class of mutually proportional tuples of its homogeneous coordinates in the given basis.
+
+If \((\mathbf{e}_0',\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_n')\) is another basis of \(V\), with
+
+\begin{equation*}
+\mathbf{e}_j'=\sum_{i=0}^n a_{ij}\mathbf{e}_i,\qquad 0\leqslant j\leqslant n,
+\end{equation*}
+then \((\xi_0',\xi_1',\ldots,\allowbreak \xi_n')\) is a system of homogeneous coordinates of the point \(\widetilde{\mathbf{x}}\) with respect to the basis \((\mathbf{e}_i')\) if and only if there is a \(\lambda\in\mathfrak{K}^*\) such that
+
+\begin{equation}\label{book:equation:5:3:2:1}
+\lambda\xi_i=\sum_{j=0}^n a_{ij}\xi_j',\qquad 0\leqslant i\leqslant n.
+\end{equation}
+Indeed,\footnote{Translator’s note. The original printed \(i\) in place of the summation index \(j\) in \eqref{book:equation:5:3:2:1}.}
+
+\begin{equation*}
+(\xi_0:\xi_1:\ldots:\xi_n)=\widetilde{\mathbf{x}}=(\xi_0':\xi_1':\ldots:\xi_n'),
+\end{equation*}
+and it suffices to recall the rule in Chapter \ref{book:chapter:1} for converting from new coordinates to old ones.
+
+Theorem \ref{book:statement:1:3:theorem:4} (§ \ref{book:section:1:3} of Chapter \ref{book:chapter:1}) also shows that every subspace \(\mathbb{P}(U)\subset\mathbb{P}(V)\) is defined in the given basis \((\mathbf{e}_i)\) by
+\OriginalAnchor{241}
+a system of homogeneous linear equations
+
+\begin{equation}\label{book:equation:5:3:3:1}
+\begin{gathered}
+a_{10}\xi_0+a_{11}\xi_1+\ldots+a_{1n}\xi_n=0,\\
+\ldots\ldots\ldots\ldots\ldots\ldots\ldots\\
+a_{r0}\xi_0+a_{r1}\xi_1+\ldots+a_{rn}\xi_n=0.
+\end{gathered}
+\end{equation}
+\refstepcounter{subsection}\label{book:subsection:5:3:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Affine charts.}{4. Affine charts.}}
+\textbf{\thesubsection. Affine charts.} In the vector space \(V\) with basis \((\mathbf{e}_i)\), single out the vector subspace
+
+\begin{equation*}
+V_0=\langle\mathbf{e}_1,\mathbf{e}_2,\ldots,\mathbf{e}_n\rangle,
+\end{equation*}
+and in the affine space \((\mathbb{E}=V,V)\), take the hyperplane
+
+\begin{equation*}
+\mathbb{E}_0=\mathbf{e}_0+V_0=\{\mathbf{e}_0+\mathbf{x}\mid\mathbf{x}\in V_0\}.
+\end{equation*}
+As we already know, the pair \((\mathbb{E}_0,V_0)\) is an affine space if, for \(\dot{a}:=\mathbf{a}=\mathbf{e}_0+\mathbf{a}'\) and \(\dot{b}=\mathbf{e}_0+\mathbf{b}'\), we define
+
+\begin{equation*}
+\overrightarrow{ab}=\mathbf{b}'-\mathbf{a}'.
+\end{equation*}
+A line \(\langle\mathbf{x}\rangle\subset V\) that is not contained in \(V_0\) meets \(\mathbb{E}_0\) at exactly one point. Indeed,
+
+\begin{equation*}
+\mathbf{x}\notin V_0\Longrightarrow\mathbf{x}=\xi_0\mathbf{e}_0+\ldots+\xi_n\mathbf{e}_n,\qquad \xi_0\ne0.
+\end{equation*}
+Thus \(\lambda\mathbf{x}=\lambda\xi_0\mathbf{e}_0+\ldots+\lambda\xi_n\mathbf{e}_n=\mathbf{e}_0+\mathbf{y}\), with \(\mathbf{y}\in V_0\), if and only if \(\lambda\xi_0=1\).
+
+Assign to each line \(\langle\mathbf{x}\rangle\) its point of intersection \(\langle\mathbf{x}\rangle\cap\mathbb{E}_0\). This gives a bijection
+
+\begin{equation*}
+\Phi\colon\langle\mathbf{x}\rangle\mapsto\langle\mathbf{x}\rangle\cap\mathbb{E}_0
+\end{equation*}
+between the lines \(\langle\mathbf{x}\rangle\not\subseteq V_0\) and the points of the affine space \(\mathbb{E}_0\). In other words, \(\Phi\) induces a bijection
+
+\begin{equation}\label{book:equation:5:3:4:1}
+\Phi_0\colon\mathbb{P}(V)\setminus\mathbb{P}(V_0)\longrightarrow\mathbb{E}_0.
+\end{equation}
+Here \(\mathbb{P}(V)\setminus\mathbb{P}(V_0)\) means the projective space \(\mathbb{P}(V)\) with the hyperplane \(\mathbb{P}(V_0)\) removed.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:3:definition:2}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The affine space \(\mathbb{E}_0\) together with the map \(\Phi_0\) (and sometimes simply \(\mathbb{P}(V)\setminus\mathbb{P}(V_0)\), identified with \(\mathbb{E}_0\)) is called an \emph{affine chart} of the projective space \(\mathbb{P}(V)\). The hyperplane \(\mathbb{P}(V_0)\) is called the \emph{hyperplane at infinity} with respect to the chart \(\mathbb{E}_0\). Points and planes contained in \(\mathbb{P}(V_0)\) are also said to be at infinity.
+
+Let us express the same construction in coordinates. By definition, \(\mathbb{P}(V)\setminus\mathbb{P}(V_0)\) consists of the points \(\widetilde{\mathbf{x}}=(\xi_0:\xi_1:\ldots:\xi_n)\) with \(\xi_0\ne0\). In \(\mathbb{E}_0\), choose the affine coordinate system \(\{\dot{e}_0;\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\), where \(\dot{e}_0=\mathbf{e}_0\) is a point of \(\mathbb{E}_0\) and \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\) are basis vectors of the space \(V_0\) associated with \(\mathbb{E}_0\). To find the affine coordinates of the point \(\widetilde{\mathbf{x}}\), find the intersection of the line \(\langle\mathbf{x}\rangle=\langle\xi_0\mathbf{e}_0+\xi_1\mathbf{e}_1+\ldots+\xi_n\mathbf{e}_n\rangle\) with \(\mathbb{E}_0\). We have seen that this point has the following
+\OriginalAnchor{242}
+form
+
+\begin{equation*}
+\mathbf{e}_0+\frac{\xi_1}{\xi_0}\mathbf{e}_1+\ldots+\frac{\xi_n}{\xi_0}\mathbf{e}_n.
+\end{equation*}
+Thus, in the coordinate system \(\{\dot{e}_0;\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) of the chart \(\mathbb{E}_0\), the affine coordinates of the point \(\widetilde{\mathbf{x}}\) are \(\xi_1/\xi_0,\ldots,\allowbreak \xi_n/\xi_0\).
+
+By assigning to the point \(\widetilde{\mathbf{x}}\in\mathbb{P}(V)\setminus\mathbb{P}(V_0)\) the coordinates of the point \(\Phi_0(\widetilde{\mathbf{x}})\in\mathbb{E}_0\), we obtain an affine (or inhomogeneous) coordinate system in \(\mathbb{P}(V)\), defined only on the set \(\mathbb{P}(V)\setminus\mathbb{P}(V_0)\). There is a bijection between the points of this set and their inhomogeneous coordinates in a fixed basis.
+
+If \(U\) is a vector subspace of \(V\) of dimension \(m+1\), then the \(m\)-dimensional projective plane \(\mathbb{P}(U)\) either lies at infinity with respect to \(\mathbb{E}_0\) (when \(U\subset V_0\)), or has image
+
+\begin{equation*}
+\Phi_0\bigl(\mathbb{P}(U)\bigr)=U\cap\mathbb{E}_0=\mathbf{u}_0+U_0,\qquad \mathbf{u}_0\in U\cap\mathbb{E}_0,\quad U_0=U\cap V_0
+\end{equation*}
+which is an \(m\)-dimensional affine plane in the chart \(\mathbb{E}_0\). Conversely, to any \(m\)-dimensional affine plane \(\mathbf{u}_0+U_0\subset\mathbb{E}_0\) there corresponds an \(m\)-dimensional projective plane \(\mathbb{P}(U)\), where \(U=\langle\{\mathbf{u}_0\}\cup U_0\rangle\). This argument shows that \(\Phi_0\) gives both a bijection between the points of \(\mathbb{P}(V)\setminus\mathbb{P}(V_0)\) and \(\mathbb{E}_0\) and a correspondence between planes of equal dimension. In this sense, \(\mathbb{P}(V)\) is obtained from \(\mathbb{E}_0\) by adjoining the hyperplane at infinity.\footnote{Translator’s note. The original used the fixed chart origin \(\mathbf e_0\) in place of a point \(\mathbf u_0\) of the affine plane. An arbitrary plane in the chart need not contain \(\mathbf e_0\).}
+
+If we replace \(\mathbf{e}_0\) with the vector \(\mathbf{e}_i\) and \(V_0\) with the hyperplane
+
+\begin{equation*}
+V_i=\langle\mathbf{e}_0,\ldots,\mathbf{e}_{i-1},\mathbf{e}_{i+1},\ldots,\mathbf{e}_n\rangle,
+\end{equation*}
+we obtain another affine chart \((\mathbb{E}_i,\Phi_i)\). It consists of the points \((\xi_0:\xi_1:\ldots:\xi_n)\) with \(\xi_i\ne0\). In \(\mathbb{E}_i\) with coordinate system \(\{\dot{e}_i;\mathbf{e}_0,\ldots,\allowbreak \mathbf{e}_{i-1},\mathbf{e}_{i+1},\ldots,\allowbreak \mathbf{e}_n\}\), the affine coordinates of the point \((\xi_0:\xi_1:\ldots:\xi_n)\) are
+
+\begin{equation*}
+\left(\frac{\xi_0}{\xi_i},\ldots,\frac{\xi_{i-1}}{\xi_i},\frac{\xi_{i+1}}{\xi_i},\ldots,\frac{\xi_n}{\xi_i}\right).
+\end{equation*}
+Using \(\mathbf{e}_0,\mathbf{e}_1,\ldots\) successively as the starting vector, we obtain \(n+1\) charts
+
+\begin{equation*}
+(\mathbb{E}_i,\Phi_i),\qquad i=0,1,\ldots,n.
+\end{equation*}
+Their union “coincides” with \(\mathbb{P}(V)\). Indeed, for any point \(\widetilde{\mathbf{x}}=(\xi_0,\xi_1,\ldots,\allowbreak \xi_n)\in\mathbb{P}(V)\) at least one coordinate \(\xi_i\) is nonzero, so \(\Phi_i(\widetilde{\mathbf{x}})\in\mathbb{E}_i\). With our convention of identifying \(\mathbb{P}(V)\setminus\mathbb{P}(V_i)\) with \(\mathbb{E}_i\), we have
+
+\begin{equation*}
+\mathbb{P}^n=\mathbb{P}(V)=\bigcup_{i=0}^n\mathbb{E}_i.
+\end{equation*}
+It is easy to see that fewer charts cannot cover \(\mathbb{P}^n\).
+
+\OriginalAnchor{243}
+\refstepcounter{subsection}\label{book:subsection:5:3:5}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. The notion of an algebraic variety.}{5. The notion of an algebraic variety.}}
+\textbf{\thesubsection. The notion of an algebraic variety.} We say that the polynomial
+
+\begin{equation*}
+f(t_0,t_1,\ldots,t_n)\in\mathfrak{K}[t_0,t_1,\ldots,t_n]
+\end{equation*}
+vanishes at the point \(\widetilde{\mathbf{x}}=(\xi_0,\xi_1,\ldots,\allowbreak \xi_n)\in\mathbb{P}(V)\) if it vanishes on every representative of the point, that is, if \(f(\lambda\xi_0,\lambda\xi_1,\ldots,\allowbreak \lambda\xi_n)=0\) for all \(\lambda\ne0\) with \(\lambda\in\mathfrak{K}\). Let
+
+\begin{equation*}
+f=f_0+f_1+\ldots+f_m,
+\end{equation*}
+where \(f_i\) is the sum of all monomials of degree \(i\) in \(f\). Then the condition
+
+\begin{equation*}
+\begin{aligned}
+0=f(\lambda\xi_0,\ldots,\lambda\xi_n)&=\\
+&=f_0(\xi_0,\ldots,\xi_n)+\lambda f_1(\xi_0,\ldots,\xi_n)+\ldots+\lambda^m f_m(\xi_0,\ldots,\xi_n)
+\end{aligned}
+\end{equation*}
+implies, over an infinite field \(\mathfrak{K}\), that \(f_i(\xi_0,\ldots,\allowbreak \xi_n)=0\) for \(i=0,1,\ldots,\allowbreak m\). Thus, if \(f\) vanishes at a point \(\widetilde{\mathbf{x}}\in\mathbb{P}(V)\), all its homogeneous components vanish at the same point. This leads to the following definition.\footnote{Translator’s note. The original printed \(f\) in place of the constant homogeneous part \(f_0\) in the preceding expansion.}
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:3:definition:3}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The subset \(S\subset\mathbb{P}^n\) consisting of the points \((\alpha_0:\alpha_1:\ldots:\alpha_n)\) satisfying the system of algebraic equations
+
+\begin{equation*}
+\begin{gathered}
+g_1(\alpha_0,\ldots,\alpha_n)=0,\\
+\ldots\ldots\ldots\ldots\\
+g_k(\alpha_0,\ldots,\alpha_n)=0,
+\end{gathered}
+\end{equation*}
+where \(g_1,\ldots,\allowbreak g_k\) are homogeneous polynomials, is called a \emph{(projective) algebraic variety}.
+
+More precisely, we should speak of a closed algebraic set in \(\mathbb{P}^n\), since varieties are best introduced in terms of homogeneous prime ideals and the Zariski topology. We omit the details here. Algebraic varieties, especially complex algebraic varieties when \(\mathfrak{K}=\mathbb{C}\), are the subject of algebraic geometry, a major branch of mathematics in its own right.
+
+For simplicity, consider the case of a single equation
+
+\begin{equation*}
+g(\alpha_0,\alpha_1,\ldots,\alpha_n)=0.
+\end{equation*}
+Let us find an equation for the intersection \(S_0=S\cap\mathbb{E}_0\). If \(\dot{x}\in\mathbb{E}_0\) and \(\widetilde{\mathbf{x}}=(\alpha_0:\alpha_1:\ldots:\alpha_n)\), then \(\alpha_0\ne0\). Hence the condition \(g(\alpha_0,\ldots,\allowbreak \alpha_n)=0\) is equivalent to
+
+\begin{equation*}
+g\left(1,\frac{\alpha_1}{\alpha_0},\ldots,\frac{\alpha_n}{\alpha_0}\right)=0.
+\end{equation*}
+Since \(\alpha_1/\alpha_0,\ldots,\allowbreak \alpha_n/\alpha_0\) are the affine coordinates of the point \(\dot{x}\), this is the equation of the “\emph{affine}” variety \(S_0\), that is, the equation of the variety \(S\) in \(\mathbb{E}_0\). Similarly, division by \(\alpha_i\) gives the equations of \(S\) in \(\mathbb{E}_i\).
+
+\OriginalAnchor{244}
+Conversely, suppose the coordinates of points in \(\mathbb{E}_0\) are denoted by \(x_1,\ldots,\allowbreak x_n\) and that the set \(S_0\) is given by the equation
+
+\begin{equation*}
+f(x_1,\ldots,x_n)=0,
+\end{equation*}
+where \(f\) is an arbitrary polynomial of degree \(m\), possibly inhomogeneous. Then
+
+\begin{equation*}
+g(\alpha_0,\alpha_1,\ldots,\alpha_n)=(\alpha_0)^m f\left(\frac{\alpha_1}{\alpha_0},\ldots,\frac{\alpha_n}{\alpha_0}\right)
+\end{equation*}
+is a homogeneous polynomial. Indeed, the monomial
+
+\begin{equation*}
+(x_1)^{k_1}\ldots(x_n)^{k_n},\qquad k_1+\ldots+k_n\leqslant m,
+\end{equation*}
+in \(f\) gives rise to the monomial \((\alpha_0)^{m-k_1-\ldots-k_n}(\alpha_1)^{k_1}\ldots(\alpha_n)^{k_n}\) of degree \(m\) in \(g\). Moreover,
+
+\begin{equation*}
+g(1,x_1,\ldots,x_n)=f(x_1,\ldots,x_n).
+\end{equation*}
+Consequently, if \(S\) is defined by the equation \(g=0\) in \(\mathbb{P}^n\), then \(S\cap\mathbb{E}_0=S_0\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:5:3:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}} (conic sections). Assume \(\mathfrak{K}=\mathbb{R}\) in what follows.
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+The circle \(S\) with equation in the chart \(\mathbb{E}_0\) given by \(x_1^2+x_2^2=1\) is defined in projective homogeneous coordinates by \(\alpha_1^2+\alpha_2^2=\alpha_0^2\). Its intersection \(S\cap\mathbb{P}(V_0)\) with the line at infinity \(\mathbb{P}(V_0)\) with respect to the chart \(\mathbb{E}_0\) is found by imposing \(\alpha_0=0\) (the equation of \(V_0\) and \(\mathbb{P}(V_0)\)). From \(\alpha_1^2+\alpha_2^2=0\) it follows that \(\alpha_1=\alpha_2=0\). There are no points with all coordinates zero (\(\alpha_0=\alpha_1=\alpha_2=0\)), so \(S\cap\mathbb{P}(V_0)=\varnothing\).
+
+\item 
+The hyperbola \(S\) with equation \(x_1^2-x_2^2=1\) in the chart \(\mathbb{E}_0\) has the equation \(\alpha_1^2-\alpha_2^2=\alpha_0^2\) in homogeneous coordinates. Its intersection with the line at infinity \(\mathbb{P}(V_0)\) is obtained by setting \(\alpha_0=0\), which gives \(\alpha_2=\pm\alpha_1\). Here \(\alpha_1\ne0\), since otherwise all three coordinates would be zero. Dividing by \(\alpha_1\), we can write the two points of intersection \(S\cap\mathbb{P}(V_0)\) as \((0:1:1)\) and \((0:1:-1)\). In the chart \(\mathbb{E}_1\) we have \(\alpha_1\ne0\), and the equation of the hyperbola in the chart \(\mathbb{E}_1\) becomes \(x_0^2+x_2^2=1\) (where \(x_0=\alpha_0/\alpha_1\) and \(x_2=\alpha_2/\alpha_1\)). Thus \(S\cap\mathbb{E}_1\) is a circle and \(S\cap\mathbb{P}(V_1)=\varnothing\).
+
+\item 
+For the parabola \(x_1=x_2^2\) (the equation in \(\mathbb{E}_0\)), substituting \(x_1=\alpha_1/\alpha_0\) and \(x_2=\alpha_2/\alpha_0\) gives the equation \(\alpha_0\alpha_1=\alpha_2^2\). Its intersection with \(\mathbb{P}(V_0)\) (\(\alpha_0=0\)) consists of a single (double) point \((0:1:0)\). Changing to the coordinate system given by \(\alpha_0=\beta_0-\beta_1\), \(\alpha_1=\beta_0+\beta_1\), \(\alpha_2=\beta_2\), we obtain the equation \(\beta_1^2+\beta_2^2=\beta_0^2\), which gives a circle in the new chart \(\mathbb{E}_0'\). Thus a circle (or an ellipse), a hyperbola and a parabola are one and the same curve in the projective plane, viewed in different affine charts. This result is familiar from analytic geometry and serves here to illustrate the concepts under discussion.
+
+\end{enumerate}
+\refstepcounter{subsection}\label{book:subsection:5:3:6}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. The projective group.}{6. The projective group.}}
+\textbf{\thesubsection. The projective group.} Let \(\mathbb{P}(V)\) be the projective space generated by the vector space \(V\) over the field \(\mathfrak{K}\). The point \(\widetilde{\mathbf{x}}\in\mathbb{P}(V)\) is then the vector line \(\langle\mathbf{x}\rangle\subset V\). Let \(\mathcal{A}\colon V\to V\) be a nonsingular linear operator on \(V\). It takes a line to another line and cannot send it to \(\mathbf{0}\). This allows us to make the following definition.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:3:definition:4}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Every nonsingular linear operator \(\mathcal{A}\) on \(V\) induces a transformation \(\widetilde{\mathcal{A}}\colon\mathbb{P}(V)\to\mathbb{P}(V)\) called a \emph{projective transformation}:
+
+\begin{equation}\label{book:equation:5:3:5:1}
+\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{x}}=\widetilde{\mathcal{A}\mathbf{x}}.
+\end{equation}
+\OriginalAnchor{245}
+Equation \eqref{book:equation:5:3:5:1} agrees with our definition of the point \(\widetilde{\mathbf{x}}\), since
+
+\begin{equation}\label{book:equation:5:3:6:1}
+\widetilde{\mathcal{A}}\cdot\widetilde{\lambda\mathbf{x}}=\widetilde{\lambda\cdot\mathcal{A}\mathbf{x}}=\widetilde{\mathcal{A}\mathbf{x}}=\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{x}}.
+\end{equation}
+It also follows from \eqref{book:equation:5:3:6:1} that \(\widetilde{\lambda\mathcal{A}}=\widetilde{\mathcal{A}}\). In fact, we have the following theorem.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The equality \(\widetilde{\mathcal{B}}=\widetilde{\mathcal{A}}\) holds if and only if \(\mathcal{B}=\lambda\mathcal{A}\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} We only need to show that \(\widetilde{\mathcal{B}}=\widetilde{\mathcal{A}}\Longrightarrow\mathcal{B}=\lambda\mathcal{A}\). Since \(\widetilde{\mathcal{B}\mathbf{x}}=\widetilde{\mathcal{B}}\widetilde{\mathbf{x}}=\widetilde{\mathcal{A}}\widetilde{\mathbf{x}}=\widetilde{\mathcal{A}\mathbf{x}}\), we have \(\mathcal{B}\mathbf{x}=\lambda_{\mathbf{x}}\cdot\mathcal{A}\mathbf{x}\) for every vector \(\mathbf{x}\ne\mathbf{0}\) in \(V\) and some scalar \(\lambda_{\mathbf{x}}\ne0\) depending on \(\mathbf{x}\). If \(\mathbf{y}=\alpha\mathbf{x}\), then
+
+\begin{equation*}
+\lambda_{\mathbf{y}}\cdot\mathcal{A}\mathbf{y}=\mathcal{B}\mathbf{y}=\alpha\mathcal{B}\mathbf{x}=\alpha\lambda_{\mathbf{x}}\mathcal{A}\mathbf{x}=\lambda_{\mathbf{x}}\mathcal{A}\mathbf{y},
+\end{equation*}
+so \(\lambda_{\mathbf{y}}=\lambda_{\mathbf{x}}\). If \(\mathbf{x}\) and \(\mathbf{y}\) are linearly independent vectors, then the vectors \(\mathcal{A}\mathbf{x}\) and \(\mathcal{A}\mathbf{y}\) are also linearly independent. The relation
+
+\begin{equation*}
+\begin{aligned}
+\lambda_{\mathbf{x}}\cdot\mathcal{A}\mathbf{x}+\lambda_{\mathbf{y}}\cdot\mathcal{A}\mathbf{y}&=\mathcal{B}\mathbf{x}+\mathcal{B}\mathbf{y}=\\
+&=\mathcal{B}(\mathbf{x}+\mathbf{y})=\lambda_{\mathbf{x}+\mathbf{y}}\cdot\mathcal{A}(\mathbf{x}+\mathbf{y})=\\
+&=\lambda_{\mathbf{x}+\mathbf{y}}\mathcal{A}\mathbf{x}+\lambda_{\mathbf{x}+\mathbf{y}}\mathcal{A}\mathbf{y}
+\end{aligned}
+\end{equation*}
+implies that \(\lambda_{\mathbf{x}}=\lambda_{\mathbf{x}+\mathbf{y}}=\lambda_{\mathbf{y}}\). Hence \(\lambda_{\mathbf{x}}=\lambda\) is a scalar independent of \(\mathbf{x}\), and therefore \(\mathcal{B}=\lambda\cdot\mathcal{A}\). \BookProofEnd{}
+
+To write the projective transformation \(\widetilde{\mathcal{A}}\) in coordinates, choose a basis \((\mathbf{e}_0,\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) of the space \(V\) and denote by \(A=(a_{ij})\) the matrix of the linear operator \(\mathcal{A}\) in this basis:
+
+\begin{equation*}
+\mathcal{A}\mathbf{e}_j=\sum_{i=0}^n a_{ij}\mathbf{e}_i.
+\end{equation*}
+If \(\widetilde{\mathbf{x}}=(\alpha_0:\alpha_1:\ldots:\alpha_n)\) and \(\widetilde{\mathcal{A}}\widetilde{\mathbf{x}}=(\beta_0:\beta_1:\ldots:\beta_n)\), then
+
+\begin{equation}\label{book:equation:5:3:7:1}
+\beta_i=\lambda\sum_{j=0}^n a_{ij}\alpha_j,\qquad i=0,1,\ldots,n,
+\end{equation}
+where \(\lambda\ne0\) is a scalar. This follows directly from the equality
+
+\begin{equation*}
+\lambda^{-1}\sum_{i=0}^n\beta_i\mathbf{e}_i=\mathcal{A}\mathbf{x}=\sum_{j=0}^n\alpha_j\mathcal{A}\mathbf{e}_j=\sum_{j=0}^n\sum_{i=0}^n\alpha_j a_{ij}\mathbf{e}_i
+\end{equation*}
+and agrees with the rule for transforming the coordinates of a vector under the action of a linear operator (see Chapter \ref{book:chapter:2}).\footnote{Translator’s note. The original omitted the coefficient \(\alpha_j\) from the preceding double sum.}
+
+Now let \(\mathbb{E}_0\) be an affine chart in \(\mathbb{P}(V)\). It consists of the points \(\widetilde{\mathbf{x}}=(\alpha_0:\alpha_1:\ldots:\alpha_n)\) with \(\alpha_0\ne0\). If \(\beta_0\ne0\) in \eqref{book:equation:5:3:7:1}, then \(\widetilde{\mathcal{A}}\widetilde{\mathbf{x}}\in\mathbb{E}_0\). The affine coordinates of the point \(\widetilde{\mathbf{x}}\) are \(x_j=\alpha_j/\alpha_0\), \(1\leqslant j\leqslant n\), while those of the point \(\widetilde{\mathcal{A}}\widetilde{\mathbf{x}}\) are \(y_j=\beta_j/\beta_0\), \(1\leqslant j\leqslant n\).
+\OriginalAnchor{246}
+If we divide equations \eqref{book:equation:5:3:7:1} with indices \(i=1,2,\ldots,\allowbreak n\) by \(\beta_0\) and then divide the numerators and denominators on their right-hand sides by \(\alpha_0\), we obtain the expression for the projective transformation \(\widetilde{\mathcal{A}}\) in the affine coordinates of the chart \(\mathbb{E}_0\):
+
+\begin{equation}\label{book:equation:5:3:8:1}
+y_i=\frac{a_{i1}x_1+\ldots+a_{in}x_n+a_{i0}}{a_{01}x_1+\ldots+a_{0n}x_n+a_{00}},\qquad 1\leqslant i\leqslant n.
+\end{equation}
+All these formulas share a common denominator. The undetermined factor \(\lambda\) has disappeared.
+
+\BookStatementStart\BookStatementLabel{book:statement:5:3:remark:unnumbered}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} Of course, a projective transformation \(\widetilde{\mathcal{A}}\) may take a point of \(\mathbb{E}_0\) (more precisely, of the set \(\Phi_0^{-1}(\mathbb{E}_0)\)) to a point outside the chart, that is, a point at infinity (a point of \(\mathbb{P}(V_0)\)). In this case formulas \eqref{book:equation:5:3:8:1} are undefined. This certainly cannot happen if \(a_{0j}=0\) for \(1\leqslant j\leqslant n\) and \(a_{00}=1\). We then obtain the familiar formulas for an affine transformation of the chart \(\mathbb{E}_0\). Thus an affine transformation is a special case of a projective transformation.
+
+For any vector \(\mathbf{y}\ne\mathbf{0}\) in \(V\), the nonsingularity of \(\mathcal{A}\) ensures that there is a vector \(\mathbf{x}\) such that \(\mathcal{A}\mathbf{x}=\mathbf{y}\). Thus any point \(\widetilde{\mathbf{y}}\in\mathbb{P}(V)\) is the image of some point \(\widetilde{\mathbf{x}}\) under the projective transformation \(\widetilde{\mathcal{A}}\), since \(\widetilde{\mathbf{y}}=\widetilde{\mathcal{A}\mathbf{x}}=\widetilde{\mathcal{A}}\widetilde{\mathbf{x}}\). Similarly, any two distinct points \(\widetilde{\mathbf{x}}\), \(\widetilde{\mathbf{z}}\) have distinct images, since \(\widetilde{\mathcal{A}}\widetilde{\mathbf{x}}=\widetilde{\mathcal{A}}\widetilde{\mathbf{z}}\Longrightarrow\widetilde{\mathcal{A}\mathbf{x}}=\widetilde{\mathcal{A}\mathbf{z}}\Longrightarrow\mathcal{A}\mathbf{z}=\lambda\mathcal{A}\mathbf{x}\Longrightarrow\mathcal{A}(\mathbf{z}-\lambda\mathbf{x})=\mathbf{0}\Longrightarrow\mathbf{z}=\lambda\mathbf{x}\Longrightarrow\widetilde{\mathbf{z}}=\widetilde{\mathbf{x}}\).
+
+Thus every projective transformation is a bijection.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:3:definition:5}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} In the group of all bijections \(\mathbb{P}(V)\to\mathbb{P}(V)\), the projective transformations form a subgroup denoted by \(PGL(V)\) and called the \emph{projective group}.
+
+The notation \(PGL(V)\) reflects the fact that this group is a homomorphic image of the general linear group \(GL(V)=GL_{n+1}(\mathfrak{K})\). Indeed, the map \(\pi\colon\mathcal{A}\mapsto\widetilde{\mathcal{A}}\) satisfies the homomorphism condition \(\pi(\mathcal{AB})=\pi(\mathcal{A})\pi(\mathcal{B})\), since
+
+\begin{equation*}
+\widetilde{\mathcal{AB}}\widetilde{\mathbf{x}}=\widetilde{\mathcal{AB}\mathbf{x}}=\widetilde{\mathcal{A}}\widetilde{\mathcal{B}\mathbf{x}}=\widetilde{\mathcal{A}}(\widetilde{\mathcal{B}}\widetilde{\mathbf{x}})=(\widetilde{\mathcal{A}}\widetilde{\mathcal{B}})\widetilde{\mathbf{x}}.
+\end{equation*}
+By Theorem \ref{book:statement:5:3:theorem:1} the kernel \(\operatorname{Ker}\pi\) consists of scaling operators \(\lambda\mathcal{E}\), since \(\widetilde{\mathcal{A}}=\widetilde{\mathcal{E}}\Longrightarrow\mathcal{A}=\lambda\mathcal{E}\). The map \(\Psi\colon\lambda\mapsto\lambda\mathcal{E}\) is evidently an isomorphism between the groups \(\mathfrak{K}^*\) and \(\operatorname{Ker}\pi=\{\lambda\mathcal{E}\mid\lambda\in\mathfrak{K}^*\}\). These observations give the following result.\footnote{Translator’s note. The original applied the composite projective transformation in the preceding display to the vector \(\mathbf{x}\) instead of the point \(\widetilde{\mathbf{x}}\).}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{All projective transformations of the space \(\mathbb{P}(V)\) form the projective group \(PGL(V)\), which is a homomorphic image of the general linear group \(GL(V)\). The kernel of the homomorphism \(\pi\) is isomorphic to the multiplicative group \(\mathfrak{K}^*\) of the field \(\mathfrak{K}\), and we have the “short exact sequence”}
+
+\begin{equation}\label{book:equation:5:3:9:1}
+1\to\mathfrak{K}^*\xrightarrow{\Psi}GL(V)\xrightarrow{\pi}PGL(V)\to1.
+\end{equation}
+\OriginalAnchor{247}
+In this case we could have dispensed with the exact sequence \eqref{book:equation:5:3:9:1}. It simply says that \(\Psi\) is an isomorphic embedding, that \(\operatorname{Im}\Psi=\operatorname{Ker}\pi\), and that \(\pi\) is an epimorphism. We have used this opportunity to bring up the concept of an exact sequence again, as it is widely used in modern mathematics.
+
+\refstepcounter{subsection}\label{book:subsection:5:3:7}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Projective geometry.}{7. Projective geometry.}}
+\textbf{\thesubsection. Projective geometry.} We know that the projective group \(PGL(V)\) acts transitively on \(\mathbb{P}(V)\), meaning that it takes any point to any other point. According to the general viewpoint (see Chapter \ref{book:chapter:4}, § \ref{book:section:4:3}, subsection \ref{book:subsection:4:3:4}), a geometry corresponds to the group \(PGL(V)\). This geometry is called \emph{projective}. Projective geometry studies those properties of figures in \(\mathbb{P}(V)\) that are invariant under the transformations of \(PGL(V)\). Such properties are also called \emph{projective}. Parallelism of lines or planes is clearly outside this class. The Pythagorean theorem likewise fails to be projective, since it involves lengths and angles. The requirement of projective invariance rules out many theorems of Euclidean and affine geometry alike. Even so, projective geometry is a rich and essential geometry. We will soon examine an important projective property of four collinear points. For now, let us note \emph{several properties} of the projective group \(PGL(V)\).
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+By the remark following formulas \eqref{book:equation:5:3:8:1}, \emph{the group \(PGL(V)\) contains as a subgroup the affine group \(\operatorname{Aff}(\mathbb{E}_0)\) acting on the affine chart \(\mathbb{E}_0\) (and also the groups \(\operatorname{Aff}(\mathbb{E}_i)\), \(i=1,2,\ldots,\allowbreak n\)).}
+
+\item 
+We say that the points \(\widetilde{\mathbf{x}}_0,\widetilde{\mathbf{x}}_1,\ldots,\allowbreak \widetilde{\mathbf{x}}_{n+1}\) of the \(n\)-dimensional projective space \(\mathbb{P}(V)\) are in \emph{general position} if no \(n+1\) of them lie in the same hyperplane. In other words, any \(n+1\) vectors of the form
+
+\begin{equation*}
+\mathbf{x}_0,\mathbf{x}_1,\ldots,\mathbf{x}_{i-1},\mathbf{x}_{i+1},\ldots,\mathbf{x}_{n+1}
+\end{equation*}
+are linearly independent.
+
+\end{enumerate}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \(\widetilde{\mathbf{x}}_0,\widetilde{\mathbf{x}}_1,\ldots,\allowbreak \widetilde{\mathbf{x}}_{n+1}\) and \(\widetilde{\mathbf{y}}_0,\widetilde{\mathbf{y}}_1,\ldots,\allowbreak \widetilde{\mathbf{y}}_{n+1}\) be two sets of points in \(\mathbb{P}(V)\), each in general position. Then there is a unique projective transformation \(\widetilde{\mathcal{A}}\in PGL(V)\) such that \(\widetilde{\mathcal{A}}\widetilde{\mathbf{x}}_i=\widetilde{\mathbf{y}}_i\), \(i=0,1,\ldots,\allowbreak n+1\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By definition,
+
+\begin{equation*}
+\langle\mathbf{x}_1,\mathbf{x}_2,\ldots,\mathbf{x}_{n+1}\rangle=V=\langle\mathbf{y}_1,\mathbf{y}_2,\ldots,\mathbf{y}_{n+1}\rangle,
+\end{equation*}
+so there is a nonsingular linear operator \(\mathcal{A}'\) such that
+
+\begin{equation}\label{book:equation:5:3:10:1}
+\mathcal{A}'\mathbf{x}_i=\mathbf{y}_i,\qquad 1\leqslant i\leqslant n+1.
+\end{equation}
+At first sight, there seems to be no freedom left in determining
+\OriginalAnchor{248}
+\(\mathcal{A}\). But the condition \(\widetilde{\mathcal{A}}\widetilde{\mathbf{x}}_i=\widetilde{\mathbf{y}}_i\), expressed in terms of the vectors \(\mathbf{x}_i,\mathbf{y}_i\in V\), takes the form
+
+\begin{equation*}
+\mathcal{A}\mathbf{x}_i=\lambda_i\mathbf{y}_i,\qquad \lambda_i\ne0,\qquad 0\leqslant i\leqslant n+1.
+\end{equation*}
+Since \(\widetilde{\lambda_0^{-1}\mathcal{A}}=\widetilde{\mathcal{A}}\), we normalize \(\mathcal{A}\) by imposing \(\lambda_0=1\).
+
+Let us now define the linear operator \(\mathcal{B}\) by
+
+\begin{equation}\label{book:equation:5:3:11:1}
+\mathcal{B}\mathbf{y}_i=\lambda_i\mathbf{y}_i,\qquad 1\leqslant i\leqslant n+1,
+\end{equation}
+and choose the free scalars \(\lambda_i\) so as to satisfy the condition
+
+\begin{equation}\label{book:equation:5:3:12:1}
+\mathcal{B}\mathcal{A}'\mathbf{x}_0=\mathbf{y}_0.
+\end{equation}
+The definition of a set of points in general position implies that
+
+\begin{equation}\label{book:equation:5:3:13:1}
+\mathbf{x}_0=\sum_{i=1}^{n+1}\alpha_i\mathbf{x}_i,\qquad
+\mathbf{y}_0=\sum_{i=1}^{n+1}\beta_i\mathbf{y}_i,
+\end{equation}
+with all coefficients \(\alpha_i\), \(\beta_i\) nonzero. By \eqref{book:equation:5:3:10:1} we have
+
+\begin{equation*}
+\mathcal{B}\mathcal{A}'\mathbf{x}_0
+=\mathcal{B}\Bigl(\sum_{i=1}^{n+1}\alpha_i\mathcal{A}'\mathbf{x}_i\Bigr)
+=\mathcal{B}\Bigl(\sum_{i=1}^{n+1}\alpha_i\mathbf{y}_i\Bigr)
+=\sum_{i=1}^{n+1}\alpha_i\mathcal{B}\mathbf{y}_i
+=\sum_{i=1}^{n+1}\alpha_i\lambda_i\mathbf{y}_i.
+\end{equation*}
+In view of \eqref{book:equation:5:3:13:1}, we need only set \(\alpha_i\lambda_i=\beta_i\), \(1\leqslant i\leqslant n+1\), to satisfy \eqref{book:equation:5:3:12:1}. The scalars \(\lambda_i=\alpha_i^{-1}\beta_i\) are then completely determined, as are the transformations \eqref{book:equation:5:3:11:1}. Now setting
+
+\begin{equation*}
+\mathcal{A}=\mathcal{B}\mathcal{A}',
+\end{equation*}
+gives a uniquely determined linear operator, whose corresponding projective transformation \(\widetilde{\mathcal{A}}\) has the required properties. \BookProofEnd{}
+
+Clearly, Theorem \ref{book:statement:5:3:theorem:3} is analogous to Theorem \ref{book:statement:4:3:theorem:8} of § \ref{book:section:4:3} in Chapter \ref{book:chapter:4}, which concerns affine transformations.
+
+\BookStatementStart\BookStatementLabel{book:statement:5:3:corollary:unnumbered}{Corollary}\textbf{\BookStatementHead{result}{Corollary}.} \emph{Any two triples \(\widetilde{\mathbf{x}}_0,\widetilde{\mathbf{x}}_1,\widetilde{\mathbf{x}}_2\) and \(\widetilde{\mathbf{y}}_0,\widetilde{\mathbf{y}}_1,\widetilde{\mathbf{y}}_2\), each consisting of pairwise distinct points on the projective line \(\mathbb{P}^1\), uniquely determine a projective transformation \(\mathbb{P}^1\to\mathbb{P}^1\) taking \(\widetilde{\mathbf{x}}_i\) to \(\widetilde{\mathbf{y}}_i\) for \(i=0,1,2\).}
+
+This implies, in particular, that betweenness of points is not a projective property. The uniqueness of \(\widetilde{\mathcal{A}}\) in the theorem also implies that an arbitrary quadruple of points on a line cannot always be taken to a given quadruple.
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{2}
+\item 
+\emph{Let \(\mathbb{P}(U)\) and \(\mathbb{P}(W)\) be two \(m\)-dimensional planes in \(\mathbb{P}(V)\). Then they are \(PGL(V)\)-congruent, that is, a projective transformation can take one to the other.}
+
+\end{enumerate}
+Indeed, let
+
+\begin{equation*}
+U=\langle\mathbf{u}_0,\mathbf{u}_1,\ldots,\mathbf{u}_m\rangle,\qquad
+W=\langle\mathbf{w}_0,\mathbf{w}_1,\ldots,\mathbf{w}_m\rangle.
+\end{equation*}
+\OriginalAnchor{249}
+Extend \(\{\mathbf{u}_0,\ldots,\allowbreak \mathbf{u}_m\}\) to a basis \((\mathbf{u}_0,\ldots,\allowbreak \mathbf{u}_m,\ldots,\allowbreak \mathbf{u}_n)\) and \(\{\mathbf{w}_0,\ldots,\allowbreak \mathbf{w}_m\}\) to a basis \((\mathbf{w}_0,\ldots,\allowbreak \mathbf{w}_m,\ldots,\allowbreak \mathbf{w}_n)\), both of the space \(V\). Consider the linear operator \(\mathcal{A}\colon V\to V\) such that \(\mathcal{A}\mathbf{u}_i=\mathbf{w}_i\) for \(i=0,1,\ldots,\allowbreak n\). Then \(\widetilde{\mathcal{A}}\widetilde{\mathbf{u}}_i=\widetilde{\mathbf{w}}_i\) and \(\widetilde{\mathcal{A}}\widetilde{\sum_i\alpha_i\mathbf{u}_i}=\widetilde{\mathcal{A}\left(\sum_i\alpha_i\mathbf{u}_i\right)}=\widetilde{\sum_i\alpha_i\mathbf{w}_i}\), so \(\widetilde{\mathcal{A}}(\mathbb{P}(U))=\mathbb{P}(W)\).\footnote{Translator’s note. The original mixed the notation for the linear operator \(\mathcal A\) on \(V\) and its induced transformation \(\widetilde{\mathcal A}\) on \(\mathbb P(V)\).}
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{3}
+\item 
+\emph{Every projective transformation \(\widetilde{\mathcal{D}}\) of a plane \(\mathbb{P}(U)\subset\mathbb{P}(V)\) extends to a projective transformation of the entire space \(\mathbb{P}(V)\).}
+
+\end{enumerate}
+Indeed, like \(\mathbf{u}_0,\mathbf{u}_1,\ldots,\allowbreak \mathbf{u}_m\), the vectors \(\mathcal{D}\mathbf{u}_0,\mathcal{D}\mathbf{u}_1,\ldots,\allowbreak \mathcal{D}\mathbf{u}_m\) also form a basis of the subspace \(U\subset V\). Let
+
+\begin{equation*}
+(\mathbf{u}_0,\ldots,\mathbf{u}_m,\mathbf{u}_{m+1},\ldots,\mathbf{u}_n),\qquad
+(\mathcal{D}\mathbf{u}_0,\ldots,\mathcal{D}\mathbf{u}_m,\mathbf{w}_{m+1},\ldots,\mathbf{w}_n)
+\end{equation*}
+be bases of \(V\) obtained by extending the indicated bases of \(U\). Setting
+
+\begin{equation*}
+\mathcal{A}\mathbf{u}_i=\mathcal{D}\mathbf{u}_i,\qquad 0\leqslant i\leqslant m,
+\end{equation*}
+\begin{equation*}
+\mathcal{A}\mathbf{u}_i=\mathbf{w}_i,\qquad m+1\leqslant i\leqslant n,
+\end{equation*}
+gives the linear operator \(\mathcal{A}\colon V\to V\). The corresponding projective transformation \(\widetilde{\mathcal{A}}\colon\mathbb{P}(V)\to\mathbb{P}(V)\) agrees with \(\widetilde{\mathcal{D}}\) on \(\mathbb{P}(U)\).
+
+\refstepcounter{subsection}\label{book:subsection:5:3:8}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Cross-ratio.}{8. Cross-ratio.}}
+\textbf{\thesubsection. Cross-ratio.} Let \(\mathbb{P}^n=\mathbb{P}(V)\) be a projective space, and let \(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4\) be four points of \(\mathbb{P}(V)\) on the line \(\mathbb{P}^1=\mathbb{P}(U)\), with
+
+\begin{equation*}
+\widetilde{\mathbf{a}}_1\ne\widetilde{\mathbf{a}}_3,\quad
+\widetilde{\mathbf{a}}_1\ne\widetilde{\mathbf{a}}_4,\quad
+\widetilde{\mathbf{a}}_2\ne\widetilde{\mathbf{a}}_3,\quad
+\widetilde{\mathbf{a}}_2\ne\widetilde{\mathbf{a}}_4.
+\end{equation*}
+This means that
+
+\begin{equation*}
+\langle\mathbf{a}_1,\mathbf{a}_3\rangle
+=\langle\mathbf{a}_1,\mathbf{a}_4\rangle
+=U
+=\langle\mathbf{a}_2,\mathbf{a}_3\rangle
+=\langle\mathbf{a}_2,\mathbf{a}_4\rangle.
+\end{equation*}
+We use
+
+\begin{equation}\label{book:equation:5:3:14:1}
+\left(\frac{\mathbf{a},\mathbf{b}}{\mathbf{c},\mathbf{d}}\right)
+=\begin{vmatrix}\alpha&\beta\\\gamma&\delta\end{vmatrix}
+\end{equation}
+to denote the determinant of the change-of-basis matrix from a basis \((\mathbf{c},\mathbf{d})\) of a two-dimensional vector space to another basis \((\mathbf{a},\mathbf{b})\) of that space, where
+
+\begin{equation*}
+\mathbf{a}=\alpha\mathbf{c}+\beta\mathbf{d},\qquad
+\mathbf{b}=\gamma\mathbf{c}+\delta\mathbf{d}.
+\end{equation*}
+The conditions imposed on the points \(\widetilde{\mathbf{a}}_i\) allow us to form the expression
+
+\begin{equation}\label{book:equation:5:3:15:1}
+[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
+=\left(\frac{\mathbf{a}_1,\mathbf{a}_3}{\mathbf{a}_1,\mathbf{a}_4}\right)
+ \left(\frac{\mathbf{a}_2,\mathbf{a}_3}{\mathbf{a}_2,\mathbf{a}_4}\right)^{-1}.
+\end{equation}
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:3:definition:6}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Expression \eqref{book:equation:5:3:15:1} is called the \emph{cross-ratio} of the four points \(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4\).
+
+We must verify, of course, that \([\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]\) depends only on the points \(\widetilde{\mathbf{a}}_i\) and is independent of the choice of representative vectors \(\mathbf{a}_i\) (recall that \(\widetilde{\lambda\mathbf{a}_i}=\widetilde{\mathbf{a}}_i\)). That is, it remains the same when \(\mathbf{a}_i\) is replaced by \(\lambda_i\mathbf{a}_i\).
+
+\OriginalAnchor{250}
+Indeed, replace \(\mathbf{a}_1\) by \(\mathbf{b}_1=\lambda\mathbf{a}_1\). If \(\mathbf{a}_1=\mathbf{a}_1\) and \(\mathbf{a}_3=\gamma\mathbf{a}_1+\delta\mathbf{a}_4\), then \(\mathbf{b}_1=\mathbf{b}_1\) and \(\mathbf{a}_3=\gamma\lambda^{-1}\mathbf{b}_1+\delta\mathbf{a}_4\), so
+
+\begin{equation*}
+\left(\frac{\mathbf{a}_1,\mathbf{a}_3}{\mathbf{a}_1,\mathbf{a}_4}\right)
+=\begin{vmatrix}1&0\\\gamma&\delta\end{vmatrix}
+=\begin{vmatrix}1&0\\\gamma\lambda^{-1}&\delta\end{vmatrix}
+=\left(\frac{\mathbf{b}_1,\mathbf{a}_3}{\mathbf{b}_1,\mathbf{a}_4}\right).
+\end{equation*}
+The factor
+
+\begin{equation*}
+\left(\frac{\mathbf{a}_2,\mathbf{a}_3}{\mathbf{a}_2,\mathbf{a}_4}\right)^{-1}
+\end{equation*}
+clearly also remains unchanged. The same holds when \(\mathbf{a}_2\) is replaced by \(\lambda\mathbf{a}_2\).
+
+Now replace \(\mathbf{a}_4\) by \(\mathbf{b}_4=\lambda\mathbf{a}_4\). If
+
+\begin{equation*}
+\begin{alignedat}{2}
+\mathbf{a}_1&=\mathbf{a}_1,\qquad &\mathbf{a}_2&=\mathbf{a}_2,\\
+\mathbf{a}_3&=\gamma\mathbf{a}_1+\delta\mathbf{a}_4,\qquad
+&\mathbf{a}_3&=\gamma'\mathbf{a}_2+\delta'\mathbf{a}_4,
+\end{alignedat}
+\end{equation*}
+then
+
+\begin{equation*}
+\begin{alignedat}{2}
+\mathbf{a}_1&=\mathbf{a}_1,\qquad &\mathbf{a}_2&=\mathbf{a}_2,\\
+\mathbf{a}_3&=\gamma\mathbf{a}_1+\delta\lambda^{-1}\mathbf{b}_4,\qquad
+&\mathbf{a}_3&=\gamma'\mathbf{a}_2+\delta'\lambda^{-1}\mathbf{b}_4,
+\end{alignedat}
+\end{equation*}
+and hence
+
+\begin{equation*}
+\left(\frac{\mathbf{a}_1,\mathbf{a}_3}{\mathbf{a}_1,\mathbf{a}_4}\right)
+=\begin{vmatrix}1&0\\\gamma&\delta\end{vmatrix}
+=\lambda\begin{vmatrix}1&0\\\gamma&\delta\lambda^{-1}\end{vmatrix}
+=\lambda\left(\frac{\mathbf{a}_1,\mathbf{a}_3}{\mathbf{a}_1,\mathbf{b}_4}\right),
+\end{equation*}
+\begin{equation*}
+\left(\frac{\mathbf{a}_2,\mathbf{a}_3}{\mathbf{a}_2,\mathbf{a}_4}\right)
+=\begin{vmatrix}1&0\\\gamma'&\delta'\end{vmatrix}
+=\lambda\begin{vmatrix}1&0\\\gamma'&\delta'\lambda^{-1}\end{vmatrix}
+=\lambda\left(\frac{\mathbf{a}_2,\mathbf{a}_3}{\mathbf{a}_2,\mathbf{b}_4}\right).
+\end{equation*}
+The ratio on the right-hand side of \eqref{book:equation:5:3:15:1} stays the same. This also holds when \(\mathbf{a}_3\) is replaced by \(\lambda\mathbf{a}_3\). Replacing all \(\mathbf{a}_i\) by \(\lambda\mathbf{a}_i\) at once amounts to replacing them one at a time, so formula \eqref{book:equation:5:3:15:1} gives a well-defined cross-ratio for the four points.\footnote{Translator’s note. In the last term of each of the two preceding equations, the original printed \(\mathbf b_3\) in the numerator and left \(\mathbf a_4\) in the denominator after substituting \(\mathbf b_4=\lambda\mathbf a_4\).}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The cross-ratio is invariant under projective transformations, that is,}
+
+\begin{equation}\label{book:equation:5:3:16:1}
+[\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_3,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_4]
+=[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
+\end{equation}
+\emph{for every \(\widetilde{\mathcal{A}}\in PGL(V)\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Let \(\mathcal{A}\in GL(V)\), let \(U\) be a two-dimensional vector subspace of \(V\), and let \(U'=\mathcal{A}(U)\). Since \(\mathcal{A}\) is nonsingular, any two linearly independent vectors remain linearly independent under \(\mathcal{A}\). Now if
+
+\begin{equation*}
+\langle\mathbf{a},\mathbf{b}\rangle=U=\langle\mathbf{c},\mathbf{d}\rangle,
+\end{equation*}
+then
+
+\begin{equation*}
+\langle\mathcal{A}\mathbf{a},\mathcal{A}\mathbf{b}\rangle=U'=\langle\mathcal{A}\mathbf{c},\mathcal{A}\mathbf{d}\rangle,
+\end{equation*}
+and the relations between the bases \((\mathbf{a},\mathbf{b})\) and \((\mathbf{c},\mathbf{d})\),
+
+\begin{equation*}
+\mathbf{a}=\alpha\mathbf{c}+\beta\mathbf{d},\qquad
+\mathbf{b}=\gamma\mathbf{c}+\delta\mathbf{d},
+\end{equation*}
+correspond to exactly the same relations in the plane \(U'\):
+
+\begin{equation*}
+\mathcal{A}\mathbf{a}=\alpha\mathcal{A}\mathbf{c}+\beta\mathcal{A}\mathbf{d},\qquad
+\mathcal{A}\mathbf{b}=\gamma\mathcal{A}\mathbf{c}+\delta\mathcal{A}\mathbf{d}.
+\end{equation*}
+\OriginalAnchor{251}
+This means that
+
+\begin{equation*}
+\left(\frac{\mathbf{a},\mathbf{b}}{\mathbf{c},\mathbf{d}}\right)
+=\begin{vmatrix}\alpha&\beta\\\gamma&\delta\end{vmatrix}
+=\left(\frac{\mathcal{A}\mathbf{a},\mathcal{A}\mathbf{b}}{\mathcal{A}\mathbf{c},\mathcal{A}\mathbf{d}}\right).
+\end{equation*}
+In our case, therefore, we have
+
+\begin{equation*}
+\begin{gathered}
+[\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_3,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_4]
+=[\widetilde{\mathcal{A}\mathbf{a}_1},\widetilde{\mathcal{A}\mathbf{a}_2},\widetilde{\mathcal{A}\mathbf{a}_3},\widetilde{\mathcal{A}\mathbf{a}_4}]=\\
+=\left(\frac{\mathcal{A}\mathbf{a}_1,\mathcal{A}\mathbf{a}_3}{\mathcal{A}\mathbf{a}_1,\mathcal{A}\mathbf{a}_4}\right)
+\left(\frac{\mathcal{A}\mathbf{a}_2,\mathcal{A}\mathbf{a}_3}{\mathcal{A}\mathbf{a}_2,\mathcal{A}\mathbf{a}_4}\right)^{-1}
+=\left(\frac{\mathbf{a}_1,\mathbf{a}_3}{\mathbf{a}_1,\mathbf{a}_4}\right)
+\left(\frac{\mathbf{a}_2,\mathbf{a}_3}{\mathbf{a}_2,\mathbf{a}_4}\right)^{-1}=\\
+= [\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4].\;\square
+\end{gathered}
+\end{equation*}
+\refstepcounter{subsection}\label{book:subsection:5:3:9}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Expressions for the cross-ratio in coordinates.}{9. Expressions for the cross-ratio in coordinates.}}
+\textbf{\thesubsection. Expressions for the cross-ratio in coordinates.} Choose a homogeneous coordinate system on the line \(\mathbb{P}(U)\) containing the points \(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4\), whose cross-ratio is defined. Specifically, let \(U=\langle\mathbf{e},\mathbf{f}\rangle\) and \(\mathbf{a}_i=\alpha_i\mathbf{e}+\beta_i\mathbf{f}\) for \(i=1,2,3,4\). Then
+
+\begin{equation}\label{book:equation:5:3:17:1}
+\widetilde{\mathbf{a}}_i=(\alpha_i:\beta_i),\qquad i=1,2,3,4.
+\end{equation}
+The meaning of \eqref{book:equation:5:3:17:1} follows directly from the general definition of homogeneous coordinates in projective space. If \(\mathbf{a}_1=\mathbf{a}_1\) and \(\mathbf{a}_3=\gamma\mathbf{a}_1+\delta\mathbf{a}_4\), then
+
+\begin{equation}\label{book:equation:5:3:18:1}
+\left(\frac{\mathbf{a}_1,\mathbf{a}_3}{\mathbf{a}_1,\mathbf{a}_4}\right)=\delta.
+\end{equation}
+Moreover, the relation
+
+\begin{equation*}
+\alpha_3\mathbf{e}+\beta_3\mathbf{f}=\gamma(\alpha_1\mathbf{e}+\beta_1\mathbf{f})+\delta(\alpha_4\mathbf{e}+\beta_4\mathbf{f})
+\end{equation*}
+gives \(\alpha_3=\gamma\alpha_1+\delta\alpha_4\) and \(\beta_3=\gamma\beta_1+\delta\beta_4\). Hence
+
+\begin{equation*}
+\begin{vmatrix}\alpha_1&\beta_1\\\alpha_3&\beta_3\end{vmatrix}
+=\begin{vmatrix}\alpha_1&\beta_1\\\gamma\alpha_1+\delta\alpha_4&\gamma\beta_1+\delta\beta_4\end{vmatrix}
+=\begin{vmatrix}\alpha_1&\beta_1\\\delta\alpha_4&\delta\beta_4\end{vmatrix}
+=\delta\begin{vmatrix}\alpha_1&\beta_1\\\alpha_4&\beta_4\end{vmatrix},
+\end{equation*}
+which, together with \eqref{book:equation:5:3:18:1}, gives
+
+\begin{equation*}
+\left(\frac{\mathbf{a}_1,\mathbf{a}_3}{\mathbf{a}_1,\mathbf{a}_4}\right)
+=\begin{vmatrix}\alpha_1&\beta_1\\\alpha_3&\beta_3\end{vmatrix}
+\cdot\begin{vmatrix}\alpha_1&\beta_1\\\alpha_4&\beta_4\end{vmatrix}^{-1}.
+\end{equation*}
+Similarly,
+
+\begin{equation*}
+\left(\frac{\mathbf{a}_2,\mathbf{a}_3}{\mathbf{a}_2,\mathbf{a}_4}\right)
+=\begin{vmatrix}\alpha_2&\beta_2\\\alpha_3&\beta_3\end{vmatrix}
+\cdot\begin{vmatrix}\alpha_2&\beta_2\\\alpha_4&\beta_4\end{vmatrix}^{-1}.
+\end{equation*}
+Thus, by formula \eqref{book:equation:5:3:15:1} defining the cross-ratio, we have\footnote{Translator’s note. The original referred to formula \eqref{book:equation:5:3:6:1} in place of \eqref{book:equation:5:3:15:1}.}
+
+\begin{equation}\label{book:equation:5:3:19:1}
+[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
+=\frac{\begin{vmatrix}\alpha_1&\beta_1\\\alpha_3&\beta_3\end{vmatrix}
+\cdot\begin{vmatrix}\alpha_2&\beta_2\\\alpha_4&\beta_4\end{vmatrix}}
+{\begin{vmatrix}\alpha_1&\beta_1\\\alpha_4&\beta_4\end{vmatrix}
+\cdot\begin{vmatrix}\alpha_2&\beta_2\\\alpha_3&\beta_3\end{vmatrix}}.
+\end{equation}
+\OriginalAnchor{252}
+If \(\alpha_i\ne0\) for \(1\leqslant i\leqslant4\) and \(x_i=\beta_i/\alpha_i\), then (19) gives
+
+\begin{equation*}
+[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
+=\frac{\begin{vmatrix}1&x_1\\1&x_3\end{vmatrix}
+\cdot\begin{vmatrix}1&x_2\\1&x_4\end{vmatrix}}
+{\begin{vmatrix}1&x_1\\1&x_4\end{vmatrix}
+\cdot\begin{vmatrix}1&x_2\\1&x_3\end{vmatrix}},
+\end{equation*}
+that is,
+
+\begin{equation}\label{book:equation:5:3:20:1}
+[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
+=\frac{(x_3-x_1)(x_4-x_2)}{(x_4-x_1)(x_3-x_2)}.
+\end{equation}
+Expression \eqref{book:equation:5:3:20:1}, or the equivalent expression
+
+\begin{equation*}
+[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
+=\frac{x_3-x_1}{x_2-x_3}:\frac{x_4-x_1}{x_2-x_4}
+\end{equation*}
+can serve as the definition of the cross-ratio. This is somewhat inconvenient because the expression formally depends on the choice of affine chart (the condition \(\alpha_i\ne0\) for \(1\leqslant i\leqslant4\)). The right-hand side of \eqref{book:equation:5:3:19:1} is meaningful even when one of the points \(\widetilde{\mathbf{a}}_i\) is an improper point (a point at infinity).
+
+If we choose the point at infinity relative to the chart \(\mathbb{E}_0\) to be \(\widetilde{\mathbf{a}}_4=(0:1)\), then (19) gives
+
+\begin{equation*}
+[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
+=\frac{x_3-x_1}{x_3-x_2}.
+\end{equation*}
+If we also choose \(\widetilde{\mathbf{a}}_3\) as the origin \((1:0)\) and \(\widetilde{\mathbf{a}}_2\) as the unit point \((1:1)\), then \(x_3=0\), \(x_2=1\), and
+
+\begin{equation}\label{book:equation:5:3:21:1}
+[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
+=x_1.
+\end{equation}
+This is precisely the coordinate of \(\widetilde{\mathbf{a}}_1\) in the coordinate system where \(\widetilde{\mathbf{a}}_4\) is the point at infinity, \(\widetilde{\mathbf{a}}_3\) is the origin, and \(\widetilde{\mathbf{a}}_2\) is the unit point.
+
+Another useful approach is to keep the points fixed and choose the homogeneous coordinate system on \(\mathbb{P}^1=\mathbb{P}(U)\). Let \(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3\) be three fixed, pairwise distinct points on the line \(\mathbb{P}^1\). Set \(\mathbf{e}=\nu\mathbf{a}_1\) and \(\mathbf{f}=\mu\mathbf{a}_2\), choosing the scalars \(\nu,\mu\) so that \(\widetilde{\mathbf{a}}_3=\widetilde{\mathbf{e}+\mathbf{f}}\). Then \(\widetilde{\mathbf{a}}_1=(1:0)\), \(\widetilde{\mathbf{a}}_2=(0:1)\), and \(\widetilde{\mathbf{a}}_3=(1:1)\). If \(\widetilde{\mathbf{a}}_4=(\alpha:\beta)\) is now a point on \(\mathbb{P}^1\) distinct from \(\widetilde{\mathbf{a}}_1\) and \(\widetilde{\mathbf{a}}_2\), we substitute\footnote{Translator’s note. The original required only the first two points to be distinct. The third point must also be distinct from both, so that \(\nu,\mu\) are nonzero.}
+
+\begin{equation*}
+\begin{array}{llll}
+\alpha_1=1,&\beta_1=0;&\alpha_2=0,&\beta_2=1;\\
+\alpha_3=1,&\beta_3=1;&\alpha_4=\alpha,&\beta_4=\beta,
+\end{array}
+\end{equation*}
+into \eqref{book:equation:5:3:19:1} to obtain
+
+\begin{equation*}
+[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
+=\alpha/\beta.
+\end{equation*}
+We see that the ratio of the homogeneous coordinates \(\alpha\) and \(\beta\) defining \(\widetilde{\mathbf{a}}_4\) is itself uniquely determined by the cross-ratio \([\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]\). Thus we have the following theorem.
+
+\OriginalAnchor{253}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:5}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Given three fixed, pairwise distinct points \(\widetilde{\mathbf{a}}_1\), \(\widetilde{\mathbf{a}}_2\), \(\widetilde{\mathbf{a}}_3\) on the projective line \(\mathbb{P}^1\), a fourth point \(\widetilde{\mathbf{a}}_4\in\mathbb{P}^1\) distinct from the first two is uniquely determined by the cross-ratio \([\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]\).}\footnote{Translator’s note. The original omitted the restrictions on the fourth point required by \eqref{book:equation:5:3:15:1}. If the cross-ratio is extended to the projective value \([\alpha:\beta]\), the first and second points give \(\infty\) and \(0\), respectively.}
+
+We are now ready to prove a result that substantially sharpens the \hyperref[book:statement:5:3:corollary:unnumbered]{corollary} to Theorem \ref{book:statement:5:3:theorem:3}.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:6}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Two quadruples \(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4\) and \(\widetilde{\mathbf{b}}_1,\widetilde{\mathbf{b}}_2,\widetilde{\mathbf{b}}_3,\widetilde{\mathbf{b}}_4\) of collinear points in \(n\)-dimensional projective space, with four pairwise distinct points in each quadruple, are \(PGL(V)\)-congruent (equivalent in projective geometry) if and only if}\footnote{Translator’s note. The original omitted a distinctness hypothesis. Formula \eqref{book:equation:5:3:15:1} allows \((\infty,\infty,0,1)\) and \((\infty,1,0,0)\), both with cross-ratio \(1\). The first two entries coincide in the first quadruple and are distinct in the second, so no projectivity maps one ordered quadruple to the other.}
+
+\begin{equation}\label{book:equation:5:3:22:1}
+[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
+=[\widetilde{\mathbf{b}}_1,\widetilde{\mathbf{b}}_2,\widetilde{\mathbf{b}}_3,\widetilde{\mathbf{b}}_4].
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The necessity of condition \eqref{book:equation:5:3:22:1} follows from \eqref{book:equation:5:3:16:1} whenever \(\widetilde{\mathbf{b}}_i=\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_i\).
+
+Now suppose condition \eqref{book:equation:5:3:22:1} holds. By property 3) of the projective group there is a projective transformation \(\widetilde{\mathcal{B}}\colon\mathbb{P}(V)\to\mathbb{P}(V)\) taking the line \(\mathbb{P}(U)\) containing the points \(\widetilde{\mathbf{a}}_i\) to the line \(\mathbb{P}(W)\) containing the points \(\widetilde{\mathbf{b}}_i\). By the \hyperref[book:statement:5:3:corollary:unnumbered]{corollary} to Theorem \ref{book:statement:5:3:theorem:3} there is a projective transformation \(\widetilde{\mathcal{D}}\) of the line \(\mathbb{P}(W)\) taking \(\widetilde{\mathcal{B}}\widetilde{\mathbf{a}}_i\) to \(\widetilde{\mathbf{b}}_i\) for \(i=1,2,3\). Using property 4) of the projective group, extend \(\widetilde{\mathcal{D}}\) to a projective transformation \(\widetilde{\mathcal{A}}_1\) of the whole space \(\mathbb{P}(V)\). The transformation \(\widetilde{\mathcal{A}}=\widetilde{\mathcal{A}}_1\widetilde{\mathcal{B}}\) takes the points \(\widetilde{\mathbf{a}}_i\) to the corresponding points \(\widetilde{\mathbf{b}}_i\) for \(i=1,2,3\), and takes \(\widetilde{\mathbf{a}}_4\) to some point \(\widetilde{\mathbf{c}}_4\) on the line \(\mathbb{P}(W)\). By Theorem \ref{book:statement:5:3:theorem:4} we have
+
+\begin{equation*}
+[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
+=[\widetilde{\mathbf{b}}_1,\widetilde{\mathbf{b}}_2,\widetilde{\mathbf{b}}_3,\widetilde{\mathbf{c}}_4],
+\end{equation*}
+which, by \eqref{book:equation:5:3:22:1}, gives
+
+\begin{equation*}
+[\widetilde{\mathbf{b}}_1,\widetilde{\mathbf{b}}_2,\widetilde{\mathbf{b}}_3,\widetilde{\mathbf{b}}_4]
+=[\widetilde{\mathbf{b}}_1,\widetilde{\mathbf{b}}_2,\widetilde{\mathbf{b}}_3,\widetilde{\mathbf{c}}_4].
+\end{equation*}
+Theorem \ref{book:statement:5:3:theorem:5} now implies that \(\widetilde{\mathbf{c}}_4=\widetilde{\mathbf{b}}_4\). \BookProofEnd{}
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:5:3:exercise:1}The famous \emph{Hamming code} \(H\) of length 7 is based on the configuration of seven points and seven lines in the projective plane \(\mathbb{F}_2\mathbb{P}^2\) (\(7=2^2+2+1\)). This configuration is shown schematically in Fig. \ref{book:figure:21}.
+
+\BookExerciseContinue{}Every row of the incidence matrix \(J\) contains three ones, corresponding to the three points on a single line. Each row is also a codeword of \(H\) of weight 3. The codewords of weight 4 form the matrix \(\widetilde{J}\).
+
+\begin{equation*}
+J=\begin{Vmatrix}
+0&1&1&0&1&0&0\\
+0&0&1&1&0&1&0\\
+0&0&0&1&1&0&1\\
+1&0&0&0&1&1&0\\
+0&1&0&0&0&1&1\\
+1&0&1&0&0&0&1\\
+1&1&0&1&0&0&0
+\end{Vmatrix},
+\qquad
+\widetilde{J}=\begin{Vmatrix}
+1&0&0&1&0&1&1\\
+1&1&0&0&1&0&1\\
+1&1&1&0&0&1&0\\
+0&1&1&1&0&0&1\\
+1&0&1&1&1&0&0\\
+0&1&0&1&1&1&0\\
+0&0&1&0&1&1&1
+\end{Vmatrix}.
+\end{equation*}
+\OriginalAnchor{254}
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{21}
+\end{minipage}\end{figure}
+
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{22}
+\end{minipage}\end{figure}
+
+
+\BookExerciseContinue{}The matrix \(\widetilde{J}\) is obtained from \(J\) by replacing 0 with 1 and 1 with 0. There are 16 codewords in \(H\). We have listed 14 of them. The remaining two are \((0\,0\,0\,0\,0\,0\,0)\) and \((1\,1\,1\,1\,1\,1\,1)\).
+
+\BookHangingLabel{2}{a)}Verify that the code \(H\) is a four-dimensional vector subspace of \(\mathbb{F}_2^7\) defined by the linear system
+\begin{equation*}
+x_1+x_3+x_4+x_5=0,\qquad x_1+x_2+x_3+x_6=0,\qquad x_2+x_3+x_4+x_7=0
+\end{equation*}
+\BookExerciseContinue{a)}(In each equation, the variables are those in one of the three circles in Fig. \ref{book:figure:22}.)
+
+\BookHangingLabel{2}{b)}Prove that \(PGL(\mathbb{F}_2\mathbb{P}^2)\) is a nonabelian group of order 168 and can be realized by permutations of degree 7 acting on the set of points of the projective plane.
+
+\BookHangingLabel{2}{c)}Prove that
+\begin{equation*}
+PGL(\mathbb{F}_2\mathbb{P}^2)=\operatorname{Aut}(H):=\{\sigma\in S_7\mid\sigma(H)=H\}.
+\end{equation*}
+\BookExerciseStart{2}{}{book:statement:5:3:exercise:2}Let \(\Pi=\mathbb{F}_2\mathbb{P}^2\) be the projective plane with seven points, and let \(\widetilde{p}\) and \(\widetilde{q}\) be two distinct points of \(\Pi\). How many automorphisms take \(\widetilde{p}\) to \(\widetilde{q}\)?
+
+\BookExerciseStart{3}{}{book:statement:5:3:exercise:3}Prove that over the field \(\mathbb{C}\) every projective transformation has at least one fixed point.
+
+\section[\BookHeading{Quadrics in projective space}{Quadrics in projective space}]{Quadrics in projective space}
+\BookSectionLabel{book:section:5:4}
+\refstepcounter{subsection}\label{book:subsection:5:4:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Classification.}{1. Classification.}}
+\textbf{\thesubsection. Classification.} Let \(V\) be a real vector space of dimension \(n+1\geqslant2\). Let \(q\) be a quadratic form on \(V\), and let \(f\) be the symmetric bilinear form polar to \(q\). The set \(C\) of vectors \(\mathbf{x}\in V\) satisfying \(q(\mathbf{x})=0\) is called the \emph{(isotropic) cone} with vertex \(\mathbf{0}\). If the set contains a vector other than \(\mathbf{0}\), then the image \(\widetilde{C}\) of \(C\setminus\{\mathbf{0}\}\) under the map \(\pi\) from \(V\setminus\{\mathbf{0}\}\) to projective space \(\mathbb{P}(V)\) (see § \ref{book:section:5:3}) is called a \emph{projective quadric} (a \emph{projective conic section} when \(n=2\)). This agrees with the general definition of a projective algebraic variety given earlier. One need only express \(q(\mathbf{x})\) in a homogeneous coordinate system. If the form \(q\) is nondegenerate, the quadric \(\widetilde{C}\) is also called \emph{nondegenerate}. When the locus \(\widetilde{C}\)
+\OriginalAnchor{255}
+is a projective plane of dimension \(n-r-1\), with \(r<n\) (and equation \(x_0^2+\dots+x_r^2=0\)), we call \(\widetilde{C}\) a \emph{double subspace}, as in the affine case.\footnote{Translator’s note. The original printed \(n-r\). The equations \(x_0=\cdots=x_r=0\) leave a vector subspace of dimension \(n-r\), and projectivizing reduces its dimension by one.}
+
+Choose any basis of \(V\), say \((\mathbf{e}_0,\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\). In the corresponding coordinate system with origin \(\mathbf{0}\), the cone \(C\) has an equation of the form
+
+\begin{equation}\label{book:equation:5:4:1:1}
+q(\mathbf{x})=\sum_{i,j=0}^{n}\varphi_{ij}x_ix_j=0.
+\end{equation}
+Equation \eqref{book:equation:5:4:1:1} is also the equation of the quadric \(\widetilde{C}\) in homogeneous coordinates. As we know, the basis \((\mathbf{e}_i)\) can be chosen so that the form \(q\) takes its normal form. A change of basis is effected by a linear operator \(\mathcal{A}\in GL(V)\), which corresponds to a projective transformation \(\widetilde{\mathcal{A}}\in PGL(V)\) (see § \ref{book:section:5:3}). Since we can also multiply both sides of \eqref{book:equation:5:4:1:1} by \(-1\), we may assume that at least half the squares in the normal form of \(q\) have positive coefficients. Recalling the law of inertia for real quadratic forms then gives the following result.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:4:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Every quadric \(\widetilde{C}\) in \(n\)-dimensional projective space \(\mathbb{P}(V)\) other than a double subspace is (projectively) equivalent to a quadric with canonical equation}
+
+\begin{equation}\label{book:equation:5:4:2:1}
+x_0^2+\dots+x_s^2-x_{s+1}^2-\dots-x_r^2=0,\qquad [r/2]\leqslant s<r.
+\end{equation}
+\emph{Two quadrics in \(\mathbb{P}(V)\) are projectively equivalent if and only if the left-hand sides of their equations have the same ranks and signatures (assuming the normalization \(s\geqslant[r/2]\)).}
+
+\refstepcounter{subsection}\label{book:subsection:5:4:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Examples and representations of projective quadrics.}{2. Examples and representations of projective quadrics.}}
+\textbf{\thesubsection. Examples and representations of projective quadrics.} The classification of projective quadrics is simpler than their classification in affine geometry, and simpler still than in Euclidean geometry. Example \ref{book:statement:5:3:example:1} of § \ref{book:section:5:3} illustrates this. The ellipse, hyperbola, and parabola are distinct in affine geometry but represent the same projective curve in different affine charts. The same occurs in higher dimensions. For instance, \(\mathbb{P}^3\) contains two distinct nondegenerate quadrics defined by the respective equations
+
+\begin{equation}\label{book:equation:5:4:3:1}
+\alpha_0^2+\alpha_1^2+\alpha_2^2-\alpha_3^2=0,\qquad
+\alpha_0^2+\alpha_1^2-\alpha_2^2-\alpha_3^2=0.
+\end{equation}
+The quadric \(\widetilde{C}\) with equation \(\alpha_0^2+\alpha_1^2+\alpha_2^2-\alpha_3^2=0\) appears as an ellipsoid, a two-sheeted hyperboloid, and an elliptic paraboloid. The first corresponds to the chart \(\mathbb{E}_3=\mathbf{e}_3+V_3\), the second to any of the charts \(\mathbb{E}_0\), \(\mathbb{E}_1\), or \(\mathbb{E}_2\), and the third to a chart that is conveniently described in the new coordinate system
+
+\begin{equation*}
+\beta_0=\alpha_0,\qquad \beta_1=\alpha_1,\qquad \beta_2=\alpha_2-\alpha_3,\qquad \beta_3=\alpha_2+\alpha_3.
+\end{equation*}
+\OriginalAnchor{256}
+The equation of the quadric \(\widetilde{C}\) then becomes
+
+\begin{equation*}
+\beta_0^2+\beta_1^2+\beta_2\beta_3=0,
+\end{equation*}
+which gives an elliptic paraboloid in the chart \(\mathbb{E}'=\mathbf{e}_3'+V_3'\). The three cases are distinguished by the intersection of the projective quadric \(\widetilde{C}\) with the projective plane at infinity \(\mathbb{P}(V_i)\).
+
+\(\widetilde{C}\cap\mathbb{P}(V_3)=\varnothing\) if \(C_a\) is an ellipsoid.
+
+\(\widetilde{C}\cap\mathbb{P}(V_2)\) is a circle if \(C_a\) is a two-sheeted hyperboloid.
+
+\(\widetilde{C}\cap\mathbb{P}(V_3')\) consists of the single real point \((0:0:1:0)\) if \(C_a\) is an elliptic paraboloid.\footnote{Translator’s note. The original used \(C_a\) for the intersection at infinity and called the last section a double point. In the complexification, its equation \(\beta_0^2+\beta_1^2=0\) in \(\beta_3=0\) describes two conjugate lines meeting at the unique real point.}
+
+Likewise, the quadric corresponding to the second equation in \eqref{book:equation:5:4:3:1} can be shown to include the one-sheeted hyperboloid and the hyperbolic paraboloid. In general, it is easy to obtain the image of a projective quadric \eqref{book:equation:5:4:1:1} that is neither empty nor a double subspace in an affine chart \((\mathbb{E},\Phi)\). We can always choose a basis \((\mathbf{e}_0,\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) of \(V\) such that the hyperplane \(\mathbb{E}\) coincides with \(\mathbb{E}_0=\mathbf{e}_0+V_0\). Then \(\Phi=\Phi_0\), and in the coordinate system \(\{\mathbf{e}_0;\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) the quadric \(S=\widetilde{C}\cap\mathbb{E}=\Phi_0(\widetilde{C})\) is defined by the equation\footnote{Translator’s note. The original omitted \(=0\) from equation \eqref{book:equation:5:4:4:1} and printed \(z_0^2\) in place of \(z_i^2\) in the later sum.}
+
+\begin{equation}\label{book:equation:5:4:4:1}
+Q(\mathbf{e}_0+\mathbf{y})=\sum_{i,j=1}^{n}\varphi_{ij}y_iy_j+2\sum_{i=1}^{n}\varphi_{i0}y_i+\varphi_{00}=0.
+\end{equation}
+Under these hypotheses on \(\widetilde{C}\), the condition \((\varphi_{ij})_{i,j=1}^{n}\ne(0)\) suffices for the affine quadric \(S\) with equation \eqref{book:equation:5:4:4:1} to be neither empty nor a double subspace. Otherwise the quadratic function \(Q\) would take, in some coordinate system \(\{\mathbf{f}_0;\mathbf{f}_1,\ldots,\allowbreak \mathbf{f}_n\}\), the form
+
+\begin{equation*}
+\pm\Bigl(\sum_{i=1}^{r}z_i^2+\varepsilon\Bigr),
+\end{equation*}
+where \(\varepsilon=0\) or \(\varepsilon=1\). The equation of the projective quadric in homogeneous coordinates corresponding to the basis \((\mathbf{f}_i)\) would then be \(\sum_{i=1}^{r}z_i^2=0\) or \(\sum_{i=0}^{r}z_i^2=0\), contrary to our assumption.
+
+Conversely, any affine quadric \(S\) that is neither empty nor a double subspace, given, say, by equation \eqref{book:equation:5:4:4:1}, is the image of exactly one projective quadric in \(\mathbb{P}(V)\). Indeed, the equation \eqref{book:equation:5:4:4:1} of \(S\) in the coordinate system \(\{\mathbf{e}_0;\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) determines a quadratic form \(q\) of the form \eqref{book:equation:5:4:1:1} and a cone \(C\). Since \((\varphi_{ij})_1^n\ne0\), we also have \((\varphi_{ij})_0^n\ne0\). If, moreover, \(q(\mathbf{z})=\pm\sum_{i=0}^{r}z_i^2\) in some coordinate system, then \(C\) would be a linear subspace, so \(S=C\cap\mathbb{E}\) would be empty or an affine subspace, contrary to the assumptions on \(S\). Thus \(q(\mathbf{x})=0\) is the equation of the projective quadric \(\widetilde{C}\), and \(S\) is the image of \(\widetilde{C}\) in the affine chart \(\mathbb{E}\). If \(S\) is also the image of a projective quadric \(\widetilde{C}'\subset\mathbb{P}(V)\) with equation \(q_1(\mathbf{x})=0\), then by Theorem \ref{book:statement:5:2:theorem:1} of § \ref{book:section:5:2}
+\OriginalAnchor{257}
+the corresponding quadratic functions \(Q\) and \(Q_1\) are proportional. It follows that \(q\) and \(q_1\) are proportional as well, so \(\widetilde{C}=\widetilde{C}'\).
+
+In projective space the distinction between cylinders and cones disappears. The projective closures of the generating planes of an affine cylinder share the projective subspace at infinity given by its cylinder directions. For instance, the cone \(x_1^2+x_2^2-x_3^2=0\), an elliptic cylinder, a parabolic cylinder, and a hyperbolic cylinder in three-dimensional affine space are the images in different affine charts of a single projective cone \(\alpha^2+\beta^2-\gamma^2=0\) in three-dimensional projective space.\footnote{Translator’s note. The homogeneous equation defines a projective cone with vertex \([0:0:0:1]\) in coordinates \([\alpha:\beta:\gamma:\delta]\). The chart \(\delta=1\) contains the vertex and gives an affine cone. In the charts \(\gamma=1\) and \(\alpha=1\), the vertex lies at infinity and \(\delta\) is free, giving elliptic and hyperbolic cylinders. Writing the equation as \(\alpha^2+(\beta+\gamma)(\beta-\gamma)=0\) and setting \(\beta+\gamma=1\) gives the parabolic cylinder.}
+
+\refstepcounter{subsection}\label{book:subsection:5:4:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Intersection of a line and a projective quadric.}{3. Intersection of a line and a projective quadric.}}
+\textbf{\thesubsection. Intersection of a line and a projective quadric.} Over \(\mathbb{R}\), a line and a projective quadric can have empty intersection. Over \(\mathbb{C}\), a line is either contained in the quadric or meets it in two points counted with multiplicity.\footnote{Translator’s note. The original asserted nonempty intersection in the real case. For the conic \(x_0^2+x_1^2=x_2^2\) and the line \(x_2=0\), a real intersection would force all homogeneous coordinates to vanish.}
+
+Let the quadric \(\widetilde{C}\) be given by equation \eqref{book:equation:5:4:1:1} and the line by
+
+\begin{equation}\label{book:equation:5:4:5:1}
+x_i=\mu a_i+\nu b_i,\qquad i=0,1,\ldots,n.
+\end{equation}
+Here \(\widetilde{\mathbf{a}}=(a_0:a_1:\ldots:a_n)\) and \(\widetilde{\mathbf{b}}=(b_0:b_1:\ldots:b_n)\) are two points on the line. Substituting \eqref{book:equation:5:4:5:1} into \eqref{book:equation:5:4:1:1} gives
+
+\begin{equation}\label{book:equation:5:4:6:1}
+q(\mathbf{a})\mu^2+2f(\mathbf{a},\mathbf{b})\mu\nu+q(\mathbf{b})\nu^2=0.
+\end{equation}
+We seek solutions \((\mu,\nu)\ne(0,0)\), since the coordinates \(x_0,\ldots,\allowbreak x_n\) cannot all vanish simultaneously.
+
+Set
+
+\begin{equation*}
+D=f(\mathbf{a},\mathbf{b})^2-q(\mathbf{a})q(\mathbf{b}),
+\end{equation*}
+If \(D>0\), there are two distinct real points of intersection. If \(D<0\), there are no real points of intersection, and over \(\mathbb{C}\) the two points are complex conjugates.
+
+If \(D=0\) and at least one of \(q(\mathbf{a})\), \(q(\mathbf{b})\), \(f(\mathbf{a},\mathbf{b})\) is nonzero, then the line and the quadric meet in a double point. If this point \(\widetilde{p}\) is nonsingular, so that \(\left.\dfrac{\partial q}{\partial x_i}\right|_{\widetilde{p}}\ne0\) for at least one \(i\), then the line \eqref{book:equation:5:4:5:1} is tangent to the quadric there.
+
+Finally, if
+
+\begin{equation*}
+q(\mathbf{a})=q(\mathbf{b})=f(\mathbf{a},\mathbf{b})=0
+\end{equation*}
+then equation \eqref{book:equation:5:4:6:1} is an identity, and the line \eqref{book:equation:5:4:5:1} lies entirely on the quadric \(\widetilde{C}\) as one of its straight-line generators.
+
+We see that the notion of an asymptotic direction has no meaning for a projective quadric.
+
+\OriginalAnchor{258}
+\refstepcounter{subsection}\label{book:subsection:5:4:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. General remarks on projective quadrics.}{4. General remarks on projective quadrics.}}
+\textbf{\thesubsection. General remarks on projective quadrics.} 1) Consider a point \(\widetilde{a}\in\mathbb{P}(V)\) and the equation
+
+\begin{equation}\label{book:equation:5:4:7:1}
+f(\mathbf{a},\mathbf{x})=\sum_{i,j=0}^{n}\varphi_{ij}a_ix_j=0,
+\end{equation}
+where \(f\) is the bilinear form obtained by polarizing \(q\). If the coefficients of all the \(x_j\) vanish, then
+
+\begin{equation}\label{book:equation:5:4:8:1}
+\begin{array}{c}
+\varphi_{00}a_0+\varphi_{10}a_1+\ldots+\varphi_{n0}a_n=0,\\
+\cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\\
+\varphi_{0n}a_0+\varphi_{1n}a_1+\ldots+\varphi_{nn}a_n=0,
+\end{array}
+\end{equation}
+For the given point \([a]\), system \eqref{book:equation:5:4:8:1} is the condition \(Fa=0\), where \(F=(\varphi_{ij})_{i,j=0}^n\). In that case \(q(a)=0\) and \([a]\) is a singular point. The singular locus is \(\mathbb P(\ker F)\). It is nonempty precisely when \(\det F=0\).\footnote{Translator’s note. The original equated (8), for a fixed point, with \(\det F=0\). The determinant condition says that \eqref{book:equation:5:4:8:1} holds for at least one nonzero representative.}
+
+Apart from this case, equation \eqref{book:equation:5:4:7:1} defines in \(\mathbb{P}(V)\) a hyperplane \(\Pi\) called the \emph{polar} of the point \(\widetilde{a}\) with respect to the quadric \(\widetilde{C}\). The point \(\widetilde{a}\) is called the \emph{pole} of its polar \(\Pi\). The polar \(\Pi\) of \(\widetilde{a}\) clearly passes through \(\widetilde{a}\) precisely when \(\widetilde{a}\in\widetilde{C}\).
+
+Any hyperplane \(\Pi\) given by
+
+\begin{equation*}
+p_0x_0+p_1x_1+\ldots+p_nx_n=0
+\end{equation*}
+has a unique pole with respect to any nondegenerate quadric \(\widetilde{C}\subset\mathbb{P}(V)\). Indeed, when \(\det(\varphi_{ij})_0^n\ne0\), the system
+
+\begin{equation*}
+\varphi_{0j}a_0+\varphi_{1j}a_1+\ldots+\varphi_{nj}a_n=p_j,\qquad 0\leqslant j\leqslant n,
+\end{equation*}
+has exactly one solution.
+
+\BookHangingLabel{0}{2)}It is natural to study quadrics, like algebraic varieties in general, from the complex point of view. Complex projective varieties embedded in \(\mathbb{CP}^n\) allow us to settle many subtle questions that cannot be resolved in the real case. This is reminiscent of the problem of finding the roots of a polynomial with real coefficients. From [ВА I] we know that a complete solution to that problem requires the field \(\mathbb{C}\). Part 3 of textbook [2] gives a detailed comparison of \(\mathbb{RP}^n\) and \(\mathbb{CP}^n\). An important role is played by the complexification \(\mathbb{P}(V^{\mathbb{C}})\) of the projective space \(\mathbb{P}(V)\) over \(\mathbb{R}\), in the spirit of Chapter \ref{book:chapter:3}, § \ref{book:section:3:4}. The canonical embedding \(V\subset V^{\mathbb{C}}\) lets us associate each \(\mathbb{R}\)-line in \(V\) with its complexification, a \(\mathbb{C}\)-line in \(V^{\mathbb{C}}\). This defines the embedding \(\mathbb{P}(V)\subset\mathbb{P}(V^{\mathbb{C}})\). The points of \(\mathbb{P}(V^{\mathbb{C}})\) are the “complex points” of the real projective space \(\mathbb{P}(V)\).
+
+\OriginalAnchor{259}
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:5:4:exercise:1}Verify that in \(\mathbb{RP}^3\) there are exactly eight projective equivalence classes of real zero sets of nonzero quadratic forms, including the empty set, degenerate quadrics, and double subspaces. In a suitable homogeneous coordinate system the representatives of these classes are given by the following equations.
+
+\begin{equation*}
+\begin{array}{ll}
+1:\ \xi_0^2+\xi_1^2+\xi_2^2+\xi_3^2=0; & 2:\ \xi_0^2+\xi_1^2+\xi_2^2-\xi_3^2=0;\\
+3:\ \xi_0^2+\xi_1^2-\xi_2^2-\xi_3^2=0; & 4:\ \xi_0^2+\xi_1^2+\xi_2^2=0;\\
+5:\ \xi_0^2+\xi_1^2-\xi_2^2=0; & 6:\ \xi_0^2+\xi_1^2=0;\\
+7:\ \xi_0^2-\xi_1^2=0; & 8:\ \xi_0^2=0.
+\end{array}
+\end{equation*}
+\BookExerciseStart{2}{}{book:statement:5:4:exercise:2}Using Exercise \ref{book:statement:5:4:exercise:1} and Exercise \hyperref[book:statement:5:2:exercise:1]{5.2.1}, give the affine images of quadrics of types 1–3.
+

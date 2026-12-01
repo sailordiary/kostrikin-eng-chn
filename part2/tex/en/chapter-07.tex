@@ -1,0 +1,1886 @@
+\chapter[\BookHeading{Applications}{Applications}]{Applications}
+\label{book:chapter:7}
+\OriginalAnchor{298}
+The material collected in this chapter is intended for a wide range of readers. It is seldom covered in full in a basic course in linear algebra and geometry, for the simple reason that class time is limited. Even so, it is worth getting to know at least a few applications of the mathematical tools developed in the main text. In the author’s own experience as a student, venturing beyond the required minimum in this way encourages natural curiosity. The final section, which presents some unsolved problems, is intended to have the same effect. There are, in fact, many more such problems. They arise continually in the creative work of every mathematician.
+
+\section[\BookHeading{Norm and functions of a linear operator}{Norm and functions of a linear operator}]{Norm and functions of a linear operator}
+\BookSectionLabel{book:section:7:1}
+\refstepcounter{subsection}\label{book:subsection:7:1:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Operator norm.}{1. Operator norm.}}
+\textbf{\thesubsection. Operator norm.} Let \(V\) be a normed vector space over \(\mathbb{R}\) or \(\mathbb{C}\), as defined in Chapter \ref{book:chapter:3}, § \ref{book:section:3:2}, no. \ref{book:subsection:3:2:5}. Its dimension may be infinite. If \(\|*\|\) is a norm on \(V\), it is natural to ask whether the vector space \(\mathcal{L}(V)\) of linear operators on \(V\) can itself be normed. The two definitions below give the same norm on \(\mathcal{B}(V)\), the space of bounded linear operators on \(V\). If \(V\) is finite-dimensional, then \(\mathcal{B}(V)=\mathcal{L}(V)\).
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:1:definition:1}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The \emph{norm} \(\|\mathcal{A}\|_s\) of a \emph{linear operator} \(\mathcal{A}\colon V\to V\) is the least upper bound of the values of the function \(\mathbf{v}\mapsto\|\mathcal{A}\mathbf{v}\|\) over unit vectors \(\mathbf{v}\in V\).
+
+\begin{equation}\label{book:equation:7:1:1:1}
+\|\mathcal{A}\|_s=\sup_{\|\mathbf{v}\|=1}\|\mathcal{A}\mathbf{v}\|.
+\end{equation}
+In general, \(\|\mathcal{A}\|_s\) need not exist.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:7:1:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} On the space \(V=\mathbb{R}[t]\) of all polynomials with the norm \(\|f\|=\sqrt{\int_0^1 f(t)^2\,dt}\), consider the differentiation operator \(\mathcal{D}_t\). We have
+
+\begin{equation*}
+\bigl\|\sqrt{2n+1}\,t^n\bigr\|=\sqrt{(2n+1)\int_0^1 t^{2n}\,dt}=1.
+\end{equation*}
+The quantity of interest
+
+\begin{equation*}
+\begin{aligned}
+\bigl\|\mathcal{D}_t(\sqrt{2n+1}\,t^n)\bigr\|&=\bigl\|n\sqrt{2n+1}\,t^{n-1}\bigr\|\\
+&=n\sqrt{2n+1}\sqrt{\int_0^1 t^{2n-2}\,dt}
+=n\sqrt{\frac{2n+1}{2n-1}}
+\end{aligned}
+\end{equation*}
+grows without bound as the polynomial degree \(n\) increases.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:1:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{If \(V\) is a nonzero finite-dimensional vector space, then the least upper bound \(\|\mathcal{A}\|_s\) exists.}\footnote{Translator’s note. The original omitted the case \(V=0\). Its unit sphere is empty, and the norm of its unique operator is defined as zero, as in Definition \ref{book:statement:7:1:definition:2}.}
+
+\OriginalAnchor{299}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By the definitions of a norm and a linear operator, the function \(\mathbf{v}\mapsto\|\mathcal{A}\mathbf{v}\|\) is the composition of the continuous functions \(\mathbf{v}\mapsto\mathcal{A}\mathbf{v}\) and \(\mathcal{A}\mathbf{v}\mapsto\|\mathcal{A}\mathbf{v}\|\). It is therefore continuous in the coordinates \(\alpha_1,\ldots,\allowbreak \alpha_n\) of the vector \(\mathbf{v}\), where \(n=\dim V\). By the familiar theorems of Bolzano and Weierstrass, the continuous function \(\mathbf{v}\mapsto\|\mathcal{A}\mathbf{v}\|\) is bounded on a closed bounded set, here the unit sphere \(\|\mathbf{v}\|=1\). Thus \(\|\mathcal{A}\|_s\) exists, since a bounded set always has a least upper bound. Moreover, there is a point on the sphere \(\|\mathbf{v}\|=1\), given by a vector \(\mathbf{v}_0\), where \(\|\mathcal{A}\mathbf{v}\|\) attains its least upper bound. \BookProofEnd{}\footnote{Translator’s note. The original described the unit sphere as \((n-1)\)-dimensional. Its real dimension is \(n-1\) over \(\mathbb R\) and \(2n-1\) over \(\mathbb C\), where \(n=\dim V\) is taken over the base field.}
+
+This proves a little more. The equality \(\|\mathcal{A}\|_s=\|\mathcal{A}\mathbf{v}_0\|\) holds for at least one unit vector \(\mathbf{v}_0\in V\). A vector with this property is sometimes called a \emph{maximal vector} of the linear operator \(\mathcal{A}\).
+
+Equipped with the norm \eqref{book:equation:7:1:1:1}, the finite-dimensional space \(\mathcal{L}(V)\) becomes a normed vector space in the usual sense and is clearly a Banach space. Indeed,
+
+\begin{equation*}
+\begin{aligned}
+&\|\mathcal{A}\|_s=0\Longleftrightarrow\|\mathcal{A}\mathbf{v}\|=0
+\Longleftrightarrow\mathcal{A}\mathbf{v}=0\ (\ForLabel\ \mathbf{v}\ \WithLabel\ \|\mathbf{v}\|=1)\Longleftrightarrow\\
+&\qquad\Longleftrightarrow\mathcal{A}\mathbf{v}=0\ (\ForAll\ \mathbf{v}\in V)
+\Longleftrightarrow\mathcal{A}=\mathcal{O}.
+\end{aligned}
+\end{equation*}
+We also have
+
+\begin{equation*}
+\begin{aligned}
+\|\lambda\mathcal{A}\|_s
+&=\sup_{\|\mathbf{v}\|=1}\|\lambda\mathcal{A}\mathbf{v}\|
+=\sup_{\|\mathbf{v}\|=1}|\lambda|\cdot\|\mathcal{A}\mathbf{v}\|\\
+&=|\lambda|\sup_{\|\mathbf{v}\|=1}\|\mathcal{A}\mathbf{v}\|
+=|\lambda|\cdot\|\mathcal{A}\|_s,
+\end{aligned}
+\end{equation*}
+\begin{equation*}
+\begin{aligned}
+\|\mathcal{A}+\mathcal{B}\|_s&=\sup_{\|\mathbf{v}\|=1}\|(\mathcal{A}+\mathcal{B})\mathbf{v}\|
+=\sup_{\|\mathbf{v}\|=1}\|\mathcal{A}\mathbf{v}+\mathcal{B}\mathbf{v}\|\leqslant\\
+&\quad\leqslant \sup_{\|\mathbf{v}\|=1}\bigl(\|\mathcal{A}\mathbf{v}\|+\|\mathcal{B}\mathbf{v}\|\bigr)
+\leqslant\sup\|\mathcal{A}\mathbf{v}\|+\sup\|\mathcal{B}\mathbf{v}\|
+=\|\mathcal{A}\|_s+\|\mathcal{B}\|_s.
+\end{aligned}
+\end{equation*}
+Thus all the properties in the definition of a norm hold. We also have the inequality
+
+\begin{equation}\label{book:equation:7:1:2:1}
+\|\mathcal{A}\mathbf{v}\|\leqslant\|\mathcal{A}\|_s\cdot\|\mathbf{v}\|
+\end{equation}
+for every vector \(\mathbf{v}\in V\). For \(\mathbf{v}=0\), both sides vanish. For \(\mathbf{v}\ne0\),\footnote{Translator’s note. The original wrote an equality between the supremum of the sum and the sum of the suprema. For the two coordinate projections on the Euclidean plane, these quantities are respectively \(\sqrt{2}\) and \(2\). The original also omitted the zero-vector case in the normalization below.}
+
+\begin{equation*}
+\left\|\frac{\mathbf{v}}{\|\mathbf{v}\|}\right\|=1,\qquad
+\frac{1}{\|\mathbf{v}\|}\|\mathcal{A}\mathbf{v}\|
+=\left\|\frac{1}{\|\mathbf{v}\|}\mathcal{A}\mathbf{v}\right\|
+=\left\|\mathcal{A}\frac{\mathbf{v}}{\|\mathbf{v}\|}\right\|\leqslant\|\mathcal{A}\|_s.
+\end{equation*}
+Inequality \eqref{book:equation:7:1:2:1} can serve as the basis of another definition of the norm.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:1:definition:2}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A linear operator \(\mathcal{A}\) on a vector space \(V\) with norm \(\|*\|\) is called \emph{bounded} if there is a nonnegative real number \(N\) such that
+
+\begin{equation}\label{book:equation:7:1:3:1}
+\|\mathcal{A}\mathbf{v}\|\leqslant N\cdot\|\mathbf{v}\|
+\end{equation}
+for every vector \(\mathbf{v}\in V\). The greatest lower bound \(\inf N\) of all constants satisfying \eqref{book:equation:7:1:3:1} is called the \emph{norm} of \(\mathcal{A}\) and is denoted by \(\|\mathcal{A}\|_i\).
+
+\OriginalAnchor{300}
+Example \ref{book:statement:7:1:example:1} above shows that the operator \(\mathcal{D}_t\) is unbounded. In finite dimensions, inequality \eqref{book:equation:7:1:2:1} implies \eqref{book:equation:7:1:3:1} with \(N=\|\mathcal{A}\|_s\). This yields the following theorem.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:1:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Every linear operator \(\mathcal{A}\) on a finite-dimensional normed vector space is bounded.}
+
+We have seen that \(\|\mathcal{A}\|_i\leqslant\|\mathcal{A}\|_s\). On the other hand,
+
+\begin{equation*}
+\|\mathcal{A}\mathbf{v}\|\leqslant\|\mathcal{A}\|_i\cdot\|\mathbf{v}\|
+\Longrightarrow\|\mathcal{A}\mathbf{v}\|\leqslant\|\mathcal{A}\|_i\qquad\ForLabel\ \|\mathbf{v}\|=1,
+\end{equation*}
+It follows that \(\|\mathcal{A}\|_s\leqslant\|\mathcal{A}\|_i\). Thus \(\|\mathcal{A}\|_i=\|\mathcal{A}\|_s\), so the two norms agree. From now on the norm on \(V\) and the norm of a linear operator \(\mathcal{A}\colon V\to V\) will both be denoted by \(\|*\|\). This will cause no confusion, since we use different letters for vectors and operators.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:7:1:example:2}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} To supplement Example \ref{book:statement:7:1:example:1}, consider on \(\mathbb{R}[t]\) the operator \(\mathcal{F}_t\) of multiplication by \(t\). The operator is bounded. Indeed,
+
+\begin{equation*}
+\|\mathcal{F}\mathbf{f}\|
+=\sqrt{\int_0^1\bigl(tf(t)\bigr)^2\,dt}
+=\sqrt{\int_0^1 t^2f(t)^2\,dt}
+\leqslant\sqrt{\int_0^1 f(t)^2\,dt}=\|f\|,
+\end{equation*}
+whence \(\|\mathcal{F}_t\|\leqslant 1\).
+
+For \(V\ne0\), the identity operator \(\mathcal{E}\colon V\to V\) has norm 1, since \(\|\mathcal{E}\mathbf{v}\|=\|\mathbf{v}\|\) for every vector \(\mathbf{v}\in V\). A less trivial example is a diagonalizable operator \(\mathcal{A}\) acting on an \(n\)-dimensional Euclidean space \(V\) with norm \(\|\mathbf{v}\|=\sqrt{(\mathbf{v}\mid\mathbf{v})}\) and given by the relations
+
+\begin{equation*}
+\mathcal{A}\mathbf{e}_i=\lambda_i\mathbf{e}_i,\qquad 1\leqslant i\leqslant n,
+\end{equation*}
+where \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) is an orthonormal basis of \(V\). Without loss of generality, assume
+
+\begin{equation*}
+|\lambda_1|\geqslant|\lambda_2|\geqslant\ldots\geqslant|\lambda_n|.
+\end{equation*}
+Then for every vector \(\mathbf{v}=\sum_i\alpha_i\mathbf{e}_i\), we have\footnote{Translator’s note. The original ordered the eigenvalues by their signed values. The estimate uses their absolute values, as can already be seen from \(\operatorname{diag}(1,-2)\).}
+
+\begin{equation*}
+\begin{aligned}
+\|\mathcal{A}\mathbf{v}\|^2&=(\mathcal{A}\mathbf{v}\mid\mathcal{A}\mathbf{v})=\\
+&=\sum_{i,j}\alpha_i\alpha_j(\mathcal{A}\mathbf{e}_i\mid\mathcal{A}\mathbf{e}_j)
+=\sum_{i,j}\alpha_i\alpha_j(\lambda_i\mathbf{e}_i\mid\lambda_j\mathbf{e}_j)\\
+&=\sum_i\alpha_i^2\lambda_i^2\leqslant\lambda_1^2\sum_i\alpha_i^2
+=\lambda_1^2\cdot\|\mathbf{v}\|^2,
+\end{aligned}
+\end{equation*}
+Hence \(\|\mathcal{A}\mathbf{v}\|\leqslant|\lambda_1|\cdot\|\mathbf{v}\|\) and therefore \(\|\mathcal{A}\|\leqslant|\lambda_1|\). Since \(\|\mathcal{A}\mathbf{e}_1\|=\|\lambda_1\mathbf{e}_1\|=|\lambda_1|\), we in fact have \(\|\mathcal{A}\|=|\lambda_1|\), and \(\mathbf{e}_1\) is a maximal vector for \(\mathcal{A}\).
+
+Another important property of the operator norm concerns its behavior under composition of operators.
+
+\OriginalAnchor{301}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:1:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \(\mathcal{A},\mathcal{B}\) be two bounded linear operators on a normed vector space \(V\). Then \(\mathcal{AB}\) is a bounded operator and}
+
+\begin{equation}\label{book:equation:7:1:4:1}
+\|\mathcal{AB}\|\leqslant\|\mathcal{A}\|\cdot\|\mathcal{B}\|.
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Indeed, inequality \eqref{book:equation:7:1:2:1} gives, for every vector \(\mathbf{v}\in V\),
+
+\begin{equation*}
+\|(\mathcal{AB})\mathbf{v}\|=\|\mathcal{A}(\mathcal{B}\mathbf{v})\|
+\leqslant\|\mathcal{A}\|\cdot\|\mathcal{B}\mathbf{v}\|
+\leqslant\|\mathcal{A}\|\cdot\|\mathcal{B}\|\cdot\|\mathbf{v}\|,
+\end{equation*}
+It follows that \(\mathcal{AB}\) is bounded. The second definition of the operator norm then gives inequality \eqref{book:equation:7:1:4:1}. \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:7:1:corollary:unnumbered:p301}{Corollary}\textbf{\BookStatementHead{result}{Corollary}.} \emph{Let \(\mathcal{A}\colon V\to V\) be a bounded linear operator. Then}
+
+\begin{equation*}
+\|\mathcal{A}^{m}\|\leqslant\|\mathcal{A}\|^{m}.
+\end{equation*}
+Here are the properties of the norm on \(\mathcal{B}(V)\) again.
+
+\begin{equation}\label{book:equation:7:1:5:1}
+\begin{gathered}
+\|\mathcal{A}\|=\sup_{\|\mathbf{v}\|=1}\|\mathcal{A}\mathbf{v}\|
+=\inf\{N\mid \|\mathcal{A}\mathbf{v}\|\leqslant N\cdot\|\mathbf{v}\|\},\\
+\|\lambda\mathcal{A}\|=|\lambda|\cdot\|\mathcal{A}\|,\\
+\|\mathcal{A}\|=0\Longleftrightarrow\mathcal{A}=0,\\
+\|\mathcal{A}+\mathcal{B}\|\leqslant\|\mathcal{A}\|+\|\mathcal{B}\|,\\
+\|\mathcal{A}^{m}\|\leqslant\|\mathcal{A}\|^{m}.
+\end{gathered}
+\end{equation}
+The inequality \(\|\mathcal{AB}\|\leqslant\|\mathcal{A}\|\cdot\|\mathcal{B}\|\) may be strict. For example, suppose \(V=\mathbb{R}^{2}\) and let \(\mathcal{P}_{x}\) be projection of points in the plane \(\mathbb{R}^{2}\) onto the coordinate axis \(x\), and \(\mathcal{P}_{y}\) projection onto the coordinate axis \(y\). Then
+
+\begin{equation*}
+\mathcal{P}_{x}\mathcal{P}_{y}=\mathcal{P}_{y}\mathcal{P}_{x}=\mathcal{O},
+\end{equation*}
+whereas \(\|\mathcal{P}_{x}\|=\|\mathcal{P}_{y}\|=1\).
+
+\refstepcounter{subsection}\label{book:subsection:7:1:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Functions of linear operators (matrices).}{2. Functions of linear operators (matrices).}}
+\textbf{\thesubsection. Functions of linear operators (matrices).} We have already had occasion to consider polynomials \(f(\mathcal{A})\) in an operator. The presence of a norm on \(\mathcal{B}(V)\) lets us apply the theory of series of functions directly to functions taking values in \(\mathcal{B}(V)\) (linear operators). If \(V\) is a Banach space, then \(\mathcal{B}(V)\) is complete. Indeed, for an operator-norm Cauchy sequence \((A_j)\) the pointwise limits \(Av=\lim_j A_jv\) exist by completeness of \(V\). The same Cauchy bound passes to the limit uniformly on the unit ball, so \(A\) is bounded and \(A_j\to A\) in operator norm. Suppose the series \(\sum_{i\geqslant0}\mathcal{A}_i\) of linear operators \(\mathcal{A}_i\) converges, with sum \(\mathcal{A}\). If \(V\) is finite-dimensional, then for every choice of basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) of \(V\), the matrix \(A=\sum_{i\geqslant0}A_i\) of \(\mathcal{A}\) is the sum of the matrices \(A_i\) of the operators \(\mathcal{A}_i\). Conversely, every convergent series of matrices can be associated with a convergent series of linear operators.\footnote{Translator’s note. The original omitted the completeness hypothesis on \(V\) and did not restrict \(\mathcal L(V)\) to bounded operators in infinite dimension.}
+
+As with ordinary numerical functions, operator functions expressible as power series are of particular interest. It follows from the definition of convergence in norm and from the so-called
+\OriginalAnchor{302}
+Weierstrass criterion that the series \(\sum_{i\geqslant0}\alpha_i\mathcal{X}^{i}\) converges absolutely and uniformly on the set
+
+\begin{equation*}
+\Omega\subset\mathcal{B}(V),\qquad\Omega=\{\mathcal{A}\mid\|\mathcal{A}\|\leqslant a\},
+\end{equation*}
+provided \(V\) is Banach and the numerical series \(\sum_{i\geqslant0}|\alpha_i|a^{i}\) converges.\footnote{Translator’s note. The original omitted the absolute values on \(\alpha_i\). The majorant is \(\|\alpha_iX^i\|\leqslant|\alpha_i|a^i\). For \(a=1\) and \(\alpha_i=(-1)^{i-1}/i\) for \(i\geqslant1\), the signed scalar series converges at \(1\), but the operator series diverges at \(X=-I\).}
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:7:1:example:3}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} If \(\mathcal{A}\) is a nilpotent operator (\(\mathcal{A}^{m}=\mathcal{O}\)), then the operator \(\mathcal{E}-\mathcal{A}\) is invertible, with
+
+\begin{equation*}
+(\mathcal{E}-\mathcal{A})^{-1}=\mathcal{E}+\mathcal{A}+\cdots+\mathcal{A}^{m-1},
+\end{equation*}
+as direct verification shows. Now let \(V\) be an arbitrary Banach space and \(\mathcal{A}\colon V\to V\) a linear operator with norm \(\|\mathcal{A}\|<1\). Again, \(\mathcal{E}-\mathcal{A}\) is invertible in \(\mathcal{B}(V)\), with \((\mathcal{E}-\mathcal{A})^{-1}=\sum_{i\geqslant0}\mathcal{A}^i\). Indeed, the convergence of \(\sum_{i\geqslant0}\mathcal{A}^i\) follows from the convergence of the geometric series \(\sum_{i\geqslant0}\|\mathcal{A}\|^i\). This geometric series (with \(\mathcal{A}^0\) denoting the identity operator \(\mathcal{E}\)) majorizes the series of norms \(\sum_{i\geqslant0}\|\mathcal{A}^i\|\). Let \(\mathcal{B}\) be the sum of the series \(\sum_{i\geqslant0}\mathcal{A}^i\). Then \(\mathcal{BA}=\mathcal{AB}\) is the sum of the series \(\sum_{i\geqslant1}\mathcal{A}^i\). Hence
+
+\begin{equation*}
+\mathcal{B}(\mathcal{E}-\mathcal{A})=(\mathcal{E}-\mathcal{A})\mathcal{B}=\mathcal{E},
+\end{equation*}
+so \(\mathcal{B}\) is the inverse of \(\mathcal{E}-\mathcal{A}\).
+
+\refstepcounter{subsection}\label{book:subsection:7:1:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. The exponential.}{3. The exponential.}}
+\textbf{\thesubsection. The exponential.} Consider a linear operator \(\mathcal{A}\colon V\to V\), where \(V\) is a finite-dimensional normed space, or an arbitrary Banach space if \(\mathcal{A}\) is a bounded operator. The most important series that converges normally for every such operator is \(\sum_{k=0}^{\infty}\frac{1}{k!}\mathcal{A}^{k}\). It converges because the series of norms \(\sum_{k\geqslant0}\frac{1}{k!}\|\mathcal{A}^{k}\|\) is majorized by the convergent series
+
+\begin{equation*}
+\sum_{k\geqslant0}\frac{1}{k!}\|\mathcal{A}\|^{k}=\exp\|\mathcal{A}\|
+\end{equation*}
+which gives the ordinary exponential function of a real variable.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:1:definition:3}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The sum of the series \(\sum_{k\geqslant0}\frac{1}{k!}\mathcal{A}^{k}\) (respectively, \(\sum_{k\geqslant0}\frac{A^{k}}{k!}\)) is denoted by \(\exp\mathcal{A}\) (respectively, \(\exp A\)) and is called the \emph{exponential of the linear operator} \(\mathcal{A}\) (the \emph{matrix exponential} of \(A\)). The expression \(\exp\mathcal{A}\) is often written \(e^{\mathcal{A}}\). Since the series \(\sum\frac{1}{k!}\mathcal{A}^{k}\) converges uniformly on \(\Omega=\{\mathcal{A}\mid\|\mathcal{A}\|\leqslant a\}\), the function \(\mathcal{X}\mapsto\exp\mathcal{X}\) is continuous and maps \(\mathcal{B}(V)\) into itself.\footnote{Translator’s note. The original omitted the factor \(1/k!\) from the matrix series in this definition.}
+
+Here is a short direct proof that the matrix exponential \(\exp A\) exists for an \(n\times n\) matrix \(A\). Write
+
+\begin{equation*}
+(a_{ij})=A,\qquad\bigl(a_{ij}^{(s)}\bigr)=A^{s}.
+\end{equation*}
+\OriginalAnchor{303}
+Let \(m\) be an upper bound on the absolute values of the entries \(a_{ij}\), so \(|a_{ij}|\leqslant m\) for \(1\leqslant i,j\leqslant n\). Suppose we already know that
+
+\begin{equation*}\label{book:equation:7:1:star:1}
+\left|a_{ij}^{(s)}\right|\leqslant(nm)^s,\qquad 1\leqslant i,j\leqslant n.\tag{*}
+\end{equation*}
+Then
+
+\begin{equation*}
+\left|a_{ij}^{(s+1)}\right|=\left|\sum_{k=1}^n a_{ik}^{(s)}a_{kj}\right|
+\leqslant n(nm)^s m=(nm)^{s+1},
+\end{equation*}
+Thus inequality \eqref{book:equation:7:1:star:1} holds for every \(s\). Consequently, \emph{each} of the \(n^2\) numerical series \(\sum_{s=0}^{\infty}\frac{1}{s!}a_{ij}^{(s)}\) converges uniformly on the set of all matrices whose largest absolute entry is at most \(m\). The series
+
+\begin{equation*}
+E+A+\frac{1}{2!}A^{2}+\frac{1}{3!}A^{3}+\cdots,
+\end{equation*}
+is assembled from \(n^2\) uniformly convergent numerical series, so it too converges uniformly.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:7:1:example:4}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let \(V\) be the space of real polynomials of degree \(\leqslant n-1\) in the variable \(t\), and let \(\mathcal{D}_{t}\) be the differentiation operator. Taylor’s formula for polynomials says that if \(f(t+a)\) is the polynomial of degree \(\leqslant n-1\) obtained from \(f(t)\) by substituting \(t+a\), with \(a\in\mathbb{R}\), for \(t\), then
+
+\begin{equation*}
+f(t+a)=f(t)+\frac{a}{1!}f^{(1)}(t)+\cdots+\frac{a^{n-1}}{(n-1)!}f^{(n-1)}(t).
+\end{equation*}
+This can also be written as
+
+\begin{equation*}
+\begin{aligned}
+f(t+a)&=\left\{\mathcal{E}+\frac{1}{1!}a\mathcal{D}_{t}+\frac{1}{2!}(a\mathcal{D}_{t})^{2}
+ +\cdots+\frac{1}{(n-1)!}(a\mathcal{D}_{t})^{n-1}\right\}f(t)\\
+&=(\exp a\mathcal{D}_{t})f(t).
+\end{aligned}
+\end{equation*}
+Since the operator \(a\mathcal{D}_{t}\) on \(V\) is nilpotent, the series for \(\exp a\mathcal{D}_{t}\) terminates and is a finite sum. This holds for all nilpotent operators. Here \(\exp a\mathcal{D}_{t}=\mathcal{H}_{a}\) is the shift operator by \(a\in\mathbb{R}\), which sends \(f(t)\) to \(f(t+a)\). Its linearity is readily checked.
+
+As we know, in the basis\footnote{Translator’s note. The original printed \(t^i/(n-i)!\) for the basis vector. The corrected normalization gives \(D_te_1=0\) and \(D_te_i=e_{i-1}\) for \(i\geqslant2\).}
+
+\begin{equation*}
+\left(\mathbf{e}_{i}=\frac{t^{i-1}}{(i-1)!}\,\middle|\,1\leqslant i\leqslant n\right)
+\end{equation*}
+the operator \(\mathcal{D}_{t}\) is represented by the matrix \(D=J_n\), the upper triangular Jordan block of order \(n\). Thus the matrix of the operator \(\mathcal{H}_{a}\) in this basis is
+
+\begin{equation*}
+H_{a}=\exp aJ_n=
+\begin{Vmatrix}
+1 & a & a^{2}/2! & \cdots & a^{n-1}/(n-1)!\\
+0 & 1 & a & \cdots & a^{n-2}/(n-2)!\\
+0 & 0 & 1 & \cdots & a^{n-3}/(n-3)!\\
+\multicolumn{5}{c}{\dotfill}\\
+0 & 0 & 0 & \cdots & 1
+\end{Vmatrix}.
+\end{equation*}
+\OriginalAnchor{304}
+In defining the exponential, we took the base field to be either the real or the complex numbers. As usual in the theory of functions of a complex variable, we set
+
+\begin{equation*}
+e^{x+iy}=e^{x}(\cos y+i\sin y)=e^x\cdot e^{iy},\qquad i=\sqrt{-1}.
+\end{equation*}
+The Euler formula used here,
+
+\begin{equation*}
+e^{iy}=\cos y+i\sin y
+\end{equation*}
+can be obtained from the series
+
+\begin{equation*}
+e^{iy}=\sum_{k\geqslant0}\frac{(iy)^k}{k!}=a(y)+ib(y)
+\end{equation*}
+and the power series expansions of \(\cos y\) and \(\sin y\) in the real variable \(y\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:7:1:example:5}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} From the standpoint of vector spaces over \(\mathbb{C}\), the complex plane \(\mathbb{C}\) is better called the \emph{complex line} \(\mathbb{C}^{1}\), represented by the real plane \(\mathbb{R}^{2}\). In the basis \((\mathbf{e}_{1}=1,\mathbf{e}_{2}=i)\), the matrix \(A\) of the linear operator \(\mathcal{A}\colon\mathbf{v}\mapsto(x+iy)\mathbf{v}\) has the form
+
+\begin{equation*}
+A=\begin{pmatrix}x&-y\\y&x\end{pmatrix}.
+\end{equation*}
+The definition of the complex exponential gives
+
+\begin{equation*}
+\exp A=\begin{pmatrix}e^x\cos y&-e^x\sin y\\ e^x\sin y&e^x\cos y\end{pmatrix}
+=e^x\cdot\begin{pmatrix}\cos y&-\sin y\\ \sin y&\cos y\end{pmatrix}.
+\end{equation*}
+\textbf{Conclusion.} The exponential \(\exp\mathcal{A}\), where \(\mathcal{A}\) is the operator of multiplication by the complex number \(z=x+iy\), is the composition of rotation through angle \(y\) and scaling by the factor \(e^x\).
+
+The terms in the product of absolutely convergent series can be rearranged. We use this fact to prove the following assertion.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:1:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{If the matrices \(A\) and \(B\) of size \(n\times n\) commute, then}
+
+\begin{equation*}
+(\exp A)(\exp B)=\exp(A+B).
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} We have\footnote{Translator’s note. The original omitted the factor \(1/(s!t!)\) in the double sum.}
+
+\begin{equation*}
+\begin{aligned}
+(\exp A)(\exp B)
+&=\left(\sum_{s\geqslant0}\frac{1}{s!}A^{s}\right)
+  \left(\sum_{t\geqslant0}\frac{1}{t!}B^{t}\right)\\
+&=\sum_{s,t\geqslant0}\frac{A^{s}B^{t}}{s!\,t!}\\
+&=\sum_{k\geqslant0}\sum_{s=0}^k\frac{1}{s!(k-s)!}A^{s}B^{k-s}\\
+&=\sum_{k\geqslant0}\frac{1}{k!}
+  \left(\sum_{s=0}^k\frac{k!}{s!(k-s)!}A^{s}B^{k-s}\right)\\
+&=\sum_{k\geqslant0}\frac{1}{k!}
+  \left(\sum_{s=0}^k\binom{k}{s}A^{s}B^{k-s}\right)\\
+&=\sum_{k\geqslant0}\frac{1}{k!}(A+B)^k
+ =\exp(A+B).
+\end{aligned}
+\end{equation*}
+\OriginalAnchor{305}
+Here we used Newton’s binomial formula
+
+\begin{equation*}
+\sum_{s=0}^k\binom{k}{s}A^{s}B^{k-s}=(A+B)^k,
+\end{equation*}
+which holds in any commutative ring and, in particular, in the ring \(\mathbb{Z}[A,B]\).
+
+We can justify multiplying these series term by term by reducing the argument to numerical series. Indeed,
+
+\begin{equation*}
+\sum_{k=0}^{2K}\frac{(A+B)^k}{k!}
+ =\left(\sum_{k=0}^{K}\frac{A^k}{k!}\right)
+ \left(\sum_{k=0}^K\frac{B^k}{k!}\right)+R_K,
+\end{equation*}
+where \(R_K=\sum\frac{A^s}{s!}\frac{B^t}{t!}\) is summed over all pairs \((s,t)\) with \(\max(s,t)>K\) and \((s+t)\leqslant 2K\). There are \(K(K+1)\) such pairs. If \(m\) is an upper bound on the absolute values of the entries of the matrices \(A\) and \(B\), then the absolute values of the entries of the product \(\frac{A^s}{s!}\frac{B^t}{t!}\) are bounded above by
+
+\begin{equation*}
+\frac{n(nm)^s}{s!}\frac{n(nm)^t}{t!}\leqslant\frac{(nm_0)^{2K}}{K!},
+\end{equation*}
+where \(m_0\) is some positive number. Accordingly, the entries of the matrix \(R_K\) are bounded in absolute value by
+
+\begin{equation*}
+\frac{K(K+1)(nm_0)^{2K}}{K!},
+\end{equation*}
+so \(R_K\) tends to zero as \(K\) increases without bound. This gives the desired formula. \BookProofEnd{}
+
+For the zero matrix \(O\), we have \(\exp O=E\) by definition. The matrices \(A\) and \(-A\) obviously commute, so Theorem \ref{book:statement:7:1:theorem:4} gives
+
+\begin{equation*}
+\exp A\cdot\exp(-A)=\exp(A-A)=\exp O=E,
+\end{equation*}
+This yields the following corollary.
+
+\BookStatementStart\BookStatementLabel{book:statement:7:1:corollary:unnumbered:p305}{Corollary}\textbf{\BookStatementHead{result}{Corollary}.} \emph{Let \(A\) be an arbitrary \(n\times n\) matrix, real or complex. Then \(\exp A\) is nonsingular and}
+
+\begin{equation*}
+(\exp A)^{-1}=\exp(-A).
+\end{equation*}
+\refstepcounter{subsection}\label{book:subsection:7:1:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. One-parameter subgroups of the linear group.}{4. One-parameter subgroups of the linear group.}}
+\textbf{\thesubsection. One-parameter subgroups of the linear group.} The function \(\exp\) is of interest in many respects, including from the group-theoretic point of view, as the following simple assertion shows.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:1:theorem:5}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The correspondence}
+
+\begin{equation*}
+\varphi_A\colon t\mapsto\exp(tA),\qquad t\in\mathbb{R},
+\end{equation*}
+\OriginalAnchor{306}
+\emph{defined for any matrix \(A\in M_n(\mathfrak{K})\), \(\mathfrak{K}=\mathbb{R}\) or \(\mathfrak{K}=\mathbb{C}\), is a continuous homomorphism from the additive group of real numbers \(\mathbb{R}^+\) to \(GL_n(\mathfrak{K})\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Restating the \hyperref[book:statement:7:1:corollary:unnumbered:p305]{corollary} to Theorem \ref{book:statement:7:1:theorem:4}, we have \(\varphi_A(t)\in GL_n(\mathfrak{K})\) with
+
+\begin{equation*}
+(\varphi_A(t))^{-1}=\varphi_A(-t).
+\end{equation*}
+Moreover,\footnote{Translator’s note. The original printed \(\varphi(t)\) without the subscript \(A\).}
+
+\begin{equation*}
+\begin{aligned}
+&\varphi_A(s)\cdot\varphi_A(t)=\\
+&\qquad=\exp(sA)\cdot\exp(tA)=\exp(sA+tA)=\exp((s+t)A)=\\
+&\hfill=\varphi_A(s+t),
+\end{aligned}
+\end{equation*}
+so \(\varphi_A\) is indeed a homomorphism \(\mathbb{R}^+\to GL_n(\mathfrak{K})\). Continuity follows from the definition of the exponential. \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:1:definition:4}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The set \(\{\exp(tA)\mid t\in\mathbb{R}\}\) is usually called a \emph{one-parameter group of linear operators} on \(V\) (or a one-parameter group of matrices once a basis is fixed).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:7:1:example:6}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} If \(A=a\) is a real number, then \(\{\exp(ta)\mid t\in\mathbb{R}\}\) is the multiplicative group of positive real numbers if \(a\ne0\), and is the trivial group \(\{1\}\) if \(a=0\). If \(A=\sqrt{-1}=i\), then \(\{\exp(ti)\mid t\in\mathbb{R}\}\) is a circle.\footnote{Translator’s note. The original called the image the multiplicative group of real numbers, omitting both positivity and the case \(a=0\).}
+
+To describe the matrix \(\exp A\) (or the operator \(\exp\mathcal{A}\)) more precisely, we prove the following result.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:1:theorem:6}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \(\lambda_1,\lambda_2,\ldots,\allowbreak \lambda_n\) be the characteristic roots of the matrix \(A\in M_n(\mathbb{C})\), counted with multiplicity (the \(\lambda_i\) need not be distinct).}
+
+\emph{Then the characteristic roots of the matrix \(\exp A\) are}
+
+\begin{equation*}
+\exp\lambda_1,\ \exp\lambda_2,\ \ldots,\ \exp\lambda_n.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} As we know from Theorem \ref{book:statement:2:4:theorem:1} in Chapter \ref{book:chapter:2}, § \ref{book:section:2:4}, every complex matrix is similar to a triangular matrix. In particular, for our matrix \(A\) there is a nonsingular matrix \(B\) such that \(A=B^{-1}TB\), where \(T\) is an upper triangular matrix. We also know that \(A\) and \(T\) have the same characteristic roots. The characteristic roots of a triangular matrix are its entries on the main diagonal, so we can order the \(\lambda_i\) without loss of generality so that
+
+\begin{equation*}
+T=\begin{Vmatrix}
+\lambda_1 & * & \cdots & *\\
+0 & \lambda_2 & \cdots & *\\
+\hdotsfor{4}\\
+0 & 0 & \cdots & \lambda_n
+\end{Vmatrix}.
+\end{equation*}
+\OriginalAnchor{307}
+We have
+
+\begin{equation*}
+T^k=\begin{Vmatrix}
+\lambda_1^k & * & \cdots & *\\
+0 & \lambda_2^k & \cdots & *\\
+\hdotsfor{4}\\
+0 & 0 & \cdots & \lambda_n^k
+\end{Vmatrix},
+\end{equation*}
+and hence
+
+\begin{equation*}
+\exp T=\begin{Vmatrix}
+\exp\lambda_1 & * & \cdots & *\\
+0 & \exp\lambda_2 & \cdots & *\\
+\hdotsfor{4}\\
+0 & 0 & \cdots & \exp\lambda_n
+\end{Vmatrix},
+\end{equation*}
+so \(\exp\lambda_1,\ldots,\allowbreak \exp\lambda_n\) are the characteristic roots of \(\exp T\). It remains to note that \(\exp A=B^{-1}\cdot\exp T\cdot B\) (see Exercise \hyperref[book:statement:7:1:exercise:5]{7.1.5}). Thus the \(\exp\lambda_i\) are also characteristic roots of \(\exp A\). \BookProofEnd{}\footnote{Translator’s note. The original cited Exercise \hyperref[book:statement:7:1:exercise:1]{7.1.1} in place of Exercise \hyperref[book:statement:7:1:exercise:5]{7.1.5}.}
+
+\BookStatementStart\BookStatementLabel{book:statement:7:1:corollary:unnumbered:p307}{Corollary}\textbf{\BookStatementHead{result}{Corollary}.} \emph{For every matrix \(A\) we have the identity}
+
+\begin{equation}\label{book:equation:7:1:6:1}
+\det\exp A=\exp(\operatorname{tr}A).
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The determinant of a matrix is the product of all its characteristic roots, and its trace is their sum. The identity thus follows immediately from Theorem \ref{book:statement:7:1:theorem:6}. Explicitly,
+
+\begin{equation*}
+\begin{aligned}
+&\det\exp A=\det B^{-1}\cdot\exp T\cdot B=\det\exp T=\\
+&\qquad=\prod_{i=1}^n\exp\lambda_i=\exp(\lambda_1+\ldots+\lambda_n)=\exp(\operatorname{tr}A).\quad\square
+\end{aligned}
+\end{equation*}
+Identity \eqref{book:equation:7:1:6:1} again shows that \(\exp A\) is always a nonsingular matrix, and that \(\det\exp A\) is a positive real number for every \(A\in M_n(\mathbb{R})\).
+
+We make a few more observations about exponentials of matrices (linear operators). As usual, \(^tA\) denotes the transpose of \(A\), and \(\overline{A}\) denotes the matrix obtained by replacing every entry of \(A\) with its complex conjugate. (If \(A\) is a real matrix, then \(\overline{A}=A\).) Recall that
+
+\begin{equation}\label{book:equation:7:1:7:1}
+{}^t(A^k)=({}^tA)^k,\qquad \overline{A^k}=(\overline{A})^k.
+\end{equation}
+For the first identity, see [ВА I, Ch. 2, § 3, item 3]. The second follows because the entries of \(A^k\) are homogeneous forms of degree \(k\) in the entries of \(A\). The map \(z\mapsto\overline{z}\) is an automorphism of the field \(\mathbb{C}\). We also have
+
+\begin{equation*}
+{}^t(A+B)={}^tA+{}^tB,\qquad \overline{A+B}=\overline{A}+\overline{B}.
+\end{equation*}
+\OriginalAnchor{308}
+The definition of \(\exp A\) and identities \eqref{book:equation:7:1:7:1} therefore give
+
+\begin{equation}\label{book:equation:7:1:8:1}
+{}^t(\exp A)=\exp({}^tA),\qquad \overline{\exp A}=\exp\overline{A}.
+\end{equation}
+We use the following standard notation for matrix spaces.
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+\(\mathfrak{gl}(n,\mathfrak{K})=\mathfrak{gl}_n(\mathfrak{K})=M_n(\mathfrak{K})\) is the space of all matrices of order \(n\) over the field \(\mathfrak{K}=\mathbb{R}\) or \(\mathfrak{K}=\mathbb{C}\).
+
+\item 
+\(\mathfrak{sl}(n,\mathfrak{K})=\mathfrak{sl}_n(\mathfrak{K})\) is the space of \(n\times n\) matrices with zero trace.
+
+\item 
+\(\mathfrak{so}(n,\mathfrak{K})=\mathfrak{so}_n(\mathfrak{K})\) is the space of skew-symmetric \(n\times n\) matrices \(X\) (real or complex), with \(^tX+X=0\).
+
+\item 
+\(\mathfrak{u}(n)=\mathfrak{u}_n\) is the space over \(\mathbb{R}\) (though not over \(\mathbb{C}\)) of skew-Hermitian matrices \(X\in M_n(\mathbb{C})\), \(X^*+X=0\) (\(X^*:={}^{t}\overline{X}\)).
+
+\item 
+\(\mathfrak{su}(n)=\mathfrak{su}_n\) is the space over \(\mathbb{R}\) of skew-Hermitian matrices with zero trace.
+
+\end{enumerate}
+We introduced Lie algebras in Chapter \ref{book:chapter:2}, § \ref{book:section:2:2}, Example \ref{book:statement:2:2:example:6} (see also Chapter \ref{book:chapter:3}, § \ref{book:section:3:3}, Example \ref{book:statement:3:3:example:2}). The following proposition holds.
+
+\BookStatementStart\BookStatementLabel{book:statement:7:1:proposition:unnumbered}{Proposition}\textbf{\BookStatementHead{result}{Proposition}.} \emph{Each of the spaces 1)–5) is a (classical) Lie algebra under the usual bracket operation on matrices \([A,B]=AB-BA\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} This follows by a straightforward check using the properties of the maps
+
+\begin{equation*}
+X\mapsto{}^tX,\qquad X\mapsto X^*,\qquad X\mapsto\operatorname{tr}X,
+\end{equation*}
+that we established in the first few chapters. Consider case 4) as an example.
+
+\begin{equation*}
+\begin{aligned}
+&[A,B]^*=(AB-BA)^*=\\
+&\qquad=(AB)^*-(BA)^*=B^*A^*-A^*B^*=(-B)(-A)-(-A)(-B)=\\
+&\hfill=BA-AB=-[A,B].
+\end{aligned}
+\end{equation*}
+In case 5) the additional condition \(\operatorname{tr}X=0\) is preserved by taking commutators, since we always have
+
+\begin{equation*}
+\operatorname{tr}[X,Y]=\operatorname{tr}AB-\operatorname{tr}BA=0.\quad\square
+\end{equation*}
+We also recall the notation for the classical groups we have encountered several times.
+
+\BookHangingLabel{0}{1′)}\(GL(n,\mathfrak{K})=GL_n(\mathfrak{K})\) is the general linear group of degree \(n\) over \(\mathfrak{K}=\mathbb{R}\) or \(\mathfrak{K}=\mathbb{C}\).
+\BookHangingLabel{0}{2′)}\(SL(n,\mathfrak{K})=SL_n(\mathfrak{K})\) is the special linear group of matrices in \(M_n(\mathfrak{K})\) with determinant \(1\).
+\BookHangingLabel{0}{3′)}\(SO(n)=SO(n,\mathbb{R})=SO_n(\mathbb{R})\) (or \(SO(n,\mathbb{C})\)) is the group of real (or complex) orthogonal matrices with determinant \(1\).
+\BookHangingLabel{0}{4′)}\(U(n)=U_n\) is the unitary group of matrices of order \(n\).
+
+\OriginalAnchor{309}
+\BookHangingLabel{0}{5′)}\(SU(n)=SU_n\) is the special unitary group (the group of unitary matrices with determinant \(1\)).
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:1:theorem:7}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The map \(X\mapsto\exp X\) maps each indicated Lie algebra into its corresponding group, as specified by \(i)\to i')\) for \(1\leqslant i\leqslant 5\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.}\par\nopagebreak
+\BookHangingLabel{0}{1)}See the \hyperref[book:statement:7:1:corollary:unnumbered:p305]{corollary} to Theorem \ref{book:statement:7:1:theorem:4}.
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{1}
+\item 
+This follows from 1) and formula \eqref{book:equation:7:1:6:1}.
+
+\item 
+If \(^tX+X=0\), the \hyperref[book:statement:7:1:corollary:unnumbered:p305]{corollary} to Theorem \ref{book:statement:7:1:theorem:4} and formula \eqref{book:equation:7:1:6:1} give
+
+\begin{equation*}
+{}^t(\exp X)=\exp{}^tX=\exp(-X)=(\exp X)^{-1},
+\end{equation*}
+so
+
+\begin{equation*}
+{}^t(\exp X)\cdot\exp X=E\Longrightarrow\exp X\in SO(n).
+\end{equation*}
+\item 
+\(X^*+X=0\Longrightarrow(\exp X)^*=\exp X^*=\exp(-X)=(\exp X)^{-1}\Longrightarrow\exp X\in U(n)\).
+
+\item 
+If \(X\in\mathfrak{su}(n)\), then \(\det\exp X=1\) and \(\exp X\in SU(n)\). \BookProofEnd{}
+
+\end{enumerate}
+One can prove that there is a one-to-one correspondence of the form
+
+\begin{equation*}
+A\in\ldots\Longleftrightarrow\exp A\in\ldots,
+\end{equation*}
+if the matrices on the left are taken from the Lie algebra with norm \(\|A\|<\varepsilon\) for some small \(\varepsilon\) and the matrices on the right have the form \(\exp A=E+B\) with \(\|B\|<\delta\). The correspondences in Theorem \ref{book:statement:7:1:theorem:7} cannot generally be reversed, as the following example shows.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:7:1:example:7}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The Jordan block
+
+\begin{equation*}
+J_2(-1)=\begin{Vmatrix}
+-1 & 1\\
+0 & -1
+\end{Vmatrix}
+\end{equation*}
+belongs to the group \(SL(2,\mathbb{C})\). Suppose \(J_2(-1)=\exp A\), where \(A\in\mathfrak{sl}(2,\mathbb{C})\). Since \(J_2(-1)\) cannot be diagonalized, the matrix \(A\) cannot be diagonalized either (see Exercise \hyperref[book:statement:7:1:exercise:5]{7.1.5}). Thus the characteristic roots \(\lambda_1\) and \(\lambda_2\) of \(A\) must coincide, so\footnote{Translator’s note. The original cited Exercise \hyperref[book:statement:7:1:exercise:1]{7.1.1} in place of Exercise \hyperref[book:statement:7:1:exercise:5]{7.1.5}.}
+
+\begin{equation*}
+\lambda_1=\lambda_2,\ \lambda_1+\lambda_2=0\Longrightarrow\lambda_i=0,\quad i=1,2.
+\end{equation*}
+But \(\mu_i:=\exp\lambda_i=\exp 0=1\) would then be the characteristic roots of \(J_2(-1)\) (Theorem \ref{book:statement:7:1:theorem:6}), whereas in fact \(\mu_i=-1\). Thus no such matrix \(A\) exists. In other words, some elements of the group \(SL(2,\mathbb{C})\) lie in no one-parameter subgroup.
+
+\refstepcounter{subsection}\label{book:subsection:7:1:5}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Spectral radius.}{5. Spectral radius.}}
+\textbf{\thesubsection. Spectral radius.} In trying to solve Exercise \ref{book:statement:7:1:exercise:9} below, we find that the norm \(\|\mathcal{A}\|\) of a normal operator \(\mathcal{A}\) on a finite-dimensional Hermitian vector space equals the largest absolute value of its eigenvalues.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:1:definition:5}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Let \(\mathcal{A}\) be any linear operator on an \(n\)-dimensional vector space \(V\) over \(\mathbb{C}\), and let \(\{\lambda_1,\ldots,\allowbreak \lambda_n\}\) be its eigenvalues. The quantity
+
+\begin{equation*}
+r(\mathcal{A})=\max_{j=1,\ldots,n}|\lambda_j|
+\end{equation*}
+\OriginalAnchor{310}
+is called the \emph{spectral radius} of the operator \(\mathcal{A}\).
+
+As we have seen, \(r(\mathcal{A})=\|\mathcal{A}\|\) for a normal operator in the norm induced by the inner product, while in general \(r(\mathcal{A})\leqslant\|\mathcal{A}\|\). Indeed, if \(|\lambda|=r(\mathcal{A})\) and \(\mathbf{v}\) is an eigenvector (\(\|\mathbf{v}\|=1\)) corresponding to \(\lambda\), then
+
+\begin{equation*}
+\|\mathcal{A}\|=\sup_{\|\mathbf{x}\|=1}\|\mathcal{A}\mathbf{x}\|\geqslant\|\mathcal{A}\mathbf{v}\|=\|\lambda\mathbf{v}\|=|\lambda|.
+\end{equation*}
+The inequality can be strict.\footnote{Translator’s note. The original stated equality for every diagonalizable operator. For the matrix with rows \((1,1)\) and \((0,0)\), the eigenvalues are \(0,1\), but \(r(A)=1\) and \(\|A\|_2=\sqrt2\). The original also wrote \(\lambda=r(A)\) where the proof uses \(|\lambda|=r(A)\).}
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:7:1:example:8}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Consider the linear operator \(\mathcal{A}\) with matrix \(A=J_n(\lambda)\) in an orthonormal basis \((\mathbf{e}_i)\) of the space \(V\) equipped with the standard inner product
+
+\begin{equation*}
+(\mathbf{x}\mid\mathbf{y})=\sum_i x_i\bar{y}_i\qquad
+\left(\mathbf{x}=\sum_i x_i\mathbf{e}_i,\quad \mathbf{y}=\sum_i y_i\mathbf{e}_i\right).
+\end{equation*}
+For simplicity, let \(\mathfrak{K}=\mathbb{R}\) and \(\lambda\in\mathbb{R}\), so that
+
+\begin{equation*}
+\|\mathcal{A}\mathbf{x}\|=\sqrt{(x_1\lambda+x_2)^2+\ldots+(x_{n-1}\lambda+x_n)^2+(x_n\lambda)^2}.
+\end{equation*}
+If \(\|\mathbf{x}\|=\sqrt{x_1^2+\ldots+x_n^2}=1\), then
+
+\begin{equation*}
+\|\mathcal{A}\mathbf{x}\|=\sqrt{\lambda^2+2\lambda\sum_{i=1}^{n-1}x_ix_{i+1}+(1-x_1^2)},
+\end{equation*}
+For \(n\geqslant2\), the last unit vector gives \(\|J_n(\lambda)e_n\|_2=\sqrt{|\lambda|^2+1}\), so \(r(\mathcal{A})=|\lambda|<\|\mathcal{A}\|\). For \(n=1\) equality holds.\footnote{Translator’s note. The original printed \(\lambda\) for the spectral radius and the prefactor in the norm formula, omitted \(n\geqslant2\) for strictness, and omitted the power on \(\mathcal A\) in the zero-eigenvalue limit. In the squared expansion the polynomial degree can be \(2(n-1)\), not merely \(n-1\). The bound above is uniform on unit vectors.}
+
+Write \(J_n(\lambda)=\lambda E+N\), where \(N=J_n(0)\) and \(N^n=0\). For \(\lambda=0\), the powers vanish for \(k\geqslant n\). For \(\lambda\ne0\), the binomial expansion gives
+
+\begin{equation*}
+J_n(\lambda)^k=\lambda^k\sum_{j=0}^{\min(k,n-1)}\binom{k}{j}\lambda^{-j}N^j.
+\end{equation*}
+Thus \(\|J_n(\lambda)^k\|\leqslant C k^{n-1}|\lambda|^k\) for \(k\geqslant1\), with \(C\) independent of \(k\). For a general complex operator of dimension \(n\) with \(r=r(\mathcal A)>0\), apply this bound to every Jordan block. The blocks for \(0\) eventually vanish, and the change of basis and the equivalence of finite-dimensional norms only change the constant. Hence \(r^k\leqslant\|\mathcal A^k\|\leqslant C'k^{n-1}r^k\) for all sufficiently large \(k\). Taking \(k\)th roots proves 1) below. If \(r=0\), the operator is nilpotent. The spectral lower bound and submultiplicativity give 2). In summary,
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+\(r(\mathcal{A})=\lim_{k\to\infty}\|\mathcal{A}^k\|^{1/k}\).
+
+\item 
+\(r(\mathcal{A})\leqslant\|\mathcal{A}^k\|^{1/k}\leqslant\|\mathcal{A}\|\) (see the \hyperref[book:statement:7:1:corollary:unnumbered:p301]{corollary} to Theorem \ref{book:statement:7:1:theorem:3}).
+
+\end{enumerate}
+\OriginalAnchor{311}
+Theorem 7 of [2, Part 1, § 10] on the equivalence of norms in a finite-dimensional space, which is necessarily a Banach space, also gives the following inequalities.
+
+\BookHangingLabel{0}{3)}\(r(\mathcal{A})\leqslant\max_k\sum_{j=1}^n|a_{jk}|\) and \(r(\mathcal{A})\leqslant\max_j\sum_{k=1}^n|a_{jk}|\) for any matrix \(A\in M_n(\mathbb{C})\).
+
+\BookStatementStart\BookStatementLabel{book:statement:7:1:remark:unnumbered}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} Clearly, \(r(\mathcal{A})=r(A)\), where \(A\) is the matrix of the linear operator \(\mathcal{A}\) in any basis. Thus all arguments concerning the spectral radius can be expressed in matrix terms. The properties of the operator norm are studied in greater detail in [15].
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:7:1:exercise:1}Verify that
+
+\begin{equation*}
+\dim\mathfrak{sl}(n,\mathfrak{K})=n^2-1,\quad
+\dim\mathfrak{so}(n,\mathfrak{K})=n(n-1)/2,\quad
+\dim\mathfrak{su}(n)=n^2-1.
+\end{equation*}
+\BookExerciseStart{2}{}{book:statement:7:1:exercise:2}Construct an isomorphism between the groups \(U(1)\) and \(SO(2,\mathbb{R})\).
+
+\BookExerciseStart{3}{}{book:statement:7:1:exercise:3}The following matrices over \(\mathbb{C}\) are called \emph{Pauli matrices}.
+
+\begin{equation*}
+\sigma_0=\begin{Vmatrix}1&0\\0&1\end{Vmatrix},\quad
+\sigma_1=\begin{Vmatrix}0&1\\1&0\end{Vmatrix},\quad
+\sigma_2=\begin{Vmatrix}0&-i\\i&0\end{Vmatrix},\quad
+\sigma_3=\begin{Vmatrix}1&0\\0&-1\end{Vmatrix}.
+\end{equation*}
+\BookExerciseContinue{}Set
+
+\begin{equation*}
+T_1=\frac12 i\sigma_1,\qquad
+T_2=-\frac12 i\sigma_2,\qquad
+T_3=\frac12 i\sigma_3.
+\end{equation*}
+\BookExerciseContinue{}Clearly,
+
+\begin{equation*}
+\begin{gathered}
+\langle T_1,T_2,T_3\rangle_{\mathbb{C}}=\mathfrak{sl}(2),\\
+\langle T_1,T_2,T_3\rangle_{\mathbb{R}}=\mathfrak{su}(2).
+\end{gathered}
+\end{equation*}
+\BookExerciseContinue{}Verify that
+
+\begin{equation*}
+[T_1,T_2]=T_3,\qquad [T_3,T_1]=T_2,\qquad [T_2,T_3]=T_1.
+\end{equation*}
+\BookExerciseStart{4}{}{book:statement:7:1:exercise:4}Show that the Lie algebras \(\mathfrak{so}(3,\mathbb{R})\) and \(\mathfrak{su}(2)\) are each isomorphic to the Lie algebra of vectors in three-dimensional Euclidean space under the cross product.
+
+\BookExerciseStart{5}{}{book:statement:7:1:exercise:5}Let \(A,B\) be \(n\times n\) matrices with \(\det B\ne 0\). Prove that
+
+\begin{equation*}
+\exp(B^{-1}AB)=B^{-1}(\exp A)B.
+\end{equation*}
+\BookExerciseStart{6}{}{book:statement:7:1:exercise:6}Find \(\exp A\) for the matrix
+
+\begin{equation*}
+A=\begin{Vmatrix}1&1\\1&1\end{Vmatrix}.
+\end{equation*}
+\BookExerciseStart{7}{}{book:statement:7:1:exercise:7}Prove that every unitary operator \(\mathcal{A}\) can be written as \(\mathcal{A}=e^{i\mathcal{B}}\), where \(\mathcal{B}\) is a Hermitian operator.
+
+\BookExerciseStart{8}{}{book:statement:7:1:exercise:8}Prove that \(\|\mathcal{AB}\|=\|\mathcal{B}\|\) when \(\mathcal{A}\) is unitary and \(\mathcal{B}\) is an arbitrary linear operator.
+
+\BookExerciseStart{9}{}{book:statement:7:1:exercise:9}Prove that \(\|\mathcal{A}^k\|=\|\mathcal{A}\|^k\), \(k=1,2,3,\ldots\), for every normal operator \(\mathcal{A}\).
+
+\BookExerciseStart{10}{}{book:statement:7:1:exercise:10}Prove that \(\lim_{k\to\infty}\mathcal{A}^k=\mathcal{O}\iff r(\mathcal{A})<1\).
+
+\OriginalAnchor{312}
+\section[\BookHeading{Linear Differential Equations}{Linear Differential Equations}]{Linear Differential Equations}
+\BookSectionLabel{book:section:7:2}
+\refstepcounter{subsection}\label{book:subsection:7:2:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Derivative of the exponential.}{1. Derivative of the exponential.}}
+\textbf{\thesubsection. Derivative of the exponential.} Let \(P(t)=\bigl(p_{ij}(t)\bigr)\) be a matrix whose entries \(p_{ij}(t)\) are differentiable functions of the real variable \(t\). Define
+
+\begin{equation*}
+\frac{d}{dt}P(t):=\begin{Vmatrix}\dfrac{dp_{ij}(t)}{dt}\end{Vmatrix}
+\end{equation*}
+and call \(P'(t)=dP/dt\) the \emph{derivative} of the matrix \(P\). The usual product rule for matrix differentiation follows directly.
+
+\begin{equation*}
+\frac{d}{dt}(PQ)=\frac{dP}{dt}Q+P\frac{dQ}{dt}.
+\end{equation*}
+In general,
+
+\begin{equation*}
+P'(t)P(t)\ne P(t)P'(t),
+\end{equation*}
+as the matrix \(\begin{Vmatrix}0&t\\1&0\end{Vmatrix}\) illustrates. For instance,
+
+\begin{equation*}
+\frac{dP^2}{dt}\ne 2P\frac{dP}{dt}.
+\end{equation*}
+In the particular case of interest here, however, the matrix and its derivative commute.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:2:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let} \(A\) \emph{be a matrix with constant (real or complex) entries, and let} \(F(t)=\exp(tA)\).
+
+\emph{Then}
+
+\begin{equation}\label{book:equation:7:2:1:1}
+\frac{d}{dt}F(t)=A\cdot F(t).
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By definition the matrices \(F(t)\) and \(A\) commute, so the right-hand side of \eqref{book:equation:7:2:1:1} could equally be written as \(F(t)A\). Let \(\Delta t\) denote a small increment of the variable \(t\). By Theorem \ref{book:statement:7:1:theorem:4} of § \ref{book:section:7:1},
+
+\begin{equation*}
+F(t+\Delta t)=F(t)F(\Delta t),
+\end{equation*}
+so
+
+\begin{equation*}
+\begin{aligned}
+\frac{1}{\Delta t}[F(t+\Delta t)-F(t)]
+&=\frac{1}{\Delta t}[F(\Delta t)-E]\cdot F(t)\\
+&=\frac{1}{\Delta t}\Bigl[\sum_{i=0}^{\infty}\frac{1}{i!}(\Delta t A)^i-E\Bigr]\cdot F(t)\\
+&=\Bigl[\sum_{i=1}^{\infty}\frac{1}{i!}(\Delta t)^{i-1}A^i\Bigr]\cdot F(t).
+\end{aligned}
+\end{equation*}
+\OriginalAnchor{313}
+By the continuity of power series,
+
+\begin{equation*}
+\lim_{\Delta t\to 0}\Bigl[A+\frac{1}{2!}(\Delta t)A^2+\frac{1}{3!}(\Delta t)^2A^3+\ldots\Bigr]=A.
+\end{equation*}
+Therefore
+
+\begin{equation*}
+\frac{d}{dt}F(t):=\lim_{\Delta t\to 0}\frac{1}{\Delta t}[F(t+\Delta t)-F(t)]=A\cdot F(t).\quad\square
+\end{equation*}
+\refstepcounter{subsection}\label{book:subsection:7:2:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Differential equations.}{2. Differential equations.}}
+\textbf{\thesubsection. Differential equations.} Now consider
+
+\begin{equation}\label{book:equation:7:2:2:1}
+\begin{aligned}
+z_1'&=a_{11}z_1+a_{12}z_2+\ldots+a_{1n}z_n,\\
+z_2'&=a_{21}z_1+a_{22}z_2+\ldots+a_{2n}z_n,\\
+&\quad\cdots\cdots\cdots\cdots\cdots\cdots\\
+z_n'&=a_{n1}z_1+a_{n2}z_2+\ldots+a_{nn}z_n
+\end{aligned}
+\end{equation}
+a homogeneous system of first-order linear differential equations with constant coefficients. It can be written compactly as
+
+\begin{equation*}\label{book:equation:7:2:2-prime:1}
+\frac{d\mathbf{z}}{dt}=A\mathbf{z}.\tag{\ensuremath{2'}}
+\end{equation*}
+Here \(\mathbf{z}=[z_1,z_2,\ldots,\allowbreak z_n]\) is a column vector. Its components \(z_i=z_i(t)\), \(1\leqslant i\leqslant n\), are unknown differentiable functions of \(t\) on some interval \(r_1<t<r_2\) with initial conditions \(z_i(0)=z_i^0\), taking \(r_1<0<r_2\).
+
+The general theory of differential equations\footnote{See, for example, \emph{L. S. Pontryagin}, \emph{Ordinary Differential Equations}, Fizmatlit, Moscow, 1961.} guarantees that \(\mathbf{z}=\mathbf{z}(t)\) exists and is unique. Furthermore, (2) and (2′) show that the solutions corresponding to different initial conditions form a vector space, and the so-called \emph{fundamental solutions} constitute a basis of that space.
+
+Returning to \eqref{book:equation:7:2:1:1}, we can interpret it as follows. Each column \(\mathbf{z}_j=[f_{1j},\ldots,\allowbreak f_{nj}]\) of the matrix \(F(t)=\bigl(f_{ij}(t)\bigr)\) is a solution of \eqref{book:equation:7:2:2:1} satisfying the initial condition \(\mathbf{z}_j(0)=[0,\ldots,\allowbreak 1,\ldots,\allowbreak 0]\), with \(1\) in position \(j\) (since \(F(0)=E\)). The initial conditions for \(j=1,\ldots,\allowbreak n\) are linearly independent, and every other initial condition is a linear combination of them. Thus the \(n\) columns of \(F(t)\) form a basis of the solution space of \eqref{book:equation:7:2:2:1}. The solution space is \(n\)-dimensional.\footnote{Translator’s note. The original said that the columns exhaust the fundamental solutions. It also omitted the requirement that the initial time belong to the interval. For arbitrary initial data \(z(t_0)=v\) in the interval, the solution is \(e^{(t-t_0)A}v\). Conversely, the product rule gives \((e^{-(t-t_0)A}z(t))^{\prime}=0\) for every solution, which proves uniqueness.}
+
+A more general system of linear differential equations has the form
+
+\begin{equation}\label{book:equation:7:2:3:1}
+\frac{d\mathbf{z}}{dt}=A\mathbf{z}+\mathbf{b},
+\end{equation}
+\OriginalAnchor{314}
+where
+
+\begin{equation*}
+A=(a_{ij}),\qquad \mathbf{z}=[z_1,\ldots,z_n],\qquad \mathbf{b}=[b_1,\ldots,b_n].
+\end{equation*}
+For constant \(A\) and continuous \(\mathbf b(t)\) on the interval, the solution with initial data \(\mathbf z(t_0)=\mathbf v\) exists throughout the interval and is unique. It is \(\mathbf z(t)=e^{(t-t_0)A}\mathbf v+\int_{t_0}^t e^{(t-s)A}\mathbf b(s)\,ds\), which also covers constant \(\mathbf b\). If \(\mathbf z_0\) is any particular solution, the general solution is \(\widetilde{\mathbf z}=\mathbf z+\mathbf z_0\), where \(\mathbf z\) solves the associated homogeneous system \eqref{book:equation:7:2:2:1}.\footnote{Translator’s note. The original asserted that \eqref{book:equation:7:2:3:1} could be inconsistent. Differentiation verifies the integral formula and its initial condition. The difference of two solutions with the same initial data solves the homogeneous system with zero initial data, so it vanishes.}
+
+\refstepcounter{subsection}\label{book:subsection:7:2:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Linear differential equation of order \(n\).}{3. Linear differential equation of order n.}}
+\textbf{\thesubsection. Linear differential equation of order \(n\).} Consider the equation
+
+\begin{equation}\label{book:equation:7:2:4:1}
+z^{(n)}+a_1z^{(n-1)}+\ldots+a_{n-1}z^{(1)}+a_nz=0,
+\end{equation}
+where \(z=z(t)\) is again an unknown function of the independent variable \(t\), and the coefficients \(a_1,\ldots,\allowbreak a_n\) are real or complex numbers. We set aside the general theorem on the existence and uniqueness of a solution \(z(t)\) satisfying the initial conditions
+
+\begin{equation*}
+z(0)=z^0,\quad z^{(1)}(0)=z_1^0,\quad \ldots,\quad z^{(n-1)}(0)=z_{n-1}^0,
+\end{equation*}
+and observe that the linearity of \eqref{book:equation:7:2:4:1} in \(z\) and its derivatives makes the solution space linear. The solutions can be found by reducing \eqref{book:equation:7:2:4:1} to a special case of \eqref{book:equation:7:2:2:1}. Indeed, setting
+
+\begin{equation*}
+z_1=z,\quad z_2=z^{(1)},\quad z_3=z^{(2)},\quad\ldots,\quad z_{n-1}=z^{(n-2)},\quad z_n=z^{(n-1)},
+\end{equation*}
+gives a system of the form \eqref{book:equation:7:2:2-prime:1} with the special matrix\footnote{Translator’s note. The original printed \(-a_{n-3}\) in the third column of the last row in place of \(-a_{n-2}\).}
+
+\begin{equation*}
+A=\begin{Vmatrix}
+0&1&0&\ldots&0\\
+0&0&1&\ldots&0\\
+\multicolumn{5}{c}{\cdots\cdots\cdots\cdots\cdots\cdots}\\
+0&0&0&\ldots&1\\
+-a_n&-a_{n-1}&-a_{n-2}&\ldots&-a_1
+\end{Vmatrix}.
+\end{equation*}
+We then proceed as in subsection \ref{book:subsection:7:2:2}.
+
+Equation \eqref{book:equation:7:2:4:1} can also be approached from another direction. Consider linear operators acting on the space of infinitely differentiable functions. Let \(\mathcal{D}_t\) denote differentiation with respect to \(t\). Then
+
+\begin{equation*}
+\chi(\mathcal{D}_t)=\mathcal{D}_t^n+a_1\mathcal{D}_t^{n-1}+\ldots+a_{n-1}\mathcal{D}_t+a_n\mathcal{E}
+\end{equation*}
+is a linear operator that allows us to rewrite \eqref{book:equation:7:2:4:1} as
+
+\begin{equation*}\label{book:equation:7:2:4-prime:1}
+\chi(\mathcal{D}_t)z=0.\tag{\ensuremath{4'}}
+\end{equation*}
+The polynomial \(\chi(t)\) is called the \emph{characteristic polynomial} of the differential equation \eqref{book:equation:7:2:4-prime:1}. To see the reason for the name, look for a solution of the form \(z=e^{\lambda t}\). This gives the relation
+
+\begin{equation*}
+\chi(\lambda)e^{\lambda t}=\chi(\mathcal{D}_t)e^{\lambda t}=0,
+\end{equation*}
+\OriginalAnchor{315}
+from which it follows that
+
+\begin{equation*}
+e^{\lambda t}\quad\EquationSolution{4'}\quad\Longleftrightarrow\quad\chi(\lambda)=0.
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:2:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let} \(\lambda_1,\ldots,\allowbreak \lambda_m\) \emph{be all the distinct roots of the characteristic polynomial} \(\chi(t)\) \emph{of equation \eqref{book:equation:7:2:4-prime:1}. Suppose that root} \(\lambda_j\) \emph{has multiplicity} \(k_j\), \emph{so that} \(k_1+\ldots+k_m=n\). \emph{Then the functions}
+
+\begin{equation*}
+t^ke^{\lambda_jt},\quad 1\leqslant j\leqslant m,\quad 0\leqslant k\leqslant k_j-1,
+\end{equation*}
+\emph{form a basis of the complex solution space.}
+
+For a proof, see the textbook by L. S. Pontryagin cited above. The argument is straightforward when all the roots are simple (all \(k_j=1\)), and for multiple roots one can use the Jordan canonical form (see Chapter \ref{book:chapter:2}).\footnote{Translator’s note. The solutions displayed above form a basis over \(\mathbb C\). For real coefficients, take real and imaginary parts for each nonreal conjugate pair. One can also prove the formula directly by applying \((D-\lambda)^j\) to \(e^{\lambda t}p(t)\), which gives \(e^{\lambda t}p^{(j)}(t)\). The factors \((D-\lambda_i)^{k_i}\) are relatively prime as polynomials in \(D\), so their kernels form a direct sum by Bézout's identity.}
+
+Our aim here was to illustrate how linear algebra applies to the simplest types of differential equations.
+
+\section[\BookHeading{Convex Polyhedra and Linear Programming}{Convex Polyhedra and Linear Programming}]{Convex Polyhedra and Linear Programming}
+\BookSectionLabel{book:section:7:3}
+\refstepcounter{subsection}\label{book:subsection:7:3:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Statement of the problem.}{1. Statement of the problem.}}
+\textbf{\thesubsection. Statement of the problem.} The basic problem of linear programming is as follows. Given a finite-dimensional affine space \(\mathbb{A}\) over the field of real numbers \(\mathbb{R}\) and \(m+1\) affine-linear functions \(f_1,\ldots,\allowbreak f_m;\ f\colon\mathbb{A}\to\mathbb{R}\), find the point or points \(\dot{a}\in\mathbb{A}\) satisfying the constraints
+
+\begin{equation*}
+f_1(\dot{a})\geqslant 0,\quad \ldots,\quad f_m(\dot{a})\geqslant 0,
+\end{equation*}
+at which the function \(f\) takes its largest possible value subject to these constraints.
+
+If some inequalities have the reverse direction, \(f_i(\dot{a})\leqslant 0\), or if we seek points at which \(f\) takes its smallest possible value, changing the signs of the relevant functions reduces the problem to the preceding case. The condition \(f_i(\dot{a})=0\) is equivalent to the two conditions \(f_i(\dot{a})\geqslant 0\) and \(-f_i(\dot{a})\geqslant 0\) together. We may assume all the functions \(f_i\) are nonconstant.
+
+\refstepcounter{subsection}\label{book:subsection:7:3:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Motivation.}{2. Motivation.}}
+\textbf{\thesubsection. Motivation.} Consider the following mathematical model of production. An enterprise uses \(m\) different kinds of resources to make \(n\) different products. Resources and products are each measured in their own units, as nonnegative real numbers. We set aside quantities that are integers, such as the number of cars. When output and resource consumption are large, a continuous model gives a good approximation.
+
+\OriginalAnchor{316}
+A natural way to describe the output of all products of an enterprise is by its \emph{production vector} \((x_1,x_2,\ldots,\allowbreak x_n)\in\mathbb{R}^n\). The following linear model of resource consumption is widely used. Suppose that resource \(i\) (\(i=1,2,\ldots,\allowbreak m\)) is used in making one unit of product \(j\) (\(j=1,2,\ldots,\allowbreak n\)) in the amount \(a_{ij}\geqslant0\), and that the amount of resource \(i\) available is limited to \(b_i\). In other words,\footnote{Translator’s note. The original interchanged the ranges of the resource index \(i\) and the product index \(j\).}
+
+\begin{equation*}
+f_i(x_1,\ldots,x_n)=b_i-\sum_{j=1}^{n}a_{ij}x_j\geqslant0,\qquad 1\leqslant i\leqslant m,
+\end{equation*}
+or, equivalently,
+
+\begin{equation}\label{book:equation:7:3:1:1}
+\sum_{j=1}^{n}a_{ij}x_j\leqslant b_i,\qquad i=1,2,\ldots,m.
+\end{equation}
+At the same time, of course,
+
+\begin{equation}\label{book:equation:7:3:2:1}
+x_j\geqslant0,\qquad j=1,2,\ldots,n,
+\end{equation}
+that is, the enterprise does not obtain the products it makes from outside suppliers for sale or for spare parts. We assume that the system of inequalities \eqref{book:equation:7:3:1:1}, \eqref{book:equation:7:3:2:1} is consistent. Any production vector satisfying this system of inequalities is called \emph{feasible}.
+
+Let \(\pi_j\) be the profit that the enterprise makes on each unit of the \(j\)th product. Put
+
+\begin{equation}\label{book:equation:7:3:3:1}
+f(x_1,\ldots,x_n)=\sum_{j=1}^{n}\pi_jx_j.
+\end{equation}
+In linear programming, function \eqref{book:equation:7:3:3:1} is conventionally called the \emph{objective function}. A feasible production vector that maximizes the objective function \eqref{book:equation:7:3:3:1} is called \emph{optimal} with respect to profit. The enterprise seeks to make the greatest possible profit, that is, to obtain an optimal production vector by allocating the available resources appropriately. This is a special case of the problem formulated in subsection \ref{book:subsection:7:3:1}.
+
+Before giving a more substantial geometric interpretation of the general linear programming problem, let us consider a concrete example from economics.
+
+\BookStatementStart\BookStatementLabel{book:statement:7:3:example:unnumbered}{Example}\textbf{\BookStatementHead{neutral}{Example}.} Suppose that a company, which we shall call MBRB, makes two products: motorboats and river buses, abbreviated MB and RB. It has four types of equipment, each with a fixed capacity: MB assembly, RB assembly, engine assembly, and sheet-metal stamping. How many motorboats and how many river buses should it make? The profit on an MB or an RB depends on the market price of the respective product and on the company’s fixed
+\OriginalAnchor{317}
+costs. Assume that the market price and the average variable cost of production, both standard concepts in economics, are constant, that is, they do not change as output varies within reasonable limits. Specifically, suppose that the market price of a motorboat is 70,000 rubles and that of a river bus is 125,000 rubles. The average variable cost of producing an MB is 65,500 rubles and that of producing an RB is 120,000 rubles.
+
+After variable costs, the company thus makes 4,500 rubles per MB produced and 5,000 rubles per RB. If \(N_{mb}\) (respectively \(N_{rb}\)) is the number of MBs (respectively RBs) that the company produces in one day, then its earnings before deduction of fixed costs are
+
+\begin{equation}\label{book:equation:7:3:4:1}
+\pi=f(N_{mb},N_{rb})=4500N_{mb}+5000N_{rb}.
+\end{equation}
+Suppose that each MB produced during the day uses 15\% of the MB assembly capacity, 12\% of the engine assembly capacity and 9\% of the metal-stamping capacity. Likewise, each RB uses 17\% of the RB assembly capacity, 8\% of the engine assembly capacity and 13\% of the metal-stamping capacity. The company’s managers therefore face the following constraints:
+
+\begin{equation*}
+\begin{gathered}
+0\leqslant15N_{mb}\leqslant100,\\
+0\leqslant17N_{rb}\leqslant100,\\
+12N_{mb}+8N_{rb}\leqslant100,\\
+9N_{mb}+13N_{rb}\leqslant100.
+\end{gathered}
+\end{equation*}
+We omit the evident details and illustrate the situation in Fig. \ref{book:figure:23}.
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{23}
+\end{minipage}\end{figure}
+
+
+The feasible region is the closed polygon \(OABCDE\). The dashed lines show combinations with equal earnings. The optimal point is \(C\), at the intersection of the two sloping constraint lines. It gives \((N_{mb},N_{rb})=(125/21,25/7)\) and earnings of \(312500/7\) rubles a day, approximately \(44\,642.86\), before fixed costs.\footnote{Translator’s note. The original gave \(44\,625\) rubles after rounding output to \((5.95,3.57)\). The exact objective is a positive combination of the two constraints active at \(C\), since \(4500x+5000y=(1125/7)(12x+8y)+(2000/7)(9x+13y)\). This verifies optimality at their feasible intersection.}
+
+\OriginalAnchor{318}
+In this example the objective function \eqref{book:equation:7:3:4:1} attains its maximum at vertex \(C\) of a convex polygon. We shall show that this is no coincidence. Practical applications of linear programming of course require specific algorithms for finding an optimal production vector, which can be carried out by hand or on a computer. Here we confine ourselves to the geometric aspects of the problem that underlie all these algorithms.
+
+\refstepcounter{subsection}\label{book:subsection:7:3:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Basic geometric concepts.}{3. Basic geometric concepts.}}
+\textbf{\thesubsection. Basic geometric concepts.} Fix a finite-dimensional affine space \(\mathbb{A}\) over the field \(\mathbb{R}\). The letter \(f\) with subscripts will denote affine-linear functions on \(\mathbb{A}\).
+
+A \emph{half-space} is a set of points of the form
+
+\begin{equation*}
+\{\dot{a}\in\mathbb{A}\mid f(\dot{a})\geqslant0\},
+\end{equation*}
+where \(f\) is a nonconstant affine-linear function. The intersection of finitely many half-spaces is called a \emph{polyhedron}.
+
+Recall (see Chapter \ref{book:chapter:4}, § \ref{book:section:4:3}, subsection \ref{book:subsection:4:3:6}) that a subset \(S\subset\mathbb{A}\) is \emph{convex} if \(\dot{a}_1,\dot{a}_2\in S\) and \(0\leqslant\lambda\leqslant1\) imply that \(\lambda\dot{a}_1+(1-\lambda)\dot{a}_2\in S\). Since
+
+\begin{equation*}
+f\bigl(\lambda\dot{a}_1+(1-\lambda)\dot{a}_2\bigr)
+=\lambda f(\dot{a}_1)+(1-\lambda)f(\dot{a}_2),
+\end{equation*}
+all half-spaces are convex. As the intersection of any family of convex sets is convex, all polyhedra are convex. As before, we call every point
+
+\begin{equation*}
+\lambda\dot{a}_1+(1-\lambda)\dot{a}_2,\qquad 0<\lambda<1,
+\end{equation*}
+an \emph{interior} point of the segment \(\dot{a}_1\dot{a}_2\) with endpoints \(\dot{a}_1\) and \(\dot{a}_2\).
+
+Let \(S\) be a convex set. A convex subset \(T\subset S\) is called a \emph{face} of \(S\) if every segment with endpoints in \(S\) and with some interior point in \(T\) lies wholly in \(T\). The entire set \(S\) is a face of itself. A face of \(S\) made up of a single point is called a \emph{vertex} of \(S\). (The reader should picture a cube, an octahedron and a polyhedral angle in three-dimensional space for a concrete image of the basic situation relevant to linear programming. The faces of these figures in our sense include their faces, edges and vertices in elementary geometry, as well as the figures themselves. All points on the surface of a ball are vertices of the ball. The number of faces of a polyhedron \(S\) is at most the number of subsets of the family of affine-linear functions \(f_1,\ldots,\allowbreak f_m\) defining \(S\) and is therefore finite.)
+
+It is natural to call a polyhedron \(S\subset\mathbb{A}\) \emph{bounded} if, for some coordinate system in \(\mathbb{A}\), there is a number \(N\) such that none of the coordinates of any point \(\dot{a}\in S\) exceeds \(N\) in absolute value. This definition does not depend on the choice of coordinate system.
+
+The main result to be proved below is that the maximum of an affine-linear function on a bounded
+\OriginalAnchor{319}
+polyhedron, the most common case in applications, is attained at one of its finitely many vertices. First, however, we must examine the structure of polyhedra and their faces more closely.
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:7:3:lemma:1}\textbf{\BookStatementHead{result}{Lemma \BookStatementValue}.} \emph{The intersection of a family of faces of a convex set \(S\), and a face of a face of that set, are both faces of \(S\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.}\par\nopagebreak
+\BookHangingLabel{0}{a)}Let \(T=\cap T_i\), where the \(T_i\) are faces of \(S\). A segment with endpoints in \(S\) and an interior point in \(T_i\) lies wholly in \(T_i\). Thus if an interior point of the segment lies in \(T\), the segment lies in \(T\).
+
+\BookHangingLabel{0}{b)}Let \(T_1\subset T\subset S\), where \(T\) is a face of \(S\). A segment with endpoints in \(S\) and an interior point in \(T_1\) lies wholly in \(T\), because \(T\) is a face of \(S\). Thus both its endpoints lie in \(T\), and the entire segment therefore lies in \(T_1\), since \(T_1\) is a face of the face \(T\). \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:7:3:lemma:2}\textbf{\BookStatementHead{result}{Lemma \BookStatementValue}.} \emph{Let \(S\) be a polyhedron defined by the inequalities}
+
+\begin{equation*}
+f_i\geqslant0,\qquad i=1,\ldots,m.
+\end{equation*}
+\emph{Then for any index \(i\), the polyhedron}
+
+\begin{equation*}
+S_i=S\cap\{\dot{a}\mid f_i(\dot{a})=0\}
+\end{equation*}
+\emph{is either empty or a face of \(S\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Suppose that \(S_i\) is nonempty, that \(\dot{a}_1,\dot{a}_2\in S\), and that an interior point \(\lambda\dot{a}_1+(1-\lambda)\dot{a}_2\) of the segment lies in \(S_i\). The function
+
+\begin{equation*}
+f_i\bigl(\lambda\dot{a}_1+(1-\lambda)\dot{a}_2\bigr),\qquad 0\leqslant\lambda\leqslant1,
+\end{equation*}
+is linear in \(\lambda\), vanishes for some \(0<\lambda_0<1\), and is nonnegative at both \(\lambda=0\) and \(\lambda=1\). It is therefore identically zero, so the entire segment lies in \(S_i\). \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:7:3:lemma:3}\textbf{\BookStatementHead{result}{Lemma \BookStatementValue}.} \emph{A nonconstant affine-linear function \(f\) on the polyhedron}
+
+\begin{equation*}
+S=\{\dot{a}\mid f_i(\dot{a})\geqslant0;\;1\leqslant i\leqslant m\}
+\end{equation*}
+\emph{cannot attain its maximum at a point \(\dot{a}\in S\) at which all \(f_i(\dot{a})>0\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Since \(f\) is nonconstant, \(Df\neq0\). In the vector space \(V\) associated with \(\mathbb{A}\), choose a vector \(\mathbf{v}\in V\) such that \(Df(\mathbf{v})\neq0\). We may assume that \(Df(\mathbf{v})>0\), replacing \(\mathbf{v}\) by its negative if necessary. If \(\varepsilon>0\) is sufficiently small and \(\dot{a}\in S\), then \(f_i(\dot{a}+\varepsilon\mathbf{v})>0\) for all \(i=1,\ldots,\allowbreak m\). For every index \(i\) with \(Df_i(\mathbf v)<0\), require \(\varepsilon<f_i(\dot a)/(-Df_i(\mathbf v))\). The other inequalities stay strict for every \(\varepsilon>0\). Thus \(\dot{a}+\varepsilon\mathbf{v}\in S\) for such \(\varepsilon\). But \(f(\dot{a}+\varepsilon\mathbf{v})=f(\dot{a})+\varepsilon Df(\mathbf{v})\), so \(f(\dot{a})\) is not the maximum of \(f\). \BookProofEnd{}\footnote{Translator’s note. The original did not exclude zero denominators in the step-size bound and printed \(Df(\dot a)\) in place of \(Df(\mathbf v)\) in the increment formula.}
+
+We can now prove our main result.
+
+\BookStatementStart\BookStatementLabel{book:statement:7:3:theorem:unnumbered}{Theorem}\textbf{\BookStatementHead{result}{Theorem}.} \emph{Suppose that an affine-linear function \(f\) is bounded above on a nonempty polyhedron \(S\).}
+\OriginalAnchor{320}
+\emph{Then it attains its maximum at every point of some face of \(S\) that is itself a polyhedron. If \(S\) is bounded, then \(f\) attains its maximum at some vertex of the polyhedron \(S\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The set \(\{(x,t):x\in S,\ t=f(x)\}\) is defined by finitely many non-strict affine inequalities, with the equation imposed as two inequalities. To project onto the \(t\) axis, eliminate the coordinates of \(x\) one at a time. At each step, keep the inequalities independent of the eliminated coordinate and require every lower bound for that coordinate to be at most every upper bound. The comparison is vacuous if either list of bounds is empty. This gives finitely many non-strict inequalities defining \(f(S)\), so \(f(S)\) is closed. It is nonempty and bounded above, hence contains its supremum \(M\).\footnote{Translator’s note. The original omitted nonemptiness and inferred attainment from closedness and an upper bound. For an unbounded feasible region, the argument here uses the closedness of its image under the objective. The original also cited Lemma \ref{book:statement:7:3:lemma:3} for the inheritance of faces, which is Lemma \ref{book:statement:7:3:lemma:1}.}
+
+The set \(T=S\cap\{f=M\}\) is a polyhedron and a face. Indeed, if a strict convex combination of points of \(S\) has value \(M\), both endpoint values, each at most \(M\), equal \(M\).
+
+If \(S\) is bounded, \(T\) is compact. Maximize the coordinates successively on \(T\), keeping the maximizers at each step. Each step gives a nonempty compact face of the preceding set. After all coordinates have been fixed, the result is a singleton. By Lemma \ref{book:statement:7:3:lemma:1} it is a face of \(S\), so its point is a vertex of \(S\) attaining \(M\). \BookProofEnd{}
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:7:3:exercise:1}Prove that every bounded polyhedron is the convex hull of its set of vertices.
+
+\BookExerciseStart{2}{}{book:statement:7:3:exercise:2}Using Exercise \ref{book:statement:7:3:exercise:1} and Theorem \ref{book:statement:4:3:theorem:13} in Chapter \ref{book:chapter:4}, § \ref{book:section:4:3}, prove that a linear function on a bounded polyhedron attains its maximum at one of its vertices.
+
+\OriginalAnchor{321}
+\section[\BookHeading{Nonnegative Matrices}{Nonnegative Matrices}]{Nonnegative Matrices}
+\BookSectionLabel{book:section:7:4}
+\refstepcounter{subsection}\label{book:subsection:7:4:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Motivation from production planning.}{1. Motivation from production planning.}}
+\textbf{\thesubsection. Motivation from production planning.} Following [12, 15], we present the production planning problem in the fairly well-known economic \emph{Leontief model}\footnote{Wassily Wassilyevich Leontief (1905–1999) graduated from St. Petersburg University and later became a professor at Harvard University. He was a prominent economist and a Nobel laureate.}. A company owns \(n\) factories \(F_j\), with \(1\leqslant j\leqslant n\). Factory \(F_j\) makes product \(P_j\). Producing one unit of product \(P_k\) requires \(a_{jk}\geqslant 0\) units of product \(P_j\) for each \(j\neq k\) (it is natural to set \(a_{jj}=0\)). To produce \(x_k\) units of product \(P_k\) for \(k=1,2,\ldots,\allowbreak n\), the company needs a total of \(\sum_{k=1}^n a_{jk}x_k\) units of product \(P_j\). This leaves
+
+\begin{equation}\label{book:equation:7:4:1:1}
+y_j=x_j-\sum_{k=1}^{n}a_{jk}x_k
+\end{equation}
+units of product \(P_j\) for the market.
+
+Given a market demand vector \(\mathbf{y}=(y_1,\ldots,\allowbreak y_n)\in\mathbb{R}^n\) with \(y_j\geqslant 0\), the planning problem is to find a production vector \(\mathbf{x}=(x_1,\ldots,\allowbreak x_n)\) with \(x_j\geqslant 0\) that satisfies \eqref{book:equation:7:4:1:1}. Setting \(A=(a_{jk})\), we can write (1) in matrix form.
+
+\begin{equation*}\label{book:equation:7:4:1-prime:1}
+\mathbf{y}=(E-A)\mathbf{x}.\tag{\ensuremath{1'}}
+\end{equation*}
+We now use the notation
+
+\begin{equation}\label{book:equation:7:4:2:1}
+\mathbf{x}\geqslant\mathbf{0},\quad \mathbf{y}\geqslant\mathbf{0},\quad A\geqslant 0
+\end{equation}
+for vectors and matrices with nonnegative real components (entries), and call them \emph{nonnegative}. Strict inequalities define \emph{positive} vectors and matrices (keep these distinct from positive definite matrices).
+
+We next apply the elementary results from subsection \ref{book:subsection:7:1:5} of § \ref{book:section:7:1} on the spectral radius of a matrix (or of the corresponding linear operator on \(\mathbb{R}^n\)). If \(r(A)<1\), then the spectral-radius formula gives \(\|A^k\|\leqslant q^k\) for all sufficiently large \(k\), where \(r(A)<q<1\). Thus the Neumann series converges. Multiplying its partial sums by \(E-A\) gives \(E-A^{k+1}\to E\), so the matrix \(E-A\) is invertible, and \((E-A)^{-1}=\sum_{k\geqslant 0}A^k\). Since \(A\) is nonnegative by definition, each power \(A^k\) is nonnegative, so the matrix \((E-A)^{-1}\) is nonnegative as well. The required solution \(\mathbf{x}\geqslant 0\) to the matrix relation \eqref{book:equation:7:4:1-prime:1} is therefore given by\footnote{Translator’s note. The original cited only Example \ref{book:statement:7:1:example:3} in § \ref{book:section:7:1}, which assumes \(\|A\|<1\). For real \(A\), \(r(A)\) here uses all complex characteristic roots.}
+
+\begin{equation*}
+\mathbf{x}=(E-A)^{-1}\mathbf{y}.
+\end{equation*}
+The condition \(r(A)<1\) is difficult to interpret in economic terms, but we can obtain such an interpretation by using inequality 3) from § \ref{book:section:7:1}, item \ref{book:subsection:7:1:5},
+\OriginalAnchor{322}
+\(r(A)\leqslant\max_k\sum_{j=1}^{n}a_{jk}\). Thus column sums strictly less than \(1\) suffice. If product units are chosen to have equal monetary value, the column sum for \(F_k\) is its input cost in those units per unit of output. More generally, if \(w_j>0\) is the price per unit of product \(P_j\), positive margins require \(\sum_j w_ja_{jk}<w_k\) for every \(k\). With \(D=\operatorname{diag}(w_1,\ldots,\allowbreak w_n)\), these conditions give column sums less than \(1\) for \(DAD^{-1}\), and therefore imply \(r(A)<1\).\footnote{Translator’s note. The original treated the column sum as a cost, omitting the assumption that product units are measured in a common value unit.}
+
+We therefore have the following theorem.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:4:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{If all factories have positive margins in the sense above, the planning problem has a unique nonnegative solution for each nonnegative demand vector.}
+
+\refstepcounter{subsection}\label{book:subsection:7:4:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Properties of nonnegative matrices.}{2. Properties of nonnegative matrices.}}
+\textbf{\thesubsection. Properties of nonnegative matrices.} According to Theorem \ref{book:statement:7:4:theorem:1}, system \eqref{book:equation:7:4:1:1} with a matrix \(A\geqslant 0\) with all column sums strictly less than \(1\) has a unique solution for every \(\mathbf{y}\geqslant 0\), so \(\det(E-A)\neq 0\). Now if \(A\geqslant 0\) and \(1\geqslant\lambda\geqslant 0\), then the matrix \(\lambda A\geqslant 0\) also has all column sums strictly less than \(1\), so\footnote{Translator’s note. The original referred twice to \eqref{book:equation:7:4:2:1}, which states only nonnegativity. The argument also uses the strict column-sum bounds.}
+
+\begin{equation*}
+\det(E-\lambda A)\neq 0,\qquad 0\leqslant\lambda\leqslant 1.
+\end{equation*}
+The determinant \(\det(E-\lambda A)\) is positive at \(\lambda=0\) and is continuous in \(\lambda\). It is therefore also positive at \(\lambda=1\), which gives the following theorem.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:4:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \(A=(a_{jk})\geqslant 0\) and let \(\sum_{j=1}^{n}a_{jk}<1\) for \(k=1,2,\ldots,\allowbreak n\). Then \(\det(E-A)>0\).}
+
+Nonnegative matrices are important and indispensable research tools in game theory, combinatorics, optimization, mathematical economics (linear and dynamic programming), probability theory, and genetics.
+
+Let \(P\) be the matrix corresponding to some permutation \(\pi\in S_n\) (see in particular Exercise 6 in [ВА I, Ch. 2, § 3]). For example, if \(n=3\) and \(\pi=(1\,2\,3)\), then
+
+\begin{equation*}
+P=\begin{Vmatrix}0&0&1\\1&0&0\\0&1&0\end{Vmatrix}.
+\end{equation*}
+Clearly, \(^tP=P^{-1}\). The similarity transformation \(A\mapsto P^{-1}AP\) simultaneously permutes the rows and columns of the matrix \(A\in M_n(\mathbb{R})\).
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:4:definition:1}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Suppose that, for \(n>1\), there is a permutation matrix \(P\) such that
+
+\begin{equation*}
+P^{-1}AP=\begin{Vmatrix}A_{11}&A_{12}\\0&A_{22}\end{Vmatrix},
+\end{equation*}
+where \(A_{11}\) and \(A_{22}\) are square matrices each of order \(<n\). Then \(A\) is called \emph{reducible}. If no such matrix \(P\) exists, \(A\) is called \emph{irreducible}.
+
+Clearly, a matrix \(A>0\) is always irreducible, since a simultaneous permutation of its rows and columns cannot create a block of zeros in the corner.
+
+\OriginalAnchor{323}
+The main result on irreducible nonnegative matrices is the following classical Perron–Frobenius theorem (1907–1912), later refined by Wielandt.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:4:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \(A=(a_{ij})\in M_n(\mathbb{R})\) be a nonzero irreducible nonnegative matrix with characteristic roots \(\lambda_0,\lambda_1,\ldots,\allowbreak \lambda_{n-1}\).}\footnote{Translator’s note. The original omitted the exclusion of the one-by-one zero matrix. Under the block definition it is irreducible, but its spectral radius is zero.}
+
+\emph{Then the following hold.}
+
+\BookHangingLabel{0}{1)}\emph{\(A\) has a positive eigenvalue \(r=r(A)\) of algebraic multiplicity \(1\).}
+
+\BookHangingLabel{0}{2)}\emph{The eigenvalue \(r\) has a corresponding positive eigenvector \(\mathbf{x}\) satisfying \(A\mathbf{x}=r\mathbf{x}\).}
+
+\BookHangingLabel{0}{3)}\emph{If \(r=\lambda_0,\lambda_1,\ldots,\allowbreak \lambda_{k-1}\) lists all the characteristic roots of modulus \(r\), then \(\lambda_j=\theta_j r\) for \(0\leqslant j\leqslant k-1\), where \(\theta_j=e^{2\pi ij/k}\). The \(n\) points in \(\mathbb{C}\) corresponding to \(\lambda_s\), \(0\leqslant s\leqslant n-1\), are invariant under rotations about the origin through angles that are multiples of \(2\pi/k\).}
+
+\BookHangingLabel{0}{4)}\emph{If \(k>1\), there is a permutation matrix \(P\) such that}
+\begin{equation*}
+P^{-1}AP=
+\begin{Vmatrix}
+0&A_{12}&0&\ldots&0\\
+0&0&A_{23}&\ldots&0\\
+\hdotsfor{5}\\
+0&0&0&\ldots&A_{k-1,k}\\
+A_{k1}&0&0&\ldots&0
+\end{Vmatrix},
+\end{equation*}
+\emph{where \(A_{j,j+1}\) is an \(n_j\times n_{j+1}\) matrix and \(A_{k1}\) is an \(n_k\times n_1\) matrix.}
+
+\BookHangingLabel{0}{5)}\emph{If \(a_{jj}>0\) for at least one \(j\), then \(k=1\).}
+
+\BookHangingLabel{0}{6)}\emph{If there are indices \(i\neq j\) with \(a_{ij}a_{ji}>0\), then \(k\leqslant 2\).}
+
+The proof of Theorem \ref{book:statement:7:4:theorem:3} is rather long and is omitted here (see [14, 15]).
+
+\refstepcounter{subsection}\label{book:subsection:7:4:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Stochastic matrices.}{3. Stochastic matrices.}}
+\textbf{\thesubsection. Stochastic matrices.} Recall the following definition (see [ВА I, Ch. 2, § 3, Exercise 4]).
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:4:definition:2}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A matrix \(P=(p_{ij})\in M_n(\mathbb{R})\) is called \emph{stochastic} if
+
+\begin{equation*}
+P\geqslant 0,\qquad \sum_{j=1}^{n}p_{ij}=1,\qquad i=1,2,\ldots,n.
+\end{equation*}
+If in addition \(\sum_{i=1}^{n}p_{ij}=1\) for \(j=1,2,\ldots,\allowbreak n\), the matrix \(P\) is called \emph{doubly stochastic}.
+
+A permutation matrix is a special case of a doubly stochastic matrix.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:4:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{A nonnegative matrix \(P\) is stochastic if and only if \(P\mathbf{e}=\mathbf{e}\) for}
+\OriginalAnchor{324}
+\emph{\(\mathbf{e}=[1,1,\ldots,\allowbreak 1]\). Moreover, \(r(P)=1\) for every stochastic matrix \(P\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} If the matrix \(P=(p_{ij})\) is stochastic, then clearly \(P\mathbf{e}=\mathbf{e}\), so \(1\) is an eigenvalue. Conversely, \(P\mathbf{e}=\mathbf{e}\) means that each row sums to one. Together with nonnegativity, this makes \(P\) stochastic.
+
+When \(P\mathbf{x}=\lambda\mathbf{x}\) with \(\mathbf{x}=[x_1,x_2,\ldots,\allowbreak x_n]\) and \(P\) stochastic, we have \(\sum_{j=1}^{n}p_{ij}x_j=\lambda x_i\). Hence, setting \(|x_m|=\max_{1\leqslant j\leqslant n}\{|x_j|\}\), we obtain the inequality\footnote{Translator’s note. The original omitted the absolute-value signs on \(x_j\) in the maximum. The eigenvector can have complex entries.}
+
+\begin{equation*}
+|\lambda|\cdot|x_i|\leqslant\sum_{j=1}^{n}p_{ij}|x_j|
+\leqslant |x_m|\sum_{j=1}^{n}p_{ij}=|x_m|.
+\end{equation*}
+In particular, when \(i=m\), we have
+
+\begin{equation*}
+|\lambda|\cdot|x_m|\leqslant |x_m|\Longrightarrow|\lambda|\leqslant 1\Longrightarrow r(P)=1.\quad\square
+\end{equation*}
+The following theorem connects stochastic matrices with general nonnegative matrices.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:4:theorem:5}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \(A\) be an arbitrary nonnegative matrix with a positive eigenvector \(\mathbf{c}=[c_1,\ldots,\allowbreak c_n]\) corresponding to the eigenvalue \(r=r(A)>0\). Let \(C=\operatorname{diag}(c_1,\ldots,\allowbreak c_n)\).}\footnote{Translator’s note. The original omitted \(r>0\). For \(A\geqslant0\) and \(c>0\), the relation \(Ac=0\) forces every entry of \(A\) to vanish, and \(1/r\) is undefined in this case.}
+
+\emph{Then the matrix}
+
+\begin{equation*}
+P=(p_{ij})=\frac{1}{r}C^{-1}AC
+\end{equation*}
+\emph{is stochastic.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By hypothesis, \(A\mathbf{c}=r\mathbf{c}\), which is equivalent to the system of equations
+
+\begin{equation*}
+\sum_{j=1}^{n}a_{ij}c_j=rc_i,\qquad i=1,2,\ldots,n.
+\end{equation*}
+Since \(p_{ij}=r^{-1}c_i^{-1}a_{ij}c_j\), we have
+
+\begin{equation*}
+\sum_{j=1}^{n}p_{ij}=r^{-1}c_i^{-1}\sum_{j=1}^{n}a_{ij}c_j
+=r^{-1}c_i^{-1}\cdot rc_i=1.\quad\square
+\end{equation*}
+The following calculation shows that if \(P=(p_{ij})\) and \(Q=(q_{ij})\in M_n(\mathbb{R})\) are stochastic, then so is their product \(PQ=R=(r_{ij})\).
+
+\begin{equation*}
+\sum_{j=1}^{n}r_{ij}=\sum_{j=1}^{n}\sum_{k=1}^{n}p_{ik}q_{kj}
+=\sum_{k=1}^{n}p_{ik}\sum_{j=1}^{n}q_{kj}=\sum_{k=1}^{n}p_{ik}=1.
+\end{equation*}
+In particular, every power of a stochastic matrix is stochastic.
+
+Here we state without proof an interesting property called
+\OriginalAnchor{325}
+\emph{ergodicity}, namely the existence of the limit
+
+\begin{equation*}
+\widetilde{P}=\lim_{k\to\infty}\frac{1}{k}\sum_{j=0}^{k-1}P^j,
+\end{equation*}
+where \(\widetilde{P}\) is again a stochastic matrix and satisfies \(\widetilde{P}^2=\widetilde{P}=\widetilde{P}P=P\widetilde{P}\). If \(P\) is an irreducible stochastic matrix such that
+
+\begin{equation*}
+\lambda\in\operatorname{Spec}(P),\quad |\lambda|=1\Longrightarrow\lambda=1,
+\end{equation*}
+then the following limit also exists.\footnote{Translator’s note. The condition uses the complex spectrum of \(P\). A three-cycle permutation matrix has only \(1\) in its real spectrum, but its powers cycle with period three. Since \(\|P^k\|_\infty=1\) for a row-stochastic matrix, all Jordan blocks on the unit circle have size one. The blocks with \(|\lambda|<1\) tend to zero. Cesàro averaging also kills the unit-modulus eigenvalues other than \(1\), leaving the projection onto \(\ker(P-I)\).}
+
+\begin{equation}\label{book:equation:7:4:3:1}
+P^\infty=\lim_{k\to\infty}P^k.
+\end{equation}
+Finally, if \(P\) is a doubly stochastic matrix and \(\dim\operatorname{Ker}(P-E)=1\), then
+
+\begin{equation*}
+\widetilde{P}=\lim_{k\to\infty}\frac{1}{k}\sum_{j=0}^{k-1}P^j=
+\begin{Vmatrix}
+1/n&1/n&\ldots&1/n\\
+\hdotsfor{4}\\
+1/n&1/n&\ldots&1/n
+\end{Vmatrix}.
+\end{equation*}
+A row-stochastic matrix \(P\) sends a row probability vector \(\mathbf x\) to the row probability vector \(\mathbf xP\), since \(P\mathbf1=\mathbf1\). If \(P>0\), every component of \(\mathbf xP\) is positive. Let a system have states \(s_1,\ldots,\allowbreak s_n\) and be observed at times \(t_0<t_1<\cdots\). Let \(\mathbf p_k=[p_1(t_k),\ldots,\allowbreak p_n(t_k)]\) be the row vector of its unconditional state probabilities. Suppose that, given the current state \(s_i\), the conditional probability of next entering \(s_j\) is \(p_{ij}\), independent both of the earlier history and of the time step. The rows of \(P=(p_{ij})\) sum to one. The law of total probability gives\footnote{Translator’s note. The original mixed row-stochastic matrices with column probability vectors, and omitted the conditional independence of the earlier history. With the alternative convention \(p_{ij}=\Pr(s_i\mid s_j)\) the matrix is column-stochastic and acts on the left of a column vector.}
+
+\begin{equation*}
+p_j(t_k)=\sum_{i=1}^{n}p_i(t_{k-1})p_{ij}.
+\end{equation*}
+Setting \(P=(p_{ij})\), we can write this in matrix form as \(\mathbf{p}_k=\mathbf{p}_{k-1}P\). Finally, if the initial state of the system \(\mathbf{S}\) is \(s_r\), then \(\mathbf{p}_0\) is a row vector with a \(1\) in entry \(r\) and zeros elsewhere. Thus
+
+\begin{equation*}
+\mathbf{p}_k=\mathbf{p}_0P^k.
+\end{equation*}
+The process described here is called a \emph{homogeneous Markov chain}
+\OriginalAnchor{326}
+\emph{with transition matrix} \(P\) (in a general Markov chain\footnote{Andrei Andreyevich Markov (1856–1922) was a prominent Russian mathematician and one of the foremost representatives of the St. Petersburg school of mathematics.}, the conditional probability \(p_{ij}=p_{ij}(t_k;t_{k-1})\) depends on the time \(t_k\)). It is natural to ask about the limiting behavior of the sequence \(\{\mathbf{p}_k\}\), for each initial distribution. Convergence for every initial distribution is equivalent to the matrix limit in \eqref{book:equation:7:4:3:1}.
+
+\BookStatementStart\BookStatementLabel{book:statement:7:4:example:unnumbered}{Example}\textbf{\BookStatementHead{neutral}{Example}.} The transition matrix
+
+\begin{equation*}
+P=\begin{Vmatrix}1-p & p\\ q & 1-q\end{Vmatrix}
+\end{equation*}
+describes a simple message with two possible values, “yes” and “no,” and errors in transmission (“yes \(\to\) no” with probability \(p\) and “no \(\to\) yes” with probability \(q\), with \(1-p\) for “yes \(\to\) yes” and \(1-q\) for “no \(\to\) no”).
+
+Writing \(P=Q+E\), where \(Q=\begin{Vmatrix}-p & p\\ q & -q\end{Vmatrix}\), we have \(Q^2=-(p+q)Q\). Since \(0\leqslant p,q\leqslant1\), the implication \(p+q=0\Longrightarrow P=E\) gives the trivial case. Now let \(p+q>0\). Then
+
+\begin{equation*}
+\begin{aligned}
+P^k&=(Q+E)^k=\sum_{j=0}^k\binom{k}{j}Q^j
+  =E+\sum_{j=1}^k\binom{k}{j}(-1)^{j-1}(p+q)^{j-1}Q={}\\
+&=E+\frac{1}{p+q}Q-\frac{(1-p-q)^k}{p+q}Q.
+\end{aligned}
+\end{equation*}
+Clearly, \(-1\leqslant1-p-q\leqslant1\). For \(1-p-q=1\) we return to the trivial case \(P=E\). If \(1-p-q=-1\), we have \(p=q=1\), so that\footnote{Translator’s note. The original printed \(Q^k\) instead of \(Q^j\) in the first sum and omitted \(\binom{k}{j}\) from the second.}
+
+\begin{equation*}
+P=\begin{Vmatrix}0 & 1\\ 1 & 0\end{Vmatrix},\qquad P^{2k}=E,\qquad P^{2k+1}=P,
+\end{equation*}
+and hence the limit \(P^\infty\) does not exist.
+
+Now consider the general case \(-1<1-p-q<1\). We have \(\lim_{k\to\infty}(1-p-q)^k=0\), so that
+
+\begin{equation*}
+P^\infty=\lim_{k\to\infty}P^k=E+\frac{1}{p+q}Q
+=\begin{Vmatrix}
+q/(p+q)&p/(p+q)\\
+q/(p+q)&p/(p+q)
+\end{Vmatrix}.
+\end{equation*}
+In particular, for \(0<p=q<1\) we have
+
+\begin{equation*}
+\lim_{k\to\infty}P^k=\begin{Vmatrix}1/2&1/2\\ 1/2&1/2\end{Vmatrix}.
+\end{equation*}
+Finally, every nonzero nonnegative matrix \(A=(a_{ij})\) in the space \(SMag_n(\mathbb{Q})\) of semimagic matrices of order \(n\) (see Example \ref{book:statement:1:1:example:8} in Chapter \ref{book:chapter:1}, § \ref{book:section:1:1}) gives rise to a doubly stochastic matrix \(P=(p_{ij})\). Indeed, if \(\sum_j a_{ij}=\alpha=\sum_i a_{ij}\), \(1\leqslant i,j\leqslant n\), and \(0\neq\alpha\in\mathbb{Q}\), it suffices to put \(p_{ij}=a_{ij}/\alpha\). This is another illustration of Theorem \ref{book:statement:7:4:theorem:5}.\footnote{Translator’s note. The original printed \(p_{ij}=1/\alpha\), omitting the entry \(a_{ij}\) in the numerator.}
+
+\OriginalAnchor{327}
+\section[\BookHeading{Lobachevskian Geometry}{Lobachevskian Geometry}]{Lobachevskian Geometry}
+\BookSectionLabel{book:section:7:5}
+\refstepcounter{subsection}\label{book:subsection:7:5:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Lobachevsky space.}{1. Lobachevsky space.}}
+\textbf{\thesubsection. Lobachevsky space.} Let \(V\) be an \((n+1)\)-dimensional vector space over the real field \(\mathbb{R}\), and let \(\mathbb{P}(V)\) be the projective space generated by \(V\). Let \(q\) be a nondegenerate quadratic form on \(V\) with positive index of inertia \(n\) and negative index \(1\), and let \(f\) be the symmetric bilinear form polar to \(q\). As we know from Chapter \ref{book:chapter:1}, there is a basis \((\mathbf{e}_0,\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) of the space \(V\) in which the form \(q\) has the normal form
+
+\begin{equation}\label{book:equation:7:5:1:1}
+q(\mathbf{x})=-x_0^2+x_1^2+x_2^2+\ldots+x_n^2.
+\end{equation}
+We could regard the pair \((V,q)\) as a “pseudo-Euclidean” space (a Minkowski space), but here a different approach is more useful.
+
+We may regard \(x_0,x_1,\ldots,\allowbreak x_n\) as the homogeneous coordinates of the point
+
+\begin{equation*}
+\widetilde{\mathbf{x}}\in\mathbb{P}(V),\qquad \mathbf{x}=x_0\mathbf{e}_0+\ldots+x_n\mathbf{e}_n,
+\end{equation*}
+in the given projective coordinate system. The equation \(q(\mathbf{x})=0\) defines a projective quadric, which in \(V\) we would call a cone.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:5:definition:1}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The set \(\Lambda\subset V\) defined by the condition \(q(\mathbf{x})<0\), that is, by
+
+\begin{equation}\label{book:equation:7:5:2:1}
+x_1^2+x_2^2+\ldots+x_n^2<x_0^2
+\end{equation}
+is the “\emph{interior}” of the cone \(q(\mathbf{x})=0\), called the light cone in relativity. The lines through the origin lying inside the cone correspond to the set
+
+\begin{equation*}
+\widetilde{\Lambda}=P_r(\Lambda)\subset\mathbb{P}(V),
+\end{equation*}
+which is called \emph{\(n\)-dimensional Lobachevsky space}.
+
+In fact, \(\widetilde{\Lambda}\) lies wholly in the affine chart \((\mathbb{E}_0,\Phi_0)\) defined by \(x_0\neq0\), since this condition is necessary for inequality \eqref{book:equation:7:5:2:1}. In the affine coordinates
+
+\begin{equation*}
+y_i=x_i/x_0,\qquad i=1,2,\ldots,n,
+\end{equation*}
+the space \(\widetilde{\Lambda}\) is given by the inequality
+
+\begin{equation*}\label{book:equation:7:5:2-prime:1}
+y_1^2+y_2^2+\ldots+y_n^2<1,\tag{2'}
+\end{equation*}
+that is, \(\Phi_0(\widetilde{\Lambda})\) (Fig. \ref{book:figure:24}) is represented by an open \(n\)-dimensional ball of radius \(1\) centered at \(\dot{e}_0\).\footnote{Translator’s note. The original omitted \(e_0\) in the basis and called the ball \((n-1)\)-dimensional. The open ball has dimension \(n\) and its boundary sphere has dimension \(n-1\).}
+
+Recall that \(\mathbb{E}_0=\mathbf{e}_0+V_0\), where \(\mathbf{e}_0\) is the first vector of the basis in which \(q(\mathbf{x})\) has the form \eqref{book:equation:7:5:1:1}, and \(V_0\) is the vector hyperplane defined by \(x_0=0\). In other words, \(\mathbb{E}_0\) is the affine space associated with the vector space \(V_0\). On \(V_0\) we have the quadratic form \(q_0=q|_{V_0}\), which in the basis
+\OriginalAnchor{328}
+\((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\), takes the form \(q_0(\mathbf{x})=x_1^2+\ldots+x_n^2\) and is therefore positive definite. Using \(q_0\), we introduce a Euclidean distance function on \(\mathbb{E}_0\). This gives \(\mathbb{E}_0\) the structure of a Euclidean space.
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{24}
+\end{minipage}\end{figure}
+
+
+We now generalize the argument by associating to each point \(\widetilde{\mathbf{e}}\in\widetilde{\Lambda}\) an affine chart \((\mathbb{E}_{\mathbf{e}},\Phi_{\mathbf{e}})\) of the space \(\mathbb{P}(V)\). Since \(q(\mathbf{e})<0\) and \(\widetilde{\lambda\mathbf{e}}=\widetilde{\mathbf{e}}\), we may assume the vector \(\mathbf{e}\) is normalized by the condition \(q(\mathbf{e})=-1\). Set
+
+\begin{equation}\label{book:equation:7:5:3:1}
+V_{\mathbf{e}}=\{\mathbf{x}\in V\mid f(\mathbf{e},\mathbf{x})=0\},
+\end{equation}
+where \(f\) is the bilinear form polar to \(q\). Thus \(V_{\mathbf{e}}\) is the pseudo-orthogonal complement of \(\mathbf{e}\). Next let
+
+\begin{equation*}
+\mathbb{E}_{\mathbf{e}}=\mathbf{e}+V_{\mathbf{e}}.
+\end{equation*}
+The quadratic form \(q_{\mathbf{e}}=q|_{V_{\mathbf{e}}}\) is positive definite. Indeed, writing a vector \(\mathbf{x}\in V\) as \(\mathbf{x}=\alpha\mathbf{e}+\mathbf{x}'\), with \(\mathbf{x}'\in V_{\mathbf{e}}\), and using definition (\ref{book:statement:7:5:definition:3}), we obtain \(q(\mathbf{x})=-\alpha^2+q(\mathbf{x}')=-\alpha^2+q_{\mathbf{e}}(\mathbf{x}')\). Since \(q\) is nondegenerate and the decomposition is orthogonal, \(q_{\mathbf e}\) is nondegenerate. The line \(\mathbb R\mathbf e\) contributes one to the negative index, and the negative index of \(q\) is one. Hence \(q_{\mathbf e}\) is positive definite.\footnote{Translator’s note. The original only established that the negative index is zero, omitting nondegeneracy of the restriction.}
+
+Thus \((V_{\mathbf{e}},q_{\mathbf{e}})\) is a Euclidean vector space with inner product \((\mathbf{x}'\mid\mathbf{y}')_{\mathbf{e}}\), so we can regard \(\mathbb{E}_{\mathbf{e}}\) as a Euclidean space of points. The map
+
+\begin{equation*}
+\Phi_{\mathbf{e}}\colon\mathbb{P}(V)\setminus\mathbb{P}(V_{\mathbf{e}})\to\mathbb{E}_{\mathbf{e}}
+\end{equation*}
+is defined in the usual way: \(\Phi_{\mathbf{e}}(\widetilde{\mathbf{x}})\) is the point where the line \(\langle\mathbf{x}\rangle\) meets \(\mathbb{E}_{\mathbf{e}}\). In particular,
+
+\begin{equation*}
+\Phi_{\mathbf{e}}(\widetilde{\Lambda})=\Lambda\cap\mathbb{E}_{\mathbf{e}}.
+\end{equation*}
+\OriginalAnchor{329}
+The vector \(\mathbf{x}=\mathbf{e}+\mathbf{x}'\), with \(\mathbf{x}'\in V_{\mathbf{e}}\), belongs to the set \(\Lambda\) if and only if \(q(\mathbf{x})=q_{\mathbf{e}}(\mathbf{x}')-1<0\), that is, \(q(\mathbf{x}')<1\). Thus, in the affine chart \((\mathbb{E}_{\mathbf{e}},\Phi_{\mathbf{e}})\), the space \(\widetilde{\Lambda}\) is represented by an open Euclidean ball of radius \(1\) centered at \(\dot{e}=\Phi_{\mathbf{e}}(\widetilde{\mathbf{e}})\).\footnote{Translator’s note. The original printed \(\dot e\in\Phi_{\mathbf e}(\widetilde{\mathbf e})\) in place of equality.}
+
+\refstepcounter{subsection}\label{book:subsection:7:5:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Motions of Lobachevsky space.}{2. Motions of Lobachevsky space.}}
+\textbf{\thesubsection. Motions of Lobachevsky space.} The pseudo-orthogonal group \(O(q)=O(n,1)\subset GL(V)\), or equivalently the group of automorphisms of the quadratic form \(q\), consists of linear operators \(\mathcal{A}\in GL(V)\) for which
+
+\begin{equation}\label{book:equation:7:5:4:1}
+q(\mathcal{A}\mathbf{x})=q(\mathbf{x})\qquad\forall\mathbf{x}\in V.
+\end{equation}
+Comparing definitions (\ref{book:statement:7:5:definition:2}) and (4), we see that \(\mathcal{A}(\Lambda)=\Lambda\). Consider the image \(\widetilde{O(q)}\) of the group \(O(q)\) under the epimorphism \(\pi\colon GL(V)\to PGL(V)\) (see Chapter \ref{book:chapter:5}, § \ref{book:section:5:3}, no. \ref{book:subsection:5:3:6})
+
+\begin{equation*}
+\widetilde{O(q)}=\{\widetilde{\mathcal{A}}=\pi(\mathcal{A})\mid\mathcal{A}\in O(q)\}.
+\end{equation*}
+Since \(\mathcal{A}(\Lambda)=\Lambda\) and \(\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{x}}=\widetilde{\mathcal{A}\mathbf{x}}\), we have
+
+\begin{equation*}
+\widetilde{\mathbf{x}}\in\widetilde{\Lambda}
+\Longleftrightarrow\mathbf{x}\in\Lambda
+\Longrightarrow\mathcal{A}\mathbf{x}\in\Lambda
+\Longrightarrow\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{x}}\in\widetilde{\Lambda}.
+\end{equation*}
+Thus \(\widetilde{O(q)}\) is a subgroup of the projective group \(PGL(V)\) that preserves \(\widetilde{\Lambda}\).
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:5:definition:2}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The elements of the group \(\widetilde{O(q)}\) are called \emph{motions}, and \(\widetilde{O(q)}\) itself is the \emph{group of motions} of the \(n\)-dimensional Lobachevsky space \(\widetilde{\Lambda}\). The geometry corresponding to the action of \(\widetilde{O(q)}\) on \(\widetilde{\Lambda}\) is called \emph{hyperbolic geometry} or \emph{Lobachevskian geometry}\footnote{Named in honor of Nikolai Ivanovich Lobachevsky (1792–1856), the great Russian geometer who discovered the foundations of the new geometry and first presented them in 1829. His work \emph{On the Principles of Geometry} and subsequent models of the Lobachevsky plane established, in particular, the independence of Euclid’s fifth postulate.}.
+
+The word “motion” is used somewhat unusually in this definition. It usually refers to a transformation of a set that preserves some metric on it. Our main task is to introduce a metric on \(\widetilde{\Lambda}\) so that the elements of \(\widetilde{O(q)}\) are indeed motions in this sense. First, however, we consider another property of \(\widetilde{O(q)}\) that is equally necessary for a substantive definition of the geometry.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:5:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The group \(\widetilde{O(q)}\) acts transitively on \(\widetilde{\Lambda}\). That is, in Lobachevskian geometry all points are congruent under \(\widetilde{O(q)}\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Let \(\widetilde{\mathbf{c}}\) and \(\widetilde{\mathbf{e}}\) be any two points of the space \(\widetilde{\Lambda}\). As we have seen, we may assume without loss of generality that \(q(\mathbf{c})=q(\mathbf{e})=-1\). In the vector hyperplanes \(V_{\mathbf{c}}\) and \(V_{\mathbf{e}}\)
+\OriginalAnchor{330}
+using equation \eqref{book:equation:7:5:3:1}, choose orthonormal bases \((\mathbf{c}'_i)\) and \((\mathbf{e}'_i)\), with \(1\leqslant i\leqslant n\), orthonormal with respect to the inner products \((*\mid*)_{\mathbf{c}}\) and \((*\mid*)_{\mathbf{e}}\), respectively. The matrix \(F\) of the bilinear form polar to \(q\), with respect to each of the bases \((\mathbf{c},\mathbf{c}'_i)\) and \((\mathbf{e},\mathbf{e}'_i)\) of the space \(V\), has the same form \(\operatorname{diag}(-1,1,1,\ldots,\allowbreak 1)\). Therefore the linear operator \(\mathcal{A}\) defined by \(\mathcal{A}\mathbf{c}=\mathbf{e}\) and \(\mathcal{A}\mathbf{c}'_i=\mathbf{e}'_i\), with \(1\leqslant i\leqslant n\), is clearly an automorphism of the form \(q\) (or \(f\)), so \(\mathcal{A}\in O(q)\). Here \(\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{c}}=\widetilde{\mathcal{A}\mathbf{c}}=\widetilde{\mathbf{e}}\), so \(\widetilde{\mathcal{A}}\) is a motion of Lobachevsky space carrying \(\widetilde{\mathbf{c}}\) to \(\widetilde{\mathbf{e}}\). \BookProofEnd{}
+
+The following theorem gives some information about the group \(\widetilde{O(q)}\).
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:5:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The stabilizer subgroup \(\widetilde{O(q)}_{\widetilde{\mathbf{e}}}\) of any point \(\widetilde{\mathbf{e}}\in\widetilde{\Lambda}\) is isomorphic to the group \(O(n)\) of Euclidean isometries fixing the point \(\dot{e}=\Phi_{\mathbf{e}}(\widetilde{\mathbf{e}})\) in the affine chart \((\mathbb{E}_{\mathbf{e}},\Phi_{\mathbf{e}})\).}\footnote{Translator’s note. The original printed \(SO(n)\) in place of \(O(n)\). Reflections also fix the point. The unique representative of each projective class that fixes \(e\) restricts to an orthogonal map of \(e^\perp\). Its determinant is positive precisely in the orientation-preserving subgroup \(SO(n)\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} We aim to show that a motion \(\widetilde{\mathcal{A}}\) of the Lobachevsky space \(\widetilde{\Lambda}\) that fixes the point \(\widetilde{\mathbf{e}}\in\widetilde{\Lambda}\) corresponds to a Euclidean isometry in \(\mathbb{E}_{\mathbf{e}}\) fixing \(\dot{e}\). The converse also holds.
+
+Let \(\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{e}}=\widetilde{\mathbf{e}}\), that is, \(\mathcal{A}\mathbf{e}=\lambda\mathbf{e}\). By hypothesis, \(q(\mathbf{e})=-1\). Since \(\mathcal{A}\in O(q)\),
+
+\begin{equation*}
+q(\lambda\mathbf{e})=q(\mathbf{e})\Longrightarrow\lambda=\pm1.
+\end{equation*}
+We may assume without loss of generality that \(\lambda=1\), replacing \(\mathcal{A}\) by \(-\mathcal{A}\) if necessary. By \eqref{book:equation:7:5:3:1}, \(\mathcal{A}(V_{\mathbf{e}})=V_{\mathbf{e}}\). Set \(\mathcal{A}_{\dot{e}}=\mathcal{A}|_{\mathbb{E}_{\mathbf{e}}}\) and \(\mathcal{A}_{\mathbf{e}}'=\mathcal{A}|_{V_{\mathbf{e}}}\). Then
+
+\begin{equation}\label{book:equation:7:5:5:1}
+\mathcal{A}_{\dot{e}}(\mathbf{e}+\mathbf{x}')=\mathbf{e}+\mathcal{A}_{\mathbf{e}}'\mathbf{x}'
+\end{equation}
+for every point \(\dot{x}:=\mathbf{x}=\dot{e}+\mathbf{x}'\in\mathbb{E}_{\mathbf{e}}\), where \(\mathbf{x}'\in V_{\mathbf{e}}\).
+
+Thus \(\mathcal{A}_{\mathbf{e}}'\) is an orthogonal linear operator on \(V_{\mathbf{e}}\), and \(\mathcal{A}_{\dot{e}}\) is a Euclidean isometry of \(\mathbb{E}_{\mathbf{e}}\) fixing \(\dot{e}:=\mathbf{e}\). Since
+
+\begin{equation*}
+\widetilde{\mathbf{x}}\in\widetilde{\Lambda}\Longrightarrow\mathbf{x}=\mu(\mathbf{e}+\mathbf{x}'),\quad\mu\neq0,
+\end{equation*}
+by \eqref{book:equation:7:5:5:1} we obtain
+
+\begin{equation*}
+\begin{aligned}
+\Phi_{\mathbf{e}}(\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{x}})
+&=\Phi_{\mathbf{e}}(\widetilde{\mathcal{A}\mathbf{x}})
+=\Phi_{\mathbf{e}}\bigl(\widetilde{\mathbf{e}+\mathcal{A}_{\mathbf{e}}'\mathbf{x}'}\bigr)\\
+&=\dot{e}+\mathcal{A}_{\mathbf{e}}'\mathbf{x}'
+=\mathcal{A}_{\dot{e}}(\mathbf{e}+\mathbf{x}')
+=\mathcal{A}(\Phi_{\mathbf{e}}\widetilde{\mathbf{x}}),
+\end{aligned}
+\end{equation*}
+that is, the isometry \(\mathcal{A}_{\dot{e}}\) represents the action \(\widetilde{\mathcal{A}}\colon\widetilde{\Lambda}\to\widetilde{\Lambda}\) in the affine chart \((\mathbb{E}_{\mathbf{e}},\Phi_{\mathbf{e}})\).
+
+Conversely, suppose \(\mathcal{A}_{\dot{e}}\) is a Euclidean isometry of \(\mathbb{E}_{\mathbf{e}}\) fixing \(\dot{e}\) with linear part \(\mathcal{A}_{\mathbf{e}}'\). The linear operator \(\mathcal{A}\colon V\to V\) defined by \(\mathcal{A}\mathbf{e}=\mathbf{e}\) and \(\mathcal{A}\mathbf{x}'=\mathcal{A}_{\mathbf{e}}'\mathbf{x}'\) is clearly an automorphism of the form \(q\) that leaves the affine hyperplane \(\mathbb{E}_{\mathbf{e}}\subset V\) invariant. The action of \(\widetilde{\mathcal{A}}\in\widetilde{O(q)}\) on \(\widetilde{\Lambda}\) then corresponds exactly to the action of \(\mathcal{A}_{\dot{e}}\) on \(\mathbb{E}_{\mathbf{e}}\). \BookProofEnd{}
+
+\OriginalAnchor{331}
+\refstepcounter{subsection}\label{book:subsection:7:5:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. The Lobachevsky metric.}{3. The Lobachevsky metric.}}
+\textbf{\thesubsection. The Lobachevsky metric.} From now on we fix the point \(\dot{e}_0\), the center of the open ball \eqref{book:equation:7:5:2-prime:1} in the Euclidean space \(\mathbb{E}_0=\mathbf{e}_0+V_0\), and return to the affine chart \((\mathbb{E}_0,\Phi_0)\).
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:7:5:lemma:1}\textbf{\BookStatementHead{result}{Lemma \BookStatementValue}.} \emph{Let \(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2\in\widetilde{\Lambda}\) with \(\widetilde{\mathbf{a}}_1\neq\widetilde{\mathbf{a}}_2\). Draw through \(\Phi_0(\widetilde{\mathbf{a}}_1)\) and \(\Phi_0(\widetilde{\mathbf{a}}_2)\) the line \(L\) of the affine space \(\mathbb{E}_0\).}
+
+\emph{Then \(L\) intersects the sphere}
+
+\begin{equation}\label{book:equation:7:5:6:1}
+S^{n-1}\colon y_1^2+y_2^2+\cdots+y_n^2=1
+\end{equation}
+\emph{at two distinct points.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The points of the line \(L\) have the form \(\dot{p}+t\mathbf{a}^{\prime}\), where \(\dot{p}\) is a point in \(\mathbb{E}_0\), \(\mathbf{0}\neq\mathbf{a}^{\prime}\) is a vector in \(V_0\), and \(t\) is an arbitrary real number (the coordinate of the point on the line). If \(\mathbf{a}^{\prime}=\alpha_1\mathbf{e}_1+\cdots+\alpha_n\mathbf{e}_n\) and \(\dot{p}=(\beta_1,\ldots,\allowbreak \beta_n)\), then the affine coordinates \(y_i\) of the point \(\dot{r}=\dot{p}+t\mathbf{a}^{\prime}\) have the form \(y_i=\beta_i+t\alpha_i\). The intersection of the line \(L\) with the sphere \eqref{book:equation:7:5:6:1} is determined by the equation
+
+\begin{equation*}
+\alpha t^2+\beta t+\gamma=\sum_{i=1}^n(t\alpha_i+\beta_i)^2-1=0.
+\end{equation*}
+The quadratic trinomial \(\alpha t^2+\beta t+\gamma\), with positive coefficient \(\alpha=\sum_i\alpha_i^2\) of \(t^2\), takes negative values at the points \(\Phi_0(\widetilde{\mathbf{a}}_1)\) and \(\Phi_0(\widetilde{\mathbf{a}}_2)\) of the line \(L\), since \(\sum_i y_i^2-1<0\) at these points. Hence \(\alpha t^2+\beta t+\gamma\) has two distinct real roots. \BookProofEnd{}
+
+Let \(\Phi_0(\widetilde{\mathbf{b}}_1)\) and \(\Phi_0(\widetilde{\mathbf{b}}_2)\) be the points of intersection of \(L\) with the sphere \eqref{book:equation:7:5:6:1}, taken in such an order that the coordinates \(t_k\) of \(\Phi_0(\widetilde{\mathbf{b}}_1)\), \(\Phi_0(\widetilde{\mathbf{a}}_1)\), \(\Phi_0(\widetilde{\mathbf{a}}_2)\), and \(\Phi_0(\widetilde{\mathbf{b}}_2)\) on the line are increasing (interchange \(\widetilde{\mathbf{a}}_1\) and \(\widetilde{\mathbf{a}}_2\) if necessary). Set
+
+\begin{equation}\label{book:equation:7:5:7:1}
+\Delta(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2):=[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{b}}_2,\widetilde{\mathbf{b}}_1],
+\end{equation}
+where, as usual, \([\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{b}}_2,\widetilde{\mathbf{b}}_1]\) is the cross-ratio of the four points (see Chapter \ref{book:chapter:5}, § \ref{book:section:5:3}). The construction in \eqref{book:equation:7:5:7:1} assumes \(\widetilde{\mathbf{a}}_1\neq\widetilde{\mathbf{a}}_2\). If \(\widetilde{\mathbf{a}}_1=\widetilde{\mathbf{a}}_2\), we set \(\Delta(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)=1\) and take \(L\) to be any line through \(\Phi_0(\widetilde{\mathbf{a}}_1)\).\footnote{Translator’s note. The original inserted \(\delta\cdot|\dot{a}_1\dot{a}_2|\) into equation \eqref{book:equation:7:5:7:1} without defining \(\delta\). The following argument uses only the cross-ratio, with value one for coincident points.}
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:7:5:lemma:2}\textbf{\BookStatementHead{result}{Lemma \BookStatementValue}.} \emph{If \(\widetilde{\mathbf{a}}_1\neq\widetilde{\mathbf{a}}_2\), then \(\Delta(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)>1\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The line \(L\) through \(\Phi_0(\widetilde{\mathbf{a}}_1)\) and \(\Phi_0(\widetilde{\mathbf{a}}_2)\) can be regarded as an affine chart of the projective line \(\mathbb{P}^1\). Take a different affine chart on \(\mathbb{P}^1\), with \(\widetilde{\mathbf{b}}_1\) as its point at infinity. Introduce coordinates in this chart by taking \(\widetilde{\mathbf{b}}_2\) as the zero point and \(\widetilde{\mathbf{a}}_2\) as the unit point (for the meaning of these choices, see the description of the properties of the cross-ratio in Chapter \ref{book:chapter:5}). Formula \eqref{book:equation:5:3:21:1} of Chapter \ref{book:chapter:5}, § \ref{book:section:5:3} then gives \([\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{b}}_2,\widetilde{\mathbf{b}}_1]=x\) as the affine coordinate of \(\widetilde{\mathbf{a}}_1\). Since \(\Phi_0(\widetilde{\mathbf{a}}_1)\)
+\OriginalAnchor{332}
+lies between \(\Phi_0(\widetilde{\mathbf{b}}_1)\) and \(\Phi_0(\widetilde{\mathbf{a}}_2)\), the order is
+
+\begin{equation*}
+\begin{array}{cccc}
+\infty & x & 1 & 0\\
+\circ & \circ & \circ & \circ\\
+\Phi_0(\widetilde{\mathbf{b}}_1) &
+\Phi_0(\widetilde{\mathbf{a}}_1) &
+\Phi_0(\widetilde{\mathbf{a}}_2) &
+\Phi_0(\widetilde{\mathbf{b}}_2),
+\end{array}
+\end{equation*}
+and hence \(x>1\). It remains to note that the cross-ratio is independent of the choice of affine chart.
+
+\BookStatementStart\BookStatementLabel{book:statement:7:5:remark:unnumbered:p332}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} The properties of the cross-ratio give
+
+\begin{equation*}
+[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{b}}_1,\widetilde{\mathbf{b}}_2]
+=[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{b}}_2,\widetilde{\mathbf{b}}_1]^{-1}<1.
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:5:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The expression \(\Delta(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)\) defined by \eqref{book:equation:7:5:7:1} is invariant under motions of Lobachevsky space. In other words,}
+
+\begin{equation*}
+\Delta(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2)
+=\Delta(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)\quad
+\forall\,\widetilde{\mathcal{A}}\in\widetilde{O(q)}.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Let \(\widetilde{\mathcal{A}}\in\widetilde{O(q)}\). If \(\widetilde{\mathbf{a}}_1=\widetilde{\mathbf{a}}_2\), then \(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1=\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2\) and \(\Delta(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)=\Delta(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2)\).
+
+Suppose \(\widetilde{\mathbf{a}}_1\neq\widetilde{\mathbf{a}}_2\). Since \(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{b}}_2,\widetilde{\mathbf{b}}_1\) lie on a single line \(\mathbb{P}^1\) of the space \(\mathbb{P}(V)\supset\widetilde{\Lambda}\), their images \(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2,\widetilde{\mathcal{A}}\widetilde{\mathbf{b}}_2,\widetilde{\mathcal{A}}\widetilde{\mathbf{b}}_1\) also lie on a single line \(\widetilde{\mathcal{A}}(\mathbb{P}^1)\). Further, \(\Phi_0(\widetilde{\mathbf{b}}_1),\Phi_0(\widetilde{\mathbf{b}}_2)\in S^{n-1}\), where \(S^{n-1}\) is the sphere defined by equation \eqref{book:equation:7:5:6:1}. By its definition, \(\mathcal{A}\) maps \(S^{n-1}\) onto itself, so \(\Phi_0(\widetilde{\mathcal{A}}\widetilde{\mathbf{b}}_1),\allowbreak \Phi_0(\widetilde{\mathcal{A}}\widetilde{\mathbf{b}}_2)\) are the intersections of \(S^{n-1}\) with the line through \(\Phi_0(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1),\allowbreak \Phi_0(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2)\).
+
+By Theorem \ref{book:statement:5:3:theorem:4} of Chapter \ref{book:chapter:5}, § \ref{book:section:5:3},
+
+\begin{equation}\label{book:equation:7:5:8:1}
+\begin{aligned}
+&[\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2,
+\widetilde{\mathcal{A}}\widetilde{\mathbf{b}}_2,\widetilde{\mathcal{A}}\widetilde{\mathbf{b}}_1]\\
+&\qquad=[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{b}}_2,\widetilde{\mathbf{b}}_1]
+=\Delta(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2).
+\end{aligned}
+\end{equation}
+The closed ball lies entirely in the affine chart, and the projective motion maps the closed chord continuously and bijectively onto its image chord. Orient the image chord from the image of \(\widetilde{\mathbf b}_1\) to that of \(\widetilde{\mathbf b}_2\). The restriction is then strictly increasing, so the two interior points and the two boundary points occur in the order required by \eqref{book:equation:7:5:7:1}. Thus the left side of \eqref{book:equation:7:5:8:1} is precisely the value of \(\Delta\) at the image points. \BookProofEnd{}\footnote{Translator’s note. The original considered reversing the two endpoints by themselves. In a fixed affine coordinate, a reversal reverses the order of all four points together.}
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:5:definition:3}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The \emph{Lobachevsky distance} between the points \(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2\in\widetilde{\Lambda}\) is the quantity
+
+\begin{equation}\label{book:equation:7:5:9:1}
+\rho(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)
+=\log\Delta(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2),
+\end{equation}
+\OriginalAnchor{333}
+where \(\Delta\) is the function given by \eqref{book:equation:7:5:7:1}.
+
+The logarithm may be taken to any base greater than \(1\), since this changes only the distance scale. What we have proved about \(\Delta\) gives the following \emph{properties of the Lobachevsky metric} \(\rho\).
+
+\BookHangingLabel{0}{1)}\(\rho(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2)=\rho(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)\quad\forall\,\widetilde{\mathcal{A}}\in\widetilde{O(q)}\).
+
+\BookHangingLabel{0}{2)}\(\rho(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)=\rho(\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_1)\).
+
+\BookHangingLabel{0}{3)}\(\rho(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)\geqslant0\), with \(\rho(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)=0\Longleftrightarrow\widetilde{\mathbf{a}}_1=\widetilde{\mathbf{a}}_2\).
+
+\BookHangingLabel{0}{4)}\(\rho(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_3)=\rho(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)+\rho(\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3)\) if the points \(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3\) are collinear and \(\Phi_0(\widetilde{\mathbf{a}}_2)\) lies between \(\Phi_0(\widetilde{\mathbf{a}}_1)\) and \(\Phi_0(\widetilde{\mathbf{a}}_3)\).
+
+For the last statement we need to verify the equality
+
+\begin{equation*}
+\Delta(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_3)=
+\Delta(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)\cdot
+\Delta(\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3),
+\end{equation*}
+which follows directly from the definition of the cross-ratio.
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{4}
+\item 
+For any three points \(a,b,c\), the triangle inequality \(\rho(a,c)\leqslant\rho(a,b)+\rho(b,c)\) holds.\footnote{Translator’s note. The original omitted the general triangle inequality at this point. Take natural logarithms and put \(d=\rho/2\). For representatives on the sheet \(q(u)=-1\), \(u_0>0\), one has \(\cosh d(u,v)=-f(u,v)\). To see this, move \(v\) to \(e_0\) and write \(u=(1,x)/\sqrt{1-t^2}\) with \(t=\|x\|<1\). The radial cross-ratio is \((1+t)/(1-t)\), and \(-f(u,e_0)=1/\sqrt{1-t^2}\). For a third point \(w\), put \(a=d(u,v)\) and \(b=d(v,w)\). Write \(u=\cosh(a)v+u'\) and \(w=\cosh(b)v+w'\) with \(u',w'\in v^\perp\). Their norms in the positive form on \(v^\perp\) are \(\sinh(a)\) and \(\sinh(b)\). Cauchy–Schwarz therefore gives \(-f(u,w)\leqslant\cosh(a)\cosh(b)+\sinh(a)\sinh(b)=\cosh(a+b)\). Since \(\cosh\) increases on \([0,\infty)\), this proves the triangle inequality.}
+
+\end{enumerate}
+Observe that Lobachevsky space is unbounded even though it “fits” inside a ball.
+
+The Lobachevsky metric allows us to introduce the notion of an \emph{angle} in the space \(\widetilde{\Lambda}\). Consider angles with vertex \(\dot{\mathbf{e}}_0\), where \(\dot{e}_0\) is the center of the sphere \eqref{book:equation:7:5:6:1}. Such angles are measured just as in the affine chart. To measure an angle \(\text{У}\) with vertex at any other point \(\widetilde{\mathbf{e}}\), consider a motion \(\widetilde{\mathcal{A}}\in\widetilde{O(q)}\) that takes \(\widetilde{\mathbf{e}}\) to \(\widetilde{\mathbf{e}}_0\), and take the measure of \(\text{У}\) to be the measure of \(\widetilde{\mathcal{A}}(\text{У})\). The measure of the latter angle is the same in Lobachevskian geometry and in the affine chart, since its vertex is \(\widetilde{\mathbf{e}}_0\). This definition does not depend on the choice of motion \(\widetilde{\mathcal{A}}\). Indeed, if \(\widetilde{\mathcal{B}}\widetilde{\mathbf{e}}=\widetilde{\mathbf{e}}_0\) for some other motion \(\widetilde{\mathcal{B}}\), then \(\widetilde{\mathcal{C}}=\widetilde{\mathcal{B}}\widetilde{\mathcal{A}}^{-1}\) is a motion and \(\widetilde{\mathcal{C}}\widetilde{\mathbf{e}}_0=\widetilde{\mathbf{e}}_0\). We have \(\widetilde{\mathcal{B}}=\widetilde{\mathcal{C}}\widetilde{\mathcal{A}}\) and \(\widetilde{\mathcal{B}}(\text{У})=\widetilde{\mathcal{C}}(\widetilde{\mathcal{A}}(\text{У}))\). By Theorem \ref{book:statement:7:5:theorem:2}, \(\widetilde{\mathcal{C}}\) is represented by a Euclidean motion in the affine chart \((\mathbb{E}_0,\Phi_0)\). Hence the measures of \(\widetilde{\mathcal{B}}(\text{У})\) and \(\widetilde{\mathcal{A}}(\text{У})\) in that chart are equal.
+
+Again let \(\text{У}\) be an angle with vertex \(\widetilde{\mathbf{e}}\), let \(\widetilde{\mathcal{A}}\) be any Lobachevsky motion, and let \(\text{У}'=\widetilde{\mathcal{A}}(\text{У})\). By definition, the \(\widetilde{\Lambda}\)-measure of \(\text{У}'\) is the \(\mathbb{E}\)-measure (Euclidean measure) of \(\widetilde{\mathcal{A}}'(\text{У}')\) in the affine chart, where \(\widetilde{\mathcal{A}}'\) is a \(\widetilde{\Lambda}\)-motion that takes the vertex \(\widetilde{\mathcal{A}}\widetilde{\mathbf{e}}\) of \(\text{У}'\) to \(\widetilde{\mathbf{e}}_0\). But then the motion \(\widetilde{\mathcal{A}}'\widetilde{\mathcal{A}}\) takes \(\widetilde{\mathbf{e}}\) to \(\widetilde{\mathbf{e}}_0\), and the measure of \(\text{У}\) equals the measure of \((\widetilde{\mathcal{A}}'\widetilde{\mathcal{A}})(\text{У})\) in the affine chart. Since \((\widetilde{\mathcal{A}}'\widetilde{\mathcal{A}})(\text{У})=\widetilde{\mathcal{A}}'(\widetilde{\mathcal{A}}(\text{У}))=\widetilde{\mathcal{A}}'(\text{У}')\), angle measures are unchanged by Lobachevsky motions.\footnote{Translator’s note. The original labeled the vertex of the transformed angle as \(\widetilde e\), omitting the action of \(\widetilde{\mathcal A}\).}
+
+Any assertion about angles with a common vertex that holds in Euclidean space also holds in Lobachevsky space. In particular, a \emph{straight angle} is equal to \(\pi\).
+\OriginalAnchor{334}
+If the angles \(\dot{p}\dot{q}\dot{r}\) and \(\dot{r}\dot{q}\dot{s}\) lie in one plane and have a common side \(\dot{q}\dot{r}\) between \(\dot{q}\dot{p}\) and \(\dot{q}\dot{s}\), their sum is equal to the angle \(\dot{p}\dot{q}\dot{s}\).
+
+\refstepcounter{subsection}\label{book:subsection:7:5:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. The Lobachevsky plane.}{4. The Lobachevsky plane.}}
+\textbf{\thesubsection. The Lobachevsky plane.} It is easy to see that one-dimensional Lobachevskian geometry coincides with one-dimensional Euclidean geometry. If \(\widetilde{\Lambda}\) is given by the inequality \(x^2<1\), the function
+
+\begin{equation*}
+f(x)=\log\frac{1-x}{1+x}
+\end{equation*}
+maps \(\widetilde{\Lambda}\) onto the real line, taking \(\widetilde{\Lambda}\)-distances to Euclidean distances and \(\widetilde{\Lambda}\)-motions to Euclidean motions.
+
+Let us look in more detail at two-dimensional Lobachevsky space. From Chapter \ref{book:chapter:4} we know that every motion of the Euclidean plane with fixed point \(\dot{e}\) is either a rotation through some angle about \(\dot{e}\) or a reflection across a line through \(\dot{e}\). The corresponding terminology carries over to the Lobachevsky plane.
+
+The following statements also hold.
+
+\BookHangingLabel{0}{1)}\emph{In an isosceles triangle, the base angles are equal. The bisector of the vertex angle is perpendicular to the base and bisects it.}
+
+\BookHangingLabel{0}{2)}\emph{There are three criteria for triangle congruence, given by a side and its two adjacent angles, two sides and the included angle, or three sides.}
+
+\BookHangingLabel{0}{3)}\emph{An exterior angle of a triangle is greater than either nonadjacent interior angle.}
+
+\BookHangingLabel{0}{4)}\emph{In any triangle, the greater of two sides is opposite the greater angle.}
+
+\BookHangingLabel{0}{5)}\emph{In any triangle, each side is shorter than the sum of the other two.}
+
+\BookHangingLabel{0}{6)}\emph{From a point \(\widetilde{\mathbf{e}}\) off a line \(\ell\), exactly one perpendicular can be dropped to \(\ell\).}
+
+To justify the last assertion, consider the images of \(\widetilde{\mathbf{e}}\) and \(\ell\) in the affine chart \((\mathbb{E}_{\mathbf{e}},\Phi_{\mathbf{e}})\), omitting the symbol \(\Phi_{\mathbf{e}}\) for simplicity.
+
+The line \(\ell\) appears in this chart as a chord of the disk \(\Lambda\), and the point \(\widetilde{\mathbf{e}}\) as its center \(\dot{e}\). Drop the Euclidean perpendicular \(h\) from \(\dot{e}\) to \(\ell\). We show that it is perpendicular in the sense of Lobachevskian geometry. Consider the reflection of the plane \(\widetilde{\Lambda}\) across \(h\). In the chart \(\mathbb{E}_{\mathbf{e}}\) it is represented by Euclidean reflection and therefore maps the line \(\ell\) onto itself. Thus \(h\perp\ell\) in Lobachevskian geometry as well.
+
+\OriginalAnchor{335}
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{25}
+\end{minipage}\end{figure}
+
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{26}
+\end{minipage}\end{figure}
+
+
+As in Euclidean geometry, uniqueness of the perpendicular follows from statement 3). \BookProofEnd{}
+
+Using 6), one readily verifies that the perpendicular segment is shorter than an oblique segment. As an exercise, find the \(\widetilde{\Lambda}\)-distance of the point \((a,b)\) (in the disk \(x^2+y^2<1\)) from the \(x\)-axis and write an equation for the locus of points equidistant from the \(x\)-axis.
+
+Thus many theorems of two-dimensional Euclidean geometry also hold in two-dimensional Lobachevskian geometry. All theorems on configurations of figures in the Euclidean plane follow from a small number of axioms that express the simplest properties of points and lines. For instance, exactly one line passes through any two points, and of any three points on a line, exactly one lies between the other two. One may try to determine which of these axioms remain valid in Lobachevskian geometry. If they all held, then every theorem of Euclidean geometry would hold in Lobachevskian geometry, because these theorems are logical consequences of the axioms. In fact, Lobachevskian geometry satisfies all the axioms of Euclidean geometry with one exception. The \emph{parallel postulate} says that through a point \(\dot{e}\) lying outside a line \(\ell\), at most one line can be drawn that does not intersect \(\ell\). Figure \ref{book:figure:26} shows that the parallel postulate fails in Lobachevskian geometry. Consequently, theorems whose usual proofs rely on it may fail in Lobachevskian geometry. The existence and consistency of Lobachevskian geometry prove that the parallel postulate cannot be derived from the other axioms of Euclidean geometry.
+
+Here is a theorem of Lobachevskian geometry with essentially non-Euclidean content.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:5:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The sum of the angles of a triangle in the Lobachevsky plane is less than \(\pi\).}
+
+\OriginalAnchor{336}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.}\par\nopagebreak
+\BookHangingLabel{0}{a)}First consider a right triangle. We work in the affine chart \((\mathbb{E}_0,\Phi_0)\) and, for simplicity, use the same uppercase Latin letters for corresponding points in \(\widetilde{\Lambda}\) and \(\Lambda\) until the end of the section, and Greek letters for \(\widetilde{\Lambda}\)-motions. Use a \(\widetilde{\Lambda}\)-motion to bring the vertex at the right angle to \(O\). We obtain the triangle \(AOB\). We will show that each of its angles \(\widehat{BAO}\) and \(\widehat{OBA}\) as measured in Lobachevskian geometry (written \(\widehat{BAO}|_{\Lambda}\)) is smaller than the corresponding angle measured in the affine chart (written \(\widehat{BAO}|_E\)).
+
+\setcounter{equation}{8}\begin{equation}\label{book:equation:7:5:9:2}
+\widehat{BAO}|_{\Lambda}<\widehat{BAO}|_E,\qquad \widehat{OBA}|_{\Lambda}<\widehat{OBA}|_E.
+\end{equation}
+We know, of course, that \(\widehat{AOB}|_{\Lambda}=\widehat{AOB}|_E=\pi/2\). Since the angles of a triangle in Euclidean geometry sum to \(\pi\), the desired result follows from \eqref{book:equation:7:5:9:2}.
+
+Both inequalities in \eqref{book:equation:7:5:9:2} have the same proof, so we prove the first one.
+
+Take a motion carrying \(A\) to \(O\) and compose it with another motion, a rotation about \(O\), so that the side \(\varphi(A)\varphi(O)\) (where \(\varphi\) denotes the resulting motion) lies on the same line as \(AO\) and extends in the opposite direction from their common endpoint.
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{27}
+\end{minipage}\end{figure}
+
+
+The rest of the argument uses Fig. \ref{book:figure:27} and statements 1)–6) from the beginning of this subsection.
+
+By definition,
+
+\begin{equation*}
+\widehat{BAO}|_{\Lambda}=\widehat{\varphi(B)O\varphi(O)}|_E,
+\end{equation*}
+and it suffices to prove that \(\widehat{\varphi(B)O\varphi(O)}<\widehat{BAO}\) in the Euclidean affine chart. By statement 4), this inequality in turn follows from the Euclidean relations
+
+\begin{equation}\label{book:equation:7:5:10:1}
+O\varphi(O)=AO,
+\end{equation}
+\begin{equation}\label{book:equation:7:5:11:1}
+\varphi(O)\varphi(B)<OB.
+\end{equation}
+The segments \(AO\) and \(O\varphi(O)=\varphi(A)\varphi(O)\) have equal length in Lobachevskian geometry because the second is the image of the first under the \(\widetilde{\Lambda}\)-motion \(\varphi\). Therefore a rotation through \(\pi\) about \(O\) must carry \(A\) to \(\varphi(O)\). This rotation is also a Euclidean motion, giving (10).
+
+To prove \eqref{book:equation:7:5:11:1}, we use the following property of
+\OriginalAnchor{337}
+Lobachevsky distance
+
+\begin{equation*}
+\rho(O,B)=\rho\bigl(\varphi(O),\varphi(B)\bigr).
+\end{equation*}
+As in Fig. \ref{book:figure:27}, write the Euclidean lengths as \(OB=x\), \(\varphi(O)\varphi(B)=y\), and \(\varphi(O)C_2=r\). Note also that \(OD_i=1\) for \(i=1,2\). By the definition of Lobachevsky distance,\footnote{Translator’s note. The chord \(C_1C_2\) is perpendicular to the diameter through \(O\) and \(\varphi(O)\) in the Euclidean chart. Reflection in this diameter fixes \(\varphi(O)\) and preserves the hyperbolic perpendicular through it, so the same chord is Euclidean perpendicular to the diameter and its two halves have length \(r\). Later on this page the original printed \(1-y\) instead of \(1-x\) in \((1+x)/(1-x)\).}
+
+\begin{equation*}
+\begin{aligned}
+\rho(O,B)&=\log[O,B,D_2,D_1]={}\\
+&=\log\Bigl(\frac{OD_2}{D_2B}:\frac{OD_1}{D_1B}\Bigr)
+=\log\Bigl(\frac{1}{1-x}\cdot\frac{1+x}{1}\Bigr)
+=\log\Bigl(\frac{1+x}{1-x}\Bigr),
+\end{aligned}
+\end{equation*}
+\begin{equation*}
+\begin{aligned}
+\rho\bigl(\varphi(O),\varphi(B)\bigr)&=\log[\varphi(O),\varphi(B),C_2,C_1]={}\\
+&=\log\Bigl(\frac{\varphi(O)C_2}{C_2\varphi(B)}:\frac{\varphi(O)C_1}{C_1\varphi(B)}\Bigr)
+=\log\Bigl(\frac{r}{r-y}\cdot\frac{r+y}{r}\Bigr)\\
+&=\log\Bigl(\frac{r+y}{r-y}\Bigr).
+\end{aligned}
+\end{equation*}
+It follows that
+
+\begin{equation*}
+\frac{r+y}{r-y}=\frac{1+x}{1-x}\Longrightarrow
+\frac{1+y/r}{1-y/r}=\frac{1+x}{1-x}\Longrightarrow y=rx,
+\end{equation*}
+and since \(r<1\), we have \(y<x\).
+
+\BookHangingLabel{0}{b)}For the general case, use statement 3), which implies that a triangle cannot have two obtuse angles. If in \(\triangle ABC\) (Fig. \ref{book:figure:28}) the angles at \(A\) and \(B\) were obtuse, the exterior angle at \(A\) would be acute and therefore smaller than the interior angle at \(B\), contrary to statement 3).
+
+Now suppose the angles of \(\triangle ABC\) at \(A\) and \(B\) are acute (if one is a right angle, the theorem follows from a)). Using statement 6), drop the perpendicular \(CD\) from \(C\) to the line through \(A\) and \(B\) (Fig. \ref{book:figure:29}). Its foot \(D\) differs from both endpoints because both base angles are acute. If \(A\) lay between \(D\) and \(B\), the exterior angle of \(\triangle CAD\) at \(A\) would be acute while the interior angle at \(D\) would be a right angle, contradicting statement 3). The same argument excludes \(B\) lying between \(A\) and \(D\). Thus \(D\) lies between \(A\) and \(B\).
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{28}
+\end{minipage}\end{figure}
+
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{29}
+\end{minipage}\end{figure}
+
+
+Thus \(D\) lies between \(A\) and \(B\), and triangle \(ABC\) splits into two right triangles, \(ADC\) and \(BDC\), for each of which the theorem has been proved. We have
+
+\begin{equation*}
+\alpha+\beta+\lambda<\pi,\qquad \gamma+\delta+\mu<\pi,
+\end{equation*}
+whence
+
+\begin{equation*}
+\alpha+(\beta+\gamma)+\delta+\lambda+\mu<2\pi,
+\end{equation*}
+\OriginalAnchor{338}
+and since \(\lambda=\mu=\pi/2\), we obtain
+
+\begin{equation*}
+\alpha+(\beta+\gamma)+\delta<\pi,
+\end{equation*}
+which is the assertion of the theorem. \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:7:5:remark:unnumbered:p338}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} One can prove that the Lobachevsky plane contains triangles with arbitrarily small angle sums. In Euclidean geometry, the angles of an \(n\)-gon sum to \(\pi(n-2)\). Since any polygon \(M\) with angles \(\alpha_1,\alpha_2,\ldots,\allowbreak \alpha_n\) can be split into triangles, Theorem \ref{book:statement:7:5:theorem:4} gives the following inequality in Lobachevskian geometry
+
+\begin{equation}\label{book:equation:7:5:12:1}
+\sum_{i=1}^n\alpha_i<\pi(n-2).
+\end{equation}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:5:theorem:5}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let}
+
+\begin{equation*}
+v(M):=\pi(n-2)-\sum_{i=1}^n\alpha_i.
+\end{equation*}
+\emph{If}
+
+\begin{equation*}
+M=M_1\cup M_2\cup\ldots\cup M_k,
+\end{equation*}
+\emph{where the polygons \(M_1,M_2,\ldots,\allowbreak M_k\) have pairwise disjoint interiors, then}
+
+\begin{equation*}
+v(M)=\sum_{i=1}^k v(M_i).
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Inserting a vertex in the interior of a side changes the angle sum by \(\pi\) and the number of sides by one, so it leaves \(v\) unchanged. Subdivide all the edges of the pieces at common boundary vertices and triangulate each piece in the affine chart. These triangulations together give a triangulation of \(M\).\footnote{Translator’s note. The original said that pieces meet only along full common sides, omitting isolated common vertices. It also assumed without proof that one piece could be removed leaving a simple polygon. A common triangulation proves additivity for the stated subdivision directly.}
+
+For any one of the simple polygons under consideration, let \(I\) be the number of interior vertices, \(B\) the number of boundary vertices, and \(T\) the number of triangles in the chosen triangulation. Euler's formula and counting the three edges incident to each triangle give \(T=2I+B-2\). The triangle angles sum to \(2\pi I\) plus the boundary angle sum, including \(\pi\) for each inserted boundary vertex. Thus the sum of the triangular defects equals \((B-2)\pi\) minus the boundary angle sum, which is \(v\) of the polygon. Applying this count to \(M\) and to each \(M_i\) gives the asserted additivity. \BookProofEnd{}
+
+The function \(v\) has properties similar to those of area in the Euclidean plane. In the Lobachevsky plane, one can define \(v(M)\) to be the area of the polygon \(M\).
+
+\OriginalAnchor{339}
+Here is a distinctive criterion for the congruence of triangles.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:5:theorem:6}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{If all angles of triangle \(ABC\) in the Lobachevsky plane equal the corresponding angles of triangle \(A'B'C'\), then the triangles are congruent.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} A motion of the Lobachevsky plane can bring the vertex \(A'\) of triangle \(A'B'C'\) to \(A\), place the side \(A'B'\) along \(AB\), and place the side \(A'C'\) along \(AC\) (Fig. \ref{book:figure:30}). The sides \(BC\) and \(B'C'\) cannot then cross in their interiors, because that would contradict statement 3).
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{30}
+\end{minipage}\end{figure}
+
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{31}
+\end{minipage}\end{figure}
+
+
+One triangle therefore lies entirely inside the other (Fig. \ref{book:figure:31}). If the triangles coincide, the proof is complete. Otherwise let \(M\) be the remaining polygon. It is a quadrilateral when neither of the corresponding endpoints coincides, and a triangle if one pair coincides. Since \(\triangle ABC\) and \(\triangle A'B'C'\) have the same angle sum, Theorem \ref{book:statement:7:5:theorem:5} gives \(v(M)=0\), contrary to \eqref{book:equation:7:5:12:1}. The only remaining possibility is that triangles \(ABC\) and \(A'B'C'\) coincide. \BookProofEnd{}\footnote{Translator’s note. The original called the remaining region a quadrilateral, omitting the case where the two bases share an endpoint.}
+
+\textbf{Sources}
+
+A. Notes from I. R. Shafarevich’s lectures in the 1960s.
+
+B. \emph{E. B. Vinberg}. Linear Algebra and Geometry. Moscow State University, Moscow, 1966.
+
+C. \emph{V. V. Nikulin and I. R. Shafarevich}. Geometries and Groups. Nauka, Moscow, 1983.
+
+Part IV of book C gives a thorough introduction to another model of the Lobachevsky plane and to a general viewpoint on geometry.
+
+\section[\BookHeading{Open Problems}{Open Problems}]{Open Problems}
+\BookSectionLabel{book:section:7:6}
+\refstepcounter{subsection}\label{book:subsection:7:6:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Strassen’s problem.}{1. Strassen’s problem.}}
+\textbf{\thesubsection. Strassen’s problem.} As with the Gaussian quantity \(\Gamma_n\) (see Remark 2 in [ВА I, Chapter 1, § 3]), it is of considerable interest to estimate how many operations are needed to multiply two square matrices of large order \(n\). Multiplication of two numbers is more costly than addition, so the number of multiplications chiefly determines an a priori estimate of the computing time required.
+
+The entry-by-entry method for multiplying two \(n\times n\) matrices uses \(n^3\) multiplications of matrix entries and \(n^2(n-1)\) additions. Start with \(n=2\).\footnote{Translator’s note. The original printed \(aA+bB\) for the upper-left block in place of \(aA+bC\). The operation counts here concern the entry-by-entry method.}
+
+\begin{equation*}
+\begin{Vmatrix}a&b\\c&d\end{Vmatrix}
+\cdot\begin{Vmatrix}A&B\\C&D\end{Vmatrix}
+=\begin{Vmatrix}aA+bC&aB+bD\\cA+dC&cB+dD\end{Vmatrix}.
+\end{equation*}
+\OriginalAnchor{340}
+From the identities
+
+\begin{equation*}
+\begin{gathered}
+aA+bC=(a-d)(A-D)+(b-d)(C+D)+d(A+C)+(a-b)D,\\
+aB+bD=-(a-b)D+a(B+D),\\
+cA+dC=(c-d)A+d(A+C),\\
+cB+dD=(a-d)(A-D)-(a-c)(A+B)+a(B+D)-(c-d)A
+\end{gathered}
+\end{equation*}
+we see that two \(2\times2\) matrices with arbitrary entries (which themselves may be matrices) can be multiplied using \(7\) multiplications instead of \(8\), at the cost of \(18\) additions instead of \(4\). Apply the method to matrices of order \(n=2^k\) partitioned into four \(2^{k-1}\times 2^{k-1}\) blocks. A simple induction on \(k\) shows that they can be multiplied using \(7^k\) multiplications and \(6(7^k-4^k)\) additions. Now let \(n\) be an arbitrarily large natural number. Padding matrices of order \(n\) with zeros up to the smallest power-of-two order \(2^k\) large enough to hold them shows that \(O(n^{\log_2 7})\) operations suffice to multiply them, with \(\log_2 7\approx 2.81\) (V. Strassen, 1969).
+
+Coppersmith and Winograd later proved (1982) that \(O(n^{2.50})\) operations suffice. The following conjecture remains open.
+
+\BookStatementStart\BookStatementLabel{book:statement:7:6:conjecture:unnumbered:p340}{Conjecture}\textbf{\BookStatementHead{neutral}{Conjecture}.} \emph{There is an algorithm that guarantees multiplication of two \(n\times n\) matrices for large natural numbers \(n\) in \(O(n^{2+\varepsilon})\) operations, where \(\varepsilon\) is an arbitrarily small positive real number.}
+
+\begin{quote}
+\textbf{Translator's note (December 1, 2026).} In August 2026, Dupont et al. lowered the upper bound on the square matrix multiplication exponent to below \(2.371177\). In October, OpenAI obtained the upper bound \(9/4\) over the complex numbers. Amanov, van den Berg, and Zuiddam gave a proof valid over every field. OpenAI's November 24 preprint gives a matching lower bound, obtaining the exact exponent \(\omega=9/4\) in the formal arithmetic model and thereby giving a negative answer to the conjecture \(\omega=2\) stated here. Toledo checked the Lean proof of the exact exponent in an independent environment with multiple proof kernels. See Dupont et al. (arXiv 2608.16884), Amanov et al. (arXiv 2610.30054), OpenAI’s \emph{The matrix multiplication exponent is nine fourths} (November 24, 2026), and Toledo’s \emph{The claim that matrix multiplication has exponent 9/4, checked in the open} (2026).
+
+A preprint by Zhi-Wei Sun claims \(\omega=2\) via a tensor border-rank construction that conflicts with the lower bound. Toledo's report records that further data are needed to reproduce the construction. See Sun (arXiv 2610.13971).
+
+\end{quote}
+\refstepcounter{subsection}\label{book:subsection:7:6:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Orthogonal decompositions.}{2. Orthogonal decompositions.}}
+\textbf{\thesubsection. Orthogonal decompositions.} Let \(\mathcal{L}\) be the complex vector space of all matrices of order \(n\) with zero trace.
+
+\begin{equation*}
+\mathcal{L}=\langle A\in M_n(\mathbb{C})\mid\operatorname{tr}A=0\rangle.
+\end{equation*}
+Under the commutator operation
+
+\begin{equation*}
+[A,B]=AB-BA
+\end{equation*}
+the space \(\mathcal{L}\) is the Lie algebra \(\mathfrak{sl}(n,\mathbb{C})\), or, as it is usually called, a Lie algebra of type \(A_{n-1}\). On \(\mathcal{L}\) we have the nondegenerate symmetric complex-bilinear pairing\footnote{Translator’s note. The original called this an inner product. It is complex-bilinear and symmetric. For example, \(\operatorname{tr}(E_{12}^2)=0\) although \(E_{12}\ne0\).}
+
+\begin{equation*}
+(A\mid B)=\operatorname{tr}AB,
+\end{equation*}
+which has the associativity property given in \eqref{book:equation:6:2:7:1} of Chapter \ref{book:chapter:6}, § \ref{book:section:6:2}.
+
+\begin{equation*}
+\bigl([A,B]\mid C\bigr)=\bigl(A\mid[B,C]\bigr).
+\end{equation*}
+One readily verifies that the restriction \((A\mid B)|_{\mathcal{H}_0}\) of the pairing to the subspace
+
+\begin{equation*}
+\mathcal{H}_0=\Bigl\langle\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\Bigm|\sum\lambda_i=0\Bigr\rangle
+\end{equation*}
+of all diagonal matrices in \(\mathcal{L}\) is nondegenerate. The same holds for any conjugate subalgebra
+
+\begin{equation*}
+\mathcal{H}=X^{-1}\mathcal{H}_0X,\qquad \det X\ne 0
+\end{equation*}
+\OriginalAnchor{341}
+(in Lie algebra theory, \(\mathcal{H}\) is called a Cartan subalgebra). It can be shown that \(\mathcal{L}\), viewed as a vector space, decomposes into a direct sum of Cartan subalgebras:
+
+\begin{equation}\label{book:equation:7:6:1:1}
+\mathcal{L}=\mathcal{H}_0\oplus\mathcal{H}_1\oplus\ldots\oplus\mathcal{H}_n,
+\end{equation}
+where
+
+\begin{equation*}
+\mathcal{H}_i=X_i^{-1}\mathcal{H}_0X_i,\quad X_i
+\end{equation*}
+are suitably chosen nonsingular matrices. This raises the following question.
+
+\textbf{Question.} \emph{Can the conjugating matrices \(X_i\) be chosen so that the subspaces \(\mathcal{H}_i\) in decomposition \eqref{book:equation:7:6:1:1} are pairwise orthogonal?}
+
+If so, the Lie algebra \(\mathcal{L}\) is said to have an \emph{orthogonal decomposition} (OD for short). The existence of an OD is of interest for applications to the theory of finite groups, integral lattices, and other areas (see the monograph by \emph{Kostrikin, A. I., and Pham Huu Tiep}, Orthogonal Decompositions and Integral Lattices, Berlin and New York, Walter de Gruyter, 1994).
+
+\BookStatementStart\BookStatementLabel{book:statement:7:6:conjecture:unnumbered:p341}{Conjecture}\textbf{\BookStatementHead{neutral}{Conjecture}.} \emph{The Lie algebra \(\mathcal{L}=\mathfrak{sl}(n,\mathbb{C})\) has an OD if and only if \(n=p^k\) is a power of some prime \(p\).}
+
+One direction of the conjecture has been proved. An OD has been constructed for every \(n=p^k\). It remains to prove that an OD cannot be constructed when \(n\neq p^k\). Clearly, \(n=6\) is the least integer for which the conjecture still has to be proved or refuted. So are there seven pairwise orthogonal five-dimensional subspaces \(\mathcal{H}_i\) in \(\mathfrak{sl}(6,\mathbb{C})\) that satisfy \eqref{book:equation:7:6:1:1}? This seemingly concrete question has so far resisted an answer.
+
+\begin{quote}
+\textbf{Translator's note (December 1, 2026).} Computer-assisted proofs in 2026 showed that \(\mathbb{C}^6\) admits at most three pairwise mutually unbiased orthonormal bases, and three are attainable. For two such bases, the squared modulus of the inner product of any vector from one basis with any vector from the other is \(1/6\). Jaswal independently implemented a certified computation. Cárdenes Wuttig and Tindall also classified the triples using topology and certified interval arithmetic. For the question above, at most three pairwise orthogonal Cartan subalgebras can be chosen if all are closed under the same conjugate transpose. The question in the book allows arbitrary invertible conjugating matrices. In that setting, both the case \(n=6\) and the necessity of the prime-power condition remain open. See Boykin et al. (arXiv quant-ph/0506089), Jaswal (DOI 10.5281/zenodo.23255857), and Cárdenes Wuttig and Tindall (arXiv 2611.06917).
+
+\end{quote}
+\refstepcounter{subsection}\label{book:subsection:7:6:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Finite projective planes.}{3. Finite projective planes.}}
+\textbf{\thesubsection. Finite projective planes.} Continuing the discussion in Chapter \ref{book:chapter:5}, § \ref{book:section:5:3}, we call a set of points together with designated subsets called lines a \emph{projective plane} \(\Pi\) if the following axioms hold.
+
+P1. \emph{Any two distinct points lie on exactly one line.}
+
+P2. \emph{Any two distinct lines have exactly one point in common.}
+
+P3. \emph{There are four points, no three of which are collinear.}
+
+The following theorem holds.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:6:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \(n\geqslant 2\) be an integer. In a projective plane \(\Pi\), the following properties are equivalent:}
+
+\BookHangingLabel{0}{1)}\emph{some line consists of exactly \(n+1\) points;}
+
+\BookHangingLabel{0}{2)}\emph{some point lies on exactly \(n+1\) distinct lines;}
+
+\BookHangingLabel{0}{3)}\emph{every line consists of exactly \(n+1\) points;}
+
+\OriginalAnchor{342}
+\BookHangingLabel{0}{4)}\emph{every point lies on exactly \(n+1\) distinct lines;}
+
+\BookHangingLabel{0}{5)}\emph{\(\Pi\) contains exactly \(n^2+n+1\) points;}
+
+\BookHangingLabel{0}{6)}\emph{\(\Pi\) contains exactly \(n^2+n+1\) lines;}
+
+A proof can be found, for example, in \emph{M. Hall}, The Theory of Groups (Russian edition, Moscow, Foreign Literature Publishing House, 1962).
+
+\BookStatementStart\BookStatementLabel{book:statement:7:6:definition:unnumbered}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} If \(|\Pi|=n^2+n+1\), we speak of a \emph{projective plane of order \(n\)}.
+
+[ВА III] will show that for any prime \(p\) and any positive integer \(k\), there exists a field \(\mathbb{F}_q=GF(q)\) with \(q=p^k\) elements (we already know this for \(k=1\)). If \(V\) is a three-dimensional vector space over \(\mathbb{F}_q\), then \(\mathbb{F}_q\mathbb{P}^2=\mathbb{P}(V)\) is a Desarguesian projective plane (see [2]) of order \(q\). Non-Desarguesian projective planes also exist for some prime powers \(q=p^k\) with \(k>1\). Most remarkably, no projective plane of order \(n\neq p^k\) has yet been constructed.\footnote{Translator’s note. The original phrasing would allow a universal reading. For instance, every projective plane of order four is Desarguesian.}
+
+\BookStatementStart\BookStatementLabel{book:statement:7:6:conjecture:unnumbered:p342}{Conjecture}\textbf{\BookStatementHead{neutral}{Conjecture}.} \emph{The order of every finite projective plane is a power of some prime \(p\).}
+
+The wording of this conjecture resembles that of the conjecture in subsection \ref{book:subsection:7:6:2}, and there is indeed a hidden analogy. The problem of projective planes goes back farther, and results have been rather modest.
+
+Here is an interesting arithmetic result of Bruck and Ryser. \emph{If \(\Pi\) is a projective plane of order \(n\) and \(n\equiv 1,2\pmod{4}\), then \(n=a^2+b^2\), a sum of the squares of two integers.}
+
+For example, \(n=6\) cannot be written as a sum of two squares, so it cannot be the order of a projective plane. For many years it remained an open question whether a projective plane of order \(10=3^2+1^2\) could be constructed. Only a brute-force computation on a Cray computer, taking 700 hours of processor time, established that no such plane exists. It is clearly impractical to pursue this approach further. For \(n>10\) the conjecture remains unproved.
+
+\begin{quote}
+\textbf{Translator's note (December 1, 2026).} The prime-power conjecture for finite projective planes remains open, and \(12\) is still the smallest order for which existence is undecided. In 2021, Bright et al. gave independently checkable Boolean unsatisfiability certificates for the nonexistence of a plane of order \(10\). In 2023, Akiyama, Suetake, and Tanaka ruled out a collineation group of order \(4\) for a plane of order \(12\). Together with earlier results, this restricts the full collineation group to order \(1\), \(2\), or \(3\). In November 2026, Tomar used certified computations to impose further restrictions on subplanes of order \(3\) and maximal arcs in a hypothetical plane of order \(12\). See Bright et al. (arXiv 2012.04715), Akiyama et al. (DOI 10.1002/jcd.21869), and Tomar (Hexagon 2611.00389v1).
+
+\end{quote}
+\refstepcounter{subsection}\label{book:subsection:7:6:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Bases of spaces and Latin squares.}{4. Bases of spaces and Latin squares.}}
+\textbf{\thesubsection. Bases of spaces and Latin squares.} The following conjecture can be formulated using just the material of Chapter \ref{book:chapter:1}.
+
+\BookStatementStart\BookNumberedStatement{conjecture}{book:statement:7:6:conjecture:1}\textbf{\BookStatementHead{neutral}{Conjecture \BookStatementValue}} (Rota, 1989). \emph{Let \(V\) be an \(n\)-dimensional vector space over any infinite field. Suppose \(B_1,B_2,\ldots B_n\) are \(n\) bases of \(V\).}
+
+\emph{Each basis \(B_i\) can be ordered, say as \(B_i=(\mathbf{b}_{i1},\mathbf{b}_{i2},\ldots,\allowbreak \mathbf{b}_{in})\), so that the lists \(C_j=(\mathbf{b}_{1j},\mathbf{b}_{2j},\ldots,\allowbreak \mathbf{b}_{nj})\), \(1\leqslant j\leqslant n\), are also bases of \(V\).}
+
+In other words, with a suitable ordering, each row and each column of the matrix \(B=(\mathbf{b}_{ij})\) consists of a basis. Already \(n=3\) gives a short exercise. For arbitrary \(n\), the conjecture, which is related to invariant theory,
+\OriginalAnchor{343}
+remains unproved. It has been established, however, that for any even \(n\) over a field of characteristic zero, Conjecture \ref{book:statement:7:6:conjecture:1} follows from Conjecture \ref{book:statement:7:6:conjecture:2} below, which concerns another long-studied combinatorial object.\footnote{Translator’s note. The original omitted the field-characteristic condition on this deduction. In positive characteristic the same argument requires the signed count of the Latin squares to remain nonzero in the field.}
+
+An \(n\times n\) square table (or matrix) \(L\) filled with \(n\) symbols, say the integers \(0,1,\ldots,\allowbreak n-1\), is called a \emph{Latin square} if the symbols in each row and in each column are distinct. The \emph{sign} of a row or column of the Latin square \(L\) is the sign of the permutation of \(\{0,1,\ldots,\allowbreak n-1\}\) determined by that row or column. The product of all \(2n\) row and column signs is called the \emph{sign} \(\varepsilon(L)\) of the square \(L\). By definition, \(L\) is \emph{even} if \(\varepsilon(L)=+1\) and \emph{odd} if \(\varepsilon(L)=-1\). For odd \(n>1\), the numbers of even and odd Latin squares of order \(n\) are equal, but they already differ for \(n=2,4,6\).
+
+\BookStatementStart\BookNumberedStatement{conjecture}{book:statement:7:6:conjecture:2}\textbf{\BookStatementHead{neutral}{Conjecture \BookStatementValue}} (Alon–Tarsi, 1986). \emph{Let \(n\) be an even positive integer. Then \(\sum\varepsilon(L)\neq 0\), where the sum runs over all Latin squares \(L\) of order \(n\).}
+
+It was recently proved [\emph{Drisko, A. A.}, Advances in Mathematics, vol. 128, 1997, pp. 20–35] that if \(n=p+1\), where \(p\) is an odd prime, then Conjecture \ref{book:statement:7:6:conjecture:2} holds. Consequently, Conjecture \ref{book:statement:7:6:conjecture:1} holds over fields of characteristic zero for every \(n=p+1\). Can this result be extended to \(n=p^k+1\)?
+
+\begin{quote}
+\textbf{Translator's note (December 1, 2026).} Rota's basis conjecture remains open in general. In 2025, Montgomery and Sauermann showed that any given \(n\) bases contain at least \((1-o(1))n\) disjoint transversal bases and can be covered by at most \((1+o(1))n\) transversal bases. A transversal basis takes one vector from each original basis. In 2026, Arndt et al. gave a randomized polynomial-time algorithm for finding an asymptotically optimal partition into independent partial transversals in arbitrary matroids. See Montgomery and Sauermann (arXiv 2508.05601) and Arndt et al. (arXiv 2604.03735v2).
+
+Beyond Drisko's case \(n=p+1\) of the Alon--Tarsi conjecture, Glynn proved the case \(n=p-1\). A November 29, 2026 preprint by Juenemann establishes the cases \(26\), \(94\), and \(118\), completing the range of even orders up to \(118\) when combined with the known results. The author reports a Lean 4 kernel-checked proof for order \(26\) and exact computer algebra for the other two orders. The case \(26=5^2+1\) gives a new instance of the extension asked for above. The full family \(p^k+1\) and the conjecture for all even orders remain open. By the results of Huang and Rota and of Onn, this also gives Rota's basis conjecture in every even dimension up to \(118\) over fields of characteristic zero. In positive characteristic, the same argument requires the signed count of Latin squares to remain nonzero in the field. See Glynn (DOI 10.1137/090773751), Juenemann (Hexagon 2611.01286v1), and Onn (DOI 10.1080/00029890.1997.11990616).
+
+\end{quote}

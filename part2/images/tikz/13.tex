@@ -1,0 +1,23 @@
+% Ellipsoid and its plane section.
+\begin{tikzpicture}[book diagram]
+  \draw[book surface] (-1.50,-.46)--(.98,-.46)--(1.53,.45)--(-.95,.45)--cycle;
+  \begin{scope}
+    \clip (-1.35,-1.15) rectangle (1.35,-.46);
+    \draw[fill=white] (0,0) ellipse[x radius=1,y radius=1.03];
+    \foreach \r in {.28,.57,.82} \draw[thin] (0,0) ellipse[x radius=\r,y radius=1.03];
+    \draw[thin] (-.95,-.29) arc[start angle=180,end angle=360,x radius=.95,y radius=.42];
+  \end{scope}
+  \draw (-1.50,-.46)--(.98,-.46);
+  \path[fill=white] (-1,0) arc[start angle=180,end angle=0,x radius=1,y radius=1.03]
+    arc[start angle=0,end angle=-180,x radius=1,y radius=.215]--cycle;
+  \begin{scope}
+    \clip (-1,0) arc[start angle=180,end angle=0,x radius=1,y radius=1.03]
+      arc[start angle=0,end angle=-180,x radius=1,y radius=.215]--cycle;
+    \foreach \r in {.28,.57,.82}
+      \draw[thin] (-\r,0) arc[start angle=180,end angle=0,x radius=\r,y radius=1.03];
+    \foreach \h/\r/\d in {.22/.977/.195,.48/.885/.157,.72/.714/.117,.9/.488/.077}
+      \draw[thin] (-\r,\h) arc[start angle=180,end angle=360,x radius=\r,y radius=\d];
+  \end{scope}
+  \draw (-1,0) arc[start angle=180,end angle=0,x radius=1,y radius=1.03]
+    arc[start angle=0,end angle=-180,x radius=1,y radius=.215];
+\end{tikzpicture}

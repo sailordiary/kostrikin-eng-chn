@@ -1,0 +1,17 @@
+\begin{tikzpicture}[book diagram]
+  \draw[book surface] (-3.03,-1.08)--(2.78,-1.08)--(3.18,.27)--(-2.37,.27)--cycle;
+  \draw[fill=white] (-2.25,1.54) arc[start angle=180,end angle=360,x radius=2.25,y radius=2.12]--cycle;
+  \draw[fill=white] (0,1.54) ellipse[x radius=2.25,y radius=.55];
+  \draw[book hidden] (-1.77,.27)--(1.77,.27);
+  \coordinate (o) at (0,1.54);
+  \coordinate (t) at (-1.19,.0525);
+  \coordinate (u) at (-1.76,-.66);
+  \draw (t)--(1.26,3.115);
+  \draw[book hidden] (t)--(-2.096,-1.08);
+  \draw (-2.096,-1.08)--(-2.46,-1.535);
+  \fill (o) circle[radius=1.15pt] node[right] {$\dot o$};
+  \fill (t) circle[radius=1.15pt] node[right] {$t$};
+  \fill (u) circle[radius=1.15pt] node[below right] {$t^{*}$};
+  \node at (1.58,2.17) {$L_0$};
+  \node at (2.42,-.77) {$\Pi$};
+\end{tikzpicture}

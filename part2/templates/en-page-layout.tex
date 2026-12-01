@@ -1,0 +1,121 @@
+% Copyright 2026 Yuan-Hang Zhang. All rights reserved.
+% Use the finished Universitext sheet and retain the SNmono text block.
+\usepackage[paperwidth=155mm,paperheight=235mm,textwidth=345pt,textheight=550pt,centering]{geometry}
+
+\definecolor{BookEnglishStatementTint}{HTML}{EEF1F4}
+\definecolor{BookEnglishStatementInk}{HTML}{273441}
+\newcommand{\BookStatementHead}[2]{{\csuse{BookEnglishStatementStyle@#1}{#2}}}
+\csdef{BookEnglishStatementStyle@result}#1{%
+  \setlength{\fboxsep}{.8pt}%
+  \colorbox{BookEnglishStatementTint}{\color{BookEnglishStatementInk}\kern.15em\vphantom{Ag}#1\kern.15em}}
+\csdef{BookEnglishStatementStyle@definition}#1{#1}
+\csdef{BookEnglishStatementStyle@neutral}#1{#1}
+\csdef{BookEnglishStatementStyle@proof}#1{{\normalfont\itshape #1}}
+% Leave one fixed column for exercise numbers and align the first subpart with later ones.
+\newcommand{\BookExerciseIndent}[1]{%
+  \ifstrempty{#1}{\hangindent=1.88em\relax}{%
+    \BookMeasureLabel{#1}\hangindent=\dimexpr2em+\BookLabelWidth+.38em\relax}%
+}
+\newcommand{\BookExerciseStart}[3]{%
+  \par\noindent\BookStatementLabel{#3}{#1}%
+  \setlength{\BookLabelWidth}{1.5em}\BookLabelBox{0}{\textbf{#1.}}%
+  \BookExerciseIndent{#2}%
+  \ifstrempty{#2}{}{\hspace{.12em}\BookLabelBox{0}{#2}}%
+  \hangafter=1\relax\ignorespaces
+}
+\newcommand{\BookExerciseContinue}[1]{%
+  \par\noindent\BookExerciseIndent{#1}\hangafter=0\relax\ignorespaces}
+
+\definecolor{AlgebraCoverYellow}{HTML}{FFED94}
+\definecolor{AlgebraCoverPanel}{HTML}{F7D46A}
+\definecolor{AlgebraCoverSpine}{HTML}{DFA426}
+\definecolor{AlgebraCoverGrid}{HTML}{B7832D}
+\definecolor{AlgebraCoverRed}{HTML}{7D2526}
+\definecolor{AlgebraCoverInk}{HTML}{35251B}
+
+\newfontfamily\BookEnglishCoverFont{Nimbus Sans Narrow}
+\newfontfamily\BookChineseTitleFont{Noto Serif CJK SC}
+\DeclareRobustCommand{\BookChineseTitle}[1]{{\BookChineseTitleFont #1}}
+
+\newcommand{\BookEnglishCoverBackground}{%
+  \AddToHookNext{shipout/background}{%
+    \put(0,-\paperheight){\color{AlgebraCoverYellow}\rule{\paperwidth}{\paperheight}}%
+    \put(0,-\paperheight){\color{AlgebraCoverSpine}\rule{.042\paperwidth}{\paperheight}}%
+    \put(.72\paperwidth,-.38\paperheight){%
+      \color{AlgebraCoverPanel}\rule{.28\paperwidth}{.38\paperheight}}%
+  }%
+}
+\newenvironment{BookEnglishCover}{%
+  \thispagestyle{empty}\BookEnglishCoverBackground\noindent\hbox to 0pt\bgroup
+  \hspace*{\dimexpr15mm-(\paperwidth-\textwidth)/2\relax}%
+  \begin{minipage}[t][.97\textheight][t]{\dimexpr\paperwidth-30mm\relax}%
+  \setlength{\parindent}{0pt}\raggedright\BookEnglishCoverFont\color{AlgebraCoverInk}%
+}{\end{minipage}\hss\egroup\par\clearpage}
+
+\newcommand{\BookEnglishCoverDiagram}{%
+  \setlength{\unitlength}{1pt}%
+  \begin{picture}(132,100)
+    {\color{AlgebraCoverGrid}%
+     \multiput(12,10)(0,16){5}{\line(1,0){96}}%
+     \multiput(12,10)(16,0){7}{\line(0,1){64}}%
+     \put(12,10){\line(1,0){107}}\put(12,10){\line(0,1){78}}}%
+    {\color{AlgebraCoverRed}%
+     \put(12,10){\vector(4,1){84}}%
+     \put(12,10){\vector(1,3){19}}%
+     \put(100,31){\makebox(0,0)[l]{\small \(x\)}}%
+     \put(34,66){\makebox(0,0)[l]{\small \(Ax\)}}}%
+  \end{picture}%
+}
+\newcommand{\BookEnglishCoverText}[7]{%
+  \vspace*{1em}%
+  \begin{minipage}[t]{.63\linewidth}%
+    \vspace{0pt}%
+    {\bfseries\small\color{AlgebraCoverRed}#2\par}%
+    \vspace{1em}{\Large #4\par}%
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.34\linewidth}%
+    \vspace{0pt}\raggedleft\resizebox{\linewidth}{!}{\BookEnglishCoverDiagram}%
+  \end{minipage}\par
+  \vspace{1.1em}%
+  {\color{AlgebraCoverSpine}\rule{3em}{2pt}\par}%
+  \vspace{.9em}%
+  \begin{minipage}{.75\linewidth}%
+    \raggedright\bfseries\color{AlgebraCoverRed}%
+    \fontsize{38}{41}\selectfont #1\par
+  \end{minipage}\par
+  \vspace{.6em}%
+  {\fontsize{28}{32}\selectfont #3\par}%
+  \vspace{1.5em}%
+  {\bfseries Translated by \BookTranslatorName\par}%
+  {\small\BookTranslatorEmail\par}%
+  \smallskip
+  {\small\BookTranslationSource\par}%
+  \vfill
+  \begin{minipage}{.82\linewidth}\small #5\end{minipage}\par
+  \vspace{1.1em}%
+  {\color{AlgebraCoverGrid}\rule{\linewidth}{.5pt}\par}%
+  \vspace{.65em}%
+  {\bfseries\small #6\par}%
+  {\small #7\par}%
+}
+
+\newenvironment{BookEnglishCopyright}{%
+  \thispagestyle{empty}\noindent\hbox to\linewidth\bgroup\hss
+  \begin{minipage}[t][.97\textheight][t]{1.12\textwidth}%
+  \setlength{\parindent}{0pt}\setlength{\parskip}{.32em}\small\raggedright
+  {\setlength{\fboxsep}{.8em}%
+   \colorbox{AlgebraCoverYellow}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+     \sffamily\bfseries\Large\color{AlgebraCoverRed} Publication and Copyright}}}\par
+  \medskip
+}{\end{minipage}\hss\egroup\par\clearpage}
+\newcommand{\BookEnglishColophonEntry}[2]{%
+  \par\medskip{\color{AlgebraCoverRed}\sffamily\bfseries #1\par}\nopagebreak
+  #2\par
+}
+\newcommand{\BookEnglishColophonRights}[3]{%
+  \vfill{\color{AlgebraCoverSpine}\rule{\linewidth}{.65pt}\par}\smallskip
+  \begin{minipage}[t]{.33\linewidth}\raggedright\footnotesize #1\end{minipage}\hfill
+  \begin{minipage}[t]{.64\linewidth}\raggedright\footnotesize
+    \textbf{#2}\par\smallskip #3%
+  \end{minipage}\par\smallskip
+}

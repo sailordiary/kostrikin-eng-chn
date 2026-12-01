@@ -1,0 +1,28 @@
+# Compiled books and LaTeX intermediates
+*.pdf
+*.aux
+*.log
+*.toc
+*.out
+*.thm
+*.idx
+*.ind
+*.ilg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+/part2/output/
+/part2/DescriptionTexts.txt
+
+# Local translation and verification workspace
+/part2/work/
+/part2/*.py
+/part2/margin-notes-zh.json
+/part2/images/*.jpg
+/part2/images/*.png
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Springer Nature class from the official monograph template
+/part2/SNmono.cls

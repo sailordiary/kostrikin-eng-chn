@@ -1,0 +1,13 @@
+\begin{tikzpicture}[book diagram]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (3.3,-1.1);
+  \coordinate (B) at (2.53,1.27);
+  \coordinate (Q) at ($(A)!.465!(B)$);
+  \coordinate (P) at ($(O)!.625!(Q)$);
+  \draw (O)--(A)--(B)--cycle (O)--(Q);
+  \fill (O) circle[radius=1.15pt] node[left] {$\dot p_0$};
+  \fill (A) circle[radius=1.15pt] node[right] {$\dot p_1$};
+  \fill (B) circle[radius=1.15pt] node[right] {$\dot p_2$};
+  \fill (Q) circle[radius=1.15pt] node[right] {$\dot q$};
+  \fill (P) circle[radius=1.15pt] node[above left] {$\dot p$};
+\end{tikzpicture}

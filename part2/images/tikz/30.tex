@@ -1,0 +1,19 @@
+\begin{tikzpicture}[book diagram]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3.25,0);
+  \coordinate (C) at (4.21,2.12);
+  \coordinate (P) at ($(A)!.45!(C)$);
+  \coordinate (Q) at (5.67,0);
+  \draw (A)--(Q)--(P) (B)--(C)--(A);
+  \pic[draw,angle radius=4.0mm] {angle=A--C--B};
+  \pic[draw,angle radius=5.1mm] {angle=A--C--B};
+  \pic[draw,angle radius=5.0mm] {angle=A--P--Q};
+  \pic[draw,angle radius=6.0mm] {angle=A--P--Q};
+  \pic[draw,angle radius=4.6mm] {angle=C--B--A};
+  \pic[draw,angle radius=8mm] {angle=P--Q--A};
+  \node[below] at (A) {$A=A'$};
+  \node[below] at (B) {$B$};
+  \node[above right] at (C) {$C$};
+  \node[above] at (P) {$C'$};
+  \node[below] at (Q) {$B'$};
+\end{tikzpicture}

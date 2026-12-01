@@ -1,0 +1,10 @@
+\begin{tikzpicture}[book diagram]
+  \draw (0,0) circle[radius=2.06];
+  \foreach \m in {-.22,0,.22}{
+    \pgfmathsetmacro{\nearend}{(-\m*.92-sqrt((1+\m*\m)*2.06^2-.92^2))/(1+\m*\m)}
+    \pgfmathsetmacro{\farend}{(-\m*.92+sqrt((1+\m*\m)*2.06^2-.92^2))/(1+\m*\m)}
+    \draw (\nearend,{.92+\m*\nearend})--(\farend,{.92+\m*\farend});
+  }
+  \draw (234:2.06)--(335:2.06) node[pos=.37,below] {$\ell$};
+  \node[above] at (0,.92) {$\dot e$};
+\end{tikzpicture}

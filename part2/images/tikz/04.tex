@@ -1,0 +1,21 @@
+\begin{tikzpicture}[book diagram]
+  \draw[book arrow] (-2.75,0)--(2.75,0);
+  \draw[book arrow] (0,-2)--(0,2.12);
+  \draw (0,0) circle[radius=1.55];
+  \node[below left] at (0,0) {$0$};
+  \coordinate (a) at (1.88,1.37);
+  \coordinate (b) at (1.88,-1.37);
+  \coordinate (c) at (.69,.50);
+  \coordinate (d) at (.69,-.50);
+  \draw[book hidden] (a)--(b) (-1.18,-1.005)--(-1.18,1.005);
+  \draw (a)--(c) (b)--(d);
+  \foreach \p in {a,b,c,d} \fill (\p) circle[radius=1.15pt];
+  \foreach \x/\y in {-1.18/1.005,-1.18/-1.005,-.72/0,-2/0} \fill (\x,\y) circle[radius=1.15pt];
+  \node[right] at (a) {$\lambda$};
+  \node[right] at (b) {$\overline\lambda$};
+  \node[left] at (c) {$\tfrac{1}{\overline\lambda}$};
+  \node[left] at (d) {$\tfrac{1}{\lambda}$};
+  \node[below] at (-2,0) {$\tfrac{1}{\lambda}$};
+  \node[above] at (-.73,0) {$\lambda=\overline\lambda$};
+  \node[above left] at (-1.15,1.09) {$\lambda=\tfrac{1}{\overline\lambda}$};
+\end{tikzpicture}

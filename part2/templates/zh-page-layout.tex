@@ -1,0 +1,88 @@
+% Copyright 2026 Yuan-Hang Zhang. All rights reserved.
+% Use compact Chinese punctuation and one consistent gap at script boundaries.
+\xeCJKsetup{
+  PunctStyle=banjiao,
+  CJKspace=false,
+  xCJKecglue={\hskip .16em plus .04em minus .04em\relax},
+}
+% Let math-heavy lines end a little short before opening gaps within the prose.
+\setlength{\rightskip}{0pt plus 1em}
+% Select the full stop before loading the Chinese text or margin-note definitions.
+\begingroup
+\catcode`\。=\active
+\protected\gdef。{\unskip\nobreak.}
+\endgroup
+\newcommand{\BookUseWesternFullStops}{\catcode`\。=\active\relax}
+\newcommand{\BookUseChineseFullStops}{\catcode`\。=12\relax}
+\BookUseWesternFullStops
+
+\definecolor{BookCoverInk}{HTML}{203448}
+\definecolor{BookCoverAccent}{HTML}{21625E}
+\definecolor{BookCoverMuted}{HTML}{506475}
+\definecolor{BookStatementTint}{HTML}{E9EFF5}
+\definecolor{BookStatementNeutral}{HTML}{353C44}
+
+% Only the short label is boxed. The remaining heading and statement can wrap normally.
+\newcommand{\BookStatementHead}[2]{%
+  {\sffamily\heiti\bfseries\csuse{BookStatementStyle@#1}{#2}}}
+\csdef{BookStatementStyle@result}#1{%
+  \setlength{\fboxsep}{1.2pt}%
+  \colorbox{BookStatementTint}{\color{BookCoverInk}\kern.18em\vphantom{国}#1\kern.18em}}
+\csdef{BookStatementStyle@definition}#1{{\color{BookCoverAccent}#1}}
+\csdef{BookStatementStyle@neutral}#1{{\color{BookStatementNeutral}#1}}
+\csdef{BookStatementStyle@proof}#1{#1}
+
+\newenvironment{BookChineseCover}{%
+  \thispagestyle{empty}\noindent\begin{minipage}[t][.96\textheight][t]{\textwidth}%
+  \setlength{\parindent}{0pt}\raggedright
+}{\end{minipage}\par\clearpage}
+\newcommand{\BookCoverText}[7]{%
+  \vspace*{15mm}%
+  {\color{BookCoverAccent}\rule{20mm}{1.4pt}\par}%
+  \vspace{10mm}%
+  {\color{BookCoverMuted}\sffamily\large #2\par}%
+  \vspace{3mm}%
+  {\color{BookCoverInk}\sffamily\bfseries\fontsize{35}{45}\selectfont #1\par}%
+  \vspace{1mm}%
+  {\color{BookCoverAccent}\sffamily\bfseries\fontsize{24}{32}\selectfont #3\par}%
+  \vspace{10mm}%
+  {\color{BookCoverInk}\large #4\par}%
+  \vspace{5mm}%
+  {\color{BookCoverInk}\sffamily 译者\enspace\BookTranslatorName\par}%
+  {\small\color{BookCoverMuted}\BookTranslatorEmail\par}%
+  \smallskip
+  {\small\color{BookCoverMuted}\BookTranslationSource\par}%
+  \vfill
+  \begin{minipage}{.8\linewidth}\small\color{BookCoverMuted}#5\end{minipage}\par
+  \vspace{7mm}%
+  {\color{BookCoverAccent}\rule{\linewidth}{.45pt}\par}%
+  \vspace{2.5mm}%
+  {\small\sffamily #6\hfill #7\par}%
+  \vspace{4mm}%
+}
+
+\newenvironment{BookChineseCopyright}{%
+  \thispagestyle{empty}\noindent\begin{minipage}[t][.96\textheight][t]{\textwidth}%
+  \setlength{\parindent}{0pt}\setlength{\parskip}{.45em}\small\raggedright
+  {\color{BookCoverInk}\sffamily\bfseries\Large 版权与出版信息\par}%
+  {\color{BookCoverAccent}\rule{\linewidth}{.45pt}\par}\smallskip
+}{\end{minipage}\par\clearpage}
+\newcommand{\BookColophonEntry}[2]{%
+  \par\smallskip{\color{BookCoverAccent}\sffamily\bfseries #1\par}\nopagebreak
+  #2\par
+}
+\newcommand{\BookColophonRights}[3]{%
+  \vfill{\color{BookCoverAccent}\rule{\linewidth}{.45pt}\par}%
+  \begin{minipage}[t]{.47\linewidth}\raggedright\footnotesize #1\end{minipage}\hfill
+  \begin{minipage}[t]{.49\linewidth}\raggedright\footnotesize
+    \textbf{#2}\par\smallskip #3%
+  \end{minipage}\par\vspace{3mm}%
+}
+\newcommand{\BookChineseEpigraph}[2]{%
+  \par\smallskip\noindent\hfill
+  \begin{minipage}{.69\linewidth}%
+    \setlength{\parindent}{0pt}\raggedleft\small\color{BookCoverInk}%
+    {\color{BookCoverAccent}\rule{10mm}{.45pt}\par}\smallskip
+    #1\par\smallskip{\footnotesize\color{BookCoverMuted}—— #2\par}%
+  \end{minipage}\par\medskip
+}

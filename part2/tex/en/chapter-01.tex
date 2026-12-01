@@ -1,0 +1,1943 @@
+\chapter[\BookHeading{Spaces and Forms}{Spaces and Forms}]{Spaces and Forms}
+\label{book:chapter:1}
+\OriginalAnchor{011}
+There is hardly any need to explain how a wild forest differs from a well-kept park or a woodland planted in orderly rows. For all their differences, they have so much in common that a visitor from another planet who had never tasted mushrooms or appreciated the charm of a neatly trimmed lawn might see only unbroken expanses of green, filled with objects of different heights and shapes that we call trees. Something similar happens when we compare this chapter with Chapter 2 of [ВА I], which is devoted to coordinate spaces. We introduce the abstract linear space by means of axioms. Its elements are called vectors, so we will more often call it a vector space. The system of axioms, worked out in essence by Giuseppe Peano as early as 1888, is well suited to the theory of linear maps, particularly linear operators, which is central to linear algebra. The notion of a matrix now seems to recede into the background. What matters most are the invariant properties of the objects under study, those that are independent of the choice of basis.
+
+Before venturing into the abstract forest, however, the reader might do well to take another walk through the well-kept park, the concrete space of row vectors of length \(n\). We have deliberately repeated some familiar material to ease the transition to the abstract setting.
+
+\section[\BookHeading{Abstract Vector Spaces}{Abstract Vector Spaces}]{Abstract Vector Spaces}
+\BookSectionLabel{book:section:1:1}
+\subsection[\BookHeading{Motivation and Axiomatization}{Motivation and Axiomatization}]{Motivation and Axiomatization}
+\label{book:subsection:1:1:1}
+In [ВА I, Ch. 2] we studied the \(n\)-dimensional vector space \(\mathbb{R}^n=\{(x_1,\ldots,\allowbreak x_n)\mid x_i\in\mathbb{R}\}\) of rows of length \(n\), together with the linear maps \(\mathbb{R}^n\to\mathbb{R}^m\), which are in one-to-one correspondence with \(m\times n\) matrices. When \(m=n\), a bijective linear map \(\varphi_A:\mathbb{R}^n\to\mathbb{R}^n\) is characterized by the determinant condition \(\det A\ne0\). This condition allows us to apply Cramer's rule to solve the system of linear equations associated with \(\varphi_A\) and a fixed vector from \(\mathbb{R}^n\). If \(\det A=0\), the solutions of the homogeneous linear system form a vector subspace of \(\mathbb{R}^n\). As we noted at the time, however, this vector subspace (more precisely, this linear span) is an object of a different nature. Although \(\mathbb{R}^n\) has a basis \((1,0,\ldots,\allowbreak 0),\ldots,\allowbreak (0,\ldots,\allowbreak 0,1)\), a linear span \(U\subset\mathbb{R}^n\) generally has no basis of this form. This inconvenience stems from the overly concrete nature of \(\mathbb{R}^n\).
+
+\OriginalAnchor{012}
+Indeed, the properties VS\textsubscript{1}–VS\textsubscript{8} that we have been using in practice and will state below are shared by spaces other than \(\mathbb{R}^n\). Consider, for example, the familiar differential equation \(d^2x/dt^2+x=0\). Its general solution is known to have the form \(x(t)=\alpha\sin t+\beta\cos t\). If \(\alpha_0,\beta_0\) are such that \(\alpha_0\sin t+\beta_0\cos t=0\) for every \(t\), then setting \(t_1=\pi/2\) and \(t_2=0\) in turn gives \(\alpha_0=0=\beta_0\). We can therefore speak of the linear independence of the particular solutions \(\sin t\) and \(\cos t\), and of the two-dimensional vector space of solutions of the equation \(d^2x/dt^2+x=0\), in the sense of the following definition.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:1:1:definition:1}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Let \(\mathfrak{K}\) be an arbitrary field. A \emph{vector space} (or \emph{linear space}) over \(\mathfrak{K}\) is a set \(V\) whose elements, called \emph{vectors}, satisfy the following axioms.
+
+\BookHangingLabel{0}{a)}On \(V\) there is a binary operation \(V\times V\to V\), usually written additively as \((\mathbf{x},\mathbf{y})\mapsto\mathbf{x}+\mathbf{y}\). It makes \(V\) an abelian group, called the \emph{additive group of} \(V\). Thus:
+
+\BookHangingLabel{1}{VS\textsubscript{1}:}\(\mathbf{x}+\mathbf{y}=\mathbf{y}+\mathbf{x}\) (\emph{commutativity});
+\BookHangingLabel{1}{VS\textsubscript{2}:}\((\mathbf{x}+\mathbf{y})+\mathbf{z}=\mathbf{x}+(\mathbf{y}+\mathbf{z})\) (\emph{associativity});
+\BookHangingLabel{1}{VS\textsubscript{3}:}There is a distinguished element of \(V\), denoted \(\mathbf{0}\) and called the \emph{zero vector}, such that \(\mathbf{x}+\mathbf{0}=\mathbf{x}\) for every \(\mathbf{x}\in V\);
+\BookHangingLabel{1}{VS\textsubscript{4}:}For every \(\mathbf{x}\in V\), there is an \emph{inverse} (or \emph{opposite}) vector \(-\mathbf{x}\) such that \(\mathbf{x}+(-\mathbf{x})=\mathbf{0}\).
+
+\BookHangingLabel{0}{b)}On the set \(\mathfrak{K}\times V\) we have the operation \((\lambda,\mathbf{x})\mapsto\lambda\mathbf{x}\), called \emph{multiplication} of vectors from \(V\) \emph{by scalars} from \(\mathfrak{K}\). It has the following properties:
+
+\BookHangingLabel{1}{VS\textsubscript{5}:}\(1\cdot\mathbf{x}=\mathbf{x}\) (\emph{unit law});
+\BookHangingLabel{1}{VS\textsubscript{6}:}\((\alpha\beta)\mathbf{x}=\alpha(\beta\mathbf{x})\) for every \(\alpha,\beta\in\mathfrak{K}\) and \(\mathbf{x}\in V\) (\emph{associativity}).
+
+Addition and multiplication are related by two \emph{distributive} laws:
+
+\BookHangingLabel{1}{VS\textsubscript{7}:}\((\alpha+\beta)\mathbf{x}=\alpha\mathbf{x}+\beta\mathbf{x}\);
+\BookHangingLabel{1}{VS\textsubscript{8}:}\(\lambda(\mathbf{x}+\mathbf{y})=\lambda\mathbf{x}+\lambda\mathbf{y}\).
+
+Notice that on the left-hand side of VS\textsubscript{7} the sign \(+\) acts on the elements of the field \(\mathfrak{K}\) (the scalars), while on the right-hand side it acts on vectors. Strictly speaking, we should use different symbols for addition in the additive group \(V\) and in the field \(\mathfrak{K}\) (say, \(\oplus\) and \(+\)), and likewise for multiplication on \(\mathfrak{K}\times V\) and in \(\mathfrak{K}\) (say, \(\odot\) and \(\cdot\)). This is usually unnecessary because the meaning is clear from context. To see what is at stake and guard against possible mistakes, consider the set \(V=\mathbb{R}_{+}\) of positive real numbers. If we put \(x\oplus y=xy\) (ordinary multiplication in \(\mathbb{R}\)) and \(\lambda\odot x=x^\lambda\) (raising \(x\in\mathbb{R}_{+}\) to the power \(\lambda\in\mathbb{R}\)), it is easy to check axioms VS\textsubscript{1}–VS\textsubscript{8}. Thus \(V\) is a vector space over \(\mathbb{R}\). The zero
+\OriginalAnchor{013}
+vector is \(1\in\mathbb{R}_{+}\). Here the usual notation \(x+y=xy\), \(\lambda x=x^\lambda\) could clearly cause confusion.
+
+Here is another example where different notation is preferable. Let \(V\) be a vector space over the field of complex numbers \(\mathbb{C}\). Define a new vector space \(\overline{V}\) with the same additive group \(V\) but a different rule for scalar multiplication: \((\lambda,\mathbf{x})\mapsto\lambda\odot\mathbf{x}=\overline{\lambda}\mathbf{x}\), where \(\overline{\lambda}\) is the complex conjugate of \(\lambda\). Since \(\lambda\mapsto\overline{\lambda}\) is an automorphism of the field \(\mathbb{C}\), it is easy to check that \(\overline{V}\) is a vector space. It would be awkward to discuss \(V\) and \(\overline{V}\) at the same time without the symbol \(\odot\) (or some other symbol).
+
+\textbf{Convention.} The reader has probably noticed that we denote vectors in the space \(V\) by lowercase Latin letters, sometimes in bold and sometimes in regular weight, as well as by Greek letters on occasion. In abstract vector spaces we prefer bold type. In concrete examples it would be impractical to follow that rule throughout, and writing an arrow over every letter denoting a vector would be too cumbersome. With a little practice, this compromise should cause no confusion.
+
+The following consequences are immediate from the definition of a vector space \(V\). We will use them freely from here on:
+
+\BookHangingLabel{0}{a)}\(0\mathbf{x}=\lambda\mathbf{0}=\mathbf{0}\) for every \(\lambda\in\mathfrak{K}\) and \(\mathbf{x}\in V\). Indeed, by VS\textsubscript{7} we have \(0\mathbf{x}=(0+0)\mathbf{x}=0\mathbf{x}+0\mathbf{x}\), so \(0\mathbf{x}=\mathbf{0}\). Similarly, \(\lambda\mathbf{0}=\lambda(\mathbf{0}+\mathbf{0})=\lambda\mathbf{0}+\lambda\mathbf{0}\), so \(\lambda\mathbf{0}=\mathbf{0}\).
+
+\BookHangingLabel{0}{b)}\(\lambda\mathbf{x}=\mathbf{0}\Longrightarrow\lambda=0\) or \(\mathbf{x}=\mathbf{0}\). If, for example, \(\lambda\ne0\), then \(\mathbf{x}=1\cdot\mathbf{x}=(\lambda^{-1}\lambda)\mathbf{x}=\lambda^{-1}(\lambda\mathbf{x})=\lambda^{-1}\mathbf{0}=\mathbf{0}\).
+
+\BookHangingLabel{0}{c)}\((n\cdot1)\mathbf{x}=\mathbf{x}+\mathbf{x}+\ldots+\mathbf{x}\) (with \(n\) summands) for every positive integer \(n\) and every \(\mathbf{x}\in V\) (the proof is by induction on \(n\)). It is natural to write \(n\mathbf{x}\) in place of \((n\cdot1)\mathbf{x}\), where \(1\) is the multiplicative identity of the field \(\mathfrak{K}\). If \(\mathfrak{K}\) is a field of finite characteristic \(p\), then \(p\mathbf{x}=\mathbf{0}\).
+
+\BookHangingLabel{0}{d)}\((-1)\mathbf{x}=-\mathbf{x}\). Indeed, \(\mathbf{x}+(-1)\mathbf{x}=1\mathbf{x}+(-1)\mathbf{x}=(1+(-1))\mathbf{x}=0\mathbf{x}=\mathbf{0}\).
+
+\subsection[\BookHeading{Linear Spans. Subspaces}{Linear Spans. Subspaces}]{Linear Spans. Subspaces}
+\label{book:subsection:1:1:2}
+Given any finite collection of scalars \(\lambda_1,\ldots,\allowbreak \lambda_n\in\mathfrak{K}\) and vectors \(\mathbf{x}_1,\ldots,\allowbreak \mathbf{x}_n\in V\), we can form the expression
+
+\begin{equation*}
+\lambda_1\mathbf{x}_1+\ldots+\lambda_n\mathbf{x}_n=\sum_{i=1}^{n}\lambda_i\mathbf{x}_i,
+\end{equation*}
+which is called a \emph{linear combination} of the vectors \(\mathbf{x}_i\) with coefficients \(\lambda_i\). More generally, if \(I\) is a possibly infinite index family and \(M=\{\mathbf{x}_i\in V\mid i\in I\}\) is a subset of vectors in \(V\), we may consider linear combinations \(\sum_{i\in I}\lambda_i\mathbf{x}_i\)
+\OriginalAnchor{014}
+with arbitrary coefficients \(\lambda_i\in\mathfrak{K}\), only finitely many of which are nonzero. Clearly,
+
+\begin{equation*}
+\lambda\left(\sum\lambda_i\mathbf{x}_i\right)=\sum(\lambda\lambda_i)\mathbf{x}_i
+\end{equation*}
+is a linear combination with coefficients \(\lambda\lambda_i\), \(i\in I\), for every scalar \(\lambda\in\mathfrak{K}\). Similarly, the sum
+
+\begin{equation*}
+\left(\sum_{i\in I}\lambda_i\mathbf{x}_i\right)+
+\left(\sum_{i\in I}\mu_i\mathbf{x}_i\right)=
+\sum_{i\in I}(\lambda_i+\mu_i)\mathbf{x}_i
+\end{equation*}
+of two linear combinations with coefficients \(\lambda_i,\mu_i\) is a linear combination of the same vectors \(\mathbf{x}_i\in M\) with coefficients \(\lambda_i+\mu_i\), again only finitely many of which are nonzero. Thus the set \(\langle M\rangle_{\mathfrak{K}}\) of all linear combinations of the vectors \(\mathbf{x}_i\in M\) is closed under vector addition and scalar multiplication:
+
+\begin{equation*}
+\lambda\in\mathfrak{K},\ \mathbf{x},\mathbf{y}\in\langle M\rangle
+\Longrightarrow \mathbf{x}+\mathbf{y}\in\langle M\rangle,\ \lambda\mathbf{x}\in\langle M\rangle.
+\end{equation*}
+We call \(\langle M\rangle\) the linear span of the set \(M\subset V\).
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:1:1:definition:2}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Let \(V\) be a vector space over a field \(\mathfrak{K}\), and let \(U\subset V\) be a subset that is an additive subgroup of \(V\) and is closed under scalar multiplication. Upon restriction to \(U\), the operations defined on \(V\) give \(U\) the structure of a vector space. We call it a vector subspace (or linear subspace) of \(V\).
+
+The intersection of any number of vector subspaces is again a vector subspace (see the beginning of Subsection \ref{book:subsection:1:2:4} in § \ref{book:section:1:2}. This is an easy exercise, and the analogous result for groups is discussed in [ВА I]). We see that the linear span \(\langle M\rangle\) of a family of vectors \(M\subset V\) is a vector subspace of \(V\). Clearly \(\langle M\rangle\) is the smallest vector subspace of \(V\) containing \(M\). We also say that \(\langle M\rangle\) is the vector subspace \emph{spanned} by the vectors \(\mathbf{x}\in M\) or \emph{generated} by the vectors \(\mathbf{x}\in M\). If \(M\) is already a vector subspace, then \(\langle M\rangle=M\).
+
+We give a few examples of vector spaces that will occur later.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}} (zero-dimensional space). Over any field \(\mathfrak{K}\) there is a zero-dimensional (one-element) vector space \(V=\{\mathbf{0}\}\) with scalar multiplication given by \(\lambda\mathbf{0}=\mathbf{0}\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:2}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}} (the base field \(\mathfrak{K}\) as a one-dimensional coordinate space). By definition, \(V=\mathfrak{K}\) and the basic operations on \(V\) are those of \(\mathfrak{K}\). If \(1\) is the multiplicative identity of the field \(\mathfrak{K}\), we can regard \(\mathfrak{K}=\langle1\rangle\) as the linear span of \(1\).
+
+More generally, if the field \(\mathfrak{K}\) is an extension of its subfield \(\mathfrak{P}\), then \(\mathfrak{K}\) can be viewed as a vector space over \(\mathfrak{P}\). For example, the field of complex numbers \(\mathbb{C}\) is a vector space over the field of real numbers \(\mathbb{R}\), and \(\mathbb{R}\) is a vector space over the field of rational numbers \(\mathbb{Q}\).
+
+\OriginalAnchor{015}
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:3}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}} (\emph{the \(n\)-dimensional coordinate space \(\mathfrak{K}^n\)}; see [ВА I, Chapter 2], where the field \(\mathbb{R}\) may be replaced by an arbitrary field \(\mathfrak{K}\)). Setting \(n=1\) gives the preceding example. We will soon see (see § \ref{book:section:1:3}) that every vector subspace \(U\subset\mathfrak{K}^n\) is the solution space of some homogeneous linear system.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:4}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}} (\emph{a space of functions}). In [ВА I, Chapter 1, § 4, Subsection 1] we introduced the ring of functions \(K^X\). It is also a vector space over \(K\) if we take \(K\) to be a field. Thus let \(X\) be an arbitrary set and \(\mathfrak{K}\) a field. Then \(\mathfrak{K}^X\) is the set of all maps (functions) \(f:X\to\mathfrak{K}\) equipped with pointwise addition and scalar multiplication:
+
+\begin{equation*}
+\begin{array}{ll}
+(f+g)(x)=f(x)+g(x)&\ForAll\quad x\in X;\\
+(\lambda f)(x)=\lambda\bigl(f(x)\bigr)&\ForAll\quad \lambda\in\mathfrak{K},\ x\in X.
+\end{array}
+\end{equation*}
+To each element \(x\in X\) we may associate the delta function \(\delta_x\) supported on \(\{x\}\):
+
+\begin{equation*}
+\delta_x(x)=1,\quad \delta_x(x')=0,\quad x\ne x'.
+\end{equation*}
+If \(X=\{1,2,\ldots,\allowbreak n\}\), we usually write \(\delta_i(j)\) as \(\delta_{ij}\), the standard notation for the Kronecker delta. In this case \(\mathfrak{K}^X\) is identified with \(\mathfrak{K}^n\). Specifically, a function \(f\) corresponds to the row vector of all its values \((f(1),f(2),\ldots,\allowbreak f(n))\), and the function itself is uniquely represented as a linear combination of the delta functions:
+
+\begin{equation*}
+f=f(1)\delta_1+f(2)\delta_2+\ldots+f(n)\delta_n.
+\end{equation*}
+When the set \(X\) is infinite, the analogous conclusion makes no sense, since sums of infinitely many vectors are undefined unless a suitable topology is specified.
+
+In analysis we most often consider real-valued functions defined on the entire real line or on an interval \((a,b)\subset\mathbb{R}\). It is easy to check that the vector space \(\mathbb{R}^{(a,b)}\) contains as vector subspaces the space \(\mathbb{R}_{\mathrm{cont}}^{(a,b)}\) of all continuous functions, the space \(\mathbb{R}_{\mathrm{diff}}^{(a,b)}\) of all continuously differentiable functions, and so on. This is because the properties in question are preserved under addition and scalar multiplication of functions.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:5}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The polynomials \(f\in\mathfrak{K}[t]\) of degree \(\leqslant n-1\), under ordinary polynomial addition and scalar multiplication, form a vector space \(P_n\). Observe that polynomials of degree exactly a fixed number \(k\) do not form a vector space. However, the forms of degree \(k\) in \(m\) variables, taken together with zero, do form a vector space.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:6}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let \(g(t)\) be a fixed continuous real-valued function on the closed interval \([0,1]\) that is nowhere zero on some interval \(J\subset[0,1]\). Let \(V_n(g)\) be the set of functions of the form \(f(t)g(t)\), where \(f(t)\) is a polynomial of degree \(\leqslant n-1\). Then \(V_n(g)\) is a vector space contained in \(\mathbb{R}_{\mathrm{cont}}^J\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:7}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}} (\emph{a space of matrices}). Under the rules of matrix arithmetic (see [ВА I, Chapter 2]), any rectangular matrix of size \(m\times n\) may be multiplied by an element of the field \(\mathfrak{K}\) and any two such matrices may be added, in each case yielding a matrix of the same size. All the axioms hold, so the \(m\times n\) matrices form a vector space. When \(m=n\), the ring of square matrices \(M_n(\mathfrak{K})\), which is also a vector space over \(\mathfrak{K}\), is called an \emph{algebra}. We will give the general definition in Chapter \ref{book:chapter:2}, § \ref{book:section:2:2}. It also applies to the objects in Examples \ref{book:statement:1:1:example:2} and \ref{book:statement:1:1:example:4}.
+
+\OriginalAnchor{016}
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:8}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}} [A. van den Essen, Amer. Math. Monthly 97 (1990), no. 1, pp. 60–62]. A matrix \(A\in M_n(\mathbb{Q})\) is called \emph{semimagic} (or a \emph{semimagic square}) if the sums of the entries in every row and every column of the matrix are equal:
+
+\begin{equation*}
+\sum_{k=1}^{n}a_{ik}=\sum_{k=1}^{n}a_{kj}=s\in\mathbb{Q},\qquad 1\leqslant i,j\leqslant n.
+\end{equation*}
+If, in addition, \(\operatorname{tr} A=\sigma(A)=s\), where \(\sigma(A):=\sum_{i=1}^{n}a_{i,n+1-i}\), then the matrix \(A\) is called \emph{magic} (or a \emph{magic square}).
+
+Magic squares have attracted attention since ancient times. They interest us for a fairly obvious reason. The set \(\mathrm{SMag}_n(\mathbb{Q})\) of semimagic squares and the set \(\mathrm{Mag}_n(\mathbb{Q})\) of all magic squares of order \(n\) are vector spaces over \(\mathbb{Q}\), with
+
+\begin{equation*}
+\mathrm{Mag}_n(\mathbb{Q})\subset\mathrm{SMag}_n(\mathbb{Q})\subset M_n(\mathbb{Q}).
+\end{equation*}
+We leave aside the purely combinatorial set of magic \(n\times n\) squares with natural-number entries \(1,2,\ldots,\allowbreak n^2\). On this subject see \emph{M. M. Postnikov}, \emph{Magic Squares}, Moscow, Nauka, 1964.
+
+\refstepcounter{subsection}\label{book:subsection:1:1:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Remarks on the geometric interpretation.}{3. Remarks on the geometric interpretation.}}
+\textbf{\thesubsection. Remarks on the geometric interpretation.} A vector space \(V\) is customarily called \emph{real} if \(\mathfrak{K}=\mathbb{R}\) and \emph{complex} if \(\mathfrak{K}=\mathbb{C}\). The scalars are then simply numbers. These cases are of the greatest interest for applications, although much of the theory is independent of the nature of the field \(\mathfrak{K}\).
+
+The most natural model of a vector space is surely the set of all directed line segments issuing from a fixed point in the three-dimensional space in which we live. Multiplying a segment by a number \(\lambda\in\mathbb{R}\) scales its length by \(|\lambda|\) and reverses its direction if \(\lambda\) is negative. Directed line segments are added by the parallelogram rule. This real vector space is also the set of free geometric vectors, provided we regard two directed line segments as equal whenever a translation carries one onto the other.\footnote{Translator’s note. The original used \(\lambda\) instead of \(|\lambda|\) as the length scale.}
+
+Objects in three-dimensional physical space \(\mathbb{R}_{\Phi}^{3}\) are usually represented by drawings. Our intuition is put to a serious test in higher-dimensional spaces (we discuss dimension in § \ref{book:section:1:2}). Continually appealing to geometric images is nevertheless both useful and necessary. It builds lasting associations that bring the theory to life.
+
+The unfamiliar geometry of a vector space can also arise from the particulars of the field \(\mathfrak{K}\). For example, when \(\mathfrak{K}=\mathbb{C}\), the line over \(\mathbb{C}\) is the one-dimensional coordinate space \(\mathbb{C}^{1}\). It can be pictured as the complex plane \(\mathbb{R}^{2}\), which should not be confused with \(\mathbb{C}^{2}\). The number \(z=x+iy\in\mathbb{C}^{1}\) corresponds to the point \((x,y)\in\mathbb{R}^2\). Multiplication by \(a\neq 0\) corresponds to
+\OriginalAnchor{017}
+stretching by a factor of \(|a|\) and rotating counterclockwise through an angle of \(\arg a\). In particular, when \(a=-1\), the restriction to \(\mathbb{R}^{1}\) of a rotation of \(\mathbb{C}^{1}\) through \(180^\circ\) gives a “flip” of the line \(\mathbb{R}^{1}\). In Chapter \ref{book:chapter:3}, § \ref{book:section:3:4}, we will describe complexification and realification. These operations let us exploit the algebraic closedness of the field \(\mathbb{C}\) when working with real vector spaces and represent the \(n\)-dimensional complex space \(\mathbb{C}^{n}\) as the \(2n\)-dimensional real space \(\mathbb{R}^{2n}\).
+
+Note also that physical space \(\mathbb{R}_{\Phi}^{3}\) has much more structure than a coordinate space of the same dimension. In \(\mathbb{R}_{\Phi}^{3}\) we can measure the lengths of vectors, the angles between them, and the areas and volumes of figures. We tend to carry all this extra information over to drawings meant to illustrate the properties of abstract vector spaces, whose axioms so far contain little structure. Later chapters will enrich this axiom system with metric concepts.
+
+We can also see how strongly a vector space \(V\) reflects the properties of its field of scalars. When \(\mathfrak{K}\) is a finite field, the geometric pictures borrowed from \(\mathbb{R}^{3}\) have “holes” because \(\mathfrak{K}\) is discrete. In some cases we can turn this feature of \(\mathfrak{K}\) to our advantage by using a different sort of discrete picture for linear geometry over \(\mathfrak{K}\) (Fig. \ref{book:figure:01}). For example, the \(n\)-dimensional coordinate space \(\mathbb{F}_{2}^{n}\) over the two-element field \(\mathbb{F}_{2}=\{0,1\}\cong\mathbb{Z}_{2}\) can be identified naturally with the vertex set \(\{(\varepsilon_{1},\varepsilon_{2},\ldots,\allowbreak \varepsilon_{n});\ \varepsilon_{i}=0\) or \(\varepsilon_{i}=1\}\) of the \(n\)-dimensional cube in \(\mathbb{R}^{n}\).
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{01}
+\end{minipage}\end{figure}
+
+
+The subspace \(\Pi_{n}\) consists of points \((\varepsilon_{1},\varepsilon_{2},\ldots,\allowbreak \varepsilon_{n})\) satisfying \(\varepsilon_{1}+\varepsilon_{2}+\ldots+\varepsilon_{n}=0\) (recall that \(1+0=0+1=1\) and \(0+0=0=1+1\)). It gives the simplest code for detecting a single error (see [ВА I, Chapter 4, § 4, item 7]). Suppose we agree that only points \((\varepsilon_{1},\varepsilon_{2},\ldots,\allowbreak \varepsilon_{n})\in\Pi_{n}\) correspond to encoded signals. If we receive a signal \((\varepsilon_{1}',\varepsilon_{2}',\ldots,\allowbreak \varepsilon_{n}')\) with \(\varepsilon_{1}'+\varepsilon_{2}'+\ldots+\varepsilon_{n}'=1\), we may safely conclude that external interference corrupted the message during transmission. Our parity-check code will of course fail to detect two errors, since in that case \((\varepsilon_{1}',\varepsilon_{2}',\ldots,\allowbreak \varepsilon_{n}')\in\Pi_{n}\).\footnote{Translator’s note. The original calls this a single-error-correcting code. A parity check detects any odd number of flipped bits, because each flip changes the sum modulo \(2\). It cannot correct even one arbitrary flip for \(n\geqslant2\). The received word \(10\cdots0\), for example, is one flip from both \(00\cdots0\) and \(11\cdots0\).}
+
+\OriginalAnchor{018}
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:1:1:exercise:1}Do the following sets form vector spaces over the field \(\mathbb{R}\)?
+
+\BookHangingLabel{2}{a)}matrices in \(M_n(\mathbb{R})\) of a fixed rank \(r\);
+\BookHangingLabel{2}{b)}symmetric matrices (\({}^tA=A\)) in \(M_n(\mathbb{R})\);
+\BookHangingLabel{2}{c)}skew-symmetric matrices (\({}^tA=-A\)) in \(M_n(\mathbb{R})\);
+\BookHangingLabel{2}{d)}matrices in \(M_n(\mathbb{R})\) with zero determinant;
+\BookHangingLabel{2}{e)}matrices in \(M_n(\mathbb{R})\) with zero trace, \(\operatorname{tr}A=0\) (the \emph{trace} of the matrix \(A=(a_{ij})\) is defined by \(\operatorname{tr}A=a_{11}+a_{22}+\ldots+a_{nn}\));
+\BookHangingLabel{2}{f)}matrices in \(M_n(\mathbb{R})\) with positive trace;
+\BookHangingLabel{2}{g)}polynomials of the form \(f(t)=(a_1+\ldots+a_n)-a_1t-\ldots-a_nt^n\) for a fixed \(n\) (\(a_i\in\mathbb{R}\)).
+
+\BookExerciseStart{2}{}{book:statement:1:1:exercise:2}How many elements are in the coordinate space \(\mathbb{F}_p^n\) of row vectors \((x_1,\ldots,\allowbreak x_n)\) of length \(n\) over the finite field \(\mathbb{F}_p\) with \(p\) elements? How many solutions in \(\mathbb{F}_p^n\) does the equation \(\alpha_1x_1+\alpha_2x_2+\ldots+\alpha_nx_n=0\) have when the coefficients \(\alpha_i\in\mathbb{F}_p\) are not all zero?
+
+\section[\BookHeading{Dimension and Basis}{Dimension and Basis}]{Dimension and Basis}
+\BookSectionLabel{book:section:1:2}
+\subsection[\BookHeading{Linear Dependence}{Linear Dependence}]{Linear Dependence}
+\label{book:subsection:1:2:1}
+Following the approach of [ВА I, Ch. 2], we introduce the following definition.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:1:2:definition:1}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The vectors \(\mathbf{v}_1,\ldots,\allowbreak \mathbf{v}_n\) in a space \(V\) are called \emph{linearly dependent} if some nontrivial linear combination of them is zero. In other words, there are scalars \(\alpha_1,\ldots,\allowbreak \alpha_n\), not all zero, such that
+
+\begin{equation*}
+\alpha_1\mathbf{v}_1+\alpha_2\mathbf{v}_2+\ldots+\alpha_n\mathbf{v}_n=0.
+\end{equation*}
+Otherwise, the family of vectors \(\mathbf{v}_1,\ldots,\allowbreak \mathbf{v}_n\) is called \emph{linearly independent}.
+
+When one of the vectors \(\mathbf{v}_1,\ldots,\allowbreak \mathbf{v}_n\) is the zero vector, these vectors cannot be linearly independent. If, for example, \(\mathbf{v}_1=\mathbf{0}\), setting \(\alpha_1=1\) and \(\alpha_2=\ldots=\alpha_n=0\) gives a nontrivial linear combination equal to zero.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:2:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The vectors} \(\mathbf{v}_1,\ldots,\allowbreak \mathbf{v}_n\), \(n\geqslant 2\), \emph{are linearly dependent if and only if one of them is a linear combination of the others. The family of vectors} \(\mathbf{v}_1,\ldots,\allowbreak \mathbf{v}_n\) \emph{is linearly dependent whenever some subfamily is linearly dependent. In other words, if a family of vectors is linearly independent, then each of its subfamilies is linearly independent as well.}
+
+We have deliberately omitted the proof, as it is straightforward and repeats the proof of the corresponding theorem in [ВА I, Ch. 2, § 1]. In fact, the following theorem is proved there as well.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:2:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{If, in a space} \(V\), \emph{each vector of a linearly independent family} \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_s\) \emph{is a linear combination of vectors in a family} \(\mathbf{f}_1,\ldots,\allowbreak \mathbf{f}_t\), \emph{then} \(s\leqslant t\).
+
+\OriginalAnchor{019}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Recall the argument we gave earlier, with slightly different notation. By hypothesis,
+
+\begin{equation*}
+\begin{aligned}
+\mathbf{e}_1 &= \alpha_{11}\mathbf{f}_1+\alpha_{21}\mathbf{f}_2+\ldots+\alpha_{t1}\mathbf{f}_t,\\
+&\cdots\qquad\cdots\qquad\cdots\qquad\cdots\\
+\mathbf{e}_s &= \alpha_{1s}\mathbf{f}_1+\alpha_{2s}\mathbf{f}_2+\ldots+\alpha_{ts}\mathbf{f}_t,
+\end{aligned}
+\end{equation*}
+where the \(\alpha_{ij}\) are scalars. Suppose that \(s>t\). Form a linear combination of the vectors \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_s\) with coefficients \(x_j\):
+
+\begin{equation*}
+\begin{aligned}
+x_1\mathbf{e}_1+\ldots+x_s\mathbf{e}_s
+&=(\alpha_{11}x_1+\alpha_{12}x_2+\ldots+\alpha_{1s}x_s)\mathbf{f}_1+\ldots\\
+&\quad+(\alpha_{t1}x_1+\alpha_{t2}x_2+\ldots+\alpha_{ts}x_s)\mathbf{f}_t,
+\end{aligned}
+\end{equation*}
+and consider the system of \(t\) linear equations in \(s\) unknowns
+
+\begin{equation*}
+\begin{aligned}
+\alpha_{11}x_1+\alpha_{12}x_2+\ldots+\alpha_{1s}x_s &= 0,\\
+&\hspace{-3em}\cdots\qquad\cdots\qquad\cdots\qquad\cdots\\
+\alpha_{t1}x_1+\alpha_{t2}x_2+\ldots+\alpha_{ts}x_s &= 0.
+\end{aligned}
+\end{equation*}
+Since we assumed \(s>t\), our homogeneous system has a nonzero solution \((\beta_1,\ldots,\allowbreak \beta_s)\) (see [ВА I, Ch. 1, § 3, Corollary 2] and [ВА I, Ch. 4, § 3], which makes an observation crucial here about linear systems with coefficients in an arbitrary field of scalars). Thus \(\beta_1\mathbf{e}_1+\ldots+\beta_s\mathbf{e}_s=\mathbf{0}\) gives a nontrivial linear dependence, contradicting the hypothesis of the theorem. Hence \(s\leqslant t\). \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:1:2:corollary:unnumbered:p19}{Corollary}\textbf{\BookStatementHead{result}{Corollary}.} \emph{Any two equivalent linearly independent families of vectors in} \(V\) \emph{contain the same number of vectors, possibly infinitely many.}
+
+We call two families of vectors \emph{equivalent} if each vector of either family is a linear combination of vectors of the other. Of course, equivalent linearly dependent families can contain different numbers of vectors. It is also possible for one of two equivalent families to be linearly independent and the other linearly dependent. But if we take any two maximal linearly independent subfamilies of a given family of vectors in \(V\) (where \emph{maximal} means that they cannot be extended to a linearly independent subfamily with more vectors), these subfamilies contain the same number of vectors. Theorems \ref{book:statement:1:2:theorem:1} and \ref{book:statement:1:2:theorem:2} suffice to prove this.\footnote{Translator’s note. The argument above compares finite families. For infinite bases \(B,C\) of the same span, write each element of \(B\) as a finite linear combination of elements of \(C\). The union of the supports must exhaust \(C\), since any omitted element of \(C\) would be outside the span of \(B\). Thus \(|C|\leqslant |B|\cdot\aleph_0=|B|\). Interchanging the bases gives equality.}
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:1:2:definition:2}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The number of vectors in any maximal linearly independent subfamily of a given family of vectors is called the \emph{rank} of that family.
+
+Applied to the space \(V\), the facts we have established admit a somewhat different interpretation that will play a fundamental role throughout what follows.
+
+\OriginalAnchor{020}
+\subsection[\BookHeading{Dimension and Basis of a Vector Space}{Dimension and Basis of a Vector Space}]{Dimension and Basis of a Vector Space}
+\label{book:subsection:1:2:2}
+There are two possibilities. The space \(V\) may contain arbitrarily many linearly independent vectors (families of vectors of arbitrary rank), in which case it is called \emph{infinite-dimensional}. Otherwise, all sufficiently large families of vectors in \(V\) are linearly dependent. We will consider infinite-dimensional vector spaces only occasionally, since a substantive theory of these spaces presupposes additional structure, usually topological.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:1:2:definition:3}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A vector space \(V\) containing \(n\) linearly independent vectors and no linearly independent family with more vectors (of greater rank) is called \emph{\(n\)-dimensional}. We write \(\dim_{\mathfrak{K}}V=n\), or simply \(\dim V=n\). The zero space is regarded as \emph{zero-dimensional}.
+
+This definition agrees with the familiar dimensions of a line (a one-dimensional space), a plane \((n=2)\), and space \(\mathbb{R}_{\Phi}^{3}\) \((n=3)\). In the new terminology, the rank of the family of vectors \(\{\mathbf{v}_1,\mathbf{v}_2,\ldots\}\) is the dimension of its linear span \(\langle\mathbf{v}_1,\mathbf{v}_2,\ldots\rangle\).
+
+\BookStatementStart\BookStatementLabel{book:statement:1:2:example:unnumbered}{Examples}\textbf{\BookStatementHead{neutral}{Examples}.}
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+The coordinate space \(\mathfrak{K}^n\) has dimension \(n\) (cf. [ВА I, Ch. 2]). Were this otherwise, we would have to regard our definition of dimension as inadequate.
+
+\item 
+The space of matrices of size \(m\times n\) has dimension \(mn\). To see this, arrange the matrix entries in a single row of length \(mn\) and identify the space of \(m\times n\) matrices with the coordinate space \(\mathfrak{K}^{mn}\).
+
+\item 
+The function space \(\mathbb{R}^{(a,b)}\) in Example \ref{book:statement:1:1:example:4} of § \ref{book:section:1:1} is infinite-dimensional.
+
+\item 
+The space \(P_n\) of polynomials of degree \(\leqslant n-1\) in one variable is clearly \(n\)-dimensional. For example, the vectors \(1,t,\ldots,\allowbreak t^{n-1}\) are linearly independent.
+
+\item 
+The space of homogeneous forms of degree \(k\) in \(m\) variables has dimension \(n=\binom{k+m-1}{k}\) (verify this).
+
+\end{enumerate}
+In the last two examples, it is easy to exhibit families of \(n\) linearly independent vectors. To determine the dimension, however, we must still verify that there are no families of greater rank in these spaces. As is easy to see, we can avoid going through every possible family by using Theorem \ref{book:statement:1:2:theorem:2} or its corollary.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:1:2:definition:4}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Let \(V\) be an \(n\)-dimensional vector space over the field \(\mathfrak{K}\). Any family of \(n\) linearly independent vectors \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\in V\) is called a (finite linear) \emph{basis} for the space \(V\).
+
+It is convenient to take the basis of the zero-dimensional space to be the empty set of vectors. The existence of a basis in \(V\) follows from the definition of an \(n\)-dimensional space. The following theorem shows, in particular, how to construct a new basis from a given one.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:2:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let} \(V\) \emph{be a vector space over} \(\mathfrak{K}\) \emph{with basis} \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\). \emph{Then the following statements hold:}
+
+\OriginalAnchor{021}
+\BookHangingLabel{0}{i)}\emph{Every vector \(\mathbf{v}\in V\) can be expressed uniquely as a linear combination of \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\);}
+
+\BookHangingLabel{0}{ii)}\emph{Any family of \(s\leqslant n\) linearly independent vectors \(\mathbf{f}_1,\ldots,\allowbreak \mathbf{f}_s\) in \(V\) can be extended to a basis. In particular, any vector \(\mathbf{v}\ne\mathbf{0}\) can be included in a basis.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.}\par\nopagebreak
+\BookHangingLabel{0}{i)}Adjoin an arbitrary vector \(\mathbf{v}\in V\) to the given basis. By the definition of an \(n\)-dimensional space, the resulting family is linearly dependent. In a nontrivial relation
+
+\begin{equation*}
+\alpha\mathbf{v}+\alpha_1\mathbf{e}_1+\ldots+\alpha_n\mathbf{e}_n=\mathbf{0}
+\end{equation*}
+the coefficient \(\alpha\) must be nonzero. It follows that
+
+\begin{equation*}
+\mathbf{v}=(-\alpha^{-1}\alpha_1)\mathbf{e}_1+\ldots+(-\alpha^{-1}\alpha_n)\mathbf{e}_n
+\end{equation*}
+is a linear combination of the basis vectors.
+
+If there were two expansions
+
+\begin{equation*}
+\beta_1\mathbf{e}_1+\ldots+\beta_n\mathbf{e}_n=\mathbf{v}
+=\gamma_1\mathbf{e}_1+\ldots+\gamma_n\mathbf{e}_n
+\end{equation*}
+subtracting one from the other would give the relation
+
+\begin{equation*}
+(\beta_1-\gamma_1)\mathbf{e}_1+\ldots+(\beta_n-\gamma_n)\mathbf{e}_n=\mathbf{0},
+\end{equation*}
+Since \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\) are linearly independent, all the coefficients would have to be zero:
+
+\begin{equation*}
+\beta_1-\gamma_1=\ldots=\beta_n-\gamma_n=0,
+\end{equation*}
+that is, \(\beta_1=\gamma_1,\ldots,\allowbreak \beta_n=\gamma_n\). This proves uniqueness of the expansion.
+
+\BookHangingLabel{0}{ii)}Consider the family of vectors
+\begin{equation}\label{book:equation:1:2:1:1}
+\mathbf{f}_1,\ldots,\mathbf{f}_s;\mathbf{e}_1,\ldots,\mathbf{e}_n.
+\end{equation}
+Now remove from \eqref{book:equation:1:2:1:1} every vector that is a linear combination of the preceding vectors. Since \(\mathbf{f}_1,\ldots,\allowbreak \mathbf{f}_s\) are linearly independent by hypothesis, none of them will be removed, and the remaining family has the form
+
+\begin{equation}\label{book:equation:1:2:2:1}
+\mathbf{f}_1,\ldots,\mathbf{f}_s;\mathbf{e}_{i_1},\ldots,\mathbf{e}_{i_t}.
+\end{equation}
+Any nontrivial relation
+
+\begin{equation*}
+\alpha_1\mathbf{f}_1+\ldots+\alpha_s\mathbf{f}_s
++\beta_1\mathbf{e}_{i_1}+\ldots+\beta_t\mathbf{e}_{i_t}=\mathbf{0}
+\end{equation*}
+would have a nonzero coefficient \(\beta_k\ne 0\) with largest index \(k\), allowing us to express the vector \(\mathbf{e}_{i_k}\) as a linear combination of preceding vectors in \eqref{book:equation:1:2:2:1}, which the construction rules out. On the other hand, by i), every vector of \(V\) is a linear combination of the basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) and hence of the family \eqref{book:equation:1:2:1:1} and therefore of \eqref{book:equation:1:2:2:1}. Thus \eqref{book:equation:1:2:2:1} is a maximal linearly independent family. It is a basis of \(V\), and \(\mathbf{e}_{i_1},\ldots,\allowbreak \mathbf{e}_{i_t}\) are the vectors needed to complete the original family. \BookProofEnd{}
+
+\OriginalAnchor{022}
+The argument used to prove ii) is traditionally called the \emph{Steinitz exchange principle}. An immediate consequence of ii) is the implication
+
+\begin{equation*}
+V_1\mathrel{\underset{\ne}{\subset}}V_2\Longrightarrow r_1<r_2,
+\end{equation*}
+where \(V_1,V_2\) are subspaces of \(V\) of dimensions \(r_1,r_2\), respectively.
+
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:1:2:remark:1}\textbf{\BookStatementHead{neutral}{Remark \BookStatementValue}.} The number of elements in a basis of a finite-dimensional space \(V\) is independent of the choice of basis, and we sometimes regard a basis simply as a subset of \(V\). The numbering or order of the basis elements matters when using matrices, as we shall see. The structure of the index set of a basis is usually dictated by the problem at hand. The indices need not be natural numbers. For example, the basis \((\delta_x\mid x\in X)\) of delta functions (see Example \ref{book:statement:1:1:example:4} in § \ref{book:section:1:1}) for the space \(\mathfrak{K}^X\), where \(\mathfrak{K}\) is a field and \(|X|<\infty\), is naturally indexed by the elements \(x\in X\). If \(X\) is also a finite group, then the vector space \(\mathfrak{K}^X\) of functions on \(X\) with values in the field \(\mathfrak{K}\) can be made into an algebra of dimension \(|X|\) over \(\mathfrak{K}\) (see the definition at the end of § \ref{book:section:1:1}, subsection \ref{book:subsection:1:1:2}) by setting
+
+\begin{equation*}
+\delta_x\ast\delta_{x'}=\delta_{xx'}\qquad\forall x,x'\in X
+\end{equation*}
+and extending the multiplication by linearity to all functions \(f=\sum f(x)\delta_x\) and \(g=\sum g(x')\delta_{x'}\):
+
+\begin{equation*}
+f\ast g=\sum_{x,x'\in X}f(x)g(x')\delta_{xx'}
+=\sum_{y\in X}\left(\sum_{x\in X}f(x)g(x^{-1}y)\right)\delta_y.
+\end{equation*}
+This operation is called \emph{convolution of functions}. If \(X=\{x_1,x_2,\ldots,\allowbreak x_n\}\) and we choose in \(V\) a basis \((\Delta_1,\ldots,\allowbreak \Delta_n)\), with \(\Delta_i=\delta_{x_i}\), indexed by the natural numbers, we immediately face the problem of determining the index \(k\) in the formula \(\Delta_i\ast\Delta_j=\Delta_k\).
+
+\subsection[\BookHeading{Coordinates. Isomorphism of Spaces}{Coordinates. Isomorphism of Spaces}]{Coordinates. Isomorphism of Spaces}
+\label{book:subsection:1:2:3}
+The following definition makes sense by Theorem \ref{book:statement:1:2:theorem:3}.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:1:2:definition:5}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Let \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) be a basis of the vector space \(V\) over \(\mathfrak{K}\). The scalars \(\lambda_1,\ldots,\allowbreak \lambda_n\in\mathfrak{K}\) occurring in the expansion
+
+\begin{equation*}
+\mathbf{v}=\lambda_1\mathbf{e}_1+\ldots+\lambda_n\mathbf{e}_n,
+\end{equation*}
+are called the \emph{coordinates} of the vector \(\mathbf{v}\in V\) with respect to the given basis.
+
+If \(\mathbf{x}=\alpha_1\mathbf{e}_1+\ldots+\alpha_n\mathbf{e}_n\) and \(\mathbf{y}=\beta_1\mathbf{e}_1+\ldots+\beta_n\mathbf{e}_n\), then \(\mathbf{x}+\mathbf{y}=(\alpha_1+\beta_1)\mathbf{e}_1+\ldots+(\alpha_n+\beta_n)\mathbf{e}_n\). Thus, when vectors \(\mathbf{x}\) and \(\mathbf{y}\) are added, their coordinates are added componentwise. Also, since \(\lambda\mathbf{x}=\lambda\alpha_1\mathbf{e}_1+\ldots+\lambda\alpha_n\mathbf{e}_n\), multiplying \(\mathbf{x}\) by the scalar \(\lambda\) multiplies each coordinate of \(\mathbf{x}\) by that same scalar. A vector whose coordinates are all zero is the zero vector.
+
+If \(P_n\) is the space whose vectors are polynomials in \(\mathbb{R}[t]\) of degree \(\leqslant n-1\), then, as noted earlier, one basis
+\OriginalAnchor{023}
+consists of the vectors \(\mathbf{e}_0=1\), \(\mathbf{e}_1=t\), \(\ldots\), \(\mathbf{e}_{n-1}=t^{n-1}\). In this basis, the coordinates of the polynomial \(f(t)=\alpha_0+\alpha_1t+\ldots+\alpha_{n-1}t^{n-1}\) are its coefficients \(\alpha_0,\alpha_1,\ldots,\allowbreak \alpha_{n-1}\). But if we write the same polynomial \(f(t)\) as
+
+\begin{equation*}
+f(t)=f(\alpha)+f'(\alpha)(t-\alpha)+\ldots+\frac{f^{(n-1)}(\alpha)}{(n-1)!}(t-\alpha)^{n-1},
+\end{equation*}
+then in the basis \(\mathbf{e}'_0=1\), \(\mathbf{e}'_1=t-\alpha\), \(\ldots\), \(\mathbf{e}'_{n-1}=(t-\alpha)^{n-1}\) its coordinates are
+
+\begin{equation*}
+f(\alpha),\quad f'(\alpha),\quad \ldots,\quad \frac{f^{(n-1)}(\alpha)}{(n-1)!}.
+\end{equation*}
+In \(\mathbb{R}^n\), the coordinates of the vector \(\mathbf{x}=(\alpha_1,\alpha_2,\ldots,\allowbreak \alpha_n)\) with respect to the basis \(\mathbf{e}_1=(1,0,\ldots,\allowbreak 0)\), \(\mathbf{e}_2=(0,1,\ldots,\allowbreak 0)\), \(\ldots\), \(\mathbf{e}_n=(0,0,\ldots,\allowbreak 1)\) (previously written \(E_{(1)},E_{(2)},\ldots,\allowbreak E_{(n)}\)) are the numbers \(\alpha_1,\alpha_2,\ldots,\allowbreak \alpha_n\). This is why the space is called a coordinate space. But \(\mathbb{R}^n\) has infinitely many other bases, in which the same vector \(\mathbf{x}\) has different sets of coordinates.
+
+Now consider the general case. Let \(V\) be an \(n\)-dimensional vector space over the field \(\mathfrak{K}\), and let \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) and \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\) be two of its bases. The vectors of one basis can be expressed in terms of those of the other:
+
+\begin{equation}\label{book:equation:1:2:3:1}
+\begin{aligned}
+\mathbf{e}'_1&=a_{11}\mathbf{e}_1+a_{21}\mathbf{e}_2+\ldots+a_{n1}\mathbf{e}_n,\\
+&\quad\cdots\cdots\cdots\cdots\cdots\cdots\\
+\mathbf{e}'_n&=a_{1n}\mathbf{e}_1+a_{2n}\mathbf{e}_2+\ldots+a_{nn}\mathbf{e}_n.
+\end{aligned}
+\end{equation}
+The coefficients \(a_{ij}\in\mathfrak{K}\) determine the matrix
+
+\begin{equation*}
+A=(a_{ij})=\begin{Vmatrix}
+a_{11}&a_{12}&\ldots&a_{1n}\\
+a_{21}&a_{22}&\ldots&a_{2n}\\
+\cdots&\cdots&\cdots&\cdots\\
+a_{n1}&a_{n2}&\ldots&a_{nn}
+\end{Vmatrix},
+\end{equation*}
+called the \emph{change-of-basis matrix} from the basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) to \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\). The coordinates of the vector \(\mathbf{e}'_j\) with respect to the basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) are precisely the entries in column \(j\) of the matrix \(A\).
+
+Let the vector \(\mathbf{v}\in V\) have coordinates \(\lambda_1,\ldots,\allowbreak \lambda_n\) in the basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) and \(\lambda'_1,\ldots,\allowbreak \lambda'_n\) in a new basis \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\). Thus
+
+\begin{equation*}
+\lambda_1\mathbf{e}_1+\ldots+\lambda_n\mathbf{e}_n=\mathbf{v}=\lambda'_1\mathbf{e}'_1+\ldots+\lambda'_n\mathbf{e}'_n.
+\end{equation*}
+Substituting the expressions \eqref{book:equation:1:2:3:1} for \(\mathbf{e}'_j\) in terms of \(\mathbf{e}_i\) gives
+
+\begin{equation*}
+\begin{aligned}
+\mathbf{v}&=\lambda_1\mathbf{e}_1+\ldots+\lambda_n\mathbf{e}_n\\
+&=\lambda'_1(a_{11}\mathbf{e}_1+a_{21}\mathbf{e}_2+\ldots+a_{n1}\mathbf{e}_n)+\ldots\\
+&\quad\ldots+\lambda'_n(a_{1n}\mathbf{e}_1+a_{2n}\mathbf{e}_2+\ldots+a_{nn}\mathbf{e}_n),
+\end{aligned}
+\end{equation*}
+\OriginalAnchor{024}
+whence
+
+\begin{equation}\label{book:equation:1:2:4:1}
+\begin{aligned}
+\lambda_1&=a_{11}\lambda'_1+a_{12}\lambda'_2+\ldots+a_{1n}\lambda'_n,\\
+&\quad\cdots\cdots\cdots\cdots\cdots\cdots\\
+\lambda_n&=a_{n1}\lambda'_1+a_{n2}\lambda'_2+\ldots+a_{nn}\lambda'_n,
+\end{aligned}
+\end{equation}
+or, as we wrote in [ВА I, Chapter 2],
+
+\begin{equation*}\label{book:equation:1:2:4-prime:1}
+X=AX',\tag{$4'$}
+\end{equation*}
+where \(X=[\lambda_1,\ldots,\allowbreak \lambda_n]\) and \(X'=[\lambda'_1,\ldots,\allowbreak \lambda'_n]\) are the columns of old and new coordinates, respectively.
+
+Formulas \eqref{book:equation:1:2:4:1} and \eqref{book:equation:1:2:4-prime:1} express the old coordinates \(\lambda_1,\ldots,\allowbreak \lambda_n\) of the vector \(\mathbf{v}\) in terms of its new coordinates \(\lambda'_1,\ldots,\allowbreak \lambda'_n\) by a linear transformation of variables with matrix \(A\). We could instead have started by expressing \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\) in terms of \(\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n\) (both bases have equal standing in \(V\)). This would give
+
+\begin{equation}\label{book:equation:1:2:5:1}
+\lambda'_i=a'_{i1}\lambda_1+a'_{i2}\lambda_2+\ldots+a'_{in}\lambda_n,\qquad 1\leqslant i\leqslant n.
+\end{equation}
+The existence of these formulas means that the linear transformation with matrix \(A\) is invertible, so \(\det A\ne0\), and (5) takes the form
+
+\begin{equation*}
+X'=A^{-1}X,\qquad A^{-1}=(a'_{ij}).
+\end{equation*}
+We have thus proved the following theorem.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:2:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{When changing from the basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) of the space \(V\) to the basis \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\) specified by the matrix \(A\), the coordinates of a vector in the new basis are obtained from the old coordinates by the invertible linear transformation with matrix \(A^{-1}\).}
+
+Note that when the new (primed) basis is explicitly expressed in terms of the original basis by \eqref{book:equation:1:2:3:1}, the old coordinates are naturally expressed in terms of the new (primed) ones by \eqref{book:equation:1:2:4:1}. Pay attention to the order of summation. Expressing the new coordinates in terms of the old ones, by contrast, requires the laborious step of inverting the change-of-basis matrix. Coordinates let us reduce operations on vectors to operations on scalars, for example on numbers in \(\mathbb{R}\). Choosing an appropriate coordinate system (basis) often simplifies computations considerably. We now use the notion of a basis, or coordinate system, to identify algebraically vector spaces of the same dimension.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:1:2:definition:6}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Vector spaces \(V\) and \(W\) over a field \(\mathfrak{K}\) are called \emph{isomorphic} if there is a bijective map \(f:V\to W\) for which
+
+\begin{equation}\label{book:equation:1:2:6:1}
+f(\alpha\mathbf{u}+\beta\mathbf{v})=\alpha f(\mathbf{u})+\beta f(\mathbf{v})
+\end{equation}
+for all \(\alpha,\beta\in\mathfrak{K}\) and \(\mathbf{u},\mathbf{v}\in V\).
+
+In other words, \(f\) is an isomorphism between the additive groups of the spaces \(V\) and \(W\), with the additional property \(f(\alpha\mathbf{u})=\)
+
+\OriginalAnchor{025}
+\(=\alpha f(\mathbf{u})\). We also say that the map \(f\) is \emph{linear} over \(\mathfrak{K}\), or \emph{\(\mathfrak{K}\)-linear}. The definition of a group isomorphism implies that the map \(f^{-1}\) is also an isomorphism from \(W\) to \(V\). Moreover, the composition of the isomorphisms
+
+\begin{equation*}
+U\xrightarrow{g}V\xrightarrow{f}W
+\end{equation*}
+is the isomorphism \(f\circ g:U\to W\). It is immediate that dimension is an invariant under isomorphism. If \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) is a basis of \(V\), then \((f(\mathbf{e}_1),\ldots,\allowbreak f(\mathbf{e}_n))\) is a basis of \(W\), and conversely. The following theorem shows that there are no other invariants under isomorphism.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:2:theorem:5}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{All vector spaces of the same dimension \(n\) over \(\mathfrak{K}\) are isomorphic. More precisely, they are all isomorphic to the coordinate space \(\mathfrak{K}^n\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Let \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) be a basis of the \(n\)-dimensional space \(V\). The coordinates \(\alpha_1,\ldots,\allowbreak \alpha_n\) of any vector \(\mathbf{x}=\alpha_1\mathbf{e}_1+\ldots+\alpha_n\mathbf{e}_n\) are uniquely determined, so the correspondence
+
+\begin{equation*}
+f:\mathbf{x}\mapsto(\alpha_1,\ldots,\alpha_n)
+\end{equation*}
+between the vectors of \(V\) and of \(\mathfrak{K}^n\) is bijective. If \(\mathbf{y}=\beta_1\mathbf{e}_1+\ldots+\beta_n\mathbf{e}_n\), then
+
+\begin{equation*}
+\alpha\mathbf{x}+\beta\mathbf{y}=(\alpha\alpha_1+\beta\beta_1)\mathbf{e}_1+\ldots+(\alpha\alpha_n+\beta\beta_n)\mathbf{e}_n.
+\end{equation*}
+Hence
+
+\begin{equation*}
+\begin{aligned}
+f(\alpha\mathbf{x}+\beta\mathbf{y})
+&=(\alpha\alpha_1+\beta\beta_1,\ldots,\alpha\alpha_n+\beta\beta_n)\\
+&=\alpha(\alpha_1,\ldots,\alpha_n)+\beta(\beta_1,\ldots,\beta_n)\\
+&=\alpha f(\mathbf{x})+\beta f(\mathbf{y}),
+\end{aligned}
+\end{equation*}
+which is exactly the required property of an isomorphism. \BookProofEnd{}
+
+In essence, the theorem says that choosing a basis of \(V\) takes us to \(\mathfrak{K}^n\). But restricting the study of linear problems to \(\mathfrak{K}^n\) would be very inconvenient, since the real goal is to obtain results that do not depend on any particular properties of the basis. Moreover, passing to \(\mathfrak{K}^n\) obscures the intuitive character of many vector spaces, such as ordinary three-dimensional space and spaces of polynomials.
+
+\textbf{Warning.} An isomorphism between two vector spaces \(V,W\), if one exists, is unique in only two special cases. (a) \(V=W=\{\mathbf{0}\}\). (b) \(\dim V=1=\dim W\) and \(\mathfrak{K}\) is the field of two elements. Try proving this. In every other case, there are many isomorphisms.
+
+Sometimes two vector spaces are related by an isomorphism that does not depend on any arbitrary choice, such as the choice of bases for \(V\) and \(W\). We call such isomorphisms \emph{canonical} or \emph{natural}, and refer to all the others as “accidental.” The next section gives a characteristic example of a natural isomorphism.
+
+\OriginalAnchor{026}
+\subsection[\BookHeading{Intersection and Sum of Subspaces}{Intersection and Sum of Subspaces}]{Intersection and Sum of Subspaces}
+\label{book:subsection:1:2:4}
+We apply the familiar set operations of intersection and union to subspaces. The intersection \(U_1\cap U_2\) of two subspaces \(U_1,U_2\subset V\) is clearly a subspace. The same holds for the intersection \(U=\bigcap_{i\in I}U_i\) of any family \(\{U_i\mid i\in I\}\) of subspaces, although \(U\) may be the zero subspace. Indeed, the zero vector lies in every \(U_i\), so it lies in \(U\) and hence \(U\) is nonempty. If \(\mathbf{x},\mathbf{y}\in U\), then any linear combination \(\alpha\mathbf{x}+\beta\mathbf{y}\) lies in every \(U_i\), and therefore \(\alpha\mathbf{x}+\beta\mathbf{y}\in U\).
+
+The union \(U_1\cup U_2\) of two subspaces need not be a subspace. For example, if \(\mathbf{e}_1,\mathbf{e}_2\) are linearly independent vectors in \(V\) and \(U_1=\langle\mathbf{e}_1\rangle\), \(U_2=\langle\mathbf{e}_2\rangle\), then \(U_1\cup U_2\) does not contain \(\mathbf{e}_1+\mathbf{e}_2\).
+
+The smallest subspace of \(V\) that contains \(U_1\) and \(U_2\) is clearly
+
+\begin{equation*}
+U=\{\mathbf{u}_1+\mathbf{u}_2\mid\mathbf{u}_1\in U_1,\ \mathbf{u}_2\in U_2\}.
+\end{equation*}
+This subspace is called the \emph{sum} of \(U_1,U_2\) and is denoted by \(U_1+U_2\). Clearly, \(U_1+U_2=U_2+U_1\), and \(U_1+U_2=U_2\) if and only if \(U_1\subset U_2\). The sum of any finite number of subspaces \(U_1,\ldots,\allowbreak U_m\) is defined similarly. Namely, \(U_1+\ldots+U_m\) is the smallest subspace containing all the vectors of \(U_i,\ 1\leqslant i\leqslant m\) and all their linear combinations. There is no need to specify an order of association, since \(U_i+(U_j+U_k)=(U_i+U_j)+U_k\).
+
+Suppose \(A,B\) are figures in three-dimensional physical space, possibly with a nonempty intersection \(A\cap B\), and \(\operatorname{vol}(A)\) and \(\operatorname{vol}(B)\) are their volumes. Then
+
+\begin{equation*}
+\operatorname{vol}(A\cup B)=\operatorname{vol}(A)+\operatorname{vol}(B)-\operatorname{vol}(A\cap B).
+\end{equation*}
+The following theorem gives the analogue for spaces.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:2:theorem:6}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \(U\) and \(W\) be finite-dimensional subspaces of the vector space \(V\). Then}\footnote{Formula \eqref{book:equation:1:2:7:1} is associated with Hermann Grassmann (1809–1877).}
+
+\begin{equation}\label{book:equation:1:2:7:1}
+\dim(U+W)=\dim U+\dim W-\dim(U\cap W).
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Put
+
+\begin{equation*}
+\dim U=k,\qquad\dim W=l,\qquad\dim(U\cap W)=m.
+\end{equation*}
+Since \((U\cap W)\subset U,W\), we have \(m\leqslant k,\ m\leqslant l\). In \(U\cap W\), choose a basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)\). By Theorem \ref{book:statement:1:2:theorem:3}, extend it both to a basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m;\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_{k-m})\) of the subspace \(U\) and to a basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m;\mathbf{b}_1,\ldots,\allowbreak \mathbf{b}_{l-m})\) of the subspace \(W\). Each vector of the sum \(U+W\) has the form \(\mathbf{u}+\mathbf{w}\), where \(\mathbf{u}\in U,\ \mathbf{w}\in W\). This gives
+
+\begin{equation*}
+U+W=\langle\mathbf{e}_1,\ldots,\mathbf{e}_m;\mathbf{a}_1,\ldots,\mathbf{a}_{k-m};\mathbf{b}_1,\ldots,\mathbf{b}_{l-m}\rangle.
+\end{equation*}
+\OriginalAnchor{027}
+The proof will be complete if we show that the family
+
+\begin{equation*}
+\mathbf{e}_1,\ldots,\mathbf{e}_m;\ \mathbf{a}_1,\ldots,\mathbf{a}_{k-m};\ \mathbf{b}_1,\ldots,\mathbf{b}_{l-m}
+\end{equation*}
+is linearly independent and hence that
+
+\begin{equation*}
+\dim(U+W)=m+(k-m)+(l-m)=k+l-m,
+\end{equation*}
+in agreement with \eqref{book:equation:1:2:7:1}. Suppose this is false, and let
+
+\begin{equation*}\label{book:equation:1:2:star:1}
+\sum_{s=1}^{m}\gamma_s\mathbf{e}_s+\sum_{i=1}^{k-m}\alpha_i\mathbf{a}_i+\sum_{j=1}^{l-m}\beta_j\mathbf{b}_j=\mathbf{0}\tag{*}
+\end{equation*}
+be a nontrivial linear relation. Then
+
+\begin{equation*}
+\sum_{s=1}^{m}\gamma_s\mathbf{e}_s+\sum_{i=1}^{k-m}\alpha_i\mathbf{a}_i=-\sum_{j=1}^{l-m}\beta_j\mathbf{b}_j,
+\end{equation*}
+where the element on the left belongs to \(U\) and the element on the right belongs to \(W\). Both sides thus represent a vector in \(U\cap W\), so we can write \(-\sum_{j=1}^{l-m}\beta_j\mathbf{b}_j=\sum_{s=1}^m\delta_s\mathbf{e}_s\), or
+
+\begin{equation*}
+\sum_{s=1}^{m}\delta_s\mathbf{e}_s+\sum_{j=1}^{l-m}\beta_j\mathbf{b}_j=\mathbf{0}.
+\end{equation*}
+Any linear relation among the vectors of the basis \(\{\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m;\mathbf{b}_1,\ldots,\allowbreak \mathbf{b}_{l-m}\}\) of the subspace \(W\) must be trivial. In particular, \(\beta_1=\cdots=\beta_{l-m}=0\), so (*) becomes a linear relation among the vectors of the basis \(\{\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m;\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_{k-m}\}\) of the subspace \(U\). This relation must also be trivial, so \(\gamma_1=\cdots=\gamma_m=\alpha_1=\cdots=\alpha_{k-m}=0\). This is the desired contradiction. \BookProofEnd{}
+
+Since the dimension of the sum \(U+W\) is at most the dimension of the ambient space \(V\), Theorem \ref{book:statement:1:2:theorem:6} often lets us conclude that the intersection of subspaces is nontrivial. For example, any two planes in a three-dimensional space, or any two three-dimensional subspaces of a five-dimensional vector space, must contain a common line, since \(\dim U+\dim W>\dim V\) in both cases.
+
+We make the following remark about terminology.
+
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:1:2:remark:2}\textbf{\BookStatementHead{neutral}{Remark \BookStatementValue}.} An \(n\)-dimensional space \(V\) has subspaces of every smaller dimension, as is readily seen by placing \(V\) at the end of the chain of subspaces
+
+\begin{equation*}
+0\subset V_1\subset V_2\subset\cdots\subset V_{n-1}\subset V_n=V=\langle\mathbf{e}_1,\ldots,\mathbf{e}_n\rangle,
+\end{equation*}
+where \(V_i=\langle\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_i\rangle\). One-dimensional vector spaces are called \emph{lines}, two-dimensional ones are called \emph{planes}, and \(k\)-dimensional ones for \(k\geqslant 3\) are called
+\OriginalAnchor{028}
+\emph{\(k\)-dimensional planes}. Let \(U\) be a subspace of the vector space \(V\). The difference
+
+\begin{equation*}
+\operatorname{codim}U=\dim V-\dim U
+\end{equation*}
+is called the \emph{codimension} of the subspace \(U\). Any subspace of codimension 1 is called a \emph{hyperplane}. The notion of a hyperplane is relative. A line is a hyperplane in a two-dimensional vector space \(W\), but it ceases to be one if \(W\) is viewed as a plane in a higher-dimensional vector space \(V\).\footnote{Translator’s note. The dimension difference here assumes that \(V\) is finite-dimensional. In general, define \(\operatorname{codim}_V U=\dim(V/U)\), as needed in Exercise \hyperref[book:statement:1:2:exercise:9]{1.2.9}.}
+
+\subsection[\BookHeading{Direct sums}{Direct sums}]{Direct sums}
+\label{book:subsection:1:2:5}
+In a sum of nonzero subspaces
+
+\begin{equation}\label{book:equation:1:2:8:1}
+U=U_1+U_2+\cdots+U_m
+\end{equation}
+every vector \(u\in U\) can be expressed as
+
+\begin{equation}\label{book:equation:1:2:9:1}
+\mathbf{u}=\mathbf{u}_1+\mathbf{u}_2+\cdots+\mathbf{u}_m,\qquad \mathbf{u}_i\in U_i,
+\end{equation}
+and in general this expression is not unique.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:1:2:definition:7}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} If every vector \(\mathbf{u}\in U\) can be expressed in one and only one way in the form \eqref{book:equation:1:2:9:1}, then the sum \eqref{book:equation:1:2:8:1} is called a \emph{direct sum} and denoted by
+
+\begin{equation*}
+U=U_1\oplus U_2\oplus\cdots\oplus U_m.
+\end{equation*}
+The sum \eqref{book:equation:1:2:8:1} is also direct if only the zero vector has a unique expression of the form \eqref{book:equation:1:2:9:1}. That is,
+
+\begin{equation*}
+\mathbf{0}=\mathbf{u}_1+\mathbf{u}_2+\cdots+\mathbf{u}_m\implies\mathbf{u}_1=\mathbf{0},\ \mathbf{u}_2=0,\ \ldots,\ \mathbf{u}_m=0.
+\end{equation*}
+Indeed, if this weaker condition holds, then two decompositions
+
+\begin{equation*}
+\mathbf{u}_1+\mathbf{u}_2+\cdots+\mathbf{u}_m=\mathbf{u}=\mathbf{u}'_1+\mathbf{u}'_2+\cdots+\mathbf{u}'_m
+\end{equation*}
+would imply \(\mathbf{0}=(\mathbf{u}_1-\mathbf{u}'_1)+(\mathbf{u}_2-\mathbf{u}'_2)+\cdots+(\mathbf{u}_m-\mathbf{u}'_m)\), where \(\mathbf{u}_i-\mathbf{u}'_i\in U_i\). The assumption gives \(\mathbf{u}_i-\mathbf{u}'_i=\mathbf{0}\) for \(1\leqslant i\leqslant m\), so \(\mathbf{u}_1=\mathbf{u}'_1\), \(\mathbf{u}_2=\mathbf{u}'_2\), …, \(\mathbf{u}_m=\mathbf{u}'_m\). Thus the decomposition is a direct sum.
+
+We adopt the notation
+
+\begin{equation*}
+U_1+\cdots+\widehat{U}_i+\cdots+U_m=U_1+\cdots+U_{i-1}+U_{i+1}+\cdots+U_m.
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:2:theorem:7}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The sum \(U=U_1+U_2+\cdots+U_m\) is direct if and only if}
+
+\begin{equation}\label{book:equation:1:2:10:1}
+U_i\cap(U_1+\cdots+\widehat{U}_i+\cdots+U_m)=\mathbf{0}
+\end{equation}
+\emph{for \(i=1,2,\ldots,\allowbreak m\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Suppose the sum is direct. Consider an arbitrary vector \(\mathbf{x}\in U_i\cap(U_1+\cdots+\widehat{U}_i+\cdots+U_m)\), where
+\OriginalAnchor{029}
+the index \(i\) is fixed. Then \(\mathbf{x}=\mathbf{u}_1+\cdots+\widehat{\mathbf{u}}_i+\cdots+\mathbf{u}_m\), and we obtain two decompositions of the zero vector:
+
+\begin{equation*}
+\begin{aligned}
+\mathbf{0}+\cdots+\mathbf{0}+\mathbf{0}+\mathbf{0}+\cdots+\mathbf{0}&=\mathbf{0}=\\
+&=\mathbf{u}_1+\cdots+\mathbf{u}_{i-1}+(-\mathbf{x})+\mathbf{u}_{i+1}+\cdots+\mathbf{u}_m.
+\end{aligned}
+\end{equation*}
+Since the sum is direct, the decompositions must coincide. In particular, \(-\mathbf{x}=\mathbf{0}\), so equality \eqref{book:equation:1:2:10:1} holds.
+
+Conversely, assume \eqref{book:equation:1:2:10:1} and let us prove that the decomposition of the zero vector is unique. As we know, this suffices for the sum to be direct. Start with any decomposition
+
+\begin{equation*}
+\mathbf{0}=\mathbf{a}_1+\cdots+\mathbf{a}_i+\cdots+\mathbf{a}_m.
+\end{equation*}
+Then for each \(i=1,2,\ldots,\allowbreak m\) we have
+
+\begin{equation*}
+\begin{aligned}
+-\mathbf{a}_i&=\mathbf{a}_1+\cdots+\mathbf{a}_{i-1}+\mathbf{a}_{i+1}+\cdots+\mathbf{a}_m\in\\
+&\quad\in U_i\cap(U_1+\cdots+\widehat U_i+\cdots+U_m)=\mathbf{0}.
+\end{aligned}
+\end{equation*}
+Consequently, \(\mathbf{a}_i=\mathbf{0}\). \BookProofEnd{}
+
+When \(m=2\), Theorem \ref{book:statement:1:2:theorem:7} takes a particularly simple form: \emph{the sum \(U=U_1+U_2\) is direct} \(\Longleftrightarrow U_1\cap U_2=0\). In particular, by \eqref{book:equation:1:2:7:1} we obtain \(\dim U=\dim U_1+\dim U_2\). The following theorem generalizes this property.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:2:theorem:8}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The sum \(U=U_1+U_2+\cdots+U_m\) of finite-dimensional subspaces is direct if and only if}\footnote{Translator’s note. The finite-dimensional hypothesis is implicit in the original. For \(U_1=U_2=\mathfrak K[t]\), the cardinal dimension equality is \(\aleph_0=\aleph_0+\aleph_0\), although the sum is not direct.}
+
+\begin{equation}\label{book:equation:1:2:11:1}
+\dim U=\sum_{i=1}^m\dim U_i.
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} We use induction on \(m\). The case \(m=2\) was established above. For arbitrary \(m\), use Theorems \ref{book:statement:1:2:theorem:6} and \ref{book:statement:1:2:theorem:7}. Namely, if the original sum is direct, then the sum \(U_1+\cdots+\widehat U_i+\cdots+U_m\) is also direct, and hence
+
+\begin{equation*}
+\begin{aligned}
+\dim U&=\dim U_i+\dim(U_1+\cdots+\widehat U_i+\cdots+U_m)-\\
+&\quad-\dim U_i\cap(U_1+\cdots+\widehat U_i+\cdots+U_m)=\\
+&=\dim U_i+\bigl(\dim U_1+\cdots+\widehat{\dim U_i}+\cdots+\dim U_m\bigr)\\
+&\quad-0=\sum_{i=1}^m\dim U_i.
+\end{aligned}
+\end{equation*}
+Conversely, if \eqref{book:equation:1:2:11:1} holds, combining the bases of the subspaces \(U_i\) gives a basis of \(U\). Hence the sum is direct. \BookProofEnd{}
+
+A variation on the same theme is
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:2:theorem:9}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Given any \(m\)-dimensional subspace \(U\) of a vector space \(V\) of dimension \(n\), there is an \((n-m)\)-dimensional subspace \(W\) such that \(V=U\oplus W\) (\(U\) and \(W\) are called complementary subspaces).}
+
+\OriginalAnchor{030}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The result follows immediately by extending any basis \((\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_m)\) of \(U\) to a basis \((\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_m;\mathbf{b}_1,\ldots,\allowbreak \mathbf{b}_{n-m})\) of \(V\) using Theorem \ref{book:statement:1:2:theorem:3} and setting \(W=\langle\mathbf{b}_1,\ldots,\allowbreak \mathbf{b}_{n-m}\rangle\). \BookProofEnd{}
+
+So far, we have considered direct sums within a fixed vector space \(V\). Such direct sums are often called \emph{internal}. Sometimes, however, we need to consider the \emph{external} direct sum \(U\oplus W\) of two vector spaces over the same field \(\mathfrak{K}\) that have not already been embedded as subspaces in any space. In this case, \(U\oplus W\) means the set \(V=U\times W\) of all ordered pairs \((\mathbf{u},\mathbf{w})\) with \(\mathbf{u}\in U\) and \(\mathbf{w}\in W\). Vector addition in \(V\) and scalar multiplication are defined by
+
+\begin{equation*}
+\alpha(\mathbf{u},\mathbf{w})+\beta(\mathbf{u}',\mathbf{w}')=(\alpha\mathbf{u}+\beta\mathbf{u}',\alpha\mathbf{w}+\beta\mathbf{w}').
+\end{equation*}
+This is like constructing a plane from its two coordinate axes.
+
+The vectors \((\mathbf{u},\mathbf{0})\) span a subspace of \(V\), denoted \(\widetilde{U}\), which is isomorphic to \(U\), while the vectors \((\mathbf{0},\mathbf{w})\) span the subspace \(\widetilde{W}\), which is isomorphic to \(W\). The isomorphisms \((\mathbf{u},\mathbf{0})\mapsto\mathbf{u}\) and \((\mathbf{0},\mathbf{w})\mapsto\mathbf{w}\) are evident, and we can also write
+
+\begin{equation*}
+\underbrace{U\oplus W}_{\ExternalSumLabel}=V=\underbrace{\widetilde{U}\oplus\widetilde{W}}_{\InternalSumLabel},
+\end{equation*}
+because we already regard \(\widetilde{U}\oplus\widetilde{W}\) as the direct sum of subspaces of the given vector space \(V\). In what follows, we will be concerned primarily with internal direct sums, so we omit the qualifier.
+
+\subsection[\BookHeading{Quotient spaces}{Quotient spaces}]{Quotient spaces}
+\label{book:subsection:1:2:6}
+A given subspace \(L\subset V\) has, in general, many complementary subspaces \(M\subset V\) such that \(V=L\oplus M\). All these complements, however, are isomorphic to a single vector space constructed from \(V\) and \(L\) in an invariant way that involves no arbitrary choices.
+
+Regard \(V\) and \(L\) as additive abelian groups. The set
+
+\begin{equation*}
+\mathbf{x}+L=\{\mathbf{x}+\mathbf{y}\mid\mathbf{y}\in L\}
+\end{equation*}
+is called a \emph{coset} of \(V\) modulo \(L\), and the vector \(\mathbf{x}\) is called a \emph{representative} of that coset. If \(\mathbf{z}\in(\mathbf{x}+L)\cap(\mathbf{x}'+L)\), then \(\mathbf{x}+\mathbf{y}=\mathbf{x}'+\mathbf{y}'=\mathbf{z}\) and \(\mathbf{x}+L=\mathbf{x}'+L=\mathbf{z}+L\). Thus two cosets are either disjoint or equal. For fixed \(L\), set \(\overline{\mathbf{x}}:=\mathbf{x}+L\). Every vector \(\mathbf{v}\in V\) belongs to some coset. If \(\overline V=V/L\) is the set of all cosets of \(V\) modulo \(L\), we give \(\overline V\) an abelian group structure by the rule \(\overline{\mathbf{x}}+\overline{\mathbf{x}'}=\overline{\mathbf{x}+\mathbf{x}'}\). The commutative and associative laws are verified
+\OriginalAnchor{031}
+directly. Clearly, \(\overline{\mathbf{0}}=L\) is the zero element of this abelian group: \(\overline{\mathbf{x}}+\overline{\mathbf{0}}=\overline{\mathbf{x}+\mathbf{0}}=\overline{\mathbf{x}}\). Also, \(-\overline{\mathbf{x}}=\overline{-\mathbf{x}}\).
+
+Set \(\lambda\overline{\mathbf{x}}=\overline{\lambda\mathbf{x}}\), that is, \(\lambda(\mathbf{x}+L)=\lambda\mathbf{x}+L\ \forall\lambda\in\mathfrak{K}\). All the axioms VS\textsubscript{1}–VS\textsubscript{8} in § \ref{book:section:1:1} are then readily verified. For example,
+
+\begin{equation*}
+1\cdot(\mathbf{x}+L)=1\cdot\mathbf{x}+L=\mathbf{x}+L,
+\end{equation*}
+\begin{equation*}
+\alpha(\beta(\mathbf{x}+L))=\alpha(\beta\mathbf{x}+L)=\alpha\beta\mathbf{x}+L=(\alpha\beta)(\mathbf{x}+L).
+\end{equation*}
+Thus \(\overline{V}=V/L\) has a natural vector space structure. It is called the \emph{quotient space} of \(V\) by the subspace \(L\) (or the quotient modulo \(L\)). Instead of cosets we could use the classes of the equivalence relation defined by the congruence
+
+\begin{equation*}
+\mathbf{x}\equiv\mathbf{x}'\pmod L\iff\mathbf{x}-\mathbf{x}'\in L,
+\end{equation*}
+but this would merely restate the same construction.
+
+\BookStatementStart\setcounter{bookexample}{6}\BookNumberedStatement{example}{book:statement:1:2:example:7}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let \(V=\mathbb{R}^2\) be the coordinate plane and let \(L\) be the \(x\)-axis. A complementary subspace \(M\) can be any line through \(O\) other than the horizontal axis (see Fig. \ref{book:figure:02}).
+
+The complement \(M\) meets each line parallel to the \(x\)-axis in exactly one point, so \(M\) parametrizes the set of all such lines. This set is precisely \(V/L\).
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{02}
+\end{minipage}\end{figure}
+
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:2:theorem:10}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \(V=L\oplus M\) be a direct sum of subspaces, with \(L,M\subset V\). Then the map \(f\colon\mathbf{u}\mapsto\mathbf{u}+L\) (\(\mathbf{u}\in M\)) is an isomorphism between \(M\) and \(V/L\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Indeed, \(f\) is a linear map because
+
+\begin{equation*}
+\begin{aligned}f(\alpha\mathbf{u}+\beta\mathbf{v})&=\alpha\mathbf{u}+\beta\mathbf{v}+L\\&=\alpha(\mathbf{u}+L)+\beta(\mathbf{v}+L)=\alpha f(\mathbf{u})+\beta f(\mathbf{v}).\end{aligned}
+\end{equation*}
+Let \(\mathbf{v}+L\) be any element of \(V/L\). By hypothesis \(\mathbf{v}=\mathbf{x}+\mathbf{y}\) with \(\mathbf{x}\in L\) and \(\mathbf{y}\in M\), so \(\mathbf{v}+L=\mathbf{x}+\mathbf{y}+L=\mathbf{y}+(\mathbf{x}+L)=\mathbf{y}+L=f(\mathbf{y})\). This shows that \(f\) is surjective. Next, if \(\mathbf{u}\in\operatorname{Ker} f\), then \(\mathbf{u}+L=L\), and hence \(\mathbf{u}\in L\). But \(\mathbf{u}\in M\) and \(L\cap M=\mathbf{0}\). Therefore \(\mathbf{u}=\mathbf{0}\), so \(\operatorname{Ker} f=\mathbf{0}\). Thus \(f\) is a bijection. \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:1:2:corollary:unnumbered:p31}{Corollary}\textbf{\BookStatementHead{result}{Corollary}.} \emph{Let \(L\) be a subspace of a finite-dimensional space \(V\). Then}
+
+\begin{equation*}
+\dim V/L=\dim V-\dim L.
+\end{equation*}
+\emph{In other words}, \(\dim V/L=\operatorname{codim}_V L\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By Theorem \ref{book:statement:1:2:theorem:9} there is a subspace \(M\subset V\) such that \(V=L\oplus M\) and \(\dim M=\dim V-\dim L\). By Theorem \ref{book:statement:1:2:theorem:10}, just proved, this subspace \(M\) is isomorphic to the quotient space \(V/L\). \BookProofEnd{}
+
+\OriginalAnchor{032}
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:1:2:exercise:1}How many \(k\)-dimensional subspaces, with \(1\leqslant k\leqslant n\), does an \(n\)-dimensional vector space \(V\) over the field \(\mathbb{F}_q\) with \(q\) elements have?
+
+\BookExerciseStart{2}{}{book:statement:1:2:exercise:2}Determine the dimension of the space of real square matrices of order \(n\) that are (a) symmetric, (b) skew-symmetric, or (c) of trace zero, in each case separately.
+
+\BookExerciseStart{3}{}{book:statement:1:2:exercise:3}What is the dimension of the space of all polynomials \(f(t)\) of degree \(\leqslant n\) in one variable subject to \(f(1)=0\)? Find a basis of this space.
+
+\BookExerciseStart{4}{}{book:statement:1:2:exercise:4}Prove that the sum \(U=U_1+U_2+\ldots+U_m\) is direct if and only if
+
+\begin{equation*}
+(U_1+\ldots+U_{i-1})\cap U_i=\mathbf{0},\qquad 1<i\leqslant m.
+\end{equation*}
+\BookExerciseStart{5}{}{book:statement:1:2:exercise:5}Find the change-of-basis matrix from the basis \((1,t,\ldots,\allowbreak t^{n-1})\) of the space \(P_n\) to the basis \((1,(t-\alpha),\ldots,\allowbreak (t-\alpha)^{n-1})\) of the same space.
+
+\BookExerciseStart{6}{}{book:statement:1:2:exercise:6}Let \(\theta\) be a complex root of a polynomial irreducible over \(\mathbb{Q}\), with \(f\in\mathbb{Q}[t]\). Find the dimension over \(\mathbb{Q}\) of the space \(\mathbb{Q}[\theta]=\langle 1,\theta,\ldots,\allowbreak \theta^k,\ldots\rangle_{\mathbb{Q}}\).
+
+\BookExerciseStart{7}{}{book:statement:1:2:exercise:7}Prove that the cancellation law fails for direct sums. That is, the equality \(U\oplus W_1=U\oplus W_2\) with the common summand \(U\) does not generally imply \(W_1=W_2\).
+
+\BookExerciseStart{8}{}{book:statement:1:2:exercise:8}Determine whether the quotient space \(\mathfrak{K}[t]/L\) is finite-dimensional in each of the following cases:
+
+\BookHangingLabel{2}{a)}\(L\) is the subspace \(P_n\) of polynomials in \(t\) of degree \(\leqslant n-1\).
+\BookHangingLabel{2}{b)}\(L\) is the subspace of polynomials divisible by \(t^n\).
+\BookHangingLabel{2}{c)}\(L\) is the subspace of polynomials in \(t^2\).
+
+\BookExerciseStart{9}{}{book:statement:1:2:exercise:9}Prove the following analogue of Grassmann's formula:
+
+\begin{equation*}
+\operatorname{codim}(U+W)+\operatorname{codim}(U\cap W)=\operatorname{codim}U+\operatorname{codim}W
+\end{equation*}
+\BookExerciseContinue{}(\(U\) and \(W\) are subspaces of finite codimension in a vector space \(V\) that need not be finite-dimensional.)
+
+\BookExerciseStart{10}{}{book:statement:1:2:exercise:10}Using the terminology of Example \ref{book:statement:1:1:example:8} in § \ref{book:section:1:1}, consider the trivial semimagic matrices
+
+\begin{equation*}
+0,\qquad E=\begin{Vmatrix}1&&&\\&1&&\\&&\ddots&\\&&&1\end{Vmatrix},\qquad D=\begin{Vmatrix}&&&1\\&&1&\\&\reflectbox{\(\ddots\)}&&\\1&&&\end{Vmatrix},\qquad S=\begin{Vmatrix}1&1&\ldots&1\\1&1&\ldots&1\\\multicolumn{4}{c}{\ldots\ldots\ldots}\\1&1&\ldots&1\end{Vmatrix}.
+\end{equation*}
+\BookExerciseContinue{}Find \(\dim\operatorname{SMag}_n(\mathbb{Q})\) and \(\dim\operatorname{Mag}_n(\mathbb{Q})\)? Clearly, \(\operatorname{SMag}_2(\mathbb{Q})=\langle E,D\rangle_{\mathbb{Q}}\). In this case \(S=E+D\) is the only magic matrix, up to a rational factor. For \(n=3\) we can give a less obvious magic matrix,
+
+\begin{equation*}
+A=\begin{Vmatrix}1&2&0\\0&1&2\\2&0&1\end{Vmatrix}.
+\end{equation*}
+\BookExerciseContinue{}Compute the dimensions above for \(n=3\) and \(n=4\).
+
+\BookExerciseStart{11}{}{book:statement:1:2:exercise:11}Prove the direct sum decomposition \((n\geqslant3)\)
+
+\begin{equation*}
+\operatorname{SMag}_n(\mathbb{Q})=\operatorname{Mag}_n(\mathbb{Q})\oplus\mathbb{Q}E\oplus\mathbb{Q}D.
+\end{equation*}
+\BookExerciseStart{12}{}{book:statement:1:2:exercise:12}Let \(V_1,\ldots,\allowbreak V_k\) be subspaces of an \(n\)-dimensional vector space \(V\). Prove that if \(\dim V_1+\ldots+\dim V_k>n(k-1)\), then \(\bigcap_{i=1}^k V_i\ne\mathbf{0}\). This directly generalizes the consequences of formula \eqref{book:equation:1:2:7:1}.
+
+\OriginalAnchor{033}
+\section[\BookHeading{The dual space}{The dual space}]{The dual space}
+\BookSectionLabel{book:section:1:3}
+\subsection[\BookHeading{Linear functionals}{Linear functionals}]{Linear functionals}
+\label{book:subsection:1:3:1}
+With every finite-dimensional vector space \(V\) over a field \(\mathfrak{K}\) we can associate another vector space that stands in a special relation of duality to \(V\). To do so, we introduce the following definition.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:1:3:definition:1}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A map \(f\colon V\to\mathfrak{K}\) with the property
+
+\begin{equation*}
+f(\alpha\mathbf{x}+\beta\mathbf{y})=\alpha f(\mathbf{x})+\beta f(\mathbf{y})\qquad\forall\alpha,\beta\in\mathfrak K;\quad\mathbf{x},\mathbf{y}\in V,
+\end{equation*}
+is called a \emph{linear function} on \(V\), also known as a \emph{linear form} or \emph{linear functional}. The latter term is more common in the theory of infinite-dimensional spaces.
+
+Choose a basis of \(V\), say \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\). The result of applying the linear functional \(f\) to the vector \(\mathbf{x}=\lambda_1\mathbf{e}_1+\ldots+\lambda_n\mathbf{e}_n\) can then be written as
+
+\begin{equation}\label{book:equation:1:3:1:1}
+f(\mathbf{x})=\lambda_1\beta_1+\ldots+\lambda_n\beta_n,
+\end{equation}
+where \(\beta_i=f(\mathbf e_i)\) are scalars that depend only on the choice of basis. Conversely, for a given basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\), any choice of scalars \(\beta_i\in\mathfrak K\), \(i=1,\ldots,\allowbreak n\) clearly determines exactly one linear functional. It is important to remember, however, that neither the definition of a linear functional nor the equivalent identities
+
+\begin{equation*}
+f(\mathbf{x}+\mathbf y)=f(\mathbf{x})+f(\mathbf y),\quad f(\lambda\mathbf{x})=\lambda f(\mathbf{x})
+\end{equation*}
+refer to a choice of basis. The definition of a linear functional is therefore invariant under a change of basis. If we express the values of the linear functional \(f\) as in \eqref{book:equation:1:3:1:1}, we need to know how the coefficients \(\beta_i=f(\mathbf e_i)\) change when we pass from one basis to another. Let
+
+\begin{equation*}
+\begin{gathered}\langle\mathbf e_1,\ldots,\mathbf e_n\rangle=V=\langle\mathbf e'_1,\ldots,\mathbf e'_n\rangle,\\\mathbf e'_j=a_{1j}\mathbf e_1+a_{2j}\mathbf e_2+\ldots+a_{nj}\mathbf e_n,\qquad j=1,2,\ldots,n,\end{gathered}
+\end{equation*}
+be the formulas for passing from the basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) to the basis \((\mathbf e'_1,\ldots,\allowbreak \mathbf e'_n)\). Now suppose
+
+\begin{equation*}
+\lambda_1\beta_1+\ldots+\lambda_n\beta_n=f(\mathbf v)=\lambda'_1\beta'_1+\ldots+\lambda'_n\beta'_n,
+\end{equation*}
+where \(\lambda_1,\ldots,\allowbreak \lambda_n\) and \(\lambda'_1,\ldots,\allowbreak \lambda'_n\) are the coordinates of the vector \(\mathbf v\in V\) in the bases \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) and \((\mathbf e'_1,\ldots,\allowbreak \mathbf e'_n)\) respectively. Then it is easy to see that
+
+\begin{equation}\label{book:equation:1:3:2:1}
+\begin{aligned}\beta'_j=f(\mathbf e'_j)&=f(a_{1j}\mathbf e_1+a_{2j}\mathbf e_2+\ldots+a_{nj}\mathbf e_n)\\&=a_{1j}f(\mathbf e_1)+a_{2j}f(\mathbf e_2)+\ldots+a_{nj}f(\mathbf e_n)\\&=a_{1j}\beta_1+a_{2j}\beta_2+\ldots+a_{nj}\beta_n.\end{aligned}
+\end{equation}
+\OriginalAnchor{034}
+Thus, \emph{when we change basis, the basis vectors and the coefficients of a linear form transform by the same formulas. They transform together, or cogrediently.}
+
+\subsection[\BookHeading{The dual space and the dual basis}{The dual space and the dual basis}]{The dual space and the dual basis}
+\label{book:subsection:1:3:2}
+Given linear functionals \(f,g\) on \(V\), we can take their linear combination \(\alpha f+\beta g\) with \(\alpha,\beta\in\mathfrak K\) by setting
+
+\begin{equation*}
+(\alpha f+\beta g)(x)\stackrel{\mathrm{def}}{=}\alpha f(x)+\beta g(x).
+\end{equation*}
+It is straightforward to verify that \(\alpha f+\beta g\) is a linear functional. We can therefore make the following definition.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:1:3:definition:2}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Under the operations of addition and scalar multiplication just defined, the linear functionals form the vector space \(V^*=\mathcal L(V,\mathfrak K)\), called the \emph{dual space} (or \emph{conjugate space}) of \(V\).
+
+\BookStatementStart\BookStatementLabel{book:statement:1:3:remark:unnumbered}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} When we consider the spaces \(V\) and \(V^*\) together, the elements of \(V^*\) are called \emph{covariant vectors}, or \emph{covectors}, and those of \(V\) are called \emph{contravariant vectors}. In the general theory of tensors, to which we devote particular attention in Chapter \ref{book:chapter:6}, covectors are tensors of type \((1,0)\) (\emph{covariant tensors of rank} \(1\)) and vectors are tensors of type \((0,1)\) (\emph{contravariant tensors of rank} \(1\)). In the new terminology, a tensor of type \((1,0)\) is a correspondence that assigns to every basis of the space \(V\) a list of \(n\) scalars \(\beta_1,\ldots,\allowbreak \beta_n\) in such a way that the unprimed and primed lists corresponding to the bases \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) and \((\mathbf e'_1,\ldots,\allowbreak \mathbf e'_n)\), where
+
+\begin{equation*}
+\mathbf e'_j=\sum_{i=1}^n a_{ij}\mathbf e_i,\qquad j=1,\ldots,n,
+\end{equation*}
+are related by \eqref{book:equation:1:3:2:1}. For tensors of type \((0,1)\), defined by the lists of scalars \((\lambda_1,\ldots,\allowbreak \lambda_n)\) and \((\lambda'_1,\ldots,\allowbreak \lambda'_n)\) in the corresponding bases, the analogous condition is expressed by formulas \eqref{book:equation:1:2:4:1} in § \ref{book:section:1:2}. The prefixes \emph{co-} and \emph{contra-} often occur in mathematics, as in covariant and contravariant functors in the most general sense. Their meaning is much the same in each case and is illustrated to some extent by these elementary examples. We will introduce the standard notation for tensors later.
+
+We saw that a fixed basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) of the space \(V\) gives a bijective correspondence \(\Phi\colon f\mapsto(\beta_1,\ldots,\allowbreak \beta_n)\) between linear functionals and lists of \(n\) scalars. We identify these lists with vectors of the coordinate space \(\mathfrak K^n\) and note that if \(f\mapsto(\beta_1,\ldots,\allowbreak \beta_n)\) and \(g\mapsto(\gamma_1,\ldots,\allowbreak \gamma_n)\), then
+
+\begin{equation*}
+f+g\mapsto(\beta_1+\gamma_1,\ldots,\beta_n+\gamma_n),\qquad\lambda f\mapsto(\lambda\beta_1,\ldots,\lambda\beta_n).
+\end{equation*}
+Thus \(\Phi\) is an isomorphism of the vector spaces \(V^*\) and \(\mathfrak K^n\). In particular, \(\dim V^*=\dim\mathfrak K^n=n\).
+
+\OriginalAnchor{035}
+By setting the scalars \(\beta_j=0\) for \(j\ne i\) and \(\beta_i=1\), and putting
+
+\begin{equation*}
+e^i(\mathbf{e}_j)=\delta_{ij},\qquad j=1,\ldots,n,
+\end{equation*}
+we define a linear functional \(e^i\in V^*\) by
+
+\begin{equation*}
+e^i\left(\sum\lambda_j\mathbf{e}_j\right)=\sum\lambda_j e^i(\mathbf{e}_j)=\sum\lambda_j\beta_j=\lambda_i.
+\end{equation*}
+The functionals \(e^1,\ldots,\allowbreak e^n\) are clearly linearly independent, since the corresponding row vectors \((0,\ldots,\allowbreak 1,\ldots,\allowbreak 0)\) in \(\mathfrak{K}^n\) are linearly independent.
+
+This proves the following theorem.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:3:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \(V\) be a vector space of dimension \(n\) over a field \(\mathfrak{K}\). Then the dual space \(V^*\) also has dimension \(n\). If \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) is a basis of \(V\) and \(e^1,\ldots,\allowbreak e^n\) are the linear functionals satisfying}
+
+\begin{equation*}
+e^i(\mathbf{e}_j)=\delta_{ij}=
+\begin{cases}
+1 & \IfLabel\quad i=j,\\
+0 & \IfLabel\quad i\ne j,
+\end{cases}
+\end{equation*}
+\emph{then \((e^1,\ldots,\allowbreak e^n)\) is a basis of \(V^*\).}
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:1:3:definition:3}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The basis \((e^1,\ldots,\allowbreak e^n)\) of \(V^*\) in Theorem \ref{book:statement:1:3:theorem:1} is called the \emph{dual} (or \emph{reciprocal}) basis to the given basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) of \(V\).
+
+The names for the space \(V^*\) dual to \(V\) and for the dual bases \((e^1,\ldots,\allowbreak e^n)\) and \((e_1,\ldots,\allowbreak e_n)\) reflect a “two-sided symmetry” between \(V\) and \(V^*\). We will uncover its properties as we introduce new concepts. For the moment, instead of \(f(\mathbf{x})\) let us write \((f,\mathbf{x})\). The notation suggests the inner product of vectors, although here the vectors belong to different spaces. This gives a map \(V^*\times V\to\mathfrak{K}\) that is linear in each argument:
+
+\begin{equation}\label{book:equation:1:3:3:1}
+\begin{aligned}
+(\alpha f+\beta g,\mathbf{x})&=\alpha(f,\mathbf{x})+\beta(g,\mathbf{x}),\\
+(f,\alpha\mathbf{x}+\beta\mathbf{y})&=\alpha(f,\mathbf{x})+\beta(f,\mathbf{y}).
+\end{aligned}
+\end{equation}
+Maps \(V\times W\to\mathfrak{K}\) with this property are called \emph{bilinear maps} or \emph{pairings} between \(V\) and \(W\). The pairing between \(V^*\) and \(V\) considered here is called \emph{canonical}.
+
+Using the dual bases, we can write the elements as
+
+\begin{equation*}
+\begin{aligned}
+\mathbf{x}&=\alpha_1\mathbf{e}_1+\alpha_2\mathbf{e}_2+\ldots+\alpha_n\mathbf{e}_n,\\
+f&=\beta_1e^1+\beta_2e^2+\ldots+\beta_ne^n,
+\end{aligned}
+\end{equation*}
+and immediately compute
+
+\begin{equation*}
+f(\mathbf{x})=(f,\mathbf{x})=\alpha_1\beta_1+\alpha_2\beta_2+\ldots+\alpha_n\beta_n.
+\end{equation*}
+We also obtain convenient formulas for the coordinates \(\alpha_k\) of the vector \(\mathbf{x}\) in the basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) and for the coordinates \(\beta_i\) of the covector (linear functional) \(f\) in the basis \((e^1,\ldots,\allowbreak e^n)\):
+
+\begin{equation}\label{book:equation:1:3:4:1}
+\alpha_k=(e^k,\mathbf{x}),\qquad \beta_k=(f,\mathbf{e}_k).
+\end{equation}
+\OriginalAnchor{036}
+Indeed,
+
+\begin{equation*}
+\begin{aligned}
+(e^k,\mathbf{x})&=(e^k,\alpha_1\mathbf{e}_1+\alpha_2\mathbf{e}_2+\ldots+\alpha_n\mathbf{e}_n)\\
+&=\sum_i\alpha_i(e^k,\mathbf{e}_i)=\alpha_k,
+\end{aligned}
+\end{equation*}
+\begin{equation*}
+(f,\mathbf{e}_k)=\left(\sum_i\beta_i e^i,\mathbf{e}_k\right)
+=\sum_i\beta_i(e^i,\mathbf{e}_k)=\beta_k.
+\end{equation*}
+\BookStatementStart\BookStatementLabel{book:statement:1:3:example:unnumbered}{Example}\textbf{\BookStatementHead{neutral}{Example}.} Let \(V=P_n=\langle1,t,\ldots,\allowbreak t^{n-1}\rangle\) be the \(n\)-dimensional real vector space of polynomials of degree \(\leqslant n-1\). The map \(f_\lambda:\varphi\mapsto\varphi(\lambda)\) assigns to each polynomial \(\varphi(t)=\varphi_0+\varphi_1t+\ldots+\varphi_{n-1}t^{n-1}\) its value at \(\lambda\in\mathbb{R}\) and is clearly linear. Evaluation at any \(n\) distinct real numbers gives a basis of the dual space \(V^*\), since a polynomial of degree at most \(n-1\) vanishing at all \(n\) points is zero. It is convenient also to introduce functions \(f:V\mapsto\mathbb{R}\) of the form \(f(\varphi)=\mu\varphi^{(k)}(\lambda)\), where \(\varphi^{(k)}\) is the \(k\)th derivative of the polynomial \(\varphi\) and \(\mu,\lambda\) are fixed numbers. Since \(f(\alpha\varphi+\beta\psi)=\mu(\alpha\varphi+\beta\psi)^{(k)}(\lambda)=\mu(\alpha\varphi^{(k)}(\lambda)+\beta\psi^{(k)}(\lambda))=\alpha f(\varphi)+\beta f(\psi)\), we have \(f\in V^*\). In particular, the linear functionals
+
+\begin{equation*}
+e^k:\varphi\mapsto\frac{\varphi^{(k)}(0)}{k!}=\varphi_k,\qquad k=0,1,\ldots,n-1,
+\end{equation*}
+form a basis of \(V^*\) dual to \(1,t,\ldots,\allowbreak t^{n-1}\). The basis dual to \(1,(t-\lambda),\ldots,\allowbreak (t-\lambda)^{n-1}\) consists of the functionals \(\varphi\mapsto\varphi^{(k)}(\lambda)/k!\), with \(k=0,1,\ldots,\allowbreak n-1\). It is worth recalling here the coefficients in the Taylor series expansion of a function.
+
+\subsection[\BookHeading{Reflexivity}{Reflexivity}]{Reflexivity}
+\label{book:subsection:1:3:3}
+Comparing Theorem \ref{book:statement:1:3:theorem:1} with Theorem \ref{book:statement:1:2:theorem:5} in § \ref{book:section:1:2} immediately shows that, at least when \(\dim V<\infty\), there is an isomorphism \(V^*\cong V\). For the same reason, the spaces \(V^*\) and \(V^{**}=(V^*)^*\) are isomorphic. By definition, \(V^{**}\) is the space dual to \(V^*\), that is, the space of linear functionals on \(V^*\). At first it may seem difficult to interpret its elements in terms of the original space \(V\). Yet \(V^{**}\) corresponds naturally to \(V\), as the following theorem shows.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:3:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{There is a canonical isomorphism \(\varepsilon:V\to V^{**}\) defined by the formulas}
+
+\begin{equation*}
+\varepsilon(\mathbf{x})=\varepsilon_{\mathbf{x}},\qquad \varepsilon_{\mathbf{x}}(f)=f(\mathbf{x}).
+\end{equation*}
+\emph{Here \(\mathbf{x}\in V\), \(f\in V^*\), and \(\varepsilon_{\mathbf{x}}\in V^{**}\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The linearity of \(\varepsilon\) can be checked directly. Indeed, \(\varepsilon_{\alpha\mathbf{x}+\beta\mathbf{y}}(f)=f(\alpha\mathbf{x}+\beta\mathbf{y})=\alpha f(\mathbf{x})+\beta f(\mathbf{y})=\alpha\varepsilon_{\mathbf{x}}(f)+\beta\varepsilon_{\mathbf{y}}(f)=(\alpha\varepsilon_{\mathbf{x}}+\beta\varepsilon_{\mathbf{y}})(f)\) for every linear functional \(f:V\to\mathfrak{K}\). It follows that \(\varepsilon_{\alpha\mathbf{x}+\beta\mathbf{y}}=\alpha\varepsilon_{\mathbf{x}}+\beta\varepsilon_{\mathbf{y}}\), that is, \(\varepsilon(\alpha\mathbf{x}+\beta\mathbf{y})=\alpha\varepsilon(\mathbf{x})+\beta\varepsilon(\mathbf{y})\).
+
+To see that \(\varepsilon\) is bijective, choose dual bases in \(V\) and \(V^*\), writing \(V=\langle\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\rangle\) and \(V^*=\langle e^1,\ldots,\allowbreak e^n\rangle\). Then
+
+\begin{equation*}
+\varepsilon_{\mathbf{e}_j}(e^i)=e^i(\mathbf{e}_j)=\delta_{ij}.
+\end{equation*}
+From the proof of Theorem \ref{book:statement:1:3:theorem:1} we see that \(V^{**}=\langle\varepsilon_{\mathbf{e}_1},\varepsilon_{\mathbf{e}_2},\ldots,\allowbreak \varepsilon_{\mathbf{e}_n}\rangle\), so \((\varepsilon_{\mathbf{e}_j})\) is a basis of \(V^{**}\) dual to \((e^i)\). It is now clear that \(\varepsilon\) is both surjective and injective.
+
+\OriginalAnchor{037}
+The isomorphism \(\varepsilon\) is canonical by definition. \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:1:3:definition:4}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The property of vector spaces expressed by the existence of a natural isomorphism between \(V\) and \(V^{**}\) is called \emph{reflexivity}.
+
+Reflexivity puts the spaces \(V\) and \(V^{**}\) on equal footing. By identifying \(V^{**}\) with \(V\) via the natural isomorphism \(\varepsilon\) of Theorem \ref{book:statement:1:3:theorem:2}, we can regard \(V\) as a space of linear functionals on \(V^*\) and give the pairing formulas \eqref{book:equation:1:3:3:1} a new meaning: \(\mathbf{x}(f)=(f,\mathbf{x})=f(\mathbf{x})\). In particular, \emph{every basis of \(V^*\) has a unique dual basis in \(V\).}
+
+\subsection[\BookHeading{A Criterion for Linear Independence}{A Criterion for Linear Independence}]{A Criterion for Linear Independence}
+\label{book:subsection:1:3:4}
+The concept of the dual space \(V^*\) makes it easy to formulate various criteria for linear independence of vectors in \(V\). We first prove the following lemma.
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:1:3:lemma:1}\textbf{\BookStatementHead{result}{Lemma \BookStatementValue}.} \emph{If \(\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_m\) are linearly dependent vectors in \(V\) and \(f_1,\ldots,\allowbreak f_m\) are arbitrary linear functionals on \(V\), then}
+
+\begin{equation*}
+\det\bigl(f_i(\mathbf{a}_j)\bigr)=0,\qquad 1\leqslant i,j\leqslant m
+\end{equation*}
+\emph{(\(i\) is the row index and \(j\) the column index).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Since the vectors \(\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_m\) are linearly dependent, one of them, say \(\mathbf{a}_m\), is a linear combination of the others (Theorem \ref{book:statement:1:2:theorem:1} in § \ref{book:section:1:2}). Let \(\mathbf{a}_m=\alpha_1\mathbf{a}_1+\ldots+\alpha_{m-1}\mathbf{a}_{m-1}\). In the determinant \(\det\bigl(f_i(\mathbf{a}_j)\bigr)\), subtract from the last column the first column multiplied by \(\alpha_1\), the second multiplied by \(\alpha_2\), and so on through the \((m-1)\)st column multiplied by \(\alpha_{m-1}\). These operations leave the determinant unchanged. Meanwhile, the \(i\)th entry in the last column becomes \(f_i(\mathbf{a}_m)-\alpha_1 f_i(\mathbf{a}_1)-\ldots-\alpha_{m-1}f_i(\mathbf{a}_{m-1})=f_i(\mathbf{a}_m-\alpha_1\mathbf{a}_1-\ldots-\alpha_{m-1}\mathbf{a}_{m-1})=f_i(\mathbf{0})=0\), where \(i=1,2,\ldots,\allowbreak m\). So the determinant is zero. \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:1:3:lemma:2}\textbf{\BookStatementHead{result}{Lemma \BookStatementValue}.} \emph{If \((f_1,\ldots,\allowbreak f_n)\) is a basis of the space \(V^*\) dual to \(V\), then the vectors \(\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_n\in V\) are linearly independent if and only if}
+
+\begin{equation*}
+\det\bigl(f_i(\mathbf{a}_j)\bigr)\ne0,\qquad 1\leqslant i,j\leqslant n.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By Lemma \ref{book:statement:1:3:lemma:1}, if the vectors \(\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_n\) are linearly dependent, the determinant is zero. Now suppose they are linearly independent, so \(V=\langle\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_n\rangle\). Write \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) for the basis of \(V\) dual to \((f_1,\ldots,\allowbreak f_n)\) and \(\alpha_{1j},\ldots,\allowbreak \alpha_{nj}\) for the coordinates of the vector \(\mathbf{a}_j\) in this basis. Then
+
+\begin{equation*}
+\begin{Vmatrix}
+\alpha_{11}&\alpha_{12}&\cdots&\alpha_{1n}\\
+\alpha_{21}&\alpha_{22}&\cdots&\alpha_{2n}\\
+\multicolumn{4}{c}{\dotfill}\\
+\alpha_{n1}&\alpha_{n2}&\cdots&\alpha_{nn}
+\end{Vmatrix}
+\end{equation*}
+is the change-of-basis matrix from \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) to \((\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_n)\). By
+\OriginalAnchor{038}
+Theorem \ref{book:statement:1:2:theorem:4} in § \ref{book:section:1:2} it is invertible, so \(\det(\alpha_{ij})\ne0\). But \(\alpha_{ij}=f_i(\mathbf{a}_j)\), by equation \eqref{book:equation:1:3:4:1}, which gives \(\det\bigl(f_i(\mathbf{a}_j)\bigr)\ne0\). \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:3:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \((f_1,\ldots,\allowbreak f_n)\) be a basis of the space \(V^*\) dual to \(V\). Then the rank of the family of vectors \(\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_k\in V\) is the largest order of a nonzero determinant of the form}\footnote{Translator’s note. In the rank-zero case, the determinant of order zero is taken to be one.}
+
+\begin{equation}\label{book:equation:1:3:5:1}
+\det\bigl(f_i(\mathbf{a}_j)\bigr),
+\end{equation}
+\begin{equation*}
+1\leqslant i=i_1,\ldots,i_m\leqslant n;\qquad
+1\leqslant j=j_1,\ldots,j_m\leqslant k.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Write \(r\) for the rank of the family of vectors \(\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_k\). Any \(m>r\) vectors \(\mathbf{a}_{j_1},\ldots,\allowbreak \mathbf{a}_{j_m}\) are linearly dependent, so by Lemma \ref{book:statement:1:3:lemma:1} every determinant of the form \eqref{book:equation:1:3:5:1} of order \(m>r\) is zero.
+
+It remains to show that there is a nonzero determinant \eqref{book:equation:1:3:5:1} of order \(r\). To this end, write \(\overline{f_1},\ldots,\allowbreak \overline{f_n}\) for the restrictions of the linear functionals \(f_1,\ldots,\allowbreak f_n\) to the subspace \(U=\langle\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_k\rangle\). We first prove that
+
+\begin{equation}\label{book:equation:1:3:6:1}
+\langle\overline{f_1},\ldots,\overline{f_n}\rangle=U^*,
+\end{equation}
+where \(U^*\) is the dual space of \(U\).
+
+Indeed, the inclusion \(\langle\overline{f_1},\ldots,\allowbreak \overline{f_n}\rangle\subseteq U^*\) is clear. Now take an arbitrary vector \(\widetilde{f}\) in \(U^*\), choose a basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_r)\) of \(U\), and extend it to a basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_r;\mathbf{e}_{r+1},\ldots,\allowbreak \mathbf{e}_n)\) of \(V\). Consider the linear functional \(f\in V^*\) satisfying \(f(\mathbf{e}_i)=\widetilde{f}(\mathbf{e}_i)\) for \(i=1,\ldots,\allowbreak r\) and \(f(\mathbf{e}_i)=0\) for \(i=r+1,\ldots,\allowbreak n\). (There exists a functional \(f\in V^*\) with any prescribed values on the basis vectors, including these values.) Since \(V^*=\langle f_1,\ldots,\allowbreak f_n\rangle\), we have \(f=\beta_1 f_1+\ldots+\beta_n f_n\). Restrict all the functionals in this equality to \(U\). Clearly \(\overline{f}=f|_U=\widetilde{f}\), because \(f\) and \(\widetilde{f}\) take the same values on the basis vectors \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_r\) of \(U\). Thus \(\widetilde{f}=\overline{f}=\beta_1\overline{f_1}+\ldots+\beta_n\overline{f_n}\), which implies that \(\widetilde{f}\in\langle\overline{f_1},\ldots,\allowbreak \overline{f_n}\rangle\), that is, \(U^*\subseteq\langle\overline{f_1},\ldots,\allowbreak \overline{f_n}\rangle\). This proves \eqref{book:equation:1:3:6:1}.
+
+Finally choose \(r\) linearly independent vectors from each family: from \(\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_k\) choose \(\mathbf{a}_{j_1},\ldots,\allowbreak \mathbf{a}_{j_r}\), and from \(\overline{f_1},\ldots,\allowbreak \overline{f_n}\) choose \(\overline{f_{i_1}},\ldots,\allowbreak \overline{f_{i_r}}\). They form bases of the corresponding spaces \(U,U^*\), and Lemma \ref{book:statement:1:3:lemma:2} gives
+
+\begin{equation*}
+\det\bigl(\overline{f_i}(\mathbf{a}_j)\bigr)\ne0,\qquad
+i=i_1,\ldots,i_r;\quad j=j_1,\ldots,j_r.
+\end{equation*}
+It remains only to note that \(\overline{f_i}(\mathbf{a}_j)=f_i(\mathbf{a}_j)\). \BookProofEnd{}
+
+We have again come close to the notion of the rank of a matrix (see [ВА I, Ch. 2, § 2]), but there is no need to discuss its properties again.
+
+\subsection[\BookHeading{Geometric Interpretation of Solutions of Homogeneous Linear Systems}{Geometric Interpretation of Solutions of Homogeneous Linear Systems}]{Geometric Interpretation of Solutions of Homogeneous Linear Systems}
+\label{book:subsection:1:3:5}
+Recall that a homogeneous linear system with \(n\) unknowns is consistent. If we interpret its solutions as vectors in
+\OriginalAnchor{039}
+the space \(\mathfrak{K}^n\) of rows (or columns) over the base field \(\mathfrak{K}\), as we did earlier, then the solutions of our system form a subspace of \(\mathfrak{K}^n\), namely \(U\). Let us take a slightly more abstract point of view. By definition, an \(m\times n\) homogeneous system of linear equations can be written concisely as
+
+\begin{equation}\label{book:equation:1:3:7:1}
+f_1(\mathbf{x})=0,\ldots,f_m(\mathbf{x})=0,
+\end{equation}
+where \(\mathbf{x}\) is a vector in an \(n\)-dimensional space \(V\) and \(f_1,\ldots,\allowbreak f_m\in V^*\). To return to the usual notation, we need only choose a basis in \(V\).
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:3:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} i) \emph{If the family \(f_1,\ldots,\allowbreak f_m\in V^*\) has rank \(r\), then the dimension of the solution space \(U\subset V\) of the homogeneous system \eqref{book:equation:1:3:7:1} is \(n-r\)} (\(n=\dim_{\mathfrak{K}}V\)).
+
+\BookHangingLabel{0}{ii)}\emph{Every subspace \(U\subset V\) is the solution space of some system of the form \eqref{book:equation:1:3:7:1}.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Assertion i) was proved in [ВА I, Ch. 2, § 3], but the argument will now seem more natural. Without loss of generality, assume that the vectors \(f_1,\ldots,\allowbreak f_r\) are linearly independent. The remaining \(f_i\) are then linear combinations of them, and (7) is equivalent to the system
+
+\begin{equation*}\label{book:equation:1:3:7-prime:1}
+f_1(\mathbf{x})=0,\ldots,f_r(\mathbf{x})=0.\tag{7'}
+\end{equation*}
+Extend \(f_1,\ldots,\allowbreak f_r\) to a basis \((e^1,\ldots,\allowbreak e^n)\) of \(V^*\) (with \(e^i=f_i\) for \(i\leqslant r\)). Let \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) be the basis of \(V\) dual to \((e^1,\ldots,\allowbreak e^n)\). Then for any \(\mathbf{x}=x_1\mathbf{e}_1+\ldots+x_n\mathbf{e}_n\) the system \eqref{book:equation:1:3:7-prime:1} becomes \(x_1=\ldots=x_r=0\). Hence the solution space \(U\) of \eqref{book:equation:1:3:7-prime:1} consists of the vectors \(\mathbf{x}=x_{r+1}\mathbf{e}_{r+1}+\ldots+x_n\mathbf{e}_n\), so \(U=\langle\mathbf{e}_{r+1},\ldots,\allowbreak \mathbf{e}_n\rangle\). Notice that \(x_{r+1},\ldots,\allowbreak x_n\) serve as free unknowns. Since \(\mathbf{e}_{r+1},\ldots,\allowbreak \mathbf{e}_n\) are linearly independent, \(\dim U=n-r\).
+
+\BookHangingLabel{0}{ii)}Let \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_s)\) be a basis of the subspace \(U\subset V\), forming part of a basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) of the whole space \(V\). The vector \(\mathbf{x}=x_1\mathbf{e}_1+\ldots+x_n\mathbf{e}_n\) belongs to \(U\) precisely when \(x_{s+1}=\ldots=x_n=0\). In \(V^*\) choose the basis \((f_1,\ldots,\allowbreak f_n)\) dual to \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\). Then \(x_i=f_i(x)\), and the condition \(x\in U\) can be written as \(f_{s+1}(\mathbf{x})=0,\ldots,\allowbreak f_n(\mathbf{x})=0\). \BookProofEnd{}
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:1:3:exercise:1}It follows readily from the definition (see Exercise \ref{book:statement:1:1:exercise:1} in § \ref{book:section:1:1}) that the trace function \(\operatorname{tr}\colon X\mapsto\operatorname{tr}X\) is linear on the space \(V=M_n(\mathfrak{K})\) of all square matrices of order \(n\) over the field \(\mathfrak{K}\). Prove that every linear functional \(f\) on \(V\) has the form \(f(X)=\operatorname{tr}AX\), and that the matrix \(A=A_f\) is uniquely determined.
+
+\BookExerciseStart{2}{}{book:statement:1:3:exercise:2}Let \(a(t)\) be a fixed polynomial in \(\mathbb{R}[t]\), and let \(P_n\) be the subspace of real polynomials of degree \(\leqslant n-1\). Consider the following functions on \(P_n\):
+
+\BookLabelledDisplay{2}{a)}{%
+f(u)=\int_{-1}^1 a(t)u(t)\,dt,\qquad u(t)\in P_n;
+}
+\OriginalAnchor{040}
+\BookLabelledDisplay{2}{b)}{%
+f(u)=\int_0^1 a(t)u(t^2)\,dt;
+}
+\BookLabelledDisplay{2}{c)}{%
+f(u)=\int_0^1 a(t)[u(t)]^2\,dt;
+}
+\BookLabelledDisplay{2}{d)}{%
+f(u)=\left.\frac{d^3u}{dt^3}\right|_{t=-1}.
+}
+\BookExerciseContinue{}Which of these functions are linear on \(P_n\)?\footnote{Translator’s note. In part (c), \(f(2u)=4f(u)\), so linearity over \(\mathbb R\) holds exactly when this map is identically zero. This can occur even for nonzero \(a\), for example with \(n=1\) and \(a(t)=t-\tfrac12\).}
+
+\BookExerciseStart{3}{}{book:statement:1:3:exercise:3}Let \(V\) be a vector space, and let \(f,g\in V^*\) satisfy \(\operatorname{Ker}f=\operatorname{Ker}g\). Prove that \(g=\lambda f\) for some scalar \(\lambda\).
+
+\BookExerciseStart{4}{}{book:statement:1:3:exercise:4}Let \(\mathbf{x}\) be a nonzero vector of the space \(V\). Is the function \(f\in V^*\) uniquely determined by the condition \(f(\mathbf{x})=1\)?
+
+\BookExerciseStart{5}{}{book:statement:1:3:exercise:5}Prove that for every nonzero linear functional \(f\) on an \(n\)-dimensional vector space \(V\) over \(\mathfrak{K}\), and every \(i\) with \(i=1,\ldots,\allowbreak n\), there is a basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) of \(V\) such that
+
+\begin{equation*}
+\forall\alpha_1,\ldots,\alpha_n\in\mathfrak{K}\qquad f(\alpha_1\mathbf{e}_1+\ldots+\alpha_n\mathbf{e}_n)=\alpha_i.
+\end{equation*}
+\section[\BookHeading{Bilinear and Quadratic Forms}{Bilinear and Quadratic Forms}]{Bilinear and Quadratic Forms}
+\BookSectionLabel{book:section:1:4}
+\subsection[\BookHeading{Multilinear Maps}{Multilinear Maps}]{Multilinear Maps}
+\label{book:subsection:1:4:1}
+This subsection may be skipped on a first reading. The notion of a covector (a linear functional on \(V\)), which has already proved useful, admits a far-reaching generalization.
+
+Consider the vector spaces \(V_1,\ldots,\allowbreak V_p;U\) over \(\mathfrak{K}\). A map
+
+\begin{equation*}
+f\colon V_1\times V_2\times\ldots\times V_p\to U
+\end{equation*}
+is called \emph{multilinear} (in this case, \emph{\(p\)-linear}) if, for each index \(i=1,\ldots,\allowbreak p\) and any fixed vectors \(\mathbf{a}_j\in V_j\) with \(1\leqslant j\leqslant p\) and \(j\ne i\), the map
+
+\begin{equation*}
+f_i\colon \mathbf{v}\mapsto f(\mathbf{a}_1,\ldots,\mathbf{a}_{i-1},\mathbf{v},\mathbf{a}_{i+1},\ldots,\mathbf{a}_p)
+\end{equation*}
+is a linear map, that is,
+
+\begin{equation}\label{book:equation:1:4:1:1}
+f_i(\alpha\mathbf{x}+\beta\mathbf{y})=\alpha f_i(\mathbf{x})+\beta f_i(\mathbf{y})\qquad
+\forall\mathbf{x},\mathbf{y}\in V_i,\qquad\alpha,\beta\in\mathfrak{K}.
+\end{equation}
+We will resume the study of linear maps of the form (1) in Chapter \ref{book:chapter:2}. For now, we make just one general observation. As with linear functionals, it is easy to see that the linear combination \(\alpha f+\beta g\) of two \(p\)-linear maps is again a \(p\)-linear map. This lets us regard the set \(\mathcal{L}(V_1,\ldots,\allowbreak V_p;U)\) of all \(p\)-linear maps \(V_1\times\ldots\times V_p\to U\) as a vector space over \(\mathfrak{K}\).
+
+The simplest example is obtained by taking \(V_1=V_2=\ldots=V_p=U=\mathfrak{K}\) (one-dimensional vector spaces) and setting
+
+\begin{equation*}
+f(v_1,\ldots,v_p)=v_1\ldots v_p.
+\end{equation*}
+More generally, any multilinear map from \(V_1\times\ldots\times V_p\) to \(\mathfrak{K}\) is called a \emph{multilinear form} on \(V_1\times\ldots\times V_p\). If, for example,
+\OriginalAnchor{041}
+\(l^i\colon\mathbf{v}_i\mapsto l^i(\mathbf{v}_i)\), for \(i=1,\ldots,\allowbreak p\), are linear functionals on \(V_i\), then the function \(f\) defined by
+
+\begin{equation*}
+f(\mathbf{v}_1,\ldots,\mathbf{v}_p)=l^1(\mathbf{v}_1)\ldots l^p(\mathbf{v}_p),
+\end{equation*}
+is a multilinear form on \(V_1\times\ldots\times V_p\). It is called the \emph{tensor product} of the linear functionals (forms) \(l^1,\ldots,\allowbreak l^p\) and is denoted \(f=l^1\otimes l^2\otimes\ldots\otimes l^p\), or simply \(l^1l^2\ldots l^p\) (the order matters).
+
+One can prove that if all \(V_i\) are finite-dimensional, every multilinear form on \(V_1\times\ldots\times V_p\) is a finite sum of tensor products of linear forms, but we will not need this fact yet. When \(V_1=\ldots=V_p=V\), we set \(V^p=V\times\ldots\times V\) (the Cartesian product of \(p\) copies of the set \(V\)). In this case the following notation is convenient:\footnote{Translator’s note. The original omits the finite-dimensional hypothesis. On the space of finitely supported sequences, the form \(\sum_i x_iy_i\) has rank \(n\) on each subspace of the first \(n\) coordinates. A sum of \(r\) products of linear functionals has rank at most \(r\) on each such subspace.}
+
+\begin{equation*}
+\mathcal{L}_p(V,\mathfrak{K})=\mathcal{L}(V,\ldots,V;\mathfrak{K}).
+\end{equation*}
+A multilinear form \(f\) on \(V^p\times V^{*q}\) will later be called a tensor of type \((p,q)\) and valence \(p+q\). The fact that tensors of type \((0,1)\) may be regarded as vectors in \(V\) follows from the reflexivity discussed in § \ref{book:section:1:3}, subsection \ref{book:subsection:1:3:3}.
+
+A multilinear form \(f\) on \(V^p\) (a tensor of type \((p,0)\)) is called \emph{symmetric} if
+
+\begin{equation*}
+f(\mathbf{v}_{\pi(1)},\mathbf{v}_{\pi(2)},\ldots,\mathbf{v}_{\pi(p)})=f(\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_p)
+\end{equation*}
+for all \(\mathbf{v}_1,\ldots,\allowbreak \mathbf{v}_p\in V\) and every permutation \(\pi\in S_p\). If instead
+
+\begin{equation*}
+f(\mathbf{v}_{\pi(1)},\mathbf{v}_{\pi(2)},\ldots,\mathbf{v}_{\pi(p)})=\varepsilon_\pi f(\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_p),
+\end{equation*}
+where \(\varepsilon_\pi\) is the sign of the permutation, then \(f\) is called a \emph{skew-symmetric} form, or an \emph{alternating} form when \(\operatorname{char}\mathfrak K\ne 2\). When \(\dim V=p\), a familiar example of a skew-symmetric form is the determinant of the matrix \(A\), regarded as a function of its rows or columns.\footnote{Translator’s note. In characteristic two, alternating means that the form vanishes whenever two arguments are equal. The sign condition alone gives only symmetry. For example, the bilinear form \((x,y)\mapsto xy\) on \(\mathbb F_2\) is symmetric and takes the value \(1\) at \((1,1)\).}
+
+The purpose of these general definitions is to bring under one framework the particular notions we have already met and those still to come. We will use tensor notation in its general form only in Chapter \ref{book:chapter:6}.
+
+\subsection[\BookHeading{Bilinear Forms}{Bilinear Forms}]{Bilinear Forms}
+\label{book:subsection:1:4:2}
+For now we restrict ourselves to \(V_1=V_2=V\) and speak of a bilinear (\(p=2\)) form \(f\) on \(V\) (strictly speaking, it would be more accurate to say on \(V^2\)). According to the general definition, a bilinear form \(f\) on a vector space \(V\) over \(\mathfrak{K}\) is characterized by the properties
+
+\begin{equation}\label{book:equation:1:4:2:1}
+\begin{aligned}
+f(\alpha\mathbf{u}+\beta\mathbf{v},\mathbf{w})&=\alpha f(\mathbf{u},\mathbf{w})+\beta f(\mathbf{v},\mathbf{w}),\\
+f(\mathbf{w},\alpha\mathbf{u}+\beta\mathbf{v})&=\alpha f(\mathbf{w},\mathbf{u})+\beta f(\mathbf{w},\mathbf{v})
+\end{aligned}
+\end{equation}
+for all \(\mathbf{u},\mathbf{v},\mathbf{w}\in V\) and \(\alpha,\beta\in\mathfrak{K}\). Note that in general \(f(\mathbf{u},\mathbf{v})\ne f(\mathbf{v},\mathbf{u})\).
+
+In \(V\) choose a basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) and express \(\mathbf{x},\mathbf{y}\in V\) in terms of their coordinates:
+
+\begin{equation*}
+\mathbf{x}=x_1\mathbf{e}_1+\ldots+x_n\mathbf{e}_n,\qquad
+\mathbf{y}=y_1\mathbf{e}_1+\ldots+y_n\mathbf{e}_n,
+\end{equation*}
+\OriginalAnchor{042}
+We now use the defining properties \eqref{book:equation:1:4:2:1} to express the value \(f(\mathbf{u},\mathbf{v})\) of the form \(f\) in terms of the \(n^2\) scalars \(f(\mathbf{e}_i,\mathbf{e}_j)\). Explicitly,
+
+\begin{equation}\label{book:equation:1:4:3:1}
+\begin{aligned}
+f(\mathbf{x},\mathbf{y})=f\Big(\sum_i x_i\mathbf{e}_i,\sum_j y_j\mathbf{e}_j\Big)
+&=\sum_i x_i f\Big(\mathbf{e}_i,\sum_j y_j\mathbf{e}_j\Big)=\\
+&=\sum_i x_i\sum_j y_j f(\mathbf{e}_i,\mathbf{e}_j)=\sum_{i,j}f_{ij}x_i y_j,
+\end{aligned}
+\end{equation}
+where \(f_{ij}=f(\mathbf{e}_i,\mathbf{e}_j)\).\footnote{Translator’s note. The original omitted the subscript \(i\) on \(\mathbf e_i\) in the first sum of \eqref{book:equation:1:4:3:1}.}
+
+The matrix \(F=(f_{ij})\) is called the \emph{matrix of the bilinear form} \(f\) on \(V\) in the basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\). Introduce the \(n\times 1\) coordinate matrix (column) \(X=[x_1,x_2,\ldots,\allowbreak x_n]\) and its transpose, the \(1\times n\) coordinate matrix (row) \({}^tX=(x_1,x_2,\ldots,\allowbreak x_n)\). We can then rewrite \eqref{book:equation:1:4:3:1} as
+
+\begin{equation}\label{book:equation:1:4:4:1}
+f(\mathbf{x},\mathbf{y})={}^tX\cdot F\cdot Y.
+\end{equation}
+This follows from the usual rules for multiplying matrices of sizes \(1\times n\), \(n\times n\) and \(n\times 1\).
+
+Conversely, given a square matrix \(F=(f_{ij})\), we can use \eqref{book:equation:1:4:4:1} or \eqref{book:equation:1:4:3:1} to define on \(V\) a bilinear form \(f\) by setting \(f(\mathbf{e}_i,\mathbf{e}_j)=f_{ij}\). Thus, once a basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) of a vector space over \(\mathfrak{K}\) is fixed, there is a one-to-one correspondence between square \(n\times n\) matrices over \(\mathfrak{K}\) and bilinear forms on \(V\) (\(n=\dim_{\mathfrak{K}}V\)). This correspondence is in fact an isomorphism from the vector space \(\mathcal{L}_2(V,\mathfrak{K})\) of all bilinear forms \(V\times V\to\mathfrak{K}\) (if \(f,g\in\mathcal{L}_2(V,\mathfrak{K})\), then \(\alpha f+\beta g\in\mathcal{L}_2(V,\mathfrak{K})\), as is easy to check) onto the vector space \(M_n(\mathfrak{K})\) of all square matrices of order \(n\) over \(\mathfrak{K}\). Indeed, if
+
+\begin{equation*}
+f(\mathbf{x},\mathbf{y})={}^tXFY,\qquad g(\mathbf{x},\mathbf{y})={}^tXGY,
+\end{equation*}
+then
+
+\begin{equation*}
+\alpha f(\mathbf{x},\mathbf{y})+\beta g(\mathbf{x},\mathbf{y})={}^tX\cdot(\alpha F+\beta G)\cdot Y.
+\end{equation*}
+\subsection[\BookHeading{How the Matrix of a Bilinear Form Changes with the Basis}{How the Matrix of a Bilinear Form Changes with the Basis}]{How the Matrix of a Bilinear Form Changes with the Basis}
+\label{book:subsection:1:4:3}
+The axiomatic definition of a bilinear form \(f\) by properties \eqref{book:equation:1:4:2:1} is independent of the choice of basis in \(V\). To make the matrix representation of \(f\) useful, we must supplement the correspondence \(f\mapsto F\) with a rule for how the matrix \(F\) changes when we pass to a new basis. Suppose that in addition to \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\), the space \(V\) is given another basis \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\) together with the change-of-basis matrix \(A=(a_{ij})\):
+
+\begin{equation*}
+\mathbf{e}'_j=\sum_{i=1}^n a_{ij}\mathbf{e}_i,\qquad j=1,\ldots,n.
+\end{equation*}
+If \(x_1\mathbf{e}_1+\ldots+x_n\mathbf{e}_n=\mathbf{x}=x'_1\mathbf{e}'_1+\ldots+x'_n\mathbf{e}'_n\), then the coordinate columns \(X\) and \(X'\) are related by \(X=A\cdot X'\). Now let \(F=(f_{ij})\) be the matrix of the bilinear form \(f\) in the basis \((\mathbf{e}_i)\), and let \(F'=\)
+
+\OriginalAnchor{043}
+\(=(f'_{ij})\) is the matrix of the same form \(f\) in the basis \((\mathbf{e}'_i)\), that is, \(f_{ij}=f(\mathbf{e}_i,\mathbf{e}_j)\) and \(f'_{ij}=f(\mathbf{e}'_i,\mathbf{e}'_j)\). Since \({}^t(AX')={}^tX'\cdot{}^tA\) and the value of \(f(\mathbf{x},\mathbf{y})\) is independent of the choice of basis, we have
+
+\begin{equation*}
+\begin{aligned}
+&{}^tX'\cdot F'\cdot Y'=f(\mathbf{x},\mathbf{y})={}^tX\cdot F\cdot Y=\\
+&\qquad ={}^t(AX')\cdot F\cdot(AY')={}^tX'\cdot{}^tA\cdot F\cdot A\cdot Y'.
+\end{aligned}
+\end{equation*}
+Comparing the left and right sides of this equality gives the following theorem.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \(F\) and \(F'\) be the matrices of a bilinear form \(f\) on \(V\) in the bases \((\mathbf{e}_i)\) and \((\mathbf{e}'_i)\). They are related by}
+
+\begin{equation}\label{book:equation:1:4:5:1}
+F'={}^tA\cdot F\cdot A,
+\end{equation}
+\emph{where \(A\) is the change-of-basis matrix from \((\mathbf{e}_i)\) to \((\mathbf{e}'_i)\).}
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:1:4:definition:1}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Matrices \(F\) and \(F'={}^tAFA\) with \(\det A\ne0\) are called \emph{congruent}. The \emph{rank} of a bilinear form \(f\) is obtained by choosing any basis \((\mathbf{e}_i)\) and taking the rank of the corresponding matrix \(F\).
+
+\BookStatementStart\BookStatementLabel{book:statement:1:4:corollary:unnumbered:p43}{Corollary}\textbf{\BookStatementHead{result}{Corollary}.} \emph{The rank \(\operatorname{rank} f\) of a bilinear form \(f\) is an invariant, independent of the choice of basis.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Apply Corollary 1 of Theorem 5 of [ВА I, Chapter 3, § 3] to the congruent matrices in \eqref{book:equation:1:4:5:1}. \BookProofEnd{}
+
+Here is another proof of the assertion about the rank of a bilinear form. Write \(L_f\) for the set of all \(\mathbf{x}\in V\) for which \(f(\mathbf{x},\mathbf{y})=0\) for every \(\mathbf{y}\in V\). In short, \(f(\mathbf{x},V)=0\). A direct check shows that \(L_f\) is a subspace of \(V\). It is called the \emph{left radical} or \emph{kernel} of the form \(f\). Clearly, \(\dim L_f\) depends only on \(f\). Let \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) be a basis of \(V\). The condition \(\mathbf{x}\in L_f\) is equivalent to
+
+\begin{equation*}
+f(\mathbf{x},\mathbf{e}_1)=0,\quad\ldots,\quad f(\mathbf{x},\mathbf{e}_n)=0.
+\end{equation*}
+This system of equations is defined by the linear functionals \(\mathbf{x}\mapsto f_j(\mathbf{x})=f(\mathbf{x},\mathbf{e}_j)=0\), \(j=1,\ldots,\allowbreak n\).
+
+The coordinates of the functionals \(f_j\) are the scalars \(f_j(\mathbf{e}_i)\), that is, the coefficients \(f(\mathbf{e}_i,\mathbf{e}_j)=f_{ij}\) which for fixed \(j\) form column \(j\) of the matrix \(F\).\footnote{Translator’s note. The original referred to row \(i\). The coordinates for fixed \(j\) form column \(j\).}
+
+Hence the rank of the family of linear forms \(f_1,\ldots,\allowbreak f_n\in V^*\) is the same as that of the matrix \(F=(f_{ij})\). If that rank is \(r\), then Theorem 7 of [ВА I, Chapter 2, § 3] gives \(\dim L_f=n-r\). In other words,
+
+\begin{equation*}
+r=\dim V-\dim L_f
+\end{equation*}
+is independent of the choice of basis.
+
+\subsection[\BookHeading{Symmetric and Skew-Symmetric Forms}{Symmetric and Skew-Symmetric Forms}]{Symmetric and Skew-Symmetric Forms}
+\label{book:subsection:1:4:4}
+In accordance with subsection \ref{book:subsection:1:4:1}, a bilinear form \(f:V\times V\to\mathfrak{K}\) is called \emph{symmetric} when \(f(\mathbf{x},\mathbf{y})=f(\mathbf{y},\mathbf{x})\) for all \(\mathbf{x},\mathbf{y}\in V\), and \emph{skew-symmetric} when \(f(\mathbf{x},\mathbf{y})=-f(\mathbf{y},\mathbf{x})\). This terminology agrees with that for symmetric and skew-symmetric polynomials (see [ВА I]) and for matrices: a matrix \(A=(a_{ij})\) is symmetric when
+\OriginalAnchor{044}
+\({}^tA=A\) and skew-symmetric when \({}^tA=-A\). Since \(f(\mathbf{y},\mathbf{x})={}^tf(\mathbf{y},\mathbf{x})\) (the transpose of a \(1\times1\) matrix, that is, a scalar), it follows from \(f(\mathbf{x},\mathbf{y})=\varepsilon f(\mathbf{y},\mathbf{x})\), \(\varepsilon=\pm1\), and (4) that
+
+\begin{equation*}
+\begin{aligned}
+&{}^tX\cdot F\cdot Y=f(\mathbf{x},\mathbf{y})=\varepsilon f(\mathbf{y},\mathbf{x})=\varepsilon\cdot{}^tf(\mathbf{y},\mathbf{x})=\\
+&\qquad =\varepsilon\cdot{}^t({}^tY\cdot F\cdot X)=\varepsilon\cdot{}^tX\cdot{}^tF\cdot Y,
+\end{aligned}
+\end{equation*}
+and hence \({}^tF=\varepsilon F\). Conversely, if \({}^tF=\varepsilon F\), \(\varepsilon=\pm1\), then the bilinear form \(f\) corresponding to the matrix \(F\) satisfies \(f(\mathbf{x},\mathbf{y})=\varepsilon f(\mathbf{y},\mathbf{x})\).
+
+It remains to add that by \eqref{book:equation:1:4:5:1},
+
+\begin{equation*}
+F'={}^tA\cdot F\cdot A\Longrightarrow{}^tF'={}^tA\cdot{}^tF\cdot A=\varepsilon\cdot{}^tA\cdot F\cdot A=\varepsilon F',
+\end{equation*}
+so whether the matrix \(F\) of \(f\) is symmetric or skew-symmetric does not depend on the choice of basis. Thus a bilinear form \(f\) is symmetric or skew-symmetric precisely when its matrix \(F\) in any basis of \(V\) is symmetric or skew-symmetric, respectively.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{If \(\operatorname{char}\mathfrak{K}\ne2\), then the space \(\mathcal{L}_2(V,\mathfrak{K})\) of all bilinear forms is the direct sum}
+
+\begin{equation*}
+\mathcal{L}_2(V,\mathfrak{K})=\mathcal{L}_2^+(V,\mathfrak{K})\oplus\mathcal{L}_2^-(V,\mathfrak{K})
+\end{equation*}
+\emph{of the subspaces \(\mathcal{L}_2^+(V,\mathfrak{K})\) and \(\mathcal{L}_2^-(V,\mathfrak{K})\) of symmetric and skew-symmetric bilinear forms, respectively.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} If \(f\in\mathcal{L}_2^+(V,\mathfrak{K})\cap\mathcal{L}_2^-(V,\mathfrak{K})\), then
+
+\begin{equation*}
+f(\mathbf{x},\mathbf{y})=f(\mathbf{y},\mathbf{x})=-f(\mathbf{x},\mathbf{y})\Longrightarrow2f(\mathbf{x},\mathbf{y})=0\Longrightarrow f(\mathbf{x},\mathbf{y})=0
+\end{equation*}
+(by the assumption \(\operatorname{char}\mathfrak{K}\ne2\)), so \(f=0\). Hence the sum \(\mathcal{L}_2^++\mathcal{L}_2^-\) is direct.
+
+On the other hand, the relation
+
+\begin{equation*}
+f(\mathbf{x},\mathbf{y})=\frac{1}{2}\{f(\mathbf{x},\mathbf{y})+f(\mathbf{y},\mathbf{x})\}+\frac{1}{2}\{f(\mathbf{x},\mathbf{y})-f(\mathbf{y},\mathbf{x})\}
+\end{equation*}
+or the corresponding matrix relation
+
+\begin{equation*}
+F=\frac{1}{2}(F+{}^tF)+\frac{1}{2}(F-{}^tF)
+\end{equation*}
+shows that every bilinear form \(f\) can be written as the sum of a symmetric form and a skew-symmetric form. \BookProofEnd{}
+
+Over \(\mathfrak{K}=\mathbb{Z}_2\) every skew-symmetric matrix is symmetric, so the theorem no longer holds. For instance, the matrix \(\begin{pmatrix}0&1\\0&1\end{pmatrix}\) is not symmetric. There is also the notion of an \emph{alternating bilinear form} \(f\): \(f(\mathbf{u},\mathbf{u})=0\quad\forall\mathbf{u}\in V\). When \(\operatorname{char}\mathfrak{K}\ne2\), this agrees with the notion of a skew-symmetric form (verify this). From now on we assume \(\operatorname{char}\mathfrak{K}\ne2\).
+
+\OriginalAnchor{045}
+\subsection[\BookHeading{Quadratic Forms}{Quadratic Forms}]{Quadratic Forms}
+\label{book:subsection:1:4:5}
+Considering symmetric bilinear forms leads to the following important notion, which arises naturally in several branches of mathematics.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:1:4:definition:2}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Let \(V\) be a finite-dimensional vector space over \(\mathfrak{K}\). A \emph{quadratic form} on it is a function \(q:V\to\mathfrak{K}\) with the following two properties:
+
+\BookHangingLabel{0}{i)}\(q(-\mathbf{v})=q(\mathbf{v})\quad\forall\mathbf{v}\in V\);
+
+\BookHangingLabel{0}{ii)}the map \(f:V\times V\to\mathfrak{K}\) defined by
+\begin{equation}\label{book:equation:1:4:6:1}
+f(\mathbf{x},\mathbf{y})=\frac{1}{2}\{q(\mathbf{x}+\mathbf{y})-q(\mathbf{x})-q(\mathbf{y})\},
+\end{equation}
+is a bilinear form on \(V\), evidently symmetric. Its rank is also called the rank of \(q\): \(\operatorname{rank}q=\operatorname{rank}f\).
+
+We also say that the symmetric bilinear form \(f\) defined by formula \eqref{book:equation:1:4:6:1} is obtained from \(q\) by \emph{polarization}, or that \(f\) is the bilinear form \emph{polar} to the quadratic form \(q\).
+
+Now let \(f\) be an arbitrary symmetric bilinear form on \(V\). Setting
+
+\begin{equation}\label{book:equation:1:4:7:1}
+q_f(\mathbf{x})=f(\mathbf{x},\mathbf{x}),
+\end{equation}
+gives a function \(q_f:V\to\mathfrak{K}\) that satisfies conditions i) and ii) in the definition of a quadratic form, since \(f(-\mathbf{x},-\mathbf{x})=f(\mathbf{x},\mathbf{x})\) and
+
+\begin{equation}\label{book:equation:1:4:8:1}
+f(\mathbf{x},\mathbf{y})=\frac{1}{2}\{f(\mathbf{x}+\mathbf{y},\mathbf{x}+\mathbf{y})-f(\mathbf{x},\mathbf{x})-f(\mathbf{y},\mathbf{y})\}.
+\end{equation}
+One might think that \(q_f\) is a special kind of quadratic form. The following theorem shows that this representation holds for every quadratic form. Its elementary proof may be skipped without affecting the understanding of what follows.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Every quadratic form \(q\) is uniquely recovered from its polar form \(f\). In other words, \(q=q_f\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Put \(\mathbf{y}=-\mathbf{x}\) in \eqref{book:equation:1:4:6:1}:
+
+\begin{equation*}
+-f(\mathbf{x},\mathbf{x})=\frac{1}{2}\{q(\mathbf{0})-q(\mathbf{x})-q(-\mathbf{x})\},
+\end{equation*}
+and hence
+
+\begin{equation*}
+q(\mathbf{x})=f(\mathbf{x},\mathbf{x})+\frac{1}{2}q(\mathbf{0}).
+\end{equation*}
+Since \(f\) is a bilinear form, \(f(\mathbf{0},\mathbf{0})=0\). Then \(\mathbf{x}=\mathbf{0}\) gives \(q(\mathbf{0})=\frac{1}{2}q(\mathbf{0})\), that is, \(q(\mathbf{0})=0\). Hence \(q(\mathbf{x})=f(\mathbf{x},\mathbf{x})\). \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:1:4:definition:3}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The \emph{matrix of the quadratic form} \(q=q_f\) relative to the basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) of the space \(V\) is the matrix \(F\) of the bilinear form \(f\) polar to \(q\).
+
+Thus \(F=(f_{ij})\), where
+
+\begin{equation*}
+f_{ij}=\frac{1}{2}\{q(\mathbf{e}_i+\mathbf{e}_j)-q(\mathbf{e}_i)-q(\mathbf{e}_j)\},\qquad i,j=1,2,\ldots,n.
+\end{equation*}
+\OriginalAnchor{046}
+Conversely, every symmetric matrix \(F=(f_{ij})\) determines a quadratic form \(q\) given by
+
+\begin{equation}\label{book:equation:1:4:9:1}
+q(\mathbf{x})={}^tX\cdot F\cdot X=\sum_{i,j}f_{ij}x_ix_j.
+\end{equation}
+Thus, as the name suggests, a quadratic form is a homogeneous quadratic function of the coordinates \(x_1,\ldots,\allowbreak x_n\) of the vector \(\mathbf{x}=x_1\mathbf{e}_1+\ldots+x_n\mathbf{e}_n\). The case of a diagonal matrix \(F\) deserves particular attention.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:1:4:definition:4}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A quadratic form \(q\) has \emph{canonical} or \emph{diagonal form} in the basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) of the space \(V\) if, for every vector \(\mathbf{x}=\sum x_i\mathbf{e}_i\in V\), the value \(q(\mathbf{x})\) is given by the formula
+
+\begin{equation*}
+q(\mathbf{x})=\sum_i f_{ii}x_i^2.
+\end{equation*}
+The basis \((\mathbf{e}_i)\) is then called a \emph{canonical basis} for \(q\).
+
+The same terminology applies to the corresponding polar bilinear form \(f\):
+
+\begin{equation*}
+f(\mathbf{x},\mathbf{y})=\sum_i f_{ii}x_i y_i.
+\end{equation*}
+The canonical form of a quadratic form and its canonical basis need not be uniquely determined. For example, any permutation of the vectors in a canonical basis gives another canonical basis.
+
+Notice that in canonical form, \(\operatorname{rank}q_f=\operatorname{rank}f\) is just the number of nonzero coefficients \(f_{ii}\). Also, as remarked at the end of subsection \ref{book:subsection:1:4:3}, \(\operatorname{rank}q=\dim V-\dim L_q\), where \(L_q=L_f\) is the kernel (radical) of the form \(f\). Since \(f\) is symmetric, it does not matter whether we take the left or the right radical. The original also calls the subspace \(L_q\subset V\) the \emph{isotropic} (or \emph{null}) subspace of the quadratic form \(q\). Here this name refers to the radical of the polar form. In terms of \(q\), it is given by
+
+\begin{equation*}
+L_q=\{\mathbf{u}\in V\mid q(\mathbf{u}+\mathbf{v})=q(\mathbf{u})+q(\mathbf{v})\quad\forall\mathbf{v}\in V\}.
+\end{equation*}
+The rank of the form \(q\) is an invariant.
+
+\subsection[\BookHeading{Canonical Form of a Quadratic Form}{Canonical Form of a Quadratic Form}]{Canonical Form of a Quadratic Form}
+\label{book:subsection:1:4:6}
+Whether one can choose a basis in which a given form takes its simplest form, namely canonical form, is an important question in theory and in applications.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Every symmetric bilinear form \(f\) on \(V\) has a canonical basis.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The assertion is clear when \(n=1\), so we may argue by induction on \(n\). If \(f(\mathbf{x},\mathbf{y})=0\) for all \(\mathbf{x},\mathbf{y}\in V\) (that is, if \(f=0\)), the theorem is immediate, as any basis will do. If, however,
+\OriginalAnchor{047}
+\(f\ne 0\), then the corresponding quadratic form is also nonzero, by equations \eqref{book:equation:1:4:6:1} and \eqref{book:equation:1:4:8:1} or Theorem \ref{book:statement:1:4:theorem:3}. Let \(\mathbf{e}_1\) be a vector such that \(f(\mathbf{e}_1,\mathbf{e}_1)=q(\mathbf{e}_1)\ne0\). The linear functional \(f_1:\mathbf{x}\mapsto f(\mathbf{x},\mathbf{e}_1)\) is then nonzero (\(f_1(\mathbf{e}_1)\ne0\)). By Theorem \ref{book:statement:1:3:theorem:4} of § \ref{book:section:1:3}, the vector subspace
+
+\begin{equation*}
+L=\operatorname{Ker}f_1=\{\mathbf{x}\in V\mid f_1(\mathbf{x})=0\}
+\end{equation*}
+has dimension \(n-1\) and is therefore a hyperplane. By the induction hypothesis, \(L\) has a basis \((\mathbf{e}_2,\ldots,\allowbreak \mathbf{e}_n)\) in which the matrix of the restriction of \(f\) to \(L\) is diagonal, that is,
+
+\begin{equation*}
+f(\mathbf{e}_i,\mathbf{e}_j)=0\quad\IfLabel\quad i\ne j,\qquad i,j=2,\ldots,n.
+\end{equation*}
+By construction, \(f(\mathbf{e}_i,\mathbf{e}_1)=0\) for \(i=2,3,\ldots,\allowbreak n\). We therefore have \(f(\mathbf{e}_i,\mathbf{e}_j)=0\) when \(i\ne j\), which characterizes a canonical basis \((\mathbf{e}_k)\), provided that the vectors \(\mathbf{e}_1,\mathbf{e}_2,\ldots,\allowbreak \mathbf{e}_n\) are linearly independent. If they were not, then in any nontrivial relation
+
+\begin{equation*}
+\alpha_1\mathbf{e}_1+\alpha_2\mathbf{e}_2+\ldots+\alpha_n\mathbf{e}_n=0
+\end{equation*}
+we would have \(\alpha_1\ne0\), since \((\mathbf{e}_2,\ldots,\allowbreak \mathbf{e}_n)\) is a basis of \(L\). But then \(\mathbf{e}_1=\sum_{i>1}\beta_i\mathbf{e}_i\), and
+
+\begin{equation*}
+0\ne f_1(\mathbf{e}_1)=f_1\left(\sum_{i>1}\beta_i\mathbf{e}_i\right)=\sum_{i>1}\beta_i f_1(\mathbf{e}_i)=0
+\end{equation*}
+a contradiction, which proves the theorem. \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{corollary}{book:statement:1:4:corollary:1}\textbf{\BookStatementHead{result}{Corollary \BookStatementValue}.} \emph{Let \(V\) be a vector space of dimension \(n\) over a field \(\mathfrak{K}\), and let \(q\) be a quadratic form on it of rank \(r\leqslant n\). Then \(V\) has a basis \((\mathbf{e}_i)\) in which \(q\) has the canonical form}
+
+\begin{equation}\label{book:equation:1:4:10:1}
+q(\mathbf{x})=\lambda_1x_1^2+\lambda_2x_2^2+\ldots+\lambda_rx_r^2.
+\end{equation}
+\BookStatementStart\BookNumberedStatement{corollary}{book:statement:1:4:corollary:2}\textbf{\BookStatementHead{result}{Corollary \BookStatementValue}.} \emph{For every symmetric matrix \(F\) there is an invertible matrix \(A\) such that \({}^tAFA\) is diagonal and has the same rank as \(F\). In other words, every symmetric matrix is congruent to a diagonal matrix.}
+
+The inductive method above for reducing a bilinear form, and hence a quadratic form, to canonical form is due to Lagrange (1736–1813). In practice we use coordinates and proceed in a slightly different order. We start from the expression \eqref{book:equation:1:4:9:1} for the quadratic form \(q(\mathbf{x})\), regarded as a homogeneous polynomial of degree 2 in \(n\) independent variables,
+
+\begin{equation*}
+q(x_1,\ldots,x_n):=q(\mathbf{x})=\sum_{i,j=1}^n f_{ij}x_ix_j,
+\end{equation*}
+and use the ancient Babylonian method of completing the square to eliminate the mixed terms \(x_ix_j\) with \(i\ne j\). Collect all terms
+\OriginalAnchor{048}
+involving the coordinate \(x_1\):
+
+\begin{equation*}
+\begin{aligned}
+q(x_1,\ldots,x_n)&=\\
+&=f_{11}x_1^2+2f_{12}x_1x_2+2f_{13}x_1x_3+\ldots+2f_{1n}x_1x_n+\sum_{i,j\ne1}f_{ij}x_ix_j
+\end{aligned}
+\end{equation*}
+(In the expansion we have sums of the form \(f_{1j}x_1x_j+f_{j1}x_jx_1\), but \(f_{j1}=f_{1j}\), so the products occur with a factor of 2.) First suppose that \(f_{11}\ne0\). Use the coefficients of the terms not involving \(x_1\) to complete the square:
+
+\begin{equation*}
+q(x_1,\ldots,x_n)=\frac{1}{f_{11}}(f_{11}x_1+f_{12}x_2+\ldots+f_{1n}x_n)^2+\sum_{i,j\ne1}f'_{ij}x_ix_j.
+\end{equation*}
+Now set
+
+\begin{equation*}
+x'_1=f_{11}x_1+f_{12}x_2+\ldots+f_{1n}x_n,\qquad x'_i=x_i,\quad i>1,
+\end{equation*}
+and we obtain the form \(q\) in the following expression:
+
+\begin{equation*}
+q(x_1,\ldots,x_n)=\frac{1}{f_{11}}(x'_1)^2+q'(x'_2,\ldots,x'_n),
+\end{equation*}
+where \(q'(x'_2,\ldots,\allowbreak x'_n)=\sum_{i,j=2}^n f'_{ij}x'_ix'_j\) is a quadratic form in fewer variables. Assuming \(f'_{22}\ne0\), rewrite it as
+
+\begin{equation*}
+\begin{aligned}
+q'(x'_2,\ldots,x'_n)
+  &=f'_{22}(x'_2)^2+f'_{23}x'_2x'_3+\ldots+f'_{2n}x'_2x'_n+\sum_{i,j>2}f'_{ij}x'_ix'_j=\\
+  &=\frac{1}{f'_{22}}(f'_{22}x'_2+f'_{23}x'_3+\ldots+f'_{2n}x'_n)^2+\sum_{i,j>2}f''_{ij}x'_ix'_j
+\end{aligned}
+\end{equation*}
+(The coefficients change from \(f'_{ij}\) to \(f''_{ij}\) when we complete the new square.) The next change of variables,
+
+\begin{equation*}
+x''_1=x'_1,\qquad x''_2=f'_{22}x'_2+f'_{23}x'_3+\ldots+f'_{2n}x'_n,\qquad x''_i=x'_i,\quad i>2,
+\end{equation*}
+gives
+
+\begin{equation*}
+q(\mathbf{x})=\frac{1}{f_{11}}(x''_1)^2+\frac{1}{f'_{22}}(x''_2)^2+q''(x''_3,\ldots,x''_n),
+\end{equation*}
+where \(q''(x''_3,\ldots,\allowbreak x''_n)=\sum_{i,j=3}^n f''_{ij}x''_ix''_j\) is a form in still fewer variables.
+
+We can evidently continue until \(q(\mathbf{x})\) is written in canonical form as a linear combination of \(r=\operatorname{rank}q\) squares. The changes of variables along the way are invertible and correspond to changes of basis. One point remains. The assumptions \(f_{11}\ne0\), \(f'_{22}\ne0\), and so on can be made without loss of generality. If \(f_{11}=0\) but \(f_{kk}\ne0\) for some \(k\), it is enough to swap the indices of \(x_1,x_k\) (or, equivalently,
+\OriginalAnchor{049}
+renumber the basis vectors). If, however, \(q(\mathbf{x})\ne0\) contains no square terms, so that \(f_{kk}=0\) for every \(k\), then we may assume without loss of generality that \(2f_{12}x_1x_2\ne0\) and use the substitution
+
+\begin{equation*}
+x_1=x'_1+x'_2,\qquad x_2=x'_1-x'_2,\qquad x_k=x'_k,\quad k>2.
+\end{equation*}
+This gives a term \(2f_{12}\bigl((x'_1)^2-(x'_2)^2\bigr)\) that cannot cancel and allows us to start the process.
+
+\subsection[\BookHeading{Real quadratic forms}{Real quadratic forms}]{Real quadratic forms}
+\label{book:subsection:1:4:7}
+Over an arbitrary field \(\mathfrak{K}\), subject to \(\operatorname{char}\mathfrak{K}\ne2\), we generally cannot reduce diagonal quadratic forms to a simpler form. If \(\mathfrak{K}=\mathbb{R}\), however, we can make every coefficient in \eqref{book:equation:1:4:10:1} equal to \(\pm1\). Indeed, by reordering the basis vectors we may assume that the first \(s\) coefficients \(\lambda_1,\ldots,\allowbreak \lambda_s\) in \eqref{book:equation:1:4:10:1} are positive and the rest are negative. Under the change of coordinates
+
+\begin{equation*}
+\begin{gathered}
+x'_i=\sqrt{\lambda_i}\cdot x_i,\quad 1\leqslant i\leqslant s;\qquad
+x'_i=\sqrt{-\lambda_i}\cdot x_i,\quad s+1\leqslant i\leqslant r;\\
+x'_i=x_i,\quad r+1\leqslant i\leqslant n,
+\end{gathered}
+\end{equation*}
+we obtain \(q(\mathbf{x})=\sum_{i=1}^{s}(x'_i)^2-\sum_{i=s+1}^{r}(x'_i)^2\).
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:1:4:definition:5}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A quadratic form \(q\) whose values are given by
+
+\begin{equation}\label{book:equation:1:4:11:1}
+q(\mathbf{x})=x_1^2+\ldots+x_s^2-x_{s+1}^2-\ldots-x_r^2,
+\end{equation}
+is said to be in \emph{normal form}.
+
+The preceding argument gives a stronger version of Corollary \ref{book:statement:1:4:corollary:1} to Theorem \ref{book:statement:1:4:theorem:4} when \(\mathfrak{K}=\mathbb{R}\).
+
+\BookStatementStart\BookPrimedStatement{corollary}{book:statement:1:4:corollary:1-prime}{-1}{′}\textbf{\BookStatementHead{result}{Corollary \BookStatementValue}.} \emph{Every quadratic form \(q\) on a real vector space \(V\) can be reduced to normal form.}
+
+In addition to the rank \(r\), a quadratic form \(q\) on a vector space \(V\) over \(\mathbb{R}\) now has another numerical characteristic: the number \(s\) of coefficients equal to \(1\) in its normal form. It turns out that \(s\) is also independent of the way \(q\) is reduced to normal form.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:5}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue} (law of inertia).} \emph{Let \(q\) be a quadratic form on an \(n\)-dimensional vector space \(V\) over \(\mathbb{R}\). The integers \(r\) and \(s\), with \(s\leqslant r\leqslant n\), occurring in the normal form \eqref{book:equation:1:4:11:1} depend only on \(q\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The invariance of \(r\) is already known. It remains to show that \(s\) is independent of the canonical basis chosen. Suppose that in another basis \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\) the form \(q\) has the normal form
+
+\begin{equation*}\label{book:equation:1:4:11-prime:1}
+q(\mathbf{x})=(x'_1)^2+\ldots+(x'_t)^2-(x'_{t+1})^2-\ldots-(x'_r)^2\tag{11$'$}
+\end{equation*}
+\OriginalAnchor{050}
+with \(t\) positive terms (\(\mathbf{x}=\sum_{i=1}^n x_i\mathbf{e}_i=\sum_{i=1}^n x'_i\mathbf{e}'_i\)). If \(t\ne s\), we may assume without loss of generality that \(t<s\).
+
+Consider the subspaces of \(V\) given by
+
+\begin{equation*}
+L=\langle\mathbf{e}_1,\ldots,\mathbf{e}_s\rangle_{\mathbb{R}},\qquad L'=\langle\mathbf{e}'_{t+1},\ldots,\mathbf{e}'_n\rangle_{\mathbb{R}}.
+\end{equation*}
+Since \(\dim(L+L')\leqslant\dim V\leqslant n\), Theorem \ref{book:statement:1:2:theorem:6} of § \ref{book:section:1:2} gives
+
+\begin{equation*}
+\begin{aligned}
+\dim(L\cap L')&=\dim L+\dim L'-\dim(L+L')\geqslant\\
+&\geqslant s+(n-t)-n=s-t>0.
+\end{aligned}
+\end{equation*}
+Thus there exists a nonzero vector \(\mathbf{a}\in(L\cap L')\):
+
+\begin{equation*}
+\mathbf{0}\ne\mathbf{a}=a_1\mathbf{e}_1+\ldots+a_s\mathbf{e}_s=a'_{t+1}\mathbf{e}'_{t+1}+\ldots+a'_n\mathbf{e}'_n.
+\end{equation*}
+By \eqref{book:equation:1:4:11:1},
+
+\begin{equation*}
+q(\mathbf{a})=a_1^2+\ldots+a_s^2>0.
+\end{equation*}
+At the same time, by \eqref{book:equation:1:4:11-prime:1},
+
+\begin{equation*}
+q(\mathbf{a})=-(a'_{t+1})^2-\ldots-(a'_r)^2\leqslant0
+\end{equation*}
+(it is possible that \(r<n\) and \(a'_{t+1}=\ldots=a'_r=0\)). The contradiction can be avoided only if \(s=t\). \BookProofEnd{}
+
+In view of Theorem \ref{book:statement:1:4:theorem:5}, we use special terms for the numerical invariants of a form.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:1:4:definition:6}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The rank of a real quadratic form is also called its \emph{index of inertia}. The number \(s\) is its \emph{positive index of inertia}, and the number \(r-s\) its \emph{negative index of inertia}. The \emph{signature} of the form means either the pair \((s,r-s)\) or the difference \(2s-r\) between the numbers of positive and negative squares.
+
+The law of inertia of a quadratic form, attributed to James Sylvester (1814–1897), has its origins in mechanics. For a complex quadratic form \(q:V\to\mathbb{C}\), the notion of a positive or negative index of inertia is clearly meaningless: the nonzero coefficients \(\lambda_i\) in its diagonal form \eqref{book:equation:1:4:10:1} can all be made equal to \(1\) or all equal to \(-1\).
+
+\subsection[\BookHeading{Positive definite forms and matrices}{Positive definite forms and matrices}]{Positive definite forms and matrices}
+\label{book:subsection:1:4:8}
+Let \(V\) again be a real vector space. A quadratic form \(q\) on \(V\) is called \emph{nondegenerate} if \(\operatorname{rank}q=\dim_{\mathbb{R}}V\). In other words, its index of inertia equals the dimension of the space.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:1:4:definition:7}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A nondegenerate quadratic form \(q:V\to\mathbb{R}\) is called \emph{positive definite} (respectively, \emph{negative definite}), or simply \emph{positive} (\emph{negative}), if \(q(\mathbf{x})>0\) (respectively, \(q(\mathbf{x})<0\)) for every vector \(\mathbf{x}\ne\mathbf{0}\). A form \(q\) is called \emph{positive semidefinite} (or \emph{nonnegative}) if \(q(\mathbf{x})\geqslant0\) for all \(\mathbf{x}\in V\). Finally, a form \(q\) is \emph{indefinite} if it takes both positive and negative values.
+
+\OriginalAnchor{051}
+It is important to note that these notions are independent of the choice of basis. For \(n=\dim_{\mathbb{R}}V\), the corresponding normal forms are as follows.
+
+\(x_1^2+x_2^2+\ldots+x_n^2\) in the positive definite case.
+
+\(-x_1^2-x_2^2-\ldots-x_n^2\) in the negative definite case.
+
+\(x_1^2+x_2^2+\ldots+x_r^2\), \(r\leqslant n\), in the positive semidefinite case.
+
+\(r>s>0\) in the indefinite case, as equation \eqref{book:equation:1:4:11:1} shows.
+
+A real quadratic form written in a canonical basis \((\mathbf{e}_i)\) as \(q(\mathbf{x})=\lambda_1x_1^2+\lambda_2x_2^2+\ldots+\lambda_nx_n^2\) is evidently positive definite if and only if all the coefficients \(\lambda_i\) are greater than zero. To see this, note that \(\lambda_i=q(\mathbf{e}_i)\).
+
+The bilinear form associated by polarization with a positive definite quadratic form is also called \emph{positive definite}. The same terminology carries over to matrices. For instance, a real symmetric matrix \(F\) is called \emph{positive definite} if \(F\) corresponds to a positive definite quadratic form. The matrix of a positive definite form in its normal form is the identity matrix, so Corollary \ref{book:statement:1:4:corollary:2} to Theorem \ref{book:statement:1:4:theorem:4} gives the following result.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:6}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Every positive definite matrix \(F\) has the form}
+
+\begin{equation}\label{book:equation:1:4:12:1}
+F={}^t A\cdot A,
+\end{equation}
+\emph{where \(A\) is a real nonsingular matrix. Conversely, every real matrix of the form \eqref{book:equation:1:4:12:1} is positive definite.}
+
+It is often necessary to decide whether a quadratic form is positive definite directly from its matrix.
+
+\BookStatementStart\BookStatementLabel{book:statement:1:4:example:unnumbered}{Example}\textbf{\BookStatementHead{neutral}{Example}.} Let \(\varphi(x,y)\) be a differentiable function of two real variables with a convergent Taylor expansion near the origin. The symbols \(\varphi'_x,\varphi'_y\) denote the partial derivatives with respect to \(x\) and \(y\), respectively. Assume that \((0,0)\) is a \emph{critical point} (also called a \emph{stationary point}), that is, \(\varphi'_x(0,0)=0=\varphi'_y(0,0)\). The Taylor expansion therefore begins with terms of degrees zero and two:
+
+\begin{equation*}
+\varphi(x,y)=\varphi(0,0)+\frac{1}{2}\{ax^2+2bxy+cy^2\}+\ldots
+\end{equation*}
+Here \(a=\varphi''_{xx}(0,0)\), \(b=\varphi''_{xy}(0,0)\), and \(c=\varphi''_{yy}(0,0)\), and the dots denote terms of higher degree. In a sufficiently small neighborhood of the origin, these terms can be neglected, so the value of \(\varphi\) is approximately the constant \(\varphi(0,0)\) plus \(\frac{1}{2}q(\mathbf{v})\), where \(\mathbf{v}=x\mathbf{e}_1+y\mathbf{e}_2\) and
+
+\begin{equation*}
+q(\mathbf{v})=ax^2+2bxy+cy^2
+\end{equation*}
+is a quadratic form on \(V=\langle\mathbf{e}_1,\mathbf{e}_2\rangle\). In the general case \(\operatorname{rank}q=2\), and when this holds, the critical point \((0,0)\) is called \emph{nondegenerate}. If \(q\) is positive definite, then \(\varphi\) clearly has a \emph{local minimum} at \((0,0)\). If \(q\) is negative definite, the function has a \emph{local maximum} at that point. If the signature of the form \(q\) is
+\OriginalAnchor{052}
+\((1,1)\), then there is neither a minimum nor a maximum at \((0,0)\), and the critical point \((0,0)\) is called a \emph{saddle point}.
+
+By writing \(q(\mathbf{v})\) as
+
+\begin{equation*}
+q(\mathbf{v})=a\left(x+\frac{by}{a}\right)^2+\left(c-\frac{b^2}{a}\right)y^2,\qquad a\ne0,
+\end{equation*}
+or using the analogous expression when \(a=0\), \(c\ne0\), we see that the inequalities
+
+\begin{equation*}
+a>0,\quad
+\begin{vmatrix}
+a&b\\
+b&c
+\end{vmatrix}>0
+\end{equation*}
+give a fairly simple necessary and sufficient condition for the form \(q\) to be positive definite, and hence a sufficient condition for the function \(\varphi\) to have a strict local minimum at the origin.
+
+The inequalities above involve determinants. Their \(n\)-dimensional counterparts are the so-called \emph{leading principal minors}
+
+\begin{equation}\label{book:equation:1:4:13:1}
+\Delta_1=f_{11},\quad
+\Delta_2=\begin{vmatrix}
+f_{11}&f_{12}\\
+f_{21}&f_{22}
+\end{vmatrix},\;\ldots,\quad
+\Delta_k=\begin{vmatrix}
+f_{11}&f_{12}&\ldots&f_{1k}\\
+f_{21}&f_{22}&\ldots&f_{2k}\\
+\multicolumn{4}{c}{\cdots\quad\cdots\quad\cdots}\\
+f_{k1}&f_{k2}&\ldots&f_{kk}
+\end{vmatrix},\;\ldots
+\end{equation}
+of the matrix \(F=(f_{ij})\). Thus \(\Delta_n=\det F\). For convenience, also set \(\Delta_0=1\). The role of the leading principal minors is well illustrated by a particular method of reducing the quadratic form \(q\) to canonical form.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:7}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue} (Jacobi’s method).} \emph{Let \(q\) be a quadratic form on \(V\) with matrix \(F\) whose leading principal minors \eqref{book:equation:1:4:13:1} are all nonzero.}
+
+\emph{Then there is a basis \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\) of the space \(V\) in which \(q(\mathbf{x})\) has the canonical form}
+
+\begin{equation}\label{book:equation:1:4:14:1}
+q(\mathbf{x})=\frac{\Delta_0}{\Delta_1}(x'_1)^2+\frac{\Delta_1}{\Delta_2}(x'_2)^2+\ldots+\frac{\Delta_{n-1}}{\Delta_n}(x'_n)^2.
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Let \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) be the original basis of the space \(V\). Consider the \((n-1)\)-dimensional subspace \(L=\langle\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_{n-1}\rangle\). Let \(\overline{q}=q|_L\) be the restriction of \(q\) to \(L\). The matrix \(\overline{F}\) of the form \(\overline{q}\) is obtained from \(F\) by deleting its last row and last column, so its leading principal minors are \(\overline{\Delta}_1=\Delta_1\), \(\overline{\Delta}_2=\Delta_2\), \(\ldots\), \(\overline{\Delta}_{n-1}=\Delta_{n-1}\). They are all nonzero by hypothesis. By induction on \(n\), choose a basis of \(L\) in which \(\overline{q}(\overline{\mathbf{x}})\), with \(\overline{\mathbf{x}}\in L\), has the form
+
+\begin{equation*}
+\overline{q}(\overline{\mathbf{x}})=q(\overline{\mathbf{x}})
+=\frac{\Delta_0}{\Delta_1}(x'_1)^2+\ldots+\frac{\Delta_{n-2}}{\Delta_{n-1}}(x'_{n-1})^2.
+\end{equation*}
+\OriginalAnchor{053}
+Express this fact in terms of the polar bilinear form \(f\):
+
+\begin{equation*}
+f(\mathbf{e}'_i,\mathbf{e}'_i)=\frac{\Delta_{i-1}}{\Delta_i},\qquad
+f(\mathbf{e}'_i,\mathbf{e}'_j)=0,\qquad
+1\leqslant i\ne j\leqslant n-1.
+\end{equation*}
+The system
+
+\begin{equation*}
+f(\mathbf{x},\mathbf{e}'_1)=0,\;\ldots,\;
+f(\mathbf{x},\mathbf{e}'_{n-1})=0,\qquad \mathbf{x}\in V,
+\end{equation*}
+consists of \(n-1\) linear equations in \(n\) unknowns \(x'_1,\ldots,\allowbreak x'_n\) and necessarily has a nonzero solution in \(V\). Denote this solution by \(\mathbf{x}=\mathbf{e}'_n\). It is easy to see that \((\mathbf{e}'_1,\mathbf{e}'_2,\ldots,\allowbreak \mathbf{e}'_n)\) is a basis of the space \(V\). Since the vector \(\mathbf{e}'_n\) may be rescaled, we normalize it so that the change-of-basis matrix \(A\) from the basis \((\mathbf{e}_i)\) to \((\mathbf{e}'_i)\) has determinant
+
+\begin{equation*}
+\det A=(\Delta_n)^{-1}=(\det F)^{-1}.
+\end{equation*}
+Let \(F'\) be the matrix of the form \(f\) in the basis \((\mathbf{e}'_i)\). Then \(f(\mathbf{e}'_i,\mathbf{e}'_j)=0\) for \(i\ne j\), and
+
+\begin{equation*}
+\begin{gathered}
+\frac{f(\mathbf{e}'_n,\mathbf{e}'_n)}{\Delta_{n-1}}
+=\frac{\Delta_0}{\Delta_1}\cdot\frac{\Delta_1}{\Delta_2}\ldots
+\frac{\Delta_{n-2}}{\Delta_{n-1}}\cdot f(\mathbf{e}'_n,\mathbf{e}'_n)
+=\prod_{i=1}^{n}f(\mathbf{e}'_i,\mathbf{e}'_i)=\\
+=\det F'=\det({}^t A\cdot F\cdot A)=(\det A)^2\det F=\frac{1}{\Delta_n},
+\end{gathered}
+\end{equation*}
+so
+
+\begin{equation*}
+f(\mathbf{e}'_n,\mathbf{e}'_n)=\frac{\Delta_{n-1}}{\Delta_n}.
+\end{equation*}
+The form \(q\), written in the basis \((\mathbf{e}'_i)\), has the desired form \eqref{book:equation:1:4:14:1}. \BookProofEnd{}
+
+It is easy to verify that the matrix \(A\) is triangular:
+
+\begin{equation*}
+\begin{aligned}
+\mathbf{e}'_1&=a_{11}\mathbf{e}_1,\\
+\mathbf{e}'_2&=a_{12}\mathbf{e}_1+a_{22}\mathbf{e}_2,\\
+&\ldots\ldots\ldots\ldots\ldots\\
+\mathbf{e}'_n&=a_{1n}\mathbf{e}_1+a_{2n}\mathbf{e}_2+\ldots+a_{nn}\mathbf{e}_n,
+\end{aligned}
+\end{equation*}
+We will have no need of this fact.
+
+\BookStatementStart\BookStatementLabel{book:statement:1:4:corollary:unnumbered:p53}{Corollary}\textbf{\BookStatementHead{result}{Corollary}.} \emph{Suppose the quadratic form \(q(\mathbf{x})=f(\mathbf{x},\mathbf{x})\) has matrix \(F\) with all its leading principal minors \(\Delta_i\), \(1\leqslant i\leqslant n\) nonzero. Its negative index of inertia equals the number of sign changes in the sequence}
+
+\begin{equation*}
+1=\Delta_0,\quad \Delta_1,\quad\ldots,\quad\Delta_n.
+\end{equation*}
+\emph{In particular, if}
+
+\begin{equation*}
+\Delta_1>0,\;\ldots,\;\Delta_n>0,
+\end{equation*}
+\emph{then the quadratic form \(q\) is positive definite.}
+
+We will now see that the converse of the corollary also holds.
+
+\OriginalAnchor{054}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:8}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue} (Sylvester’s criterion).} \emph{A quadratic form \(q\) on an \(n\)-dimensional real vector space \(V\) is positive definite if and only if all the leading principal minors \(\Delta_1,\ldots,\allowbreak \Delta_n\) of its matrix \(F=(f_{ij})\) are positive.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By the \hyperref[book:statement:1:4:corollary:unnumbered:p53]{corollary} to Theorem \ref{book:statement:1:4:theorem:7}, the inequalities \(\Delta_i>0\), \(i=1,2,\ldots,\allowbreak n\) ensure that the form \(q\) is positive definite. To prove the converse, proceed by induction on \(n\) as in Theorem \ref{book:statement:1:4:theorem:7}. Consider the restriction \(\overline{q}=q|_U\) of the form \(q\) to the \((n-1)\)-dimensional subspace \(U=\langle\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_{n-1}\rangle\subset V=\langle\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\rangle\), where \((\mathbf{e}_i)\) is a basis in which \(q\) has matrix \(F\).
+
+It is clear that the leading principal minors of the matrix \(\overline{F}\) of the form \(\overline{q}\) are \(\overline{\Delta}_1=\Delta_1,\;\ldots,\;\overline{\Delta}_{n-1}=\Delta_{n-1}\). Since \(q\) is assumed to be positive definite, so is \(\overline{q}\). Therefore, by the induction hypothesis, \(\Delta_1>0,\;\ldots,\;\Delta_{n-1}>0\). It remains to show that \(\Delta_n>0\). Theorem \ref{book:statement:1:4:theorem:6} gives \(F={}^t A\cdot A\), where \(A\) is a nonsingular matrix. Hence
+
+\begin{equation*}
+\Delta_n=\det F=\det\,{}^t A\cdot\det A=(\det A)^2>0.\quad\square
+\end{equation*}
+\subsection[\BookHeading{Canonical Form of a Skew-Symmetric Form}{Canonical Form of a Skew-Symmetric Form}]{Canonical Form of a Skew-Symmetric Form}
+\label{book:subsection:1:4:9}
+Having concentrated on quadratic forms and in the process on symmetric bilinear forms, we now turn, following Theorem \ref{book:statement:1:4:theorem:2}, to the space \(\mathcal{L}_2^-(V,\mathfrak{K})\) of skew-symmetric bilinear forms. Let
+
+\begin{equation*}
+f(\mathbf{x},\mathbf{y})=-f(\mathbf{y},\mathbf{x})\qquad\forall\mathbf{x},\mathbf{y}\in V.
+\end{equation*}
+As with symmetric forms, we define the \emph{radical} (or \emph{kernel}) of the form \(f\) to be the subspace
+
+\begin{equation*}
+V_0=\operatorname{Ker} f=\{\mathbf{v}\in V\mid f(\mathbf{v},\mathbf{x})=0\quad\forall\mathbf{x}\in V\}.
+\end{equation*}
+If \(V_1\) is any subspace complementary to \(V_0\) in \(V\), then
+
+\begin{equation*}
+V=V_0\oplus V_1,
+\end{equation*}
+and the restriction \(f|_{V_1}\) is a nondegenerate skew-symmetric form. Indeed, if \(\mathbf{a}\in V_1\), \(\mathbf{a}\ne\mathbf{0}\), and \(f(\mathbf{a},\mathbf{x}_1)=0\) for every \(\mathbf{x}_1\in V_1\), then for every vector \(\mathbf{x}=\mathbf{x}_0+\mathbf{x}_1\in V\) with \(\mathbf{x}_0\in V_0\), we have
+
+\begin{equation*}
+f(\mathbf{a},\mathbf{x})=f(\mathbf{a},\mathbf{x}_0+\mathbf{x}_1)
+=f(\mathbf{a},\mathbf{x}_0)+f(\mathbf{a},\mathbf{x}_1)
+=-f(\mathbf{x}_0,\mathbf{a})=0
+\end{equation*}
+where we have used skew-symmetry. This contradicts the definition of \(V_0\).
+
+The study of \(f\) is thus reduced to the nondegenerate case. From now on assume that \(f:V\times V\to\mathfrak{K}\) is a nondegenerate skew-symmetric bilinear form. Let
+
+\begin{equation*}
+V=\langle\mathbf{e}_1,\mathbf{e}_2,\ldots,\mathbf{e}_n\rangle,\qquad
+\mathbf{x}=\sum_i x_i\mathbf{e}_i,\quad \mathbf{y}=\sum_j y_j\mathbf{e}_j.
+\end{equation*}
+\OriginalAnchor{055}
+Then
+
+\begin{equation*}
+f(\mathbf{x},\mathbf{y})=\sum_{i,j=1}^n f_{ij}x_iy_j={}^t XFY,\qquad f_{ij}=f(\mathbf{e}_i,\mathbf{e}_j),
+\end{equation*}
+where \(F=(f_{ij})\) is a skew-symmetric matrix, so \({}^t F+F=0\). Hence
+
+\begin{equation}\label{book:equation:1:4:15:1}
+f(\mathbf{x},\mathbf{y})=\sum_{1\leqslant i<j\leqslant n} f_{ij}(x_iy_j-x_jy_i).
+\end{equation}
+We know from [ВА I, Chapter 3, § 2] that the determinant of a skew-symmetric matrix \(F\) of order \(n\) satisfies \(\{1+(-1)^{n-1}\}\det F=0\). Thus the inequality \(\det F\ne0\), which is the condition for the form \(f\) to be nondegenerate, is possible only for even \(n\). We will obtain this result by a different method that also puts the form \(f\) in canonical form.
+
+For this purpose, we introduce the notion of a \emph{hyperbolic} (or \emph{symplectic}) plane \(W\) in \(V\). By \(W\) we mean any two-dimensional subspace such that \(f|_W\ne0\). Such a subspace exists because for every vector \(\mathbf{e}'_1\ne0\) there is a vector \(\mathbf{e}'_2\) with \(f(\mathbf{e}'_1,\mathbf{e}'_2)\ne0\). By multiplying \(\mathbf{e}'_2\) by a suitable scalar, we may assume \(f(\mathbf{e}'_1,\mathbf{e}'_2)=1\). Of course, \(f(\mathbf{e}'_1,\mathbf{e}'_1)=0=f(\mathbf{e}'_2,\mathbf{e}'_2)\).
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:9}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \(V\) be a vector space equipped with a nondegenerate skew-symmetric form \(f\). Then \(\dim V=2m\), and \(V\) is the direct sum of \(m\) hyperbolic planes that are pairwise skew-orthogonal with respect to \(f\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} We proceed by induction on \(n=\dim V\). By the preceding observation there is a hyperbolic plane \(W=\langle\mathbf{e}'_1,\mathbf{e}'_2\rangle\subset V\). If \(n>2\), consider the \emph{skew-orthogonal complement}
+
+\begin{equation*}
+W^\perp=\langle\mathbf{x}\in V\mid f(\mathbf{e}'_i,\mathbf{x})=0,\ i=1,2\rangle.
+\end{equation*}
+Extend \(\mathbf{e}'_1,\mathbf{e}'_2\) to a (primed) basis of \(V\). Let
+
+\begin{equation*}
+V=\langle\mathbf{e}'_1,\mathbf{e}'_2,\ldots,\mathbf{e}'_n\rangle,\qquad
+\mathbf{x}=x'_1\mathbf{e}'_1+\ldots+x'_n\mathbf{e}'_n.
+\end{equation*}
+Then
+
+\begin{equation*}
+\begin{aligned}
+f(\mathbf{e}'_1,\mathbf{x})&=f'_{12}x'_2+f'_{13}x'_3+\ldots+f'_{1n}x'_n=0,\\
+f(\mathbf{e}'_2,\mathbf{x})&=f'_{21}x'_1+f'_{23}x'_3+\ldots+f'_{2n}x'_n=0
+\end{aligned}
+\end{equation*}
+is a linear system of rank \(2\), since the rows of the matrix \(F\) are linearly independent. Thus the solution space \(\langle\mathbf{e}'_1,\mathbf{e}'_2\rangle^\perp\) of this system has dimension \(n-2\). Since
+
+\begin{equation*}
+\langle\mathbf{e}'_1,\mathbf{e}'_2\rangle\cap\langle\mathbf{e}'_1,\mathbf{e}'_2\rangle^\perp=\operatorname{Ker}(f|_W)=\{\mathbf{0}\},
+\end{equation*}
+we obtain the decomposition\footnote{Translator’s note. The original used the kernel of the form on \(V\). The intersection is the kernel of the restriction to \(W\), which is zero because the matrix of that restriction in the displayed basis has determinant \(1\).}
+
+\begin{equation*}
+V=\langle\mathbf{e}'_1,\mathbf{e}'_2\rangle\oplus\langle\mathbf{e}'_1,\mathbf{e}'_2\rangle^\perp,
+\end{equation*}
+\OriginalAnchor{056}
+where, by the orthogonality of the two summands and the nondegeneracy of \(f\), the restriction of \(f\) to \(\langle\mathbf{e}'_1,\mathbf{e}'_2\rangle^\perp\) is a nondegenerate skew-symmetric form. By the induction hypothesis, \(\langle\mathbf{e}'_1,\mathbf{e}'_2\rangle^\perp\) is then an even-dimensional space that is the direct sum of pairwise skew-orthogonal hyperbolic planes. Hence \(n=\dim V=2m\) for some integer \(m\), and \(V\) has a basis \((\mathbf{e}''_i)\) with \(\mathbf{e}''_1=\mathbf{e}'_1\) and \(\mathbf{e}''_2=\mathbf{e}'_2\) such that
+
+\begin{equation*}
+\begin{gathered}
+V=\langle\mathbf{e}''_1,\mathbf{e}''_2\rangle\oplus\langle\mathbf{e}''_3,\mathbf{e}''_4\rangle\oplus\ldots\oplus\langle\mathbf{e}''_{2m-1},\mathbf{e}''_{2m}\rangle,\\
+f(\alpha\mathbf{e}''_{2i-1}+\beta\mathbf{e}''_{2i},\gamma\mathbf{e}''_{2j-1}+\delta\mathbf{e}''_{2j})=0,\qquad i\ne j,\\
+f(\mathbf{e}''_{2i-1},\mathbf{e}''_{2i})=1.\quad\square
+\end{gathered}
+\end{equation*}
+\BookStatementStart\BookStatementLabel{book:statement:1:4:corollary:unnumbered:p56}{Corollary}\textbf{\BookStatementHead{result}{Corollary}.} \emph{Every nonsingular skew-symmetric matrix \(F\) of size \(2m\times2m\) is congruent to the matrix}
+
+\begin{equation*}
+J=\left\|\begin{array}{ccccc}
+0&-1&\ldots&0&0\\
+1&0&\ldots&0&0\\
+\multicolumn{5}{c}{\cdots\quad\cdots\quad\cdots}\\
+0&0&\ldots&0&-1\\
+0&0&\ldots&1&0
+\end{array}\right\|,
+\end{equation*}
+\emph{that is, there is a nonsingular matrix \(A\) such that \({}^t AFA=J\).}
+
+This follows immediately from Theorem \ref{book:statement:1:4:theorem:9} by recalling how the matrix of a bilinear form changes under a change of basis.
+
+\BookStatementStart\BookStatementLabel{book:statement:1:4:remark:unnumbered}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} The theorem and its corollary hold over any field of characteristic \(\ne2\). A common choice for the standard skew-symmetric matrix is
+
+\begin{equation*}
+J_0=\left\|\begin{array}{cc}
+0&-E_m\\
+E_m&0
+\end{array}\right\|.
+\end{equation*}
+Reordering the basis vectors changes \(J\) into \(J_0\).
+
+To put the skew-symmetric form \eqref{book:equation:1:4:15:1} in canonical form in practice, we can again use Lagrange’s method. Assume \(f\ne0\) (otherwise there is nothing to do), and reorder the basis vectors if necessary to arrange that \(f_{12}\ne0\). Collect all terms in \eqref{book:equation:1:4:15:1} that contain the variables \(x_1\) or \(y_1\):
+
+\begin{equation*}
+x_1(f_{12}y_2+\ldots+f_{1n}y_n)-(f_{12}x_2+\ldots+f_{1n}x_n)y_1.
+\end{equation*}
+With the new variables
+
+\begin{equation*}
+x'_2=f_{12}x_2+\ldots+f_{1n}x_n,\qquad y'_2=f_{12}y_2+\ldots+f_{1n}y_n
+\end{equation*}
+(and with \(x_1,y_1,x_3,y_3,\ldots,\allowbreak x_n,y_n\) unchanged), we begin to
+\OriginalAnchor{057}
+collect the terms containing \(x'_2\) and \(y'_2\):
+
+\begin{equation*}
+\begin{array}{@{}l@{}}
+\displaystyle f(\mathbf{x},\mathbf{y})={}\\
+\displaystyle \quad =(x_1+f'_{32}x_3+\ldots+f'_{n2}x_n)y'_2-x'_2(y_1+f'_{32}y_3+\ldots+f'_{n2}y_n)+\ldots={}\\
+\multicolumn{1}{r@{}}{\displaystyle =x'_1y'_2-x'_2y'_1+\ldots,}
+\end{array}
+\end{equation*}
+where
+
+\begin{equation*}
+x'_1=x_1+f'_{32}x_3+\ldots+f'_{n2}x_n,\qquad y'_1=y_1+f'_{32}y_3+\ldots+f'_{n2}y_n,
+\end{equation*}
+and the dots denote terms containing only \(x_3,y_3,\ldots,\allowbreak x_n,y_n\). If these terms are nonzero, we treat them in the same way. Eventually the form \(f\) is reduced to canonical form:
+
+\begin{equation}\label{book:equation:1:4:16:1}
+f(\mathbf{x},\mathbf{y})=(x'_1y'_2-x'_2y'_1)+\ldots+(x'_{2m-1}y'_{2m}-x'_{2m}y'_{2m-1}).
+\end{equation}
+\subsection[\BookHeading{Pfaffian}{Pfaffian}]{Pfaffian}
+\label{book:subsection:1:4:10}
+By the \hyperref[book:statement:1:4:corollary:unnumbered:p56]{corollary} to Theorem \ref{book:statement:1:4:theorem:9}, for any nonsingular skew-symmetric matrix \(F\) there is a matrix \(A\) such that
+
+\begin{equation*}
+{}^t AFA=\left\|\begin{array}{cc}
+0&-E_m\\
+E_m&0
+\end{array}\right\|=J_0.
+\end{equation*}
+It follows that \((\det A)^2\det F=1\), so \(\det F\) is a square in the base field \(\mathfrak{K}\). This suggests considering the quotient field (field of fractions)
+
+\begin{equation*}
+\mathfrak{K}=\mathbb{Q}(t)=\mathbb{Q}(t_{12},t_{13},\ldots,t_{n-1,n})
+\end{equation*}
+of the polynomial ring
+
+\begin{equation*}
+\mathbb{Z}[t]=\mathbb{Z}[t_{12},t_{13},\ldots,t_{n-1,n}]
+\end{equation*}
+in \(n(n-1)/2\) independent variables, and the skew-symmetric matrix \(T=(t_{ij})\), with \(t_{ji}=-t_{ij}\) for \(i<j\). We know that \(\det T\) is a square in the field \(\mathbb{Q}(t)\). On the other hand, \(\det T\) is a polynomial in \(\mathbb{Z}[t]\). It follows (we implicitly use unique factorization in \(\mathbb{Z}[t]\), as discussed in [ВА I] and [ВА III]) that \(\det T\) is the square of a polynomial in \(\mathbb{Z}[t]\):
+
+\begin{equation*}
+\det T=P_n(t)^2.
+\end{equation*}
+Normalize \(P_n(t)=P_n(t_{12},t_{13},\ldots)\) so that \(P_n(t^0_{12},t^0_{13},\ldots)=1\) for the values \(t^0_{ij}=0,\pm1\) of the variables \(t_{ij}\) for which \(T_0=(t_{ij})=J_0\). This normalization gives a uniquely determined polynomial \(\operatorname{Pf}_n(t)\), called the generic \emph{Pfaffian} of size \(n\). For example,\footnote{Translator’s note. The original placed the parameters below the diagonal in the examples, although they denote upper-triangular entries in the definition. Its four-dimensional formula gives \(-1\) on \(J_0\). The matrices and signs below use the upper-triangular entries throughout and satisfy \(\operatorname{Pf}(J_0)=1\).}
+
+\begin{equation*}
+\operatorname{Pf}_2(t)=-t,\qquad \operatorname{Pf}_4(t)=-t_{12}t_{34}+t_{13}t_{24}-t_{14}t_{23},
+\end{equation*}
+as is easily seen by computing the determinants of the matrices
+
+\begin{equation*}
+\left\|\begin{array}{cc}
+0&t\\
+-t&0
+\end{array}\right\|,\qquad
+\left\|\begin{array}{cccc}
+0&t_{12}&t_{13}&t_{14}\\
+-t_{12}&0&t_{23}&t_{24}\\
+-t_{13}&-t_{23}&0&t_{34}\\
+-t_{14}&-t_{24}&-t_{34}&0
+\end{array}\right\|.
+\end{equation*}
+\OriginalAnchor{058}
+By \(\operatorname{Pf}(F)\) we mean the result of substituting into \(\operatorname{Pf}_n(f_{ij})\) the coefficients \(f_{ij}\) of the skew-symmetric matrix \(F\) in place of \(t_{ij}\). The polynomial identities below have integer coefficients and therefore can be evaluated over any field. In characteristic two the matrix must also have zero diagonal. We have the following theorem.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:10}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{If \(F\) is a skew-symmetric matrix of even size \(n\times n\) with zero diagonal, then}
+
+\begin{equation*}
+\det F=\operatorname{Pf}(F)^2.
+\end{equation*}
+\emph{Moreover,}
+
+\begin{equation*}
+\operatorname{Pf}({}^t AFA)=\det A\cdot\operatorname{Pf}(F)
+\end{equation*}
+\emph{for every \(n\times n\) matrix \(A\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The identity \(\det F=\operatorname{Pf}(F)^2\) expresses the properties of skew-symmetric matrices and Pfaffians that we already know. Now let \(U=(u_{ij})\) be an arbitrary \(n\times n\) matrix with algebraically independent coefficients \(u_{ij}\), and let \(T\) be the skew-symmetric matrix considered above. Then
+
+\begin{equation*}
+\operatorname{Pf}({}^t UTU)^2=\det({}^t UTU)=(\det U)^2\det T=(\det U)^2\operatorname{Pf}(T)^2,
+\end{equation*}
+so
+
+\begin{equation*}
+\operatorname{Pf}({}^t UTU)=\pm(\det U)\operatorname{Pf}(T).
+\end{equation*}
+Now substitute values for \(u_{ij}\) and \(t_{ij}\) so that \(U\) becomes the identity matrix and \(T\) the standard skew-symmetric matrix. The left-hand side then equals \(\operatorname{Pf}(J_0)=1\), and the right-hand side is \(\pm1\cdot\operatorname{Pf}(J_0)\), so we must take the \(+\) sign. Therefore the identity also holds for the special matrices \(U=A\) and \(T=F\). \BookProofEnd{}
+
+It remains to note that the Pfaffian \(\operatorname{Pf}(T)\) for a matrix \(T=(t_{ij})_1^{2m}\) satisfying \({}^t T=-T\) is a universal polynomial and a homogeneous form of degree \(m\) whose coefficients are integers or lie in the prime field.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:1:4:exercise:1}Let \(\Delta_1,\ldots,\allowbreak \Delta_n=\det F\) be the leading principal minors of the real quadratic form \(q\) with matrix \(F\). Show that \(q\) and \(F\) are negative definite if and only if \((-1)^k\Delta_k>0\) for \(k=1,2,\ldots,\allowbreak n\).
+
+\BookExerciseStart{2}{}{book:statement:1:4:exercise:2}Give an example of each:
+
+\BookHangingLabel{2}{a)}a positive definite matrix \(A=(a_{ij})\) with \(a_{ij}<0\) for some pairs \((i,j)\).
+
+\BookHangingLabel{2}{b)}a matrix \(A=(a_{ij})\) that has \(a_{ij}>0\) for all indices \(i,j\) and fails to be positive definite.
+
+\BookExerciseStart{3}{}{book:statement:1:4:exercise:3}Find \(\lambda,\mu\in\mathbb{R}\) for which the matrices
+
+\begin{equation*}
+\left\|\begin{array}{ccc}
+1&\lambda&\lambda\\
+\lambda&1&\lambda\\
+\lambda&\lambda&1
+\end{array}\right\|,\qquad
+\left\|\begin{array}{ccc}
+1&1&\mu\\
+1&\mu&1\\
+\mu&1&1
+\end{array}\right\|
+\end{equation*}
+\BookExerciseContinue{}are positive definite.
+
+\OriginalAnchor{059}
+\BookExerciseStart{4}{}{book:statement:1:4:exercise:4}Let \(\mathbf{x}=[x_1,x_2,x_3]\in\mathbb{C}^3\), \(Q(\mathbf{x})=x_1^3+x_2^3+x_3^3-3x_1x_2x_3\), and let \(\varepsilon\) be a primitive cube root of unity. Using the expression
+
+\begin{equation*}
+Q(\mathbf{x})=(x_1+x_2+x_3)(x_1+\varepsilon x_2+\varepsilon^2 x_3)(x_1+\varepsilon^2 x_2+\varepsilon x_3),
+\end{equation*}
+\BookExerciseContinue{}verify that \(Q(\mathbf{x})Q(\mathbf{y})=Q(\mathbf{z})\), where \(\mathbf{z}=[z_1,z_2,z_3]\) and each \(z_i=z_i(\mathbf{x},\mathbf{y})=\sum_{j,k}a_{jk}^{(i)}x_jy_k\) is a symmetric bilinear form. Find these forms explicitly.
+
+\BookExerciseStart{5}{}{book:statement:1:4:exercise:5}Let \(A\) be an arbitrary real symmetric matrix and let \(\varepsilon=\varepsilon(A)\) be a sufficiently small real number. Prove that the matrix \(B=E+\varepsilon A\) is positive definite.
+

@@ -1,0 +1,13 @@
+\begin{tikzpicture}[book diagram]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (5.85,0);
+  \coordinate (C) at (4.14,2.13);
+  \coordinate (P) at ($(A)!.8!(C)$);
+  \coordinate (Q) at (4.0,0);
+  \draw (A)--(B)--(C)--cycle (P)--(Q);
+  \node[below] at (A) {$A=A'$};
+  \node[below] at (B) {$B$};
+  \node[above right] at (C) {$C$};
+  \node[above] at (P) {$C'$};
+  \node[below] at (Q) {$B'$};
+\end{tikzpicture}

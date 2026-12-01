@@ -1,0 +1,15 @@
+% The two families of generators on a ruled hyperboloid.
+\begin{tikzpicture}[book diagram]
+  \draw (-.93,1.02) .. controls (-.66,.55) and (-.54,.25) .. (-.54,0)
+    .. controls (-.54,-.25) and (-.66,-.55) .. (-.93,-1.02);
+  \draw (.93,1.02) .. controls (.66,.55) and (.54,.25) .. (.54,0)
+    .. controls (.54,-.25) and (.66,-.55) .. (.93,-1.02);
+  \draw (0,1.02) ellipse[x radius=.93,y radius=.34];
+  \draw (0,-1.02) ellipse[x radius=.93,y radius=.34];
+  \foreach \a in {0,45,...,315}{
+    \draw[thin] ({.93*cos(\a)},{1.02+.34*sin(\a)})
+         --({.93*cos(\a+110)},{-1.02+.34*sin(\a+110)});
+    \draw[thin] ({.93*cos(\a)},{1.02+.34*sin(\a)})
+         --({.93*cos(\a-110)},{-1.02+.34*sin(\a-110)});
+  }
+\end{tikzpicture}

@@ -1,0 +1,16 @@
+\begin{tikzpicture}[book diagram]
+  \coordinate (Top) at (0,3.9);
+  \coordinate (L) at (-2.68,0);
+  \coordinate (R) at (2.68,0);
+  \coordinate (A) at ($(L)!.455!(Top)$);
+  \coordinate (B) at ($(R)!.455!(Top)$);
+  \draw (Top)--(L)--(R)--cycle (Top)--(0,0) (A)--(R) (B)--(L);
+  \draw (0,1.165) ellipse[x radius=1.68,y radius=1.165];
+  \node[above right] at (Top) {$0$};
+  \node[left] at (A) {$1$};
+  \node[below] at (0,0) {$2$};
+  \node[below right] at (L) {$3$};
+  \node[right] at (B) {$4$};
+  \node[below right] at (R) {$5$};
+  \node[above right] at (0,1.13) {$6$};
+\end{tikzpicture}

@@ -1,0 +1,37 @@
+% Binary vector spaces in one, two and three dimensions.
+\begin{tikzpicture}[book diagram]
+  \begin{scope}
+    \draw (0,0)--(1,0);
+    \fill (0,0) circle[radius=1.15pt] node[below] {$0$};
+    \fill (1,0) circle[radius=1.15pt] node[below] {$1$};
+    \node at (.5,-.6) {$n=1$};
+    \node at (.5,-1.05) {$\Pi_1=\{0\}$};
+  \end{scope}
+  \begin{scope}[xshift=2.7cm]
+    \draw (0,0) rectangle (1.13,1.13);
+    \foreach \x/\y/\place in {0/0/below,1/0/below,0/1/above,1/1/above}
+      \fill ({1.13*\x},{1.13*\y}) circle[radius=1.15pt] node[\place] {$(\x,\y)$};
+    \node at (.565,-.6) {$n=2$};
+    \node at (.565,-1.05) {$\Pi_2=\{(0,0),(1,1)\}$};
+  \end{scope}
+  \begin{scope}[xshift=5.75cm]
+    \draw (0,0) rectangle (1.45,1.45);
+    \draw (0,1.45)--(.42,1.89)--(1.87,1.89)--(1.87,.44)--(1.45,0)
+          (1.45,1.45)--(1.87,1.89);
+    \draw (0,0)--(.42,.44);
+    \draw[book hidden] (.42,.44)--(.42,1.89) (.42,.44)--(1.87,.44);
+    \foreach \x/\y in {0/0,1.45/0,0/1.45,1.45/1.45,.42/.44,1.87/.44,.42/1.89,1.87/1.89}
+      \fill (\x,\y) circle[radius=1.05pt];
+    \node[below left] at (0,0) {$(0,0,0)$};
+    \node[below right] at (1.45,0) {$(1,0,0)$};
+    \node[left] at (0,1.45) {$(0,0,1)$};
+    \node at (.96,1.68) {$(1,0,1)$};
+    \node at (.97,.66) {$(0,1,0)$};
+    \node[right] at (1.87,.44) {$(1,1,0)$};
+    \node[above left] at (.42,1.89) {$(0,1,1)$};
+    \node[above right] at (1.87,1.89) {$(1,1,1)$};
+    \node at (.93,-.6) {$n=3$};
+    \node[align=center] at (.93,-1.2)
+      {$\Pi_3=\{(0,0,0),(1,1,0),$\\[-1pt]$(1,0,1),(0,1,1)\}$};
+  \end{scope}
+\end{tikzpicture}

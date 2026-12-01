@@ -1,0 +1,8 @@
+\begin{tikzpicture}[book diagram]
+  \draw (-2.63,0)--(2.63,0) (0,-2.12)--(0,2.12);
+  \draw plot[smooth,domain=.19:2.32,samples=50] (\x,{.37/\x});
+  \draw plot[smooth,domain=-2.32:-.19,samples=50] (\x,{.37/\x});
+  \draw[book arrow] (0,0)--(.608,.608) node[above right] {$\dot o+\mathbf x$};
+  \draw[book arrow] (0,0)--(-.608,-.608) node[below left] {$\dot o-\mathbf x$};
+  \node[below right] at (0,0) {$\dot o$};
+\end{tikzpicture}

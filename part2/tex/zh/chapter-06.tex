@@ -1,0 +1,1684 @@
+\chapter[\BookHeading{张量}{张量}]{张量}
+\label{book:chapter:6}
+\OriginalAnchor{260}
+在整门课程中，我们一直在处理一些一般性的数学概念，例如向量空间 \(V\)（定义在域 \(\mathfrak{K}\) 上）、与 \(V\) 对应的对偶空间 \(V^{*}\)（由线性泛函组成，亦称共轭空间或二重空间）、双线性型空间 \(\mathcal{L}_2(V,\mathfrak{K})\)（这些双线性型定义在 \(V\) 上），以及线性算子空间 \(\mathcal{L}(V):=\mathcal{L}(V,V)\)（常记作 \(\operatorname{End}V\) 或 \(\operatorname{Hom}(V,V)\)，这些线性算子作用于 \(V\)）。我们甚至引入了多线性映射的空间（见第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节第 \ref{book:subsection:1:4:1} 小节）。通常，选定一组基，并说明换基时向量、线性泛函或双线性型的坐标如何变化，才便于对 \(V\)、\(V^{*}\)、\(\mathcal{L}(V,\mathfrak{K})\) 等空间中的元素进行计算。现在我们将从统一的观点考察这些概念，并用一套早已成功应用于力学、物理学和几何学的形式体系来组织计算。
+
+\section[\BookHeading{张量演算初步}{张量演算初步}]{张量演算初步}
+\BookSectionLabel{book:section:6:1}
+\refstepcounter{subsection}\label{book:subsection:6:1:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 张量的概念}{1 张量的概念}}
+\textbf{\thesubsection\quad 张量的概念}\quad 只考虑某种特殊类型的多线性映射，就足以获得适当的一般性。本章所用的底层向量空间均假定为有限维，另有说明的情形除外。
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:6:1:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 设 \(\mathfrak{K}\) 为域，\(V\) 是 \(\mathfrak{K}\) 上的向量空间，\(V^{*}\) 是 \(V\) 的对偶空间，\(p\) 和 \(q\) 是 \(\geqslant0\) 的整数。令\footnote{译者注。 原书开头遗漏了有限维的约定。多线性定义本身适用于任意维；随后的向量、线性算子识别和有限坐标展开用到了有限维性。原书在笛卡尔积的 \(V^*\) 因子之间也遗漏了省略号。}
+\begin{equation*}
+V^p\times(V^{*})^q=\underbrace{V\times\ldots\times V}_{p}\times\underbrace{V^{*}\times\ldots\times V^{*}}_{q}
+\end{equation*}
+为 \(p\) 个空间 \(V\) 与 \(q\) 个空间 \(V^{*}\) 的\Term{笛卡尔积}{Cartesian product}。任一 \((p+q)\)-线性映射
+\begin{equation*}
+f\colon V^p\times(V^{*})^q\to\mathfrak{K}
+\end{equation*}
+称为 \(V\) 上类型为 \((p,q)\) 的张量，其\textbf{张量的阶数}（tensor valence，或秩）为 \(p+q\)。也称 \(f\) 为\emph{混合}张量，\(p\) 次\emph{协变}、\(q\) 次\emph{逆变}。当 \(p=0\) 时，张量 \(f\) 就是逆变张量，而当 \(q=0\) 时，它就是协变张量。
+
+特别地，类型为 \((1,0)\) 的张量是 \(V\) 上通常的线性泛函，即 \(V^{*}\) 的元素。类型为 \((0,1)\) 的张量则是 \(V^{*}\) 上的线性泛函，即 \(V^{**}\) 的元素。由有限维向量空间的自反性（第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节定理 \ref{book:statement:1:3:theorem:2}），\(V\) 与 \(V^{**}\) 之间存在一个自然同构，使我们可以把 \(\varphi\in V^{**}\) 与某个向量 \(\mathbf{x}_{\varphi}\in V\) 等同起来（也可将向量\CJKecglue
+\OriginalAnchor{261}%
+\(\mathbf{x}\) 与线性泛函 \(\varepsilon_{\mathbf{x}}\in V^{**}\) 等同）。这种等同体现在线性泛函的记法中
+\begin{equation}\label{book:equation:6:1:1:1}
+f(\mathbf{x})=(f,\mathbf{x}),
+\end{equation}
+这个记法我们先前已经用过。固定 \(f\) 时，这是 \(V\) 上的线性泛函。固定 \(\mathbf{x}\) 时，这是 \(V^*\) 上的线性泛函。因此，\((0,1)\) 型张量可以看作向量，即 \(V\) 的元素。
+
+显然，\((2,0)\) 型协变张量是 \(V\) 上的双线性型，而 \((0,2)\) 型逆变张量是 \(V^*\) 上的双线性型。
+
+最简单的混合张量，即张量 \(f\)（\((1,1)\) 型），有一种值得注意的解释。按定义，\(f(\mathbf{x},u)\) 是一个分别对 \(\mathbf{x}\in V\) 和 \(u\in V^*\) 线性的函数。任意固定 \(\mathbf{x}\) 后，函数 \(f\) 关于 \(u\) 是线性的，因此存在向量 \(\mathcal{F}\mathbf{x}\in V\)，使得
+\begin{equation}\label{book:equation:6:1:2:1}
+f(\mathbf{x},u)=(u,\mathcal{F}\mathbf{x})
+\end{equation}
+这里用了记法 \eqref{book:equation:6:1:1:1}。由于 \(f(\alpha\mathbf{x}+\beta\mathbf{y},u)=\alpha f(\mathbf{x},u)+\beta f(\mathbf{y},u)\)，所以
+\begin{equation*}
+\bigl(u,\mathcal{F}(\alpha\mathbf{x}+\beta\mathbf{y})\bigr)
+=\alpha(u,\mathcal{F}\mathbf{x})+\beta(u,\mathcal{F}\mathbf{y})
+=(u,\alpha\mathcal{F}\mathbf{x}+\beta\mathcal{F}\mathbf{y}),
+\end{equation*}
+由此得到
+\begin{equation*}
+\mathcal{F}(\alpha\mathbf{x}+\beta\mathbf{y})=\alpha\mathcal{F}\mathbf{x}+\beta\mathcal{F}\mathbf{y},
+\end{equation*}
+也就是说，\(\mathcal{F}\) 是 \(V\) 上的线性算子。反过来，对每个 \(\mathcal{F}\in\mathcal{L}(V)\)，都可按公式 \eqref{book:equation:6:1:2:1} 构造函数 \(f:V\times V^*\to\mathfrak{K}\)，它分别对 \(\mathbf{x}\in V\) 和 \(u\in V^*\) 线性。显然，对应 \(f\mapsto\mathcal{F}\) 是双射。因此，每个张量（类型为 \((1,1)\)）都对应于 \(V\) 上唯一的线性算子。
+
+再约定把 \((0,0)\) 型张量理解为普通的标量（即域 \(\mathfrak{K}\) 的元素），那么所有秩 \(\leqslant 2\) 的张量都是我们熟悉的对象。
+
+集合 \(\mathbb{T}^{p;q}=\mathbb{T}_p^q(V)\) 由 \(V\) 上所有 \((p,q)\) 型张量组成，并构成一个向量空间。事实上，若 \(f,g\in\mathbb{T}_p^q(V)\) 且 \(\alpha,\beta\in\mathfrak{K}\)，自然可将 \(\alpha f+\beta g\) 理解为下式定义的张量\footnote{译者注。 原书在式 \eqref{book:equation:6:1:3:1} 中将 \(\beta g\) 误作 \(\beta f\)。}
+\begin{equation}\label{book:equation:6:1:3:1}
+\begin{aligned}[b]
+&(\alpha f+\beta g)(\mathbf{v}_1,\ldots,\mathbf{v}_p;u_1,\ldots,u_q)=\\
+&\qquad{}=\alpha f(\mathbf{v}_1,\ldots,\mathbf{v}_p;u_1,\ldots,u_q)+\beta g(\mathbf{v}_1,\ldots,\mathbf{v}_p;u_1,\ldots,u_q).
+\end{aligned}
+\end{equation}
+\refstepcounter{subsection}\label{book:subsection:6:1:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 张量积}{2 张量积}}
+\textbf{\thesubsection\quad 张量积}\quad 先设
+\begin{equation*}
+f:V_1\times\ldots\times V_r\to\mathfrak{K},\qquad
+g:W_1\times\ldots\times W_s\to\mathfrak{K}
+\end{equation*}
+是任意的多线性型。也就是说，\(V_i\) 和 \(W_j\) 可以是任意向量空间，彼此无须有预先给定的关系。
+
+\OriginalAnchor{262}
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:6:1:definition:2}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} \(f\) 和 \(g\) 的张量积是映射
+\begin{equation*}
+f\otimes g:V_1\times\ldots\times V_r\times W_1\times\ldots\times W_s\to\mathfrak{K},
+\end{equation*}
+它由下式定义
+\begin{equation*}
+(f\otimes g)(\mathbf{v}_1,\ldots,\mathbf{v}_r;w_1,\ldots,w_s)
+=f(\mathbf{v}_1,\ldots,\mathbf{v}_r)g(\mathbf{w}_1,\ldots,\mathbf{w}_s).
+\end{equation*}
+需要强调的是，变量 \(\mathbf{v}_i\) 与变量 \(\mathbf{w}_j\) 彼此独立。
+
+显然，\(f\otimes g\) 是多线性映射。例如，固定 \(\mathbf{v}_1,\ldots,\allowbreak \mathbf{v}_r;\mathbf{w}_2,\ldots,\allowbreak \mathbf{w}_s\) 时，所得函数与 \(g(\mathbf{w}_1,\ldots)\) 成正比，因而关于 \(\mathbf{w}_1\) 是线性的。
+
+譬如，若 \(f\) 和 \(g\) 都是 \(V\) 上的线性泛函，则
+\begin{equation*}
+(f\otimes g)(\mathbf{x},\mathbf{y})=f(\mathbf{x})g(\mathbf{y})
+\end{equation*}
+是 \(V\) 上一种特殊的双线性型。即使这么简单的例子也说明，没有理由预期 \(f\otimes g=g\otimes f\) 成立。例如，取线性无关的 \(f,g\)，再取 \(\mathbf{x},\mathbf{y}\) 使 \(f(\mathbf{x})=g(\mathbf{y})=1\) 且 \(f(\mathbf{y})=g(\mathbf{x})=0\)，就有\footnote{译者注。 原书在未指定 \(f,g,x,y\) 的情形直接写出不等式。这里给出的取法说明了 \(\dim V\geqslant2\) 时张量乘法不交换。}
+\begin{equation*}
+(g\otimes f)(\mathbf{x},\mathbf{y})=f(\mathbf{y})g(\mathbf{x})\ne f(\mathbf{x})g(\mathbf{y})=(f\otimes g)(\mathbf{x},\mathbf{y}).
+\end{equation*}
+与此同时，结合律
+\begin{equation}\label{book:equation:6:1:4:1}
+(f\otimes g)\otimes h=f\otimes(g\otimes h)
+\end{equation}
+对任意三个多线性型都成立（例如，取 \(h:U_1\times\ldots\times U_t\to\mathfrak{K}\)），因为等式两边作为函数都等于
+\begin{equation*}
+f(\mathbf{v}_1,\ldots,\mathbf{v}_r)g(\mathbf{w}_1,\ldots,\mathbf{w}_s)h(\mathbf{u}_1,\ldots,\mathbf{u}_t).
+\end{equation*}
+现在设 \(f\) 是 \((p,q)\) 型张量，\(g\) 是 \((r,s)\) 型张量。那么 \(f\otimes g\) 是下列笛卡尔积上的多线性函数
+\begin{equation*}
+V^p\times(V^*)^q\times V^r\times(V^*)^s.
+\end{equation*}
+把这个乘积与
+\begin{equation*}
+V^{p+r}\times(V^*)^{q+s},
+\end{equation*}
+等同之后，就可以把 \(f\otimes g\) 看成 \(V\) 上的 \((p+r,q+s)\) 型张量，其定义式为
+\begin{equation}\label{book:equation:6:1:5:1}
+\begin{aligned}[b]
+&(f\otimes g)(\mathbf{v}_1,\ldots,\mathbf{v}_{p+r};u_1,\ldots,u_{q+s})=\\
+&\qquad{}=f(\mathbf{v}_1,\ldots,\mathbf{v}_p;u_1,\ldots,u_q)g(\mathbf{v}_{p+1},\ldots,\mathbf{v}_{p+r};u_{q+1},\ldots,u_{q+s})
+\end{aligned}
+\end{equation}
+其中 \(\mathbf{v}_i\in V\) 和 \(u_j\in V^*\) 可任取。以下通常省略用来分隔不同类型自变量的分号。
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:6:1:definition:3}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}由公式 \eqref{book:equation:6:1:5:1} 给出的张量 \(f\otimes g\) 称为张量积，也就是张量 \(f\) 与 \(g\) 的乘积。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:6:1:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}设 \(f\)、\(g\)、\(h\) 是 \(V\) 上的三个线性泛函，\(\mathbf{a}\)、\(\mathbf{b}\) 是 \(V\) 中的两个向量。如前所述，在作出相应的等同后，我们可以\CJKglue
+\OriginalAnchor{263}%
+把 \(f,g,h\) 看成三个 \((1,0)\) 型张量，把 \(\mathbf{a},\mathbf{b}\) 看成两个 \((0,1)\) 型张量，进而也就可以考虑张量
+\begin{equation*}
+t=f\otimes g\otimes h\otimes\mathbf{a}\otimes\mathbf{b}
+\end{equation*}
+它的类型是 \((3,2)\)。若 \(\mathbf{x},\mathbf{y},\mathbf{z}\in V\)，\(u,v\in V^*\)，则
+\begin{equation*}
+t(\mathbf{x},\mathbf{y},\mathbf{z},u,v)=f(\mathbf{x})g(\mathbf{y})h(\mathbf{z})\mathbf{a}(u)\mathbf{b}(v),
+\end{equation*}
+其中 \(\mathbf{a}(u)\)、\(\mathbf{b}(v)\) 应理解为公式 \eqref{book:equation:6:1:1:1} 所定义的表达式，例如 \(\mathbf{a}(u)=(\mathbf{a},u)=(u,\mathbf{a})=u(\mathbf{a})\)。
+
+从公式 \eqref{book:equation:6:1:5:1} 和张量的线性组合 \(\alpha f+\beta g\) 的定义 (\ref{book:statement:6:1:definition:3}) 可见，张量乘法满足分配律。
+\begin{equation}\label{book:equation:6:1:6:1}
+\begin{aligned}
+(\alpha f+\beta g)\otimes h&=\alpha f\otimes h+\beta g\otimes h,\\
+h\otimes(\alpha f+\beta g)&=\alpha h\otimes f+\beta h\otimes g.
+\end{aligned}
+\end{equation}
+以上各点可归纳如下。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+乘法运算 \(\otimes\) 对任意类型的张量都有定义。
+
+\item 
+就张量的阶数而言，乘积的阶数等于各因子的阶数之和。
+
+\item 
+张量积满足结合律和分配律，但不满足交换律。
+
+\end{enumerate}
+\refstepcounter{subsection}\label{book:subsection:6:1:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 张量的坐标}{3 张量的坐标}}
+\textbf{\thesubsection\quad 张量的坐标}\quad 我们已经体会到，必须明确区分 \(V\) 与 \(V^*\) 的元素。经典意义上的\Term{张量分析}{tensor analysis}始于在空间 \(\mathbb{T}_p^q(V)\) 中选定一组基，并用坐标来描述张量。通常在 \(V\) 和 \(V^*\) 中选取彼此对偶的对偶基
+\begin{equation*}
+V=\langle\mathbf{e}_1,\ldots,\mathbf{e}_n\rangle,\qquad
+V^*=\langle e^1,\ldots,e^n\rangle
+\end{equation*}
+基向量的指标位置如上所示。为了便于区分，带有上指标的向量用普通的细体表示。对应坐标的指标位置与之相反，也就是说，用 \(\sum_i\alpha^i\mathbf{e}_i\) 表示 \(\mathbf{x}\in V\)，并写作 \(f=\sum_i\beta_i e^i\)（其中 \(f\in V^*\)）。回顾一下，有
+\begin{equation}\label{book:equation:6:1:7:1}
+\begin{gathered}[t]
+(\mathbf{e}_i,e^j)=(e^j,\mathbf{e}_i)=\delta_i^j=
+\begin{cases}
+0,&\IfLabel\ i\ne j,\\
+1,&\IfLabel\ i=j,
+\end{cases}\\
+f(\mathbf{x})=(f,\mathbf{x})=\sum_i\alpha^i\beta_i.
+\end{gathered}
+\end{equation}
+上指标应与幂的指数区别开来。这里不会用到后者。
+
+在张量分析中，求和通常针对所谓的\Term{哑指标}{dummy index}，它在上方和下方各出现一次。因此，经常使用张量的人逐渐从这种“上下两层”的指标排法形成了一项默认的约定，\allowbreak
+\OriginalAnchor{264}%
+即省略求和号，例如把 \(\mathbf{x}=\sum_i\alpha^i\mathbf{e}_i\) 和 \(\mathbf{x}=\alpha^i\mathbf{e}_i\) 视为同一个表达式。我们不采用这个约定。不过，我们约定以重和号代替对不同指标逐个求和的写法。
+\begin{equation*}
+\sum_i\sum_j\ldots\sum_k=\sum_{i,j,\ldots,k},
+\end{equation*}
+求和的上下限不写出，因为从上下文就能看出指标的取值范围（通常从 \(1\) 到 \(n=\dim V\)）。
+
+给定任意张量 \(T\)，类型为 \((p,q)\)，把它的取值记作
+\begin{equation}\label{book:equation:6:1:8:1}
+T_{i_1,\ldots,i_p}^{j_1,\ldots,j_q}:=T(\mathbf{e}_{i_1},\ldots,\mathbf{e}_{i_p},e^{j_1},\ldots,e^{j_q}).
+\end{equation}
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:6:1:definition:4}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}这些数 \(T_{i_1,\ldots,\allowbreak i_p}^{j_1,\ldots,\allowbreak j_q}\) 称为张量 \(T\) 在基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 下的坐标（\emph{系数}或\emph{分量}）。
+
+我们在 \(\mathbb{T}^{p;q}\) 这个 \((p,q)\) 型张量空间本身选取一组合适的基，就能赋予这一定义通常的含义。具体来说，考虑所谓的\emph{可分解}张量，其类型为 \((p,q)\)，形式为
+\begin{equation}\label{book:equation:6:1:9:1}
+e^{i_1}\otimes\ldots\otimes e^{i_p}\otimes\mathbf{e}_{j_1}\otimes\ldots\otimes\mathbf{e}_{j_q},
+\end{equation}
+和前面一样，把 \(\mathbf{e}_{j_1},\ldots,\allowbreak \mathbf{e}_{j_q}\) 与 \(V^*\) 上的线性泛函等同，即 \(\mathbf{e}_j(f)=f(\mathbf{e}_j)=(f,\mathbf{e}_j)\)。由于 \((e^i,\mathbf{e}_{i'})=\delta_{i'}^i\)，\((\mathbf{e}_k,e^{k'})=\delta_k^{k'}\)，所以
+\begin{equation}\label{book:equation:6:1:10:1}
+\begin{aligned}[b]
+&(e^{i_1}\otimes\ldots\otimes e^{i_p}\otimes\mathbf{e}_{j_1}\otimes\ldots\otimes\mathbf{e}_{j_q})(\mathbf{e}_{i'_1},\ldots,\mathbf{e}_{i'_p},e^{j'_1},\ldots,e^{j'_q})=\\
+&\qquad{}=\delta_{i'_1}^{i_1}\ldots\delta_{i'_p}^{i_p}\delta_{j_1}^{j'_1}\ldots\delta_{j_q}^{j'_q}.
+\end{aligned}
+\end{equation}
+构造张量
+\begin{equation*}
+T_1=\sum_{i,j}T_{i_1\ldots i_p}^{j_1\ldots j_q}\,e^{i_1}\otimes\ldots\otimes e^{i_p}\otimes\mathbf{e}_{j_1}\otimes\ldots\otimes\mathbf{e}_{j_q},
+\end{equation*}
+它是式 \eqref{book:equation:6:1:9:1} 中各张量以式 \eqref{book:equation:6:1:8:1} 的数为系数的线性组合。由公式 \eqref{book:equation:6:1:3:1} 和 \eqref{book:equation:6:1:10:1} 得
+\begin{equation*}
+T_1(\mathbf{e}_{i_1},\ldots,\mathbf{e}_{i_p},e^{j_1},\ldots,e^{j_q})=T_{i_1\ldots i_p}^{j_1\ldots j_q},
+\end{equation*}
+这正是张量 \(T\) 的坐标，见式 \eqref{book:equation:6:1:8:1}。张量 \(T\) 由其坐标完全确定，因为它具有多线性。具体地，对任意向量
+\begin{equation*}
+\mathbf{x}_1=\sum_{i_1}\xi^{i_1}\mathbf{e}_{i_1},\quad\ldots,\quad
+\mathbf{x}_p=\sum_{i_p}\rho^{i_p}\mathbf{e}_{i_p}
+\end{equation*}
+和线性泛函
+\begin{equation*}
+u^1=\sum_{j_1}\sigma_{j_1}e^{j_1},\quad\ldots,\quad u^q=\sum_{j_q}\tau_{j_q}e^{j_q}
+\end{equation*}
+\OriginalAnchor{265}
+有
+\begin{equation}\label{book:equation:6:1:11:1}
+T(\mathbf{x}_1,\ldots,\mathbf{x}_p,u^1,\ldots,u^q)=
+\sum_{i,j}T_{i_1\ldots i_p}^{j_1\ldots j_q}\,\xi^{i_1}\ldots\rho^{i_p}\sigma_{j_1}\ldots\tau_{j_q}.
+\end{equation}
+这里回顾一下，双线性型 \(f:V^2\to\mathfrak{K}\) 原先写作 \(f(\mathbf{x},\mathbf{y})=\sum f_{ij}x_i y_j\)。唯一的差别在于指标的位置。现在我们会写成 \(f(\mathbf{x},\mathbf{y})=\sum f_{ij}x^i y^j\)。
+
+既然张量 \(T_1\) 和 \(T\) 的坐标相同，两个张量本身也必相同，即
+\begin{equation}\label{book:equation:6:1:12:1}
+T=\sum_{i,j}T_{i_1\ldots i_p}^{j_1\ldots j_q}\,e^{i_1}\otimes\ldots\otimes e^{i_p}\otimes\mathbf{e}_{j_1}\otimes\ldots\otimes\mathbf{e}_{j_q}.
+\end{equation}
+特别地，任意双线性型 \(f\) 都有如下形式
+\begin{equation*}
+f=\sum_{ij}f_{ij}e^i\otimes e^j.
+\end{equation*}
+还需证明，对应于不同指标组 \(i_1,\ldots,\allowbreak i_p,j_1,\ldots,\allowbreak j_q\) 的式 \eqref{book:equation:6:1:9:1} 所示可分解张量是线性无关的。这可直接由计算它们取值的规则 \eqref{book:equation:6:1:10:1} 得出。事实上，假设存在线性相关性关系
+\begin{equation*}
+\sum\lambda_{i_1\ldots i_p}^{j_1\ldots j_q}\,e^{i_1}\otimes\ldots\otimes e^{i_p}\otimes\mathbf{e}_{j_1}\otimes\ldots\otimes\mathbf{e}_{j_q}=0
+\end{equation*}
+其系数为 \(\lambda_{i_1\ldots i_p}^{j_1\ldots j_q}\in\mathfrak{K}\)。按照上面处理张量 \(T_1\) 的方法处理这个等式的左边，立刻得到 \(\lambda_{i_1\ldots i_p}^{j_1\ldots j_q}=0\)。
+
+空间 \(\mathbb{T}^{p;q}\) 的维数等于式 \eqref{book:equation:6:1:9:1} 中不同基向量的个数。因此，它等于所有可能的指标组的个数 \(n^{p+q}\)，其中各指标 \(i_1,\ldots,\allowbreak i_p,j_1,\ldots,\allowbreak j_q\) 独立地从 \(1\) 取到 \(n\)。为了便于直观理解，可以把张量 \(T\) 的坐标 \eqref{book:equation:6:1:8:1} 排成一个多维数组。对张量 \(T\) 来说，数组的维数就是张量的阶数。我们熟悉的行、列和方矩阵都是这种 \((p+q)\) 维表的特例。
+
+以上内容可以归结为下面的结论。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:1:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{\(V\) 上的 \((p,q)\) 型张量构成向量空间 \(\mathbb{T}_p^q(V)\)，其维数为 \(n^{p+q}\)，基向量为}
+\begin{equation*}
+e^{i_1}\otimes\ldots\otimes e^{i_p}\otimes\mathbf{e}_{j_1}\otimes\ldots\otimes\mathbf{e}_{j_q},
+\end{equation*}
+\emph{其中 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是空间 \(V\) 的一组基，而 \((e^1,\ldots,\allowbreak e^n)\) 是空间 \(V^*\) 的对偶基。}
+
+\emph{对预先给定的坐标 \(T_{i_1\ldots i_p}^{j_1\ldots j_q}\)，存在且仅存在一个具有这些坐标的张量。}
+
+\OriginalAnchor{266}
+\refstepcounter{subsection}\label{book:subsection:6:1:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 不同坐标系中的张量}{4 不同坐标系中的张量}}
+\textbf{\thesubsection\quad 不同坐标系中的张量}\quad 我们需要求出换到新基时张量的坐标如何变化。设 \((\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_n')\) 是空间 \(V\) 的另一组基，\((e^{\prime 1},\ldots,\allowbreak e^{\prime n})\) 是空间 \(V^{*}\) 中与它对应的对偶基，\(A=(a_j^i)\) 是从 \((\mathbf{e}_i)\) 到 \((\mathbf{e}_i')\) 的换基矩阵。矩阵的元素 \(a_j^i\) 在 \(A\) 中所处的行由上指标给出，所处的列由下指标给出。用这种记号可写成
+\begin{equation}\label{book:equation:6:1:13:1}
+\mathbf{e}_k'=\sum_i a_k^i\mathbf{e}_i,\qquad k=1,\ldots,n.
+\end{equation}
+用 \(B=(b_j^i)\) 表示从 \((e^i)\) 到 \((e^{\prime i})\) 的换基矩阵的转置，则应写成
+\begin{equation}\label{book:equation:6:1:14:1}
+e^{\prime k}=\sum_i b_i^k e^i
+\end{equation}
+这恰好符合对同名且一上一下的指标求和的规则。引入辅助矩阵 \(B^{-1}=C=(c_j^i)\)，得
+\begin{equation*}
+e^k=\sum_i c_i^k e^{\prime i}.
+\end{equation*}
+利用对偶基的性质 \eqref{book:equation:6:1:7:1}，可得
+\begin{equation*}
+c_j^k=\left(\sum_i c_i^k e^{\prime i},\mathbf{e}_j'\right)=(e^k,\mathbf{e}_j')=\left(e^k,\sum_i a_j^i\mathbf{e}_i\right)=a_j^k.
+\end{equation*}
+因此 \(C=A\)，且
+\begin{equation*}
+e^k=\sum_i a_i^k e^{\prime i}.
+\end{equation*}
+进一步有 \(B=A^{-1}\)，于是从 \((e^i)\) 到 \((e^{\prime i})\) 的换基矩阵为 \(^t B={}^t(A^{-1})={}^t A^{-1}\)，称为 \(A\) 的\Term{逆转置矩阵}{contragredient matrix}。
+
+现在来求坐标 \({T'}_{i_1\ldots i_p}^{j_1\ldots j_q}\)，即张量 \(T\) 在下列基中的分量
+\begin{equation*}
+e^{\prime i_1}\otimes\ldots\otimes e^{\prime i_p}\otimes\mathbf{e}_{j_1}'\otimes\ldots\otimes\mathbf{e}_{j_q}'.
+\end{equation*}
+由式 \eqref{book:equation:6:1:8:1} 中的定义可知
+\begin{equation*}
+\begin{gathered}
+T=\sum_{i,j} T_{i_1\ldots i_p}^{j_1\ldots j_q} e^{i_1}\otimes\ldots\otimes\mathbf{e}_{j_q}
+=\sum_{i',j'} {T'}_{i_1'\ldots i_p'}^{j_1'\ldots j_q'} e^{\prime i_1'}\otimes\ldots\otimes\mathbf{e}_{j_q'}'=\\
+=\sum\left(\sum b_{i_1}^{i_1'}\ldots b_{i_p}^{i_p'}{T'}_{i_1'\ldots i_p'}^{j_1'\ldots j_q'}a_{j_1'}^{j_1}\ldots a_{j_q'}^{j_q}\right)e^{i_1}\otimes\ldots\otimes\mathbf{e}_{j_q}.
+\end{gathered}
+\end{equation*}
+由此得到下面的定理。
+
+\OriginalAnchor{267}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:1:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{从对偶基 \((\mathbf{e}_i)\)、\((e^i)\)（分别属于空间 \(V\) 和 \(V^{*}\)）按公式 \eqref{book:equation:6:1:13:1} 和 \eqref{book:equation:6:1:14:1} 换到这两个空间的新的对偶基时，张量 \(T\)（类型为 \((p,q)\)）的坐标按下式变换}
+\begin{equation}\label{book:equation:6:1:15:1}
+T_{i_1\ldots i_p}^{j_1\ldots j_q}
+=\sum_{i',j'} b_{i_1}^{i_1'}\ldots b_{i_p}^{i_p'} {T'}_{i_1'\ldots i_p'}^{j_1'\ldots j_q'} a_{j_1'}^{j_1}\ldots a_{j_q'}^{j_q}.
+\end{equation}
+我们说，在公式 \eqref{book:equation:6:1:15:1} 中，矩阵 \(A=(a_j^i)\) \emph{作用于张量坐标的上指标}，矩阵 \(B=(b_j^i)=A^{-1}\) \emph{作用于下指标}。
+
+现在可以换一种方式来表述最初给出的张量定义。空间 \(V\) 上类型为 \((p,q)\) 的张量是这样一个对应 \(T\)：它给空间 \(V\) 的每一组基配上由 \(n^{p+q}\) 个标量 \(T_{i_1\ldots i_p}^{j_1\ldots j_q}\) 组成的数表（下方有 \(p\) 个\textbf{协变指标}，covariant index，上方有 \(q\) 个\textbf{逆变指标}，contravariant index），使得不同基对应的数表由关系式 \eqref{book:equation:6:1:15:1} 联系起来。
+
+用多线性型表述的张量运算也很容易用坐标来描述。例如，若 \(S\) 和 \(T\) 是两个同类型的张量，则它们的线性组合 \(\alpha S+\beta T\) 是坐标如下的张量
+\begin{equation*}
+\alpha S_{i_1\ldots i_p}^{j_1\ldots j_q}+\beta T_{i_1\ldots i_p}^{j_1\ldots j_q}.
+\end{equation*}
+任意类型的张量 \(\left(Q_{i_1\ldots i_p}^{j_1\ldots j_q}\right)\) 与 \(\left(R_{k_1\ldots k_s}^{l_1\ldots l_t}\right)\) 的张量积是坐标如下的张量
+\begin{equation}\label{book:equation:6:1:16:1}
+T_{i_1\ldots i_p k_1\ldots k_s}^{j_1\ldots j_q l_1\ldots l_t}
+=Q_{i_1\ldots i_p}^{j_1\ldots j_q}R_{k_1\ldots k_s}^{l_1\ldots l_t}.
+\end{equation}
+这个定义与基的选择无关，因为把变换 \eqref{book:equation:6:1:15:1} 施于 (16) 的左端，就相当于把各个量 \(a_{j'}^j\)、\(b_j^{j'}\) 分配给右端的因子 \(Q\) 和 \(R\)。\footnote{译者注。 原书在式 \eqref{book:equation:6:1:16:1} 后的说明中将 \(a\)、\(b\) 的带撇指标位置误写成了相反的次序。}
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:6:1:example:2}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}考察线性算子 \(\mathcal{F}\) 在空间 \(V\) 上的情形。本节第 \ref{book:subsection:6:1:1} 小节已经说明，\(\mathcal{F}\) 可以看作类型为 \((1,1)\) 的张量。这也和矩阵记号一致。若 \(V=\langle\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\rangle\) 且 \(\mathcal{F}\mathbf{e}_k=\sum_i f_k^i\mathbf{e}_i\)，则按下式换到新基
+\begin{equation*}
+\mathbf{e}_k'=\sum_i a_k^i\mathbf{e}_i,\qquad
+\mathbf{e}_k=\sum_i b_k^i\mathbf{e}_i',\qquad
+\sum_i b_k^i a_i^l=\delta_k^l
+\end{equation*}
+就有
+\begin{equation*}
+\sum_s f_k^{\prime s}\mathbf{e}_s'=\mathcal{F}\mathbf{e}_k'=\sum_i a_k^i\mathcal{F}\mathbf{e}_i
+=\sum_{i,j} a_k^i f_i^j\mathbf{e}_j=\sum_{i,j,s} a_k^i f_i^j b_j^s\mathbf{e}_s'.
+\end{equation*}
+从而
+\begin{equation}\label{book:equation:6:1:17:1}
+f_k^{\prime s}=\sum_{i,j} a_k^i f_i^j b_j^s,
+\end{equation}
+\OriginalAnchor{268}
+这正是张量 \(F=(f_j^i)\) 在一次协变、一次逆变的情形下应满足的变换关系。我们在表示线性算子在不同基下的矩阵时，曾用另一套记号见过公式 \eqref{book:equation:6:1:17:1}。
+
+在物理学和数学中，张量通常被看作几何对象，即遵循变换规则 \eqref{book:equation:6:1:15:1} 的一组量，这些量本身可以具有任意性质。此外，在物理学中，关注的重点是\Term{张量场}{tensor field}（如\textbf{曲率张量}，curvature tensor、\textbf{引力场张量}，gravitational field tensor等）。简单说，张量场把空间 \(V\) 中的每一点映到 \(V\) 上一个给定类型的张量。详情见 [2，第 4 部分，§ 8]。
+
+\refstepcounter{subsection}\label{book:subsection:6:1:5}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 空间的张量积}{5 空间的张量积}}
+\textbf{\thesubsection\quad 空间的张量积}\quad 张量的张量积运算可以自然推广，在\Term{微分几何}{differential geometry}、\Term{群表示论}{group representation theory}和数学物理中有许多应用。我们大概不会用到最一般的情形（既然如此，何必过早引入它呢？），这里仅讨论本身已颇有意思的向量空间的张量积构造。这一构造将在 [\BookOriginalScript{ВА} III] 中用到。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:1:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{设 \(V\)、\(W\) 是域 \(\mathfrak{K}\) 上任意维的向量空间。则存在向量空间 \(T\)（定义在域 \(\mathfrak{K}\) 上）和双线性映射 \(\tau:V\times W\to T\)，满足下列条件。}
+
+(T1) \emph{若 \(\mathbf{v}_1,\ldots,\allowbreak \mathbf{v}_k\in V\) 线性无关，且 \(\mathbf{w}_1,\ldots,\allowbreak \mathbf{w}_k\in W\)，则 \(\sum_{i=1}^k\tau(\mathbf{v}_i,\mathbf{w}_i)=0\Longrightarrow\mathbf{w}_1=0,\ldots,\allowbreak \mathbf{w}_k=0\)。}
+
+(T2) \emph{若 \(\mathbf{w}_1,\ldots,\allowbreak \mathbf{w}_k\in W\) 线性无关，且 \(\mathbf{v}_1,\ldots,\allowbreak \mathbf{v}_k\in V\)，则 \(\sum_{i=1}^k\tau(\mathbf{v}_i,\mathbf{w}_i)=0\Longrightarrow\mathbf{v}_1=\mathbf{0},\ldots,\allowbreak \mathbf{v}_k=\mathbf{0}\)。}
+
+(T3) \emph{\(\tau\) 的像生成 \(T\)，也就是说}\footnote{译者注。 原书误称 \(\tau\) 为满射。在二维情形，\(e_1\otimes f_1+e_2\otimes f_2\) 的系数矩阵秩为二，而 \(\tau\) 的像中的纯张量秩至多为一。原书证明只讨论了有限基；任意代数基也可用于这一构造，因为坐标和只有有限个非零项。}
+\begin{equation*}
+T=\langle\tau(\mathbf{v},\mathbf{w})\mid\mathbf{v}\in V,\ \mathbf{w}\in W\rangle_{\mathfrak{K}}.
+\end{equation*}
+\emph{此外，二元组 \((\tau,T)\) 具有如下\Term{泛性质}{universality}。无论 \((\tau',T')\) 是由怎样的向量空间 \(T'\) 和双线性映射 \(\tau':V\times W\to T'\) 组成的，都存在唯一的线性映射 \(\sigma:T\to T'\)，使得 \(\tau'(\mathbf{v},\mathbf{w})=\sigma(\tau(\mathbf{v},\mathbf{w}))\) 对所有 \(\mathbf{v}\in V\)、\(\mathbf{w}\in W\) 成立。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}在 \(V\) 和 \(W\) 中各取一组代数基 \((\mathbf{e}_i)_{i\in I}\)、\((\mathbf{f}_j)_{j\in J}\)。每个向量在其基下只有有限个非零坐标。
+
+\BookHangingLabel{0}{a)}由 (T1) 和 (T3) 可知，向量 \(\tau(\mathbf{e}_i,\mathbf{f}_j)\) 构成 \(T\) 的一组基。由双线性和 (T3) 可得生成性。在这些向量的一个有限线性关系中，先按 \(i\) 分组，再应用 (T1) 和 \(\mathbf{f}_j\) 的线性无关性，即得线性无关。反过来，若这些向量构成一组基，对 (T1) 中的等式按每个固定的 \(j\) 比较坐标，可得关于线性无关向量 \(\mathbf{v}_i\) 的线性关系，系数是各 \(\mathbf{w}_i\) 的第 \(j\) 个坐标。因此这些坐标全为零。交换两个因子的角色同理得到 (T2)，而 (T3) 由基的生成性直接得出。
+
+\BookHangingLabel{0}{b)}取空间 \(T\)，其基为 \((\mathbf{t}_{ij})_{(i,j)\in I\times J}\)。若 \(\mathbf{v}=\sum_i\alpha_i\mathbf{e}_i\)、\(\mathbf{w}=\sum_j\beta_j\mathbf{f}_j\)，定义 \(\tau\) 如下
+\begin{equation*}
+\tau(\mathbf{v},\mathbf{w})=\sum_{i,j}\alpha_i\beta_j\mathbf{t}_{ij},
+\end{equation*}
+\OriginalAnchor{269}
+这一构造中的各个求和都只有有限个非零项。由 a) 可知，二元组 \((\tau,T)\) 满足条件 \((T1)\)–\((T3)\)，而且所有这样的二元组都可用这种方法得到。
+
+\BookHangingLabel{0}{c)}对任意二元组 \((\tau',T')\)，其中有双线性映射 \(\tau':V\times W\to T'\)，定义线性映射 \(\sigma:T\to T'\)，令 \(\sigma\bigl(\sum\gamma_{ij}\mathbf{t}_{ij}\bigr)=\sum\gamma_{ij}\tau'(\mathbf{e}_i,\mathbf{f}_j)\)，其中 \(\gamma_{ij}\in\mathfrak{K}\)。由 a) 和 b) 可得 \(\tau'(\mathbf{v},\mathbf{w})=\sum\alpha_i\beta_j\tau'(\mathbf{e}_i,\mathbf{f}_j)=\sigma\bigl(\sum\alpha_i\beta_j\mathbf{t}_{ij}\bigr)=\sigma(\tau(\mathbf{v},\mathbf{w}))\)。反过来，若 \(\sigma(\tau(\mathbf{v},\mathbf{w}))=\tau'(\mathbf{v},\mathbf{w})\)，则 \(\sigma(\mathbf{t}_{ij})=\sigma(\tau(\mathbf{e}_i,\mathbf{f}_j))=\tau'(\mathbf{e}_i,\mathbf{f}_j)\)。
+
+\BookHangingLabel{0}{d)}假设有两个具有泛性质的二元组 \((\tau,T)\)、\((\tau',T')\)，不难看出，两个线性映射 \(\sigma:T\to T'\)、\(\sigma':T'\to T\) 实际上是互逆的同构，满足 \(\sigma'\circ\sigma=e_T\) 和 \(\sigma\circ\sigma'=e_{T'}\)。\BookMarginHint{35}因此 \(T\cong T'\)，且同构 \(\sigma:T\to T'\) 具有定理所述的性质。 \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:6:1:definition:5}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}二元组 \((\tau,T)\) 由给定的向量空间 \(V\) 和 \(W\) 唯一确定（在同构意义下），称为这两个空间的张量积。
+
+不难证明，在条件 \((T1)\)–\((T3)\) 中，可以省去 \((T1)\) 或 \((T2)\)。若 \(\dim V=n\)、\(\dim W=m\) 都有限，且预先假定 \(\dim T=nm\)，则只需保留三个条件中的任意一个，就足以定义张量积。
+
+记 \(T=V\otimes_{\mathfrak{K}} W\)，或简写成 \(V\otimes W\) 时，还须记住，向量空间 \(T\) 配有双线性映射 \((\mathbf{v},\mathbf{w})\mapsto\mathbf{v}\otimes\mathbf{w}\)，它从笛卡尔积 \(V\times W\) 到 \(T\)，其像生成 \(T\)，并满足条件 \((T1)\)–\((T3)\)。因此，张量积 \(V\otimes W\) 的元素是以 \(\mathfrak{K}\) 中的元素为系数、由有序对 \(\mathbf{v}\otimes\mathbf{w}\)（其中 \(\mathbf{v}\in V\)，\(\mathbf{w}\in W\)）组成的形式线性组合。这里要求满足下列关系。
+\begin{equation}\label{book:equation:6:1:18:1}
+\begin{gathered}
+(\mathbf{v}_1+\mathbf{v}_2)\otimes\mathbf{w}-\mathbf{v}_1\otimes\mathbf{w}-\mathbf{v}_2\otimes\mathbf{w}=0,\\
+\mathbf{v}\otimes(\mathbf{w}_1+\mathbf{w}_2)-\mathbf{v}\otimes\mathbf{w}_1-\mathbf{v}\otimes\mathbf{w}_2=0,\\
+\lambda\mathbf{v}\otimes\mathbf{w}-\mathbf{v}\otimes\lambda\mathbf{w}=0,\qquad\lambda\in\mathfrak{K},\\
+\lambda(\mathbf{v}\otimes\mathbf{w})=\lambda\mathbf{v}\otimes\mathbf{w}=\mathbf{v}\otimes\lambda\mathbf{w}.
+\end{gathered}
+\end{equation}
+由定理 \ref{book:statement:6:1:theorem:3} 立即可知，双射 \(\mathbf{v}\otimes\mathbf{w}\mapsto\mathbf{w}\otimes\mathbf{v}\)、\((\mathbf{u}\otimes\mathbf{v})\otimes\mathbf{w}\mapsto\mathbf{u}\otimes(\mathbf{v}\otimes\mathbf{w})\)、\(\mathbf{v}\otimes\lambda\mapsto\lambda\otimes\mathbf{v}\mapsto\lambda\mathbf{v}\) 给出下列向量空间之间的典范同构
+\begin{equation*}
+\begin{gathered}
+V\otimes W\cong W\otimes V,\\
+(U\otimes V)\otimes W\cong U\otimes(V\otimes W),\\
+V\otimes\mathfrak{K}\cong\mathfrak{K}\otimes V\cong V
+\end{gathered}
+\end{equation*}
+（这里的同构符号是必需的。）另外还成立以下\CJKglue
+\OriginalAnchor{270}%
+分配律
+\begin{equation*}
+\begin{gathered}
+(U\oplus V)\otimes W\cong(U\otimes W)\oplus(V\otimes W),\\
+U\otimes(V\oplus W)\cong(U\otimes V)\oplus(U\otimes W).
+\end{gathered}
+\end{equation*}
+这项构造的下一步是把空间和其上的线性算子结合起来。
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:6:1:definition:6}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}设 \(\mathcal{A}:V\to V\)、\(\mathcal{B}:W\to W\) 是线性算子。它们的张量积是线性算子
+\begin{equation*}
+\mathcal{A}\otimes\mathcal{B}:V\otimes W\to V\otimes W,
+\end{equation*}
+其作用规则为
+\begin{equation}\label{book:equation:6:1:19:1}
+(\mathcal{A}\otimes\mathcal{B})(\mathbf{v}\otimes\mathbf{w})=\mathcal{A}\mathbf{v}\otimes\mathcal{B}\mathbf{w}
+\end{equation}
+（再按线性延拓得 \((\mathcal{A}\otimes\mathcal{B})\bigl(\sum(\mathbf{v}_i\otimes\mathbf{w}_i)\bigr)=\sum\mathcal{A}\mathbf{v}_i\otimes\mathcal{B}\mathbf{w}_i\)。）
+
+显然，这一定义与关系式 \eqref{book:equation:6:1:18:1} 相容。例如，
+\begin{equation*}
+\begin{gathered}
+\mathcal{A}(\mathbf{v}_1+\mathbf{v}_2)\otimes\mathcal{B}\mathbf{w}
+-\mathcal{A}\mathbf{v}_1\otimes\mathcal{B}\mathbf{w}
+-\mathcal{A}\mathbf{v}_2\otimes\mathcal{B}\mathbf{w}=\\
+=(\mathcal{A}\mathbf{v}_1+\mathcal{A}\mathbf{v}_2)\otimes\mathcal{B}\mathbf{w}
+-\mathcal{A}\mathbf{v}_1\otimes\mathcal{B}\mathbf{w}
+-\mathcal{A}\mathbf{v}_2\otimes\mathcal{B}\mathbf{w}=0.
+\end{gathered}
+\end{equation*}
+因此，\(\mathcal{A}\otimes\mathcal{B}\) 在 \(V\otimes W\) 上的作用定义明确。下列关系也可直接从 \eqref{book:equation:6:1:19:1} 得出。
+\begin{equation*}
+\begin{gathered}
+(\mathcal{A}\otimes\mathcal{B})(\mathcal{C}\otimes\mathcal{D})=\mathcal{AC}\otimes\mathcal{BD},\\
+(\mathcal{A}+\mathcal{C})\otimes\mathcal{B}=\mathcal{A}\otimes\mathcal{B}+\mathcal{C}\otimes\mathcal{B},\\
+\mathcal{A}\otimes(\mathcal{B}+\mathcal{D})=\mathcal{A}\otimes\mathcal{B}+\mathcal{A}\otimes\mathcal{D},\\
+\mathcal{A}\otimes\lambda\mathcal{B}=\lambda\mathcal{A}\otimes\mathcal{B}=\lambda(\mathcal{A}\otimes\mathcal{B}).
+\end{gathered}
+\end{equation*}
+这些关系留给读者验证。\BookMarginHint{36}
+
+仍设 \(V=\langle\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\rangle\)，\(W=\langle\mathbf{f}_1,\ldots,\allowbreak \mathbf{f}_m\rangle\)。要求矩阵 \(A\otimes B\)，其大小为 \(nm\times nm\)，对应于算子 \(\mathcal{A}\otimes\mathcal{B}\) 在下列基下的表示
+\begin{equation*}
+(\mathbf{e}_1\otimes\mathbf{f}_1,\ldots,\mathbf{e}_1\otimes\mathbf{f}_m,\ldots,
+\mathbf{e}_n\otimes\mathbf{f}_1,\ldots,\mathbf{e}_n\otimes\mathbf{f}_m)
+\end{equation*}
+只需注意
+\begin{equation*}
+\mathcal{A}\mathbf{e}_i=\sum_{i'}\alpha_{i'i}\mathbf{e}_{i'},\qquad
+\mathcal{B}\mathbf{f}_j=\sum_{j'}\beta_{j'j}\mathbf{f}_{j'},
+\end{equation*}
+\begin{equation*}
+(\mathcal{A}\otimes\mathcal{B})(\mathbf{e}_i\otimes\mathbf{f}_j)
+=\sum_{i',j'}\alpha_{i'i}\beta_{j'j}\mathbf{e}_{i'}\otimes\mathbf{f}_{j'}.
+\end{equation*}
+因此，当 \(A=(\alpha_{i'i})\)、\(B=(\beta_{j'j})\) 时，有
+\begin{equation}\label{book:equation:6:1:20:1}
+A\otimes B=(\alpha_{i'i}\beta_{j'j})=
+\begin{Vmatrix}
+\alpha_{11}B & \alpha_{12}B & \ldots & \alpha_{1n}B\\
+\alpha_{21}B & \alpha_{22}B & \ldots & \alpha_{2n}B\\
+\ldots & \ldots & \ldots & \ldots\\
+\alpha_{n1}B & \alpha_{n2}B & \ldots & \alpha_{nn}B
+\end{Vmatrix}.
+\end{equation}
+\OriginalAnchor{271}
+特别地，矩阵的迹可由下式求得
+\begin{equation}\label{book:equation:6:1:21:1}
+\operatorname{tr} A\otimes B=\alpha_{11}\operatorname{tr} B+\cdots+\alpha_{nn}\operatorname{tr} B=\operatorname{tr} A\cdot\operatorname{tr} B.
+\end{equation}
+顺便指出，
+\begin{equation}\label{book:equation:6:1:22:1}
+\begin{aligned}
+\det A\otimes B&=\det\bigl((A\otimes E_m)(E_n\otimes B)\bigr)=\\
+&=\det(A\otimes E_m)\cdot\det(E_n\otimes B)=(\det A)^m(\det B)^n,
+\end{aligned}
+\end{equation}
+这里 \(E_n\otimes B\) 的对角块为 \(n\) 个 \(B\)。交换张量积基的两个排序指标，可将 \(A\otimes E_m\) 化为以 \(m\) 个 \(A\) 为对角块的矩阵。因此，若 \(\mathcal{A}\) 和 \(\mathcal{B}\) 都是非奇异算子，则它们的张量积 \(\mathcal{A}\otimes\mathcal{B}\) 也非奇异。
+
+公式 \eqref{book:equation:6:1:21:1} 和 \eqref{book:equation:6:1:22:1} 用于群表示论。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\textbf{1.} \emph{克罗内克 \BookOriginalScript{δ} 符号。}验证 \(\delta_i^j\) 是 \(\mathbb{T}_1^1(V)\) 中的元素，表示空间 \(V\) 到自身的恒等映射。
+
+\textbf{2.} \emph{\Term{度量张量}{metric tensor}。}设 \(V=\langle\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\rangle_{\mathbb{R}}\) 是一个欧几里得向量空间，其内积由正定双线性型给出：
+\begin{equation*}
+(\mathbf{x}\mid\mathbf{y})=g(\mathbf{x},\mathbf{y})=\sum_{i,j}g_{ij}x^iy^j,\qquad g_{ij}=g(\mathbf{e}_i,\mathbf{e}_j)
+\end{equation*}
+（遵照几何学家的惯例，这里采用字母 \(g\) 和符号 \(g_{ij}\)。）通常称 \(G_0=(g_{ij})\) 为（类型为 \((2,0)\) 的）空间 \(V\) 的度量张量。因此，度量张量的分量就是 \(V\) 中原基关于相应内积的\Term{格拉姆矩阵}{Gram matrix}的元素。
+
+由内积得到典范同构 \(\flat:V\to V^*\)，即 \(x^\flat=g(x,\cdot)\)。若 \((e^j)\) 是 \((\mathbf{e}_i)\) 的对偶基，则 \(\mathbf{e}_i^\flat=\sum_j g_{ij}e^j\)。记 \(\sharp=\flat^{-1}\)，在 \(V^*\) 上定义内积 \(g^*(u,v)=g(\sharp u,\sharp v)\)。令 \(g^{ij}=g^*(e^i,e^j)\)，则 \(G^0=(g^{ij})\) 是逆度量的矩阵，表示一个 \((0,2)\) 型张量。\footnote{译者注。 原书把任意基下的 \(\mathbf{e}_i^\flat\) 误作 \(e^i\)。这一等式要求原基标准正交。原书还在 \(g(x,y)\) 的展开式中将 \(x^iy^j\) 误作 \(x^ix^j\)。}
+
+验证 \(G^0G_0=E\)，即
+\begin{equation*}
+\sum_j g^{ij}g_{jk}=\delta_k^i.
+\end{equation*}
+\textbf{3.} \emph{\Term{标量扩张}{extension of scalars}。}设 \(V\) 是具有基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 的实向量空间，\(V^{\mathbb{C}}\) 是它的复化（见第 \ref{book:chapter:3} 章 § \ref{book:section:3:4} 第 \ref{book:subsection:3:4:3} 小节）。由于域 \(\mathbb{C}\) 是 \(\mathbb{R}\) 上具有基 \((1,i)\) 的向量空间，我们可以构造向量空间
+\begin{equation*}
+\mathbb{C}\otimes V=\langle 1\otimes\mathbf{e}_1,\ldots,1\otimes\mathbf{e}_n,i\otimes\mathbf{e}_1,\ldots,i\otimes\mathbf{e}_n\rangle.
+\end{equation*}
+验证以下 \(\mathbb{R}\)-线性映射
+\begin{equation*}
+\mathbb{C}\otimes_{\mathbb{R}} V\to V^{\mathbb{C}}\colon 1\otimes\mathbf{e}_k\mapsto\mathbf{e}_k,\quad i\otimes\mathbf{e}_k\mapsto i\mathbf{e}_k
+\end{equation*}
+给出了 \(\mathbb{C}\otimes V\) 与 \(V^{\mathbb{C}}\) 之间的同构。\footnote{译者注。 原书将此映射的定义域 \(\mathbb C\otimes_{\mathbb R}V\) 误作 \(\mathbb R\otimes V\)。}
+
+更一般地，设 \(\mathfrak{K}\) 是域 \(\mathfrak{L}\) 的子域，\(V\) 是 \(\mathfrak{K}\) 上的向量空间。先把 \(\mathfrak{L}\) 看作 \(\mathfrak{K}\) 上的向量空间，构造\CJKglue
+\OriginalAnchor{272}%
+张量积 \(\mathfrak{L}\otimes_{\mathfrak{K}}V\)。然后在其上引入 \(\mathfrak{L}\) 上的向量空间结构，按下式定义标量 \(a\in\mathfrak{L}\) 的数乘：
+\begin{equation*}
+a(b\otimes\mathbf{x})=(ab)\otimes\mathbf{x},\qquad a,b\in\mathfrak{L},\qquad\mathbf{x}\in V.
+\end{equation*}
+验证上述数乘定义明确。
+
+\textbf{4.} 设 \(\dim V>1\)，\(\dim W>1\)。证明张量积 \(V\otimes W\) 中存在无法写成 \(\mathbf{v}\otimes\mathbf{w}\) 的元素。
+
+\textbf{5.} 设 \(A\)、\(B\) 为可逆方阵。写出 \(A\otimes B\) 的逆矩阵。
+
+\textbf{6.} 比较
+\begin{equation*}
+\begin{Vmatrix}
+\beta_{11}A&\beta_{12}A&\cdots&\beta_{1m}A\\
+\beta_{21}A&\beta_{22}A&\cdots&\beta_{2m}A\\
+\hdotsfor{4}\\
+\beta_{m1}A&\beta_{m2}A&\cdots&\beta_{mm}A
+\end{Vmatrix}
+\end{equation*}
+与分块矩阵 \eqref{book:equation:6:1:20:1}。
+
+\textbf{7.} 设 \(A\)、\(B\) 分别是 \(n\) 阶和 \(m\) 阶复方阵，利用它们均可化为三角矩阵的事实证明公式 \eqref{book:equation:6:1:22:1}。
+
+\section[\BookHeading{张量的缩并、对称化与交替化}{张量的缩并、对称化与交替化}]{张量的缩并、对称化与交替化}
+\BookSectionLabel{book:section:6:2}
+\refstepcounter{subsection}\label{book:subsection:6:2:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 张量缩并}{1 张量缩并}}
+\textbf{\thesubsection\quad 张量缩并}\quad 设线性算子 \(\mathcal{F}\colon V\to V\) 的矩阵为 \(F=(f_j^i)\)，所取的基为 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\)。其迹可用与基的选择无关的方式定义（见第 \ref{book:chapter:2} 章 § \ref{book:section:2:2}）：
+\begin{equation*}
+\operatorname{tr}\mathcal{F}=\sum_i f_i^i.
+\end{equation*}
+把 \((f_j^i)\) 看作类型为 \((1,1)\) 的张量，从 § \ref{book:section:6:1} 的公式 \eqref{book:equation:6:1:17:1} 也很容易看出迹的不变性，即它与基的选择无关，因为在基 \((\mathbf{e}_i')\) 下有
+\begin{equation*}
+\sum_k f_k^{\prime k}
+=\sum_{i,j,k}a_k^i f_i^j b_j^k
+=\sum_{i,j}f_i^j\sum_k b_j^k a_k^i
+=\sum_{i,j}f_i^j\delta_j^i
+=\sum_i f_i^i=\operatorname{tr}\mathcal{F}.
+\end{equation*}
+在张量分析中，与取迹对应的是更一般的\emph{缩并运算}。为定义这一运算，最简单的做法是暂时把\Term{混合张量}{mixed tensor} \(T\)（类型为 \((p,q)\)）与它作为 \((p+q)\)-线性型在任意向量 \(\mathbf{x}_1,\ldots,\allowbreak \mathbf{x}_p\in V,\ u_1,\ldots,\allowbreak u_q\in V^*\) 上的取值等同。固定除 \(\mathbf{x}_r\) 和 \(u_s\) 外的所有变量，便得到双线性型：
+\begin{equation*}
+f(\mathbf{x}_r,u_s):=T(\ldots,\mathbf{x}_r,\ldots,u_s,\ldots).
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:6:2:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 和式
+\begin{equation}\label{book:equation:6:2:1:1}
+\overline{T}=\sum_k f(\mathbf{e}_k,e^k)
+\end{equation}
+\OriginalAnchor{273}
+称为 \(T\) 关于第 \(r\) 个协变指标和第 \(s\) 个逆变指标的\Term{张量缩并}{tensor contraction}。
+
+和式 \eqref{book:equation:6:2:1:1} 中的每一项 \(f(\mathbf{e}_k,e^k)\) 都是关于 \(\mathbf{x}_1,\ldots,\allowbreak \widehat{\mathbf{x}}_r,\ldots,\allowbreak \widehat{u}_s,\ldots,\allowbreak u_q\) 的多线性型，它依赖于 \(V\) 中基的选择，而 \(\overline{T}\) 与基的选择无关（照例，\(\widehat{a}\) 表示略去符号 \(a\)）。事实上，若 \(\mathbf{e}'_k=\sum_i a_k^i\mathbf{e}_i\)，\(A=(a_k^i)\)，则有 \(e'^{\,k}=\sum_i b_i^k e^i\)，其中 \(B=(b_i^k)=A^{-1}\)（见 § \ref{book:section:6:1} 第 \ref{book:subsection:6:1:4} 小节）。因此
+\begin{equation*}
+\begin{aligned}
+&\sum_k f(\mathbf{e}'_k,e'^{\,k})=\sum_{i,j,k}a_k^i b_j^k f(\mathbf{e}_i,e^j)=\\
+&\qquad=\sum_{i,j}\Bigl(\sum_k b_j^k a_k^i\Bigr)f(\mathbf{e}_i,e^j)
+=\sum_{i,j}\delta_j^i f(\mathbf{e}_i,e^j)
+=\sum_i f(\mathbf{e}_i,e^i)=\overline{T},
+\end{aligned}
+\end{equation*}
+这就证明了 \(\overline{T}\) 的不变性。我们知道，双线性型 \(f\) 可以写成
+\begin{equation*}
+f(\mathbf{x}_r,u_s)=(u_s,\mathcal{F}\mathbf{x}_r),
+\end{equation*}
+其中 \(\mathcal{F}\) 是依赖于 \(\mathbf{x}_1,\ldots,\allowbreak \widehat{\mathbf{x}}_r,\ldots,\allowbreak \widehat{u}_s,\ldots,\allowbreak u_q\) 的线性算子。于是 \(\overline{T}=\operatorname{tr}\mathcal{F}\)。这再次表明 \(\overline{T}\) 与基的选择无关，也清楚地说明了缩并与取迹之间的联系。
+
+把对指标 \(r,s\) 作缩并的运算记为 \(\operatorname{tr}_r^s\)，则 \(\operatorname{tr}_r^s\) 是一个线性映射
+\begin{equation*}
+\mathbb{T}_p^q(V)\to\mathbb{T}_{p-1}^{q-1}(V),
+\end{equation*}
+它把每个可分解的混合张量
+\begin{equation*}
+R=f_1\otimes\cdots\otimes f_p\otimes\mathbf{v}_1\otimes\cdots\otimes\mathbf{v}_q,\qquad\mathbf{v}_i\in V,\qquad f_j\in V^*,
+\end{equation*}
+映为张量
+\begin{equation*}
+\operatorname{tr}_r^s(R)=(f_r,\mathbf{v}_s)f_1\otimes\cdots\otimes\widehat{f}_r\otimes\cdots\otimes\widehat{\mathbf{v}}_s\otimes\cdots\otimes\mathbf{v}_q.
+\end{equation*}
+由于 \((e^r,\mathbf{e}_s)=\delta_s^r\)，用坐标表示运算 \(\operatorname{tr}_r^s\) 很方便。设
+\begin{equation*}
+T=\sum_{i,j}T_{i_1\ldots i_p}^{j_1\ldots j_q}e^{i_1}\otimes\cdots\otimes e^{i_p}\otimes\mathbf{e}_{j_1}\otimes\cdots\otimes\mathbf{e}_{j_q}
+\end{equation*}
+对照 § \ref{book:section:6:1} 的公式 \eqref{book:equation:6:1:12:1}，可得
+\begin{equation*}
+\begin{aligned}
+&\overline{T}=\operatorname{tr}_r^s(T)=\sum_{i,j}T_{i_1\ldots i_p}^{j_1\ldots j_q}\operatorname{tr}_r^s(e^{i_1}\otimes\cdots\otimes\mathbf{e}_{j_q})=\\
+&\qquad=\sum_{i,j}T_{i_1\ldots i_p}^{j_1\ldots j_q}\delta_{j_s}^{i_r}e^{i_1}\otimes\cdots\otimes\widehat{e}^{i_r}\otimes\cdots\otimes\widehat{\mathbf{e}}_{j_s}\otimes\cdots\otimes\mathbf{e}_{j_q}=\\
+&\qquad\qquad=\sum_{i,j}\overline{T}_{i_1\ldots\widehat{i}_r\ldots i_p}^{j_1\ldots\widehat{j}_s\ldots j_q}e^{i_1}\otimes\cdots\otimes\widehat{e}^{i_r}\otimes\cdots\otimes\widehat{\mathbf{e}}_{j_s}\otimes\cdots\otimes\mathbf{e}_{j_q},
+\end{aligned}
+\end{equation*}
+\OriginalAnchor{274}
+其中
+\begin{equation}\label{book:equation:6:2:2:1}
+\overline{T}_{i_1\ldots i_{r-1}i_{r+1}\ldots i_p}^{j_1\ldots j_{s-1}j_{s+1}\ldots j_q}
+=\sum_k T_{i_1\ldots i_{r-1}k i_{r+1}\ldots i_p}^{j_1\ldots j_{s-1}k j_{s+1}\ldots j_q}.
+\end{equation}
+我们知道，\Term{可分解张量}{decomposable tensor}
+\begin{equation*}
+e^{i_1}\otimes\cdots\otimes\widehat{e}^{i_r}\otimes\cdots\otimes e^{i_p}\otimes\mathbf{e}_{j_1}\otimes\cdots\otimes\widehat{\mathbf{e}}_{j_s}\otimes\cdots\otimes\mathbf{e}_{j_q}
+\end{equation*}
+构成空间 \(\mathbb{T}_{p-1}^{q-1}(V)\) 的一组基，因此 \(\overline{T}_{i_1\ldots i_{r-1}i_{r+1}\ldots i_p}^{j_1\ldots j_{s-1}j_{s+1}\ldots j_q}\) 就是张量 \(\overline{T}\) 的坐标。由此证明了以下定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:2:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{关于第 \(r\) 个协变指标和第 \(s\) 个逆变指标，混合张量 \(T\)（类型为 \((p,q)\)）的缩并结果是张量 \(\overline{T}\)（类型为 \((p-1,q-1)\)），其坐标由公式 \eqref{book:equation:6:2:2:1} 确定。}
+
+还可对张量 \(\overline{T}=\operatorname{tr}_r^s(T)\) 作缩并。经过 \(m\) 次缩并，其中 \(m=\min(p,q)\)，结果要么是标量，要么是纯协变张量（或纯逆变张量），已经无法再作缩并。这种情况称为张量的\Term{完全缩并}{complete contraction}。取线性算子的迹是完全缩并的一个例子。两个线性算子 \(\mathcal{A}\) 和 \(\mathcal{B}\) 的乘积则是\Term{部分缩并}{partial contraction}的一个例子。事实上，设 \(A=(a_j^i)\)、\(B=(b_l^k)\) 是这两个算子在某个基下的矩阵，那么把张量
+\begin{equation*}
+T=T_{jl}^{ik},\qquad T_{jl}^{ik}=a_j^i b_l^k,
+\end{equation*}
+关于张量 \(A\) 的协变指标和张量 \(B\) 的逆变指标作缩并，就得到张量 \(C=(c_l^i)\)，其中
+\begin{equation*}
+c_l^i=\sum_j T_{jl}^{ij}=\sum_j a_j^i b_l^j.
+\end{equation*}
+不难看出，\(c_l^i\) 是矩阵乘积 \(AB\) 的一个元素。
+
+上述例子说明了一种常用的运算。先作两个张量的乘积（两者不能同为逆变张量或同为协变张量），再将所得混合张量关于一对或多对指标作缩并。
+
+\refstepcounter{subsection}\label{book:subsection:6:2:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 代数的结构张量}{2 代数的结构张量}}
+\textbf{\thesubsection\quad 代数的结构张量}\quad 设 \(V\) 是域 \(\mathfrak{K}\) 上的有限维代数（见第 \ref{book:chapter:2} 章 § \ref{book:section:2:2} 的定义 \ref{book:statement:2:2:definition:1}），其乘法 \((a,b)\mapsto a*b\) 可以不满足结合律。若 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是空间 \(V\) 的一组基，则
+\begin{equation*}
+\mathbf{e}_i*\mathbf{e}_j=\sum_k\gamma_{ij}^k\mathbf{e}_k.
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:6:2:definition:2}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 标量 \(\gamma_{ij}^k\in\mathfrak{K}\) 称为代数 \(V\) 在给定基中的\Term{结构常数}{structure constant}。
+
+\OriginalAnchor{275}
+由于乘法 \(*\) 具有双线性，只要给定一组基及相应的结构常数，代数 \(V\) 就完全确定了。不过，在另一组基 \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\) 下，结构常数一般会改变：
+\begin{equation*}
+\mathbf{e}'_i*\mathbf{e}'_j=\sum_k\gamma_{ij}^{\prime k}\mathbf{e}'_k,
+\end{equation*}
+我们希望找出不同基下结构常数之间的联系。设
+\begin{equation*}
+\mathbf{e}'_i=\sum_s a_i^s\mathbf{e}_s,\qquad\mathbf{e}_j=\sum_t b_j^t\mathbf{e}'_t,
+\end{equation*}
+于是 \(B=(b_j^t)=A^{-1},\ A=(a_i^s)\)。我们有
+\begin{equation*}
+\begin{aligned}
+&\sum_k\gamma_{ij}^{\prime k}\mathbf{e}'_k
+=\mathbf{e}'_i*\mathbf{e}'_j
+=\Bigl(\sum_s a_i^s\mathbf{e}_s\Bigr)*\Bigl(\sum_t a_j^t\mathbf{e}_t\Bigr)=\\
+&\qquad=\sum_{s,t}a_i^s a_j^t\mathbf{e}_s*\mathbf{e}_t
+=\sum_{s,t,r}a_i^s a_j^t\gamma_{st}^r\mathbf{e}_r
+=\sum_{s,t,r,k}a_i^s a_j^t\gamma_{st}^r b_r^k\mathbf{e}'_k,
+\end{aligned}
+\end{equation*}
+从而
+\begin{equation*}
+\gamma_{ij}^{\prime k}=\sum_{s,t,r}a_i^s a_j^t\gamma_{st}^r b_r^k.
+\end{equation*}
+把这个公式与 § \ref{book:section:6:1} 的公式 \eqref{book:equation:6:1:15:1} 相比较，可以看出，结构常数的变换方式与类型为 \((2,1)\) 的张量的坐标相同。因此，我们可以把 \(\Gamma=(\gamma_{ij}^k)\) 看作代数 \(V\) 的\Term{结构张量}{structure tensor}。给定 \(\Gamma\)，\(V\) 就完全确定了。
+
+对固定的 \(\mathbf{a}\in V\)，考虑映射 \(L_{\mathbf{a}}\colon\mathbf{x}\mapsto\mathbf{a}*\mathbf{x}\)。它显然是 \(V\) 上的线性算子。研究代数 \(V\) 的结构时，一个重要工具是\Term{迹形式}{trace form}，也就是对称双线性型
+\begin{equation}\label{book:equation:6:2:3:1}
+f_V(\mathbf{a},\mathbf{b})=\operatorname{tr} L_{\mathbf{a}}L_{\mathbf{b}}.
+\end{equation}
+\(f_V\) 的双线性来自运算 \(*\) 的双线性。其对称性则来自一般性质 \(\operatorname{tr}\mathcal{AB}=\operatorname{tr}\mathcal{BA}\)（第 \ref{book:chapter:2} 章 § \ref{book:section:2:2} 的关系式 \eqref{book:equation:2:2:12-prime:1}）。
+
+为明确算出 \(f_V\)，写出
+\begin{equation*}
+\mathbf{a}=\sum_i\alpha^i\mathbf{e}_i,\qquad\mathbf{b}=\sum_i\beta^i\mathbf{e}_i,
+\end{equation*}
+\begin{equation*}
+L_{\mathbf{a}}L_{\mathbf{b}}\mathbf{e}_k
+=\mathbf{a}*(\mathbf{b}*\mathbf{e}_k)
+=\sum_{i,j}\alpha^i\beta^j\mathbf{e}_i*(\mathbf{e}_j*\mathbf{e}_k)
+=\sum_{i,j,s,t}\alpha^i\beta^j\gamma_{jk}^s\gamma_{is}^t\mathbf{e}_t.
+\end{equation*}
+要计算 \(f_V(\mathbf{a},\mathbf{b})\)，需要取下列矩阵的对角元素\footnote{译者注。 原书在 \(L_{\mathbf a}L_{\mathbf b}\mathbf e_k\) 展开式的末项中遗漏了求和指标 \(t\)。}
+\begin{equation*}
+(R_k^t)\quad\WithLabel\quad R_k^t=\sum_{i,j,s}\alpha^i\beta^j\gamma_{jk}^s\gamma_{is}^t
+\end{equation*}
+\OriginalAnchor{276}
+并把它们求和：
+\begin{equation}\label{book:equation:6:2:4:1}
+f_V(\mathbf{a},\mathbf{b})=\sum_{i,j,s,k}\alpha^i\beta^j\gamma_{jk}^s\gamma_{is}^k.
+\end{equation}
+正如预料的那样，我们把 \(f_V(\mathbf{a},\mathbf{b})\) 写成了一次完全的张量缩并。\footnote{译者注。 原书在式 \eqref{book:equation:6:2:4:1} 中误对 \(t\) 求和，使 \(k\) 成为自由指标。取迹时应先在矩阵元素中令 \(t=k\)，再对 \(k\) 求和。}
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:6:2:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。} 从力学和物理学的角度看，三维李代数 \(V=\langle\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3\rangle\)（见第 \ref{book:chapter:2} 章第 \ref{book:section:2:2} 节例 \ref{book:statement:2:2:example:6}）值得研究。其中的乘法运算 \((\mathbf{a},\mathbf{b})\mapsto\mathbf{a}*\mathbf{b}=[\mathbf{a},\mathbf{b}]\) 按三维欧几里得向量空间中向量的叉积法则给出
+\begin{equation*}
+[\mathbf{e}_1,\mathbf{e}_2]=\mathbf{e}_3,\qquad
+[\mathbf{e}_3,\mathbf{e}_1]=\mathbf{e}_2,\qquad
+[\mathbf{e}_2,\mathbf{e}_3]=\mathbf{e}_1.
+\end{equation*}
+这里，\(\gamma_{ij}^k\neq0\) 只可能在三个指标 \(i,j,k\) 两两不同时成立，并且 \(\gamma_{ji}^k=-\gamma_{ij}^k\)。对于任意向量
+\begin{equation*}
+\mathbf{a}=\alpha^1\mathbf{e}_1+\alpha^2\mathbf{e}_2+\alpha^3\mathbf{e}_3,\qquad
+\mathbf{b}=\beta^1\mathbf{e}_1+\beta^2\mathbf{e}_2+\beta^3\mathbf{e}_3
+\end{equation*}
+内积用通常的公式计算
+\begin{equation}\label{book:equation:6:2:5:1}
+(\mathbf{a}\mid\mathbf{b})=\alpha^1\beta^1+\alpha^2\beta^2+\alpha^3\beta^3,
+\end{equation}
+而代数中的乘积用下式计算
+\begin{equation}\label{book:equation:6:2:6:1}
+[\mathbf{a},\mathbf{b}]=(\alpha^2\beta^3-\alpha^3\beta^2)\mathbf{e}_1
++(\alpha^3\beta^1-\alpha^1\beta^3)\mathbf{e}_2
++(\alpha^1\beta^2-\alpha^2\beta^1)\mathbf{e}_3.
+\end{equation}
+在这里可以回想一下力矩的坐标表达式。
+
+利用公式 \eqref{book:equation:6:2:6:1}，可以直接验证内积 \eqref{book:equation:6:2:5:1} 具有“结合性”\BookMarginHint{37}
+\begin{equation}\label{book:equation:6:2:7:1}
+\bigl([\mathbf{a},\mathbf{b}]\mid\mathbf{c}\bigr)
+=\bigl(\mathbf{a}\mid[\mathbf{b},\mathbf{c}]\bigr).
+\end{equation}
+这个漂亮的关系实际上来自任意有限维李代数 \(V\) 上迹形式的结合性
+\begin{equation}\label{book:equation:6:2:8:1}
+f_V\bigl([\mathbf{a},\mathbf{b}],\mathbf{c}\bigr)
+=f_V\bigl(\mathbf{a},[\mathbf{b},\mathbf{c}]\bigr).
+\end{equation}
+为了证明 \eqref{book:equation:6:2:8:1}，注意 \(V\) 中的雅可比恒等式
+\begin{equation*}
+\bigl[[\mathbf{x},\mathbf{y}],\mathbf{z}\bigr]
++\bigl[[\mathbf{z},\mathbf{x}],\mathbf{y}\bigr]
++\bigl[[\mathbf{y},\mathbf{z}],\mathbf{x}\bigr]=0,
+\end{equation*}
+可改写成
+\begin{equation*}
+\bigl[[\mathbf{x},\mathbf{y}],\mathbf{z}\bigr]
+=\bigl[\mathbf{x},[\mathbf{y},\mathbf{z}]\bigr]
+-\bigl[\mathbf{y},[\mathbf{x},\mathbf{z}]\bigr],
+\end{equation*}
+因而对所有 \(\mathbf{x},\mathbf{y}\in V\) 都有
+\begin{equation*}
+L_{[\mathbf{x},\mathbf{y}]}=L_{\mathbf{x}}L_{\mathbf{y}}-L_{\mathbf{y}}L_{\mathbf{x}}.
+\end{equation*}
+由于 \(\operatorname{tr}\mathcal{AB}=\operatorname{tr}\mathcal{BA}\)，依次取 \(\mathcal{A}=L_{\mathbf{b}}L_{\mathbf{a}}\)、\(\mathcal{B}=L_{\mathbf{c}}\) 和 \(\mathcal{A}=L_{\mathbf{c}}L_{\mathbf{b}}\)、\(\mathcal{B}=L_{\mathbf{a}}\)，便得到
+\begin{equation*}
+\begin{aligned}
+&f_V([\mathbf{a},\mathbf{b}],\mathbf{c})
+=\operatorname{tr}L_{[\mathbf{a},\mathbf{b}]}L_{\mathbf{c}}
+=\operatorname{tr}(L_{\mathbf{a}}L_{\mathbf{b}}L_{\mathbf{c}}-L_{\mathbf{b}}L_{\mathbf{a}}L_{\mathbf{c}})=\\
+&\qquad{}=\operatorname{tr}L_{\mathbf{a}}L_{\mathbf{b}}L_{\mathbf{c}}
+-\operatorname{tr}L_{\mathbf{c}}L_{\mathbf{b}}L_{\mathbf{a}}
+=\operatorname{tr}L_{\mathbf{a}}L_{\mathbf{b}}L_{\mathbf{c}}
+-\operatorname{tr}L_{\mathbf{a}}L_{\mathbf{c}}L_{\mathbf{b}}=\\
+&\qquad\qquad{}=\operatorname{tr}L_{\mathbf{a}}(L_{\mathbf{b}}L_{\mathbf{c}}-L_{\mathbf{c}}L_{\mathbf{b}})
+=\operatorname{tr}L_{\mathbf{a}}L_{[\mathbf{b},\mathbf{c}]}
+=f_V(\mathbf{a},[\mathbf{b},\mathbf{c}]),
+\end{aligned}
+\end{equation*}
+这就得到了关系式 \eqref{book:equation:6:2:8:1}。
+
+\OriginalAnchor{277}
+对于这里的三维代数，用张量公式 \eqref{book:equation:6:2:4:1} 计算 \(f_V(\mathbf{a},\mathbf{b})\)，便可直接看出 \eqref{book:equation:6:2:7:1} 和 \eqref{book:equation:6:2:8:1} 等价：
+\begin{equation*}
+f_V(\mathbf{a},\mathbf{b})=-2(\alpha^1\beta^1+\alpha^2\beta^2+\alpha^3\beta^3)
+=-2(\mathbf{a}\mid\mathbf{b}).
+\end{equation*}
+再来看一点。关系式 \eqref{book:equation:6:2:7:1} 改写成
+\begin{equation*}
+(L_{\mathbf{a}}\mathbf{x}\mid\mathbf{y})+(\mathbf{x}\mid L_{\mathbf{a}}\mathbf{y})=0
+\end{equation*}
+这就是说，算子 \(L_{\mathbf{a}}\) 关于这个内积是反自伴的，因此它在标准正交基下的矩阵是反对称的。这与算子 \(\mathcal{A}\in O_3(\mathbb{R})=\operatorname{Aut}\bigl((\mathbf{x}\mid\mathbf{y})\bigr)\) 的正交性条件有些相似：\footnote{译者注。 原书遗漏了标准正交基的条件。在任意基下，若格拉姆矩阵为 \(G\)，则 \(L_{\mathbf a}\) 的矩阵 \(M\) 满足 \(M^tG+GM=0\)。}
+\begin{equation*}
+(\mathcal{A}\mathbf{x}\mid\mathcal{A}\mathbf{y})=(\mathbf{x}\mid\mathbf{y}).
+\end{equation*}
+这里的联系其实是直接的，根源在于群与李代数的一般理论。
+
+\refstepcounter{subsection}\label{book:subsection:6:2:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 对称张量}{3 对称张量}}
+\textbf{\thesubsection\quad 对称张量}\quad 在双线性型理论中，我们着重研究了两类，即对称双线性型与反对称双线性型。对于张量，可以选定一组全为协变或全为逆变的指标，再谈它关于这组指标的对称性或反对称性。例如，张量关于前两个协变指标和最后两个逆变指标对称，意思就是有下列等式
+\begin{equation*}
+T_{ij\ldots k}^{r\ldots st}=T_{ij\ldots k}^{r\ldots ts}
+=T_{ji\ldots k}^{r\ldots st}=T_{ji\ldots k}^{r\ldots ts}.
+\end{equation*}
+一般说来，对调一个协变指标与一个逆变指标没有实际含义，也不会得到张量。
+
+讨论对称性和反对称性时，只考虑 \((p,0)\) 型或 \((0,q)\) 型张量，并且每次置换都作用于全部 \(p\) 个（或 \(q\) 个）指标，这样做不失一般性。此外，先前允许使用任意域 \(\mathfrak{K}\)，现在则假定它的特征为零。在应用中，最重要的是域 \(\mathbb{R}\) 和 \(\mathbb{C}\)。
+
+为了明确起见，设 \(T\in\mathbb{T}_p^0(V)\)，即
+\begin{equation}\label{book:equation:6:2:9:1}
+T=\sum_{i_1\ldots i_p}T_{i_1\ldots i_p}\,e^{i_1}\otimes\ldots\otimes e^{i_p},
+\end{equation}
+\(S_p\) 是次数为 \(p\) 的\Term{对称群}{symmetric group}，作用在指标集 \(\{1,2,\ldots,\allowbreak p\}\) 上。对任意置换 \(\pi\in S_p\)，令
+\begin{equation}\label{book:equation:6:2:10:1}
+f_\pi(T)(\mathbf{x}_1,\ldots,\mathbf{x}_p)=T(\mathbf{x}_{\pi 1},\ldots,\mathbf{x}_{\pi p})
+\end{equation}
+（这里 \(\mathbf{x}_i\) 是编号为 \(i\) 的向量，其第 \(k\) 个坐标为 \(x_i^k\)）。
+
+由于 \(T\) 是 \(V^p\) 上的多线性型，\(f_\pi(T)\) 也是同一类型的多线性型，即 \((p,0)\) 型。事实上，例如，若\CJKecglue
+\OriginalAnchor{278}%
+\(\pi k=1\)，则
+\begin{equation*}
+\begin{aligned}
+&f_\pi(T)(\alpha\mathbf{x}_1+\beta\mathbf{y}_1,\mathbf{x}_2,\ldots,\mathbf{x}_p)
+=T(\mathbf{x}_{\pi 1},\ldots,\alpha\mathbf{x}_1+\beta\mathbf{y}_1,\ldots,\mathbf{x}_{\pi p})=\\
+&\qquad{}=\alpha T(\mathbf{x}_{\pi 1},\ldots,\mathbf{x}_1,\ldots,\mathbf{x}_{\pi p})
++\beta T(\mathbf{x}_{\pi 1},\ldots,\mathbf{y}_1,\ldots,\mathbf{x}_{\pi p})=\\
+&\qquad\qquad{}=\alpha f_\pi(T)(\mathbf{x}_1,\mathbf{x}_2,\ldots,\mathbf{x}_p)
++\beta f_\pi(T)(\mathbf{y}_1,\mathbf{x}_2,\ldots,\mathbf{x}_p).
+\end{aligned}
+\end{equation*}
+再按定义令
+\begin{equation*}
+f_\pi(\alpha T'+\beta T'')=\alpha f_\pi(T')+\beta f_\pi(T''),
+\end{equation*}
+可见 \(\pi\) 诱导出非奇异线性算子 \(f_\pi:\mathbb{T}^{p;0}\to\mathbb{T}^{p;0}\)。还可以注意到，\(f_\sigma\circ f_\tau=f_{\sigma\tau}\)（见 [\BookOriginalScript{ВА} I，第 1 章第 8 节第 4 项]）。
+
+按照 \eqref{book:equation:6:2:9:1} 将张量 \(T\) 用基元素 \(e^{i_1}\otimes\ldots\otimes e^{i_p}\) 展开，可见其坐标为 \(T_{i_1\ldots i_p}=T(\mathbf{e}_{i_1},\ldots,\allowbreak \mathbf{e}_{i_p})\)。张量 \(f_\pi T\) 在同一基中的坐标为
+\begin{equation*}
+f_\pi(T)_{i_1\ldots i_p}=f_\pi(T)(\mathbf{e}_{i_1},\ldots,\mathbf{e}_{i_p})
+=T(\mathbf{e}_{i_{\pi 1}},\ldots,\mathbf{e}_{i_{\pi p}})=T_{i_{\pi 1}\ldots i_{\pi p}},
+\end{equation*}
+即
+\begin{equation*}
+f_\pi(T)=\sum_{i_1\ldots i_p}T_{i_{\pi 1}\ldots i_{\pi p}}\,e^{i_1}\otimes\ldots\otimes e^{i_p},
+\end{equation*}
+或等价地写成
+\begin{equation}\label{book:equation:6:2:11:1}
+f_\pi(T)=\sum_{i_1\ldots i_p}T_{i_1\ldots i_p}\,e^{i_{\pi^{-1}1}}\otimes\ldots\otimes e^{i_{\pi^{-1}p}}.
+\end{equation}
+由此还可顺便得出
+\begin{equation*}
+f_{\pi^{-1}}\bigl(e^{i_1}\otimes\ldots\otimes e^{i_p}\bigr)=e^{i_{\pi 1}}\otimes\ldots\otimes e^{i_{\pi p}}.
+\end{equation*}
+当然，如果考虑 \(S_p\) 在逆变张量上的作用，就会得到公式
+\begin{equation*}\label{book:equation:6:2:11-prime:1}
+f_\pi(T)=\sum_{i_1\ldots i_p}T^{i_1\ldots i_p}\,\mathbf{e}_{i_{\pi^{-1}1}}\otimes\ldots\otimes\mathbf{e}_{i_{\pi^{-1}p}}.\tag{11'}
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:6:2:definition:3}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 设张量 \(T\) 的类型为 \((p,0)\)（或 \((0,q)\)）。称它是\emph{对称的}，条件是 \(f_\pi(T)=T\) 对所有 \(\pi\in S_p\)（相应地，对所有 \(\pi\in S_q\)）都成立。\Term{对称化}{symmetrization}（或\emph{对称处理}）是指对 \(T_p^0(V)\) 中的张量所施行的映射\footnote{译者注。 原书将式 \eqref{book:equation:6:2:11-prime:1} 左端的 \(f_\pi(T)\) 误作 \(f_{\pi^{-1}}(T)\)。按式 \eqref{book:equation:6:2:10:1} 置换输入槽位时，右端因子的下标由 \(\pi^{-1}\) 排列。}
+\begin{equation}\label{book:equation:6:2:12:1}
+S=\frac{1}{p!}\sum_{\pi\in S_p}f_\pi:T_p^0(V)\to T_p^0(V).
+\end{equation}
+\(\mathbb{T}_p^0(V)\) 和 \(\mathbb{T}_0^q(V)\) 中由对称张量组成的向量子空间分别记作 \(\mathbb{T}_p^+(V)\) 和 \(\mathbb{T}_+^q(V)\)。
+
+例如，
+\begin{equation*}
+S(e^1\otimes e^2\otimes e^2)=\frac{1}{3}(e^1\otimes e^2\otimes e^2+e^2\otimes e^1\otimes e^2+e^2\otimes e^2\otimes e^1).
+\end{equation*}
+\OriginalAnchor{279}
+显然，对 \(\mathbb{T}_p^0\) 中任一张量作对称化，结果都是对称的：
+\begin{equation*}
+f_\sigma\bigl(S(T)\bigr)=\frac{1}{p!}\sum_{\pi\in S_p}f_\sigma\bigl(f_\pi(T)\bigr)
+=\frac{1}{p!}\sum_{\pi\in S_p}f_{\sigma\pi}(T)
+=\frac{1}{p!}\sum_{\tau\in S_p}f_\tau(T)=S(T).
+\end{equation*}
+这里用到的事实是，固定置换 \(\sigma\in S_p\) 后，\(\sigma\pi\) 随 \(\pi\) 一起遍历群 \(S_p\) 的所有元素，且每个元素恰好出现一次。因此 \(\operatorname{Im}S\subset\mathbb{T}_p^+(V)\)。
+
+由 \eqref{book:equation:6:2:12:1} 可直接看出，在对称张量上，对称化是恒等映射，所以 \(T\in\mathbb{T}_p^+(V)\Longrightarrow T=S(T)\)。由此得到以下定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:2:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{对称化映射 \(S\) 在 \(\mathbb{T}_p^0\) 上具有性质 \(S^2=S\) 和 \(\operatorname{Im}S=\mathbb{T}_p^+(V)\)。}
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:6:2:example:2}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。} 张量的一个经典例子是\Term{惯性张量}{inertia tensor}，即三阶对称矩阵 \(J=(J_{ij})\)。其中，\(J_{ii}\) 是刚体相对于轴 \(\mathbf{e}_i\) 的转动惯量，\(J_{ij}\)（\(i\neq j\)）则是取相反符号的惯性积。设有一个绕固定点 \(\dot{o}\) 转动的刚体。假定刚体由 \(n\) 个质点组成，各质点质量为 \(m_k\)。质点的位置由\Term{列向量}{column vector} \([x_k,y_k,z_k]\) 给出，其中 \(1\leqslant k\leqslant n\)。张量 \(J\) 描述质量分布，用来计算刚体的角动量和动能。它由以下矩阵关系给出
+\begin{equation*}\label{book:equation:6:2:star:1}
+J=\left(\sum_k m_k(x_k,y_k,z_k)[x_k,y_k,z_k]\right)E
+-\sum_k m_k[x_k,y_k,z_k](x_k,y_k,z_k)\tag{*}
+\end{equation*}
+（这里，照例，\(E\) 是三阶单位矩阵，\((x_k,y_k,z_k)={}^{t}[x_k,y_k,z_k]\) 是行向量。刚体的质量连续分布时，用积分代替求和。）从原来的直角标架 \((\dot{o};\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3)\) 转到带撇的标架时，借助正交矩阵 \(A\)，按通常的规则 \([x_k,y_k,z_k]\to A[x_k,y_k,z_k]=[x_k',y_k',z_k']\)（显然，\(A\) 不作用于质量 \(m_k\)），就得到矩阵
+\begin{equation*}
+J'=AJ\,{}^t\!A=AJA^{-1},
+\end{equation*}
+即 \(J_{ij}'=\sum_{r,s}a_r^i a_s^j J_{rs}\)，这符合张量的阶数为 2 时的变换规则。把分量 \(J_{ij}\) 显式写出，由 \eqref{book:equation:6:2:star:1} 得\footnote{译者注。 原书在式 \eqref{book:equation:6:2:star:1} 的两个求和中都遗漏了质量因子 \(m_k\)，并在 \(J'\) 的分量式中将 \(A\) 的行、列指标写反。}
+\begin{equation*}
+J=\begin{Vmatrix}
+\sum_k m_k(y_k^2+z_k^2) & -\sum_k m_k x_k y_k & -\sum_k m_k x_k z_k\\
+-\sum_k m_k x_k y_k & \sum_k m_k(x_k^2+z_k^2) & -\sum_k m_k y_k z_k\\
+-\sum_k m_k x_k z_k & -\sum_k m_k y_k z_k & \sum_k m_k(x_k^2+y_k^2)
+\end{Vmatrix}.
+\end{equation*}
+坐标 \(J_{ij}\) 作为物理量，其含义取决于标架的选取。如我们所见，\(J\) 作为一个整体具有与标架选取无关的含义，并且有三个与 \(J\) 关联的张量不变量：
+\begin{equation*}
+\begin{aligned}
+J_1&=\operatorname{tr}J=2\sum_k m_k(x_k^2+y_k^2+z_k^2),\\
+J_2&=\begin{vmatrix}J_{11}&J_{12}\\J_{21}&J_{22}\end{vmatrix}
++\begin{vmatrix}J_{11}&J_{13}\\J_{31}&J_{33}\end{vmatrix}
++\begin{vmatrix}J_{22}&J_{23}\\J_{32}&J_{33}\end{vmatrix},\\
+J_3&=\det J.
+\end{aligned}
+\end{equation*}
+\OriginalAnchor{280}
+\(J_1,J_2,J_3\) 在旋转下的不变性来自矩阵 \(J\) 的特征多项式的不变性。
+
+可以将 \(J\) 化为主轴形式，因为 \(J\) 是对称的。所得矩阵为 \(\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)\)，其特征值 \(\lambda_i\geqslant0\)（\(i=1,2,3\)）称为\Term{主转动惯量}{principal moment of inertia}。惯性张量是半正定的。若正质量质点并非全在一条过固定点的直线上，它就是正定的。若 \(\omega\) 是转动刚体的角速度，\(\mathbf{j}\) 是角动量，则 \(\mathbf{j}=J\omega\)。当 \(\omega\ne0\) 时，\(\mathbf{j}\) 与 \(\omega\) 成比例，当且仅当 \(\omega\) 沿一条主轴，即 \(J\) 的一个特征向量方向。\footnote{译者注。 原书断言主转动惯量均为正，遗漏了对共线质量分布的排除条件。设 \(u\) 为单位向量，\(r_k\) 为质点相对于固定点的位置向量，则 \(\langle Ju,u\rangle=\sum_k m_k\|r_k\times u\|^2\)。该和为零当且仅当所有正质量质点都在过固定点且平行于 \(u\) 的轴上。}
+
+我们曾在第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节的定理 \ref{book:statement:1:4:theorem:3} 中建立了二次型与对称双线性型之间的双射。对于多线性型，也可以建立类似的对应。下面讨论的是对称型。
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:6:2:definition:4}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 若下式成立，就称函数 \(Q:V\to\mathfrak{K}\) 在 \(V\) 上\emph{是齐次的，次数为 \(p\)}：
+\begin{equation*}
+Q(\mathbf{x})=F(\mathbf{x},\ldots,\mathbf{x}),
+\end{equation*}
+其中 \(F:V^p\to\mathfrak{K}\) 是某个 \(p\) 元多线性型，定义在 \(V\) 上。
+
+按定理 \ref{book:statement:6:2:theorem:2}，对型 \(F\) 应用对称化映射，得到对称的 \(p\) 元多线性型 \(S(F)\)：
+\begin{equation*}
+\bigl(S(F)\bigr)(\mathbf{x}_1,\ldots,\mathbf{x}_p)
+=\frac{1}{p!}\sum_{\pi\in S_p}F(\mathbf{x}_{\pi 1},\ldots,\mathbf{x}_{\pi p}),
+\end{equation*}
+其中 \(F:V^p\to\mathfrak{K}\) 是某个 \(p\) 元多线性型，定义在 \(V\) 上。
+
+显然，
+\begin{equation}\label{book:equation:6:2:13:1}
+Q(\mathbf{x})=\bigl(S(F)\bigr)(\mathbf{x},\ldots,\mathbf{x}).
+\end{equation}
+型 \(S(F)\) 称为 \emph{\(p\)-线性极型（相对于 \(Q\)）}。
+
+这就得到了下面论断的一部分。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:2:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{每个\Term{齐次函数}{homogeneous function} \(Q\)，若其次数为 \(p\)，都可按 \eqref{book:equation:6:2:13:1} 用其 \(p\)-线性极型表示。与 \(Q\) 对应的极型是唯一的。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 极型的唯一性可由它的坐标表达式推出。设
+\begin{equation*}
+\bigl(S(F)\bigr)(\mathbf{x}_1,\ldots,\mathbf{x}_p)
+=\sum\bigl(S(F)\bigr)_{i_1\ldots i_p}x_1^{i_1}\ldots x_p^{i_p}.
+\end{equation*}
+那么
+\begin{equation}\label{book:equation:6:2:14:1}
+Q(\mathbf{x})=\sum\bigl(S(F)\bigr)_{i_1\ldots i_p}x^{i_1}\ldots x^{i_p}.
+\end{equation}
+齐次多项式 \(f[X_1,\ldots,\allowbreak X_n]\) 的次数为 \(p\)，含有 \(n\) 个独立变元，在 \(X_i=x^i\) 时的值为 \(Q(\mathbf{x})\)。它可以唯一地写成
+\begin{equation}\label{book:equation:6:2:15:1}
+f(X_1,\ldots,X_n)=\sum_{i_1\leqslant\ldots\leqslant i_p}f_{i_1\ldots i_p}X_{i_1}\ldots X_{i_p}.
+\end{equation}
+比较 \eqref{book:equation:6:2:14:1} 和 \eqref{book:equation:6:2:15:1}，得到
+\begin{equation*}
+f_{i_1\ldots i_p}=c\cdot\bigl(S(F)\bigr)_{i_1\ldots i_p},
+\end{equation*}
+\OriginalAnchor{281}
+其中 \(c=c(i_1,\ldots,\allowbreak i_p)\in\mathbb{Z}\) 是一个因子，等于对序列 \(i_1,\ldots,\allowbreak i_p\) 中的指标进行所有可能的置换所得到的不同排列数。例如，在 \(p=4\) 时，有 \(c(i,i,k,l)=12\)、\(c(i,i,i,j)=4\)，等等。给定 \(f_{i_1\ldots i_p}\)，也就唯一确定了系数 \(\bigl(S(F)\bigr)_{i_1\ldots i_p}\)。\BookProofEnd{}
+
+实际上，我们已经在对称张量空间 \(\mathbb{T}_p^+(V)\) 与空间 \(\mathfrak{K}[X_1,\ldots,\allowbreak X_n]_p\) 之间建立了一个双射，后者由次数为 \(p\)、含 \(n\) 个独立变量的齐次多项式（型）组成。同样的结论也适用于空间 \(\mathbb{T}_+^p(V)\)。这里还可以注意到
+\begin{equation*}
+\dim\mathfrak{K}[X_1,\ldots,X_n]_p=\binom{n+p-1}{p}.
+\end{equation*}
+\refstepcounter{subsection}\label{book:subsection:6:2:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 反对称张量}{4 反对称张量}}
+\textbf{\thesubsection\quad 反对称张量}\quad 和前面一样，我们只考虑 \((p,0)\) 型或 \((0,q)\) 型张量，并用公式 \eqref{book:equation:6:2:10:1} 或 \eqref{book:equation:6:2:11:1} 定义对称群 \(S_p\) 在 \(T\in\mathbb{T}_p^0(V)\) 上的作用。
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:6:2:definition:5}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 称张量 \(T\) 是\emph{反对称的}，也叫\emph{斜对称的}，条件是
+\begin{equation}\label{book:equation:6:2:16:1}
+f_\pi(T)=\varepsilon_\pi T\qquad\forall\pi\in S_p,
+\end{equation}
+其中 \(\varepsilon_\pi\) 是置换 \(\pi\) 的符号（或奇偶性）。
+
+回顾一下，\(\varepsilon:\pi\mapsto\varepsilon_\pi\) 是从群 \(S_p\) 到 \(\{\pm1\}\) 的同态，在每个\Term{对换}{transposition}上都取值 \(\varepsilon_\tau=-1\)，这里的对换记为 \(\tau\)。
+
+条件 \eqref{book:equation:6:2:16:1} 等价于要求
+\begin{equation*}\label{book:equation:6:2:16-prime:1}
+f_\tau(T)=-T,\tag{16'}
+\end{equation*}
+其中 \(\tau\) 遍历所有对换。这可由定义和等式 \(f_\sigma(f_\pi(T))=f_{\sigma\pi}(T)\) 看出。这个要求又可写成
+\begin{equation}\label{book:equation:6:2:17:1}
+T(\ldots,\mathbf{x},\ldots,\mathbf{y},\ldots)
+=-T(\ldots,\mathbf{y},\ldots,\mathbf{x},\ldots),\qquad
+\mathbf{x},\mathbf{y}\in V
+\end{equation}
+省略号代表任意向量，它们在等式 \eqref{book:equation:6:2:17:1} 左右两边相同。这里域的特征为零，即 \(\operatorname{char}\mathfrak{K}=0\)，所以在 \(\mathbf{x}=\mathbf{y}=\mathbf{z}\) 时，由 \eqref{book:equation:6:2:17:1} 得到
+\begin{equation*}\label{book:equation:6:2:17-prime:1}
+T(\ldots,\mathbf{z},\ldots,\mathbf{z},\ldots)=0.\tag{17'}
+\end{equation*}
+在 \eqref{book:equation:6:2:17-prime:1} 中令 \(\mathbf{z}=\mathbf{x}+\mathbf{y}\)，再利用张量 \(T\) 的多线性，得到
+\begin{equation*}
+\begin{aligned}
+&T(\ldots,\mathbf{x}+\mathbf{y},\ldots,\mathbf{x}+\mathbf{y},\ldots)
+=T(\ldots,\mathbf{x},\ldots,\mathbf{x},\ldots)+\\
+&\qquad{}+T(\ldots,\mathbf{y},\ldots,\mathbf{y},\ldots)
++T(\ldots,\mathbf{x},\ldots,\mathbf{y},\ldots)
++T(\ldots,\mathbf{y},\ldots,\mathbf{x},\ldots),
+\end{aligned}
+\end{equation*}
+这就说明 (17') 蕴含 (17)。因此条件 \eqref{book:equation:6:2:17:1} 与 \eqref{book:equation:6:2:17-prime:1} 等价。
+
+\OriginalAnchor{282}
+张量 \(T\) 的反对称性很容易用它的坐标 \(T_{i_1\ldots i_p}\) 表示。例如，当 \(p=2\) 时，反对称性意味着 \(T_{ij}=-T_{ji}\)，这是交替双线性型的矩阵满足的条件。正如所料，这个性质与基的选取无关。一般地有\footnote{译者注。 原书在括注中误将线性算子也列入这里的结论。此处的矩阵表示双线性型，换基时按合同变换。}
+\begin{equation*}
+T_{i_{\pi 1}\ldots i_{\pi p}}=\varepsilon_\pi T_{i_1\ldots i_p}.
+\end{equation*}
+因此，反对称张量的每个坐标都由具有同一组指标的坐标唯一确定，例如可以把这组指标按递增顺序排列。
+\begin{equation}\label{book:equation:6:2:18:1}
+T_{i_1 i_2\ldots i_p},\qquad 1\leqslant i_1<i_2<\ldots<i_p\leqslant n.
+\end{equation}
+凡有两个相同指标的坐标都等于零。形如 \eqref{book:equation:6:2:18:1} 且指标组不同的各个坐标彼此独立，因此一共有 \(\binom{n}{p}\) 个独立坐标。现在来把这些初步观察说得更确切，并加以推广。
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:6:2:definition:6}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 映射
+\begin{equation}\label{book:equation:6:2:19:1}
+A=\frac{1}{p!}\sum_{\pi\in S_p}\varepsilon_\pi f_\pi:
+\mathbb{T}_p^0(V)\to\mathbb{T}_p^0(V)
+\end{equation}
+称为\Term{交替化}{alternation}。
+
+自然也可以引入集合 \(\Lambda^p(V^*)\)，它由 \(\mathbb{T}_p^0(V)\) 中的反对称张量组成（相应地还有 \(\Lambda^q(V)\subset\mathbb{T}_0^q\)）。这些集合实际上都是向量子空间，例如由下列蕴含关系即可看出。
+\begin{equation*}
+\begin{aligned}
+&f_\pi P=\varepsilon_\pi P,\qquad f_\pi R=\varepsilon_\pi R
+\Longrightarrow f_\pi(\alpha P+\beta R)=\alpha f_\pi P+\beta f_\pi R=\\
+&\qquad{}=\alpha\varepsilon_\pi P+\beta\varepsilon_\pi R
+=\varepsilon_\pi(\alpha P+\beta R)\qquad\forall\alpha,\beta\in\mathfrak{K}.
+\end{aligned}
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:2:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{交替化映射 \eqref{book:equation:6:2:19:1} 是一个线性算子}
+\begin{equation*}
+A(\alpha T+\beta R)=\alpha A(T)+\beta A(R),
+\end{equation*}
+\emph{并具有以下性质。}
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+\(A^2=A\)；
+
+\item 
+\(\operatorname{Im}A=\Lambda^p(V^*)\)；
+
+\item 
+\(A\bigl(f_\sigma(T)\bigr)=\varepsilon_\sigma A(T)\)。
+
+\end{enumerate}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}\par\nopagebreak
+\BookHangingLabel{0}{1)}由 \eqref{book:equation:6:2:19:1} 得
+\begin{equation*}
+\begin{aligned}
+A^2&=\frac{1}{(p!)^2}\sum_{\sigma,\pi\in S_p}\varepsilon_\sigma\varepsilon_\pi f_\sigma\circ f_\pi
+=\frac{1}{(p!)^2}\sum_{\sigma,\pi\in S_p}\varepsilon_{\sigma\pi}f_{\sigma\pi}\\
+&=\frac{1}{p!}\sum_{\rho\in S_p}\varepsilon_\rho f_\rho=A.
+\end{aligned}
+\end{equation*}
+这里用到，任一元素 \(\rho\in S_p\) 恰有 \(p!\) 种方式表示为乘积 \(\sigma\pi\)。任取 \(\sigma\)，而 \(\pi\) 则\CJKglue
+\OriginalAnchor{283}%
+由等式 \(\pi=\sigma^{-1}\rho\) 确定。这里还用到了 \(\varepsilon_\sigma\) 与 \(f_\sigma\) 关于 \(\sigma\) 的乘法性。
+
+\BookHangingLabel{0}{2)}对任意 \(T\in\mathbb{T}_p^0\)，有
+\begin{equation*}
+\begin{aligned}
+f_\sigma\bigl(A(T)\bigr)
+&=\frac{1}{p!}\sum_{\pi\in S_p}\varepsilon_\pi f_\sigma\bigl(f_\pi(T)\bigr)\\
+&=\varepsilon_\sigma\frac{1}{p!}\sum_{\pi\in S_p}\varepsilon_{\sigma\pi}f_{\sigma\pi}(T)
+=\varepsilon_\sigma A(T),
+\end{aligned}
+\end{equation*}
+所以 \(\operatorname{Im}A\subseteq\Lambda^p(V^*)\)。另一方面，\footnote{译者注。 原书将 \(\Lambda^p(V^*)\) 误作 \(\Lambda_p(V^*)\)。}
+\begin{equation*}
+\begin{aligned}
+T\in\Lambda^p(V^*)&\Longrightarrow A(T)
+=\frac{1}{p!}\sum_{\pi\in S_p}\varepsilon_\pi f_\pi(T)
+=\frac{1}{p!}\sum_{\pi\in S_p}\varepsilon_\pi^2 T\\
+&\phantom{\Longrightarrow A(T)}=\frac{1}{p!}\sum_{\pi\in S_p}T=T.
+\end{aligned}
+\end{equation*}
+这就证明了所需结论。
+
+\BookHangingLabel{0}{3)}在第 2 项中已经验证了 \(f_\sigma A=\varepsilon_\sigma A\)。同理有 \(Af_\sigma=\varepsilon_\sigma A\)。\BookProofEnd{}
+
+\refstepcounter{subsection}\label{book:subsection:6:2:5}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 张量空间}{5 张量空间}}
+\textbf{\thesubsection\quad 张量空间}\quad 以下采用数学各领域中已经通行的术语。
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:6:2:definition:7}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 反对称的协变张量，也就是空间 \(\Lambda^p(V^*)\) 中的元素，通常称为\emph{外 \(p\)-形式}，也称为\emph{次数为 \(p\)、定义在 \(V\) 上的\Term{外形式}{exterior form}}。反对称的逆变张量（空间 \(\Lambda^p(V)\) 的元素）称为 \emph{\(p\)-向量}。
+
+约定 \(\Lambda^1(V^*)=V^*\) 和 \(\Lambda^1(V)=V\)。接着引入外部直和（见第 \ref{book:chapter:1} 章第 \ref{book:section:1:2} 节）
+\setcounter{equation}{4}\begin{equation}\label{book:equation:6:2:5:2}
+\mathbb{T}(V^*)=\mathfrak{K}\oplus\mathbb{T}_1^0(V)\oplus\mathbb{T}_2^0(V)\oplus\ldots
+\end{equation}
+它由无穷多个张量空间 \(\mathbb{T}_p^0(V)\)（\(p=0,1,\ldots\)）作直和得到。这一直和的元素是序列
+\begin{equation*}
+(f_0,f_1,f_2,\ldots)=\sum_{i\geqslant0}f_i,\qquad f_i\in\mathbb{T}_i^0(V),
+\end{equation*}
+其中除有限项以外，其余各项全为零。可以把 \(\mathbb{T}(V^*)\) 看成一个无限维结合代数，其乘法由张量的乘法给出。
+\begin{equation}\label{book:equation:6:2:6:2}
+\left(\sum_{i=0}^s f_i\right)\otimes\left(\sum_{j=0}^t g_j\right)
+=\sum_{i+j=0}^{s+t}f_i\otimes g_j=\sum_{k=0}^{s+t}h_k.
+\end{equation}
+当然，还有
+\begin{equation*}
+\lambda(f\otimes g)=\lambda f\otimes g=f\otimes\lambda g,\qquad\lambda\in\mathfrak{K}.
+\end{equation*}
+我们把 \(\mathbb{T}(V^*)\) 称为\emph{协变张量代数}。
+
+规则 \eqref{book:equation:6:2:6:2} 与多项式的乘法规则很相似，主要区别在于张量乘法一般不满足交换律。在 \(\mathbb{T}_p^0(V)\) 中，由对称张量组成的向量子空间 \(\mathbb{T}_p^+(V)\)，如本节第 \ref{book:subsection:6:2:3} 小节末尾所见，可以等同于\CJKglue
+\OriginalAnchor{284}%
+次数为 \(p\)、含 \(n\) 个变量的齐次多项式空间。这些空间的外部直和就是通常的\Term{多项式代数}{polynomial algebra}。适当扩充规则 \eqref{book:equation:6:2:6:2}，便得到多项式的乘法规则。
+
+完全类似地引入\emph{逆变张量代数}
+\begin{equation}\label{book:equation:6:2:7:2}
+\mathbb{T}(V)=\mathfrak{K}\oplus\mathbb{T}_0^1\oplus\mathbb{T}_0^2\oplus\ldots,
+\end{equation}
+其中有一个向量子空间\footnote{译者注。 原书将式 \eqref{book:equation:6:2:7:2} 省略号前的直和符号误作加号。}
+\begin{equation*}
+S(V)=T_+(V)=\bigoplus_{q=0}^{\infty}\mathbb{T}_+^q(V)
+\end{equation*}
+由对称张量组成，仍与含 \(n=\dim V\) 个变量的通常多项式代数同构。具体地说，在空间 \(S(V)\) 上由下式给出交换结合代数的结构。
+\begin{equation*}
+T_1T_2=S(T_1\otimes T_2),\qquad T_1\in T_+^p(V),\qquad T_2\in T_+^q(V).
+\end{equation*}
+代数 \(S(V)\) 定义在域 \(\mathfrak{K}\) 上，称为向量空间 \(V\) 的\Term{对称代数}{symmetric algebra}。
+
+接下来考察向量子空间
+\begin{equation}\label{book:equation:6:2:8:2}
+\begin{aligned}
+\Lambda(V^*)&=\mathfrak{K}\oplus\Lambda^1(V^*)\oplus\Lambda^2(V^*)\oplus\ldots\subset\mathbb{T}(V^*),\\
+\Lambda(V)&=\mathfrak{K}\oplus\Lambda^1(V)\oplus\Lambda^2(V)\oplus\ldots\subset\mathbb{T}(V).
+\end{aligned}
+\end{equation}
+通常，式 \eqref{book:equation:6:2:8:2} 定义的两个子空间对 \(\mathbb{T}(V^*)\)、\(\mathbb{T}(V)\) 中的张量乘法都不封闭。对称张量也需要使用上面定义的对称化乘法。下一节将对张量积作交替化，由此在 \(\Lambda(V^*)\) 和 \(\Lambda(V)\) 上定义结合乘法。\footnote{译者注。 原书把对称张量误当作对通常张量乘法封闭的子代数。线性无关的 \(e_1,e_2\) 都是一次对称张量，其张量积 \(e_1\otimes e_2\) 却不对称。}
+
+\BookStatementStart\BookStatementLabel{book:statement:6:2:remark:unnumbered}{注}\textbf{\BookStatementHead{neutral}{注}。}在固定次数 \(p\) 上，对称化和交替化的平均公式要求 \(p!\) 在 \(\mathfrak{K}\) 中可逆。特征为零时，公式适用于所有次数。任意域上的对称代数和外代数也可定义为张量代数的商代数，见文献 [2]。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\textbf{1.} \emph{升高与\Term{降低指标}{lowering an index}。}设 \((V,g)\) 仍为欧几里得向量空间，\(T\) 是 \((p,q)\) 型张量，其坐标为 \(T_{i_1 i_2\ldots i_p}^{j_1 j_2\ldots j_q}\)。构造坐标为 \(\sum_k g^{ik}T_{k i_2\ldots i_p}^{j_1 j_2\ldots j_q}\) 的张量，把所得坐标的指标 \(i\) 改记为 \(i_1\)，再令
+\begin{equation*}
+T_{i_2\ldots i_p}^{i_1 j_1 j_2\ldots j_q}
+=\sum_k g^{i_1 k}T_{k i_2\ldots i_p}^{j_1 j_2\ldots j_q}.
+\end{equation*}
+称等式左边的张量是对 \(T\) 施行\Term{升高指标}{raising an index} \(i_1\) 的运算所得。降低指标的运算借助\CJKglue
+\OriginalAnchor{285}%
+度量张量 \(G\) 来实现，定义类似。例如，
+\begin{equation*}
+T_{i_1\ldots i_p j_2}^{j_1 j_3\ldots j_q}
+=\sum_k g_{j_2 k}T_{i_1\ldots i_p}^{j_1 k j_3\ldots j_q}
+\end{equation*}
+是将张量 \(T\) 的指标 \(j_2\) 降到下标序列的最后一位后所得张量的坐标。
+
+一般地，升高第 \(s\) 个指标和降低第 \(t\) 个指标是线性映射
+\begin{equation*}
+\mathbb{T}_p^q(V)\to\mathbb{T}_{p-1}^{q+1},\qquad
+\mathbb{T}_p^q\to\mathbb{T}_{p+1}^{q-1},
+\end{equation*}
+施行这些映射所得张量的分量为
+\begin{equation*}
+T_{i_1\ldots i_{s-1}}{}^{i_s}{}_{i_{s+1}\ldots i_p}{}^{j_1\ldots j_q},\qquad
+T_{i_1\ldots i_p}{}^{j_1\ldots j_{t-1}}{}_{j_t}{}^{j_{t+1}\ldots j_q}.
+\end{equation*}
+这里将张量坐标的复合指标分块排列。例如，张量 \(T\in V\otimes V^*\) 可以用记作 \(T_i^j\) 的分量给出，而 \(T\in V\otimes V^*\otimes V\otimes V\) 可用记作 \(T^{j_1}{}_{i_1}{}^{j_2 j_3}\) 的分量给出。\footnote{译者注。 原书将第二个例子中的四个指标的协变与逆变全部写反。每个 \(V\) 因子对应一个上标，每个 \(V^*\) 因子对应一个下标。}
+
+升高和降低指标的运算可以反复施行，也可以施行于度量张量本身。
+
+证明
+\begin{equation*}
+g^{ik}g^{jl}g_{kl}=g^{ij},\qquad g_{ik}g_{jl}g^{kl}=g_{ij}.
+\end{equation*}
+验证等式 \(g^{ik}x_k=x^i\)。它表明，逆变坐标 \(x^i\) 属于向量 \(\mathbf{x}\)，可由同一向量的协变坐标 \(x_i\) 升高指标而得到。
+
+\textbf{2.} 设 \(\dim V>1\)。证明 \(\mathbb{T}(V)\) 是没有零因子的非交换环。在 \(\mathbb{T}(V)\) 中，只有非零标量是可逆元素。
+
+\textbf{3.} 具体算出例 \ref{book:statement:6:2:example:2} 中的张量不变量 \(J_2\) 和 \(J_3\)。
+
+\section[\BookHeading{外代数}{外代数}]{外代数}
+\BookSectionLabel{book:section:6:3}
+\refstepcounter{subsection}\label{book:subsection:6:3:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 外积}{1 外积}}
+\textbf{\thesubsection\quad 外积}\quad 以下既可用外形式来叙述，也可用 \(p\)-向量来叙述。这里换用空间 \(\Lambda(V)\)。
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:6:3:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 定义\emph{\Term{外积}{exterior product}运算}
+\begin{equation*}
+\wedge:\Lambda(V)\times\Lambda(V)\to\Lambda(V),
+\end{equation*}
+令
+\begin{equation}\label{book:equation:6:3:1:1}
+Q\wedge R=A(Q\otimes R)
+\end{equation}
+其中 \(q\)-向量 \(Q\) 和 \(r\)-向量 \(R\) 可任意选取（约定 \(\lambda\wedge R=R\wedge\lambda=\lambda R\qquad\forall\lambda\in\mathfrak{K}\)）。这里 \(A(Q\otimes R)\) 表示对张量 \(Q\otimes R\) 作交替化所得的结果。由于 \(Q\otimes R\in\mathbb{T}_0^{q+r}(V)\)，且按第 \ref{book:section:6:2} 节的定理 \ref{book:statement:6:2:theorem:4}，张量 \(A(Q\otimes R)\) 是反对称的，故公式 \eqref{book:equation:6:3:1:1} 定义了映射
+\begin{equation*}
+\wedge:\Lambda^q(V)\times\Lambda^r(V)\to\Lambda^{q+r}(V).
+\end{equation*}
+为了定义外积 \(Q'\wedge R'\)，其中两个因子是空间 \(\Lambda(V)\) 的任意元素，先写成
+\begin{equation*}
+Q'=\sum_{i\geqslant0}Q_i,\qquad R'=\sum_{j\geqslant0}R_j;\qquad
+Q_i\in\Lambda^i(V),\qquad R_j\in\Lambda^j(V),
+\end{equation*}
+\OriginalAnchor{286}
+并定义
+\begin{equation*}
+Q'\wedge R'=\sum_{i+j\geqslant0}Q_i\wedge R_j.
+\end{equation*}
+还要注意，若把式 \eqref{book:equation:6:3:1:1} 中的 \(R\) 替换为 \(\alpha R+\beta T\in\Lambda^r(V)\)，则有
+\begin{equation*}
+\begin{aligned}
+&Q\wedge(\alpha R+\beta T)
+=A\bigl(Q\otimes(\alpha R+\beta T)\bigr)
+=A(\alpha Q\otimes R+\beta Q\otimes T)=\\
+&\qquad=\alpha A(Q\otimes R)+\beta A(Q\otimes T)
+=\alpha(Q\wedge R)+\beta(Q\wedge T).
+\end{aligned}
+\end{equation*}
+同理，\((\alpha Q+\beta S)\wedge R=\alpha(Q\wedge R)+\beta(S\wedge R)\)。
+
+\refstepcounter{subsection}\label{book:subsection:6:3:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 向量空间的外代数}{2 向量空间的外代数}}
+\textbf{\thesubsection\quad 向量空间的外代数}\quad 我们已经证明外积运算是双线性的（即满足分配律），因此它赋予 \(\Lambda(V)\) 以代数结构。
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:6:3:definition:2}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 代数 \(\Lambda(V)\) 定义在域 \(\mathfrak{K}\) 上，称为空间 \(V\) 的\textbf{外代数}（exterior algebra，或\textbf{格拉斯曼代数}，Grassmann algebra）。
+
+代数 \(\Lambda(V)\) 有一个与 \(1\in\mathfrak{K}\) 等同的单位元。下面的定理 \ref{book:statement:6:3:theorem:2} 给出了外代数一个更重要的性质。
+
+\BookStatementStart\BookStatementLabel{book:statement:6:3:lemma:unnumbered}{引理}\textbf{\BookStatementHead{result}{引理}。} 对任意张量 \(Q\in\mathbb{T}_0^q(V)\)、\(R\in\mathbb{T}_0^r(V)\)，均有
+\begin{equation*}
+A\bigl(A(Q)\otimes R\bigr)=A\bigl(Q\otimes A(R)\bigr)=A(Q\otimes R).
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 由定义有\footnote{译者注。 原书在 \(A(Q)\) 的公式中将 \(q!\)、\(S_q\) 误作 \(p!\)、\(S_p\)，而 \(Q\) 的次数为 \(q\)。}
+\begin{equation*}
+A(Q)=\frac{1}{q!}\sum_{\pi\in S_q}\varepsilon_\pi f_\pi(Q),
+\end{equation*}
+同时
+\begin{equation*}
+A\bigl(A(Q)\otimes R\bigr)
+=\frac{1}{(q+r)!}\sum_{\sigma\in S_{q+r}}\varepsilon_\sigma
+ f_\sigma\bigl(A(Q)\otimes R\bigr).
+\end{equation*}
+由交替化映射的线性，得到
+\begin{equation}\label{book:equation:6:3:2:1}
+A\bigl(A(Q)\otimes R\bigr)=\frac{1}{q!}\sum_{\pi\in S_q}
+\varepsilon_\pi A\bigl(f_\pi(Q)\otimes R\bigr).
+\end{equation}
+考虑嵌入 \(\varphi\colon S_q\to S_{q+r}\)。对 \(\widetilde{\pi}=\varphi(\pi)\)、\(\pi\in S_q\)，相应的 \(S_{q+r}\) 中的置换按下式作用
+\begin{equation*}
+\widetilde{\pi}i=\begin{cases}
+\pi i, & \IfLabel\quad i\leqslant q,\\
+i, & \IfLabel\quad i>q.
+\end{cases}
+\end{equation*}
+于是 \(f_\pi(Q)\otimes R=f_{\widetilde{\pi}}(Q\otimes R)\)，见第 \ref{book:section:6:2} 节式 \eqref{book:equation:6:2:11-prime:1}。再由第 \ref{book:section:6:2} 节定理 \ref{book:statement:6:2:theorem:4} 的第 3 项可得
+\begin{equation*}
+A\bigl(f_\pi(Q)\otimes R\bigr)=Af_{\widetilde{\pi}}(Q\otimes R)
+=\varepsilon_{\widetilde{\pi}}A(Q\otimes R).
+\end{equation*}
+\OriginalAnchor{287}
+再利用 \(\varepsilon_{\widetilde{\pi}}=\varepsilon_\pi\)，就可把式 \eqref{book:equation:6:3:2:1} 化为所需的形式
+\begin{equation*}
+A\bigl(A(Q)\otimes R\bigr)=\frac{1}{q!}\sum_{\pi\in S_q}
+\varepsilon_\pi^2 A(Q\otimes R)=A(Q\otimes R),
+\end{equation*}
+其中用到了 \(\varepsilon_\pi^2=1\)。同理可证 \(A(Q\otimes A(R))=A(Q\otimes R)\)。\BookProofEnd{}
+
+\BookStatementStart\setcounter{booktheorem}{1}\BookNumberedStatement{theorem}{book:statement:6:3:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} 外代数 \(\Lambda(V)\) 满足结合律。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 要证明恒等式
+\begin{equation}\label{book:equation:6:3:3:1}
+(P\wedge Q)\wedge R=P\wedge(Q\wedge R)
+\end{equation}
+对任意 \(P,Q,R\in\Lambda(V)\) 都成立。由于运算 \(\wedge\) 是双线性的，只需考察
+\begin{equation*}
+P\in\Lambda^p(V),\qquad Q\in\Lambda^q(V),\qquad R\in\Lambda^r(V).
+\end{equation*}
+由式 \eqref{book:equation:6:3:1:1} 有
+\begin{equation*}
+(P\wedge Q)\wedge R=A\bigl(A(P\otimes Q)\otimes R\bigr),
+\end{equation*}
+再由引理有
+\begin{equation*}
+A\bigl(A(P\otimes Q)\otimes R\bigr)=A\bigl((P\otimes Q)\otimes R\bigr).
+\end{equation*}
+再利用张量积的结合律，并再次应用引理，可得
+\begin{equation*}
+\begin{aligned}
+&A\bigl((P\otimes Q)\otimes R\bigr)=A\bigl(P\otimes(Q\otimes R)\bigr)=\\
+&\qquad=A\bigl(P\otimes A(Q\otimes R)\bigr)=P\wedge(Q\wedge R).
+\end{aligned}
+\end{equation*}
+把这些等式连起来，便得到恒等式 \eqref{book:equation:6:3:3:1}。\BookProofEnd{}
+
+在结合代数中，和在群中一样，括号的放置不影响乘积。因此乘积 \(P_{i_1}\wedge P_{i_2}\wedge\ldots\wedge P_{i_m}\) 定义明确。还可由式 \eqref{book:equation:6:3:1:1} 得到
+\begin{equation}\label{book:equation:6:3:4:1}
+\mathbf{x}\wedge\mathbf{y}=\frac12(\mathbf{x}\otimes\mathbf{y}
+-\mathbf{y}\otimes\mathbf{x})=A(\mathbf{x}\otimes\mathbf{y})
+\end{equation}
+其中 \(\mathbf{x},\mathbf{y}\in V\) 可以任意选取（\(p=r=1\)）。因此
+\begin{equation}\label{book:equation:6:3:5:1}
+\mathbf{x}\wedge\mathbf{y}=-\mathbf{y}\wedge\mathbf{x},
+\qquad\mathbf{x}\wedge\mathbf{x}=0.
+\end{equation}
+\BookStatementStart\BookStatementLabel{book:statement:6:3:corollary:unnumbered:p287}{推论}\textbf{\BookStatementHead{result}{推论}。} 设 \(\mathbf{x}_1,\mathbf{x}_2,\ldots,\allowbreak \mathbf{x}_p\) 是 \(V\) 中任意的向量，则
+\begin{equation}\label{book:equation:6:3:6:1}
+\mathbf{x}_1\wedge\mathbf{x}_2\wedge\ldots\wedge\mathbf{x}_p
+=A(\mathbf{x}_1\otimes\mathbf{x}_2\otimes\ldots\otimes\mathbf{x}_p).
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 当 \(p=2\) 时，式 \eqref{book:equation:6:3:6:1} 与式 \eqref{book:equation:6:3:4:1} 相同。当 \(p>2\) 时，对 \(p\) 作归纳，再用引理和定理 \ref{book:statement:6:3:theorem:2}，可得
+\begin{equation*}
+\begin{aligned}
+&\mathbf{x}_1\wedge\mathbf{x}_2\wedge\ldots\wedge\mathbf{x}_p
+=(\mathbf{x}_1\wedge\ldots\wedge\mathbf{x}_{p-1})\wedge\mathbf{x}_p\\
+&\quad=A\bigl((\mathbf{x}_1\wedge\ldots\wedge\mathbf{x}_{p-1})\otimes\mathbf{x}_p\bigr)\\
+&\quad=A\bigl(A(\mathbf{x}_1\otimes\ldots\otimes\mathbf{x}_{p-1})\otimes\mathbf{x}_p\bigr)
+=A(\mathbf{x}_1\otimes\ldots\otimes\mathbf{x}_{p-1}\otimes\mathbf{x}_p).
+\quad\square
+\end{aligned}
+\end{equation*}
+\OriginalAnchor{288}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:3:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} 设 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是向量空间 \(V\) 的一组基，则 \(p\)-向量
+\begin{equation}\label{book:equation:6:3:7:1}
+\mathbf{e}_{i_1}\wedge\mathbf{e}_{i_2}\wedge\ldots\wedge\mathbf{e}_{i_p},
+\qquad1\leqslant i_1<i_2<\ldots<i_p\leqslant n,
+\end{equation}
+构成空间 \(\Lambda^p(V)\) 的一组基。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 对任意乘积 \(\mathbf{e}_{j_1}\wedge\mathbf{e}_{j_2}\wedge\ldots\wedge\mathbf{e}_{j_p}\)，每交换一对因子，整个外积就变号。乘积在有重复指标时等于 \(0\)，例如在 \(j_r=j_s\) 时，见式 \eqref{book:equation:6:3:5:1}。因此，每个这样的外积或者为零，或者是式 \eqref{book:equation:6:3:7:1} 所列外积乘以排序置换的符号，因而都属于式 \eqref{book:equation:6:3:7:1} 所列向量的线性生成空间。\footnote{译者注。 原书误称这些外积都在集合 \eqref{book:equation:6:3:7:1} 中，遗漏了重复指标时的零值和重排列时的符号。}
+
+再设 \(P\in\Lambda^p(V)\)。像 \(\mathbb{T}_0^p(V)\) 中的其他张量一样，\(P\) 可用基表示为
+\begin{equation*}
+P=\sum_{j_1\ldots j_p}P^{j_1\ldots j_p}
+\mathbf{e}_{j_1}\otimes\ldots\otimes\mathbf{e}_{j_p}.
+\end{equation*}
+利用交替化映射的线性、第 \ref{book:section:6:2} 节的定理 \ref{book:statement:6:2:theorem:4} 以及式 \eqref{book:equation:6:3:6:1}，得到
+\begin{equation*}
+P=A(P)=\sum_{j_1\ldots j_p}P^{j_1\ldots j_p}
+ A(\mathbf{e}_{j_1}\otimes\ldots\otimes\mathbf{e}_{j_p})
+=\sum_{j_1\ldots j_p}P^{j_1\ldots j_p}
+ \mathbf{e}_{j_1}\wedge\ldots\wedge\mathbf{e}_{j_p},
+\end{equation*}
+所以任一 \(p\)-向量都能用式 \eqref{book:equation:6:3:7:1} 中的 \(p\)-向量表示。还要证明它们的线性无关性。假设
+\begin{equation*}
+\sum_{1\leqslant i_1<\ldots<i_p\leqslant n}
+ \lambda^{i_1\ldots i_p}\mathbf{e}_{i_1}\wedge\ldots\wedge\mathbf{e}_{i_p}=0.
+\end{equation*}
+由式 \eqref{book:equation:6:3:6:1} 得
+\begin{equation*}
+\sum_{1\leqslant i_1<\ldots<i_p\leqslant n}
+ \lambda^{i_1\ldots i_p}A(\mathbf{e}_{i_1}\otimes\ldots\otimes\mathbf{e}_{i_p})=0,
+\end{equation*}
+把它展开，可写成
+\begin{equation*}
+\frac{1}{p!}\sum_{1\leqslant i_1<\ldots<i_p\leqslant n}
+ \lambda^{i_1\ldots i_p}\sum_{\pi\in S_p}\varepsilon_\pi
+ f_\pi(\mathbf{e}_{i_1}\otimes\ldots\otimes\mathbf{e}_{i_p})=0.
+\end{equation*}
+于是，由第 \ref{book:section:6:2} 节式 \eqref{book:equation:6:2:11-prime:1}，在内层求和中将置换换成其逆，得到
+\begin{equation}\label{book:equation:6:3:8:1}
+\sum_{1\leqslant i_1<\ldots<i_p\leqslant n}
+ \lambda^{i_1\ldots i_p}\sum_{\pi\in S_p}\varepsilon_\pi
+ (\mathbf{e}_{i_{\pi1}}\otimes\ldots\otimes\mathbf{e}_{i_{\pi p}})=0.
+\end{equation}
+若 \(\pi\ne e\)，指标序列 \(i_{\pi1},\ldots,\allowbreak i_{\pi p}\) 就不再按递增顺序排列。因此式 \eqref{book:equation:6:3:8:1} 可以改写为
+\begin{equation}\label{book:equation:6:3:9:1}
+\sum_{1\leqslant i_1<\ldots<i_p\leqslant n}
+ \lambda^{i_1\ldots i_p}\mathbf{e}_{i_1}\otimes\ldots\otimes\mathbf{e}_{i_p}
++\ldots=0,
+\end{equation}
+其中省略号表示若干张量 \(\mathbf{e}_{j_1}\otimes\ldots\otimes\mathbf{e}_{j_p}\) 的线性组合，每个这类张量的指标序列 \(j_1,\ldots,\allowbreak j_p\) 至少有一个\Term{逆序}{inversion}。\allowbreak
+\OriginalAnchor{289}%
+由于张量 \(\mathbf{e}_{i_1}\otimes\ldots\otimes\mathbf{e}_{i_p}\) 线性无关，由式 \eqref{book:equation:6:3:9:1} 可知 \(\lambda^{i_1\ldots i_p}=0\)。\BookProofEnd{}
+
+回顾第 \ref{book:section:6:2} 节式 \eqref{book:equation:6:2:8:2}，\(\Lambda(V)\) 是各向量子空间 \(\Lambda^p(V)\) 的外部直和。特别地，
+\begin{equation*}
+\dim\Lambda(V)=\sum_{p\geqslant0}\dim\Lambda^p(V),
+\end{equation*}
+由此有如下推论。
+
+\BookStatementStart\BookStatementLabel{book:statement:6:3:corollary:unnumbered:p289}{推论}\textbf{\BookStatementHead{result}{推论}。} 外代数 \(\Lambda(V)\) 由空间 \(V\) 构造，其维数为 \(2^n\)。此外，
+\begin{equation*}
+\dim\Lambda^p(V)=\binom{n}{p}.
+\end{equation*}
+空间 \(\Lambda^n(V)\) 的一组基只含一个 \(n\)-向量
+\begin{equation*}
+\mathbf{e}_1\wedge\mathbf{e}_2\wedge\ldots\wedge\mathbf{e}_n.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}}是直接的。\(p\)-向量 \(\mathbf{e}_{i_1}\wedge\ldots\wedge\mathbf{e}_{i_p}\) 中满足 \(i_1<\ldots<i_p\) 的向量个数，等于从 \(n\) 个元素中取 \(p\) 个的组合数。此外，\(\binom{n}{n}=1\)，且 \(\binom{n}{p}=0\) 在 \(p>n\) 时成立，再有
+\begin{equation*}
+\sum_{p=0}^{n}\binom{n}{p}=2^n.\quad\square
+\end{equation*}
+外积运算还具有如下性质。
+\begin{equation}\label{book:equation:6:3:10:1}
+Q\in\Lambda^q(V),\quad R\in\Lambda^r(V)
+\implies Q\wedge R=(-1)^{qr}R\wedge Q.
+\end{equation}
+按式 \eqref{book:equation:6:3:10:1}，我们称空间 \(V\) 的外代数具有（广义的）反交换性。
+
+由于运算 \(\wedge\) 是双线性的，要证明式 \eqref{book:equation:6:3:10:1}，只需考察
+\begin{equation*}
+Q=\mathbf{e}_{i_1}\wedge\ldots\wedge\mathbf{e}_{i_q},\qquad
+R=\mathbf{e}_{j_1}\wedge\ldots\wedge\mathbf{e}_{j_r}.
+\end{equation*}
+将式 \eqref{book:equation:6:3:5:1} 应用 \(q\) 次，得到
+\begin{equation*}
+(\mathbf{e}_{i_1}\wedge\ldots\wedge\mathbf{e}_{i_q})\wedge\mathbf{e}_{j_k}
+=(-1)^q\mathbf{e}_{j_k}\wedge(\mathbf{e}_{i_1}\wedge\ldots\wedge\mathbf{e}_{i_q}),
+\end{equation*}
+即 \(Q\wedge\mathbf{e}_{j_k}=(-1)^q\mathbf{e}_{j_k}\wedge Q\)，无论 \(j_k\) 是否等于某个指标 \(i_s\)，等式都成立。因此，
+\begin{equation*}
+\begin{aligned}
+Q\wedge R
+&=Q\wedge(\mathbf{e}_{j_1}\wedge\ldots\wedge\mathbf{e}_{j_r})
+=(-1)^q\mathbf{e}_{j_1}\wedge
+  (Q\wedge\mathbf{e}_{j_2}\wedge\ldots\wedge\mathbf{e}_{j_r})\\
+&=(-1)^{2q}\mathbf{e}_{j_1}\wedge\mathbf{e}_{j_2}\wedge
+  (Q\wedge\mathbf{e}_{j_3}\wedge\ldots\wedge\mathbf{e}_{j_r})
+=\ldots=(-1)^{qr}R\wedge Q.
+\end{aligned}
+\end{equation*}
+由式 \eqref{book:equation:6:3:10:1} 可知，
+\begin{equation}\label{book:equation:6:3:11:1}
+P\wedge P=0
+\end{equation}
+对任意 \(p\)-向量 \(P\) 都成立，只要 \(p\) 为奇数。在 \(p\) 为偶数的情形，式 \eqref{book:equation:6:3:11:1} 未必成立。
+
+\OriginalAnchor{290}
+\BookStatementStart\BookNumberedStatement{example}{book:statement:6:3:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。} 设 \(V=\langle\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\rangle\)，\(n\geqslant4\)，则
+\begin{equation*}
+\begin{aligned}
+&(\mathbf{e}_1\wedge\mathbf{e}_2+\mathbf{e}_3\wedge\mathbf{e}_4)
+ \wedge(\mathbf{e}_1\wedge\mathbf{e}_2+\mathbf{e}_3\wedge\mathbf{e}_4)\\
+&\qquad=\mathbf{e}_1\wedge\mathbf{e}_2\wedge(\mathbf{e}_3\wedge\mathbf{e}_4)
+ +\mathbf{e}_3\wedge\mathbf{e}_4\wedge(\mathbf{e}_1\wedge\mathbf{e}_2)\\
+&\qquad=2\mathbf{e}_1\wedge\mathbf{e}_2\wedge\mathbf{e}_3\wedge\mathbf{e}_4\ne0.
+\end{aligned}
+\end{equation*}
+\refstepcounter{subsection}\label{book:subsection:6:3:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 与行列式的关系}{3 与行列式的关系}}
+\textbf{\thesubsection\quad 与行列式的关系}\quad 利用外积运算，可以很容易地给出判定向量组线性无关的准则，并重新导出行列式的所有性质。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:3:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} 设 \(V\) 是维数为 \(n\) 的向量空间，其域为 \(\mathfrak{K}\)。\(p\) 个向量 \(\mathbf{x}_1,\ldots,\allowbreak \mathbf{x}_p\in V\) 线性无关的充要条件是
+\begin{equation*}
+\mathbf{x}_1\wedge\mathbf{x}_2\wedge\ldots\wedge\mathbf{x}_p\ne0.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 若向量 \(\mathbf{x}_1,\ldots,\allowbreak \mathbf{x}_p\) 构成线性相关的向量组，则其中某一个（比如 \(\mathbf{x}_p\)）是其余向量的线性组合。以这个组合替换它后，外积 \(\mathbf{x}_1\wedge\mathbf{x}_2\wedge\ldots\wedge\mathbf{x}_p\) 就展开为若干外积 \(\alpha_i\mathbf{x}_1\wedge\ldots\wedge\mathbf{x}_{p-1}\wedge\mathbf{x}_i,\ i<p\) 之和。每项都有两个相同的因子，故各项都等于零。
+
+若 \(\mathbf{x}_1,\ldots,\allowbreak \mathbf{x}_p\) 线性无关，则可取它们作为某一组基的前 \(p\) 个向量。此时，\(p\)-向量 \(\mathbf{x}_1\wedge\mathbf{x}_2\wedge\ldots\wedge\mathbf{x}_p\) 属于 \(\Lambda^p(V)\) 的相应基，因而不为零。\BookProofEnd{}
+
+设 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是空间 \(V\) 的一组基，而 \(\mathbf{x}_1,\ldots,\allowbreak \mathbf{x}_n\) 是任意 \(n\) 个取自 \(V\) 的向量。有
+\begin{equation*}
+\mathbf{x}_j=\sum_{i=1}^n x_j^i\mathbf{e}_i,\qquad j=1,\ldots,n.
+\end{equation*}
+由定理 \ref{book:statement:6:3:theorem:3} 的\hyperref[book:statement:6:3:corollary:unnumbered:p289]{推论}有
+\begin{equation*}
+\mathbf{x}_1\wedge\ldots\wedge\mathbf{x}_n
+=\Delta\cdot\mathbf{e}_1\wedge\ldots\wedge\mathbf{e}_n,
+\end{equation*}
+其中 \(\Delta=\Delta(x_j^i)\) 是向量 \(\mathbf{x}_1,\ldots,\allowbreak \mathbf{x}_n\) 的某个标量函数，也就是矩阵 \((x_j^i)\) 的各列的函数。由外积的性质立即可知，该函数对每一列分别线性，且是交替的，并且 \(\Delta=1\) 当 \(\mathbf{x}_j=\mathbf{e}_j,\ j=1,\ldots,\allowbreak n\) 时成立。由行列式的唯一性定理 [\BookOriginalScript{ВА} I，第 3 章第 1 节定理 3] 可知 \(\Delta=\det(x_j^i)\)。因此，\footnote{译者注。 原书只说行列式是线性的，遗漏了对每一列分别线性的限定。}
+\begin{equation}\label{book:equation:6:3:12:1}
+\mathbf{x}_1\wedge\ldots\wedge\mathbf{x}_n
+=\det(x_j^i)\,\mathbf{e}_1\wedge\ldots\wedge\mathbf{e}_n.
+\end{equation}
+对任一 \(p\) 维向量子空间 \(U\subset V\)，任取两组基 \((\mathbf{a}_i)\)、\((\mathbf{b}_i)\)，与式 \eqref{book:equation:6:3:12:1} 对应的关系为
+\begin{equation*}\label{book:equation:6:3:12-prime:1}
+\mathbf{a}_1\wedge\ldots\wedge\mathbf{a}_p
+=\lambda\mathbf{b}_1\wedge\ldots\wedge\mathbf{b}_p,\qquad
+\lambda\in\mathfrak{K}.\tag{12'}
+\end{equation*}
+\OriginalAnchor{291}
+\BookStatementStart\BookStatementLabel{book:statement:6:3:remark:unnumbered}{注}\textbf{\BookStatementHead{neutral}{注}。} 由关系式 \eqref{book:equation:6:3:12:1} 很容易推出行列式的所有性质。不仅如此，还可以把外代数作为线性代数中相当一部分内容的基础，从而使若干定理的证明尽可能自然。对我们来说，这个说明来得稍晚了一些，不过也不必为此遗憾（凡事都有其时）。
+
+对于向量 \(\mathbf{x}_j\in V\)，若共有 \(p\) 个，就有一个与关系式 \eqref{book:equation:6:3:12:1} 类似的公式，作为它的推广。具体说来，
+\begin{equation*}
+\begin{aligned}
+&\mathbf{x}_1\wedge\ldots\wedge\mathbf{x}_p
+=\sum_{i_1\ldots i_p}x_1^{i_1}\ldots x_p^{i_p}\,\mathbf{e}_{i_1}\wedge\ldots\wedge\mathbf{e}_{i_p}=\\
+&\qquad{}=\sum_{1\leqslant i_1<\ldots<i_p\leqslant n}
+\Bigl(\sum_{\pi\in S_p}x_1^{i_{\pi 1}}\ldots x_p^{i_{\pi p}}\,\mathbf{e}_{i_{\pi 1}}\wedge\ldots\wedge\mathbf{e}_{i_{\pi p}}\Bigr)=\\
+&\qquad{}=\sum_{i_1<\ldots<i_p}
+\Bigl(\sum_{\pi\in S_p}x_1^{i_{\pi 1}}\ldots x_p^{i_{\pi p}}\,(\varepsilon_\pi\mathbf{e}_{i_1}\wedge\ldots\wedge\mathbf{e}_{i_p})\Bigr)=\\
+&\qquad\qquad{}=\sum_{i_1<\ldots<i_p}
+\Bigl(\sum_{\pi\in S_p}\varepsilon_\pi x_1^{i_{\pi 1}}\ldots x_p^{i_{\pi p}}\Bigr)\mathbf{e}_{i_1}\wedge\ldots\wedge\mathbf{e}_{i_p}.
+\end{aligned}
+\end{equation*}
+根据 [\BookOriginalScript{ВА} I，第 3 章第 1 节] 中行列式的完全展开公式 \eqref{book:equation:6:3:3:1}，得到
+\begin{equation}\label{book:equation:6:3:13:1}
+\begin{aligned}
+&\Delta_{i_1\ldots i_p}(\mathbf{x}_1,\ldots,\mathbf{x}_p):=
+\sum_{\pi\in S_p}\varepsilon_\pi x_1^{i_{\pi 1}}\ldots x_p^{i_{\pi p}}=\\
+&\qquad\qquad{}=\begin{vmatrix}
+x_1^{i_1} & \ldots & x_p^{i_1}\\
+\hdotsfor{3}\\
+x_1^{i_p} & \ldots & x_p^{i_p}
+\end{vmatrix}
+=\det\bigl(x_j^{i_k}\bigr).
+\end{aligned}
+\end{equation}
+因此有如下定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:3:theorem:5}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是空间 \(V\) 的一组基，并设}
+\begin{equation*}
+\mathbf{x}_j=\sum_{i=1}^n x_j^i\mathbf{e}_i,\qquad 1\leqslant j\leqslant p,
+\end{equation*}
+\emph{是任取的 \(p\) 个属于 \(V\) 的向量。则}
+\begin{equation}\label{book:equation:6:3:14:1}
+\mathbf{x}_1\wedge\ldots\wedge\mathbf{x}_p
+=\sum_{1\leqslant i_1<\ldots<i_p\leqslant n}
+\Delta_{i_1\ldots i_p}(\mathbf{x}_1,\ldots,\mathbf{x}_p)\,\mathbf{e}_{i_1}\wedge\ldots\wedge\mathbf{e}_{i_p},
+\end{equation}
+\emph{其中} \(\Delta_{i_1\ldots i_p}(\mathbf{x}_1,\ldots,\allowbreak \mathbf{x}_p)\) \emph{是形如 \eqref{book:equation:6:3:13:1} 的行列式。}
+
+当 \(p=n\) 时，公式 \eqref{book:equation:6:3:14:1} 就化为 \eqref{book:equation:6:3:12:1}。注意，\(T=\Delta_{i_1\ldots i_p}\) 可视为外 \(p\)-形式，由条件 \(\Delta_{i_1\ldots i_p}(\mathbf{e}_{i_1},\ldots,\allowbreak \mathbf{e}_{i_p})=1\) 归一化。特别地，\(\det=\Delta_{1\ldots n}\) 是相对于基 \((\mathbf{e}_i)\) 的唯一外 \(n\)-形式，它定义在 \(V\) 上并满足 \(\det(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)=1\)。
+
+\refstepcounter{subsection}\label{book:subsection:6:3:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 向量子空间与 \(p\)-向量}{4 向量子空间与 p-向量}}
+\textbf{\thesubsection\quad 向量子空间与 \(p\)-向量}\quad 仍设 \(V\) 是 \(n\) 维向量空间，定义在域 \(\mathfrak{K}\) 上。
+
+\OriginalAnchor{292}
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:6:3:definition:3}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 设 \(p\)-向量 \(P\neq0\) 属于 \(\Lambda^p(V)\)。下列向量子空间称为这个向量的\Term{零化子}{annihilator}。
+\begin{equation*}
+\operatorname{Ann}P=\{\mathbf{x}\in V\mid P\wedge\mathbf{x}=0\}.
+\end{equation*}
+我们还约定，称 \(p\)-向量 \(P\) 是\emph{可分解的}，如果它可以写成
+\begin{equation*}
+P=\mathbf{a}_1\wedge\mathbf{a}_2\wedge\ldots\wedge\mathbf{a}_p
+\end{equation*}
+其中向量 \(\mathbf{a}_i\in V\) 可任意选取，\(i=1,2,\ldots,\allowbreak p\)。
+
+直接验证即可看出，集合 \(\operatorname{Ann}P\) 确实是向量空间。
+\begin{equation*}
+\begin{aligned}
+&\mathbf{x}_1,\mathbf{x}_2\in\operatorname{Ann}P\Longrightarrow\\
+&\qquad\Longrightarrow P\wedge(\alpha_1\mathbf{x}_1+\alpha_2\mathbf{x}_2)
+=\alpha_1P\wedge\mathbf{x}_1+\alpha_2P\wedge\mathbf{x}_2=0\Longrightarrow\\
+&\qquad\qquad\Longrightarrow \alpha_1\mathbf{x}_1+\alpha_2\mathbf{x}_2\in\operatorname{Ann}P
+\quad\forall\alpha_1,\alpha_2\in\mathfrak{K}.
+\end{aligned}
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:3:theorem:6}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设 \(\operatorname{Ann}P=\langle\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_r\rangle\) 是维数为 \(r\) 的向量子空间。则 \(r\leqslant p\)，且存在一个 \((p-r)\)-向量 \(Q\)，使得}
+\begin{equation*}
+P=\mathbf{e}_1\wedge\ldots\wedge\mathbf{e}_r\wedge Q.
+\end{equation*}
+\emph{等式 \(r=p\) 成立，当且仅当 \(p\)-向量 \(P\) 可分解。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 一开始就设
+\begin{equation*}
+V=\langle\mathbf{e}_1,\ldots,\mathbf{e}_r;\mathbf{e}_{r+1},\ldots,\mathbf{e}_n\rangle.
+\end{equation*}
+写出
+\begin{equation}\label{book:equation:6:3:15:1}
+P=\sum_{1\leqslant i_1<\ldots<i_p\leqslant n}
+P^{i_1\ldots i_p}\mathbf{e}_{i_1}\wedge\ldots\wedge\mathbf{e}_{i_p},
+\end{equation}
+即可将零化子所满足的条件明确写为
+\begin{equation}\label{book:equation:6:3:16:1}
+\sum_{1\leqslant i_1<\ldots<i_p\leqslant n}
+P^{i_1\ldots i_p}\mathbf{e}_{i_1}\wedge\ldots\wedge\mathbf{e}_{i_p}\wedge\mathbf{e}_j=0,\qquad j=1,2,\ldots,r.
+\end{equation}
+若 \(j\) 与某个 \(i_k\) 相同，则 \(\mathbf{e}_{i_1}\wedge\ldots\wedge\mathbf{e}_{i_p}\wedge\mathbf{e}_j=0\)，所以等式 \eqref{book:equation:6:3:16:1} 左边只剩下满足 \(i_1\neq j,\ldots,\allowbreak i_p\neq j\) 的各项。由于对应于不同指标组的 \((p+1)\)-向量 \(\mathbf{e}_{i_1}\wedge\ldots\wedge\mathbf{e}_{i_p}\wedge\mathbf{e}_j\)（指标组为 \(i_1,\ldots,\allowbreak i_p\)）具有线性无关性，条件 \eqref{book:equation:6:3:16:1} 表明 \(P^{i_1\ldots i_p}=0\) 对所有未包含整个指标区间 \(1,2,\ldots,\allowbreak r\) 的指标组都成立。根据假设，\(P\neq0\)，所以 \(r\leqslant p\)，并且
+\begin{equation}\label{book:equation:6:3:17:1}
+\begin{aligned}
+&P=\sum P^{12\ldots r i_{r+1}\ldots i_p}\mathbf{e}_1\wedge\ldots\wedge\mathbf{e}_r\wedge\mathbf{e}_{i_{r+1}}\wedge\ldots\wedge\mathbf{e}_{i_p}=\\
+&\qquad\qquad{}=\mathbf{e}_1\wedge\ldots\wedge\mathbf{e}_r\wedge Q,
+\end{aligned}
+\end{equation}
+\OriginalAnchor{293}
+其中
+\begin{equation*}
+Q=\sum P^{12\ldots r i_{r+1}\ldots i_p}\,\mathbf{e}_{r+1}\wedge\ldots\wedge\mathbf{e}_{i_p}
+\end{equation*}
+是一个 \((p-r)\)-向量。
+
+如果现在 \(r=p\)，则 \(P\) 可写成 \(P=\lambda\mathbf{e}_1\wedge\ldots\wedge\mathbf{e}_p\)，这表明 \(P\) 是可分解 \(p\)-向量。反过来，若 \(P\neq0\) 可分解，即
+\begin{equation*}
+P=\mathbf{a}_1\wedge\mathbf{a}_2\wedge\ldots\wedge\mathbf{a}_p,
+\end{equation*}
+则 \(\mathbf{a}_i\in\operatorname{Ann}P\)，\(i=1,2,\ldots,\allowbreak p\)。因此 \(\dim\operatorname{Ann}P\geqslant p\)。由已证的结论，恒有 \(\dim\operatorname{Ann}P\leqslant p\)，故 \(\dim\operatorname{Ann}P=p\)。 \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:3:theorem:7}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设 \(U=\langle\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_p\rangle\)、\(W=\langle\mathbf{b}_1,\ldots,\allowbreak \mathbf{b}_p\rangle\) 是 \(V\) 中的两个向量子空间，具有相同的维数 \(p\)。\(U\) 与 \(W\) 重合的充要条件是，\(p\)-向量 \(P=\mathbf{a}_1\wedge\ldots\wedge\mathbf{a}_p\) 与 \(Q=\mathbf{b}_1\wedge\ldots\wedge\mathbf{b}_p\) 成比例。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 如定理 \ref{book:statement:6:3:theorem:6} 所示，\(U=\operatorname{Ann}P=\langle\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_p\rangle\)。若又有 \(\langle\mathbf{b}_1,\ldots,\allowbreak \mathbf{b}_p\rangle=\operatorname{Ann}P\)，则由 \eqref{book:equation:6:3:12-prime:1} 得 \(P=\lambda Q\)。反过来，若 \(P=\lambda Q\)，则
+\begin{equation*}
+U=\operatorname{Ann}P=\operatorname{Ann}Q=W.\qquad\square
+\end{equation*}
+下面的定理进一步说明了定理 \ref{book:statement:6:3:theorem:6} 和定理 \ref{book:statement:6:3:theorem:7}。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:3:theorem:8}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设 \(U=\operatorname{Ann}P\)、\(W=\operatorname{Ann}Q\)，其中 \(P\) 是可分解 \(p\)-向量，\(Q\) 是可分解 \(q\)-向量。则}
+
+\BookHangingLabel{0}{1)}\(U\supseteq W\Longleftrightarrow P=Q\wedge R\)（\emph{\(R\) 是某个 \((p-q)\)-向量}）。
+\BookHangingLabel{0}{2)}\(U\cap W=0\Longleftrightarrow P\wedge Q\neq0\)。
+
+\emph{若 \(U\cap W=0\)，则 \(U\oplus W=\operatorname{Ann}(P\wedge Q)\)。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 结论 1) 已包含在定理 \ref{book:statement:6:3:theorem:6} 中。再设 \(P=\mathbf{a}_1\wedge\ldots\wedge\mathbf{a}_p\)、\(Q=\mathbf{b}_1\wedge\ldots\wedge\mathbf{b}_q\) 且 \(P\wedge Q\neq0\)，则向量 \(\mathbf{a}_i,\mathbf{b}_j\)（\(1\leqslant i\leqslant p\)，\(1\leqslant j\leqslant q\)）具有线性无关性，并构成直和 \(U\oplus W\) 的一组基。若 \(P\wedge Q=0\)，则存在如下非平凡的线性相关性
+\begin{equation*}
+\alpha_1\mathbf{a}_1+\ldots+\alpha_p\mathbf{a}_p+\beta_1\mathbf{b}_1+\ldots+\beta_q\mathbf{b}_q=0,
+\end{equation*}
+由此得 \(U\cap W\neq0\)。 \BookProofEnd{}
+
+\refstepcounter{subsection}\label{book:subsection:6:3:5}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad \(p\)-向量的可分解条件}{5 p-向量的可分解条件}}
+\textbf{\thesubsection\quad \(p\)-向量的可分解条件}\quad 定理 \ref{book:statement:6:3:theorem:6}–\ref{book:statement:6:3:theorem:8} 表明了可分解 \(p\)-向量的特殊作用。在其他问题中也会遇到它们。\(p\)-向量 \(P\in\Lambda^p(V)\) 可分解的条件，可以写成其分量 \(P^{i_1\ldots i_p}\) 所满足的代数关系，见式 \eqref{book:equation:6:3:15:1}。事实上，设 \(\mathbf{x}=\sum_i x^i\mathbf{e}_i\) 是任意向量。乘积 \(P\wedge\mathbf{x}\) 是一个 \((p+1)\)-向量，它的坐标都是关于 \(x^1,\ldots,\allowbreak x^n\) 的线性泛函。\((p+1)\)-向量的分量数为 \(\binom{n}{p+1}\)。因此，条件 \(\mathbf{x}\in\operatorname{Ann}P\) 等价于一个由 \(\binom{n}{p+1}\) 个方程组成、含 \(n\) 个未知数的齐次线性方程组。这个方程组的解空间就是 \(\operatorname{Ann}P\)，由定理 \ref{book:statement:6:3:theorem:6} 可知其维数为 \(r\leqslant p\)，且 \(r=p\) 的充要条件是\CJKecglue
+\OriginalAnchor{294}%
+\(P\) 可分解。换言之，\(P\) 可分解，当且仅当该方程组的矩阵的秩不超过 \(n-p\)，即所有 \(n-p+1\) 阶子式均为零。这就是所求的可分解条件。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:3:theorem:9}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{任意 \((n-1)\)-向量 \(P\neq0\) 都可分解。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 由 \eqref{book:equation:6:3:12:1} 得
+\begin{equation*}
+P\wedge\mathbf{x}=f(\mathbf{x})\cdot\mathbf{e}_1\wedge\ldots\wedge\mathbf{e}_n,\qquad f(\mathbf{x})\in\mathfrak{K},
+\end{equation*}
+其中 \(f\) 是标量值函数，\((\mathbf{e}_i)\) 是 \(V\) 中的某组基。由外积的性质可知，\(f\) 是线性泛函。此外，\(\operatorname{Ann}P=\operatorname{Ker}f\)，因而 \(\dim\operatorname{Ann}P=\dim\operatorname{Ker}f\geqslant n-1\)。由定理 \ref{book:statement:6:3:theorem:6} 可得 \(\dim\operatorname{Ann}P\leqslant n-1\)，所以 \(f\neq0\)。于是 \(\dim\operatorname{Ker}f\leqslant n-1\)，从而 \(\dim\operatorname{Ann}P=n-1\)。再由定理 \ref{book:statement:6:3:theorem:6}，这个等式蕴含 \(P\) 可分解。 \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:6:3:example:2}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。} 设 \(V\) 为三维欧几里得向量空间，取与叉积所用定向一致的标准正交基 \((\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3)\)。若 \(P=\mathbf{a}\wedge\mathbf{b}\neq0\)，则
+\begin{equation*}
+\mathbf{a}\wedge\mathbf{b}\wedge\mathbf{x}=(\mathbf{c}\mid\mathbf{x})\cdot\mathbf{e}_1\wedge\mathbf{e}_2\wedge\mathbf{e}_3,
+\end{equation*}
+其中 \((\mathbf{c}\mid\mathbf{x})=f(\mathbf{x})\)。可以验证，\(\mathbf{c}=[\mathbf{a},\mathbf{b}]\) 就是向量 \(\mathbf{a}\) 与 \(\mathbf{b}\) 的叉积。\BookMarginHint{38}
+
+显然，\(P\wedge P=0\) 对任何次数 \(p\geqslant1\) 的可分解 \(p\)-向量 \(P\) 都成立。对于\Term{双向量}{bivector} \((p=2)\)，条件 \(P\wedge P=0\) 也足以保证其可分解。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:3:theorem:10}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} 双向量
+\begin{equation}\label{book:equation:6:3:18:1}
+P=\sum_{1\leqslant i<j\leqslant n}P^{ij}\mathbf{e}_i\wedge\mathbf{e}_j
+\end{equation}
+\emph{可分解，当且仅当 \(P\wedge P=0\)。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 要证明的是，若 \(P\wedge P=0\)，则 \(P\) 可分解。零双向量可分解。若 \(n\leqslant2\)，任一双向量都是一个基外积的倍数或为零。对 \(n=\dim V\) 作归纳。当 \(n=3\) 时，非零双向量的结论由定理 \ref{book:statement:6:3:theorem:9} 得出。
+
+把 \eqref{book:equation:6:3:18:1} 中含 \(\mathbf{e}_1\) 的各项合在一起，得到形如 \(\mathbf{e}_1\wedge\mathbf{a}\) 的表达式。再令
+\begin{equation}\label{book:equation:6:3:19:1}
+Q=\sum_{2\leqslant i<j\leqslant n}P^{ij}\mathbf{e}_i\wedge\mathbf{e}_j.
+\end{equation}
+于是有
+\begin{equation*}
+P=\mathbf{e}_1\wedge\mathbf{a}+Q,
+\end{equation*}
+其中 \(\mathbf{a}\in\langle\mathbf{e}_2,\ldots,\allowbreak \mathbf{e}_n\rangle\)。若 \(Q=0\)，上式已给出分解。若 \(\mathbf{a}=0\)，则 \(P=Q\) 由归纳假设可分解。以下设两者均非零。由 \(P\wedge P=0\) 得\footnote{译者注。 原书直接假定 \(Q\ne0\)，遗漏了 \(Q=0\) 的情形；后文的分情形论证还隐含 \(\mathbf a\ne0\)。这里先补上这两个情形，再继续归纳。}
+\begin{equation*}
+(\mathbf{e}_1\wedge\mathbf{a})\wedge Q+Q\wedge(\mathbf{e}_1\wedge\mathbf{a})+Q\wedge Q=0.
+\end{equation*}
+利用关系式 \eqref{book:equation:6:3:10:1}，得到
+\begin{equation}\label{book:equation:6:3:20:1}
+2\mathbf{e}_1\wedge\mathbf{a}\wedge Q+Q\wedge Q=0.
+\end{equation}
+\OriginalAnchor{295}
+把 \eqref{book:equation:6:3:20:1} 左边的所有 \(4\)-向量用基向量 \(\mathbf{e}_i\wedge\mathbf{e}_j\wedge\mathbf{e}_k\wedge\mathbf{e}_l\) 表示。\(\mathbf{e}_1\wedge\mathbf{a}\wedge Q\) 含有因子 \(\mathbf{e}_1\)，而从 \eqref{book:equation:6:3:19:1} 可见，\(Q\) 只含满足下述条件的项 \(\mathbf{e}_i\wedge\mathbf{e}_j\)，即 \(i,j\geqslant2\)。所以在 \(Q\wedge Q\) 中不会出现因子 \(\mathbf{e}_1\)。因此，等式 \eqref{book:equation:6:3:20:1} 分解为两个等式。
+\begin{equation}\label{book:equation:6:3:21:1}
+\mathbf{e}_1\wedge\mathbf{a}\wedge Q=0,\qquad Q\wedge Q=0.
+\end{equation}
+但 \(Q\in\Lambda^2(U)\)，其中 \(U=\langle\mathbf{e}_2,\ldots,\allowbreak \mathbf{e}_n\rangle\)。因此可以对 \(Q\) 应用归纳假设，得到它可分解，即 \(Q=\mathbf{b}\wedge\mathbf{c}\)。将这个表达式代入第一个等式 \eqref{book:equation:6:3:21:1}，得到
+\begin{equation}\label{book:equation:6:3:22:1}
+\mathbf{e}_1\wedge\mathbf{a}\wedge\mathbf{b}\wedge\mathbf{c}=0.
+\end{equation}
+第一个因子不在其余三个因子所在的子空间中，所以四个因子线性相关性的充要条件是 \(\mathbf{a},\mathbf{b},\mathbf{c}\in U\) 线性相关。若 \(\mathbf{b}=\lambda\mathbf{a}\)，则 \(P=\mathbf{e}_1\wedge\mathbf{a}+\lambda\mathbf{a}\wedge\mathbf{c}=(\mathbf{e}_1-\lambda\mathbf{c})\wedge\mathbf{a}\)，结论得证。由此可设 \(\mathbf{e}_1,\mathbf{a},\mathbf{b}\) 具有线性无关性。定理 \ref{book:statement:6:3:theorem:4} 给出 \(R=\mathbf{e}_1\wedge\mathbf{a}\wedge\mathbf{b}\neq0\)，而由定理 \ref{book:statement:6:3:theorem:6} 可知 \(\dim\operatorname{Ann}R=3\)。更确切地说，\(\operatorname{Ann}R=\langle\mathbf{e}_1,\mathbf{a},\mathbf{b}\rangle\)。由 \eqref{book:equation:6:3:22:1} 可知，还有 \(\mathbf{c}\in\operatorname{Ann}R\)。于是 \(\mathbf{c}=\alpha\mathbf{a}+\beta\mathbf{b}\)。在这种情况下，\footnote{译者注。 原书将确定零化子维数的定理 \ref{book:statement:6:3:theorem:6} 误引为定理 \ref{book:statement:6:3:theorem:3}。}
+\begin{equation*}
+Q=\mathbf{b}\wedge\mathbf{c}=\mathbf{b}\wedge(\alpha\mathbf{a}+\beta\mathbf{b})=\alpha\mathbf{b}\wedge\mathbf{a}
+\end{equation*}
+并且
+\begin{equation*}
+P=\mathbf{e}_1\wedge\mathbf{a}+Q=\mathbf{e}_1\wedge\mathbf{a}+\alpha\mathbf{b}\wedge\mathbf{a}=(\mathbf{e}_1+\alpha\mathbf{b})\wedge\mathbf{a}.\qquad\square
+\end{equation*}
+\BookStatementStart\BookStatementLabel{book:statement:6:3:corollary:unnumbered:p295}{推论}\textbf{\BookStatementHead{result}{推论}。} 双向量
+\begin{equation*}
+\begin{aligned}
+&P=P^{12}\mathbf{e}_1\wedge\mathbf{e}_2+P^{13}\mathbf{e}_1\wedge\mathbf{e}_3+P^{14}\mathbf{e}_1\wedge\mathbf{e}_4+\\
+&\qquad\qquad{}+P^{23}\mathbf{e}_2\wedge\mathbf{e}_3+P^{24}\mathbf{e}_2\wedge\mathbf{e}_4+P^{34}\mathbf{e}_3\wedge\mathbf{e}_4
+\end{aligned}
+\end{equation*}
+\emph{可分解，当且仅当它的坐标 \(P^{ij}\) 满足关系式}
+\begin{equation}\label{book:equation:6:3:23:1}
+P^{12}P^{34}-P^{13}P^{24}+P^{14}P^{23}=0.
+\end{equation}
+现在设 \(\mathbb{P}^3=\mathbb{P}(V)\) 是由四维实向量空间 \(V\) 生成的三维射影空间。回顾一下，\(\mathbb{P}^3\) 中的射影直线对应于 \(V\) 中的二维平面。根据定理 \ref{book:statement:6:3:theorem:6}，任意平面 \(U\subset V\) 都是某个可分解双向量 \(P\) 的零化子，该双向量在相差一个标量因子的意义下唯一确定。换言之，\((P^{12}:P^{13}:\ldots:P^{34})\) 是双向量 \(P\) 的坐标，可视为 \(\mathbb{P}^3\) 中一条射影直线的齐次坐标（\emph{直线的\textbf{普吕克坐标}，Plücker coordinates}）。这六个坐标也确定了五维射影空间 \(\mathbb{RP}^5\) 中的一个点。可见，三维射影空间中的射影直线与五维射影空间中由方程 \eqref{book:equation:6:3:23:1} 定义的二次超曲面上的点一一对应。
+
+\OriginalAnchor{296}
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\textbf{1.} 设 \(V=\mathbb{R}^n\) 是由列向量 \(A^{(1)},\ldots,\allowbreak A^{(n)}\) 张成的实向量空间，\(B\) 是任意列向量。考察解的分量为 \(\lambda_k\) 的向量方程
+\begin{equation*}
+\sum_k\lambda_k A^{(k)}=B
+\end{equation*}
+证明这些分量满足下式。
+\begin{equation*}
+\bigl(A^{(1)}\wedge\ldots\wedge A^{(n)}\bigr)\lambda_k
+=A^{(1)}\wedge\ldots\wedge A^{(k-1)}\wedge B\wedge A^{(k+1)}\wedge\ldots\wedge A^{(n)}.
+\end{equation*}
+由此推导克拉默法则的公式［\BookOriginalScript{ВА} I，第 3 章，§ 3］。
+
+\textbf{2.} 设 \(V\) 是特征为零的域上的 \(n\) 维向量空间，该域记作 \(\mathfrak{K}\)。设
+\begin{equation*}
+Z=\sum_{k=0}^{n}Z_k\qquad (Z_k\in\Lambda^k(V))
+\end{equation*}
+是外代数 \(\Lambda(V)\) 的元素，而
+\begin{equation*}
+\mathcal{Z}\bigl(\Lambda(V)\bigr)=\{Z\mid Z\wedge X=X\wedge Z\quad\forall X\in\Lambda(V)\}
+\end{equation*}
+是\Term{外代数的中心}{center of the exterior algebra}。
+
+证明以下两点。
+
+\BookHangingLabel{3}{(a)}\(Z\) 可逆，即 \(Z^{-1}\) 存在，当且仅当 \(Z_{(0)}\ne 0\)。
+
+\BookLabelledDisplay{3}{(b)}{%
+Z\in\mathcal{Z}\bigl(\Lambda(V)\bigr)\Longleftrightarrow
+\begin{cases}
+Z_{2i-1}=0\ \ForLabel\ i=1,\ldots,m,\ \IfLabel\ n=2m,\\
+Z_{2i-1}=0\ \ForLabel\ i=1,\ldots,m-1,\ \IfLabel\ n=2m-1.
+\end{cases}
+}
+在无限维向量空间 \(V\) 的情形，若 \(\Lambda(V)\) 指代数外代数，其元素为有限个有限外积之和，上述条件应如何重新表述？
+
+\textbf{3.} 设 \(\mathcal{A}\colon V\to V\) 是线性算子。它的 \(p\) 次\Term{外幂}{exterior power}是线性算子
+\begin{equation*}
+\wedge^p\mathcal{A}\colon\Lambda^p(V)\to\Lambda^p(V),
+\end{equation*}
+它在可分解的 \(p\) 向量上由下式定义
+\begin{equation*}
+(\wedge^p\mathcal{A})(\mathbf{x}_1\wedge\ldots\wedge\mathbf{x}_p)
+=\mathcal{A}(\mathbf{x}_1)\wedge\ldots\wedge\mathcal{A}(\mathbf{x}_p).
+\end{equation*}
+右端是关于 \(p\) 个输入向量的交替多线性映射。由于 \(\mathcal{A}^{\otimes p}\) 与交替化投影可交换，它可限制到 \(\Lambda^p(V)\)，故上述线性映射确有定义。固定空间 \(V\) 的基后，就可以讨论矩阵 \(A\)（它表示算子 \(\mathcal{A}\)）及其 \(p\) 次外幂 \(\wedge^p A\)。证明
+\begin{equation*}
+\det\wedge^p A\cdot\det\wedge^{n-p}A=(\det A)^{\binom{n}{p}}.
+\end{equation*}
+\textbf{4.} 设有限维向量空间 \(V\) 上给定非退化二次型 \(q\)，其极双线性型为 \(f\)。零次部分取下式给出的 \(q^{\wedge 0}\)。在正次数 \(p\) 上，先通过两组可分解向量之间的取值定义对称双线性型 \(B_p\)。
+\begin{equation*}
+q^{\wedge 0}(a)=a^2,\qquad
+B_p(\mathbf{x}_1\wedge\ldots\wedge\mathbf{x}_p,\,
+\mathbf{y}_1\wedge\ldots\wedge\mathbf{y}_p)
+=\det\bigl[f(\mathbf{x}_i,\mathbf{y}_j)\bigr]_{i,j=1}^{p}.
+\end{equation*}
+说明行列式公式可以按双线性延拓定义 \(B_p\)。令 \(q^{\wedge p}(P)=B_p(P,P)\)，并规定 \(\Lambda(V)\) 的不同次数部分彼此正交。证明 \(\Lambda(V)\) 上由此得到的二次型非退化。\footnote{译者注。 原书只给出了可分解向量上的格拉姆行列式，遗漏了双线性延拓。例如，\(\Lambda^2(\mathbb R^4)\) 上的普吕克多项式 \(C=P^{12}P^{34}-P^{13}P^{24}+P^{14}P^{23}\) 在一切可分解双向量上都为零。给该外幂的欧氏二次型加上 \(2C\)，在可分解双向量上的值相同，但所得二次型退化。两组向量构成的行列式可以按多线性延拓为张量幂上的双线性配对。任一因子作交替化后，置换符号在每项中出现两次，故配对值不变。将配对限制到外幂便得到 \(B_p\)。在使 \(f\) 对角化的基下，\(B_p\) 在相应外积基下也是对角的，各对角元为 \(f\) 的 \(p\) 个对角元的乘积，均非零。}
+
+\textbf{5.} 对于 \(n\) 维欧几里得向量空间 \((V,(*\mid *))\)，称元素 \(d\in\Lambda^n(V)\) 为该空间的\Term{定向}{orientation}，如果 \((d\mid d)^{\wedge n}=1\)。
+
+\OriginalAnchor{297}
+再设 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\)、\((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\) 是 \(V\) 中的两组基。如果由一组基换到另一组基的换基矩阵的行列式为正，就称这两组基\emph{定向相同}。显然，基向量的次序在这里很重要。空间 \(V\) 的有序基全体恰好分成两类，每一类中的基定向相同，分属两类的基则定向不同（或称定向相反）。选定其中一类，就确定了空间 \(V\) 的一个定向。
+
+这两种定向定义之间是否存在某种联系？
+

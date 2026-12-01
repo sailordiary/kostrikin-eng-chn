@@ -1,0 +1,14 @@
+\begin{tikzpicture}[book diagram]
+  \path[book surface] (-1.47,1.55)--(0,0)--(1.47,1.55)
+      arc[start angle=0,end angle=-180,x radius=1.47,y radius=.41]--cycle;
+  \path[book surface] (-1.47,-1.62)--(0,0)--(1.47,-1.62)
+      arc[start angle=0,end angle=-180,x radius=1.47,y radius=.41]--cycle;
+  \draw[fill=white] (0,1.55) ellipse[x radius=1.47,y radius=.41];
+  \draw (-1.47,1.55)--(0,0)--(1.47,1.55) (-1.47,-1.62)--(0,0)--(1.47,-1.62);
+  \draw (1.47,-1.62) arc[start angle=0,end angle=-180,x radius=1.47,y radius=.41];
+  \draw[book hidden] (1.47,-1.62) arc[start angle=0,end angle=180,x radius=1.47,y radius=.41];
+  \draw (-.57,-2)--(0,0) (.34,1.19)--(.55,1.93);
+  \draw[book hidden] (0,0)--(.34,1.19);
+  \fill (-.43,-1.52) circle[radius=1.15pt] node[right] {$\dot p$};
+  \node[right] at (0,0) {$\dot o$};
+\end{tikzpicture}

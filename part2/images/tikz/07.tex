@@ -1,0 +1,13 @@
+\begin{tikzpicture}[book diagram]
+  \coordinate (o) at (2.25,.22);
+  \coordinate (r) at (1.25,.98);
+  \coordinate (q) at (3.42,.98);
+  \coordinate (p) at (3.42,2.83);
+  \draw (0,0)--(5.12,0)--(6,1.73)--(1.07,1.73)--cycle;
+  \draw (r)--(p)--(q)--(r)--(o)--(p);
+  \draw[book arrow] (o)--(q) node[pos=.57,below right] {$\mathbf x$};
+  \node at (2.28,-.14) {$\dot o$};
+  \node[left] at (r) {$\dot r$};
+  \node[right] at (q) {$\dot q$};
+  \node[above right] at (p) {$\dot p$};
+\end{tikzpicture}

@@ -1,0 +1,87 @@
+% Copyright 2026 Yuan-Hang Zhang. All rights reserved.
+% Preserve the text block dimensions and mirror the outer note column.
+\AtEndPreamble{%
+  \geometry{paperwidth=210mm,paperheight=250mm,inner=17.6mm,twoside}}
+
+\makeatletter
+\newdimen\BookMarginWidth \BookMarginWidth=38mm
+\newdimen\BookMarginGap \BookMarginGap=6pt
+\newdimen\BookMarginTop
+\newdimen\BookMarginBottom
+\newdimen\BookMarginCursor
+\newdimen\BookMarginNoteTop
+\newdimen\BookMarginNoteHeight
+
+\newcommand{\BookMarginNoteText}[2]{%
+  \csdef{BookMarginText@#1}{#2}%
+  \expandafter\newsavebox\csname BookMarginBox@#1\endcsname}
+\DeclareRobustCommand{\BookMarginHint}[1]{%
+  \nobreak\hspace{.12em}%
+  \textsuperscript{\hyperlink{book-margin-#1}{\textnormal{[#1]}}}%
+  \if@filesw
+    \pdfsavepos
+    \write\@auxout{\string\BookMarginPosition
+      {\number\ReadonlyShipoutCounter}{#1}{\number\pdflastypos}}%
+  \fi}
+\newcommand{\BookMarginPosition}[3]{%
+  \csgappto{BookMarginPage@#1}{\BookMeasureMarginNote{#2}{#3}}}
+% The verifier reads actual top and bottom coordinates from the final run.
+\newcommand{\BookMarginPlacement}[4]{}
+
+\newcommand{\BookMeasureMarginNote}[2]{%
+  \setbox\csname BookMarginBox@#1\endcsname=\vtop{%
+    \normalfont\fontsize{8.5}{12}\selectfont
+    \hsize=\BookMarginWidth \linewidth=\hsize
+    \raggedright\hfuzz=0pt\parindent=0pt
+    \noindent\hypertarget{book-margin-#1}{}%
+    {\color{BookLinkBlue}\bfseries [#1]}\enspace\csuse{BookMarginText@#1}\par}%
+  \BookMarginNoteTop=\dimexpr\paperheight-#2sp-\ht\csname BookMarginBox@#1\endcsname\relax
+  \ifdim\BookMarginNoteTop<\BookMarginCursor \BookMarginNoteTop=\BookMarginCursor\fi
+  \csedef{BookMarginTop@#1}{\number\BookMarginNoteTop}%
+  \BookMarginCursor=\dimexpr\BookMarginNoteTop+\ht\csname BookMarginBox@#1\endcsname
+    +\dp\csname BookMarginBox@#1\endcsname+\BookMarginGap\relax
+  \appto\BookMarginForward{\BookPlaceMarginNote{#1}}%
+  \preto\BookMarginReverse{\BookFitMarginNote{#1}}}
+
+\newcommand{\BookFitMarginNote}[1]{%
+  \BookMarginNoteTop=\csuse{BookMarginTop@#1}sp\relax
+  \BookMarginNoteHeight=\dimexpr\ht\csname BookMarginBox@#1\endcsname
+    +\dp\csname BookMarginBox@#1\endcsname\relax
+  \ifdim\dimexpr\BookMarginNoteTop+\BookMarginNoteHeight\relax>\BookMarginCursor
+    \BookMarginNoteTop=\dimexpr\BookMarginCursor-\BookMarginNoteHeight\relax
+    \ifdim\BookMarginNoteTop<\BookMarginTop
+      \PackageError{kostrikin}{Margin notes overflow on PDF page \number\ReadonlyShipoutCounter}%
+        {Shorten the affected notes or adjust the local page break.}%
+    \fi
+    \csedef{BookMarginTop@#1}{\number\BookMarginNoteTop}%
+  \fi
+  \BookMarginCursor=\dimexpr\BookMarginNoteTop-\BookMarginGap\relax}
+
+\newcommand{\BookPlaceMarginNote}[1]{%
+  \BookMarginNoteTop=\csuse{BookMarginTop@#1}sp\relax
+  \if@filesw
+    \immediate\write\@auxout{\string\BookMarginPlacement
+      {\number\ReadonlyShipoutCounter}{#1}{\number\BookMarginNoteTop}%
+      {\number\dimexpr\BookMarginNoteTop+\ht\csname BookMarginBox@#1\endcsname
+        +\dp\csname BookMarginBox@#1\endcsname\relax}}%
+  \fi
+  \put(\dimexpr1in+\hoffset+\ifodd\c@page\oddsidemargin\else\evensidemargin\fi
+    \ifodd\ReadonlyShipoutCounter+\textwidth+14mm\else-14mm-\BookMarginWidth\fi\relax,
+    \dimexpr-\BookMarginNoteTop-\ht\csname BookMarginBox@#1\endcsname\relax)%
+    {\copy\csname BookMarginBox@#1\endcsname}}
+
+\newcommand{\BookMarginShipout}{%
+  \ifcsdef{BookMarginPage@\number\ReadonlyShipoutCounter}{%
+    \begingroup
+    \BookMarginTop=\dimexpr1in+\voffset+\topmargin+\headheight+\headsep\relax
+    \BookMarginBottom=\dimexpr\BookMarginTop+\textheight\relax
+    \BookMarginCursor=\BookMarginTop
+    \def\BookMarginForward{}\def\BookMarginReverse{}%
+    \csuse{BookMarginPage@\number\ReadonlyShipoutCounter}%
+    \BookMarginCursor=\BookMarginBottom
+    \BookMarginReverse
+    \BookMarginForward
+    \endgroup}{}%
+}
+\AddToHook{shipout/foreground}{\BookMarginShipout}
+\makeatother

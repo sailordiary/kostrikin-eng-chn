@@ -1,0 +1,10 @@
+\begin{tikzpicture}[book diagram]
+  \path[book surface] (2,0) arc[start angle=0,end angle=-180,radius=2]
+    arc[start angle=180,end angle=360,x radius=2,y radius=.43]--cycle;
+  \draw (0,0) circle[radius=2];
+  \draw (2,0) arc[start angle=0,end angle=-180,x radius=2,y radius=.43];
+  \draw[book hidden] (2,0) arc[start angle=0,end angle=180,x radius=2,y radius=.43];
+  \draw[book hidden] (-1.04,-1.25)--(1.04,1.25);
+  \fill (-1.04,-1.25) circle[radius=1.15pt] node[below right] {$t'$};
+  \fill (1.04,1.25) circle[radius=1.15pt] node[right] {$t$};
+\end{tikzpicture}

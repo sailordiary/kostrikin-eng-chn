@@ -1,0 +1,1806 @@
+\chapter[\BookHeading{Affine and Euclidean Point Spaces}{Affine and Euclidean Point Spaces}]{Affine and Euclidean Point Spaces}
+\label{book:chapter:4}
+\OriginalAnchor{173}
+Living in a three-dimensional physical world (denoted by \(\mathbb{R}^3_{\text{Ф}}\)), we deal with points, lines, and planes arranged in intricate ways relative to one another, without any distinguished point to serve as an origin. In the general case, too, it would be desirable to consider geometric objects obtained by translating lines and planes that pass through the origin. In other words, setting the metric aside for now, we would like to make the vector space homogeneous by enlarging its automorphism group with translations so that all vectors (now “points” of the new “affine space”) become equivalent. This chapter introduces all the necessary definitions and proves the simplest properties of affine spaces.
+
+\section[\BookHeading{Affine Spaces}{Affine Spaces}]{Affine Spaces}
+\BookSectionLabel{book:section:4:1}
+\refstepcounter{subsection}\label{book:subsection:4:1:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Definition of an affine space.}{1. Definition of an affine space.}}
+\textbf{\thesubsection. Definition of an affine space.} As noted above, in any vector space the origin associated with the zero vector plays a special role. Every automorphism of the space fixes the zero vector. All vectors will be on an equal footing (or equivalent) only once we enlarge the general linear group by adding translations (parallel displacements) of the space. To make these ideas precise, we introduce several definitions.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:1:definition:1}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Let \(\mathbb{A}\) be a nonempty set whose elements we call \emph{points} and denote by\footnote{The symbol \(\dot{p}\) often denotes the derivative \(dp/dt\) of a differentiable function \(p=p(t)\), especially in mechanics and the theory of differential equations. We will not use it in that sense here.} \(\dot{p}\), \(\dot{q}\), \(\dot{r}\), …
+
+Let \(V\) be a vector space over a field \(\mathfrak{K}\). The set \(\mathbb{A}\) (more precisely, the pair \((\mathbb{A},V)\)) is called an \emph{affine space} associated with (or attached to) \(V\) if there is a map \((\dot{p},\mathbf{v})\mapsto\dot{p}+\mathbf{v}\) from the Cartesian product \(\mathbb{A}\times V\) to \(\mathbb{A}\) with the following properties:
+
+\BookHangingLabel{0}{i)}\(\dot{p}+\mathbf{0}=\dot{p}\), \((\dot{p}+\mathbf{u})+\mathbf{v}=\dot{p}+(\mathbf{u}+\mathbf{v})\) for every point \(\dot{p}\in\mathbb{A}\) and all vectors \(\mathbf{u},\mathbf{v}\in V\) (where \(\mathbf{0}\) is the zero vector of \(V\));
+
+\OriginalAnchor{174}
+\BookHangingLabel{0}{ii)}whatever the points \(\dot{p},\dot{q}\in\mathbb{A}\), there is a unique vector \(\mathbf{v}\in V\) such that \(\dot{p}+\mathbf{v}=\dot{q}\) (this “vector from \(\dot{p}\) to \(\dot{q}\)” is usually denoted by \(\overrightarrow{pq}\) or \(\dot{q}-\dot{p}\)).
+
+The dimension \(n=\dim_{\mathfrak{K}}V\) of the vector space \(V\) is also taken to be the dimension of the affine space associated with \(V\), namely \(\mathbb{A}\). We sometimes write \(\mathbb{A}^n\) to emphasize the dimension. In the cases of greatest interest, when \(\mathfrak{K}=\mathbb{R}\) or \(\mathfrak{K}=\mathbb{C}\), we speak of a \emph{real} or \emph{complex} affine space, respectively.
+
+Axiom ii) says that each point \(\dot{p}\in\mathbb{A}\) gives a bijection \(\mathbf{v}\to\dot{p}+\mathbf{v}\) of sets, \(V\cong\mathbb{A}\). On the other hand, there is a bijective map
+
+\begin{equation*}
+t_{\mathbf{v}}\colon \dot{p}\to\dot{p}+\mathbf{v}=t_{\mathbf{v}}(\dot{p}),\qquad \dot{p}\in\mathbb{A},
+\end{equation*}
+on the set \(\mathbb{A}\), called the \emph{translation} (or \emph{parallel displacement}) of \(\mathbb{A}\) by the vector \(\mathbf{v}\). Axioms i) and ii) imply that
+
+\begin{equation*}
+t_{\mathbf{u}}\cdot t_{\mathbf{v}}=t_{\mathbf{u}+\mathbf{v}},\qquad t_{\mathbf{v}}\cdot t_{-\mathbf{v}}=e
+\end{equation*}
+(where \(e:=t_{\mathbf{0}}\) is the identity map), so \(t_{-\mathbf{v}}\) is the inverse translation to \(t_{\mathbf{v}}\). Thus the translations form a group isomorphic to the additive group of \(V\). If we set
+
+\begin{equation*}
+\alpha t_{\mathbf{u}}+\beta t_{\mathbf{v}}:=t_{\alpha\mathbf{u}+\beta\mathbf{v}},
+\end{equation*}
+then the set of all translations becomes a vector space uniquely determined by \(\mathbb{A}\) and isomorphic to \(V\). We denote it by \(\mathbb{A}^{\#}\).
+
+\BookStatementStart\BookStatementLabel{book:statement:4:1:remark:unnumbered:p174}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} Notice that the same sign \(+\) is used in the expressions \(\mathbf{u}+\mathbf{v}\) and \(\dot{p}+\mathbf{v}\), where it has quite different meanings. This causes no confusion. Now suppose \(\dot{p}\), \(\dot{q}\), \(\dot{r}\), \(\dot{s}\) are points of \(\mathbb{A}\) such that \(\dot{p}+\mathbf{v}=\dot{q}\) and \(\dot{r}+\mathbf{v}=\dot{s}\). Then \(\overrightarrow{pq}\) and \(\overrightarrow{rs}\) are simply different representatives of the class denoted by the vector \(\mathbf{v}\). The notation \(\dot{p}+\overrightarrow{pq}=\dot{q}\) serves only as a convenient mnemonic. The definition directly gives simple rules for operating with vectors \(\overrightarrow{pq}\):
+
+\begin{equation*}
+\overrightarrow{pq}+\overrightarrow{qr}=\overrightarrow{pr},\qquad
+\overrightarrow{pq}=-\overrightarrow{qp},\qquad
+\overrightarrow{pp}=\mathbf{0}
+\end{equation*}
+(where \(p\), \(q\), \(r\) are arbitrary points of \(\mathbb{A}\)). Equally well, we can write
+
+\begin{equation*}
+(\dot{q}-\dot{p})+(\dot{r}-\dot{q})=\dot{r}-\dot{p},\qquad
+(\dot{q}-\dot{p})=-(\dot{p}-\dot{q}),\qquad
+\dot{p}-\dot{p}=\mathbf{0}.
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:1:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} If \(V\) is an arbitrary vector space over a field \(\mathfrak{K}\) and \(\mathbb{A}=\mathbf{v}_0+U\) is a coset of the vector subspace \(U\subset V\) (where \(\mathbf{v}_0\) is a fixed vector in \(V\)), then \(\mathbb{A}\) is an affine space over \(\mathfrak{K}\) with translation space \(\mathbb{A}^{\#}=U\). Each vector \(\mathbf{u}'\in U\) gives a bijection \(\mathbf{v}_0+\mathbf{u}\to\mathbf{v}_0+\mathbf{u}+\mathbf{u}'\). The action defined by these translations satisfies axioms i) and ii) because the vectors of \(V\) form a group under addition. We say
+\OriginalAnchor{175}
+that \(\mathbb{A}\) is an \emph{affine linear manifold} (or simply a \emph{linear manifold}) in \(V\), and that the subspace \(U\) is the \emph{direction} of the linear manifold \(\mathbb{A}\).
+
+In particular, when \(U=V\) and \(\mathbb{A}\) coincides with \(V\) as a set, we write \(V_a:=\mathbb{A}\), interpreting a point \(\dot{p}\in V_a\) as simply a vector \(\mathbf{u}\in V\). Thus for any vector \(\mathbf{v}\in V\) we have \(\dot{p}+\mathbf{v}=\mathbf{u}+\mathbf{v}\in V_a\), and the map \(V_a\times V\to V_a\) has properties i) and ii). In this case \((V_a)^{\#}\cong V\). In effect, two distinct algebraic structures are defined on the same set \(V\).
+
+\refstepcounter{subsection}\label{book:subsection:4:1:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Isomorphism.}{2. Isomorphism.}}
+\textbf{\thesubsection. Isomorphism.} It is natural to call affine spaces \(\mathbb{A},\mathbb{A}'\) associated with the same vector space \(V\) \emph{isomorphic} if there is a bijective map \(f\colon\mathbb{A}\to\mathbb{A}'\) such that \(f(\dot{p}+\mathbf{v})=f(\dot{p})+\mathbf{v}\) for all \(\mathbf{v}\in V\) and \(\dot{p}\in\mathbb{A}\) (for simplicity, we use the same notation for the result of applying the translation \(t_{\mathbf{v}}\) in \(\mathbb{A}\) and in \(\mathbb{A}'\)).
+
+We give a more general definition.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:1:definition:2}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Let \(\mathbb{A},\mathbb{A}'\) be affine spaces associated with vector spaces \(V,V'\) over the same field \(\mathfrak{K}\). A map \(f\colon\mathbb{A}\to\mathbb{A}'\) is called \emph{affine} (or \emph{affine-linear}) if for all \(\dot{p}\in\mathbb{A}\) and \(\mathbf{v}\in V\) we have
+
+\begin{equation}\label{book:equation:4:1:1:1}
+f(\dot{p}+\mathbf{v})=f(\dot{p})+Df\cdot\mathbf{v},
+\end{equation}
+where \(Df\colon V\to V'\) is a linear map between the vector spaces. The map \(Df\) is sometimes called the \emph{linear part} (or \emph{differential}) of \(f\). If the affine-linear map \(f\) is bijective, its linear part \(Df\) is also bijective. In this case we speak of an \emph{isomorphism} between \(\mathbb{A}\) and \(\mathbb{A}'\). If \(\mathbb{A}'=\mathbb{A}\), we speak of an (\emph{affine}) \emph{automorphism} of \(\mathbb{A}\) realized by the \emph{nonsingular affine transformation} \(f\).
+
+Note that with our earlier notation \(\dot{p}+\mathbf{v}=\dot{q}\), equation \eqref{book:equation:4:1:1:1} can be rewritten as
+
+\begin{equation*}\label{book:equation:4:1:1-prime:1}
+Df\cdot\overrightarrow{pq}=\overrightarrow{f(p)f(q)}.\tag{1'}
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:1:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Affine spaces \((\mathbb{A},V)\) and \((\mathbb{A}',V')\) of the same dimension are isomorphic.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Since \(\dim V=\dim\mathbb{A}=\dim\mathbb{A}'=\dim V'\), there is a bijective linear map \(\mathcal{F}\colon V\to V'\) (Theorem \ref{book:statement:1:2:theorem:5} in § \ref{book:section:1:2} of Chapter \ref{book:chapter:1}). Fix points \(\dot{o}\in\mathbb{A}\) and \(\dot{o}'\in\mathbb{A}'\). We construct the map \(f\colon\mathbb{A}\to\mathbb{A}'\) by setting \(f(\dot{o})=\dot{o}'\) and \(Df=\mathcal{F}\). Any point \(\dot{p}\in\mathbb{A}\) can be written in the form \(\dot{p}=\dot{o}+\mathbf{v}\). By our definition,
+
+\begin{equation}\label{book:equation:4:1:2:1}
+f(\dot{p})=\dot{o}'+\mathcal{F}(\mathbf{v}).
+\end{equation}
+As \(\dot{p}\) ranges over all points of \(\mathbb{A}\), \(\mathbf{v}\) ranges over all vectors in \(V\) (by the definition of an affine space). Then \(\dot{o}'+\mathcal{F}(\mathbf{v})\), by bijectivity of \(\mathcal{F}\), ranges over all points of \(\mathbb{A}'\). For the same reasons, distinct points of \(\mathbb{A}\) correspond to distinct points of \(\mathbb{A}'\). Thus \(f\) is
+\OriginalAnchor{176}
+a bijection. It remains to check that it is affine-linear. Indeed, using \eqref{book:equation:4:1:2:1}, we get
+
+\begin{equation*}
+\begin{aligned}
+&f(\dot{p}+\mathbf{u})=f\big((\dot{o}+\mathbf{v})+\mathbf{u}\big)=f\big(\dot{o}+(\mathbf{v}+\mathbf{u})\big)=\\
+&\qquad=\dot{o}'+\mathcal{F}(\mathbf{v}+\mathbf{u})=\dot{o}'+\big(\mathcal{F}(\mathbf{v})+\mathcal{F}(\mathbf{u})\big)=\\
+&\qquad\qquad=\big(\dot{o}'+\mathcal{F}(\mathbf{v})\big)+\mathcal{F}(\mathbf{u})=f(\dot{p})+Df\cdot\mathbf{u}.\qquad\square
+\end{aligned}
+\end{equation*}
+\refstepcounter{subsection}\label{book:subsection:4:1:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Coordinates.}{3. Coordinates.}}
+\textbf{\thesubsection. Coordinates.} We make the following natural definition.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:1:definition:3}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A \emph{coordinate system} (or \emph{frame}) in an \(n\)-dimensional affine space \((\mathbb{A},V)\) is a collection \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) consisting of a point \(\dot{o}\in\mathbb{A}\) and a basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) of \(V\). The coordinates \(x_1,\ldots,\allowbreak x_n\) of a point \(\dot{p}\) in the system \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) are the coordinates of the vector \(\overrightarrow{op}\) in the basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\), so \(\overrightarrow{op}=x_1\mathbf{e}_1+\ldots+x_n\mathbf{e}_n\).
+
+The identity \(\overrightarrow{pq}=\overrightarrow{oq}-\overrightarrow{op}\) shows that if \(x_1,\ldots,\allowbreak x_n\) are the coordinates of \(\dot{p}\) and \(y_1,\ldots,\allowbreak y_n\) are those of \(\dot{q}\), then the vector \(\overrightarrow{pq}\) has coordinates in the basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) given by \(y_1-x_1,\ldots,\allowbreak y_n-x_n\). Conversely, if \(\dot{q}=\dot{p}+\mathbf{a}\), then the coordinates \(y_1,\ldots,\allowbreak y_n\) of \(\dot{q}\) are obtained by adding the coordinates \(a_1,\ldots,\allowbreak a_n\) of the vector \(\mathbf{a}\) to the coordinates \(x_1,\ldots,\allowbreak x_n\) of \(\dot{p}\), giving \(y_i=a_i+x_i\) for \(i=1,\ldots,\allowbreak n\).
+
+\BookStatementStart\BookStatementLabel{book:statement:4:1:remark:unnumbered:p176}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} A coordinate system can also be specified by \(n+1\) points \(\{\dot{p}_0;\dot{p}_1,\ldots,\allowbreak \dot{p}_n\}\) such that the vectors \(\overrightarrow{p_0p_1},\ldots,\allowbreak \overrightarrow{p_0p_n}\) form a basis of the space \(V\).
+
+The following theorem sums up how the basic operations are expressed in coordinates.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:1:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \(\{\dot{p}_0;\dot{p}_1,\ldots,\allowbreak \dot{p}_n\}\) be a coordinate system in the space \((\mathbb{A},V)\), and set \(\mathbf{e}_i:=\overrightarrow{p_0p_i}\) for \(i=1,\ldots,\allowbreak n\). If the points \(\dot{p},\dot{q}\) have coordinates \(x_1,\ldots,\allowbreak x_n\) and \(y_1,\ldots,\allowbreak y_n\), respectively, in this system, then the vector \(\overrightarrow{pq}\) has coordinates \(y_1-x_1,\ldots,\allowbreak y_n-x_n\) in the basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\). For any vector \(\mathbf{a}=a_1\mathbf{e}_1+\ldots+a_n\mathbf{e}_n\), the point \(\dot{p}+\mathbf{a}\) has coordinates \(x_1+a_1,\ldots,\allowbreak x_n+a_n\).}
+
+Suppose we want to change from the coordinate system \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) to the system \(\{\dot{o}';\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_n'\}\). To do so, we must specify the coordinates \(b_1,\ldots,\allowbreak b_n\)
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{05}
+\end{minipage}\end{figure}
+
+\OriginalAnchor{177}
+of the point \(\dot{o}'\) in the old system (that is, the coordinates of the vector \(\overrightarrow{oo'}\)) and the change-of-basis matrix \(A=(a_{ij})\) from the basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) to the basis \((\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_n')\) in the space \(V\) (Fig. \ref{book:figure:05}). Let \(x_1,\ldots,\allowbreak x_n\) and \(x_1',\ldots,\allowbreak x_n'\) be the old and new coordinates of the point \(\dot{p}\in\mathbb{A}\), respectively. From the identity
+
+\begin{equation*}
+\begin{aligned}
+\overrightarrow{op}=\overrightarrow{oo'}-\overrightarrow{po'}
+&=\sum_i b_i\mathbf{e}_i+\sum_j x_j'\mathbf{e}_j'=\sum_i b_i\mathbf{e}_i+\sum_j x_j'\sum_i a_{ij}\mathbf{e}_i=\\
+&\qquad\qquad=\sum_i\left(\sum_j a_{ij}x_j'\right)\mathbf{e}_i+\sum_i b_i\mathbf{e}_i
+\end{aligned}
+\end{equation*}
+it follows that
+
+\begin{equation}\label{book:equation:4:1:3:1}
+x_i=\sum_{j=1}^{n}a_{ij}x_j'+b_i,\qquad i=1,\ldots,n.
+\end{equation}
+In short,
+
+\begin{equation*}
+X=AX'+B,
+\end{equation*}
+where
+
+\begin{equation*}
+X=\begin{pmatrix}x_1\\ \vdots\\ x_n\end{pmatrix},\qquad
+X'=\begin{pmatrix}x_1'\\ \vdots\\ x_n'\end{pmatrix},\qquad
+B=\begin{pmatrix}b_1\\ \vdots\\ b_n\end{pmatrix}.
+\end{equation*}
+Since \(\det A\ne0\), we have
+
+\begin{equation*}
+X'=A^{-1}X+B',\qquad B'=\begin{pmatrix}b_1'\\ \vdots\\ b_n'\end{pmatrix}=-A^{-1}B.
+\end{equation*}
+\refstepcounter{subsection}\label{book:subsection:4:1:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Affine subspaces.}{4. Affine subspaces.}}
+\textbf{\thesubsection. Affine subspaces.} We will need the following definition.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:1:definition:4}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Let \(\dot{p}\) be a fixed point of an \(n\)-dimensional affine space \((\mathbb{A},V)\) and let \(U\) be a vector subspace of \(V\). Then the set
+
+\begin{equation*}
+\Pi=\dot{p}+U=\{\dot{p}+\mathbf{u}\mid\mathbf{u}\in U\}
+\end{equation*}
+is called a \emph{plane} (or an \emph{affine subspace}) in \(\mathbb{A}\) of dimension \(m=\dim U\). We say that \(\Pi\) passes through the point \(\dot{p}\) in the direction of the vector subspace \(U\). If \(m=0\), the plane \(\Pi\) is naturally called a \emph{point}. If \(m=1\), it is called a \emph{line}, and if \(m=n-1\), a \emph{hyperplane}, in keeping with the terminology for vector spaces. We also call \(U\) the \emph{direction subspace of the plane} \(\Pi\).
+
+Notice that if \(\dot{q}=\dot{p}+\mathbf{u}\), \(\dot{r}=\dot{p}+\mathbf{v}\), and \(\mathbf{u},\mathbf{v}\in U\), then
+
+\begin{equation*}
+\dot{q}+(\mathbf{v}-\mathbf{u})=\dot{p}+\mathbf{u}+(\mathbf{v}-\mathbf{u})=\dot{p}+\mathbf{v}=\dot{r}.
+\end{equation*}
+It follows that \(\overrightarrow{qr}=\mathbf{v}-\mathbf{u}\), and since \(\mathbf{v}-\mathbf{u}\in U\), we have \(\overrightarrow{qr}\in U\). Hence
+
+\begin{equation}\label{book:equation:4:1:4:1}
+\dot{q},\dot{r}\in\Pi\implies\overrightarrow{qr}\in U.
+\end{equation}
+\OriginalAnchor{178}
+Furthermore,
+
+\begin{equation}\label{book:equation:4:1:5:1}
+\dot{s},\dot{q},\dot{r}\in\Pi\implies\dot{s}+\overrightarrow{qr}\in\Pi,
+\end{equation}
+since \(\dot{s}=\dot{p}+\mathbf{w}\), \(\mathbf{w}\in U\), and \(\overrightarrow{qr}\in U\), so that \(\dot{s}+\overrightarrow{qr}=\dot{p}+(\mathbf{w}+\overrightarrow{qr})\), where \(\mathbf{w}+\overrightarrow{qr}\in U\).
+
+Conversely, a subset \(\Pi\subset\mathbb{A}\) with properties \eqref{book:equation:4:1:4:1} and \eqref{book:equation:4:1:5:1} is evidently a plane in the sense of our definition.\footnote{Translator’s note. Condition \eqref{book:equation:4:1:5:1} by itself makes the differences from a fixed point an additive subgroup. Scalar closure is needed to obtain a vector subspace; for example \(\mathbb Z\subset\mathbb R\) satisfies \eqref{book:equation:4:1:5:1} but is not an affine subspace over \(\mathbb R\).}
+
+Thus the direction subspace \(U\subset V\) is uniquely determined by the plane \(\Pi\) as the set of all vectors \(\overrightarrow{qr}\) with \(\dot{q},\dot{r}\in\Pi\). The point \(\dot{p}\) that occurs in the definition of \(\Pi\) can be replaced by any other point \(\dot{q}\in\Pi\). Indeed, \(\dot{q}=\dot{p}+\mathbf{u}\) with \(\mathbf{u}\in U\), so
+
+\begin{equation*}
+\dot{q}+U=(\dot{p}+\mathbf{u})+U=\dot{p}+(\mathbf{u}+U)=\dot{p}+U.
+\end{equation*}
+These properties of \(\Pi\) give the following theorem directly.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:1:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Every plane \(\Pi=\dot{p}+U\) in an affine space is itself an affine space associated with the vector space \(U\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Indeed, the affine space axioms i) and ii), with \(V\) replaced by \(U\), hold in \(\mathbb{A}\) and therefore hold in \(\Pi\) as well. Moreover, as we know, for any two points \(\dot{q},\dot{r}\in\Pi\) the vector \(\mathbf{w}=\overrightarrow{qr}\) belongs to \(U\) and \(\dot{r}=\dot{q}+\mathbf{w}\). The vector \(\mathbf{w}\) is uniquely determined in \(V\) and hence in \(U\). \BookProofEnd{}
+
+Let us derive a few more facts about the subspaces of an affine space \((\mathbb{A},V)\). From now on, we assume that the base field \(\mathfrak{K}\), which has played little part so far, has characteristic \(\ne2\). By the general definition, a plane \(\Pi\) of dimension \(r>0\) contains at least two distinct points \(\dot{p},\dot{q}\). When \(r=1\) (so \(\Pi\) is a line), we have
+
+\begin{equation}\label{book:equation:4:1:6:1}
+\Pi=\{\dot{p}+\lambda\overrightarrow{pq}\mid\lambda\in\mathfrak{K}\}.
+\end{equation}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:1:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{A subset \(\Pi\subset\mathbb{A}\) is a subspace (a plane) if and only if it contains the entire line through any two of its distinct points} (\(\operatorname{char}\mathfrak{K}\ne2\)).\footnote{Translator’s note. The converse also requires \(\Pi\ne\varnothing\); otherwise the line condition is vacuous. With an origin in \(\Pi\), lines through it give scalar closure. The midpoint of two distinct points and dilation by \(2\) give closure under addition; equal points are handled by scalar closure.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} First suppose that \(\Pi\) is a plane. Then \(\Pi=\dot{p}+U\), with \(\dot{p}\in\mathbb{A}\) and \(U\subset V\). If \(\dot{q}_1,\dot{q}_2\in\Pi\), then by \eqref{book:equation:4:1:6:1} the points of the line through \(\dot{q}_1,\dot{q}_2\) have the form
+
+\begin{equation*}
+\dot{q}_1+\lambda\overrightarrow{q_1q_2}=\dot{p}+\overrightarrow{pq_1}+\lambda\overrightarrow{q_1q_2}.
+\end{equation*}
+If \(\dot{q}_1=\dot{p}+\mathbf{u}_1\) and \(\dot{q}_2=\dot{p}+\mathbf{u}_2\), then \(\mathbf{u}_1,\mathbf{u}_2\in U\), \(\overrightarrow{q_1q_2}=\mathbf{u}_2-\mathbf{u}_1\), and \(\overrightarrow{pq_1}=\mathbf{u}_1\), so
+
+\begin{equation*}
+\dot{q}_1+\lambda\overrightarrow{q_1q_2}=\dot{p}+\mathbf{u}_1+\lambda(\mathbf{u}_2-\mathbf{u}_1)\in\dot{p}+U=\Pi.
+\end{equation*}
+Conversely, let \(\dot{p}\in\Pi\) and set \(U=\{\overrightarrow{pq}\mid\dot{q}\in\Pi\}\). We must show that \(U\) is a vector subspace of \(V\). By hypothesis, if \(\dot{q}_1,\dot{q}_2\in\Pi\), \(\overrightarrow{pq_1}=\mathbf{u}_1\), and \(\overrightarrow{pq_2}=\mathbf{u}_2\), then the point \(\dot{p}+\mathbf{u}_1+\lambda(\mathbf{u}_2-\mathbf{u}_1)\) on the line
+\OriginalAnchor{179}
+\(\{\dot{q}_1+\mu\overrightarrow{q_1q_2}\mid\mu\in\mathfrak{K}\}\) in \(\mathbb{A}\) belongs to \(\Pi\) for every \(\lambda\in\mathfrak{K}\). In other words,
+
+\begin{equation*}
+\mathbf{u}_1,\mathbf{u}_2\in U\implies\mathbf{u}_1+\lambda(\mathbf{u}_2-\mathbf{u}_1)\in U.
+\end{equation*}
+Also, \(\mathbf{0}\in U\) because \(\dot{p}\in\Pi\). Setting \(\mathbf{u}_1=\mathbf{0}\) gives \(\mathbf{u}_2\in U\implies\lambda\mathbf{u}_2\in U\). Setting \(\lambda=1/2\) shows that \(\mathbf{u}_1,\mathbf{u}_2\in U\) implies \(\frac{1}{2}\mathbf{u}_1+\frac{1}{2}\mathbf{u}_2\in U\), and hence \(\mathbf{u}_1+\mathbf{u}_2=2\big(\frac{1}{2}\mathbf{u}_1+\frac{1}{2}\mathbf{u}_2\big)\in U\). Thus \(U\) is a vector subspace of \(V\). \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:4:1:corollary:unnumbered}{Corollary}\textbf{\BookStatementHead{result}{Corollary}.} \emph{If \(\Pi'\) and \(\Pi''\) are planes in the affine space \(\mathbb{A}\), their intersection \(\Pi=\Pi'\cap\Pi''\) is either empty or a plane. If the intersection is nonempty and \(U',U''\) and \(U\) are the vector subspaces of \(V\) corresponding to the planes \(\Pi',\Pi''\) and \(\Pi\), then \(U=U'\cap U''\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} If \(\Pi\) contains just one point, the claim holds (\(U\) is the zero subspace). Suppose \(\Pi\) contains at least two distinct points \(\dot{q}_1,\dot{q}_2\). By Theorem \ref{book:statement:4:1:theorem:4}, the line through \(\dot{q}_1,\dot{q}_2\) lies entirely in both \(\Pi'\) and \(\Pi''\). It therefore lies entirely in \(\Pi=\Pi'\cap\Pi''\). Applying Theorem \ref{book:statement:4:1:theorem:4} again, we conclude that \(\Pi\) is a plane. This can also be seen directly. If \(\dot{p}\in\Pi'\cap\Pi''\), then \(\Pi'=\dot{p}+U'\) and \(\Pi''=\dot{p}+U''\). In that case \(\dot{q}\in\Pi'\cap\Pi''\to\dot{q}=\dot{p}+\mathbf{u}'=\dot{p}+\mathbf{u}''\), where \(\mathbf{u}'=\mathbf{u}''\in U'\cap U''\). Thus \(\Pi\) consists of points of the form \(\dot{p}+\mathbf{u}\) with \(\mathbf{u}\in U'\cap U''\) and is therefore a plane associated with \(U=U'\cap U''\). \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:1:definition:5}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Any two planes with the same direction subspace \(U\) are called \emph{parallel}.
+
+Two parallel planes \(\dot{p}+U\) and \(\dot{q}+U\) clearly coincide exactly when \(\overrightarrow{pq}\in U\). In either case,
+
+\begin{equation*}
+\dot{q}+U=t_{\overrightarrow{pq}}(\dot{p}+U),
+\end{equation*}
+so parallel planes are translates of one another. We now make the remark preceding Theorem \ref{book:statement:4:1:theorem:2} more precise.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:1:definition:6}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The points \(\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_m\) of the affine space \(\mathbb{A}\) are said to be in \emph{general position} (or to be \emph{affinely independent}) if they lie in no affine subspace of dimension less than \(m\).\footnote{Translator’s note. The original wording excludes only planes of dimension exactly \(m-1\). If \(m-1>\dim\mathbb A\), there are no such planes, so that wording would declare even four points on a line affinely independent. Equivalently, one may require the affine hull of the \(m+1\) points to have dimension \(m\).}
+
+For the points \(\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_m\) to be in general position, which is possible only if \(m\leqslant n=\dim\mathbb{A}\), is equivalent to the linear independence of the vectors \(\overrightarrow{p_0p_1},\overrightarrow{p_0p_2},\ldots,\allowbreak \overrightarrow{p_0p_m}\) or of the family of vectors
+
+\begin{equation*}
+\overrightarrow{p_ip_0},\ldots,\overrightarrow{p_ip_{i-1}},\overrightarrow{p_ip_{i+1}},\ldots,\overrightarrow{p_ip_m}
+\end{equation*}
+for any other index \(i\), since \(\overrightarrow{p_ip_j}=\overrightarrow{p_0p_j}-\overrightarrow{p_0p_i}\). Taking \(U\) to be the linear span \(\langle\overrightarrow{p_0p_1},\ldots,\allowbreak \overrightarrow{p_0p_m}\rangle\), we conclude that through the points \(\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_m\) in general position there passes exactly one \(m\)-dimensional plane \(\dot{p}_0+U\).
+
+\OriginalAnchor{180}
+Consider an arbitrary set \(\mathcal{M}\) of points in \(\mathbb{A}\). The linear span \(U\) of the vectors \(\overrightarrow{p_0p}\) with a fixed initial point \(\dot{p}_0\in\mathcal{M}\) and terminal points \(\dot{p}\) also in \(\mathcal{M}\) has dimension equal to the rank of the set \(\langle\overrightarrow{p_0p}\mid\dot{p}\in\mathcal{M}\rangle\) and is independent of the choice of \(\dot{p}_0\). The plane \(\Pi:=A(\mathcal{M}):=\dot{p}_0+U\) can be regarded as the intersection of all planes containing \(\mathcal{M}\).\footnote{Translator’s note. Assume \(\mathcal M\) is nonempty and choose \(p\in\mathcal M\). Then \(p+\operatorname{span}\{q-p:q\in\mathcal M\}\) contains \(\mathcal M\) and lies in every affine subspace containing it. If one includes the empty affine set by convention, the hull of the empty set is empty.}
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:1:definition:7}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The plane \(\Pi=A(\mathcal{M})\) is called the \emph{affine hull} of the set \(\mathcal{M}\).
+
+In particular, when \(\mathcal{M}=\Pi'\cup\Pi''\) we can speak of the affine hull \(A(\Pi',\Pi'')\) of any two planes \(\Pi',\Pi''\subset\mathbb{A}\). In this case, the affine hull \(A(\mathcal{M})\) is uniquely determined by the set \(\mathcal{M}\), since \(A(\mathcal{M})\) is the smallest plane containing \(\Pi'\) and \(\Pi''\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:1:example:2}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The set \(\Pi'=\{\dot{p}\}\) is a zero-dimensional plane containing a single point \(\dot{p}\) of the two-dimensional plane \((\mathbb{A},\mathbb{R}^2)\), and \(\Pi''=\{\dot{q}+\lambda\overrightarrow{qr}\mid\lambda\in\mathbb{R}\}\) is a line in \((\mathbb{A},\mathbb{R}^2)\). If \(\dot{p}\in\Pi''\), then of course \(A(\Pi',\Pi'')=\Pi''\). If \(\dot{p}\notin\Pi''\), then \(A(\Pi',\Pi'')=(\mathbb{A},\mathbb{R}^2)\).
+
+\refstepcounter{subsection}\label{book:subsection:4:1:5}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Barycentric coordinates.}{5. Barycentric coordinates.}}
+\textbf{\thesubsection. Barycentric coordinates.} The remark in Subsection \ref{book:subsection:4:1:3} suggests replacing the vectors \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\) in Definition \ref{book:statement:4:1:definition:3} with points \(\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_n\) in general position. The coordinates of an arbitrary point \(\dot{p}\in\mathbb{A}\) are determined by writing \(\dot{p}=\dot{p}_0+\sum_{i=1}^{n}x_i(\dot{p}_i-\dot{p}_0)\). Formally, this expression can be rewritten as
+
+\begin{equation*}
+\dot{p}=\left(1-\sum_{i=1}^{n}x_i\right)\dot{p}_0+\sum_{i=1}^{n}x_i\dot{p}_i,
+\end{equation*}
+where the individual terms clearly have no meaning on their own. More precisely, for arbitrary points \(\dot{q},\dot{r}\in\mathbb{A}\) and a scalar \(\lambda\in\mathfrak{K}\), the sum \(\dot{q}+\dot{r}\) and the expression \(\lambda\dot{q}\) generally have no geometric meaning, except when \(\mathbb{A}=V\). Even so, the following definition makes sense.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:1:definition:8}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Let \(\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_m\) be arbitrary points of the affine space \(\mathbb{A}\). To any scalars \(\alpha_0,\alpha_1,\ldots,\allowbreak \alpha_m\in\mathfrak{K}\) satisfying \(\sum_{i=0}^{m}\alpha_i=1\), we assign the formal sum \(\sum_{i=0}^{m}\alpha_i\dot{p}_i\) by setting
+
+\begin{equation*}
+\sum_{i=0}^{m}\alpha_i\dot{p}_i=\dot{p}+\sum_{i=0}^{m}\alpha_i(\dot{p}_i-\dot{p}),
+\end{equation*}
+where \(\dot{p}\) is any point of \(\mathbb{A}\). We say that \(\sum\alpha_i\dot{p}_i\) is a \emph{barycentric combination} of the points \(\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_m\) with coefficients \(\alpha_0,\alpha_1,\ldots,\allowbreak \alpha_m\).
+
+The following proposition shows that the definition is well-defined.
+
+\BookStatementStart\BookNumberedStatement{proposition}{book:statement:4:1:proposition:1}\textbf{\BookStatementHead{result}{Proposition \BookStatementValue}.} \emph{The expression}
+
+\begin{equation*}
+\sum_{i=0}^{m}\alpha_i\dot{p}_i:=\dot{p}+\sum_{i=0}^{m}\alpha_i(\dot{p}_i-\dot{p}),\qquad \sum_{i=0}^{m}\alpha_i=1,
+\end{equation*}
+\emph{is independent of the choice of the point \(\dot{p}\).}
+
+\OriginalAnchor{181}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Indeed, replacing \(\dot{p}\) with the point \(\dot{q}=\dot{p}+\mathbf{v}\), \(\mathbf{v}\in V\), we obtain
+
+\begin{equation*}
+\begin{aligned}
+&\dot{p}+\mathbf{v}+\sum_{i=0}^{m}\alpha_i(\dot{p}_i-\dot{p}-\mathbf{v})=\\
+&\qquad=\dot{p}+\mathbf{v}+\sum_{i=0}^{m}\alpha_i(\dot{p}_i-\dot{p})-\Bigl(\sum_{i=0}^{m}\alpha_i\Bigr)\mathbf{v}\\
+&\qquad=\dot{p}+\sum_{i=0}^{m}\alpha_i(\dot{p}_i-\dot{p}),
+\end{aligned}
+\end{equation*}
+because \((1-\sum_{i=0}^{m}\alpha_i)\mathbf{v}=0\). \BookProofEnd{}
+
+For example, the “half-sum of two points” \(\frac{1}{2}\dot{q}+\frac{1}{2}\dot{r}=\dot{q}+\frac{1}{2}(\dot{r}-\dot{q})\) is well defined. The expression \(\frac{1}{3}\dot{q}+\frac{1}{3}\dot{r}\), however, has no such interpretation as a “one-third sum.”
+
+\BookStatementStart\BookPrimedStatement{definition}{book:statement:4:1:definition:8-prime}{0}{′}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} If every point \(\dot{p}\in\mathbb{A}\) can be written uniquely as a barycentric combination
+
+\begin{equation*}
+\dot{p}=\sum_{i=0}^{n}x_i\dot{p}_i,\qquad x_i\in\mathfrak{K},\qquad \sum_{i=0}^{n}x_i=1,
+\end{equation*}
+then the system of points \(\{\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_n\}\) is called a \emph{barycentric coordinate system} in \(\mathbb{A}\), and the numbers \(x_0,\ldots,\allowbreak x_n\) are called the \emph{barycentric coordinates} of the point \(\dot{p}\).
+
+Rewriting the expression for \(\dot{p}\) as \(\dot{p}=\dot{p}_0+\sum_{i=1}^{n}x_i(\dot{p}_i-\dot{p}_0)\), we see that the barycentric combination is unique exactly when \(\{\dot{p}_0;\dot{p}_1-\dot{p}_0,\ldots,\allowbreak \dot{p}_n-\dot{p}_0\}\) is an affine coordinate system in \(\mathbb{A}\). In other words, the points \(\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_n\) are in general position, and the family of vectors \((\dot{p}_1-\dot{p}_0,\ldots,\allowbreak \dot{p}_n-\dot{p}_0)\) is a basis of \(V\). The coordinates \(x_1,\ldots,\allowbreak x_n\) of the vector \(\mathbf{x}\) uniquely determine the barycentric coordinates of the point \(\dot{p}_0+\mathbf{x}\) as \(1-\sum_{i=1}^{n}x_i=x_0,x_1,\ldots,\allowbreak x_n\).
+
+Alternatively, fix \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) as a frame of the \(n\)-dimensional affine space \(\mathbb{A}\). Let \(\Pi_m\) be the unique \(m\)-dimensional plane through the points \(\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_m\) in general position. Their coordinates are \(x_1^i,\ldots,\allowbreak x_n^i\), \(0\leqslant i\leqslant m\). The coordinates \(x_1,\ldots,\allowbreak x_n\) of any point \(\dot{p}\in\Pi_m\) are then given uniquely by
+
+\begin{equation}\label{book:equation:4:1:7:1}
+x_j=x_j^0+\lambda_1(x_j^1-x_j^0)+\ldots+\lambda_m(x_j^m-x_j^0),\qquad j=1,2,\ldots,n.
+\end{equation}
+These equations give a \emph{parametric description} of the plane \(\Pi_m\). The formulas become more symmetric if we introduce a parameter \(\lambda_0\) related to \(\lambda_1,\ldots,\allowbreak \lambda_m\) by \(\lambda_0+\lambda_1+\ldots+\lambda_m=1\) and rewrite \eqref{book:equation:4:1:7:1} as
+
+\begin{equation*}\label{book:equation:4:1:7-prime:1}
+x_j=\lambda_0 x_j^0+\lambda_1 x_j^1+\ldots+\lambda_m x_j^m,\qquad j=1,2,\ldots,n.\tag{7'}
+\end{equation*}
+Barycentric combinations are compatible with affine maps, as the following proposition shows.
+
+\OriginalAnchor{182}
+\BookStatementStart\BookNumberedStatement{proposition}{book:statement:4:1:proposition:2}\textbf{\BookStatementHead{result}{Proposition \BookStatementValue}.} i) \emph{Let \(f\colon\mathbb{A}\to\mathbb{A}'\) be an affine map and let \(\dot{p}_0,\ldots,\allowbreak \dot{p}_m\in\mathbb{A}\). Then}
+
+\begin{equation*}
+f\Bigl(\sum_{i=0}^{m}x_i\dot{p}_i\Bigr)=\sum_{i=0}^{m}x_i f(\dot{p}_i),\qquad \sum_{i=0}^{m}x_i=1.
+\end{equation*}
+\BookHangingLabel{0}{ii)}\emph{Suppose the points \(\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_n\) define a barycentric coordinate system in \(\mathbb{A}\). Then for any points \(\dot{q}_0,\dot{q}_1,\ldots,\allowbreak \dot{q}_n\in\mathbb{A}'\) there is a unique affine map \(f\) such that}
+\begin{equation*}
+f(\dot{p}_i)=\dot{q}_i,\qquad i=0,1,\ldots,n.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Choose a point \(\dot{p}\in\mathbb{A}\). By Proposition \ref{book:statement:4:1:proposition:1} we have
+
+\begin{equation*}
+\begin{aligned}
+&f\Bigl(\sum_{i=0}^{m}x_i\dot{p}_i\Bigr)=f\Bigl(\dot{p}+\sum_{i=0}^{m}x_i(\dot{p}_i-\dot{p})\Bigr)=\\
+&\qquad=f(\dot{p})+Df\Bigl(\sum_{i=0}^{m}x_i(\dot{p}_i-\dot{p})\Bigr)=f(\dot{p})+\sum_{i=0}^{m}x_i Df(\dot{p}_i-\dot{p})=\\
+&\qquad\qquad=f(\dot{p})+\sum_{i=0}^{m}x_i\bigl(f(\dot{p}_i)-f(\dot{p})\bigr)=\sum_{i=0}^{m}x_i f(\dot{p}_i),
+\end{aligned}
+\end{equation*}
+which proves i).
+
+Since every point of \(\mathbb{A}\) is represented by a unique barycentric combination, we can define a map \(f\colon\mathbb{A}\to\mathbb{A}'\) of the underlying sets by
+
+\begin{equation*}
+f\Bigl(\sum x_i\dot{p}_i\Bigr)=\sum x_i\dot{q}_i.
+\end{equation*}
+By i), the map must be defined this way. It remains to check that \(f\) is affine. Indeed,
+
+\begin{equation*}
+\begin{aligned}
+&f\Bigl(\sum_{i=0}^{n}x_i\dot{p}_i\Bigr)-f\Bigl(\sum_{i=0}^{n}y_i\dot{p}_i\Bigr)=\sum_{i=0}^{n}x_i\dot{q}_i-\sum_{i=0}^{n}y_i\dot{q}_i=\\
+&\qquad=\dot{q}_0+\sum_{i=1}^{n}x_i(\dot{q}_i-\dot{q}_0)-\Bigl(\dot{q}_0+\sum_{i=1}^{n}y_i(\dot{q}_i-\dot{q}_0)\Bigr)=\\
+&\qquad=\sum_{i=1}^{n}(x_i-y_i)(\dot{q}_i-\dot{q}_0)=Df\Bigl(\sum_{i=0}^{n}x_i\dot{p}_i-\sum_{i=0}^{n}y_i\dot{p}_i\Bigr),
+\end{aligned}
+\end{equation*}
+where \(Df\colon V\to V'\) is the linear map sending \(\dot{p}_i-\dot{p}_0\) to \(\dot{q}_i-\dot{q}_0\) for all \(i=1,\ldots,\allowbreak n\). It exists because by hypothesis \((\dot{p}_1-\dot{p}_0,\ldots,\allowbreak \dot{p}_n-\dot{p}_0)\) is a basis of the vector space \(V\). \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:1:example:3:p182}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The vertices of any nondegenerate triangle can serve as a frame in the real affine plane \(\mathbb{A}\). If, for instance, \((1,0,0)\), \((0,1,0)\), and \((0,0,1)\) are the barycentric coordinates of its vertices, then \((1/3,1/3,1/3)\) are the barycentric coordinates of its centroid.
+
+\OriginalAnchor{183}
+\refstepcounter{subsection}\label{book:subsection:4:1:6}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Affine-linear functions and systems of linear equations.}{6. Affine-linear functions and systems of linear equations.}}
+\textbf{\thesubsection. Affine-linear functions and systems of linear equations.} Let \((\mathbb{A},V)\) be an affine space over a field \(\mathfrak{K}\). In keeping with Definition \ref{book:statement:4:1:definition:2}, a map \(f\colon\mathbb{A}\to\mathfrak{K}\) is called an \emph{affine-linear function} if
+
+\begin{equation*}
+f(\dot{p}+\mathbf{v})=f(\dot{p})+Df\cdot\mathbf{v}\qquad\forall\dot{p}\in\mathbb{A},\ \mathbf{v}\in V,
+\end{equation*}
+where \(Df\in V^*\) is a linear functional on \(V\), called, as before, the linear part (or differential) of the function \(f\). Constants, that is, scalars, are affine-linear functions with zero linear part.
+
+Choose a coordinate system \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) and write \(x_1,\ldots,\allowbreak x_n\) for the coordinates of a point \(\dot{p}\in\mathbb{A}\) in this system. The value of the function \(f\) is then
+
+\begin{equation}\label{book:equation:4:1:8:1}
+f(\dot{p})=f(\dot{o}+\overrightarrow{op})=\sum_{i=1}^{n}\alpha_i x_i+\alpha_0,
+\end{equation}
+where \(\alpha_0=f(\dot{o})\), \(\alpha_i=Df\cdot\mathbf{e}_i\), and \(\overrightarrow{op}=x_1\mathbf{e}_1+\ldots+x_n\mathbf{e}_n\).
+
+Conversely, suppose the values of the function \(f\colon\mathbb{A}\to\mathfrak{K}\) are given by \eqref{book:equation:4:1:8:1} and \(\mathbf{v}=v_1\mathbf{e}_1+\ldots+v_n\mathbf{e}_n\). Then by Theorem \ref{book:statement:4:1:theorem:2},
+
+\begin{equation*}
+\begin{aligned}
+&f(\dot{p}+\mathbf{v})=\sum_{i=1}^{n}\alpha_i(x_i+v_i)+\alpha_0=\\
+&\qquad=\Bigl(\sum_i\alpha_i x_i+\alpha_0\Bigr)+\sum_i\alpha_i v_i=f(\dot{p})+Df\cdot\mathbf{v},
+\end{aligned}
+\end{equation*}
+so \(f\) is an affine-linear function.
+
+\BookStatementStart\BookStatementLabel{book:statement:4:1:remark:unnumbered:p183}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} Put \((\lambda f+\mu g)(\dot{p})=\lambda f(\dot{p})+\mu g(\dot{p})\) and \(D(\lambda f+\mu g)=\lambda Df+\mu Dg\). This gives the set \(S\) of all affine-linear functions \(\mathbb{A}\to\mathfrak{K}\) the structure of a vector space. For \(f,g\in S\) we have
+
+\begin{equation*}
+\begin{aligned}
+&(\lambda f+\mu g)(\dot{p}+\mathbf{v})=\lambda f(\dot{p}+\mathbf{v})+\mu g(\dot{p}+\mathbf{v})=\\
+&\qquad=\lambda\{f(\dot{p})+Df\cdot\mathbf{v}\}+\mu\{g(\dot{p})+Dg\cdot\mathbf{v}\}=\\
+&\qquad\qquad=(\lambda f+\mu g)(\dot{p})+(\lambda Df+\mu Dg)\cdot\mathbf{v}=\\
+&\qquad\qquad\qquad=(\lambda f+\mu g)(\dot{p})+(D(\lambda f+\mu g))\cdot\mathbf{v},
+\end{aligned}
+\end{equation*}
+so \(\lambda f+\mu g\in S\). We can now regard \(D\) as a linear map \(S\to V^*\). The kernel \(\operatorname{Ker}D\) is the line \(S^0\) in \(S\) consisting of the constant functions.
+
+Let us return to the system of linear equations
+
+\begin{equation}\label{book:equation:4:1:9:1}
+\begin{gathered}
+a_{11}x_1+a_{12}x_2+\ldots+a_{1n}x_n=b_1,\\
+\ldots\ \ldots\ \ldots\ \ldots\ \ldots\ \ldots\ \ldots\\
+a_{m1}x_1+a_{m2}x_2+\ldots+a_{mn}x_n=b_m,
+\end{gathered}
+\end{equation}
+which can be written as
+
+\begin{equation*}\label{book:equation:4:1:9-prime:1}
+f_1(\dot{p})=0,\ldots,\ f_m(\dot{p})=0,\tag{9'}
+\end{equation*}
+\OriginalAnchor{184}
+where \(f_i\) is the affine-linear function given by
+
+\begin{equation*}
+f_i(\dot{p})=\sum_{j=1}^{n}a_{ij}x_j-b_i.
+\end{equation*}
+Suppose that \eqref{book:equation:4:1:9:1} is consistent, and let \(x_1^0,\ldots,\allowbreak x_n^0\) be one of its solutions. Take \(x_1^0,\ldots,\allowbreak x_n^0\) to be the coordinates of a point \(\dot{p}_0\) in a frame \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) (so \(f_i(\dot{o})=-b_i\)) and, for brevity, call the point \(\dot{p}_0\) itself a \emph{solution}. From the facts already established, it follows that every other solution of \eqref{book:equation:4:1:9:1} or \eqref{book:equation:4:1:9-prime:1} has the form \(\dot{p}=\dot{p}_0+\mathbf{x}\), where \(\mathbf{x}\in V\) satisfies the system of linear equations
+
+\begin{equation}\label{book:equation:4:1:10:1}
+Df_1\cdot\mathbf{x}=0,\quad\ldots,\quad Df_m\cdot\mathbf{x}=0.
+\end{equation}
+Here \(Df_i\) is the linear part of the function \(f_i\), given by \(Df_i\cdot\mathbf{x}=\sum_j a_{ij}x_j\). As we know (see Chapter \ref{book:chapter:1}, § \ref{book:section:1:3}, subsection \ref{book:subsection:1:3:5}), the solutions of \eqref{book:equation:4:1:10:1} form a subspace \(U\subset V\) of dimension \(n-r\), where \(r\) is the rank of the family \(Df_1,\ldots,\allowbreak Df_m\). Thus the solution set of \eqref{book:equation:4:1:9:1} is the plane \(\Pi=\dot{p}_0+U\) of dimension \(n-r\).
+
+Conversely, any plane \(\Pi=\dot{p}_0+U\subset\mathbb{A}\) can be specified by a system of linear equations. Indeed, by Theorem \ref{book:statement:1:3:theorem:4} in Chapter \ref{book:chapter:1}, § \ref{book:section:1:3}, a vector subspace \(U\subset V\) of dimension \(n-r\) is the solution space of a system of equations of the form \eqref{book:equation:4:1:10:1} of rank \(r\). By definition, a point \(\dot{p}\) belongs to \(\Pi\) if and only if \(\overrightarrow{p_0p}\in U\). If \(x_1,\ldots,\allowbreak x_n\) are the coordinates of \(\dot{p}\) in the chosen frame, and \(x_1^0,\ldots,\allowbreak x_n^0\) are the coordinates of \(\dot{p}_0\), then \(\overrightarrow{p_0p}=\sum_j(x_j-x_j^0)\mathbf{e}_j\) and system \eqref{book:equation:4:1:10:1} takes the form
+
+\begin{equation*}
+\sum_{j=1}^{n}a_{ij}(x_j-x_j^0)=0,\qquad i=1,\ldots,m,
+\end{equation*}
+or
+
+\begin{equation*}
+\sum_{j=1}^{n}a_{ij}x_j=b_i,\qquad i=1,\ldots,m,
+\end{equation*}
+where \(b_i=\sum_j a_{ij}x_j^0\). This system still has rank \(r\).
+
+This proves the following theorem.
+
+\BookStatementStart\setcounter{booktheorem}{5}\BookNumberedStatement{theorem}{book:statement:4:1:theorem:6}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \(\mathbb{A}\) be an affine space of dimension \(n\). The points of \(\mathbb{A}\) whose coordinates satisfy a consistent system of linear equations of rank \(r\) form an \((n-r)\)-dimensional plane \(\Pi\subset\mathbb{A}\). Every plane in \(\mathbb{A}\) can be obtained this way.}
+
+In particular, a hyperplane is specified by a single linear equation
+
+\begin{equation*}
+a_1 x_1+a_2 x_2+\ldots+a_n x_n=b.
+\end{equation*}
+\OriginalAnchor{185}
+Keeping only \(r\leqslant m\) linearly independent equations (affine-linear functions \(f_i\)) in \eqref{book:equation:4:1:9:1}, we can regard any plane \(\Pi\) of dimension \(n-r\) as the intersection of \(r\) hyperplanes. If the system is inconsistent, the hyperplanes from all its equations have empty intersection.
+
+\refstepcounter{subsection}\label{book:subsection:4:1:7}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Relative positions of planes.}{7. Relative positions of planes.}}
+\textbf{\thesubsection. Relative positions of planes.} Let \((\mathbb{A},V)\) be an affine space of dimension \(n\). To generalize the notion of parallelism for planes of the same dimension (see Definition \ref{book:statement:4:1:definition:5}), we introduce the following definition.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:1:definition:9}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Let \(\Pi'=\dot{p}+U'\) and \(\Pi''=\dot{q}+U''\), where \(U'\) and \(U''\) are vector subspaces of \(V\) of dimensions \(k\) and \(l\), respectively. Assume \(k\geqslant l\). We say that the plane \(\Pi'\) is \emph{parallel} to \(\Pi''\) if \(U''\subseteq U'\).
+
+When \(k=l\), this gives the previous notion of parallelism. If \(\Pi''\subseteq\Pi'\), the condition for parallelism holds automatically. The correspondence between planes and systems of linear equations established above gives the following theorem.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:1:theorem:7}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{For every plane \(\Pi\subset\mathbb{A}\) and every point \(\dot{q}\in\mathbb{A}\), there is a unique plane \(\Pi'\) with \(\dim\Pi'=\dim\Pi\) that passes through \(\dot{q}\) parallel to \(\Pi\). If \(\dot{q}\in\Pi\), then \(\Pi'=\Pi\). If \(\dot{q}\notin\Pi\), the planes \(\Pi\) and \(\Pi'\) are disjoint.}
+
+In particular, suppose two hyperplanes \(\Pi\) and \(\Pi'\) are specified in the same coordinate system by the equations
+
+\begin{equation*}
+a_1 x_1+\ldots+a_n x_n=b,\qquad a_1' x_1+\ldots+a_n' x_n=b',
+\end{equation*}
+They are parallel precisely when the coefficients of the variables are proportional, with \(a_i'=\lambda a_i\) for \(i=1,\ldots,\allowbreak n\). For the hyperplanes to coincide (\(\Pi=\Pi'\)), we also need \(b'=\lambda b\) with the same \(\lambda\in\mathfrak{K}\).
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:1:definition:10}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Planes \(\Pi,\Pi'\subset\mathbb{A}\) that are neither parallel nor intersecting are called \emph{skew}.
+
+We can supplement this qualitative description of the relative positions of planes with some quantitative estimates. First, if the planes \(\Pi'=\dot{p}+U'\) and \(\Pi''=\dot{q}+U''\) intersect and \(\dot{o}\) is a common point, then, as we know, the affine hull is
+
+\begin{equation*}
+\Pi:=A(\Pi',\Pi'')=\dot{o}+W,\qquad W=U'+U''.
+\end{equation*}
+In this case, Theorem \ref{book:statement:1:2:theorem:6} in Chapter \ref{book:chapter:1}, § \ref{book:section:1:2} gives
+
+\begin{equation*}
+m:=\dim\Pi=\dim W=k+l-i,
+\end{equation*}
+where
+
+\begin{equation}\label{book:equation:4:1:11:1}
+k=\dim U',\quad l=\dim U'',\quad k\geqslant l,\quad i=\dim(U'\cap U'').
+\end{equation}
+If the intersection \(\Pi'\cap\Pi''\) is empty, consider the line \(V_1=\{\lambda\overrightarrow{pq}\mid\lambda\in\mathfrak{K}\}\) in the vector space and the subspace
+
+\begin{equation*}
+W^\circ=U'+U''+V_1\subseteq V.
+\end{equation*}
+\OriginalAnchor{186}
+Since \(\overrightarrow{pq}\notin U'+U''\) (see Exercise \hyperref[book:statement:4:1:exercise:1]{4.1.1}), we have
+
+\begin{equation*}
+m=\dim\Pi=\dim(U'+U'')+\dim V_1=k+l-i+1.
+\end{equation*}
+The plane \(\Pi^\circ=\dot{p}+W^\circ\) clearly contains \(\Pi'=\dot{p}+U'\) and \(\Pi''=\dot{q}+U''=\dot{p}+\overrightarrow{pq}+U''\subseteq\dot{p}+U''+V_1\). Conversely, the direction subspace of any plane containing \(\Pi'\), \(\Pi''\) contains the direction subspaces of both planes and the line spanned by \(\overrightarrow{pq}\), namely \(V_1\). The plane therefore contains \(\Pi^\circ\). In other words, when \(\Pi'\cap\Pi''=\varnothing\), we have \(\Pi^\circ=A(\Pi',\Pi'')\). Thus
+
+\begin{equation}\label{book:equation:4:1:12:1}
+m=\dim A(\Pi',\Pi'')=
+\begin{cases}
+k+l-i, & \IfLabel\quad \Pi'\cap\Pi''\neq\varnothing,\\
+k+l-i+1, & \IfLabel\quad \Pi'\cap\Pi''=\varnothing.
+\end{cases}
+\end{equation}
+The quadruple
+
+\begin{equation}\label{book:equation:4:1:13:1}
+(i,k,l,m),\quad 0\leqslant i\leqslant l\leqslant k\leqslant m\leqslant n,
+\end{equation}
+of integers determined by \eqref{book:equation:4:1:12:1} completely characterizes the relative positions of the planes \(\Pi'\), \(\Pi''\).\footnote{Translator’s note. To see completeness up to an affine automorphism, start with a basis of \(U'\cap U''\) and extend it separately to bases of \(U'\) and \(U''\). Take a common point as origin when the planes meet. Otherwise take \(p\) as origin and add \(q-p\) to the combined basis. Two pairs with the same quadruple give bases of the same sizes. Extend them to bases of the ambient direction space and map the corresponding vectors and origins to one another.}
+
+\BookStatementStart\setcounter{bookexample}{2}\BookNumberedStatement{example}{book:statement:4:1:example:3:p186}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let \((\mathbb{A},\mathbb{R}^3)\) be a three-dimensional real affine space, and let \(\Pi'\), \(\Pi''\) be two lines in it, so that \(n=3\) and \(k=l=1\). The possible relative positions of lines in \(\mathbb{A}^3\) are readily apparent and are shown in Fig. \ref{book:figure:06}.
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{06}
+\end{minipage}\end{figure}
+
+
+Try to visualize skew planes of dimensions 1 and 2 in four-dimensional real affine space.
+
+\subsubsection*{EXERCISES}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{EXERCISES}{EXERCISES}}
+\BookExerciseStart{1}{}{book:statement:4:1:exercise:1}Verify that the planes \(\Pi'=\dot{p}+U'\), \(\Pi''=\dot{q}+U''\) are \emph{intersecting}, meaning they have at least one point in common, precisely when \(\overrightarrow{pq}\in U'+U''\) (compare the \hyperref[book:statement:4:1:corollary:unnumbered]{corollary} to Theorem \ref{book:statement:4:1:theorem:4}).
+
+\BookExerciseStart{2}{}{book:statement:4:1:exercise:2}Let \(A(\Pi_1,\ldots,\allowbreak \Pi_m)\) be the affine hull of the lines \(\Pi_1,\ldots,\allowbreak \Pi_m\) in the real \(n\)-dimensional affine space \(\mathbb{A}\). What is the smallest \(m\) for which \(A(\Pi^1,\ldots,\allowbreak \Pi^m)=\mathbb{A}\) can hold?
+
+\BookExerciseStart{3}{}{book:statement:4:1:exercise:3}Let \((\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_n)\) be a frame of an affine space \(\mathbb{A}\) of dimension \(n\), and let \((\dot{p}'_0,\dot{p}'_1,\ldots,\allowbreak \dot{p}'_n)\) be a list of \(n+1\) points in an affine space \(\mathbb{A}'\). Prove
+\OriginalAnchor{187}
+that there is exactly one affine map \(f\colon\mathbb{A}\to\mathbb{A}'\) for which \(f(\dot{p}_i)=\dot{p}'_i\) for \(i=0,1,\ldots,\allowbreak n\).
+
+\BookExerciseStart{4}{}{book:statement:4:1:exercise:4}Verify that a barycentric combination of finitely many barycentric combinations of the points \(\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_n\) is itself a barycentric combination of these points.
+
+\BookExerciseStart{5}{}{book:statement:4:1:exercise:5}Let \(\mathbb{A}\) be an \(n\)-dimensional affine space. Prove that any map \(f\colon\mathbb{A}\to\mathbb{A}\) that preserves all barycentric combinations of points in \(\mathbb{A}\) is an affine transformation (the converse of statement i) in Proposition \ref{book:statement:4:1:proposition:2}).
+
+\BookExerciseStart{6}{}{book:statement:4:1:exercise:6}Use the properties of affine transformations to prove the familiar theorem that the medians of any triangle in the real affine plane meet at one point.
+
+\section[\BookHeading{Euclidean (point) spaces}{Euclidean (point) spaces}]{Euclidean (point) spaces}
+\BookSectionLabel{book:section:4:2}
+\refstepcounter{subsection}\label{book:subsection:4:2:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. The Euclidean metric.}{1. The Euclidean metric.}}
+\textbf{\thesubsection. The Euclidean metric.} To reflect the geometry of three-dimensional physical space more closely, we introduce the following definition.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:2:definition:1}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} An affine space \((\mathbb{E},V)\) is called a \emph{Euclidean (point) space} if \(V\) is a Euclidean vector space.
+
+We will usually omit the word “point.” Our earlier discussion concerned Euclidean vector spaces, so the context will make the meaning clear. A Euclidean space is thus a triple \((\mathbb{E},V,\rho)\) in which \(\rho(*,*)\) is the distance function on the points of \(\mathbb{E}\), defined by
+
+\begin{equation}\label{book:equation:4:2:1:1}
+\rho(\dot{p},\dot{q}):=\|\overrightarrow{pq}\|=\sqrt{(\overrightarrow{pq}\mid\overrightarrow{pq})}.
+\end{equation}
+Here \((\mathbf{u}\mid\mathbf{v})\) is the positive definite form defining the inner product on \(V\).
+
+Recall the following properties of the distance function in metric spaces (see Chapter \ref{book:chapter:3}, § \ref{book:section:3:2}, subsection \ref{book:subsection:3:2:5}).
+
+\BookHangingLabel{0}{i)}\(\rho(\dot{p},\dot{q})=\rho(\dot{q},\dot{p})\)
+\BookHangingLabel{0}{ii)}\(\rho(\dot{p},\dot{q})=0\iff\dot{p}=\dot{q}\)
+\BookHangingLabel{0}{iii)}\(\rho(\dot{p},\dot{q})+\rho(\dot{q},\dot{r})\geqslant\rho(\dot{p},\dot{r})\) (triangle inequality).
+
+From now on, we write \(\Pi_{\dot{p},\dot{q}}\) for the line through two distinct points \(\dot{p},\dot{q}\in\mathbb{E}\).
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:2:definition:2}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The \emph{angle between the lines} \(\Pi_{\dot{p},\dot{q}}\) and \(\Pi_{\dot{r},\dot{s}}\) is defined as the angle \(\varphi\in[0,\pi/2]\) between their unoriented directions, given by\footnote{Translator’s note. The original cosine formula without the absolute value gives the angle between the chosen direction vectors. Reversing one vector replaces that angle by its supplement. The absolute value gives an endpoint-independent angle for the two lines.}
+
+\begin{equation*}
+\cos\varphi=\frac{|(\overrightarrow{pq}\mid\overrightarrow{rs})|}{\|\overrightarrow{pq}\|\cdot\|\overrightarrow{rs}\|}.
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:2:definition:3}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A coordinate system \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) in a Euclidean space \((\mathbb{E},V)\) is called \emph{rectangular} (or \emph{Cartesian}) if \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) is an orthonormal basis of the Euclidean vector space \(V\), so that \((\mathbf{e}_i\mid\mathbf{e}_j)=\delta_{ij}\) for \(i,j=1,2,\ldots,\allowbreak n\).
+
+Let \(\dot{p},\dot{q}\) be points in \(\mathbb{E}\) with coordinates \(x_1,x_2,\ldots,\allowbreak x_n\) and \(y_1,y_2,\ldots,\allowbreak y_n\) in a rectangular coordinate system. Then the coordinates
+\OriginalAnchor{188}
+of the vector \(\overrightarrow{pq}\) are \(y_1-x_1,\ldots,\allowbreak y_n-x_n\). Hence the defining equation \eqref{book:equation:4:2:1:1} gives
+
+\begin{equation}\label{book:equation:4:2:2:1}
+\rho(\dot{p},\dot{q})=\sqrt{(y_1-x_1)^2+\ldots+(y_n-x_n)^2}
+\end{equation}
+as the usual formula for the distance between points.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:2:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Any two Euclidean (point) spaces \(\mathbb{E}\), \(\mathbb{E}'\) of the same finite dimension are isomorphic. That is, there is an isomorphism \(f\colon\mathbb{E}\to\mathbb{E}'\) of affine spaces that preserves the distance between points as expressed by}
+
+\begin{equation}\label{book:equation:4:2:3:1}
+\rho(\dot{p},\dot{q})=\rho'(f(\dot{p}),f(\dot{q}))
+\end{equation}
+\emph{(\(\rho'\) is the distance function on \(\mathbb{E}'\).)}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Choose a rectangular coordinate system \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) in \(\mathbb{E}\) and a rectangular coordinate system \(\{\dot{o}';\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n\}\) in \(\mathbb{E}'\). Construct the map \(f\colon\mathbb{E}\to\mathbb{E}'\) by setting
+
+\begin{equation}\label{book:equation:4:2:4:1}
+f(\dot{o})=\dot{o}',\qquad
+\mathcal{F}(x_1\mathbf{e}_1+\ldots+x_n\mathbf{e}_n)=x_1\mathbf{e}'_1+\ldots+x_n\mathbf{e}'_n.
+\end{equation}
+Since the linear map \(\mathcal{F}\colon V\to V'\) is clearly bijective, the argument used in the proof of Theorem \ref{book:statement:4:1:theorem:1} in § \ref{book:section:4:1} shows that \(f\) is an isomorphism between the affine spaces \(\mathbb{E}\) and \(\mathbb{E}'\) with \(Df=\mathcal{F}\).
+
+Moreover, the point \(\dot{p}'=f(\dot{p})\) has the same coordinates \(x_1,\ldots,\allowbreak x_n\) in \(\{\dot{o}';\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n\}\) as the point \(\dot{p}\) does in \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\). With our choice of bases in \(\mathbb{E}\) and \(\mathbb{E}'\), the distances \(\rho(\dot{p},\dot{q})\), \(\rho'(\dot{p}',\dot{q}')\) are calculated using the same formula \eqref{book:equation:4:2:2:1}, so condition \eqref{book:equation:4:2:3:1} for an isomorphism of Euclidean spaces also holds. \BookProofEnd{}
+
+We introduce some new concepts.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:2:definition:4}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The \emph{segment} joining points \(\dot{p}\) and \(\dot{q}\) of an affine space is the set
+
+\begin{equation*}
+\dot{p}\dot{q}=\{\dot{p}+\lambda\overrightarrow{pq}\mid 0\leqslant\lambda\leqslant 1\}.
+\end{equation*}
+By definition, \(\dot{p}\dot{q}=\dot{q}\dot{p}\). The point \(\dot{r}\) satisfying \(\overrightarrow{pr}=\overrightarrow{rq}\) is usually called the \emph{midpoint of the segment} \(\dot{p}\dot{q}\). In a Euclidean space, the length of the segment \(\dot{p}\dot{q}\) is defined as
+
+\begin{equation*}
+|\dot{p}\dot{q}|:=\|\overrightarrow{pq}\|=\rho(\dot{p},\dot{q}).
+\end{equation*}
+\refstepcounter{subsection}\label{book:subsection:4:2:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Distance from a point to a plane.}{2. Distance from a point to a plane.}}
+\textbf{\thesubsection. Distance from a point to a plane.} Let \(\Pi\) be an \(m\)-dimensional plane in a Euclidean space \(\mathbb{E}\) of dimension \(n\), and let \(\dot{p}\) be a point in \(\mathbb{E}\) outside the plane \(\Pi\). Let \(\dot{q}\) be a point in \(\Pi\).
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:2:definition:5}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} If \((\overrightarrow{pq}\mid\overrightarrow{rs})=0\) for all points \(\dot{r},\dot{s}\in\Pi\), we say that the \emph{line} \(\Pi_{\dot{p},\dot{q}}\) \emph{is perpendicular to the plane} \(\Pi\) and write \(\Pi_{\dot{p},\dot{q}}\perp\Pi\). In this case, we call \(\rho(\dot{p},\dot{q})\) the \emph{distance from the point} \(\dot{p}\) \emph{to the plane} \(\Pi\) (the distance is zero if \(\dot{p}\in\Pi\)). We call the segment \(\dot{p}\dot{q}\) joining \(\dot{p}\) and \(\dot{q}\) the \emph{perpendicular} from the point \(\dot{p}\) to \(\Pi\). We also write \(\dot{p}\dot{q}\perp\Pi\).
+
+\OriginalAnchor{189}
+The length of the perpendicular is the shortest distance from the point \(\dot{p}\) to \(\Pi\). That is, \(\rho(\dot{p},\dot{r})>\rho(\dot{p},\dot{q})\) for any point \(\dot{r}\in\Pi\) distinct from \(\dot{q}\).
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{07}
+\end{minipage}\end{figure}
+
+
+Indeed, Fig. \ref{book:figure:07} shows that \(\overrightarrow{pr}=\overrightarrow{pq}+\overrightarrow{qr}\) is the sum of two orthogonal vectors. Thus
+
+\begin{equation*}
+\rho(\dot{p},\dot{r})^2=(\overrightarrow{pr}\mid\overrightarrow{pr})=(\overrightarrow{pq}\mid\overrightarrow{pq})+(\overrightarrow{qr}\mid\overrightarrow{qr})=\rho(\dot{p},\dot{q})^2+\rho(\dot{q},\dot{r})^2>\rho(\dot{p},\dot{q})^2,
+\end{equation*}
+provided \(\dot{r}\neq\dot{q}\) (by property ii) of \(\rho\)).
+
+Let \(\Pi=\dot{o}+U\). We seek the point \(\dot{q}=\dot{o}+\mathbf{x}\) on \(\Pi\) from the condition \(\dot{p}\dot{q}\perp\Pi\). Since \(V=U+U^\perp\) (Theorem \ref{book:statement:3:1:theorem:7} in Chapter \ref{book:chapter:3}, § \ref{book:section:3:1}) and \(\overrightarrow{op}=\mathbf{x}+\overrightarrow{qp}\), where \(\mathbf{x}\in U\), the component \(\overrightarrow{qp}\in U^\perp\) of the vector \(\overrightarrow{op}\) exists and is uniquely determined.
+
+To find the perpendicular from \(\dot{p}\) to \(\Pi\) explicitly, choose a rectangular coordinate system in \(\mathbb{E}\)
+
+\begin{equation}\label{book:equation:4:2:5:1}
+\{\dot{o};\mathbf{e}_1,\ldots,\mathbf{e}_m,\ldots,\mathbf{e}_n\},
+\end{equation}
+in which the vectors \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m\) form a basis of the vector subspace \(U\). We take the vector \(\mathbf{v}=\overrightarrow{op}\) as given. To find \(h=\|\overrightarrow{pq}\|\), we compute the coordinates of the vector
+
+\begin{equation*}
+\mathbf{x}=\overrightarrow{op}+\overrightarrow{pq}=x_1\mathbf{e}_1+\ldots+x_m\mathbf{e}_m.
+\end{equation*}
+Observe that
+
+\begin{equation*}
+\dot{p}\dot{q}\perp\Pi\iff(\overrightarrow{pq}\mid U)=0\iff(\overrightarrow{pq}\mid\mathbf{e}_i)=0,\quad i=1,\ldots,m.
+\end{equation*}
+Consequently,
+
+\begin{equation}\label{book:equation:4:2:6:1}
+(\mathbf{x}-\mathbf{v}\mid\mathbf{e}_i)=0,\quad i=1,\ldots,m,
+\end{equation}
+which gives \(x_i=(\mathbf{v}\mid\mathbf{e}_i)\) for \(i=1,\ldots,\allowbreak m\).
+
+For a nonrectangular coordinate system \eqref{book:equation:4:2:5:1}, the conditions \eqref{book:equation:4:2:6:1} would take the form of a system of \(m\) linear equations
+
+\begin{equation}\label{book:equation:4:2:7:1}
+(\mathbf{e}_1\mid\mathbf{e}_i)x_1+(\mathbf{e}_2\mid\mathbf{e}_i)x_2+\ldots+(\mathbf{e}_m\mid\mathbf{e}_i)x_m=(\mathbf{v}\mid\mathbf{e}_i),\quad i=1,\ldots,m,
+\end{equation}
+which by the result just proved has a unique solution. A system of \(m\) linear equations in \(m\) unknowns has a unique solution only when its determinant is nonzero. The determinant
+\OriginalAnchor{190}
+of system \eqref{book:equation:4:2:7:1} is
+
+\begin{equation}\label{book:equation:4:2:8:1}
+G(\mathbf{e}_1,\ldots,\mathbf{e}_m)=
+\begin{vmatrix}
+(\mathbf{e}_1\mid\mathbf{e}_1)&\ldots&(\mathbf{e}_1\mid\mathbf{e}_m)\\
+\multicolumn{3}{c}{\dotfill}\\
+(\mathbf{e}_m\mid\mathbf{e}_1)&\ldots&\mathbf{e}_m\mid\mathbf{e}_m)
+\end{vmatrix}.
+\end{equation}
+Thus \(G(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)\), called the \emph{Gram determinant} of the vectors \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m\), is nonzero. We have recovered Theorem \ref{book:statement:3:5:theorem:1} in Chapter \ref{book:chapter:3}, § \ref{book:section:3:5} by essentially repeating the full argument.
+
+We summarize our results on the perpendicular.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:2:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{From every point \(\dot{p}\) outside a plane \(\Pi=\dot{o}+U\) in a Euclidean space \(\mathbb{E}\), we can drop a perpendicular \(\dot{p}\dot{q}\). Its length \(|\dot{p}\dot{q}|\) is the shortest distance from \(\dot{p}\) to \(\Pi\). If \(\dot{o}\) is any chosen point on \(\Pi\), then \(\overrightarrow{pq}=\mathbf{x}-\overrightarrow{op}\), where \(\mathbf{x}=x_1\mathbf{e}_1+\ldots+x_m\mathbf{e}_m\) is the vector in \(U\) whose coordinates in any coordinate system \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m,\ldots,\allowbreak \mathbf{e}_n\}\) of \(\mathbb{E}\) are found by solving system \eqref{book:equation:4:2:7:1} with Cramer's rule, which gives}
+
+\begin{equation*}
+x_i=\frac{1}{G(\mathbf{e}_1,\ldots,\mathbf{e}_m)}
+\underset{\scriptstyle i}{\begin{vmatrix}
+(\mathbf{e}_1\mid\mathbf{e}_1)&\ldots&(\mathbf{e}_1\mid\mathbf{v})&\ldots&(\mathbf{e}_1\mid\mathbf{e}_m)\\
+(\mathbf{e}_2\mid\mathbf{e}_1)&\ldots&(\mathbf{e}_2\mid\mathbf{v})&\ldots&(\mathbf{e}_2\mid\mathbf{e}_m)\\
+\multicolumn{5}{c}{\dotfill}\\
+(\mathbf{e}_m\mid\mathbf{e}_1)&\ldots&(\mathbf{e}_m\mid\mathbf{v})&\ldots&(\mathbf{e}_m\mid\mathbf{e}_m)
+\end{vmatrix}},\quad \mathbf{v}=\overrightarrow{op}.
+\end{equation*}
+\emph{If \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) is an orthonormal basis, then \(x_i=(\mathbf{e}_i\mid\overrightarrow{op})\).}
+
+\refstepcounter{subsection}\label{book:subsection:4:2:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Distance between planes.}{3. Distance between planes.}}
+\textbf{\thesubsection. Distance between planes.} Let \(\Pi\) and \(\Pi'\) be planes in a Euclidean space \((\mathbb{E},V,\rho)\), with \(\Pi=\dot{p}+U\) and \(\Pi'=\dot{p}'+U'\). Since we can replace \(\dot{p}'\) with any point in the plane \(\Pi'\), we may assume without loss of generality that \(\dot{p}\dot{p}'\perp\Pi'\), that is, \(\Pi_{\dot{p},\dot{p}'}\perp\Pi'\). If we also have \(\Pi_{\dot{p},\dot{p}'}\perp\Pi\), then the segment \(\dot{p}\dot{p}'\) is a common perpendicular to \(\Pi\) and \(\Pi'\).\footnote{Translator’s note. Allow the segment to have length zero. The uniform criterion is \(p\in\Pi\), \(p'\in\Pi'\) and \(p'-p\in(U+U')^\perp\). If the planes intersect, a common point serves as both endpoints. Equality in the norm identity below holds exactly when \(u=u'\), so all minimizing pairs are simultaneous translates by vectors in \(U\cap U'\).}
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:4:2:lemma:1}\textbf{\BookStatementHead{result}{Lemma \BookStatementValue}.} \emph{If the segment \(\dot{p}\dot{p}'\) is a common perpendicular to \(\Pi\) and \(\Pi'\), then}
+
+\begin{equation}\label{book:equation:4:2:9:1}
+\rho(\dot{p},\dot{p}')\leqslant\rho(\dot{q},\dot{q}'),
+\end{equation}
+\emph{for all points \(\dot{q}\in\Pi\), \(\dot{q}'\in\Pi'\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Let \(\dot{q}=\dot{p}+\mathbf{u}\) and \(\dot{q}'=\dot{p}'+\mathbf{u}'\). Since \(\dot{p}'=\dot{p}+\overrightarrow{pp'}\), we have \(\dot{q}'=\dot{p}+\overrightarrow{pp'}+\mathbf{u}'\) and hence
+
+\begin{equation*}
+\overrightarrow{qq'}=\overrightarrow{pp'}+\mathbf{u}'-\mathbf{u}.
+\end{equation*}
+By hypothesis \((\overrightarrow{pp'}\mid\mathbf{u})=0\) and \((\overrightarrow{pp'}\mid\mathbf{u}')=0\), so \((\overrightarrow{pp'}\mid\mathbf{u}'-\mathbf{u})=0\). The Pythagorean theorem therefore gives
+
+\begin{equation*}
+\|\overrightarrow{qq'}\|^2=\|\mathbf{u}'-\mathbf{u}\|^2+\|\overrightarrow{pp'}\|^2,
+\end{equation*}
+which proves inequality \eqref{book:equation:4:2:9:1}. \BookProofEnd{}
+
+\OriginalAnchor{191}
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:4:2:lemma:2}\textbf{\BookStatementHead{result}{Lemma \BookStatementValue}.} \emph{Any two planes \(\Pi\), \(\Pi'\) in \((\mathbb{E},V,\rho)\) have a common perpendicular.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Let \(\Pi=\dot{q}+U\) and \(\Pi'=\dot{q}'+U'\). Choose points \(\dot{p}=\dot{q}-\mathbf{u}\) and \(\dot{p}'=\dot{q}'-\mathbf{u}'\) so that the vector \(\overrightarrow{pp'}\) is orthogonal to \(U\) and \(U'\). Clearly, \(\overrightarrow{pp'}=\mathbf{u}-\mathbf{u}'+\overrightarrow{qq'}\). Since \(V=(U+U')\oplus(U+U')^\perp\), we have \(\overrightarrow{qq'}=\mathbf{b}+\mathbf{c}\), where \(\mathbf{b}\in U+U'\) and \(\mathbf{c}\in(U+U')^\perp\), and the components \(\mathbf{b}\) and \(\mathbf{c}\) are uniquely determined. Moreover, \(\mathbf{b}=\mathbf{v}+\mathbf{v}'\), with \(\mathbf{v}\in U\) and \(\mathbf{v}'\in U'\). We obtain
+
+\begin{equation*}
+\overrightarrow{pp'}=-\mathbf{u}'+\mathbf{v}'+\mathbf{v}+\mathbf{u}+\mathbf{c}.
+\end{equation*}
+The vector \(\overrightarrow{pp'}\) is the one we seek if we take \(\mathbf{u}'=\mathbf{v}'\) and \(\mathbf{u}=-\mathbf{v}\). Indeed, we then have \(\overrightarrow{pp'}=\mathbf{c}\in(U+U')^\perp\). \BookProofEnd{}
+
+Lemmas \ref{book:statement:4:2:lemma:1} and \ref{book:statement:4:2:lemma:2} yield the following almost immediately.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:2:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{For any two planes \(\Pi\), \(\Pi'\in(\mathbb{E},V,\rho)\), there are points \(\dot{p}\in\Pi\) and \(\dot{p}'\in\Pi'\) for which inequality \eqref{book:equation:4:2:9:1} holds. The segment \(\dot{p}\dot{p}'\) is a common perpendicular to \(\Pi\) and \(\Pi'\). It is uniquely determined if and only if \(U\cap U'=0\), where \(U\) and \(U'\) are the direction subspaces of \(\Pi\) and \(\Pi'\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Indeed, if \(\dot{p}\dot{p}'\) and \(\dot{q}\dot{q}'\) are two common perpendiculars, then \(\rho(\dot{p},\dot{p}')=\rho(\dot{q},\dot{q}')\) and, by the proof of Lemma \ref{book:statement:4:2:lemma:2}, \(\mathbf{u}=\mathbf{u}'\). That is, \(\dot{q}'=\dot{p}'+\mathbf{u}\) and \(\dot{q}=\dot{p}+\mathbf{u}\), with \(\mathbf{u}\in U\cap U'\). Thus the common perpendiculars are in one-to-one correspondence with the vectors in \(U\cap U'\). The common perpendicular is unique precisely when \(U\cap U'=0\). In particular, this is the case when \(\Pi'\) is a point, so \(U'=0\). \BookProofEnd{}
+
+\refstepcounter{subsection}\label{book:subsection:4:2:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. The Gram determinant and the volume of a parallelepiped.}{4. The Gram determinant and the volume of a parallelepiped.}}
+\textbf{\thesubsection. The Gram determinant and the volume of a parallelepiped.} In solving the perpendicular problem in subsection \ref{book:subsection:4:2:2}, we found that the Gram determinant \(G(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)\) given by \eqref{book:equation:4:2:8:1} is nonzero whenever the vectors \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m\) are linearly independent. We can also regard \(G(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)\) as the last principal minor \(\Delta_m\) of the matrix of the positive definite quadratic form \(q(\mathbf{v})=(\mathbf{v}\mid\mathbf{v})\) on the direction subspace \(U\) of the plane \(\Pi\). By Sylvester’s criterion (Theorem \ref{book:statement:1:4:theorem:8} in Chapter \ref{book:chapter:1}, § \ref{book:section:1:4}), \(G(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)=\Delta_m>0\).
+
+If \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m\) are linearly dependent and, for example, \(\mathbf{e}_m=\alpha_1\mathbf{e}_1+\ldots+\alpha_{m-1}\mathbf{e}_{m-1}\) (we now set aside the basis of the subspace \(U\)), then
+
+\begin{equation*}
+(\mathbf{e}_m\mid\mathbf{e}_i)=\sum_{j=1}^{m-1}\alpha_j(\mathbf{e}_j\mid\mathbf{e}_i),\qquad i=1,\ldots,m,
+\end{equation*}
+so the last row in \(G(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)\) is a linear combination of the other rows. Thus \(G(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)=0\), and we have the following theorem.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:2:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The Gram determinant of a family of vectors \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m\) is nonzero if and only if the vectors are linearly independent. The inequality \(G(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)\geqslant0\) always holds,}
+\OriginalAnchor{192}
+\emph{and for \(m=2\) it reduces to the Cauchy–Bunyakovsky inequality.}
+
+The Gram determinant \(G(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)\) can be interpreted as the square \(v_m^2\) of the volume of the parallelepiped \(P(\dot{o}\dot{p}_1,\ldots,\allowbreak \dot{o}\dot{p}_m)\) with edges \(\dot{o}\dot{p}_1,\ldots,\allowbreak \dot{o}\dot{p}_m\) (\(\dot{p}_i=\dot{o}+\mathbf{e}_i\) for \(i=1,\ldots,\allowbreak m\))
+
+\begin{equation}\label{book:equation:4:2:10:1}
+P(\dot{o}\dot{p}_1,\ldots,\dot{o}\dot{p}_m)=\{t_1\dot{o}\dot{p}_1+\ldots+t_m\dot{o}\dot{p}_m\mid 0\leqslant t_i\leqslant1\}.
+\end{equation}
+Let \((\mathbf{f}_1,\ldots,\allowbreak \mathbf{f}_m)\) be an orthonormal basis of a vector space \(U\) containing the vectors \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m\), which may be linearly dependent, and let
+
+\begin{equation*}
+\mathbf{e}_j=\sum_{i=1}^{m}a_{ij}\mathbf{f}_i.
+\end{equation*}
+We define the volume by
+
+\begin{equation*}
+v_m=v_m\bigl(P(\dot{o}\dot{p}_1,\ldots,\dot{o}\dot{p}_m)\bigr)=\bigl|\det(a_{ij})_1^m\bigr|,
+\end{equation*}
+in agreement with the remarks in [ВА I, Ch. 3, § 1, subsection 1]. Therefore
+
+\begin{equation*}
+\begin{aligned}
+(v_m)^2
+&=\begin{vmatrix}
+a_{11}&\cdots&a_{1m}\\
+\hdotsfor{3}\\
+a_{m1}&\cdots&a_{mm}
+\end{vmatrix}^{\!2}
+=\begin{vmatrix}
+a_{11}&\cdots&a_{m1}\\
+\hdotsfor{3}\\
+a_{1m}&\cdots&a_{mm}
+\end{vmatrix}\cdot
+\begin{vmatrix}
+a_{11}&\cdots&a_{1m}\\
+\hdotsfor{3}\\
+a_{m1}&\cdots&a_{mm}
+\end{vmatrix}=\\
+&=\det(\widetilde{a}_{ij}),\qquad
+\widetilde{a}_{ij}=\sum_{k=1}^{m}a_{ki}a_{kj}=(\mathbf{e}_i\mid\mathbf{e}_j),
+\end{aligned}
+\end{equation*}
+because the basis \((\mathbf{f}_1,\ldots,\allowbreak \mathbf{f}_m)\) is orthonormal. It follows that
+
+\begin{equation*}
+(v_m)^2=
+\begin{vmatrix}
+(\mathbf{e}_1\mid\mathbf{e}_1)&\cdots&(\mathbf{e}_1\mid\mathbf{e}_m)\\
+\hdotsfor{3}\\
+(\mathbf{e}_m\mid\mathbf{e}_1)&\cdots&(\mathbf{e}_m\mid\mathbf{e}_m)
+\end{vmatrix}
+=G(\mathbf{e}_1,\ldots,\mathbf{e}_m).
+\end{equation*}
+Thus the Gram determinant \(G(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)\) is the square of the volume of the \(m\)-dimensional parallelepiped with edges \(\dot{o}\dot{p}_1,\ldots,\allowbreak \dot{o}\dot{p}_m\).
+
+For a more detailed discussion of the volumes of figures in Euclidean space, see [2].
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:4:2:exercise:1}Find the distance from the point \(\dot{p}=(2,1,-3,4)\) to the plane
+
+\begin{equation*}
+\Pi\colon 2x_1-4x_2-8x_3+13x_4+19=0,\quad x_1+x_2-x_3+2x_4-1=0.
+\end{equation*}
+\BookExerciseStart{2}{}{book:statement:4:2:exercise:2}Find the distance between the planes
+
+\begin{equation*}
+\begin{aligned}
+\Pi_1\colon{}&x_1+x_3+x_4-2x_5-2=0,\quad x_2+x_3-x_4-x_5-3=0,\\
+&\hspace{6em}x_1-x_2+2x_3-x_5-3=0;\\
+\Pi_2\colon{}&(1,-2,5,8,2)+\langle(0,1,2,1,2),(2,1,2,-1,1)\rangle.
+\end{aligned}
+\end{equation*}
+\OriginalAnchor{193}
+\BookExerciseStart{3}{}{book:statement:4:2:exercise:3}Show that the volume \(v_m\) of the parallelepiped (10) is given by the formula
+
+\begin{equation*}
+v_m=\|\overrightarrow{op_1}\cdot l_1\ldots l_{m-1}\|,
+\end{equation*}
+\BookExerciseContinue{}where \(l_k\) is the length of the perpendicular from the point \(\dot{p}_{k+1}\) to the affine hull \(A(\dot{o},\dot{p}_1,\ldots,\allowbreak \dot{p}_k)\).\footnote{Translator’s note. The original exercise used \(p_m\) as the last point in every hull, which would make every \(l_k\) zero. With \(p_k\) as the last point, the height is the norm of the component of \(p_{k+1}-o\) orthogonal to the span of the preceding edge vectors. Multiplying these heights is the Gram–Schmidt volume formula.}
+
+\section[\BookHeading{Groups and geometries}{Groups and geometries}]{Groups and geometries}
+\BookSectionLabel{book:section:4:3}
+\refstepcounter{subsection}\label{book:subsection:4:3:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. The affine group.}{1. The affine group.}}
+\textbf{\thesubsection. The affine group.} We first consider the simplest example.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:3:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} By definition, the real affine line \(\mathbb{A}\) coincides with the set \(\mathbb{R}\) of real numbers. In other words, we identify the point \(\dot{x}\in\mathbb{R}\) with the real number \(x\in\mathbb{R}\), and we will use this identification. The geometry of the line is described by its affine automorphisms in the sense of subsection \ref{book:subsection:4:1:2} of § \ref{book:section:4:1}. In this case they are the maps \(\Phi_{\alpha,\beta}\colon\mathbb{A}\to\mathbb{A}\) given by
+
+\begin{equation}\label{book:equation:4:3:1:1}
+\Phi_{\alpha,\beta}\colon x\mapsto\alpha x+\beta,\quad \alpha\in\mathbb{R}^*,\quad\beta\in\mathbb{R}.
+\end{equation}
+If desired, we may regard \(x\) as the coordinate of the point \(\dot{x}\) in a frame \(\{\dot{o},\mathbf{e}\}\), so that \(\dot{x}=\dot{o}+x\) and \(\Phi_{\alpha,\beta}(\dot{x})=(\dot{o}+\beta)+\alpha x=\dot{o}+(\alpha x+\beta)\). Write \(A_1=\operatorname{Aff}(\mathbb{R})\) for the set of all affine transformations of the form \eqref{book:equation:4:3:1:1}. Since the composition
+
+\begin{equation}\label{book:equation:4:3:2:1}
+\Phi_{\alpha,\beta}\cdot\Phi_{\sigma,\tau}=\Phi_{\alpha\sigma,\alpha\tau+\beta}
+\end{equation}
+of any two transformations \(\Phi_{\alpha,\beta},\Phi_{\sigma,\tau}\in A_1\) again belongs to \(A_1\), since \(\mathcal{E}=\Phi_{1,0}\in A_1\), and since \(\Phi_{\alpha^{-1},-\alpha^{-1}\beta}\) is the inverse of \(\Phi_{\alpha,\beta}\), the set \(A_1\) with the natural multiplication (2) is a group (see [ВА I, Ch. 4, § 2]), called the \emph{one-dimensional real affine group}. Equation \eqref{book:equation:4:3:2:1} shows that \(A_1\) is nonabelian and that the map
+
+\begin{equation*}
+\pi\colon\Phi_{\alpha,\beta}\mapsto\alpha
+\end{equation*}
+is an epimorphism \(A_1\to\mathbb{R}^*\) onto the multiplicative group \(\mathbb{R}^*\) of real numbers other than \(0\). Clearly, \(\operatorname{Ker}\pi=\{\Phi_{1,\beta}\mid\beta\in\mathbb{R}\}\) is the subgroup of translations in \(A_1\) and is isomorphic to the additive group \(\mathbb{R}^+=\{\mathbb{R},+\}\) of real numbers. This gives what is called a \emph{short exact sequence} of group morphisms
+
+\begin{equation*}
+0\to\mathbb{R}^+\to A_1\to\mathbb{R}^*\to1.
+\end{equation*}
+Now let \((\mathbb{A},V)\) be an \(n\)-dimensional affine space over the field \(\mathfrak{K}\) and let \(f\colon\mathbb{A}\to\mathbb{A}\) be a bijective affine transformation (an affine automorphism). By the general definition (see § \ref{book:section:4:1}),
+
+\begin{equation*}
+f(\dot{p}+\mathbf{v})=f(\dot{p})+\mathcal{F}\mathbf{v},
+\end{equation*}
+where \(\mathcal{F}\) is a nonsingular linear operator on \(V\), generally denoted by \(Df\). By hypothesis, \(\det\mathcal{F}\neq0\), so the linear operator \(\mathcal{F}\) has an inverse \(\mathcal{F}^{-1}\), which is the linear part of the affine transformation \(f^{-1}\)
+
+\begin{equation*}
+f^{-1}(\dot{p}+\mathbf{v})=f^{-1}(\dot{p})+\mathcal{F}^{-1}\mathbf{v}.
+\end{equation*}
+Writing \(e\) for the identity affine transformation with linear part \(\mathcal{E}\colon\mathbf{v}\mapsto\mathbf{v}\), we see that \(f\cdot f^{-1}=f^{-1}\cdot f=e\).
+
+\OriginalAnchor{194}
+Let \(f\) and \(g\) be two affine transformations of the space \(\mathbb{A}\). Their composition
+
+\begin{equation*}
+h=f\cdot g\colon\dot{p}\mapsto f\bigl(g(\dot{p})\bigr)
+\end{equation*}
+is again an affine transformation, with linear part \(\mathcal{H}=\mathcal{F}\mathcal{G}\), where \(\mathcal{F}\) and \(\mathcal{G}\) are the linear parts of \(f\) and \(g\). Indeed,
+
+\begin{equation*}
+\begin{aligned}
+h(\dot{p}+\mathbf{v})&=f\bigl(g(\dot{p}+\mathbf{v})\bigr)=f\bigl(g(\dot{p})+\mathcal{G}\mathbf{v}\bigr)=\\
+&=f\bigl(g(\dot{p})\bigr)+\mathcal{F}(\mathcal{G}\mathbf{v})
+=(f\cdot g)(\dot{p})+\mathcal{F}\mathcal{G}\mathbf{v}=h(\dot{p})+\mathcal{H}\mathbf{v}.
+\end{aligned}
+\end{equation*}
+Associativity of multiplication on the set \(\operatorname{Aff}(\mathbb{A})=A_n(\mathfrak{K})\) of all affine automorphisms follows from associativity of composition on the set of arbitrary maps \(\mathbb{A}\to\mathbb{A}\) (see [ВА I]). Thus \(\operatorname{Aff}(\mathbb{A})\) is a group, called the \emph{\(n\)-dimensional affine group} of the affine space \(\mathbb{A}\). We have proved part of the following statement.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The set \(A_n(\mathfrak{K})\) of all affine automorphisms of an \(n\)-dimensional space \((\mathbb{A},V)\) over the field \(\mathfrak{K}\) forms a group. The affine automorphisms that fix a given point \(\dot{o}\in\mathbb{A}\) form a subgroup \(A_n(\mathfrak{K})_{\dot{o}}\subset A_n(\mathfrak{K})\) isomorphic to the general linear group \(GL(V)=GL_n(\mathfrak{K})\). The subgroup \(T=\{t_{\mathbf{v}}\mid\mathbf{v}\in V\}\) of translations of the space \(\mathbb{A}\) is normal in \(A_n(\mathfrak{K})\) and is the kernel of the epimorphism \(D\) in the exact sequence}
+
+\begin{equation*}
+e\to T\xrightarrow{\varphi} A_n(\mathfrak{K})\xrightarrow{D} GL_n(\mathfrak{K})\to\bar{e}.
+\end{equation*}
+(Exactness means that \(\operatorname{Im}\varphi=\operatorname{Ker}D\).)
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Consider affine automorphisms \(f,g\in A_n(\mathfrak{K})_{\dot{o}}\). Since \(f(\dot{o}+\mathbf{x})=\dot{o}+\mathcal{F}\mathbf{x}\) and \(g(\dot{o}+\mathbf{x})=\dot{o}+\mathcal{G}\mathbf{x}\), we have \((f\circ g)(\dot{o}+\mathbf{x})=f(g(\dot{o}+\mathbf{x}))=f(\dot{o}+\mathcal{G}\mathbf{x})=\dot{o}+\mathcal{F}\mathcal{G}\mathbf{x}\), so \(f\circ g\in A_n(\mathfrak{K})_{\dot{o}}\). Similarly, \(f^{-1}\in A_n(\mathfrak{K})_{\dot{o}}\). The identity map also belongs to \(A_n(\mathfrak{K})_{\dot{o}}\). Hence \(A_n(\mathfrak{K})_{\dot{o}}\) is a subgroup of \(A_n(\mathfrak{K})\). The correspondence \(D\colon f\mapsto Df=\mathcal{F}\) for \(f\in A_n(\mathfrak{K})_{\dot{o}}\) is clearly an isomorphism from \(A_n(\mathfrak{K})_{\dot{o}}\) onto the group of all nonsingular linear operators, namely \(GL(V)\).
+
+We noted earlier that translations form a subgroup \(T\subset A_n(\mathfrak{K})\) isomorphic to the additive group of the space \(V\). Let \(t_{\mathbf{v}}\) be a translation and \(f\) an arbitrary affine automorphism with linear part \(\mathcal{F}\). Then
+
+\begin{equation*}
+\begin{aligned}
+(f^{-1}t_{\mathbf{v}}f)(\dot{p})
+&=(f^{-1}t_{\mathbf{v}})f(\dot{p})=f^{-1}\bigl(f(\dot{p})+\mathbf{v}\bigr)=\\
+&=f^{-1}\bigl(f(\dot{p})\bigr)+\mathcal{F}^{-1}\mathbf{v}
+=\dot{p}+\mathcal{F}^{-1}\mathbf{v}=t_{\mathcal{F}^{-1}\mathbf{v}}(\dot{p}).
+\end{aligned}
+\end{equation*}
+Since \(\dot{p}\) is arbitrary, it follows that
+
+\begin{equation}\label{book:equation:4:3:3:1}
+f^{-1}t_{\mathbf{v}}f=t_{\mathcal{F}^{-1}\mathbf{v}}.
+\end{equation}
+\OriginalAnchor{195}
+Equation \eqref{book:equation:4:3:3:1} shows that \(T\) is a normal subgroup of \(A_n(\mathfrak{K})\) and hence the kernel of some homomorphism. Let us find that homomorphism.
+
+The familiar map \(D\colon f\mapsto Df=\mathcal{F}\) has kernel \(\operatorname{Ker}D=\{f\in A_n(\mathfrak{K})\mid\mathcal{F}=\mathcal{E}\}\). Thus
+
+\begin{equation*}
+f\in\operatorname{Ker}D\implies f(\dot{p}+\mathbf{v})=f(\dot{p})+\mathbf{v}.
+\end{equation*}
+In this case, the vector \(\mathbf{u}=\overrightarrow{(p+\mathbf{v})f(p+\mathbf{v})}=\overrightarrow{(p+\mathbf{v})(f(p)+\mathbf{v})}=\overrightarrow{pf(p)}\) is independent of the point \(\dot{p}\) and \(f(\dot{p}+\mathbf{v})=(\dot{p}+\mathbf{u})+\mathbf{v}=(\dot{p}+\mathbf{v})+\mathbf{u}\), so \(f=t_{\mathbf{u}}\) is translation by the vector \(\mathbf{u}\). Thus \(\operatorname{Ker}D=T\). On the other hand, choosing an origin \(\dot{o}\) and constructing, for any \(\mathcal{F}\in GL(V)\), the map \(\dot{o}+\mathbf{v}\mapsto\dot{o}+\mathcal{F}\mathbf{v}\), we see that \(\operatorname{Im}D=GL(V)\), so \(D\) is an epimorphism. \BookProofEnd{}
+
+We now prove the following statement.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Every affine transformation \(f\colon\mathbb{E}\to\mathbb{E}\) with linear part \(\mathcal{F}\) can be written as \(f=t_{\mathbf{a}}g\), where \(t_{\mathbf{a}}\) is translation by the vector \(\mathbf{a}=\overrightarrow{of(o)}\) and \(g\) is an affine transformation fixing a given point \(\dot{o}\). The decomposition depends on \(\dot{o}\). If we replace \(\dot{o}\) by \(\dot{o}'\), the vector \(\mathbf{a}\) must be replaced by \(\mathbf{a}'=\mathbf{a}+(\mathcal{F}-\mathcal{E})\mathbf{b}\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Set \(\mathbf{a}=\overrightarrow{of(o)}\) and \(g=t_{\mathbf{a}}^{-1}f\). We already know that \(g\) is an affine transformation. We have \(g(\dot{o})=t_{\mathbf{a}}^{-1}\cdot f(\dot{o})=t_{-\mathbf{a}}\cdot f(\dot{o})=f(\dot{o})-\overrightarrow{of(o)}=\dot{o}\). Hence \(g\) fixes \(\dot{o}\).
+
+Replacing \(\dot{o}\) with another point \(\dot{o}'\) gives the vector \(\mathbf{a}'=\overrightarrow{o'f(o')}\). If \(\dot{o}'=\dot{o}+\mathbf{b}\), then \(f(\dot{o}')=f(\dot{o})+\mathcal{F}\mathbf{b}\), or equivalently \(\dot{o}'+\overrightarrow{o'f(o')}=\dot{o}+\overrightarrow{of(o)}+\mathcal{F}\mathbf{b}\), which yields
+
+\begin{equation*}
+\mathbf{a}'=\mathcal{F}\mathbf{b}-\mathbf{b}+\mathbf{a}=\mathbf{a}+(\mathcal{F}-\mathcal{E})\mathbf{b}.\qquad\square
+\end{equation*}
+With an origin \(\dot{o}\in\mathbb{A}\) fixed, we may regard the group \(\operatorname{Aff}(\mathbb{A})\) as the set \((GL(V),V)\) of pairs \((\mathcal{F},\mathbf{v})\), with action
+
+\begin{equation}\label{book:equation:4:3:4:1}
+(\mathcal{F},\mathbf{v})(\dot{o}+\mathbf{x})=\dot{o}+\mathcal{F}\mathbf{x}+\mathbf{v}
+\end{equation}
+and composition law
+
+\begin{equation}\label{book:equation:4:3:5:1}
+(\mathcal{F}_1,\mathbf{v}_1)\cdot(\mathcal{F}_2,\mathbf{v}_2)=(\mathcal{F}_1\mathcal{F}_2,\mathbf{v}_1+\mathcal{F}_1\mathbf{v}_2).
+\end{equation}
+Indeed, if \(f_i=(\mathcal{F}_i,\mathbf{v}_i)\), \(i=1,2\), then
+
+\begin{equation*}
+\begin{aligned}
+&(f_1\cdot f_2)(\dot{o}+\mathbf{x})=f_1\bigl(f_2(\dot{o}+\mathbf{x})\bigr)=\\
+&\qquad=f_1(\dot{o}+\mathcal{F}_2\mathbf{x}+\mathbf{v}_2)=\dot{o}+\mathcal{F}_1(\mathcal{F}_2\mathbf{x}+\mathbf{v}_2)+\mathbf{v}_1.
+\end{aligned}
+\end{equation*}
+This gives \eqref{book:equation:4:3:4:1} and \eqref{book:equation:4:3:5:1}.
+
+Now choose any coordinate system in \(\mathbb{A}\), say \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\). By definition, the coordinates of the point \(\dot{p}=\dot{o}+\mathbf{x}\) are
+\OriginalAnchor{196}
+the coordinates \(x_1,\ldots,\allowbreak x_n\) of the vector \(\overrightarrow{op}=\mathbf{x}=\sum x_i\mathbf{e}_i\). If \(f\) is an affine transformation with linear part \(Df=\mathcal{F}\), then
+
+\begin{equation*}
+f(\dot{p})=f(\dot{o})+\mathcal{F}\mathbf{x}=\dot{o}+\overrightarrow{\dot{o}f(\dot{o})}+\mathcal{F}\mathbf{x}.
+\end{equation*}
+Write the coordinates of \(f(\dot{p})\) as \(y_1,\ldots,\allowbreak y_n\). Also let \(\overrightarrow{\dot{o}f(\dot{o})}=\sum b_i\mathbf{e}_i\), and let \(F=(f_{ij})\) be the matrix of the linear operator \(\mathcal{F}\), so that
+
+\begin{equation*}
+(\mathcal{F}\mathbf{x})_i=\sum_{j=1}^n f_{ij}x_j.
+\end{equation*}
+Putting these together gives
+
+\begin{equation}\label{book:equation:4:3:6:1}
+y_i=\sum_{j=1}^n f_{ij}x_j+b_i,\qquad i=1,\ldots,n.
+\end{equation}
+In short,
+
+\begin{equation*}
+Y=FX+B,
+\end{equation*}
+where \(Y\), \(X\), and \(B\) are the corresponding coordinate columns. Compare equation \eqref{book:equation:4:1:3:1} in § \ref{book:section:4:1}, or better still equation \eqref{book:equation:2:1:3:1} in Chapter \ref{book:chapter:2}, § \ref{book:section:2:1}.
+
+\refstepcounter{subsection}\label{book:subsection:4:3:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Motions of Euclidean space.}{2. Motions of Euclidean space.}}
+\textbf{\thesubsection. Motions of Euclidean space.} Let \((\mathbb{E},V,\rho)\) be a Euclidean (point) space of dimension \(n\). We assume by default that \(\mathfrak{K}=\mathbb{R}\).
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:3:definition:1}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A \emph{motion} (or \emph{isometry}) of the space \(\mathbb{E}\) is any map \(f\colon\mathbb{E}\to\mathbb{E}\) that preserves distances, so that
+
+\begin{equation}\label{book:equation:4:3:7:1}
+\rho\bigl(f(\dot{p}),f(\dot{q})\bigr)=\rho(\dot{p},\dot{q})
+\end{equation}
+for all \(\dot{p},\dot{q}\in\mathbb{E}\).
+
+The definition of a motion \(f\) makes no assumption that \(f\) is an affine transformation. The following theorem shows that \(f\) is indeed affine.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{A map \(f\colon\mathbb{E}\to\mathbb{E}\) is a motion if and only if \(f\) is an affine transformation whose linear part \(\mathcal{F}\) is an orthogonal linear operator on \(V\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} One direction is almost immediate. Indeed, any affine transformation with orthogonal linear part \(\mathcal{F}\) satisfies \eqref{book:equation:4:3:7:1}.
+
+\begin{equation*}
+\begin{aligned}
+\rho\bigl(f(\dot{p}),f(\dot{q})\bigr)
+&=\rho\bigl(f(\dot{p}),f(\dot{p}+\mathbf{v})\bigr)
+=\bigl\|\overrightarrow{f(\dot{p})f(\dot{p}+\mathbf{v})}\bigr\|=\\
+&=\|\mathcal{F}(\mathbf{v})\|=\|\mathbf{v}\|
+=\bigl\|\overrightarrow{\dot{p}(\dot{p}+\mathbf{v})}\bigr\|
+=\bigl\|\overrightarrow{pq}\bigr\|=\rho(\dot{p},\dot{q}).
+\end{aligned}
+\end{equation*}
+In particular, every translation is a motion.
+
+The main work lies in proving the converse. We divide the proof into several steps.
+
+1. A direct check shows that the composition of two motions is a motion. Let \(f\) be a motion and \(\dot{o}\) a fixed
+\OriginalAnchor{197}
+point. Set \(\dot{o}'=f(\dot{o})\) and \(\mathbf{a}=\overrightarrow{oo'}\), and let \(t_{\mathbf{a}}\) be translation by the vector \(\mathbf{a}\). Then \(g=t_{\mathbf{a}}^{-1}\cdot f\) is also a motion. Since
+
+\begin{equation*}
+g(\dot{o})=t_{\mathbf{a}}^{-1}\bigl(f(\dot{o})\bigr)=t_{\mathbf{a}}^{-1}(\dot{o}')=\dot{o},
+\end{equation*}
+we have \(f=t_{\mathbf{a}}g\) with \(g(\dot{o})=\dot{o}\). Thus every motion is the composition of a translation (parallel displacement) and a motion \(g\) that fixes the point \(\dot{o}\). It suffices to show that \(g\) is an affine transformation with orthogonal linear part.
+
+2. We now have a motion \(g\) with \(g(\dot{o})=\dot{o}\). Define the map \(\mathcal{G}\colon V\to V\) by setting \(\mathcal{G}\mathbf{x}=\overrightarrow{\dot{o}g(\dot{o}+\mathbf{x})}\), or equivalently
+
+\begin{equation}\label{book:equation:4:3:8:1}
+g(\dot{o}+\mathbf{x})=\dot{o}+\mathcal{G}\mathbf{x}.
+\end{equation}
+The map \(\mathcal{G}\) has the following properties.
+
+\begin{equation}\label{book:equation:4:3:9:1}
+\mathcal{G}\mathbf{0}=\mathbf{0},\qquad
+\|\mathcal{G}\mathbf{x}-\mathcal{G}\mathbf{y}\|=\|\mathbf{x}-\mathbf{y}\|.
+\end{equation}
+Indeed, \(g(\dot{o})=\dot{o}\Longrightarrow\mathcal{G}\mathbf{0}=\mathbf{0}\). Now set \(\dot{p}=\dot{o}+\mathbf{x}\) and \(\dot{q}=\dot{o}+\mathbf{y}\). Then \(\rho(\dot{p},\dot{q})=\|\mathbf{y}-\mathbf{x}\|\), since \(\dot{q}=\dot{p}+\mathbf{y}-\mathbf{x}\) and \(\overrightarrow{pq}=\mathbf{y}-\mathbf{x}\). Because \(g\) is a motion, \(\rho(g(\dot{p}),g(\dot{q}))=\rho(\dot{p},\dot{q})=\|\mathbf{y}-\mathbf{x}\|\). By \eqref{book:equation:4:3:8:1}, \(g(\dot{p})=\dot{o}+\mathcal{G}\mathbf{x}\) and \(g(\dot{q})=\dot{o}+\mathcal{G}\mathbf{y}\), so \(\rho(g(\dot{p}),g(\dot{q}))=\|\mathcal{G}\mathbf{y}-\mathcal{G}\mathbf{x}\|\). Together these give \eqref{book:equation:4:3:9:1}.
+
+Setting \(\mathbf{y}=\mathbf{0}\) in \eqref{book:equation:4:3:9:1} gives
+
+\begin{equation}\label{book:equation:4:3:10:1}
+\|\mathcal{G}\mathbf{x}\|=\|\mathbf{x}\|.
+\end{equation}
+3. The map \(\mathcal{G}\) preserves the inner product, so
+
+\begin{equation}\label{book:equation:4:3:11:1}
+(\mathcal{G}\mathbf{x}\mid\mathcal{G}\mathbf{y})=(\mathbf{x}\mid\mathbf{y}).
+\end{equation}
+Indeed, by \eqref{book:equation:4:3:9:1},
+
+\begin{equation*}
+\begin{aligned}
+&\|\mathbf{x}\|^2-2(\mathbf{x}\mid\mathbf{y})+\|\mathbf{y}\|^2
+=(\mathbf{x}-\mathbf{y}\mid\mathbf{x}-\mathbf{y})=\|\mathbf{x}-\mathbf{y}\|^2
+=\|\mathcal{G}\mathbf{x}-\mathcal{G}\mathbf{y}\|^2=\\
+&\qquad=(\mathcal{G}\mathbf{x}-\mathcal{G}\mathbf{y}\mid\mathcal{G}\mathbf{x}-\mathcal{G}\mathbf{y})
+=\|\mathcal{G}\mathbf{x}\|^2-2(\mathcal{G}\mathbf{x}\mid\mathcal{G}\mathbf{y})+\|\mathcal{G}\mathbf{y}\|^2.
+\end{aligned}
+\end{equation*}
+Combining this identity with \eqref{book:equation:4:3:10:1} gives \eqref{book:equation:4:3:11:1}.
+
+4. The map \(\mathcal{G}\) is linear. To see this, set \(\mathbf{z}=\mathbf{x}+\mathbf{y}\), so that \(\|\mathbf{z}-\mathbf{x}-\mathbf{y}\|^2=0\). Expanding this equality gives
+
+\begin{equation*}
+\|\mathbf{z}\|^2+\|\mathbf{x}\|^2+\|\mathbf{y}\|^2
+-2(\mathbf{z}\mid\mathbf{x})-2(\mathbf{z}\mid\mathbf{y})+2(\mathbf{x}\mid\mathbf{y})=0.
+\end{equation*}
+Using \eqref{book:equation:4:3:10:1} and \eqref{book:equation:4:3:11:1}, we obtain
+
+\begin{equation*}
+\|\mathcal{G}\mathbf{z}\|^2+\|\mathcal{G}\mathbf{x}\|^2+\|\mathcal{G}\mathbf{y}\|^2
+-2(\mathcal{G}\mathbf{z}\mid\mathcal{G}\mathbf{x})-2(\mathcal{G}\mathbf{z}\mid\mathcal{G}\mathbf{y})
++2(\mathcal{G}\mathbf{x}\mid\mathcal{G}\mathbf{y})=0,
+\end{equation*}
+which is equivalent to \(\|\mathcal{G}\mathbf{z}-\mathcal{G}\mathbf{x}-\mathcal{G}\mathbf{y}\|=0\), or \(\mathcal{G}\mathbf{z}-\mathcal{G}\mathbf{x}-\mathcal{G}\mathbf{y}=0\). Hence
+
+\begin{equation*}
+\mathcal{G}(\mathbf{x}+\mathbf{y})=\mathcal{G}\mathbf{x}+\mathcal{G}\mathbf{y}.
+\end{equation*}
+The equality \(\mathcal{G}(\lambda\mathbf{x})=\lambda\mathcal{G}\mathbf{x}\) follows in the same way.
+
+\OriginalAnchor{198}
+5. Conclusion of the proof. By \eqref{book:equation:4:3:8:1} and steps 3 and 4, \(g\) is an affine transformation with the orthogonal linear operator \(\mathcal{G}\) as its linear part. \BookProofEnd{}
+
+The following theorem refines the argument in step 1 of the proof of Theorem \ref{book:statement:4:3:theorem:3}.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \(f\) be a motion of Euclidean space \((\mathbb{E},V,\rho)\) whose linear part is the orthogonal linear operator \(\mathcal{F}\). There is a decomposition of \(V\) as a direct sum of orthogonal subspaces invariant under \(\mathcal{F}\),}
+
+\begin{equation}\label{book:equation:4:3:12:1}
+V=L\oplus L^\perp,
+\end{equation}
+\emph{and there is a point \(\dot{o}\in\mathbb{E}\) such that \(\mathcal{F}\mathbf{x}=\mathbf{x}\) for all \(\mathbf{x}\in L\), with \(f=t_{\mathbf{a}}\cdot g\), \(\mathbf{a}\in L\), and \(g(\dot{o})=\dot{o}\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Let \(L\) be the set of all vectors in \(V\) fixed by \(\mathcal{F}\). This is clearly a vector subspace invariant under \(\mathcal{F}\). As we know from Chapter \ref{book:chapter:3}, § \ref{book:section:3:1}, Theorem \ref{book:statement:3:1:theorem:7}, \(L^\perp\) is also invariant under \(\mathcal{F}\), and the decomposition \eqref{book:equation:4:3:12:1} holds.
+
+Choose any point \(\dot{o}'\in\mathbb{E}\) and write \(f\) as \(f=t_{\mathbf{a}'}\cdot g'\) with \(g'(\dot{o}')=\dot{o}'\). On replacing \(\dot{o}'\) by \(\dot{o}=\dot{o}'+\mathbf{x}\), the vector \(\mathbf{a}'\) becomes \(\mathbf{a}=\mathbf{a}'+(\mathcal{F}-\mathcal{E})\mathbf{x}\) (Theorem \ref{book:statement:4:3:theorem:2}), and \(g'\) becomes \(g\) with \(g(\dot{o})=\dot{o}\).
+
+Let \(\mathbf{a}'=\mathbf{b}+\mathbf{c},\mathbf{x}=\mathbf{y}+\mathbf{z}\), where \(\mathbf{b},\mathbf{y}\in L\) and \(\mathbf{c},\mathbf{z}\in L^\perp\). We now choose \(\mathbf{x}\) appropriately. The restriction of the linear operator \(\mathcal{F}-\mathcal{E}\) to \(L^\perp\) has trivial kernel because \(L\cap L^\perp=0\). Thus \((\mathcal{F}-\mathcal{E})|_{L^\perp}\) is nonsingular. In particular, there is a vector \(\mathbf{z}\in L^\perp\) with \((\mathcal{F}-\mathcal{E})\mathbf{z}=-\mathbf{c}\). It follows that
+
+\begin{equation*}
+\mathbf{a}=\mathbf{b}+\mathbf{c}-\mathbf{c}=\mathbf{b}\in L.\qquad\square
+\end{equation*}
+\refstepcounter{subsection}\label{book:subsection:4:3:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. The isometry group.}{3. The isometry group.}}
+\textbf{\thesubsection. The isometry group.} Affine transformations form a group (Theorem \ref{book:statement:4:3:theorem:1}), and orthogonal linear operators form a group (Chapter \ref{book:chapter:3}, § \ref{book:section:3:2}, Theorem \ref{book:statement:3:2:theorem:2}). By Theorem \ref{book:statement:4:3:theorem:3}, all motions of the Euclidean space \(\mathbb{E}\) therefore form a group as well. We call it the \emph{isometry group} of \(\mathbb{E}\) and denote it by \(\operatorname{Iso}(\mathbb{E})\). Since any two Euclidean spaces of the same dimension are isomorphic (§ \ref{book:section:4:2}, Theorem \ref{book:statement:4:2:theorem:1}), there is only one isometry group in each dimension up to isomorphism. Clearly, \(\operatorname{Iso}(\mathbb{E})\) is a subgroup of the affine group \(\operatorname{Aff}(\mathbb{E})\). The group \(\operatorname{Iso}(\mathbb{E})\) contains the translation subgroup \(T\), which is isomorphic to the additive group of the vector space \(V\). The subgroup of motions that fix a given point \(\dot{o}\in\mathbb{E}\) is isomorphic to the orthogonal group \(O(n)\), where \(n=\dim\mathbb{E}\). If \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) is a rectangular coordinate system in \(\mathbb{E}\), then the motion \(f\) can be written as
+
+\begin{equation}\label{book:equation:4:3:13:1}
+Y=FX+A,
+\end{equation}
+where \(X=[x_1,\ldots,\allowbreak x_n]\) and \(Y=[y_1,\ldots,\allowbreak y_n]\) are the coordinate columns of the points \(\dot{p}\)
+\OriginalAnchor{199}
+and \(f(\dot{p})\), respectively. \(A=[a_1\ldots,a_n]\) is the coordinate column of the vector \(\mathbf{a}\in V\) corresponding to the translation \(t_{\mathbf{a}}\). The matrix \(F\) is an orthogonal matrix.
+
+If \(F\in SO(n)\), that is, \(\det F=1\), then \(f\) is called a \emph{proper motion}. Denote the group of all proper motions of the space \(\mathbb{E}\) by \(\operatorname{Iso}_+(\mathbb{E})\) (we will have no occasion to use this notation).
+
+The elements of the isometry group, the motions, occur frequently in geometry and mechanics. It is worth examining their geometric meaning for small values of \(n\).
+
+The case \(n=1\). The general formula \eqref{book:equation:4:3:13:1} gives
+
+\begin{equation}\label{book:equation:4:3:14:1}
+y=\varepsilon x+a,
+\end{equation}
+where \(\varepsilon=\pm1\) (because the one-dimensional linear operator is orthogonal) and \(a\) is a constant corresponding to the translation. When \(\varepsilon=1\), we obtain a translation of the line. When \(\varepsilon=-1\), rewriting \eqref{book:equation:4:3:14:1} as
+
+\begin{equation*}
+y-a/2=-(x-a/2),
+\end{equation*}
+suggests choosing a new origin by setting \(x=x'+a/2\) and \(y=y'+a/2\). The formula \(y'=-x'\) then shows that this is a \emph{reflection} (symmetry) of the line about a point \(\dot{o}'\).
+
+The case \(n=2\). Choose a rectangular coordinate system \(\{\dot{o};\mathbf{e}_1,\mathbf{e}_2\}\) in which the linear part \(\mathcal{F}\) of the motion \(f\) takes its canonical form (Chapter \ref{book:chapter:3}, § \ref{book:section:3:3}, Theorem \ref{book:statement:3:3:theorem:10}). Then the coordinate expression for \(f\) reduces to one of the following.
+
+\begin{equation*}
+\begin{alignedat}{3}
+1)\quad &x'=x+a, \qquad &2)\quad &x'=x+a, \qquad &3)\quad &x'=x\cos\varphi-y\sin\varphi+a,\\
+&y'=y+b; &&y'=-y+b; &&y'=x\sin\varphi+y\cos\varphi+b.
+\end{alignedat}
+\end{equation*}
+In case 1) we have a translation by the vector \(a\mathbf{e}_1+b\mathbf{e}_2\). In case 2) we move the origin to \(\dot{o}'=(0,b/2)\) and introduce new coordinates \(\xi\) and \(\eta\).
+
+\begin{equation*}
+x=\xi\ (x'=\xi'),\qquad y=\eta+b/2\ (y'=\eta'+b/2).
+\end{equation*}
+The formulas in 2) now become
+
+\begin{equation*}
+\xi'=\xi+a,\qquad\eta'=-\eta.
+\end{equation*}
+In case 3), if \(\varphi\ne0\), move the origin to \(\dot{o}'=(x_0,y_0)\), where \(x_0\) and \(y_0\) are determined by the system
+
+\begin{equation*}
+\begin{aligned}
+x_0\cos\varphi-y_0\sin\varphi+a&=x_0,\\
+x_0\sin\varphi+y_0\cos\varphi+b&=y_0.
+\end{aligned}
+\end{equation*}
+Geometrically, this means that \(f(\dot{o}')=\dot{o}'\). The existence of \(\dot{o}'\) also follows from Theorem \ref{book:statement:4:3:theorem:4}. In its notation, \(L=0\) (there are no nonzero fixed vectors under \(\mathcal{F}\)) and \(t_{\mathbf{a}}=e\), so \(f=g\) is a
+\OriginalAnchor{200}
+pure rotation. To see this formally, introduce new coordinates \(\xi\) and \(\eta\),
+
+\begin{equation*}
+\begin{alignedat}{2}
+x&=\xi+x_0 \qquad &(x'&=\xi'+x_0),\\
+y&=\eta+y_0 &(y'&=\eta'+y_0),
+\end{alignedat}
+\end{equation*}
+after which the formulas in 3) become
+
+\begin{equation*}
+\begin{aligned}
+\xi'&=\xi\cos\varphi-\eta\sin\varphi,\\
+\eta'&=\xi\sin\varphi+\eta\cos\varphi.
+\end{aligned}
+\end{equation*}
+This proves the following theorem.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:5}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Every proper motion of the plane is either a translation or a rotation about some point. A proper motion that fixes a point is therefore a rotation about that point. An improper motion of the plane reduces to a reflection in a line (the \(\xi\)-axis here) and a translation of the plane along that line. If an improper motion has even one fixed point, it fixes an entire line pointwise.}
+
+The case \(n=3\). We again use Theorem \ref{book:statement:3:3:theorem:10} of Chapter \ref{book:chapter:3}, § \ref{book:section:3:3}, to choose a rectangular coordinate system for three-dimensional Euclidean space \(\mathbb{E}\). We choose \(\{\dot{o};\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3\}\) so that the linear part \(\mathcal{F}\) of the motion \(f\) takes its canonical form. Only a few coordinate expressions for \(f\) are possible.
+
+\begin{equation*}
+\begin{alignedat}{2}
+1)\quad &x'=x+a, \qquad &2)\quad &x'=x\cos\varphi-y\sin\varphi+a,\\
+&y'=y+b, &&y'=x\sin\varphi+y\cos\varphi+b,\\
+&z'=z+c; &&z'=z+c;
+\end{alignedat}
+\end{equation*}
+\begin{equation*}
+\begin{alignedat}{2}
+3)\quad &x'=x+a, \qquad &4)\quad &x'=x\cos\varphi-y\sin\varphi+a,\\
+&y'=y+b, &&y'=x\sin\varphi+y\cos\varphi+b,\\
+&z'=-z+c; &&z'=-z+c.
+\end{alignedat}
+\end{equation*}
+In case 1) we have a translation by the vector \(a\mathbf{e}_1+b\mathbf{e}_2+c\mathbf{e}_3\).
+
+In case 2), if \(\varphi\ne0\), we proceed as in the plane and move the origin to \(\dot{o}'=(x_0,y_0,0)\), obtaining
+
+\begin{equation*}
+\begin{aligned}
+\xi'&=\xi\cos\varphi-\eta\sin\varphi,\\
+\eta'&=\xi\sin\varphi+\eta\cos\varphi,\\
+\mu'&=\mu+c.
+\end{aligned}
+\end{equation*}
+Thus \(f\) is a translation by the vector \((0,0,c)\) along the line \(\dot{o}'\mu\) combined with a rotation about the same line through an angle \(\varphi\). In mechanics this is called a \emph{screw motion}, as when a nut is threaded onto a bolt.
+
+\OriginalAnchor{201}
+In case 3), we introduce new coordinates \(\xi,\eta,\mu\) by setting
+
+\begin{equation*}
+\begin{array}{ll}
+x=\xi, & x'=\xi',\\
+y=\eta, & y'=\eta',\\
+z=\mu+c/2; & z'=\mu'+c/2,
+\end{array}
+\end{equation*}
+and obtain the formulas
+
+\begin{equation*}
+\xi'=\xi+a,\qquad \eta'=\eta+b,\qquad \mu'=-\mu,
+\end{equation*}
+which show that \(f\) reduces to a reflection in the plane \(\Pi=\dot{o}\xi\eta\) and a translation by the vector \((a,b,0)\), which is coplanar with that plane.
+
+In case 4), a combination of cases 2) and 3), the formulas take the form
+
+\begin{equation*}
+\begin{aligned}
+\xi'&=\xi\cos\varphi-\eta\sin\varphi,\\
+\eta'&=\xi\sin\varphi+\eta\cos\varphi,\\
+\mu'&=-\mu,
+\end{aligned}
+\end{equation*}
+It follows that \(f\) is a reflection in the plane \(\dot{o}\xi\eta\) combined with a rotation about the axis \(\dot{o}\mu\) through the angle \(\varphi\).
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:6}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{A proper motion \(f\) of three-dimensional Euclidean space \(\mathbb{E}\) is always a screw motion. In other words, \(f\) reduces to a translation along a line and a rotation about the same line (screw motions include pure translations and pure rotations).}
+
+\emph{An improper motion is a reflection in some plane \(\Pi\) combined either with a translation by a vector coplanar with the same plane \(\Pi\) or with a rotation through an angle \(\varphi\) about a line perpendicular to the plane \(\Pi\) (when \(\varphi=\pi\), the result is a point reflection).}
+
+Special cases of Theorem \ref{book:statement:4:3:theorem:6} include \emph{Euler’s theorem} (1776), which states that every displacement of a rigid body with one fixed point \(\dot{o}\) is a rotation about some axis (passing through \(\dot{o}\)), and \emph{Chasles’s theorems} (1830), which state that every displacement of a body can be effected by translating it in some direction and rotating it about an axis with that direction.
+
+\refstepcounter{subsection}\label{book:subsection:4:3:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Linear geometry associated with a group.}{4. Linear geometry associated with a group.}}
+\textbf{\thesubsection. Linear geometry associated with a group.} According to the view that gained general acceptance more than 125 years ago and was first set out clearly by F. Klein in his “Erlangen Program” (1872), geometry is to be understood as the collection of invariants of a given group \(G\). Let \(\Gamma\) be a set, or what we shall also call a space of points, and let \(G\) be a subgroup of the group of all bijections \(\Gamma\to\Gamma\). The geometry
+\OriginalAnchor{202}
+associated with \(G\) studies the properties of spatial \emph{figures} (or spatial configurations of points) in \(\Gamma\) that remain unchanged under transformations from \(G\).
+
+All figures are partitioned into classes of \(G\)-congruent figures. Specifically, a figure \(\Phi_1\) is called congruent (or equal) to a figure \(\Phi_2\) (\(\Phi_1\stackrel{G}{\sim}\Phi_2\)) if \(\Phi_2=g(\Phi_1)\) for at least one element \(g\in G\). It follows directly from the group axioms that congruence is an equivalence relation and hence has the following properties.
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+Reflexivity (since \(\Phi_1\stackrel{G}{\sim}\Phi_1\Longleftrightarrow\Phi_1=e(\Phi_1)\), where \(e\) is the identity element of the group \(G\)).
+
+\item 
+Symmetry (since \(\Phi_2=g(\Phi_1)\Longrightarrow\Phi_1=g^{-1}(\Phi_2)\) and \(g^{-1}\in G\), and hence \(\Phi_1\stackrel{G}{\sim}\Phi_2\Leftrightarrow\Phi_2\stackrel{G}{\sim}\Phi_1\)).
+
+\item 
+Transitivity (since \(\Phi_1=g(\Phi_2)\), \(\Phi_2=h(\Phi_3)\Longrightarrow\Phi_1=(gh)(\Phi_3)\)).
+
+\end{enumerate}
+Thus the classes of congruent figures are disjoint. The spaces \(\Gamma\) considered in linear geometries are either linear (vector) spaces or spaces derived from linear spaces. The most familiar examples are \emph{Euclidean geometry} (\(\Gamma=\mathbb{E},\ G=\mathrm{Iso}(\mathbb{E})\)) and \emph{affine geometry} (\(\Gamma=\mathbb{A},\ G=\mathrm{Aff}(\mathbb{A})\)). Even these two geometries differ in the sets of figures they study. Elementary Euclidean geometry in the plane deals with lines, angles, triangles, circles, and so on, as well as with relations among the linear and angular elements of various figures. In affine geometry we must give up everything that depends on the distance between points. We will consider some of the simplest properties of figures in affine and Euclidean geometry.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:7}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \((\mathbb{E},V,\rho)\) be a Euclidean space. Any two flats \(\Pi,\ \Pi'\in\mathbb{E}\) are \(G\)-congruent (\(G=\mathrm{Iso}(\mathbb{E})\)) if and only if \(\dim\Pi=\dim\Pi'\). In particular, all points are congruent. The same holds for an affine space \((\mathbb{A},V)\) and the group \(G=\mathrm{Aff}(\mathbb{A})\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Indeed, if \(\Pi=\dot{p}+U\) and \(\Pi'=\dot{p}'+U'\), and if \(f(\Pi)=\Pi'\) for \(f\in G\), then \(Df(U)=U'\). Since \(\det f:=\det Df\ne0\), we have \(\dim U=\dim U'\), and by definition \(\dim\Pi=\dim\Pi'\).
+
+Conversely, let \(\dim\Pi=\dim\Pi'=m\). In \(U\) (respectively, in \(U'\)), choose an orthonormal basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)\) (respectively, \((\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_m')\)) and extend it to an orthonormal basis \(\mathbf{e}_i\) (respectively, \(\mathbf{e}_i'\)) of the whole vector space \(V\). There is an orthogonal linear operator \(\mathcal{F}\colon V\to V\) for which \(\mathcal{F}\mathbf{e}_i=\mathbf{e}_i'\). The motion \(f\) satisfying \(f(\dot{p})=\dot{p}'\) and \(Df=\mathcal{F}\) takes \(\Pi\) to \(\Pi'\).
+
+For an affine space \((\mathbb{A},V)\), the argument is entirely analogous. The orthonormality and orthogonality requirements can simply be dropped. \BookProofEnd{}
+
+\OriginalAnchor{203}
+Another way to express the congruence of points noted in Theorem \ref{book:statement:4:3:theorem:7} is to say that the group \(G\) acts transitively on the points of \(\mathbb{E}\) (respectively, \(\mathbb{A}\)). Transitivity is the most important property of the group \(G\) and its associated geometry. Without it we could no longer “compare” different figures. In affine geometry, the group \(\mathrm{Aff}(\mathbb{A})\) has a much stronger property.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:8}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{In affine geometry, any two sets \(\{\dot{p}_0,\ldots,\allowbreak \dot{p}_m\}\) and \(\{\dot{p}_0',\ldots,\allowbreak \dot{p}_m'\}\) in \((\mathbb{A},V)\), each consisting of \(m+1\) points in general position, with \(0\leqslant m\leqslant n\), are congruent.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Extend the given sets to sets of points \(\{\dot{p}_0,\ldots,\allowbreak \dot{p}_n\}\) and \(\{\dot{p}_0',\ldots,\allowbreak \dot{p}_n'\}\), where \(n=\dim\mathbb{A}\), that are also in general position. By definition, this means that the vectors \((\mathbf{e}_1=\overrightarrow{p_0p_1},\ldots,\allowbreak \mathbf{e}_n=\overrightarrow{p_0p_n})\) form one basis of \(V\), and \((\mathbf{e}_1'=\overrightarrow{p_0'p_1'},\ldots,\allowbreak \mathbf{e}_n'=\overrightarrow{p_0'p_n'})\) form another. There is a nonsingular linear operator \(\mathcal{F}\colon V\to V\) with \(\mathcal{F}\mathbf{e}_i=\mathbf{e}_i'\). Setting \(f(\dot{p}_0+\mathbf{x})=\dot{p}_0'+\mathcal{F}\mathbf{x}\) gives the desired affine transformation \(f\colon\mathbb{A}\to\mathbb{A}\), taking \(\dot{p}_i\) to \(\dot{p}_i'\) for \(i=0,1,\ldots,\allowbreak n\). \BookProofEnd{}
+
+Clearly, Theorem \ref{book:statement:4:3:theorem:8} already fails in Euclidean geometry for \(m=1\), since for \(\mathrm{Iso}(\mathbb{E})\)-congruence of the pairs of points \(\dot{p},\dot{q}\) and \(\dot{p}',\dot{q}'\) it is necessary that \(\rho(\dot{p},\dot{q})=\rho(\dot{p}',\dot{q}')\). This condition is also sufficient, as the proof of Theorem \ref{book:statement:4:3:theorem:7} shows.
+
+The geometric meaning of affine automorphisms can also be seen from the following argument. Consider any bijection \(f\colon\mathbb{A}\to\mathbb{A}\) for which
+
+\begin{equation}\label{book:equation:4:3:15:1}
+\overrightarrow{rs}=\lambda\overrightarrow{pq}\Longrightarrow
+\overrightarrow{f(r)f(s)}=\lambda\overrightarrow{f(p)f(q)}\quad\forall\lambda\in\mathbb{R}
+\end{equation}
+(the field \(\mathbb{R}\) can be replaced here by any other field). Geometrically, this means that \(f\) takes collinear points to collinear points, or, equivalently, maps an affine line onto another affine line.\footnote{Translator’s note. Equation \eqref{book:equation:4:3:15:1} preserves the scalar \(\lambda\) itself. Collinearity alone is a weaker requirement. For example, coordinatewise complex conjugation takes complex affine lines to complex affine lines but changes the simple ratio \(i\) to \(-i\).}
+
+Setting \(\mathcal{F}(\overrightarrow{pq})=\overrightarrow{f(p)f(q)}\), we see (when \(\lambda=1\)) that the map \(\mathcal{F}\colon V\to V\) is independent of the choice of points \(\dot{r},\dot{s}\in\mathbb{A}\) such that \(\overrightarrow{rs}=\overrightarrow{pq}\) and is determined entirely by the vector \(\overrightarrow{pq}\) itself. We shall prove that the map \(\mathcal{F}\) defined in this way is linear. The condition \(\mathcal{F}(\lambda\mathbf{v})=\lambda\mathcal{F}(\mathbf{v})\) follows from the definition of \(\mathcal{F}\) and from condition \eqref{book:equation:4:3:15:1}. Any two vectors \(\mathbf{u},\mathbf{v}\in V\) can be represented as \(\mathbf{u}=\overrightarrow{pq},\ \mathbf{v}=\overrightarrow{qr}\) for some points \(\dot{p},\dot{q},\dot{r}\in\mathbb{A}\), so \(\mathbf{u}+\mathbf{v}=\overrightarrow{pq}+\overrightarrow{qr}=\overrightarrow{pr}\) and
+
+\begin{equation*}
+\mathcal{F}(\mathbf{u}+\mathbf{v})=\overrightarrow{f(p)f(r)}=
+\overrightarrow{f(p)f(q)}+\overrightarrow{f(q)f(r)}=\mathcal{F}\mathbf{u}+\mathcal{F}\mathbf{v}.
+\end{equation*}
+Thus \(\mathcal{F}\) is a linear operator on \(V\). For any point \(\dot{q}=\dot{p}+\mathbf{x}\), we have
+
+\begin{equation*}
+f(\dot{q})=f(\dot{p})+\overrightarrow{f(p)f(q)},\qquad
+\overrightarrow{f(p)f(q)}=\mathcal{F}(\overrightarrow{pq})=\mathcal{F}\mathbf{x},
+\end{equation*}
+\OriginalAnchor{204}
+from which \(f(\dot{p}+\mathbf{x})=f(\dot{p})+\mathcal{F}\mathbf{x}\) follows. Thus a bijection \(f\) satisfying property \eqref{book:equation:4:3:15:1} is necessarily an affine transformation.
+
+The converse also holds. If \(f\) is an affine automorphism with linear part \(\mathcal{F}\) and if \(\overrightarrow{rs}=\lambda\overrightarrow{pq}\), then \(\mathcal{F}(\overrightarrow{rs})=\lambda\mathcal{F}(\overrightarrow{pq})\). But \(f(\dot{s})=f(\dot{r}+\overrightarrow{rs})=f(\dot{r})+\mathcal{F}(\overrightarrow{rs})\), so \(\mathcal{F}(\overrightarrow{rs})=\overrightarrow{f(r)f(s)}\). Similarly, \(\mathcal{F}(\overrightarrow{pq})=\overrightarrow{f(p)f(q)}\). We have proved the following theorem.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:9}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Property \eqref{book:equation:4:3:15:1} of a bijection \(f\colon\mathbb{A}\to\mathbb{A}\) characterizes affine transformations.}
+
+Now consider the special case in which \(\dot{p},\dot{q},\dot{r}\) are three points on one line (called \emph{collinear} points) and \(\dot{p}\ne\dot{q}\). Then there is a number \(\lambda\) such that
+
+\begin{equation*}\label{book:equation:4:3:15-prime:1}
+\overrightarrow{pr}=\lambda\overrightarrow{pq}.
+\tag{15\ensuremath{^{\prime}}}
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:3:definition:2}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The number \(\lambda\) in \eqref{book:equation:4:3:15-prime:1} is called the \emph{simple ratio} of the collinear points \(\dot{p},\dot{q},\dot{r}\) and is denoted by \([\dot{p},\dot{q},\dot{r}]\).
+
+The following corollary is immediate from Theorem \ref{book:statement:4:3:theorem:9}.
+
+\BookStatementStart\BookStatementLabel{book:statement:4:3:corollary:unnumbered}{Corollary}\textbf{\BookStatementHead{result}{Corollary}.} \emph{An affine transformation \(f\) of the space \(\mathbb{A}\) preserves collinearity of points and the simple ratio of a triple of collinear points.}
+
+Formula \eqref{book:equation:4:3:15-prime:1}, rewritten in the “additive” form \(\dot{r}-\dot{p}=\lambda(\dot{q}-\dot{p})\), simply means that any point \(\dot{r}\) on the line \(\Pi_{\dot{p},\dot{q}}\) can be written as \(\dot{r}=(1-\lambda)\dot{p}+\lambda\dot{q}\). In particular, \emph{betweenness} makes sense in affine geometry. The image of an interior point \(\dot{r}\) with \(0<\lambda<1\) lies in the interior of the image of the segment \(\dot{p}\dot{q}\). We noted earlier that the length of a segment is a notion of Euclidean geometry, whereas its midpoint is an affine notion.\footnote{Translator’s note. Betweenness uses the order of the scalar field. The segment and its interior here are defined over \(\mathbb R\), or over another field equipped with an order.}
+
+\refstepcounter{subsection}\label{book:subsection:4:3:5}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Affine transformations of Euclidean space.}{5. Affine transformations of Euclidean space.}}
+\textbf{\thesubsection. Affine transformations of Euclidean space.} We see the effects of affine transformations everywhere around us. Stretching a rubber band is the simplest example. Let us state a few more facts precisely. In § \ref{book:section:4:2}, subsection \ref{book:subsection:4:2:4}, we defined the volume \(v_n\) of the parallelepiped \(P(\dot{o}\dot{p}_1,\ldots,\allowbreak \dot{o}\dot{p}_n)\) with edges \(\dot{o}\dot{p}_1,\ldots,\allowbreak \dot{o}\dot{p}_n\) to be \(v_n=|\det(a_{ij})|_1^n\), where \((a_{ij})\) is the change-of-basis matrix from the orthonormal basis \((\mathbf{f}_1,\ldots,\allowbreak \mathbf{f}_n)\) of the Euclidean vector space \(V\) to the basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\), with \(\mathbf{e}_i=\overrightarrow{op_i},\ i=1,\ldots,\allowbreak n\). On the other hand, if \(g\) is an affine automorphism with linear part \(\mathcal{G}\), then the volume of the parallelepiped spanned by the vectors \(\mathcal{G}\mathbf{e}_1,\ldots,\allowbreak \mathcal{G}\mathbf{e}_n\) (more precisely, by the segments identified with those vectors) is \(v_n'=|\det(b_{jk})|\), where the matrix \((b_{jk})\) is computed as follows. Let
+
+\begin{equation*}
+\mathcal{G}\mathbf{f}_i=\sum_{j=1}^n g_{ji}\mathbf{f}_j.
+\end{equation*}
+\OriginalAnchor{205}
+Then
+
+\begin{equation*}
+\sum_j b_{jk}f_j:=\mathcal{G}\mathbf{e}_k=\sum_i a_{ik}\mathcal{G}\mathbf{f}_i=
+\sum_i a_{ik}\sum_j g_{ji}f_j=\sum_j\left(\sum_i g_{ji}a_{ik}\right)f_j,
+\end{equation*}
+that is, \(b_{jk}=\sum_i g_{ji}a_{ik}\), so
+
+\begin{equation*}
+B=GA.
+\end{equation*}
+Therefore,
+
+\begin{equation*}
+v_n'=|\det(b_{jk})|=|\det G|\cdot v_n=|\det g|\cdot v_n.
+\end{equation*}
+This gives the following conclusion.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:10}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Under an affine transformation of \(n\)-dimensional Euclidean space, the volume of a parallelepiped spanned by \(n\) vectors is multiplied by the absolute value of the determinant of the transformation. In other words, affine transformations preserve the ratios of volumes of parallelepipeds whenever the denominator is nonzero.}
+
+The same holds for the volumes of all other figures in Euclidean space.
+
+The following statement has a direct geometric interpretation.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:11}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Every nonsingular affine transformation \(f\) of an \(n\)-dimensional Euclidean space \((\mathbb{E},V)\) is the product of the following three transformations.}
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+\emph{A translation by some vector.}
+
+\item 
+\emph{A motion that fixes some point \(\dot{o}\).}
+
+\item 
+\emph{An affine transformation \(h\) that is the composition of \(n\) compressions (stretches) along mutually perpendicular axes intersecting at \(\dot{o}\).}
+
+\end{enumerate}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By Theorem \ref{book:statement:4:3:theorem:2}, \(f=t_{\mathbf{a}}\cdot g\), where \(g(\dot{o})=\dot{o}\) for some point \(\dot{o}\). If \(\mathcal{G}\) is the linear part of the transformation \(g\), then by Theorem \ref{book:statement:3:3:theorem:15} in § \ref{book:section:3:3} of Chapter \ref{book:chapter:3}, we have \(\mathcal{G}=\mathcal{D}\mathcal{H}\), where \(\mathcal{D}\) is an orthogonal linear operator on \(V\) and \(\mathcal{H}\) is a positive definite symmetric operator. By Theorem \ref{book:statement:3:3:theorem:6} in § \ref{book:section:3:3} of Chapter \ref{book:chapter:3}, we can choose a rectangular coordinate system in \(\mathbb{E}\), namely \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\), in which the operator \(\mathcal{H}\) takes the canonical form
+
+\begin{equation*}
+\mathcal{H}\mathbf{e}_i=\lambda_i\mathbf{e}_i,\qquad \lambda_i>0,\qquad i=1,\ldots,n.
+\end{equation*}
+Then
+
+\begin{equation}\label{book:equation:4:3:16:1}
+f=t_{\mathbf{a}}\cdot d\cdot h,\qquad
+d(\dot{o}+\mathbf{x})=\dot{o}+\mathcal{D}\mathbf{x},\qquad
+h(\dot{o}+\mathbf{x})=\dot{o}+\mathcal{H}\mathbf{x},
+\end{equation}
+so \(d\) is a motion of the space \(\mathbb{E}\), and \(h\) is an affine transformation that can also be written as the product
+
+\begin{equation}\label{book:equation:4:3:17:1}
+h=h_1h_2\ldots h_n.
+\end{equation}
+Here \(h_k\) is an affine transformation whose linear part \(\mathcal{H}_k\) satisfies
+
+\begin{equation*}
+\mathcal{H}_k\mathbf{e}_i=\mathbf{e}_i\quad\IfLabel\quad i\ne k;\qquad
+\mathcal{H}_k\mathbf{e}_k=\lambda_k\mathbf{e}_k.
+\end{equation*}
+Formulas \eqref{book:equation:4:3:16:1} and \eqref{book:equation:4:3:17:1} give the desired decomposition of the affine transformation \(f\). \BookProofEnd{}
+
+\OriginalAnchor{206}
+\refstepcounter{subsection}\label{book:subsection:4:3:6}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Convex sets.}{6. Convex sets.}}
+\textbf{\thesubsection. Convex sets.} Recall the definition of a barycentric combination of points from § \ref{book:section:4:1}, item \ref{book:subsection:4:1:5},
+
+\begin{equation}\label{book:equation:4:3:18:1}
+\dot{p}=\lambda_0\dot{p}_0+\lambda_1\dot{p}_1+\ldots+\lambda_m\dot{p}_m,\qquad
+\lambda_0+\lambda_1+\ldots+\lambda_m=1,
+\end{equation}
+and the definition of barycentric coordinates. For \(m=1\), the points given by \(\dot{p}=\lambda_0\dot{p}_0+\lambda_1\dot{p}_1\), with \(\lambda_0+\lambda_1=1\), range over the entire line \(\Pi_{\dot{p}_0,\dot{p}_1}\). The additional restriction \(0\leqslant\lambda_i\leqslant1\) for \(i=0,1\) gives the segment \(\dot{p}_0\dot{p}_1\). For \(m=2\), the points given by \(\dot{p}=\lambda_0\dot{p}_0+\lambda_1\dot{p}_1+\lambda_2\dot{p}_2\), with \(\lambda_0+\lambda_1+\lambda_2=1\) and \(\lambda_i>0\) for \(i=0,1,2\), range over the open triangle with vertices \(\dot{p}_0,\dot{p}_1,\dot{p}_2\).
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{08}
+\end{minipage}\end{figure}
+
+
+Indeed, an interior point \(\dot{p}\) of the triangle lies in the interior of a segment \(\dot{p}_0\dot{q}\), where \(\dot{q}\) is an interior point of the segment \(\dot{p}_1\dot{p}_2\). We have
+
+\begin{equation*}
+\begin{gathered}
+\dot{p}=\lambda_0\dot{p}_0+\lambda\dot{q},\qquad \lambda_0+\lambda=1,\quad \lambda_0>0,\quad \lambda>0,\\
+\dot{q}=\alpha_1\dot{p}_1+\alpha_2\dot{p}_2,\qquad \alpha_1+\alpha_2=1,\quad \alpha_1>0,\quad \alpha_2>0.
+\end{gathered}
+\end{equation*}
+Consequently,
+
+\begin{equation*}
+\dot{p}=\lambda_0\dot{p}_0+\lambda(\alpha_1\dot{p}_1+\alpha_2\dot{p}_2)=\lambda_0\dot{p}_0+\lambda_1\dot{p}_1+\lambda_2\dot{p}_2,
+\end{equation*}
+where \(\lambda_1=\lambda\alpha_1>0\), \(\lambda_2=\lambda\alpha_2>0\), and \(\lambda_0+\lambda_1+\lambda_2=1\) (by direct calculation or by Exercise \ref{book:statement:4:1:exercise:4} in § \ref{book:section:4:1}).
+
+Conversely, suppose \(\dot{p}=\lambda_0\dot{p}_0+\lambda_1\dot{p}_1+\lambda_2\dot{p}_2\), with \(\lambda_0+\lambda_1+\lambda_2=1\) and \(\lambda_i>0\) for \(i=0,1,2\). Then \(\dot{p}=\lambda_0\dot{p}_0+\lambda\dot{q}\), where \(\lambda=\lambda_1+\lambda_2>0\) and \(\lambda_0+\lambda=1\), and where \(\dot{q}=\alpha_1\dot{p}_1+\alpha_2\dot{p}_2\), with \(\alpha_1=\lambda_1/(\lambda_1+\lambda_2)\) and \(\alpha_2=\lambda_2/(\lambda_1+\lambda_2)\). Thus \(\alpha_1>0\), \(\alpha_2>0\), and \(\alpha_1+\alpha_2=1\). Hence \(\dot{q}\) is an interior point of the segment \(\dot{p}_1\dot{p}_2\), and \(\dot{p}\) is an interior point of the triangle with vertices \(\dot{p}_0,\dot{p}_1,\dot{p}_2\) (Fig. \ref{book:figure:08}).
+
+The same reasoning gives a tetrahedron for \(m=3\) and a simplex for any \(m\leqslant n\). More precisely, we give the following definition.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:3:definition:3}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The \emph{open \(m\)-dimensional simplex} with vertices at points \(\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_m\) in general position is the set of all points of the form \eqref{book:equation:4:3:18:1} with positive barycentric coordinates \(\lambda_0,\lambda_1,\ldots,\allowbreak \lambda_m\). Nonnegative barycentric coordinates with respect to \(\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_m\) give the points of the \emph{closed simplex} with vertices \(\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_m\).
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:12}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The image of any \(m\)-dimensional simplex under an affine automorphism is a simplex. In affine geometry, all open \(m\)-dimensional simplices are congruent to one another, as are all closed \(m\)-dimensional simplices.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} This is nearly immediate. Let \(f\colon\mathbb{A}\to\mathbb{A}\) be an affine transformation whose linear part is the linear operator \(\mathcal{F}\colon V\to V\). Applying \(f\) to both sides of \eqref{book:equation:4:3:18:1} with \(\lambda_i\geqslant0\), and using Proposition \ref{book:statement:4:1:proposition:2}(i) of § \ref{book:section:4:1}, we obtain
+
+\begin{equation*}
+f(\dot{p})=\lambda_0f(\dot{p}_0)+\lambda_1f(\dot{p}_1)+\ldots+\lambda_m f(\dot{p}_m),
+\end{equation*}
+\OriginalAnchor{207}
+so that \(f(\dot{p})\) lies in the simplex with vertices \(f(\dot{p}_0),f(\dot{p}_1),\ldots,\allowbreak f(\dot{p}_m)\). The second assertion of the theorem is a restatement of Theorem \ref{book:statement:4:3:theorem:8}. \BookProofEnd{}\footnote{Translator’s note. For an open simplex use \(\lambda_i>0\) throughout. An affine automorphism preserves affine independence, and applying the argument to \(f^{-1}\) gives equality of the image with the simplex on the image vertices. The open and closed cases are distinct in positive dimension, as \((0,1)\) and \([0,1]\) illustrate.}
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:3:definition:4}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Let \((\mathbb{A},V)\) be a real affine space. A subset \(M\subset\mathbb{A}\) is called \emph{convex} if, for any two of its points \(\dot{p},\dot{q}\), it contains the entire segment \(\dot{p}\dot{q}\).
+
+A simplex is an important example of a convex set. The intersection of any number of convex sets is clearly convex.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:3:definition:5}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The intersection of all convex sets containing a given set \(M\) is called the \emph{convex hull of \(M\)} and is denoted by \(C(M)\).
+
+Clearly, \(C(M)=M\) if and only if \(M\) is convex. In fact, the closed \(m\)-dimensional simplex with vertices \(\dot{p}_0,\ldots,\allowbreak \dot{p}_m\) is the convex hull of these points.
+
+\BookStatementStart\BookNumberedStatement{proposition}{book:statement:4:3:proposition:1}\textbf{\BookStatementHead{result}{Proposition \BookStatementValue}.} \emph{Let \(M\) be a nonempty convex set and let \(\dot{p}\in\mathbb{A}\). Then}\footnote{Translator’s note. For \(M=\varnothing\) the left side is \(\{p\}\) and the union on the right is empty.}
+
+\begin{equation*}
+C(M\cup\dot{p})=\bigcup\dot{p}\dot{q},\qquad \dot{q}\in M.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By definition, the segment \(\dot{p}\dot{q}\), for \(\dot{q}\in M\), lies in every convex set containing \(M\) and \(\dot{p}\). Therefore \(\bigcup_{\dot{q}\in M}\dot{p}\dot{q}\subset C(M\cup\dot{p})\).
+
+For the reverse inclusion, it suffices to verify that the set \(\bigcup\dot{p}\dot{q}\), with \(\dot{q}\in M\), is convex.
+
+Let \(\dot{q}_1,\dot{q}_2\in M\). Choose arbitrary points \(\dot{r}_1\in\dot{p}\dot{q}_1\) and \(\dot{r}_2\in\dot{p}\dot{q}_2\), and take a point \(\dot{r}\in\dot{r}_1\dot{r}_2\). We will show that \(\dot{r}\in\dot{p}\dot{q}\) for some point \(\dot{q}\) in \(M\). Suppose first that the points \(\dot{p}\), \(\dot{q}_1\), and \(\dot{q}_2\) are noncollinear. They then lie in their affine hull, the two-dimensional plane \(\Pi=A(\dot{p},\dot{q}_1,\dot{q}_2)\), where we can apply elementary geometry. In particular, the line \(\Pi_{\dot{p},\dot{r}}\) meets the segment \(\dot{q}_1\dot{q}_2\) at a point \(\dot{q}\). By the convexity of \(M\), we have \(\dot{q}\in M\). This gives \(\dot{r}\in\dot{p}\dot{q}\) and proves the assertion in this case. If the points \(\dot{p}\), \(\dot{q}_1\), and \(\dot{q}_2\) are collinear, we can take \(\dot{q}\) to be one of the points \(\dot{q}_1,\dot{q}_2\). \BookProofEnd{}\footnote{Translator’s note. The original reference to Figure \ref{book:figure:09} points to a diagram of collinear points. A single calculation covers both cases and \(r=p\). Write \(r_i=(1-s_i)p+s_iq_i\) and \(r=(1-t)r_1+tr_2\). Let \(s=(1-t)s_1+ts_2\). If \(s=0\), then \(r=p\). Otherwise \(r=(1-s)p+sq\), where \(q=((1-t)s_1q_1+ts_2q_2)/s\) belongs to the segment \(q_1q_2\) and hence to \(M\).}
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{09}
+\end{minipage}\end{figure}
+
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:13}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Suppose an affine-linear function \(f\) is defined on the convex hull \(S=C(\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_m)\) of a finite collection of points \(\dot{p}_i\), \(i=0,1,\ldots,\allowbreak m\). Then the function attains its maximum at one of the vertices.}\footnote{Translator’s note. The convex hull of finitely many points is a polytope and is a simplex exactly when its vertices are affinely independent. Use its vertices \(v_i\) as generators. If \(x=\sum_i a_iv_i\), with \(a_i\geqslant0\) and \(\sum_i a_i=1\), then \(f(x)=\sum_i a_if(v_i)\leqslant\max_i f(v_i)\), so a maximizing vertex always exists.}
+
+\begin{equation*}
+\max_{\dot{p}\in S} f(\dot{p})=\max_i f(\dot{p}_i).
+\end{equation*}
+\OriginalAnchor{208}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The assertion is immediate for \(m=0\). For \(m>0\), we proceed by induction. Assume that the maximum of \(f\) on the convex set \(M=C(\dot{p}_0,\ldots,\allowbreak \dot{p}_{m-1})\) is \(\max_{i<m}f(\dot{p}_i)\). By Proposition \ref{book:statement:4:3:proposition:1}, every point \(\dot{s}\in S\) belongs to some segment \(\dot{p}_m\dot{q}\) with \(\dot{q}\in M\), so
+
+\begin{equation*}
+\dot{s}=\dot{p}_m+\lambda\overrightarrow{p_mq},\qquad 0\leqslant\lambda\leqslant1.
+\end{equation*}
+If \(\mathcal{F}\) is the linear part of \(f\), then
+
+\begin{equation*}
+f(\dot{s})=f(\dot{p}_m)+\lambda\mathcal{F}(\overrightarrow{p_mq}),\qquad
+\mathcal{F}(\overrightarrow{p_mq})=f(\dot{q})-f(\dot{p}_m),
+\end{equation*}
+and hence
+
+\begin{equation*}
+f(\dot{s})=(1-\lambda)f(\dot{p}_m)+\lambda f(\dot{q})
+\leqslant\max\{f(\dot{p}_m),f(\dot{q})\}
+\leqslant\max_{i\leqslant m}f(\dot{p}_i).\quad\square
+\end{equation*}
+Theorem \ref{book:statement:4:3:theorem:13} is a simple result used in linear programming, which has practical applications.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:4:3:exercise:1}Verify that the group \(A_1(\mathbb{F}_p)\) of automorphisms of the affine line over the field of \(p\) elements (\(p\) prime) has order \(p(p-1)\). Which group is isomorphic to \(A_1(\mathbb{F}_3)\)?
+
+\BookExerciseStart{2}{}{book:statement:4:3:exercise:2}Describe geometrically the proper motion \(f\) of the Euclidean plane given by
+
+\begin{equation*}
+Df=\frac{1}{\sqrt{2}}\begin{Vmatrix}1&-1\\1&1\end{Vmatrix},\qquad f(\dot{o})=(1,1).
+\end{equation*}
+\BookExerciseStart{3}{}{book:statement:4:3:exercise:3}Classify the proper motions of four-dimensional Euclidean point space.
+
+\section[\BookHeading{Spaces with an indefinite metric}{Spaces with an indefinite metric}]{Spaces with an indefinite metric}
+\BookSectionLabel{book:section:4:4}
+\refstepcounter{subsection}\label{book:subsection:4:4:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Indefinite metric.}{1. Indefinite metric.}}
+\textbf{\thesubsection. Indefinite metric.} By a space with an inner product we mean a vector space \(V\) equipped with a fixed nondegenerate quadratic form
+
+\begin{equation*}
+q(\mathbf{x})=f(\mathbf{x},\mathbf{x})=\sum_{i,j}a_{ij}x_i x_j.
+\end{equation*}
+We have discussed in some detail Euclidean and Hermitian (unitary) spaces corresponding to a positive definite form \(q\), ordinary or Hermitian. Spaces with a so-called indefinite metric, corresponding to an indefinite form \(q\), also play an important role. As we know from Chapter \ref{book:chapter:1}, § \ref{book:section:1:4}, for a suitable choice of basis \((\mathbf{e}_i)\) of the space \(V\), the nondegenerate form \(q\)
+\OriginalAnchor{209}
+takes the normal form
+
+\begin{equation}\label{book:equation:4:4:1:1}
+q(\mathbf{x})=x_1^2+\ldots+x_s^2-x_{s+1}^2-\ldots-x_n^2
+\end{equation}
+(the base field is now \(\mathbb{R}\)). The inner product on \(V\) is
+
+\begin{equation*}
+(\mathbf{x}\mid\mathbf{y}):=x_1y_1+\ldots+x_sy_s-x_{s+1}y_{s+1}-\ldots-x_ny_n.
+\end{equation*}
+To stay within the real numbers, we consider only the square of the norm (length), \(\|\mathbf{x}\|^2=(\mathbf{x}\mid\mathbf{x})\), of a vector \(\mathbf{x}\). This square can take both positive and negative values when \(1\leqslant s\leqslant n-1\). We call a vector \(\mathbf{x}\) \emph{isotropic} if \(\|\mathbf{x}\|^2=0\).
+
+On the affine space \(\mathbb{E}\) associated with the vector space \(V\), we define the squared “distance”
+
+\begin{equation*}
+\rho^2(\dot{p},\dot{q})=\sum_{i=1}^{s}(y_i-x_i)^2-\sum_{i=s+1}^{n}(y_i-x_i)^2
+\end{equation*}
+between the points \(\dot{p}(x_1,\ldots,\allowbreak x_n)\), \(\dot{q}(y_1,\ldots,\allowbreak y_n)\in\mathbb{E}\).
+
+The quadratic form \((\mathbf{x}\mid\mathbf{x})\) is also called the \emph{metric form} of the vector space \(V\), and \(\rho^2(\dot{p},\dot{q})\) is called the \emph{metric form} of the affine space \(\mathbb{E}\). For \(1\leqslant s\leqslant n-1\), the space \(\mathbb{E}\) is called \emph{pseudo-Euclidean}. For \(s=1\), it is also called \emph{Minkowski space} (the case \(s=n-1\) is sometimes included, which amounts to replacing the form \(q\) by \(-q\)). When \(n=4\), Minkowski space corresponds to the physical spacetime continuum and plays an important role in all questions concerning special relativity.
+
+\refstepcounter{subsection}\label{book:subsection:4:4:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Pseudo-Euclidean motions.}{2. Pseudo-Euclidean motions.}}
+\textbf{\thesubsection. Pseudo-Euclidean motions.} In the general framework described in § \ref{book:section:4:3}, item \ref{book:subsection:4:3:4}, the geometry of a pseudo-Euclidean space is determined by its group \(G\) of pseudo-Euclidean motions. This group is generated by the translation subgroup \(T\) and the stabilizer \(O(s,n-s)\) of a fixed point \(\dot{o}\in\mathbb{E}\) (the subgroup that leaves \(\dot{o}\) fixed). For \(s=n\), we have the orthogonal group \(O(n)=O(n,0)\). In general the “pseudo-orthogonal” group \(O(s,n-s)\) consists of the linear operators \(\mathcal{F}\colon V\to V\) that preserve the form \eqref{book:equation:4:4:1:1}. We also call \(O(s,n-s)\) the \emph{automorphism group of the form \(q\)}.
+
+In the chosen canonical basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) of the space \(V\), the form \eqref{book:equation:4:4:1:1} has matrix
+
+\begin{equation*}
+I_s=\begin{Vmatrix}E_s&0\\0&-E_{n-s}\end{Vmatrix},
+\end{equation*}
+and the operator \(\mathcal{F}\in O(s,n-s)\) has a matrix \(F\) satisfying
+
+\begin{equation*}
+{}^tF\cdot I_s\cdot F=I_s.
+\end{equation*}
+To see this, recall how the matrix of a quadratic form changes when we pass to another basis, in this case the basis
+\OriginalAnchor{210}
+\((\mathcal{F}\mathbf{e}_1,\ldots,\allowbreak \mathcal{F}\mathbf{e}_n)\). As in the case of the orthogonal group, we clearly have \(\det\mathcal{F}=\det F=\pm1\). If \(\det\mathcal{F}=1\), then \(\mathcal{F}\) is a \emph{proper automorphism} of the form \(q\), and an affine transformation \(f\colon\mathbb{E}\to\mathbb{E}\) with \(Df=\mathcal{F}\) is a \emph{proper “pseudo-Euclidean” motion}. Note also that an automorphism \(\mathcal{F}\) of the form \(q\) sends isotropic vectors to isotropic vectors, since \(q(\mathcal{F}\mathbf{x})=q(\mathbf{x})=0\).
+
+\refstepcounter{subsection}\label{book:subsection:4:4:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. The Lorentz group.}{3. The Lorentz group.}}
+\textbf{\thesubsection. The Lorentz group.} As noted above, four-dimensional real space with a nondegenerate symmetric metric of signature \((1,3)\) occupies a special place.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:4:definition:1}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The group \(O(1,3)\) is called the \emph{Lorentz group} and denoted by \(\mathbf{L}\).
+
+The standard notation in this case is
+
+\begin{equation*}
+\begin{gathered}
+V=\langle\mathbf{e}_0,\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3\rangle,\\
+\mathbf{x}=t\mathbf{e}_0+x_1\mathbf{e}_1+x_2\mathbf{e}_2+x_3\mathbf{e}_3,\\
+\|\mathbf{x}\|^2=q(\mathbf{x})=t^2-x_1^2-x_2^2-x_3^2.
+\end{gathered}
+\end{equation*}
+An interesting special case is the “one-dimensional Lorentz group” \(\mathbf{L}_1\) of automorphisms of two-dimensional space that preserve the metric
+
+\begin{equation*}
+(\mathbf{u}\mid\mathbf{u})=t^2-x^2.
+\end{equation*}
+The group \(\mathbf{L}_1\) describes physical motion along a line (here \(x\) denotes a coordinate of the vector \(\mathbf{u}=t\mathbf{e}_0+x\mathbf{e}_1\)). Clearly, every isotropic vector is a scalar multiple of one of the vectors \(\mathbf{e}_0+\mathbf{e}_1\) and \(\mathbf{e}_0-\mathbf{e}_1\). Since the operator \(\mathcal{F}\) is nonsingular, there are two possibilities.
+
+\begin{equation*}
+\begin{aligned}
+\mathcal{F}(\mathbf{e}_0+\mathbf{e}_1)&=\alpha(\mathbf{e}_0+\mathbf{e}_1),&
+\mathcal{F}(\mathbf{e}_0-\mathbf{e}_1)&=\beta(\mathbf{e}_0-\mathbf{e}_1),\\
+\mathcal{F}(\mathbf{e}_0+\mathbf{e}_1)&=\alpha(\mathbf{e}_0-\mathbf{e}_1),&
+\mathcal{F}(\mathbf{e}_0-\mathbf{e}_1)&=\beta(\mathbf{e}_0+\mathbf{e}_1).
+\end{aligned}
+\end{equation*}
+Consider one of these possibilities, say the first. We have
+
+\begin{equation*}
+\begin{aligned}
+\mathcal{F}\mathbf{e}_0&=\frac{\alpha+\beta}{2}\mathbf{e}_0+\frac{\alpha-\beta}{2}\mathbf{e}_1,\\
+\mathcal{F}\mathbf{e}_1&=\frac{\alpha-\beta}{2}\mathbf{e}_0+\frac{\alpha+\beta}{2}\mathbf{e}_1.
+\end{aligned}
+\end{equation*}
+The matrix
+
+\begin{equation*}
+F=\begin{Vmatrix}
+\dfrac{\alpha+\beta}{2}&\dfrac{\alpha-\beta}{2}\\[4pt]
+\dfrac{\alpha-\beta}{2}&\dfrac{\alpha+\beta}{2}
+\end{Vmatrix}
+\end{equation*}
+of the operator \(\mathcal{F}\) has determinant \(\det F=\alpha\beta\). We restrict ourselves to a proper Lorentz transformation, so we assume \(\alpha\beta=1\).
+\OriginalAnchor{211}
+For the coordinate transformation we obtain\footnote{Translator’s note. The matrix displayed here is \(F^{-1}\), where \(F\) is the matrix on the preceding page with \(\beta=\alpha^{-1}\). This is the passive change of coordinates to the basis obtained by applying \(F\).}
+
+\begin{equation*}
+\begin{pmatrix}t'\\x'\end{pmatrix}
+=
+\begin{Vmatrix}
+\dfrac{\alpha^{-1}+\alpha}{2} & \dfrac{\alpha^{-1}-\alpha}{2}\\[5pt]
+\dfrac{\alpha^{-1}-\alpha}{2} & \dfrac{\alpha^{-1}+\alpha}{2}
+\end{Vmatrix}
+\begin{pmatrix}t\\x\end{pmatrix},
+\end{equation*}
+whence
+
+\begin{equation*}
+\begin{aligned}
+t'&=\frac{\alpha^{-1}+\alpha}{2}\left(t+\frac{\alpha^{-1}-\alpha}{\alpha^{-1}+\alpha}x\right),\\
+x'&=\frac{\alpha^{-1}+\alpha}{2}\left(\frac{\alpha^{-1}-\alpha}{\alpha^{-1}+\alpha}t+x\right).
+\end{aligned}
+\end{equation*}
+Introduce the notation
+
+\begin{equation}\label{book:equation:4:4:2:1}
+\frac{\alpha-\alpha^{-1}}{\alpha+\alpha^{-1}}=v=\frac{\alpha^2-1}{\alpha^2+1}.
+\end{equation}
+One more possible source of confusion is that \(v\) is now a scalar, whereas it previously denoted a vector. The quantity in question is a physical velocity, and the letter \(v\) is conventionally used for velocity. Note that \(|v|<1\) always holds, so the expressions obtained from \eqref{book:equation:4:4:2:1} are well defined:\footnote{Translator’s note. The positive square root selects the time-orientation-preserving branch. Equation \eqref{book:equation:4:4:2:1} determines \(\alpha^2\), with \(\alpha^2=(1+v)/(1-v)\). Taking the negative root negates both transformed coordinates, and does not change \(v\) or the determinant.}
+
+\begin{equation*}
+\begin{gathered}
+\alpha^2=\frac{1+v}{1-v},\qquad \alpha=\sqrt{\frac{1+v}{1-v}},\\
+\frac{\alpha+\alpha^{-1}}{2}=\frac{1}{\sqrt{1-v^2}}.
+\end{gathered}
+\end{equation*}
+Finally, we obtain
+
+\begin{equation}\label{book:equation:4:4:3:1}
+t'=\frac{t-vx}{\sqrt{1-v^2}},\qquad x'=\frac{x-vt}{\sqrt{1-v^2}}.
+\end{equation}
+This elegant formula uses units in which the speed of light is one. In ordinary units the transformations take the form
+
+\begin{equation*}\label{book:equation:4:4:3-prime:1}
+t'=\frac{t-vx/c^2}{\sqrt{1-v^2/c^2}},\qquad x'=\frac{x-vt}{\sqrt{1-v^2/c^2}}.
+\tag{3\ensuremath{^\prime}}
+\end{equation*}
+They correspond to the quadratic form \(c^2t^2-x^2\). For simplicity we shall use formula \eqref{book:equation:4:4:3:1}. It is remarkable that Maxwell’s equations of electrodynamics are unchanged under Lorentz transformations. Einstein, following an idea first expressed by the mathematician H. Poincaré, conjectured that all physical laws should be invariant under Lorentz transformations (for \(n=4\)). This was the beginning of the \emph{special theory of relativity}. We shall pass over the physical interpretation and consequences of \eqref{book:equation:4:4:3:1}. We only note that when the velocity \(v\) is close to
+\OriginalAnchor{212}
+zero (small compared with the speed of light), the transformations \eqref{book:equation:4:4:3:1} take the form of Galilean transformations:
+
+\begin{equation*}
+t'=t,\qquad x'=x-vt.
+\end{equation*}
+In general, however, the position of a point is characterized by two coordinates \((t,x)\), one temporal and one spatial. Positions \((t_1,x_1)\) and \((t_1,x_2)\) with the same \(t=t_1\) in the first (stationary) coordinate system correspond to different times \(t_1'\) and \(t_2'\) in the second system. This gives, for example, the following spatial coordinate difference\footnote{Translator’s note. The two events have \(\Delta t=0\) in the first frame, and generally \(\Delta t'\ne0\). For a rod at rest in the first frame, measure its length in the second frame using endpoint events with \(\Delta t'=0\). In \eqref{book:equation:4:4:3:1} this means \(\Delta t=v\Delta x\), giving \(\Delta x'=\Delta x/\gamma\), where \(\gamma=(1-v^2)^{-1/2}\). The Galilean formulas follow by taking \(c\to\infty\) in \eqref{book:equation:4:4:3-prime:1} with \(t,x,v\) fixed.}
+
+\begin{equation*}
+x_1'-x_2'=\frac{x_1-vt_1}{\sqrt{1-v^2}}-\frac{x_2-vt_1}{\sqrt{1-v^2}}=\frac{x_1-x_2}{\sqrt{1-v^2}}.
+\end{equation*}
+Conversely, when \(x_1=x_2\) and \(t_1\ne t_2\), we obtain the law for the change in time.
+
+If \(f_v\) is the Lorentz transformation \eqref{book:equation:4:4:3:1} determined by the parameter \(v\), then
+
+\begin{equation*}
+f_{v_1}\cdot f_{v_2}=f_v.
+\end{equation*}
+Let us find the parameter (velocity) \(v\). Setting
+
+\begin{equation*}
+\begin{aligned}
+t'&=\frac{t-v_1x}{\sqrt{1-v_1^2}}, & x'&=\frac{x-v_1t}{\sqrt{1-v_1^2}},\\
+t''&=\frac{t'-v_2x'}{\sqrt{1-v_2^2}}, & x''&=\frac{x'-v_2t'}{\sqrt{1-v_2^2}},
+\end{aligned}
+\end{equation*}
+we obtain
+
+\begin{equation*}
+t''=\frac{t-v_1x-v_2(x-v_1t)}{\sqrt{1-v_1^2}\cdot\sqrt{1-v_2^2}}
+=\frac{t-(v_1+v_2)x/(1+v_1v_2)}{\sqrt{1-\bigl((v_1+v_2)/(1+v_1v_2)\bigr)^2}}.
+\end{equation*}
+Thus
+
+\begin{equation*}
+v=\frac{v_1+v_2}{1+v_1v_2},
+\end{equation*}
+which is simply the law of addition of velocities.
+
+\refstepcounter{subsection}\label{book:subsection:4:4:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. The proper Lorentz group.}{4. The proper Lorentz group.}}
+\textbf{\thesubsection. The proper Lorentz group.} The precise definition of the proper Lorentz group associated with the quadratic form
+
+\begin{equation}\label{book:equation:4:4:4:1}
+q(\mathbf{x})=t^2-x_1^2-x_2^2-x_3^2,
+\end{equation}
+will be given shortly. In the one-dimensional case, we obtained the explicit formula \eqref{book:equation:4:4:3:1} for a Lorentz transformation. A formula for a general transformation preserving \(q(\mathbf{x})\) would be rather cumbersome, so we shall describe the group \(\mathbf{L}\) in a different way. Specifically, consider the space of all Hermitian matrices of order 2
+
+\begin{equation}\label{book:equation:4:4:5:1}
+P_{\mathbf{x}}=\begin{Vmatrix}t-x_3&x_2-ix_1\\x_2+ix_1&t+x_3\end{Vmatrix}.
+\end{equation}
+Here \(\mathbf{x}=(t,x_1,x_2,x_3)\) is a vector in the four-dimensional real space \(\mathbb{R}^4\). The correspondence between vectors and Hermitian
+\OriginalAnchor{213}
+matrices is bijective and linear:
+
+\begin{equation*}
+P_{\alpha\mathbf{x}+\beta\mathbf{y}}=\alpha P_{\mathbf{x}}+\beta P_{\mathbf{y}}.
+\end{equation*}
+To each complex matrix
+
+\begin{equation*}
+A=\begin{Vmatrix}\alpha&\beta\\\gamma&\delta\end{Vmatrix},\qquad \alpha\delta-\beta\gamma=1,
+\end{equation*}
+that is, to each element of the group \(SL_2(\mathbb{C})\), we assign the transformation \(\Gamma_A\) of the space of Hermitian matrices by setting
+
+\begin{equation*}
+\Gamma_A(P_{\mathbf{x}})=A\cdot P_{\mathbf{x}}\cdot A^*.
+\end{equation*}
+It is easy to see that
+
+\begin{equation*}
+\{\Gamma_A(P_{\mathbf{x}})\}^*=A^{**}P_{\mathbf{x}}^*A^*=\Gamma_A(P_{\mathbf{x}}),
+\end{equation*}
+where \(A^*={}^{t}\bar{A}\) is the usual Hermitian adjoint. Since
+
+\begin{equation*}
+\Gamma_A\bigl(\Gamma_B(P_{\mathbf{x}})\bigr)=ABP_{\mathbf{x}}B^*A^*=ABP_{\mathbf{x}}(AB)^*=\Gamma_{AB}(P_{\mathbf{x}}),
+\end{equation*}
+it follows that
+
+\begin{equation*}
+\Gamma_A\Gamma_B=\Gamma_{AB},
+\end{equation*}
+and the operator \(\Gamma_A\) is linear:
+
+\begin{equation*}
+\Gamma_A(\alpha P_{\mathbf{x}}+\beta P_{\mathbf{y}})=\alpha\Gamma_A(P_{\mathbf{x}})+\beta\Gamma_A(P_{\mathbf{y}}).
+\end{equation*}
+Observe that
+
+\begin{equation*}
+\det A\cdot\det P_{\mathbf{x}}\cdot\det A^*=\det P_{\mathbf{x}},
+\end{equation*}
+since \(\det A=\det A^*=1\) by hypothesis. But
+
+\begin{equation*}
+\det P_{\mathbf{x}}=t^2-x_1^2-x_2^2-x_3^2.
+\end{equation*}
+Thus the linear operator \(\Gamma_A\) preserves the quadratic form \eqref{book:equation:4:4:4:1}. In particular, \(\det\Gamma_A=\pm1\). In fact, elementary topological considerations (the continuity of \(\det\) and the connectedness of the group \(SL_2(\mathbb{C})\)) imply that \(\det\Gamma_A=+1\). We shall take this on faith, although it takes little effort to establish.
+
+The equation
+
+\begin{equation}\label{book:equation:4:4:6:1}
+t^2-x_1^2-x_2^2-x_3^2=0
+\end{equation}
+defines a cone in \(\mathbb{R}^4\). This is a special kind of surface of the second degree (or quadric, as we shall call it in the next chapter). The entire line through the origin and any point of the surface lies on the surface. The condition \(t>0\) singles out what is called the \emph{upper sheet} of the cone \eqref{book:equation:4:4:6:1}.
+
+Moreover, the inequalities
+
+\begin{equation*}
+t>0,\qquad t^2-x_1^2-x_2^2-x_3^2>0
+\end{equation*}
+give the necessary and sufficient conditions for the matrix \(P_x\) to be positive definite, or, equivalently, for the corresponding quadratic form to be positive definite (see Chapter \ref{book:chapter:1}, § \ref{book:section:1:4}, item \ref{book:subsection:1:4:8}).
+\OriginalAnchor{214}
+Clearly, these conditions for positive definiteness continue to hold for the matrix
+
+\begin{equation*}
+\Gamma_A(P_{\mathbf{x}})=A\cdot P_{\mathbf{x}}\cdot A^*.
+\end{equation*}
+Thus the linear operator \(\Gamma_A\) preserves both the cone \eqref{book:equation:4:4:6:1} and its upper sheet.\footnote{Translator’s note. The boundary must also be checked. The nonzero points of the upper light cone correspond to positive semidefinite Hermitian matrices of rank one. Congruence by invertible \(A\) preserves both properties, so it preserves this sheet.}
+
+Let us summarize the properties of \(\Gamma_A\):
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+\(\Gamma_A\) is an automorphism of the quadratic form \eqref{book:equation:4:4:4:1}.
+
+\item 
+\(\det\Gamma_A=1\).
+
+\item 
+\(\Gamma_A\) preserves the upper sheet of the cone \eqref{book:equation:4:4:6:1}.
+
+\end{enumerate}
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:4:definition:2}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Any linear operator \(\mathbb{R}^4\to\mathbb{R}^4\) satisfying conditions 1)–3) is called a \emph{proper Lorentz transformation}, and the group \(\mathbf{L}^+\) of all such transformations is called the \emph{proper Lorentz group}.
+
+In fact, the homomorphism \(\Gamma\) is an epimorphism (see Exercise \ref{book:statement:4:4:exercise:3}). Let us find its kernel \(\operatorname{Ker}\Gamma\). Suppose
+
+\begin{equation*}
+P_{\mathbf{x}}=A\cdot P_{\mathbf{x}}\cdot A^*
+\end{equation*}
+for every Hermitian matrix \(P_{\mathbf{x}}\) (the condition \(\Gamma_A=\mathcal{E}\)). In particular, for \(\mathbf{e}=(1,0,0,0)\) we have \(P_{\mathbf{e}}=E\) and \(AA^*=E\), whence \(A^*=A^{-1}\). Therefore
+
+\begin{equation*}
+AP_{\mathbf{x}}=P_{\mathbf{x}}A.
+\end{equation*}
+The matrices \(P_{\mathbf{x}}\) span all complex matrices of order 2 over the complex numbers, so a matrix commuting with all of them must be scalar. Thus \(A=\alpha E\). Since \(\det A=1\), we have \(\alpha=\pm1\). Thus \(\operatorname{Ker}\Gamma=\{\pm E\}\).
+
+We have obtained the following result.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:4:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The correspondence \(\Gamma\colon A\mapsto\Gamma_A\) between complex matrices of order 2 and determinant 1 and proper Lorentz transformations is a homomorphism from the group \(SL_2(\mathbb{C})\) onto the group \(\mathbf{L}^+\) of all proper Lorentz transformations. To each proper Lorentz transformation there correspond exactly two complex matrices \(A\) and \(-A\), differing only in sign.}
+
+In view of Theorem \ref{book:statement:4:4:theorem:1}, \(SL_2(\mathbb{C})\) is often called the Lorentz group, although it would be more accurate to speak of the quotient group \(SL_2(\mathbb{C})/\{\pm E\}\).
+
+By definition, the form \(q(\mathbf{x})\) is invariant under Lorentz transformations, so they map each surface \(S_c\) onto itself, where the surfaces are given by the equations
+
+\begin{equation*}
+t^2-x_1^2-x_2^2-x_3^2=c,\qquad c\in\mathbb{R}.
+\end{equation*}
+If \(c>0\), then \(S_c\) is a two-sheeted hyperboloid. If \(c<0\), then \(S_c\) is a one-sheeted hyperboloid. Finally, \(S_0\) is a cone. (We have borrowed this terminology from three-dimensional analytic geometry and will use it extensively in the next chapter.) On each of these surfaces (on each sheet of the hyperboloid or cone separately), \(\Gamma_A\) is a motion in the same sense in which
+\OriginalAnchor{215}
+an orthogonal operator on \(\mathbb{R}^n\) defines a motion on the sphere \(S^{n-1}\) (a motion is a transformation that preserves the distance between points).\footnote{Translator’s note. On the upper unit hyperboloid the distance is the hyperbolic distance \(d(x,y)=\operatorname{arcosh}\langle x,y\rangle_{1,3}\), where the pairing is the symmetric bilinear form of signature \((1,3)\). Lorentz transformations preserve this distance because they preserve the pairing.}
+
+The upper sheet of the two-sheeted hyperboloid
+
+\begin{equation*}
+t^2-x_1^2-x_2^2-x_3^2=1,\qquad t>0,
+\end{equation*}
+with its group of motions \(\mathbf{L}^+\) (or \(SL_2(\mathbb{C})\)), is one model of Lobachevsky space \(\Lambda^3\). For now we leave the notion of Lobachevsky space aside and make one observation. A group of motions \(G\) of a space \(S\) is of interest only if, for any two points \(\dot{p}\in S\) and \(\dot{q}\in S\), there is a motion \(g\in G\) such that \(g(\dot{p})=\dot{q}\). Equivalently, every point \(\dot{q}\in S\) is the image under some \(g\in G\) of a fixed point \(\dot{p}_0\in S\). As we noted in § \ref{book:section:4:3}, the group \(\operatorname{Aff}(\mathbb{A})\) acts transitively on the affine space \(\mathbb{A}\), and \(\operatorname{Iso}(\mathbb{E})\) does so on the Euclidean space \(\mathbb{E}\). The group \(O(n)\) clearly acts transitively on the sphere \(S^{n-1}\subset\mathbb{R}^n\) (what is the simplest proof?).
+
+Let us now show that the proper Lorentz group \(\mathbf{L}^+\) acts transitively on \(\Lambda^3\). As before, associate to each point \(\mathbf{x}=(t,x_1,x_2,x_3)\in\Lambda^3\) the Hermitian matrix \(P_{\mathbf{x}}\) given by equation \eqref{book:equation:4:4:5:1}. This matrix is positive definite and has determinant 1. As we know, any such matrix can be written in the form
+
+\begin{equation*}
+P_{\mathbf{x}}=A\cdot A^*=A\begin{pmatrix}1&0\\0&1\end{pmatrix}A^*,
+\end{equation*}
+where \(A=\begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix}\) is a complex matrix of determinant 1. This means that \(P_{\mathbf{x}}\) is obtained from the fixed matrix \(\begin{pmatrix}1&0\\0&1\end{pmatrix}\) by the motion \(\Gamma_A\).
+
+The stabilizer subgroup \(\mathbf{L}_{\mathbf{x}_0}^+\) of the point \(\mathbf{x}_0=(1,0,0,0)\) consists of all \(\Gamma_A\) satisfying
+
+\begin{equation*}
+A\begin{pmatrix}1&0\\0&1\end{pmatrix}A^*=\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\end{equation*}
+In other words, \(A\cdot A^*=E\). Since we also have \(\det A=1\), we conclude that
+
+\begin{equation*}
+\mathbf{L}_{\mathbf{x}_0}^+\cong SU(2)/\{\pm E\}\cong SO(3)
+\end{equation*}
+(the last isomorphism will be established in [ВА III] and will not be needed for now). The motions of the space \(\Lambda^3\) are also called \emph{hyperbolic rotations}.
+
+\OriginalAnchor{216}
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:4:4:exercise:1}Examine in detail the second possibility for the action of the operator \(\mathcal{F}\in\mathbf{L}_1\).
+
+\BookExerciseStart{2}{}{book:statement:4:4:exercise:2}Prove that \(\det\Gamma_A=1\) for the linear operator \(\Gamma_A\) defined in subsection \ref{book:subsection:4:4:4}.
+
+\BookExerciseStart{3}{}{book:statement:4:4:exercise:3}Prove that the homomorphism
+
+\begin{equation*}
+\Gamma\colon SL_2(\mathbb{C})\to\mathbf{L}^+
+\end{equation*}
+\BookExerciseContinue{}is in fact an epimorphism, that is, a map onto the entire group \(\mathbf{L}^+\).\footnote{Translator’s note. Let \(T\in\mathbf L^+\) and \(e=(1,0,0,0)\). The vector \(T(e)\) is future unit timelike, since \(e\) is the mean of two future null vectors. Thus \(H=P_{T(e)}^{1/2}\) is positive definite with determinant one. The map \(\Gamma_H^{-1}T\) fixes \(e\) and restricts to a rotation on \(e^\perp\). Diagonal matrices in \(SU(2)\) induce rotations about the third spatial axis. Conjugating them gives rotations about any axis: the traceless Hermitian matrix of a unit spatial vector is unitarily conjugate to that of the third axis, with the conjugator rescaled to determinant one. Hence \(\Gamma_H^{-1}T=\Gamma_U\) for some \(U\in SU(2)\), and \(T=\Gamma_{HU}\).}
+
+\BookExerciseStart{4}{}{book:statement:4:4:exercise:4}Study the physical significance of Minkowski space and the Lorentz group in more detail using § 12 of Part 2 of the textbook [2].
+

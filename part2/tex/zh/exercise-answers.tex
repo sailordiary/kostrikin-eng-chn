@@ -1,0 +1,596 @@
+\chapter[\BookHeading{习题答案与提示}{习题答案与提示}]{习题答案与提示}
+\OriginalAnchor{344}
+编号 \textbf{p.q.r} 指第 \textbf{p} 章 § \textbf{q} 的第 \textbf{r} 题。
+
+\textbf{1.2.10.} \(\dim\operatorname{Mag}_3(\mathbb{Q})=3\)。\(\dim\operatorname{Mag}_4(\mathbb{Q})=8\)。
+
+\textbf{1.2.11.} 直接验证可知，\(SA=sS=AS\) 对任意半幻方矩阵 \(A\) 都成立，其中 \(s\) 是公共行列和。此外，\(S^m=n^{m-1}S\) 对任意指数 \(m\geqslant 1\) 成立。\footnote{译者注。 原书把公共行和 \(s\) 误作副对角线和 \(\sigma(A)\)，并把 \(E,D\) 直接列为迹零分解的生成元，但 \(\operatorname{tr}E=n\)。}
+
+现在，若 \(\operatorname{Mag}_n^0(\mathbb{Q})\)（相应地，\(\operatorname{SMag}_n^0\)）表示幻方矩阵（相应地，半幻方矩阵）中迹为零的那些矩阵所成的集合，则
+\begin{equation*}\label{book:equation:1:2:star:2}
+\operatorname{Mag}_n(\mathbb{Q})=\operatorname{Mag}_n^0(\mathbb{Q})\oplus\mathbb{Q}S,\quad
+\operatorname{SMag}_n(\mathbb{Q})=\operatorname{SMag}_n^0(\mathbb{Q})\oplus\mathbb{Q}S\tag{*}
+\end{equation*}
+（只需注意 \(\operatorname{tr}(A-\frac{1}{n}\operatorname{tr}(A)S)=0\)）。
+
+接着有
+\begin{equation*}
+\dim\operatorname{Mag}_n^0(\mathbb{Q})\geqslant\dim\operatorname{SMag}_n^0(\mathbb{Q})-2,
+\end{equation*}
+因为从半幻方空间得到幻方空间要再加两个线性条件。令 \(E_0=E-S\)、\(D_0=D-(\operatorname{tr}D/n)S\)，使两者的迹都为零。更准确地说，
+\begin{equation*}\label{book:equation:1:2:starstar:1}
+\operatorname{SMag}_n^0(\mathbb{Q})=\operatorname{Mag}_n^0(\mathbb{Q})\oplus\mathbb{Q}E_0\oplus\mathbb{Q}D_0.\tag{**}
+\end{equation*}
+事实上，半幻方空间上的线性映射 \(A\mapsto(\operatorname{tr}A-s,\sigma(A)-s)\) 以幻方空间为核。记 \(d=\operatorname{tr}D\)，则偶数阶时 \(d=0\)，奇数阶时 \(d=1\)。\(E_0,D_0\) 的像分别与 \(E,D\) 的像相同，即 \((n-1,d-1)\) 和 \((d-1,n-1)\)。由于 \(n\geqslant3\)，其行列式 \((n-1)^2-(d-1)^2\) 为正，故这两个像构成 \(\mathbb{Q}^2\) 的一组基，迹为零的子空间于是有上述分解。
+
+合并这两个分解即可得到题设的分解，因为 \(E_0,D_0\) 与 \(E,D\) 分别只相差幻方 \(S\) 的倍数。
+
+\textbf{1.2.12.} \textbf{提示。}考察一个从各向量子空间 \(V_i\) 的直和到 \(k-1\) 个空间 \(V\) 的副本的直和的映射，即
+\begin{equation*}
+(\mathbf{v}_1,\ldots,\mathbf{v}_k)\mapsto(\mathbf{v}_1-\mathbf{v}_2,\mathbf{v}_2-\mathbf{v}_3,\ldots,\mathbf{v}_{k-1}-\mathbf{v}_k).
+\end{equation*}
+映射的核由外部直和中形如 \((\mathbf v,\ldots,\allowbreak \mathbf v)\) 的元组成，与 \(\bigcap_i V_i\) 同构，其维数不小于 \(\dim V_1+\ldots+\dim V_k-(k-1)n\)。\footnote{译者注。 原书直接将交集等同于核，省略了同构 \(v\mapsto(v,\ldots,\allowbreak v)\)。}
+
+\textbf{1.4.3.} 第一矩阵在 \(-1/2<\lambda<1\) 时正定。第二矩阵对任何实数 \(\mu\) 都不正定。\footnote{译者注。 原书第二问的答案误作 \(\mu<-2\)。第二个矩阵的二阶顺序主子式为 \(\mu-1\)，故正定要求 \(\mu>1\)。但将 \((1,0,-1)\) 代入其二次型得到 \(2(1-\mu)\)，此时为负。}
+
+\textbf{1.4.4.} \(z_1=x_1y_1+x_2y_3+x_3y_2,\ z_2=x_1y_2+x_2y_1+x_3y_3,\ z_3=x_1y_3+x_2y_2+x_3y_1\)。\footnote{译者注。 原书在第三个表达式前漏排了 \(z_3=\)。}
+
+\textbf{2.1.3.} 显然。
+
+\textbf{2.2.7.} 设 \(\dim\operatorname{Im}\mathcal{A}^{i-1}=k+l\)，且
+\begin{equation*}
+\operatorname{Im}\mathcal{A}^{i-1}
+=\langle\mathcal{A}^{i-1}\mathbf{e}_1,\ldots,\mathcal{A}^{i-1}\mathbf{e}_k;\mathcal{A}^{i-1}\mathbf{e}_{k+1},\ldots,\mathcal{A}^{i-1}\mathbf{e}_{k+l}\rangle,
+\end{equation*}
+其中 \(\langle\mathcal{A}^{i-1}\mathbf{e}_1,\ldots,\allowbreak \mathcal{A}^{i-1}\mathbf{e}_k\rangle=\operatorname{Im}\mathcal{A}^{i-1}\cap\operatorname{Ker}\mathcal{A}\)。因此，\footnote{译者注。 原书误将右尖括号排在等式右边末尾。它应闭合左边的线性生成空间。}
+\begin{equation*}
+\begin{aligned}
+V&=\langle\mathbf{e}_1\ldots,\mathbf{e}_k;\mathbf{e}_{k+1}\ldots,\mathbf{e}_{k+l};\mathbf{e}_{k+l+1},\ldots,\mathbf{e}_n\rangle,\\
+\langle\mathbf{e}_{k+l+1},\ldots,\mathbf{e}_n\rangle&=\operatorname{Ker}\mathcal{A}^{i-1},\\
+\langle\mathbf{e}_1,\ldots,\mathbf{e}_k;\mathbf{e}_{k+l+1},\ldots,\mathbf{e}_n\rangle&=\operatorname{Ker}\mathcal{A}^{i},
+\end{aligned}
+\end{equation*}
+\OriginalAnchor{345}
+我们得到
+\begin{equation*}
+\begin{aligned}
+\dim\operatorname{Ker}\mathcal{A}^{i}&=n-l,\qquad\dim\operatorname{Ker}\mathcal{A}^{i-1}=n-k-l,\\
+\dim(\operatorname{Im}\mathcal{A}^{i-1}\cap\operatorname{Ker} A)&=k=(n-l)-(n-k-l).
+\end{aligned}
+\end{equation*}
+\textbf{2.2.8.} 由题设，\(A=C^{-1}BC\)，其中 \(C\in M_n(\mathbb{C})\)。要证明方程 \(XA=BX\) 的解除了 \(X=C\) 外，还有一个实非奇异矩阵 \(D\)。这个方程在 \(\mathbb{C}\) 上的解构成复向量空间 \(W\)，取一组基 \(C_1,\ldots,\allowbreak C_m\)。将 \(C_j\) 写成 \(C_j=G_j+iH_j\)，其中 \(G_j,H_j\in M_n(\mathbb{R})\)，可知 \(G_jA=BG_j\) 和 \(H_jA=BH_j\)。因此，复向量空间 \(W\) 有一组由实矩阵组成的基 \((D_1,\ldots,\allowbreak D_m)\)，可从 \(G_1,\ldots,\allowbreak G_m;H_1,\ldots,\allowbreak H_m\) 中选出。设 \(f(t_1,\ldots,\allowbreak t_m)=\det(t_1D_1+\ldots+t_mD_m)\)，这是一个含 \(m\) 个变量的实多项式。根据题设，它在 \(\mathbb{C}\) 上不恒为零，因而在 \(\mathbb{R}\) 上也不恒为零。所以这个矩阵方程有一个非奇异实解 \(t_1^0D_1+\ldots+t_m^0D_m\)。\footnote{译者注。 原书在分离实部后误写为 \(C_jA=BC_j\)，应为 \(G_jA=BG_j\)。}
+
+\noindent \textbf{2.2.9.}\par\nopagebreak
+\BookHangingLabel{1}{(a)}显然。\footnote{译者注。 原书对任意超平面使用归纳，但该超平面未必不变。原书还把无限域中的整数当作互异的标量，而在正特征下它们会重复。下面的证明适用于任意域。}
+
+\BookHangingLabel{1}{(b)}写 \(\mu=\mu_{\mathcal{A}}=\prod_i q_i\)，其中 \(q_i=p_i^{e_i}\) 是互不相同的首一不可约多项式 \(p_i\) 的幂。由最小性，\((\mu/p_i)(\mathcal{A})\) 是非零算子。取一个不被它零化的向量 \(w_i\)，令 \(v_i=(\mu/q_i)(\mathcal{A})w_i\)。于是 \(q_i(\mathcal{A})v_i=0\)，而 \((q_i/p_i)(\mathcal{A})v_i\ne0\)，所以 \(v_i\) 的最小多项式恰为 \(q_i\)。
+
+由贝祖等式可知，各不变子空间 \(\ker q_i(\mathcal{A})\) 的和是直和。因此，若某多项式零化 \(v=\sum_i v_i\)，它必分别零化每个 \(v_i\)，从而能被所有 \(q_i\) 整除，也就能被 \(\mu\) 整除。这就证明了 \(v\) 的最小多项式为 \(\mu\)。零空间的情形取 \(v=0\)、\(\mu=1\)。
+
+\noindent \textbf{2.2.10.}\par\nopagebreak
+\BookHangingLabel{1}{(a)}显然，
+\begin{equation*}
+(*)\implies W+U\supset W_1+(U\cap V_1)=V_1.
+\end{equation*}
+又有 \(\mathcal{P}_2(W+U)=W_2+\mathcal{P}_2(U)=V_2\)，所以 \(V=W+U\)。
+
+\BookHangingLabel{1}{(b)}题设给出 \(\mathbf{v}\in V\Longrightarrow\mathbf{v}=\mathbf{w}+\mathbf{u}\)，其中 \(\mathbf{w}\in W\)，\(\mathbf{u}\in U\)。因此，
+\begin{equation*}
+\begin{aligned}
+\mathbf{v}&=[\mathcal{P}_1(\mathbf{w})+\mathcal{P}_2(\mathbf{w})]+[\mathcal{P}_1(\mathbf{u})+\mathcal{P}_2(\mathbf{u})]\\
+&=[\mathcal{P}_1(\mathbf{w})+\mathcal{P}_1(\mathbf{u})]+[\mathcal{P}_2(\mathbf{w})+\mathcal{P}_2(\mathbf{u})].
+\end{aligned}
+\end{equation*}
+若 \(\mathbf{v}\in V_1\)，则 \(\mathcal{P}_2(\mathbf{w})+\mathcal{P}_2(\mathbf{u})=\mathbf{0}\)。由题设 \(\mathcal{P}_2(U)\cap W_2=\mathbf{0}\)，故 \(\mathcal{P}_2(\mathbf{w})=\mathbf{0}=\mathcal{P}_2(\mathbf{u})\)，从而 \(V_1=W_1+(U\cap V_1)\)。把 \(\mathcal{P}_2\) 作用于 \(V=W+U\)，可得 \(V_2=W_2+\mathcal{P}_2(U)\)，即分解式 \eqref{book:equation:2:2:star:1} 成立。\footnote{译者注。 原书将此交式中的 \(W_2\) 误作 \(W_1\)。}
+
+最后，由 \(\mathbf{w}\in W\cap U\Longrightarrow\mathcal{P}_2(\mathbf{w})\in\mathcal{P}_2(W)\cap\mathcal{P}_2(U)=W_2\cap\mathcal{P}_2(U)=\mathbf{0}\Longrightarrow\mathbf{w}\in W_1\)，可知 \(\mathbf{w}\in W_1\cap U\)，即 \(W\cap U=W_1\cap U\)。
+
+\textbf{2.2.11.} 矩阵 \(A\) 对应于线性算子 \(\mathcal{A}\colon V\to V\)，且 \(\operatorname{tr}A=0\)。设 \(V=\langle\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\rangle\)。这里要构造一组新的基 \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\)，使算子 \(\mathcal{A}\) 在该基下所对应的矩阵 \(A'\) 具有所要求的性质。
+
+若 \(\mathcal{A}=\lambda\mathcal{E}\)，则 \(\operatorname{tr}\mathcal{A}=n\lambda\)，因而 \(\lambda=0\)。若 \(\mathcal{A}\neq\lambda\mathcal{E}\)，必然能找到两个线性无关的向量 \(\mathbf{e}'_1\) 和 \(\mathbf{e}'_2=\mathcal{A}\mathbf{e}'_1\)。这样就能\CJKglue
+\OriginalAnchor{346}%
+将 \(0\) 填入算子 \(\mathcal{A}\) 的矩阵左上角。设已构造线性无关的向量 \(\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_k'\)，满足 \(a_{11}'=\ldots=a_{kk}'=0\)。现取向量 \(\mathbf{e}_{k+1}'\notin V_k\)，其中 \(V_k=\langle\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_k'\rangle\)，使 \(\mathbf{e}_{k+2}':=\mathcal{A}\mathbf{e}_{k+1}'\) 不属于 \(\langle V_k,\mathbf{e}_{k+1}'\rangle\)。这样可再在对角线上得到一个零。若无法这样选取，则出现 \(\mathbf{x}\notin V_k\Longrightarrow\mathcal{A}\mathbf{x}\in V_k\) 的情形。若 \(\mathcal{A}\mathbf{x}\in V_k\quad\forall\mathbf{x}\notin V_k\)，则把 \(V\) 的任意基取为延伸 \(\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_k'\) 的基，即可满足要求。现在设 \(\mathcal{A}\mathbf{x}=\lambda_x\mathbf{x}+\ldots\)，省略号代表 \(V_k\) 中的一个向量。如果 \(\lambda_x=\lambda\quad\forall\mathbf{x}\notin V_k\)，则又有 \(\operatorname{tr}\mathcal{A}=(n-k)\lambda=0\Longrightarrow\lambda=0\)，证明即告完成。另一方面，如果对某些向量有 \(\mathcal{A}\mathbf{u}=\lambda\mathbf{u},\mathcal{A}\mathbf{v}=\mu\mathbf{v},\lambda\neq\mu\)，且 \(\mathbf{u},\mathbf{v}\notin V_k\)，则例如可取 \(\mathbf{e}_{k+1}'=\mathbf{u}+\mathbf{v},\ \mathbf{e}_{k+2}'=\mathcal{A}(\mathbf{u}+\mathbf{v})=\lambda\mathbf{u}+\mu\mathbf{v}\)。这样就能在对角线上再添一个零。用归纳法即可完成证明。\footnote{译者注。 选取步骤失败只能推出 \(Ax\in V_k+\mathfrak K x\)。在任意域上，对迹为零的非标量算子可用如下归纳法。取线性无关的 \(v,Av=w_1\)，再取含 \(w_1\) 的 \(\mathfrak K v\) 的补空间 \(W\)。第一个对角元为零，故压缩到 \(W\) 的算子 \(B\) 迹为零。若 \(B\) 是非零标量算子且 \(\dim W\geqslant2\)，把 \(W\) 的第二个基向量 \(w_2\) 换成 \(w_2+v\)。新压缩下该向量的像多出一个 \(w_1\) 分量，故新压缩不是标量算子。一维的迹零压缩必为零。对所得的零算子或非标量压缩应用归纳即可。}
+
+\textbf{2.2.12.} 在特征 \(p>0\) 且 \(p\) 整除 \(n\) 时，结论可能失效。若 \(p\) 不整除 \(n\)，迹为零的标量矩阵仍只能是零矩阵。非标量矩阵的证明适用于任意特征。例如，如果 \(n=p\) 且 \(A=E\)，则 \(\operatorname{tr}A=0\)，而所有的相似矩阵 \(C^{-1}AC\) 都等于 \(A\)。
+
+\textbf{2.3.2.} 对于矩阵 \(E_{ij}\)，其中 \(1\leqslant i,j\leqslant n\)，令 \(P_i=\mathcal{D}(E_{ii})\)。则
+\begin{equation*}
+P_iP_j=\mathcal{D}(E_{ii})\mathcal{D}(E_{jj})=\mathcal{D}(E_{ii}E_{jj})=\mathcal{D}(\delta_{ij}E_{ii})=\delta_{ij}P_i,
+\end{equation*}
+也就是说，\(P_1,\ldots,\allowbreak P_n\) 是一组互相正交的幂等矩阵。将 \(n\times n\) 矩阵等同于坐标空间 \(V\) 上的算子，则对于单位矩阵 \(E\) 有
+\begin{equation*}
+\mathcal{D}(E)V=P_1V\oplus\ldots\oplus P_nV,
+\end{equation*}
+从而 \(\sum_i\operatorname{rank}P_i=\operatorname{rank}\mathcal{D}(E)\)。若 \(P_i\ne0\) 对所有 \(i\) 成立，则由此得 \(\operatorname{rank}P_i=1\)。下面证明这些投影全都非零。若 \(P_i=0\) 对某个 \(i\) 成立，则
+\begin{equation*}
+P_j=\mathcal{D}(E_{ji}E_{ii}E_{ij})=\mathcal{D}(E_{ji})P_i\mathcal{D}(E_{ij})=0\qquad\forall j,
+\end{equation*}
+因此 \(\mathcal{D}(E)=\sum_iP_i=0\)。但这时 \(\mathcal{D}(X)=\mathcal{D}(EX)=\mathcal{D}(E)\mathcal{D}(X)=0\) 对任意矩阵 \(X\) 成立，矛盾。由此得到 \(\operatorname{rank}\mathcal{D}(E)=n\)，而从 \(\mathcal{D}(E)^2=\mathcal{D}(E)\) 可知 \(\mathcal{D}(E)=E\)。
+
+其次，\(\dim P_1V=1\Longrightarrow P_1V=\langle A^{(1)}\rangle\)。令 \(A^{(i)}\) 为 \(V=\mathfrak{K}^n\) 中如下形式的列向量。\(A^{(i)}=\mathcal{D}(E_{i1})A^{(1)}\)，\(2\leqslant i\leqslant n\)。因为 \(E_{ij}E_{kl}=\delta_{jk}E_{il}\)，所以\footnote{译者注。 原书式 \eqref{book:equation:2:3:star:1} 在 \(\mathcal D(E_{ij}E_{k1})\) 后遗漏了列向量 \(A^{(1)}\)。}
+\begin{equation*}\label{book:equation:2:3:star:1}
+\mathcal{D}(E_{ij})A^{(k)}=\mathcal{D}(E_{ij})\mathcal{D}(E_{k1})A^{(1)}=\mathcal{D}(E_{ij}E_{k1})A^{(1)}=\delta_{jk}A^{(i)}.\tag{*}
+\end{equation*}
+特别地，\(\mathcal{D}(E_{1i})A^{(i)}=A^{(1)}\) 且 \(P_iA^{(i)}=A^{(i)}\)。因而 \(A^{(i)}\ne\mathbf{0}\) 且 \(A^{(i)}\in P_iV\)，也就是 \(P_iV=\langle A^{(i)}\rangle\)，\(1\leqslant i\leqslant n\)，并且 \(V=\langle A^{(1)},\ldots,\allowbreak A^{(n)}\rangle\)。令 \(A=(A^{(1)},\ldots,\allowbreak A^{(n)})\) 为将这些列向量并排组成的 \(n\times n\) 矩阵。按定义 \(\operatorname{rank}A=n\)。由式 \eqref{book:equation:2:3:star:1}，
+\begin{equation*}
+\mathcal{D}(E_{ij})A=(0,\ldots,\underbrace{A^{(i)}}_j,\ldots,0)=AE_{ij}
+\end{equation*}
+所以 \(\mathcal{D}(X)A=AX\)。令 \(C=A^{-1}\)，便有 \(\mathcal{D}(X)=C^{-1}XC=f_C(X)\)。\BookProofEnd{}
+
+\textbf{2.3.3.} 由假设，
+\begin{equation*}
+\mathcal{A}^pV=\mathcal{A}^{p+1}V=\ldots=\mathcal{A}^{2p}V=\mathcal{A}^p(\mathcal{A}^pV),
+\end{equation*}
+\OriginalAnchor{347}
+从而 \(\operatorname{Im}\mathcal{A}^p\cap\operatorname{Ker}\mathcal{A}^p=\mathbf{0}\)，再由第 \ref{book:section:2:1} 节定理 \ref{book:statement:2:1:theorem:4} 得到直和 \(V=\operatorname{Ker}\mathcal{A}^p\oplus\operatorname{Im}\mathcal{A}^p\)。各直和项在 \(\mathcal{A}\) 下显然不变，前面已指出过这一点。
+
+\textbf{2.3.5.} 给首一多项式 \(f(t)=t^m+\sum_{i=1}^m a_it^{m-i}\in\mathbb{C}[t]\) 配以它的共轭多项式 \(\bar{f}(t)=t^m+\sum_{i=1}^m\bar{a}_it^{m-i}\)。由条件可知，\(\chi_A(t)=f(t)\bar{f}(t)\) 是两个互素的、互为复共轭的首一多项式之积。因此 \(\chi_A(t)=p^2+q^2\)，其中 \(p(t)\) 与 \(q(t)\) 是互素的实系数多项式。取 \(r(t),s(t)\in\mathbb{R}[t]\)，使得 \(pr-qs=1\)，再令 \(g=ps+qr\)，\(h=r^2+s^2\)。于是
+\begin{equation*}
+1+g^2=(pr-qs)^2+(ps+qr)^2=(r^2+s^2)(p^2+q^2)=h(t)\chi_A(t).
+\end{equation*}
+只需令 \(B=g(A)\)。
+
+\textbf{2.3.6.} 如果 \(A,B\) 中有一个是非奇异的，等式便成立。例如，\(\chi_{AB}(\lambda)=\det(\lambda E-AB)=\det\bigl(A^{-1}(\lambda E-AB)A\bigr)=\det(\lambda E-BA)=\chi_{BA}(\lambda)\)。由于以 \(\lambda\) 为变量的多项式 \(\det(\lambda E-AB)\) 和 \(\det(\lambda E-BA)\) 连续依赖于矩阵 \(A,B\) 的系数，所求等式对\Term{奇异矩阵}{singular matrix}同样成立。\footnote{译者注。 原书将首一特征多项式误作 \(\det(AB-\lambda E)\)。它与正确写法相差因子 \((-1)^n\)。}
+
+\textbf{2.3.7.} 将矩阵 \(B\) 化为对角形式。\footnote{译者注。 可在分裂域中把 \(B\) 三角化，读出 \(a_0I+a_1B+a_2B^2\) 的特征根为 \(a_0+a_1\zeta+a_2\zeta^2\)，其中 \(\zeta\) 遍历 \(t^3-1\) 的根并按重数计。在特征不为 \(3\) 时可对角化。在特征 \(3\) 时，循环矩阵 \(B\) 的最小多项式为 \((t-1)^3\)，应使用三角形式。}
+
+\textbf{2.3.8.} 验证以下断言。把矩阵 \(A\in M_n(\mathbb{Q})\) 视为坐标空间 \(\mathbb{Q}^n\) 上的线性算子，它是半幻矩阵当且仅当列向量 \(\mathbf{e}:=[1,1,\ldots,\allowbreak 1]\) 同时是 \(A\) 和 \({}^tA\) 的特征向量，且对应同一个特征值 \(\lambda=s(A)=s({}^tA)\)，其中 \(s(A)\) 是公共行列和。既然如此，便有 \(A,B\in\operatorname{SMag}_n(\mathbb{Q})\Longrightarrow(AB)\mathbf{e}=A(B\mathbf{e})=s(B)A\mathbf{e}=s(A)s(B)\mathbf{e}\)，以及 \({}^t(AB)\mathbf{e}={}^tB({}^tA\mathbf{e})=s(A)s(B)\mathbf{e}\Longrightarrow AB\in\operatorname{SMag}_n(\mathbb{Q})\)。\footnote{译者注。 原书把公共行列和 \(s(A)\) 误作副对角线和 \(\sigma(A)\)。二阶单位矩阵的 \(s(A)=1\)，而 \(\sigma(A)=0\)。}
+
+\textbf{2.3.9.} 当 \(n=1\) 时命题成立。下面对 \(n\) 作归纳。设 \(n\) 是命题不成立的最小阶数，即对于某个 \(n\times n\) 矩阵 \(A=(a_{ij})\)，\(S(A)\) 中所有矩阵都有特征值 \(1\)。换句话说，对任意矩阵 \(D=\operatorname{diag}(\theta_1,\ldots,\allowbreak \theta_n)\)（\(\theta_i=\pm1\)），都有列向量 \(\mathbf{x}\ne0\) 满足 \(DA\mathbf{x}=\mathbf{x}\)，也就是 \((A-D)\mathbf{x}=0\)。由此得到
+\begin{equation*}
+d(\theta_1,\ldots,\theta_n)=\det\bigl(A-\operatorname{diag}(\theta_1,\ldots,\theta_n)\bigr)=0
+\end{equation*}
+这一关系对全部 \(2^n\) 组 \(\theta_i\)（\(i=1,\ldots,\allowbreak n\)）的取值都成立。把行列式按第一行展开，得到
+\begin{equation*}\label{book:equation:2:3:star:2}
+d(\theta_1,\ldots,\theta_n)=(a_{11}-\theta_1)d^*(\theta_2,\ldots,\theta_n)+\TermsWithout{\theta_1}.\tag{*}
+\end{equation*}
+由归纳假设，行列式 \(d^*(\theta_2,\ldots,\allowbreak \theta_n)\) 的阶为 \(n-1\)，对于某组 \(\theta_2^0,\ldots,\allowbreak \theta_n^0\) 的取值，它不为零。在这种情况下，由
+\begin{equation*}
+d(1,\theta_2^0,\ldots,\theta_n^0)=0=d(-1,\theta_2^0,\ldots,\theta_n^0)
+\end{equation*}
+以及式 \eqref{book:equation:2:3:star:2} 可知
+\begin{equation*}
+(a_{11}-1)d^*(\theta_2^0,\ldots,\theta_n^0)=(a_{11}+1)d^*(\theta_2^0,\ldots,\theta_n^0),
+\end{equation*}
+从而 \(a_{11}-1=a_{11}+1\)。由于 \(\operatorname{char}\mathfrak{K}\ne2\)，这就产生了矛盾。
+
+\OriginalAnchor{348}
+\textbf{2.3.10.} 一个方向的蕴含可由第 \ref{book:subsection:2:3:1} 小节关于投影算子的结果推出。现在设 \(\operatorname{rank}\mathcal{A}=r\)，\(\operatorname{rank}(\mathcal{E}-\mathcal{A})=n-r\)。于是 \(V=\langle\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_r;\mathbf{e}_{r+1},\ldots,\allowbreak \mathbf{e}_n\rangle\)，向量 \(\mathcal{A}\mathbf{e}_1,\ldots,\allowbreak \mathcal{A}\mathbf{e}_r\) 线性无关，且 \(\mathcal{A}\mathbf{e}_{r+1}=\ldots=\mathcal{A}\mathbf{e}_n=0\)。由于 \((\mathcal{E}-\mathcal{A})\langle\mathbf{e}_{r+1},\ldots,\allowbreak \mathbf{e}_n\rangle=\langle\mathbf{e}_{r+1},\ldots,\allowbreak \mathbf{e}_n\rangle\) 且 \(\operatorname{rank}(\mathcal{E}-\mathcal{A})=n-r\)，所以
+\begin{equation*}
+(\mathcal{E}-\mathcal{A})\langle\mathbf{e}_1,\ldots,\mathbf{e}_r\rangle\subseteq\langle\mathbf{e}_{r+1},\ldots,\mathbf{e}_n\rangle.
+\end{equation*}
+如果 \((\mathcal{E}-\mathcal{A})\mathbf{e}_i=\alpha_{r+1}\mathbf{e}_{r+1}+\ldots+\alpha_n\mathbf{e}_n\)，则令
+\begin{equation*}
+\mathbf{e}_i'=\mathbf{e}_i-\alpha_{r+1}\mathbf{e}_{r+1}-\ldots-\alpha_n\mathbf{e}_n,\quad i\leqslant r;\qquad
+\mathbf{e}_i'=\mathbf{e}_i,\quad r+1\leqslant i\leqslant n,
+\end{equation*}
+这样便有 \(\mathcal{A}\mathbf{e}_i'=\mathcal{A}\mathbf{e}_i\)，以及
+\begin{equation*}
+(\mathcal{E}-\mathcal{A})\mathbf{e}_i'=\mathbf{0},\quad i\leqslant r;\qquad
+(\mathcal{E}-\mathcal{A})\mathbf{e}_i'=\mathbf{e}_i,\quad r+1\leqslant i\leqslant n.
+\end{equation*}
+因此 \(\mathcal{A}\) 和 \(\mathcal{E}-\mathcal{A}\) 都是投影算子，且 \(\mathcal{A}^2=\mathcal{A}\)。
+
+\textbf{2.4.1.} 矩阵 \(A\) 具有形式 \(A=(m+1)E-S\)，且
+\begin{equation*}
+\det A=(m+1)^{n-1}(m+1-n).
+\end{equation*}
+\textbf{2.4.2.} 分别是 \(A_1\)、\(A_2\)、\(A_4\) 和 \(A_3\)。
+
+\textbf{2.4.3.} (a) \(J(\mathcal{A})=J_2(3)\dotplus J_1(3)\dotplus J_1(3)\dotplus J_1(-2)\)。(b) 秩为 \(1\) 或 \(4\) 时是，为 \(3\) 时否。
+
+\noindent \textbf{2.4.4.}\par\nopagebreak
+\BookHangingLabel{1}{(a)}\(\chi_A(t)=\chi_B(t)=(t-4)^2(t-2)\)。
+\BookHangingLabel{1}{(b)}\(\mu_A(t)=(t-4)(t-2)\)，\(\mu_B(t)=(t-4)^2(t-2)\)。
+\BookHangingLabel{1}{(c)}\(J(A)=\operatorname{diag}(2,4,4)\)，\(J(B)=J_1(2)\dotplus J_2(4)\)。
+
+\textbf{2.4.5.} 不妨考虑扩域 \(\widetilde{\mathfrak{K}}\)，它是域 \(\mathfrak{K}\) 的扩张，且包含矩阵 \(A\) 的一切特征根（当然，\(\mathfrak{K}=\mathbb{C}\Longrightarrow\widetilde{\mathfrak{K}}=\mathbb{C}\)）。类似于定理 \ref{book:statement:2:4:theorem:4} 的结果可将 \(A\) 化为三角形式。由于 \(\operatorname{tr}A^k=\operatorname{tr}(C^{-1}AC)^k\)，从一开始就可设 \(A\) 是\Term{上三角矩阵}{upper triangular matrix}，对角线上的特征根是 \(\lambda_0,\ldots,\allowbreak \lambda_{n-1}\)。设 \(\lambda_0,\lambda_1,\ldots,\allowbreak \lambda_p\) 为所有两两相异的根，其重数分别满足 \(n_0\geqslant0\)、\(n_1\geqslant1,\ldots,\allowbreak n_p\geqslant1\) 及 \(\sum n_i=n\)。矩阵幂 \(A^k\) 的特征根为 \(\lambda_0^k,\ldots,\allowbreak \lambda_p^k\)，故由题设可知
+\begin{equation*}
+n_1\lambda_1^k+\ldots+n_p\lambda_p^k=0,\qquad k=1,2,\ldots,p.
+\end{equation*}
+当 \(p\geqslant1\) 时，得到一个齐次线性方程组，其\Term{范德蒙德行列式}{Vandermonde determinant}不为零，因而 \(n_1=\ldots=n_p=0\)，矛盾。因此 \(\lambda_0=0\) 是唯一的特征根，重数为 \(n\)，故 \(\chi_A(t)=t^n\)，即 \(A^n=0\)。反向结论显然成立。\footnote{译者注。 这里 \(\lambda_1,\ldots,\allowbreak \lambda_p\) 应为互异的非零特征根。若 \(0\) 不是特征根，可记 \(\lambda_0=0\) 且取其重数为零。从第 \(i\) 列提出 \(\lambda_i\) 后得到普通的范德蒙德矩阵，因此行列式非零。正整数重数在特征零的域中仍然非零。}
+
+\textbf{2.4.6.} 先设 \(A\) 是 \(m\) 阶若尔当块。可直接验证 \(\Pi_m^{-1}A\Pi_m={}^tA\)，其中 \(\Pi_m=\|\delta_{i,m+1-j}\|_1^m\) 是\Term{副对角线}{antidiagonal}上全为 \(1\)、其他位置全为 \(0\) 的矩阵。若 \(A\) 是若干若尔当块的直和，则取形如 \(\Pi_m\) 的矩阵的直和。
+
+\textbf{2.4.7.} 不妨设 \(A\) 已化为若尔当标准形，即 \(A=J(A)\)。等式 \(A^N=E\) 成立的充要条件是，
+\OriginalAnchor{349}
+\(J_m^N(\lambda)=E_m\) 对每个若尔当块 \(J_m(\lambda)\) 都成立，这些块是 \(J(A)\) 的组成部分。然而，这只可能在 \(m=1\) 时成立。因此
+\begin{equation*}
+A^N=E\Longrightarrow J(A)=\operatorname{diag}(\lambda_1,\ldots,\lambda_n),\quad\lambda_i^N=1.
+\end{equation*}
+\textbf{2.4.8.} 先设 \(A\) 是迹为零的 \(3\times3\) 幻方矩阵。因为 \(\operatorname{tr}A=0\Longrightarrow\sigma(A)=0\)，利用习题 1.2.10 中的矩阵 \(S\)，得到 \(AS=\sigma(A)S=0\Longrightarrow\det A=0\)（否则 \(S=A^{-1}(AS)=0\)，矛盾）。由凯莱–哈密顿定理可知 \(A^3=\lambda A\)，其中 \(\lambda\in\mathbb{Q}\)，所以 \(A^3\) 是幻方矩阵。此时 \(A^m=\lambda^{(m-1)/2}A\) 也是幻方矩阵，其中 \(m=2k+1\geqslant3\)。\footnote{译者注。 原书误引习题 1.2.9。全一矩阵 \(S\) 见习题 1.2.10。}
+
+现在若 \(A\) 是任意 \(3\times3\) 幻方矩阵，则 \(A_0:=A-(1/3)(\operatorname{tr}A)S\) 是幻方矩阵，且 \(\operatorname{tr}A_0=0\)。所以 \(A_0^m\in\operatorname{Mag}_3(\mathbb{Q})\) 对任何奇数 \(m\geqslant1\) 都成立。又因为 \(SA_0=A_0S=\sigma(A_0)=0\)，所以
+\begin{equation*}
+A^m=\left(A_0+\frac13(\operatorname{tr}A)S\right)^m=A_0^m+\left(\frac13\operatorname{tr}A\right)^mS^m\in\operatorname{Mag}_3(\mathbb{Q}).
+\end{equation*}
+\textbf{2.4.10.} \(s(t)=(t^2-2\mu t+\lambda\mu)/(\lambda-\mu)\)，\(n(t)=-(t-\lambda)(t-\mu)/(\lambda-\mu)\)。\footnote{译者注。 原书在 \(n(t)\) 中遗漏了整体负号。由 \(n(t)=t-s(t)\) 可知，按原式代入得到的是 \(-N\)。}
+
+\textbf{2.4.11.} 设 \(\chi_{\mathcal{A}}(t)=\prod_{i=1}^p(t-\lambda_i)^{n_i}\)，\(\lambda_i\ne\lambda_j\) 在 \(i\ne j\) 时成立，且 \(\sum_i n_i=n\)。由定理 \ref{book:statement:2:4:theorem:3}，有分解 \(V=\bigoplus_{i=1}^pV(\lambda_i)\)，即若干广义特征子空间的直和。对任意向量令 \(\mathcal{S}\mathbf{x}=\lambda_i\mathbf{x}\) 在 \(\mathbf{x}\in V(\lambda_i)\) 时成立，并取 \(\mathcal{N}=\mathcal{A}-\mathcal{S}\)。若 \(A\) 是算子 \(\mathcal{A}\) 在若尔当基下的矩阵，则相应地有
+\begin{equation*}
+S=\lambda_1E_{n_1}\dotplus\ldots\dotplus\lambda_pE_{n_p},\qquad
+N=A-S=N_{n_1}\dotplus\ldots\dotplus N_{n_p},
+\end{equation*}
+其中 \(N_{n_i}\) 是若干若尔当块 \(J_k(0)\) 的直和，\(k\leqslant n_i\)。因为 \(E_{n_i}N_{n_i}=N_{n_i}E_{n_i}\)，所以 \(SN=NS\)。
+
+由\Term{中国剩余定理}{Chinese remainder theorem}（可直接采用，或查阅 [\BookOriginalScript{ВА} III]），可以有效构造复系数多项式 \(f(t)\)，使得
+\begin{equation*}
+f(t)-\lambda_i=(t-\lambda_i)^{n_i}h_i(t),\qquad h_i(t)\in\mathbb{C}[t],\qquad i=1,\ldots,p.
+\end{equation*}
+现在若 \(\mathbf{w}\) 是 \(V(\lambda_i)\) 中的任意向量，则
+\begin{equation*}
+\mathbf{w}=\chi_i(\mathcal{A})f_i(\mathcal{A})\mathbf{v},\qquad
+\chi_i(t)=\prod_{j\ne i}(t-\lambda_j)^{n_j},
+\end{equation*}
+因此 \((f(\mathcal{A})-\lambda_i)\mathbf{w}=\chi_{\mathcal{A}}(\mathcal{A})f_i(\mathcal{A})h_i(\mathcal{A})\mathbf{v}=\mathbf{0}\)，也就是说，可令 \(\mathcal{S}=f(\mathcal{A})\)、\(\mathcal{N}=\mathcal{A}-f(\mathcal{A})\)。显然，可以设 \(\deg f(t)<n\)。\footnote{译者注。 为证明唯一性，设 \(A=S'+N'\) 是任一满足要求的可交换分解。\(S'\) 的每个 \(\lambda\) 特征子空间在 \(N'\) 下不变，且在该空间上 \(A-\lambda I=N'\)，故它包含于 \(A\) 对应于 \(\lambda\) 的广义特征子空间。两组子空间各自直和为全空间，因此相应子空间相等。于是 \(S'\) 在每个广义特征子空间上乘以 \(\lambda\)，从而 \(N'=A-S'\) 也唯一确定。}
+
+\textbf{2.4.12.}\footnote{译者注。 令 \(N=J_n(0)\)，应取 \(J_n(\lambda)^k=\sum_{j=0}^{\min(k,n-1)}\binom{k}{j}\lambda^{k-j}N^j\)。等价地，第 \(j\) 条超对角线在 \(j>k\) 时直接置零，无需求 \(\lambda\) 的负次幂。该写法也适用于 \(\lambda=0\)。}
+\begin{equation*}
+\bigl(J_n(\lambda)\bigr)^k=
+\begin{Vmatrix}
+\lambda^k&k\lambda^{k-1}&\binom{k}{2}\lambda^{k-2}&\cdots&\binom{k}{n-1}\lambda^{k-n+1}\\
+0&\lambda^k&k\lambda^{k-1}&\cdots&\binom{k}{n-2}\lambda^{k-n+2}\\
+\hdotsfor{5}\\
+0&0&0&\cdots&\lambda^k
+\end{Vmatrix}.
+\end{equation*}
+\textbf{2.4.13.} 由凯莱–哈密顿定理（另见 [\BookOriginalScript{ВА} I] 第 2 章末的习题 14），\(2\times2\) 矩阵 \([X,Y]=XY-YX\) 满足关系 \([X,Y]^2=\lambda E\)，\(\lambda=-\det[X,Y]\)，因为我们已知 \(\operatorname{tr}[X,Y]=0\)。由于 \([E,Z]=0\)，也有 \([[X,Y]^2,Z]=0\)。
+
+\OriginalAnchor{350}
+\noindent \textbf{3.1.1.}\par\nopagebreak
+\BookHangingLabel{1}{(a)}\(\langle t^2-1/3\rangle\)。
+
+\textbf{3.1.2.} (a) \(\cos\alpha=3/\sqrt{10}\)。(b) \(\mathbf{z}\perp\mathbf{x}\Longleftrightarrow z_2+z_3=0\)，\(\mathbf{z}=[z_1,z_2,z_3]\)。\footnote{译者注。 原书误作 \(z_1+z_3=0\)。内积矩阵把 \(x=(1,1,1)^t\) 映为 \((0,1,1)^t\)。}
+
+\textbf{3.1.3.} 设 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是 \(n\) 维欧几里得向量空间 \(V\) 的任一标准正交基。由于矩阵 \(A=(a_{ij})\) 非奇异，向量组 \((\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_n)\)（其中 \(\mathbf{a}_k=\sum_{i=1}^n a_{ik}\mathbf{e}_i\)）也是 \(V\) 的基。将定理 \ref{book:statement:3:1:theorem:6} 所述的正交化过程用于 \((\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_n)\)，得到标准正交基 \((\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_n')\)，其中 \(\mathbf{e}_j'=\sum_{k=1}^j c_{kj}'\mathbf{a}_k\)，\(c_{jj}'\ne0\)。换基矩阵 \(C'=(c_{kj}')\) 是上三角矩阵，它的逆矩阵 \(C=(C')^{-1}=(c_{kj})\) 也是上三角矩阵。于是有\footnote{译者注。 原书将 \(c'_{jj}\ne0\) 误作 \(c'_{kj}\ne0\)。}
+\begin{equation*}
+\mathbf{e}_j'=\sum_k c_{kj}'\mathbf{a}_k=\sum_i\Bigl(\sum_k a_{ik}c_{kj}'\Bigr)\mathbf{e}_i=\sum_i b_{ij}\mathbf{e}_i.
+\end{equation*}
+矩阵 \(B=(b_{ij})\) 是正交矩阵，因为从一个标准正交基 \(\mathbf{e}_i\) 到另一个标准正交基 \(\mathbf{e}_i'\) 的换基矩阵都正交。因此 \(B=AC'=AC^{-1}\)，\(A=BC\)。
+
+\textbf{3.1.4.} 在式 \eqref{book:equation:3:1:18:1} 的条件下，矩阵 \(A^{\pm1}\)、\(E+A\)、\((E-A)^{-1}\) 彼此可交换，因此\footnote{译者注。 原书误用了未必存在的 \((E+A)^{-1}\)，在转置推导中遗漏了逆矩阵的指数，并将零空间中的向量误列为 \(M_n(\mathbb R)\) 的元素。反向推导中，若实反对称矩阵 \(K\) 满足 \((E\pm K)x=0\)，则由 \(x^tKx=0\) 得 \(x^tx=0\)，所以 \(E\pm K\) 均可逆。}
+\begin{equation*}
+\begin{aligned}
+{}^tK
+&={}^t(E-A)^{-1}\cdot{}^t(E+A)=(E-{}^tA)^{-1}(E+{}^tA)=\\
+&=(E-A^{-1})^{-1}(E+A^{-1})=(E-A^{-1})^{-1}A^{-1}\cdot A(E+A^{-1})=\\
+&=\bigl(A(E-A^{-1})\bigr)^{-1}(E+A)=(A-E)^{-1}(E+A)=-K.
+\end{aligned}
+\end{equation*}
+\begin{equation*}
+{}^tA=-(E+{}^tK)^{-1}(E-{}^tK)=-(E-K)^{-1}(E+K)=A^{-1}.
+\end{equation*}
+还应指出，\(\det(E-A)=0\Longleftrightarrow(E-A)\mathbf{x}=\mathbf{0}\)，其中右侧等式对某个 \(\mathbf{0}\ne\mathbf{x}\in\mathbb{R}^n\) 成立。
+
+\textbf{3.1.5.} 由式 \eqref{book:equation:3:1:18:1} 得\footnote{译者注。 原书将式 \eqref{book:equation:3:1:18:1} 对应的行列式 \((-1)^n\) 误作 \(1\)。}
+\begin{equation*}
+\begin{aligned}
+\det A
+&=(-1)^n\bigl(\det(E+K)\bigr)^{-1}\det{}^t(E-K)=\\
+&=(-1)^n\bigl(\det(E+K)\bigr)^{-1}\det(E-{}^tK)
+=(-1)^n.
+\end{aligned}
+\end{equation*}
+式 \eqref{book:equation:3:1:19:1} 的逆变换没有整体负号，同样计算得行列式为 \(1\)。
+
+\textbf{3.1.6.} 由正交矩阵 \(A\) 的定义可知，若 \(\phi_A(\lambda)=0\)，则 \(\phi_A(1/\lambda)=0\)。这是因为 \(1/\lambda=\overline{\lambda}/(\lambda\overline{\lambda})=\overline{\lambda}\)，而多项式 \(\phi_A(t)\) 的系数为实数。因此，多项式 \(f(t):=t^n\phi_A(1/t)\) 和 \(\phi_A(t)\) 具有相同的根，且各根的重数相同。最后，由 \(\phi_A(0)=\pm1\) 可知，多项式 \(f(t)\) 和 \(\phi_A(t)\) 的首项系数至多相差一个符号。
+
+\textbf{3.1.7.} 若有零行，等式两边均为零。否则改用如下标准正交基\footnote{译者注。 原书遗漏了有零行的情形。}
+\begin{equation*}
+(A_{(1)}/\|A_{(1)}\|,\ldots,A_{(n)}/\|A_{(n)}\|)
+\end{equation*}
+它是空间 \(\mathbb{R}^n\) 的基。
+
+\textbf{3.1.8.} 若各行线性相关，则行列式为零。否则由 \((X_{(i)})\) 得到正交基 \((Y_{(i)})\)，所取空间为 \(\mathbb{R}^n\)。比较 \(\|Y_{(i)}\|\) 与 \(\|X_{(i)}\|\)，再比较 \(\det[Y_{(1)},\ldots,\allowbreak Y_{(n)}]\) 与 \(\det[X_{(1)},\ldots,\allowbreak X_{(n)}]\)，然后利用上一题。\footnote{译者注。 原书遗漏了各行线性相关的情形，并在第二个矩阵前遗漏了行列式记号。}
+
+\OriginalAnchor{351}
+\textbf{3.2.1.} 否。以此矩阵为例
+\begin{equation*}
+A=\begin{Vmatrix}i&-\sqrt{2}\\\sqrt{2}&i\end{Vmatrix}.
+\end{equation*}
+有 \(\mathord{}^{t}A\cdot A=E\) 和 \(\det A=1\)，所以 \(A\in S\mathbb{C}O(n)\)。但 \(\mathord{}^{t}\overline{A}\cdot A\neq E\)，因而 \(A\notin U(n)\)。
+
+\textbf{3.3.1.} 不失一般性，设酉矩阵 \(A\in SU(n)\) 为对角形
+\begin{equation*}
+A=\operatorname{diag}(\lambda_0,\lambda_1,\ldots,\lambda_{n-1}),\qquad
+\lambda_0=\overline{\lambda_1}\ldots\overline{\lambda_{n-1}},\quad
+\lambda_i\overline{\lambda_i}=1.
+\end{equation*}
+当 \(n>2\) 时，方程 \(XYX^{-1}Y^{-1}=A\) 的一组解为以下一对酉矩阵
+\begin{equation*}
+X=\begin{Vmatrix}
+0&0&\ldots&0&1\\
+1&0&\ldots&0&0\\
+0&1&\ldots&0&0\\
+\hdotsfor{5}\\
+0&0&\ldots&1&0
+\end{Vmatrix},\quad
+Y=\begin{Vmatrix}
+0&\alpha_1&0&\ldots&0\\
+0&0&\alpha_2&\ldots&0\\
+\hdotsfor{5}\\
+0&0&0&\ldots&\alpha_{n-1}\\
+1&0&0&\ldots&0
+\end{Vmatrix},\quad
+\alpha_i\overline{\alpha_i}=1.
+\end{equation*}
+直接代入可验证 \(\alpha_k=\lambda_k\lambda_{k+1}\ldots\lambda_{n-1}\) 满足要求。当 \(n=2\) 时，有
+\begin{equation*}
+A=\begin{Vmatrix}\lambda&0\\0&\overline{\lambda}\end{Vmatrix},\quad
+X=\begin{Vmatrix}0&1\\1&0\end{Vmatrix},\quad
+Y=\begin{Vmatrix}0&\alpha\\-\overline{\alpha}&0\end{Vmatrix},
+\end{equation*}
+其中 \(\lambda=e^{i\theta}\)，\(\alpha=e^{i(\pi-\theta)/2}\)。
+
+\textbf{3.3.2.} 设 \(\chi_n(t):=\chi_J(t)\) 为 \(n\) 阶雅可比矩阵的特征多项式，其中 \(\chi_0(t)=1\)。把 \(J\) 的各个主子式按其最后一行展开，可得\Term{递推关系}{recurrence relation}
+\begin{equation*}
+\chi_k(t)=(t-a_k)\chi_{k-1}(t)-b_{k-1}c_{k-1}\chi_{k-2}(t),\qquad k\geqslant2.
+\end{equation*}
+由此可见，\(\chi_n(t)\) 仅取决于乘积 \(b_1c_1,\ldots,\allowbreak b_{n-1}c_{n-1}\)，与各个数 \(b_k,c_k\) 的单独取值无关。将 \(J\) 的系数 \(b_k,c_k\) 都替换为 \(\sqrt{b_kc_k}\)，便得到对称的雅可比矩阵 \(J'\)，其特征多项式仍为 \(\chi_n(t)\)。注 \ref{book:statement:3:3:remark:2} 已说明，\(J'\) 的特征根均为实数，因而也有 \(\operatorname{Spec}(J)\subset\mathbb{R}\)。
+
+现在考察特征值 \(\lambda\) 的重数（\(J\) 作用于 \(\mathbb{R}^n\)）。设相应特征向量的坐标为 \(x_1,\ldots,\allowbreak x_n\)，该向量记为 \(\mathbf{x}\)。这些坐标满足以下线性关系
+\begin{equation*}
+\begin{gathered}
+-c_{k-2}x_{k-2}+(a_{k-1}-\lambda)x_{k-1}-b_{k-1}x_k=0,\\
+k=2,3,\ldots,n+1\quad(c_0=0=b_n).
+\end{gathered}
+\end{equation*}
+由这些关系可得 \(x_k=\sigma_k x_1\)。这里比例系数 \(\sigma_k\) 是一个分式，分母为 \(b_1b_2\ldots b_{k-1}\)，分子是 \(b_1c_1,\ldots,\allowbreak b_{k-1}c_{k-1},(a_1-\lambda),\ldots,\allowbreak (a_{k-1}-\lambda)\) 的函数。不失一般性，令 \(x_1=1\)，由此唯一确定特征向量 \(\mathbf{x}\)。因此，根 \(\lambda\) 的代数重数在此情形下等于几何重数，即 1。\footnote{译者注。 代数重数与几何重数相等，可由对角相似看出。令 \(d_1=1\)、\(d_{k+1}/d_k=\sqrt{b_kc_k}/b_k\)，取 \(D=\operatorname{diag}(d_k)\)，则 \(D^{-1}JD=J'\)。由于 \(J'\) 是实对称矩阵，\(J\) 可对角化。}
+
+\OriginalAnchor{352}
+\textbf{3.3.3.} 是。
+
+\textbf{3.3.4.} 可以同时对角化的算子 \(\mathcal{A},\mathcal{B}\) 显然可交换。反过来，设 \(\mathcal{A},\mathcal{B}\) 为相互交换且可对角化的线性算子。\(\mathcal{A}\) 的可对角化性意味着 \(V=V^{\lambda_1}\oplus\ldots\oplus V^{\lambda_p}\)，且 \(\{\lambda_1,\ldots,\allowbreak \lambda_p\}=\operatorname{Spec}(\mathcal{A})\)。引理 \ref{book:statement:3:3:lemma:6} 中的 \(\mathbb{C}\) 可以换成任意同时包含 \(\operatorname{Spec}(\mathcal{A})\) 与 \(\operatorname{Spec}(\mathcal{B})\) 的域。根据该引理，每个向量子空间 \(V^{\lambda_i}\) 都在 \(\mathcal{B}\) 下不变。对任意不变子空间 \(W\)，\(\mathcal{B}\) 可对角化意味着它在 \(W\) 上的限制也可对角化。特别地，可在 \(V^{\lambda_i}\) 中选取一个基 \((\mathbf{e}_1^{(i)},\ldots,\allowbreak \mathbf{e}_{n_i}^{(i)})\) 使 \(\mathcal{B}\) 对角化。这对 \(i=1,\ldots,\allowbreak p\) 都成立，又有 \(\mathcal{A}\mathbf{e}_k^{(i)}=\lambda_i\mathbf{e}_k^{(i)}\)，故 \((\mathbf{e}_1^{(1)},\ldots,\allowbreak \mathbf{e}_{n_1}^{(1)},\mathbf{e}_1^{(2)},\ldots,\allowbreak \mathbf{e}_{n_p}^{(p)})\) 是可同时使 \(\mathcal{A}\) 和 \(\mathcal{B}\) 对角化的基。
+
+\textbf{3.3.5.} 由于 \(\mathcal{A}\mathcal{B}=\mathcal{B}\mathcal{A}\)，而 \(\mathcal{A}\) 和 \(\mathcal{B}\) 均为厄米（对称）算子，所以它们的乘积也是厄米算子。此外，根据谱分解定理，\(\sqrt{\mathcal{A}}\) 是 \(\mathcal{A}\) 的多项式，\(\sqrt{\mathcal{B}}\) 是 \(\mathcal{B}\) 的多项式。因此
+\begin{equation*}
+\mathcal{A}\mathcal{B}=\mathcal{B}\mathcal{A}\Longrightarrow
+\sqrt{\mathcal{A}}\sqrt{\mathcal{B}}=\sqrt{\mathcal{B}}\sqrt{\mathcal{A}},
+\end{equation*}
+从而
+\begin{equation*}
+\mathcal{A}\mathcal{B}=(\sqrt{\mathcal{A}}\sqrt{\mathcal{A}})(\sqrt{\mathcal{B}}\sqrt{\mathcal{B}})
+=(\sqrt{\mathcal{A}}\sqrt{\mathcal{B}})^2,
+\end{equation*}
+由于 \((\sqrt{\mathcal{A}})^*=\sqrt{\mathcal{A}}>0\)，\((\sqrt{\mathcal{B}})^*=\sqrt{\mathcal{B}}>0\)，可得 \((\sqrt{\mathcal{A}}\sqrt{\mathcal{B}})^*=\sqrt{\mathcal{A}}\sqrt{\mathcal{B}}\)，因而 \(\mathcal{A}\mathcal{B}>0\)。
+
+\textbf{3.3.6.} 显然，\(\mathord{}^{t}(A^2)=({}^{t}A)^2=(-A)^2=A^2\)。因此，把 \(A\) 看成带有标准内积的列向量空间上的线性算子，便得到 \((A^2\mathbf{x}\mid\mathbf{x})=(A\mathbf{x}\mid{}^{t}A\mathbf{x})=-(A\mathbf{x}\mid A\mathbf{x})\leqslant0\)。此外，\(A\mathbf{x}=\lambda\mathbf{x}\Longrightarrow A^2\mathbf{x}=\lambda^2\mathbf{x}\)，且 \(\lambda^2\leqslant0\)。\footnote{译者注。 这里的反对称矩阵 \(A\) 为实矩阵，特征值在复化后讨论。实矩阵满足 \(A^t=-A\) 时，复化后也有 \(A^*=-A\)，所以 \(iA\) 为厄米矩阵，特征值均为实数。}
+
+\textbf{3.3.7.} 设 \(R=A^{1/2}\) 为 \(A\) 的正定平方根，则 \(R^{-1}(AB)R=RBR\)。因为 \(R=R^*\)、\(B=B^*\)，所以 \(RBR\) 自伴。因此 \(AB\) 与自伴矩阵相似，谱为实数。\footnote{译者注。 原书把两个二次型的同时合同对角化误当成两个对应算子的同时相似对角化。}
+
+\textbf{3.3.8.} 可用数学分析中的\Term{拉格朗日乘数法}{method of Lagrange multipliers}求型 \(q(\mathbf{x})\) 的驻值。在欧几里得向量空间 \(V\) 的直角坐标下，有 \(q(\mathbf{x})=\sum_{i,j}f_{ij}x_ix_j\) 和 \((\mathbf{x}\mid\mathbf{x})=1\)。为此构造函数
+\begin{equation*}
+L(x_1,x_2,\ldots,x_n)=\sum_{i,j=1}^{n}f_{ij}x_ix_j-\lambda\sum_{i=1}^{n}x_i^2
+\end{equation*}
+\OriginalAnchor{353}
+并令它关于 \(x_i\)（\(i=1,\ldots,\allowbreak n\)）的一阶偏导数为零。于是得到线性方程组
+\begin{equation*}
+\sum_{j=1}^{n}(f_{ij}-\delta_{ij}\lambda)x_j=0,\qquad i=1,2,\ldots,n,
+\end{equation*}
+这正是求对称算子 \(\mathcal{F}\) 的特征值和特征向量时遇到的方程组，其中该算子与 \(q\) 对应。所求结论由此得出。
+
+因此，型 \(q(\mathbf{x})\) 在某个特征向量 \(\mathbf{e}_i\)（长度为 1）处取得驻值，该向量属于算子 \(\mathcal{F}\)。由于 \(\mathcal{F}\mathbf{e}_i=\lambda_i\mathbf{e}_i\)，有
+\begin{equation*}
+q(\mathbf{e}_i)=(\mathbf{e}_i\mid\mathcal{F}\mathbf{e}_i)
+=\lambda_i(\mathbf{e}_i\mid\mathbf{e}_i)=\lambda_i.
+\end{equation*}
+这表明，型 \(q(\mathbf{x})\) 的驻值恰为其典范形的系数。
+
+\textbf{3.3.9.} 提示。给定的是空间 \(V\)（基域为 \(\mathbb{C}\)，\(\dim V<\infty\)）上的一族相互交换的线性算子。不失一般性，可设该族有限，因为 \(\mathcal{L}(V)\) 是有限维的，总可以从给定的算子族中取出一个构成基的有限子集
+\begin{equation*}
+\{\mathcal{A}_1,\ldots,\mathcal{A}_m\mid
+\mathcal{A}_i\mathcal{A}_j=\mathcal{A}_j\mathcal{A}_i,\ 1\leqslant i,j\leqslant m\}.
+\end{equation*}
+接着对 \(m\) 归纳，并沿用引理 \ref{book:statement:3:3:lemma:6} 的证明方法。
+
+如果已找到 \(\mathbf{x}\) 作为 \(\mathcal{A}_1,\ldots,\allowbreak \mathcal{A}_{m-1}\) 的公共特征向量，即 \(\mathcal{A}_i\mathbf{x}=\lambda_i\mathbf{x}\)，则考察在 \(\mathcal{A}_m\) 下不变的向量子空间 \(W=\mathbb{C}[\mathcal{A}_m]\mathbf{x}\)，并在其中选取特征向量 \(\mathbf{y}=f(\mathcal{A}_m)\mathbf{x}\)，使 \(\mathcal{A}_m\mathbf{y}=\lambda_m\mathbf{y}\)，其中 \(f\) 为某个多项式。在这种情形下，\(\mathcal{A}_i\mathbf{y}=\mathcal{A}_if(\mathcal{A}_m)\mathbf{x}=f(\mathcal{A}_m)\mathcal{A}_i\mathbf{x}=f(\mathcal{A}_m)\lambda_i\mathbf{x}=\lambda_i\mathbf{y}\)，\(1\leqslant i\leqslant m-1\)。
+
+\textbf{3.3.10.} 提示。当 \(n=1\) 时结论显然。接着对 \(n\) 作归纳。可设 \(A_j\)（\(j\in J\)）是线性算子 \(\mathcal{A}_j\) 的矩阵。该算子作用在向量空间 \(V\) 上，空间有固定的基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\)，且 \(A_iA_j=A_jA_i\) 对 \(i,j\in J\) 成立。根据习题 3.3.9，矩阵族 \(\{A_j\mid j\in J\}\) 有公共特征向量，满足 \(A_j\mathbf{x}=\lambda_j\mathbf{x}\)。不失一般性，设 \(\mathbf{x}=\mathbf{e}_1\)，必要时将 \(\mathfrak{S}\) 换成共轭集合 \(\mathfrak{S}'=(C')^{-1}\mathfrak{S}C'\)。在此约定下有
+\begin{equation*}\label{book:equation:3:3:star:1}
+A_j=\begin{Vmatrix}
+\lambda_j&\alpha_{j2}&\ldots&\alpha_{jn}\\
+0&\multicolumn{3}{c}{B_j}
+\end{Vmatrix},\qquad B_j\in M_{n-1}(\mathbb{C}).\tag{*}
+\end{equation*}
+由条件 \(A_iA_j=A_jA_i\) 可得 \(B_iB_j=B_jB_i\)。再由归纳假设，存在一个非奇异矩阵 \(D\in M_{n-1}(\mathbb{C})\)，使所有矩阵 \(D^{-1}B_iD\) 都是上三角的。现在只需令
+\begin{equation*}
+C=C'C'',\qquad C''=\begin{Vmatrix}1&0\\0&D\end{Vmatrix}.
+\end{equation*}
+\textbf{3.3.12.} 提示。由习题 3.3.11，\(M_n(\mathbb{C})\) 中\Term{交换的子代数}{commutative subalgebra}的最大维数至少为\CJKecglue
+\OriginalAnchor{354}%
+\([n^2/4]+1\)。为证明这一数值已达最大，采用 Mirzakhani 的论证。参见 Mirzakhani M. A simple proof of a theorem of Schur[J]. The American Mathematical Monthly, 1998, 105 (3): 260-262. 设 \(m\geqslant[n^2/4]+2\)。与习题 3.3.10 相同，将矩阵 \(A_j\)（\(1\leqslant j\leqslant m\)）写成式（*）的形式，其中的矩阵 \(B_j\in M_{n-1}(\mathbb{C})\) 相互交换，即 \(B_iB_j=B_jB_i\)。设
+\begin{equation*}
+\mathfrak{R}=\langle B_1,\ldots,B_m\rangle_{\mathbb{C}}.
+\end{equation*}
+根据归纳假设，\(r=\dim\mathfrak{R}\leqslant[(n-1)^2/4]+1\)。不失一般性，设 \(B_1,\ldots,\allowbreak B_r\) 线性无关，于是 \(B_i=\sum_{j=1}^{r}\alpha_{ij}B_j\)。当 \(i>r\) 时，令 \(C_i=A_i-\sum_{j=1}^{r}\alpha_{ij}A_j\)。显然，矩阵 \(C_j\) 线性无关。当 \(i=r+1,\ldots,\allowbreak m\) 时，每个矩阵的形式都是 \(C_i=\begin{Vmatrix}\mathbf{c}_i\\0\end{Vmatrix}\)，其中 \(\mathbf{c}_i\) 为 \(1\times n\) 矩阵。此外，向量 \(\mathbf{c}_i\) 在 \(\mathbb{C}\) 上也必须线性无关。
+
+注意，相互交换的上三角矩阵 \(A_j\) 也可写成
+\begin{equation*}
+A_j=\begin{Vmatrix}
+B_j'&\mu_{1j}\\
+&\vdots\\
+0&\mu_{nj}
+\end{Vmatrix}
+\end{equation*}
+其中 \(B_j'\) 相互交换。再次应用归纳假设，得到一组线性无关的 \(n\times1\) 矩阵 \(\mathbf{c}_{s+1}',\ldots,\allowbreak \mathbf{c}_m'\)，其中 \(s\leqslant[(n-1)^2/4]+1\)。此时 \(C_j'=\begin{Vmatrix}0&\mathbf{c}_j'\end{Vmatrix}\)，其中 \(j\geqslant s+1\)。由于 \(C_i\) 和 \(C_j'\) 属于同一族相互交换的矩阵，有 \(\mathbf{c}_i\mathbf{c}_j'=0\)，其中 \(i=r+1,\ldots,\allowbreak m\)，\(j=s+1,\ldots,\allowbreak m\)。\footnote{译者注。 原书将列向量 \(\mathbf c'_j\) 误排在零块上方，它应为最后一列。下一段又将 \(\operatorname{rank}C\) 误作 \(\operatorname{rank}A\)。}
+
+最后考察 \((m-r)\times n\) 矩阵 \(C\)，其第 \(i\) 行为 \(\mathbf{c}_i\)，其中 \(i=r+1,\ldots,\allowbreak m\)。由于 \(\mathbf{c}_i\) 线性无关，故 \(\operatorname{rank}C\geqslant m-r\)。另一方面，\(C\mathbf{c}_j'=0\)，其中 \(j=s+1,\ldots,\allowbreak m\)。又由于 \(\mathbf{c}_j'\) 线性无关，且 \(\dim\operatorname{Ker}\mathcal{C}+\dim\operatorname{Im}\mathcal{C}=n\)（第 \ref{book:chapter:2} 章第 \ref{book:section:2:1} 节定理 \ref{book:statement:2:1:theorem:4}）适用于线性算子 \(\mathcal{C}\)，其矩阵为 \(C\)，再利用关于 \(m,r,s\) 的不等式可得
+\begin{equation*}
+n\geqslant(m-r)+(m-s)
+\geqslant2\left(\left[\frac{n^2}{4}\right]-\left[\frac{(n-1)^2}{4}\right]+1\right)
+\geqslant2\left[\frac{n}{2}\right]+2>n
+\end{equation*}
+所得矛盾证明了所求结论。\footnote{译者注。 对任意域 \(\mathfrak K\)，把标量扩张到其代数闭包。交换关系不变，把各矩阵写成坐标列后，原来非零的子式仍非零，故这些矩阵仍线性无关。上界的论证适用于任意代数闭域。习题 3.3.11 的构造在原域上就能达到该上界。}
+
+\textbf{3.3.13.} 提示。在 \(V\) 中选取一个基，使型 \(f\) 的矩阵为
+\begin{equation*}
+J_0=\begin{Vmatrix}0&-E_m\\E_m&0\end{Vmatrix}.
+\end{equation*}
+考察对称非退化型 \(\varphi(\mathbf{x},\mathbf{y})\)，其矩阵为
+\begin{equation*}
+\Phi=\begin{Vmatrix}0&-E_m\\-E_m&0\end{Vmatrix}
+\end{equation*}
+再取与此矩阵相适应的分解 \(V=V_1\oplus V_2\)，从而
+\begin{equation*}
+f(\mathbf{x},\mathbf{y})=\varphi(\mathbf{x}_1,\mathbf{y}_2)-\varphi(\mathbf{x}_2,\mathbf{y}_1).
+\end{equation*}
+\OriginalAnchor{355}
+另一方面，由线性算子与双线性型之间的对应关系可得
+\begin{equation*}
+\varphi(\mathbf{x},\mathbf{y})=(\mathbf{x}\mid\mathcal{A}\mathbf{y}),
+\end{equation*}
+其中 \(\mathcal{A}\) 是满足所有所需性质的线性算子。\(\varphi\) 非退化 \(\Longrightarrow\) \(\mathcal{A}\) 非退化，\(\varphi\) 对称 \(\Longrightarrow\) \(\mathcal{A}\) 对称。
+
+\textbf{3.4.1.} 选取一个标准正交基，使 \(\mathcal{A}\) 在其中呈典范形，并将每一个分块
+\begin{equation*}
+\begin{Vmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{Vmatrix}
+\end{equation*}
+解释为乘以 \(e^{i\varphi}\)，该乘法在 \(U\) 的一个一维向量子空间上进行。
+
+\textbf{3.4.2.} 令 \(\lambda_j=\alpha_j+i\beta_j\)，即复数的通常写法。在基 \((\mathbf{e}_1,i\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n,i\mathbf{e}_n)\) 下，矩阵 \(A_{\mathbb{R}}\) 是算子 \(\mathcal{A}_{\mathbb{R}}\) 的矩阵，呈\Term{分块三角形}{block triangular form}，其对角线上各分块为
+\begin{equation*}
+\begin{Vmatrix}\alpha_j&-\beta_j\\\beta_j&\alpha_j\end{Vmatrix}
+\end{equation*}
+利用分块三角矩阵的行列式公式，得到
+\begin{equation*}
+\det A_{\mathbb{R}}=\prod_{j=1}^{n}(\alpha_j^2+\beta_j^2)
+=\prod_{j=1}^{n}|\lambda_j|^2
+=\left|\prod\lambda_j\right|^2=|\det A|^2.
+\end{equation*}
+因为线性算子的行列式与基的选取无关，结论得证。其余细节可自行补全。
+
+\textbf{3.5.1.} 因为级数 \(\sum_{k=1}^{\infty}\left(\frac{1}{\sqrt{k}}\right)^2\) 发散。
+
+\textbf{3.5.7.} 取 \(t=\cos\frac{(2i-1)\pi}{2n}\) 对应 \(T_n(t)\)，取 \(t=\cos\frac{i\pi}{n+1}\) 对应 \(U_n(t)\)，其中 \(i=1,2,\ldots,\allowbreak n\)。\footnote{译者注。 原书将 \(T_n\) 的零点 \(\cos((2i-1)\pi/(2n))\) 误作 \(\cos(2i-1)\,\pi/(n+1)\)。}
+
+\textbf{3.5.8.} 是，有这样的表示。经过\Term{变量的线性替换}{linear change of variable}，\(f_n\) 就是第二类切比雪夫多项式。\footnote{译者注。 原书遗漏了习题 3.5.8 的题干。第 172 页的习题止于 3.5.7，因此无法从正文确定本条所指的多项式 \(f_n\)。}
+
+\textbf{4.1.1.} 根据定理 \ref{book:statement:4:1:theorem:4} 的\hyperref[book:statement:4:1:corollary:unnumbered]{推论}，有\footnote{译者注。 证明逆向时，取 \(q-p=u'-u''\)，其中 \(u'\in U'\)、\(u''\in U''\)。于是 \(p+u'=q+u''\) 就是公共点。这一步无须预先假定两平面相交。}
+\begin{equation*}
+\Pi'\cap\Pi''=\dot{r}+U,\qquad U=U'\cap U''.
+\end{equation*}
+因此
+\begin{equation*}
+\dot{r}\in\Pi'\cap\Pi''\Longleftrightarrow
+\dot{p}+\mathbf{u}'=\dot{r}=\dot{q}+\mathbf{u}''
+\Longleftrightarrow\overrightarrow{pq}=\mathbf{u}'-\mathbf{u}''\in U'+U''.
+\end{equation*}
+\textbf{4.1.6.} 注意到以下几点即可。该结论对\Term{等边三角形}{equilateral triangle}成立。存在一个仿射变换 \(f\) 把等边三角形变为给定三角形，且 \(f\) 把直线映为直线、线段的中点映为中点，因此也把中线映为中线。\footnote{译者注。 等边三角形的论证适用于实平面。在特征既非 \(2\) 也非 \(3\) 的域上，三条中线都经过 \((p_0+p_1+p_2)/3\)。在特征 \(3\) 时，\(\mathbb F_3^2\) 中以 \(0,e_1,e_2\) 为顶点的三角形有三条互异的平行中线。}
+
+\textbf{4.2.1.} 6.\footnote{译者注。 原书答案为 \(7\)。垂足 \(q=(1,2,0,-1)\) 满足平面的两个方程。向量 \(p-q=(1,-1,-3,5)\) 等于两条法向量之和的三分之一，故距离为 \(\sqrt{36}=6\)。}
+
+\textbf{4.2.2.} 7.
+
+\OriginalAnchor{356}
+\textbf{4.3.1.} 对称群 \(S_3\)。
+
+\textbf{4.3.2.} 旋转角为 \(\pi/4\)，旋转中心为 \((-1/\sqrt{2},1+1/\sqrt{2})\)。
+
+\textbf{4.3.3.} a) 绕一个不动点在两个相互正交的平面内旋转；b) 在一个平面内旋转，再沿与之正交的平面平移；c) 平移。
+
+\textbf{5.2.3.} 与习题 3.3.8 一样，用拉格朗日乘数法构造函数 \(\sum_i x_i^2-\lambda\sum_{i,j}f_{ij}x_ix_j\)，并写出极值条件 \(x_i-\lambda\sum_j f_{ij}x_j=0\), \(1\leqslant i\leqslant n\)。由此得到关于 \(\mu=1/\lambda\)的特征方程。\footnote{译者注。 原书将自由指标 \(i\) 误作 \(j\)。}
+
+\textbf{5.2.4.} \(0<t<1\)。\footnote{译者注。 原书误作 \(-1/2<t<1\)。二次部分的特征值为 \(1+2t,1-t,1-t\)，该区间只保证二次部分正定。要得到非退化椭球面，还须使右端 \(4t\) 为正。}
+
+\textbf{5.2.5.} 双曲线。
+
+\textbf{5.2.6.} 当它们的方程中所有对应系数（常数项可能例外）成比例时。
+
+\textbf{6.1.3.} 提示：见 [2，第 4 部分第 1 节]。
+
+\textbf{6.1.4.} 例如取 \(V=\Re^2=W\)，考察元素
+\begin{equation*}
+(1,0)\otimes(0,1)+(0,1)\otimes(1,0).
+\end{equation*}
+若试图把它写成 \((a,b)\otimes(c,d)\)，就会得到互相矛盾的关系 \(ad=1\), \(bc=1\), \(ac=0\), \(bd=0\)。
+
+\textbf{6.1.5.} \((A\otimes B)^{-1}=A^{-1}\otimes B^{-1}\)。
+
+\textbf{6.1.6.} 题给矩阵为 \(B\otimes A\)，与式 \eqref{book:equation:6:1:20:1} 中的 \(A\otimes B\) 置换相似。相应的置换来自张量积基的因子交换 \(\mathbf{e}_i\otimes\mathbf{f}_j\mapsto\mathbf{f}_j\otimes\mathbf{e}_i\)。\footnote{译者注。 原书误作两矩阵都等于 \(A\otimes B\)。例如取 \(A=\operatorname{diag}(1,2)\)、\(B=\operatorname{diag}(3,4)\)，两个张量积的对角线分别为 \((3,4,6,8)\) 与 \((3,6,4,8)\)。}
+
+\textbf{6.3.2.} 提示：利用关系式 \eqref{book:equation:6:3:10:1}。\footnote{译者注。 在无限维情形，每个元素都属于某个有限维子空间的外代数，因此该元素的正次数部分是幂零的，可逆判据仍然相同。检验奇次齐次分量是否中心时，可取该有限维子空间以外的一个向量作外积。只要这个分量非零，外积便非零，因此中心恰是偶次部分。}
+
+\textbf{6.3.3.} 提示：利用\Term{拉普拉斯展开公式}{Laplace expansion formula} [\BookOriginalScript{ВА} I，第 3 章第 3 节习题 8]。
+
+\textbf{7.1.4.} 由习题 7.1.3 可得代数 \(\mathfrak{su}(2)\)的所需同构。事实上，若
+\begin{equation*}
+A=\alpha_1T_1+\alpha_2T_2+\alpha_3T_3,\qquad
+B=\beta_1T_1+\beta_2T_2+\beta_3T_3,
+\end{equation*}
+则
+\begin{equation*}
+[A,B]=AB-BA=C=\gamma_1T_1+\gamma_2T_2+\gamma_3T_3,
+\end{equation*}
+而且易验证向量
+\begin{equation*}
+(\gamma_1,\gamma_2,\gamma_3)=(\alpha_1,\alpha_2,\alpha_3)\times(\beta_1,\beta_2,\beta_3)
+\end{equation*}
+正是叉积（也称外积）。
+
+同样的结论对 \(\mathfrak{so}(3,\mathbb{R})\)也成立，只要注意到矩阵\footnote{译者注。 原书将 \(P_1\) 的右上元素 \(0\) 误作 \(1\)，使它不再是反对称矩阵。}
+\begin{equation*}
+P_1=\begin{Vmatrix}0&0&0\\0&0&-1\\0&1&0\end{Vmatrix},\qquad
+P_2=\begin{Vmatrix}0&0&1\\0&0&0\\-1&0&0\end{Vmatrix},\qquad
+P_3=\begin{Vmatrix}0&-1&0\\1&0&0\\0&0&0\end{Vmatrix}
+\end{equation*}
+构成空间 \(\mathfrak{so}(3,\mathbb{R})\) 的一个基，且
+\begin{equation*}
+[P_1,P_2]=P_3,\qquad [P_3,P_1]=P_2,\qquad [P_2,P_3]=P_1.
+\end{equation*}
+\OriginalAnchor{357}
+\textbf{7.1.5.} 由显然成立的关系式
+\begin{equation*}
+(B^{-1}AB)^k=B^{-1}AB\cdot B^{-1}AB\ldots B^{-1}AB=B^{-1}A^kB
+\end{equation*}
+可得
+\begin{equation*}
+\begin{aligned}
+\exp(B^{-1}AB)&=\sum_{k\geqslant0}\frac{1}{k!}(B^{-1}AB)^k
+=\sum_{k\geqslant0}\frac{1}{k!}B^{-1}A^kB=\\
+&=B^{-1}\cdot\sum_{k\geqslant0}\frac{1}{k!}A^k\cdot B
+=B^{-1}(\exp A)\cdot B.
+\end{aligned}
+\end{equation*}
+\textbf{7.1.6.} \(e^A=E+\frac{e^2-1}{2}A\)。\footnote{译者注。 原书误作 \((e^2/2)A\)。由于 \(A^2=2A\)，对指数级数求和即得 \(E+\frac{e^2-1}{2}A\)，它在 \(\ker A\) 上是恒等算子。}
+
+\textbf{7.1.7.} 由第 \ref{book:chapter:3} 章第 \ref{book:section:3:3} 节可知，在适当的标准正交基下，矩阵 \(A\) 对应于酉算子 \(\mathcal{A}\)，可写成 \(A=B\cdot\operatorname{diag}\{e^{i\varphi_1},\ldots,\allowbreak e^{i\varphi_n}\}\cdot B^{-1}\)，从而 \(A=\exp i(B\operatorname{diag}\{\varphi_1,\ldots,\allowbreak \varphi_n\}B^{-1})\)。
+
+\textbf{7.1.8.} 与任何等距映射一样，有 \(\|\mathcal{A}\mathbf{x}\|=\|\mathbf{x}\|\)，因此 \(\|(\mathcal{AB})\mathbf{x}\|=\|\mathcal{A}(\mathcal{B}\mathbf{x})\|=\|\mathcal{B}\mathbf{x}\|\)。其余步骤显然：
+\begin{equation*}
+\|\mathcal{AB}\|=\sup_{\|\mathbf{x}\|=1}\|(\mathcal{AB})\mathbf{x}\|
+=\sup_{\|\mathbf{x}\|=1}\|\mathcal{B}\mathbf{x}\|=\|\mathcal{B}\|.
+\end{equation*}
+\textbf{7.1.9.} 选取一个标准正交基，使正规算子 \(\mathcal{A}\) 的矩阵为对角矩阵\footnote{译者注。 原书遗漏了对角化所用的基必须标准正交的条件，后面的范数计算依赖这一条件。}
+\begin{equation*}
+A=\operatorname{diag}\{\lambda_1,\ldots,\lambda_n\},\qquad
+|\lambda_1|\geqslant|\lambda_2|\geqslant\ldots\geqslant|\lambda_n|.
+\end{equation*}
+于是
+\begin{equation*}
+\|\mathcal{A}\|=\sup_{|x_1|^2+\ldots+|x_n|^2=1}
+\sqrt{|\lambda_1x_1|^2+\ldots+|\lambda_nx_n|^2}=|\lambda_1|.
+\end{equation*}
+结论随即得出。
+
+\textbf{7.1.10.} 论证思路很自然，见 [15]。由于 \(r(\mathcal{A})^k\leqslant\|\mathcal{A}^k\|\) （见第 \ref{book:subsection:7:1:5} 小节中的 2)），若 \(\lim_{k\to\infty}\mathcal{A}^k=\mathcal{O}\)，则有 \(\lim_{k\to\infty}r(\mathcal{A})^k=0\)，所以 \(r(\mathcal{A})<1\)。反过来，若 \(r(\mathcal{A})=1-2\varepsilon<1\)，且 \(k\) 充分大，则由第 \ref{book:subsection:7:1:5} 小节中的 1) 可知 \(\|\mathcal{A}^k\|^{1/k}\leqslant r(\mathcal{A})+\varepsilon=1-\varepsilon\)，从而 \(\|\mathcal{A}^k\|\leqslant(1-\varepsilon)^k\)，因此 \(\lim_{k\to\infty}\mathcal{A}^k=\mathcal{O}\)。\footnote{译者注。 原书将谱半径两条结论所在的小节分别误引为第 9 和第 6 小节，还把标量极限的 \(0\) 误作零算子符号 \(\mathcal O\)。}
+
+\textbf{7.3.1.} 设
+\begin{equation*}
+S=\{\dot{a}\mid f_i(\dot{a})\geqslant0,\ i=1,\ldots,m\}
+\end{equation*}
+为所给的有界多面体。若 \(\dot{a}\in S\)，并且例如有
+\begin{equation*}\label{book:equation:7:3:star:1}
+f_1(\dot{a})=0,\quad\ldots,\quad f_r(\dot{a})=0,\quad
+f_{r+1}(\dot{a})>0,\quad\ldots,\quad f_m(\dot{a})>0,\tag{*}
+\end{equation*}
+则方程 \(f_i(\dot{x})=0\)（\(1\leqslant i\leqslant r\)）确定平面 \(\Pi_{\dot{a}}\)（\(\Pi_{\dot{a}}=\mathbb{A}\) 当 \(r=0\) 时成立）。集合 \(S_{\dot{a}}=\Pi_{\dot{a}}\cap S\) 是 \(S\) 的一个面，包含点 \(\dot{a}\)。\footnote{译者注。 原书将 \(r=0\) 时的 \(\Pi_{\dot a}=\mathbb A\) 误作 \(\Pi_{\dot a}=S\)。此时没有对仿射空间施加任何等式。}
+
+现在设 \(S'\) 为多面体 \(S\) 的所有顶点的凸包。由于 \(S\) 是凸集，故 \(S'\subset S\)。只需证明每一点 \(\dot{a}\in S\) 都属于 \(S'\)。对 \(\dim\Pi_{\dot{a}}\) 作归纳。若 \(\dim\Pi_{\dot{a}}=0\)，则 \(\dot{a}\) 为顶点，所以按定义属于 \(S'\)。现在设 \(\dim\Pi_{\dot{a}}>0\)，并为明确起见，假定关系式 \eqref{book:equation:7:3:star:1} 成立。在平面 \(\Pi_{\dot{a}}\) 内作一条经过\CJKglue
+\OriginalAnchor{358}%
+点 \(\dot{a}\) 的任意直线 \(\{\dot{a}+\lambda\mathbf{x}\}\)。它与多面体 \(S\) 的交由下列不等式给出
+\begin{equation*}
+f_i(\dot{a}+\lambda\mathbf{x})=f_i(\dot{a})+\lambda\mathcal{F}_i(\mathbf{x})\geqslant0,\qquad
+r+1\leqslant i\leqslant m
+\end{equation*}
+（\(\mathcal{F}_i\) 是函数 \(f_i\) 的线性部分）。由于多面体 \(S\) 有界，这个交集是一条线段 \(\dot{p}\dot{q}\)。同整个平面 \(\Pi_{\dot{a}}\) 上的情形一样，函数 \(f_1,\ldots,\allowbreak f_r\) 在两点 \(\dot{p}\) 与 \(\dot{q}\) 都取零值。在每个端点，至少有一个在 \(\dot a\) 处严格成立的约束变为等式，否则线段还能向该端延长。这个等式在端点成立、在 \(\dot a\) 处不成立，因此它在 \(\Pi_{\dot a}\) 中切出真仿射子空间。于是 \(\dim\Pi_{\dot{p}}<\dim\Pi_{\dot{a}}\) 且 \(\dim\Pi_{\dot{q}}<\dim\Pi_{\dot{a}}\)。根据归纳假设可知 \(\dot{p},\dot{q}\in S'\)。由于 \(\dot{a}\in\dot{p}\dot{q}\)，因此 \(\dot{a}\in S'\)。\footnote{译者注。 原书误把两个端点处取等号的约束写成同一指标。以区间 \([0,1]\) 的两个约束为例，两端点各使不同的约束取等号。}
+

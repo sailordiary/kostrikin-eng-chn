@@ -1,0 +1,25 @@
+\begin{tikzpicture}[book diagram]
+  \draw (.47,2.7)--(3.35,2.7) node[midway,above] {$\Pi'=\Pi''$};
+  \begin{scope}[shift={(4.35,2.18)}]
+    \draw (0,0)--(2.78,0)--(3.34,1.13)--(.56,1.13)--cycle;
+    \draw (.49,.35)--(2.6,.35);
+    \draw (.77,.84)--(2.85,.84);
+    \node[above] at (.59,.38) {$\Pi'$};
+    \node[above left] at (.87,.84) {$\Pi''$};
+    \node at (1.82,.14) {$\Pi$};
+  \end{scope}
+  \begin{scope}
+    \draw (0,0)--(2.78,0)--(3.34,1.13)--(.56,1.13)--cycle;
+    \draw (.55,.76)--(2.66,.22) (.43,.24)--(2.54,.76);
+    \node[above] at (2.58,.78) {$\Pi'$};
+    \node[right] at (2.59,.33) {$\Pi''$};
+    \node at (1.55,.14) {$\Pi$};
+  \end{scope}
+  \begin{scope}[xshift=4.35cm]
+    \draw (0,0)--(2.78,0)--(3.34,1.13)--(.56,1.13)--cycle;
+    \draw (1.04,-.08)--(1.46,1.68) (1.03,1.75)--(3.34,.21);
+    \node[left] at (1.26,.88) {$\Pi'$};
+    \node[above] at (2.74,.79) {$\Pi''$};
+    \node at (1.78,.14) {$\Pi$};
+  \end{scope}
+\end{tikzpicture}

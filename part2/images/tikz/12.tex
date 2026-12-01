@@ -1,0 +1,23 @@
+\begin{tikzpicture}[book diagram]
+  \draw[book surface] (0,0)--(6.4,0)--(7.15,2.08)--(.75,2.08)--cycle;
+  \node at (.79,1.02) {$W$};
+  \begin{scope}[xshift=1.86cm]
+    \path[fill=white] (0,.89)--(0,3.10)--(1.97,3.10)--(1.97,.89)
+      arc[start angle=0,end angle=-180,x radius=.985,y radius=.42]--cycle;
+    \draw[book surface] (.985,3.10) ellipse[x radius=.985,y radius=.42];
+    \draw (0,3.10)--(0,.89) (1.97,3.10)--(1.97,.89);
+    \draw (1.97,.89) arc[start angle=0,end angle=-180,x radius=.985,y radius=.42];
+    \draw[book hidden] (1.97,.89) arc[start angle=0,end angle=180,x radius=.985,y radius=.42]
+      (0,2.08)--(1.97,2.08) (0,0)--(0,.89) (1.97,0)--(1.97,.89);
+    \draw (0,0)--(0,-.83) (1.97,0)--(1.97,-.83)
+      (1.97,-.83) arc[start angle=0,end angle=-180,x radius=.985,y radius=.42];
+    \draw[book hidden] (1.97,-.83) arc[start angle=0,end angle=180,x radius=.985,y radius=.42];
+    \node at (1,.24) {$S^0$};
+    \node[right] at (2,2.55) {$U$};
+  \end{scope}
+  \draw[fill=white] (5.63,.19) .. controls (5.17,.45) and (4.90,.71) .. (4.90,1.03)
+      --(4.90,3.32) .. controls (4.90,3.02) and (5.21,2.79) .. (5.63,2.56)--cycle;
+  \draw[book surface] (5.63,1.19) .. controls (5.63,1.45) and (6.01,1.64) .. (6.56,1.61)
+      --(6.56,4.05) .. controls (5.62,4.02) and (4.90,3.74) .. (4.90,3.32)
+      .. controls (4.90,3.02) and (5.21,2.79) .. (5.63,2.56)--cycle;
+\end{tikzpicture}

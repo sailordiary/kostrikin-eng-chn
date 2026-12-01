@@ -1,0 +1,20 @@
+% Two-sheet hyperboloid crossing the plane of the horizontal axes.
+\begin{tikzpicture}[book diagram]
+  \draw[book surface] (-.88,-.36) .. controls (-.79,-.48) and (-.68,-.59) .. (-.60,-.68)
+    .. controls (-.42,-.57) and (-.26,-.47) .. (-.19,-.33)--cycle;
+  \draw[book surface] (1.05,-.33) .. controls (1.09,-.48) and (1.15,-.60) .. (1.24,-.64)
+    .. controls (1.33,-.63) and (1.37,-.48) .. (1.39,-.33)--cycle;
+  \draw[fill=white] (-1.57,-.35)--(1.42,-.35)--(1.65,.50)--(-1.32,.50)--cycle;
+  \draw[book arrow] (.08,.08)--(.08,1.52);
+  \draw[book arrow] (.08,.08)--(1.77,.08);
+  \draw[book arrow] (.08,.08)--(-.27,-.69);
+  \draw[book surface] (-.86,1.0) .. controls (-.59,.91) and (-.26,.61) .. (-.19,.13)
+    .. controls (-.39,-.08) and (-.71,-.26) .. (-1.04,-.35)
+    .. controls (-1.19,.12) and (-1.05,.68) .. (-.86,1.0)--cycle;
+  \draw[fill=white] (1.25,1.08) .. controls (.95,.97) and (.65,.55) .. (.58,.10)
+    .. controls (.64,-.14) and (.82,-.24) .. (1.05,-.35)
+    .. controls (.97,-.01) and (.95,.85) .. (1.25,1.08)--cycle;
+  \draw[book surface] (1.25,1.08) .. controls (1.37,1.05) and (1.47,.68) .. (1.46,.44)
+    .. controls (1.27,.43) and (1.12,.38) .. (1.01,.27)
+    .. controls (1.00,.72) and (1.11,1.01) .. (1.25,1.08)--cycle;
+\end{tikzpicture}

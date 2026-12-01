@@ -1,13 +1,19 @@
-# Introduction to Algebra: Part II / 《代数学引论》（第二卷）
-A new translation for Kostrikin's "Introduction to Algebra"
+# 代数学引论 · Introduction to Algebra
 
-## Language Notes
-* Text: English / Chinese (translation)
-* Original Language: Russian
+[第二部分《线性代数》 / Part II: Linear Algebra](part2/) 收录 A. I. 柯斯特利金的《线性代数》中英译稿。据莫斯科继续数学教育中心出版社 2020 年俄文电子版译出，ISBN 978-5-4439-3265-1。[俄文底本馆藏记录](https://rusneb.ru/catalog/000199_000009_012711217/)
 
-## 译本信息
-* 作者：[A. I. 柯斯特利金](https://en.wikipedia.org/wiki/Alexei_Kostrikin)(1929-2000)，俄罗斯数学家，莫斯科国立大学教授.研究方向：代数与代数几何.
-* Compiled with pdfLaTeX
-* 根据2000年ФИзматлит出版社俄文原文译出
-* 请勿用于商业用途
-* ~~主要是高教社的中文翻译太烂了~~
+## 编译
+
+安装 [Tectonic](https://tectonic-typesetting.github.io/)。编译英文版前，从 [Springer Nature 官方模板压缩包](https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/27837776/data/v1) 提取 `SNmono.cls` 6.00 到 `part2/`。
+
+- 中文版字体为 Noto Serif、Noto Serif CJK SC、Noto Sans CJK SC、Noto Sans Mono CJK SC 和 AR PL UKai CN。
+- 英文版字体为 Times New Roman（常规、粗体、斜体与粗斜体）、Nimbus Sans Narrow 和 Noto Serif CJK SC。
+
+```sh
+cd part2
+mkdir -p output/pdf
+tectonic --untrusted --outdir output/pdf book-zh.tex
+tectonic --untrusted --outdir output/pdf book-en.tex
+```
+
+分章稿、术语表和模板出处分别见 [LaTeX 源码](part2/tex/)、[中英术语库](part2/glossary.json) 和 [模板版权与许可](part2/templates/SOURCES.md)。

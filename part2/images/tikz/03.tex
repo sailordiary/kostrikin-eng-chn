@@ -1,0 +1,10 @@
+\begin{tikzpicture}[book diagram]
+  \coordinate (O) at (0,0);
+  \coordinate (X) at (4.4,0);
+  \coordinate (Y) at (3.75,1.9);
+  \draw[book arrow] (O)--(X) node[midway,below] {$\mathbf{x}$};
+  \draw[book arrow] (O)--(Y) node[midway,above left] {$\mathbf{y}$};
+  \draw[book arrow] (X)--(Y) node[midway,right] {$\mathbf{z}$};
+  \pic[draw,angle radius=9mm] {angle=X--O--Y};
+  \node at (1.2,.26) {$\varphi$};
+\end{tikzpicture}

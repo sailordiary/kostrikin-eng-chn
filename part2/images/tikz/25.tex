@@ -1,0 +1,13 @@
+\begin{tikzpicture}[book diagram]
+  \coordinate (E) at (0,0);
+  \coordinate (L) at (139:2.06);
+  \coordinate (R) at (-2:2.06);
+  \coordinate (H) at ($(L)!(E)!(R)$);
+  \draw (E) circle[radius=2.06];
+  \draw (L)--(R);
+  \draw ($(H)!1.5!(E)$)--($(E)!1.6!(H)$);
+  \node[above] at ($(L)!.19!(R)$) {$\ell$};
+  \node[left] at ($(E)!.53!(H)$) {$h$};
+  \node[below right] at (E) {$\dot e$};
+  \node at (0,-1.72) {$\widetilde{\Lambda}$};
+\end{tikzpicture}

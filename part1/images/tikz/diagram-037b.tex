@@ -1,0 +1,12 @@
+% Original page 37. The two composite maps in the associativity proof.
+\begin{tikzpicture}[book diagram]
+  \node (u) at (0,1.92) {$U$};
+  \node (v) at (0,0) {$V$};
+  \node (w) at (4.04,0) {$W$};
+  \node (t) at (4.04,1.92) {$T$};
+  \draw[book arrow] (u)--(v) node[midway,left] {$h$};
+  \draw[book arrow] (v)--(w) node[midway,below] {$g$};
+  \draw[book arrow] (w)--(t) node[midway,right] {$f$};
+  \draw[book arrow,book hidden] (u)--(w) node[pos=.26,above] {$\alpha$};
+  \draw[book arrow,book hidden] (v)--(t) node[pos=.26,above] {$\beta$};
+\end{tikzpicture}

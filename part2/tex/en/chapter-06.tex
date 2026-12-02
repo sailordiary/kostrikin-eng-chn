@@ -51,7 +51,7 @@ whence
 \end{equation*}
 that is, \(\mathcal{F}\) is a linear operator on \(V\). Conversely, given any \(\mathcal{F}\in\mathcal{L}(V)\), formula \eqref{book:equation:6:1:2:1} defines a function \(f:V\times V^*\to\mathfrak{K}\) that is linear in \(\mathbf{x}\in V\) and in \(u\in V^*\). Clearly, the correspondence \(f\mapsto\mathcal{F}\) is a bijection. Thus every tensor of type \((1,1)\) corresponds to a unique linear operator on \(V\).
 
-If we also agree that a tensor of type \((0,0)\) is an ordinary scalar (an element of the field \(\mathfrak{K}\)), then all tensors of rank \(\leqslant 2\) are familiar to us.
+If we also agree that a tensor of type \((0,0)\) is an ordinary scalar (an element of the field \(\mathfrak{K}\)), then all tensors of valence \(\leqslant 2\) are familiar to us.
 
 The set \(\mathbb{T}^{p;q}=\mathbb{T}_p^q(V)\) of all tensors on \(V\) of type \((p,q)\) forms a vector space. Indeed, if \(f,g\in\mathbb{T}_p^q(V)\) and \(\alpha,\beta\in\mathfrak{K}\), it is natural to take \(\alpha f+\beta g\) to be the tensor defined by\footnote{Translator’s note. In \eqref{book:equation:6:1:3:1} the original printed \(\beta f\) in place of \(\beta g\).}
 
@@ -371,7 +371,7 @@ In physics and mathematics, tensors are usually viewed as geometric objects, col
 
 \refstepcounter{subsection}\label{book:subsection:6:1:5}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Tensor product of spaces.}{5. Tensor product of spaces.}}
-\textbf{\thesubsection. Tensor product of spaces.} The tensor product of tensors admits a natural generalization with numerous applications in differential geometry, group representation theory, and mathematical physics. We are unlikely to need the utmost generality (so why introduce it in advance?). We shall restrict ourselves to the already interesting construction of the tensor product of vector spaces. This construction will be used in [ВА III].
+\textbf{\thesubsection. Tensor product of spaces.} The tensor product of tensors admits a natural generalization with numerous applications in differential geometry, group representation theory, and mathematical physics. We are unlikely to need the utmost generality (so why introduce it in advance?). We shall restrict ourselves to the already interesting construction of the tensor product of vector spaces. This construction will be used in [IA~III].
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:1:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \(V\) and \(W\) be vector spaces of arbitrary dimension over the field \(\mathfrak{K}\). Then there exist a vector space \(T\) over \(\mathfrak{K}\) and a bilinear map \(\tau:V\times W\to T\) satisfying the following conditions.}
 
@@ -492,12 +492,12 @@ Thus, with \(A=(\alpha_{i'i})\) and \(B=(\beta_{j'j})\), we have
 
 \begin{equation}\label{book:equation:6:1:20:1}
 A\otimes B=(\alpha_{i'i}\beta_{j'j})=
-\begin{Vmatrix}
+\begin{pmatrix}
 \alpha_{11}B & \alpha_{12}B & \ldots & \alpha_{1n}B\\
 \alpha_{21}B & \alpha_{22}B & \ldots & \alpha_{2n}B\\
 \ldots & \ldots & \ldots & \ldots\\
 \alpha_{n1}B & \alpha_{n2}B & \ldots & \alpha_{nn}B
-\end{Vmatrix}.
+\end{pmatrix}.
 \end{equation}
 \OriginalAnchor{271}
 In particular, we have the following formula for the trace
@@ -563,12 +563,12 @@ a(b\otimes\mathbf{x})=(ab)\otimes\mathbf{x},\qquad a,b\in\mathfrak{L},\qquad\mat
 \BookExerciseStart{6}{}{book:statement:6:1:exercise:6}Compare
 
 \begin{equation*}
-\begin{Vmatrix}
+\begin{pmatrix}
 \beta_{11}A&\beta_{12}A&\cdots&\beta_{1m}A\\
 \beta_{21}A&\beta_{22}A&\cdots&\beta_{2m}A\\
 \hdotsfor{4}\\
 \beta_{m1}A&\beta_{m2}A&\cdots&\beta_{mm}A
-\end{Vmatrix}
+\end{pmatrix}
 \end{equation*}
 \BookExerciseContinue{}with the block matrix (20).
 
@@ -889,7 +889,7 @@ If we further set, by definition,
 \begin{equation*}
 f_\pi(\alpha T'+\beta T'')=\alpha f_\pi(T')+\beta f_\pi(T''),
 \end{equation*}
-we see that \(\pi\) induces a nonsingular linear operator \(f_\pi:\mathbb{T}^{p;0}\to\mathbb{T}^{p;0}\). It is also worth noting that \(f_\sigma\circ f_\tau=f_{\sigma\tau}\) (see [ВА I, Chapter 1, § 8, item 4]).
+we see that \(\pi\) induces a nonsingular linear operator \(f_\pi:\mathbb{T}^{p;0}\to\mathbb{T}^{p;0}\). It is also worth noting that \(f_\sigma\circ f_\tau=f_{\sigma\tau}\) (see [IA~I, Chapter 1, § 8, item 4]).
 
 By expansion \eqref{book:equation:6:2:9:1} of the tensor \(T\) in the basis elements \(e^{i_1}\otimes\ldots\otimes e^{i_p}\), its coordinates are \(T_{i_1\ldots i_p}=T(\mathbf{e}_{i_1},\ldots,\allowbreak \mathbf{e}_{i_p})\). The coordinates of the tensor \(f_\pi T\) in the same basis are
 
@@ -957,11 +957,11 @@ J'=AJ\,{}^t\!A=AJA^{-1},
 that is, \(J_{ij}'=\sum_{r,s}a_r^i a_s^j J_{rs}\), as expected for a tensor of valence 2. Writing out the components \(J_{ij}\) explicitly, we obtain from \eqref{book:equation:6:2:star:1}\footnote{Translator’s note. The original omitted the factor \(m_k\) in both sums in \eqref{book:equation:6:2:star:1}. It also reversed the row and column indices on each entry of \(A\) in the component formula for \(J'\).}
 
 \begin{equation*}
-J=\begin{Vmatrix}
+J=\begin{pmatrix}
 \sum_k m_k(y_k^2+z_k^2) & -\sum_k m_k x_k y_k & -\sum_k m_k x_k z_k\\
 -\sum_k m_k x_k y_k & \sum_k m_k(x_k^2+z_k^2) & -\sum_k m_k y_k z_k\\
 -\sum_k m_k x_k z_k & -\sum_k m_k y_k z_k & \sum_k m_k(x_k^2+y_k^2)
-\end{Vmatrix}.
+\end{pmatrix}.
 \end{equation*}
 The coordinates \(J_{ij}\) are meaningful as physical quantities only with reference to a chosen frame. As we have seen, \(J\) as a whole has a frame-independent meaning, and three tensor invariants are associated with \(J\):
 
@@ -1595,7 +1595,7 @@ By the \hyperref[book:statement:6:3:corollary:unnumbered:p289]{corollary} to The
 \mathbf{x}_1\wedge\ldots\wedge\mathbf{x}_n
 =\Delta\cdot\mathbf{e}_1\wedge\ldots\wedge\mathbf{e}_n,
 \end{equation*}
-where \(\Delta=\Delta(x_j^i)\) is a scalar-valued function of the vectors \(\mathbf{x}_1,\ldots,\allowbreak \mathbf{x}_n\), or equivalently a function of the columns of the matrix \((x_j^i)\). The properties of exterior multiplication immediately imply that the function is linear separately in each column and alternating, with \(\Delta=1\) for \(\mathbf{x}_j=\mathbf{e}_j,\ j=1,\ldots,\allowbreak n\). The uniqueness theorem for the determinant [ВА I, Ch. 3, § 1, Theorem 3] shows that \(\Delta=\det(x_j^i)\). Thus\footnote{Translator’s note. The original called the determinant linear without specifying that the other columns are fixed.}
+where \(\Delta=\Delta(x_j^i)\) is a scalar-valued function of the vectors \(\mathbf{x}_1,\ldots,\allowbreak \mathbf{x}_n\), or equivalently a function of the columns of the matrix \((x_j^i)\). The properties of exterior multiplication immediately imply that the function is linear separately in each column and alternating, with \(\Delta=1\) for \(\mathbf{x}_j=\mathbf{e}_j,\ j=1,\ldots,\allowbreak n\). The uniqueness theorem for the determinant [IA~I, Ch. 3, § 1, Theorem \ref{book:statement:6:3:theorem:3}] shows that \(\Delta=\det(x_j^i)\). Thus\footnote{Translator’s note. The original called the determinant linear without specifying that the other columns are fixed.}
 
 \begin{equation}\label{book:equation:6:3:12:1}
 \mathbf{x}_1\wedge\ldots\wedge\mathbf{x}_n
@@ -1625,7 +1625,7 @@ An analogous formula for vectors \(\mathbf{x}_j\in V\), when there are \(p\) of 
 \Bigl(\sum_{\pi\in S_p}\varepsilon_\pi x_1^{i_{\pi 1}}\ldots x_p^{i_{\pi p}}\Bigr)\mathbf{e}_{i_1}\wedge\ldots\wedge\mathbf{e}_{i_p}.
 \end{aligned}
 \end{equation*}
-By formula \eqref{book:equation:6:3:3:1} for the full expansion of a determinant in [ВА I, Chapter 3, § 1], we have
+By formula \eqref{book:equation:6:3:3:1} for the full expansion of a determinant in [IA~I, Chapter 3, § 1], we have
 
 \begin{equation}\label{book:equation:6:3:13:1}
 \begin{aligned}
@@ -1858,7 +1858,7 @@ Now let \(\mathbb{P}^3=\mathbb{P}(V)\) be the three-dimensional projective space
 \bigl(A^{(1)}\wedge\ldots\wedge A^{(n)}\bigr)\lambda_k
 =A^{(1)}\wedge\ldots\wedge A^{(k-1)}\wedge B\wedge A^{(k+1)}\wedge\ldots\wedge A^{(n)}.
 \end{equation*}
-\BookExerciseContinue{}Deduce Cramer’s formulas from this [ВА I, Chapter 3, § 3].
+\BookExerciseContinue{}Deduce Cramer’s formulas from this [IA~I, Chapter 3, § 3].
 
 \BookExerciseStart{2}{}{book:statement:6:3:exercise:2}Let \(V\) be an \(n\)-dimensional vector space over a field \(\mathfrak{K}\) of characteristic zero, and let
 

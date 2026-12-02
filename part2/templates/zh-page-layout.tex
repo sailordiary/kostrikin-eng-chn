@@ -27,10 +27,26 @@
   {\sffamily\heiti\bfseries\csuse{BookStatementStyle@#1}{#2}}}
 \csdef{BookStatementStyle@result}#1{%
   \setlength{\fboxsep}{1.2pt}%
+  % Let the tint extend left so the label starts at the text edge.
+  \kern-\dimexpr\fboxsep+.18em\relax
   \colorbox{BookStatementTint}{\color{BookCoverInk}\kern.18em\vphantom{国}#1\kern.18em}}
 \csdef{BookStatementStyle@definition}#1{{\color{BookCoverAccent}#1}}
 \csdef{BookStatementStyle@neutral}#1{{\color{BookStatementNeutral}#1}}
 \csdef{BookStatementStyle@proof}#1{#1}
+
+\newcommand{\BookExerciseAnchor}[1]{%
+  \leavevmode\BookStatementLabel{book:exercise:#1}{#1}}
+\newcommand{\BookExerciseNumber}[2]{%
+  \BookExerciseAnchor{#1}\hyperref[book:solution:#1]{#2}}
+\newcommand{\BookExerciseList}[1]{%
+  \renewcommand{\labelenumi}{\hyperref[book:solution:#1.\arabic{enumi}]{\theenumi.}}}
+\newcommand{\BookSolutionSection}[3]{%
+  \par\addvspace{.8\baselineskip}\noindent
+  {\heiti\bfseries \S~#2\quad #3}\par\nobreak\smallskip}
+\newcommand{\BookSolution}[1]{%
+  \par\addvspace{.65\baselineskip}\noindent
+  \BookStatementLabel{book:solution:#1}{#1}%
+  \textbf{\hyperref[book:exercise:#1]{#1}}\quad\ignorespaces}
 
 \newenvironment{BookChineseCover}{%
   \thispagestyle{empty}\noindent\begin{minipage}[t][.96\textheight][t]{\textwidth}%

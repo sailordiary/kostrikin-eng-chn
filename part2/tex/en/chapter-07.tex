@@ -263,13 +263,13 @@ the operator \(\mathcal{D}_{t}\) is represented by the matrix \(D=J_n\), the upp
 
 \begin{equation*}
 H_{a}=\exp aJ_n=
-\begin{Vmatrix}
+\begin{pmatrix}
 1 & a & a^{2}/2! & \cdots & a^{n-1}/(n-1)!\\
 0 & 1 & a & \cdots & a^{n-2}/(n-2)!\\
 0 & 0 & 1 & \cdots & a^{n-3}/(n-3)!\\
 \multicolumn{5}{c}{\dotfill}\\
 0 & 0 & 0 & \cdots & 1
-\end{Vmatrix}.
+\end{pmatrix}.
 \end{equation*}
 \OriginalAnchor{304}
 In defining the exponential, we took the base field to be either the real or the complex numbers. As usual in the theory of functions of a complex variable, we set
@@ -409,33 +409,33 @@ To describe the matrix \(\exp A\) (or the operator \(\exp\mathcal{A}\)) more pre
 \BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} As we know from Theorem \ref{book:statement:2:4:theorem:1} in Chapter \ref{book:chapter:2}, § \ref{book:section:2:4}, every complex matrix is similar to a triangular matrix. In particular, for our matrix \(A\) there is a nonsingular matrix \(B\) such that \(A=B^{-1}TB\), where \(T\) is an upper triangular matrix. We also know that \(A\) and \(T\) have the same characteristic roots. The characteristic roots of a triangular matrix are its entries on the main diagonal, so we can order the \(\lambda_i\) without loss of generality so that
 
 \begin{equation*}
-T=\begin{Vmatrix}
+T=\begin{pmatrix}
 \lambda_1 & * & \cdots & *\\
 0 & \lambda_2 & \cdots & *\\
 \hdotsfor{4}\\
 0 & 0 & \cdots & \lambda_n
-\end{Vmatrix}.
+\end{pmatrix}.
 \end{equation*}
 \OriginalAnchor{307}
 We have
 
 \begin{equation*}
-T^k=\begin{Vmatrix}
+T^k=\begin{pmatrix}
 \lambda_1^k & * & \cdots & *\\
 0 & \lambda_2^k & \cdots & *\\
 \hdotsfor{4}\\
 0 & 0 & \cdots & \lambda_n^k
-\end{Vmatrix},
+\end{pmatrix},
 \end{equation*}
 and hence
 
 \begin{equation*}
-\exp T=\begin{Vmatrix}
+\exp T=\begin{pmatrix}
 \exp\lambda_1 & * & \cdots & *\\
 0 & \exp\lambda_2 & \cdots & *\\
 \hdotsfor{4}\\
 0 & 0 & \cdots & \exp\lambda_n
-\end{Vmatrix},
+\end{pmatrix},
 \end{equation*}
 so \(\exp\lambda_1,\ldots,\allowbreak \exp\lambda_n\) are the characteristic roots of \(\exp T\). It remains to note that \(\exp A=B^{-1}\cdot\exp T\cdot B\) (see Exercise \hyperref[book:statement:7:1:exercise:5]{7.1.5}). Thus the \(\exp\lambda_i\) are also characteristic roots of \(\exp A\). \BookProofEnd{}\footnote{Translator’s note. The original cited Exercise \hyperref[book:statement:7:1:exercise:1]{7.1.1} in place of Exercise \hyperref[book:statement:7:1:exercise:5]{7.1.5}.}
 
@@ -459,7 +459,7 @@ We make a few more observations about exponentials of matrices (linear operators
 \begin{equation}\label{book:equation:7:1:7:1}
 {}^t(A^k)=({}^tA)^k,\qquad \overline{A^k}=(\overline{A})^k.
 \end{equation}
-For the first identity, see [ВА I, Ch. 2, § 3, item 3]. The second follows because the entries of \(A^k\) are homogeneous forms of degree \(k\) in the entries of \(A\). The map \(z\mapsto\overline{z}\) is an automorphism of the field \(\mathbb{C}\). We also have
+For the first identity, see [IA~I, Ch. 2, § 3, item 3]. The second follows because the entries of \(A^k\) are homogeneous forms of degree \(k\) in the entries of \(A\). The map \(z\mapsto\overline{z}\) is an automorphism of the field \(\mathbb{C}\). We also have
 
 \begin{equation*}
 {}^t(A+B)={}^tA+{}^tB,\qquad \overline{A+B}=\overline{A}+\overline{B}.
@@ -562,10 +562,10 @@ if the matrices on the left are taken from the Lie algebra with norm \(\|A\|<\va
 \BookStatementStart\BookNumberedStatement{example}{book:statement:7:1:example:7}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The Jordan block
 
 \begin{equation*}
-J_2(-1)=\begin{Vmatrix}
+J_2(-1)=\begin{pmatrix}
 -1 & 1\\
 0 & -1
-\end{Vmatrix}
+\end{pmatrix}
 \end{equation*}
 belongs to the group \(SL(2,\mathbb{C})\). Suppose \(J_2(-1)=\exp A\), where \(A\in\mathfrak{sl}(2,\mathbb{C})\). Since \(J_2(-1)\) cannot be diagonalized, the matrix \(A\) cannot be diagonalized either (see Exercise \hyperref[book:statement:7:1:exercise:5]{7.1.5}). Thus the characteristic roots \(\lambda_1\) and \(\lambda_2\) of \(A\) must coincide, so\footnote{Translator’s note. The original cited Exercise \hyperref[book:statement:7:1:exercise:1]{7.1.1} in place of Exercise \hyperref[book:statement:7:1:exercise:5]{7.1.5}.}
 
@@ -648,10 +648,10 @@ Theorem 7 of [2, Part 1, § 10] on the equivalence of norms in a finite-dimensio
 \BookExerciseStart{3}{}{book:statement:7:1:exercise:3}The following matrices over \(\mathbb{C}\) are called \emph{Pauli matrices}.
 
 \begin{equation*}
-\sigma_0=\begin{Vmatrix}1&0\\0&1\end{Vmatrix},\quad
-\sigma_1=\begin{Vmatrix}0&1\\1&0\end{Vmatrix},\quad
-\sigma_2=\begin{Vmatrix}0&-i\\i&0\end{Vmatrix},\quad
-\sigma_3=\begin{Vmatrix}1&0\\0&-1\end{Vmatrix}.
+\sigma_0=\begin{pmatrix}1&0\\0&1\end{pmatrix},\quad
+\sigma_1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+\sigma_2=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad
+\sigma_3=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
 \end{equation*}
 \BookExerciseContinue{}Set
 
@@ -683,7 +683,7 @@ T_3=\frac12 i\sigma_3.
 \BookExerciseStart{6}{}{book:statement:7:1:exercise:6}Find \(\exp A\) for the matrix
 
 \begin{equation*}
-A=\begin{Vmatrix}1&1\\1&1\end{Vmatrix}.
+A=\begin{pmatrix}1&1\\1&1\end{pmatrix}.
 \end{equation*}
 \BookExerciseStart{7}{}{book:statement:7:1:exercise:7}Prove that every unitary operator \(\mathcal{A}\) can be written as \(\mathcal{A}=e^{i\mathcal{B}}\), where \(\mathcal{B}\) is a Hermitian operator.
 
@@ -701,7 +701,7 @@ A=\begin{Vmatrix}1&1\\1&1\end{Vmatrix}.
 \textbf{\thesubsection. Derivative of the exponential.} Let \(P(t)=\bigl(p_{ij}(t)\bigr)\) be a matrix whose entries \(p_{ij}(t)\) are differentiable functions of the real variable \(t\). Define
 
 \begin{equation*}
-\frac{d}{dt}P(t):=\begin{Vmatrix}\dfrac{dp_{ij}(t)}{dt}\end{Vmatrix}
+\frac{d}{dt}P(t):=\begin{pmatrix}\dfrac{dp_{ij}(t)}{dt}\end{pmatrix}
 \end{equation*}
 and call \(P'(t)=dP/dt\) the \emph{derivative} of the matrix \(P\). The usual product rule for matrix differentiation follows directly.
 
@@ -713,7 +713,7 @@ In general,
 \begin{equation*}
 P'(t)P(t)\ne P(t)P'(t),
 \end{equation*}
-as the matrix \(\begin{Vmatrix}0&t\\1&0\end{Vmatrix}\) illustrates. For instance,
+as the matrix \(\begin{pmatrix}0&t\\1&0\end{pmatrix}\) illustrates. For instance,
 
 \begin{equation*}
 \frac{dP^2}{dt}\ne 2P\frac{dP}{dt}.
@@ -809,13 +809,13 @@ z_1=z,\quad z_2=z^{(1)},\quad z_3=z^{(2)},\quad\ldots,\quad z_{n-1}=z^{(n-2)},\q
 gives a system of the form \eqref{book:equation:7:2:2-prime:1} with the special matrix\footnote{Translator’s note. The original printed \(-a_{n-3}\) in the third column of the last row in place of \(-a_{n-2}\).}
 
 \begin{equation*}
-A=\begin{Vmatrix}
+A=\begin{pmatrix}
 0&1&0&\ldots&0\\
 0&0&1&\ldots&0\\
 \multicolumn{5}{c}{\cdots\cdots\cdots\cdots\cdots\cdots}\\
 0&0&0&\ldots&1\\
 -a_n&-a_{n-1}&-a_{n-2}&\ldots&-a_1
-\end{Vmatrix}.
+\end{pmatrix}.
 \end{equation*}
 We then proceed as in subsection \ref{book:subsection:7:2:2}.
 
@@ -1061,17 +1061,17 @@ The determinant \(\det(E-\lambda A)\) is positive at \(\lambda=0\) and is contin
 
 Nonnegative matrices are important and indispensable research tools in game theory, combinatorics, optimization, mathematical economics (linear and dynamic programming), probability theory, and genetics.
 
-Let \(P\) be the matrix corresponding to some permutation \(\pi\in S_n\) (see in particular Exercise 6 in [ВА I, Ch. 2, § 3]). For example, if \(n=3\) and \(\pi=(1\,2\,3)\), then
+Let \(P\) be the matrix corresponding to some permutation \(\pi\in S_n\) (see in particular Exercise 6 in [IA~I, Ch. 2, § 3]). For example, if \(n=3\) and \(\pi=(1\,2\,3)\), then
 
 \begin{equation*}
-P=\begin{Vmatrix}0&0&1\\1&0&0\\0&1&0\end{Vmatrix}.
+P=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}.
 \end{equation*}
 Clearly, \(^tP=P^{-1}\). The similarity transformation \(A\mapsto P^{-1}AP\) simultaneously permutes the rows and columns of the matrix \(A\in M_n(\mathbb{R})\).
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:7:4:definition:1}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Suppose that, for \(n>1\), there is a permutation matrix \(P\) such that
 
 \begin{equation*}
-P^{-1}AP=\begin{Vmatrix}A_{11}&A_{12}\\0&A_{22}\end{Vmatrix},
+P^{-1}AP=\begin{pmatrix}A_{11}&A_{12}\\0&A_{22}\end{pmatrix},
 \end{equation*}
 where \(A_{11}\) and \(A_{22}\) are square matrices each of order \(<n\). Then \(A\) is called \emph{reducible}. If no such matrix \(P\) exists, \(A\) is called \emph{irreducible}.
 
@@ -1093,13 +1093,13 @@ The main result on irreducible nonnegative matrices is the following classical P
 \BookHangingLabel{0}{4)}\emph{If \(k>1\), there is a permutation matrix \(P\) such that}
 \begin{equation*}
 P^{-1}AP=
-\begin{Vmatrix}
+\begin{pmatrix}
 0&A_{12}&0&\ldots&0\\
 0&0&A_{23}&\ldots&0\\
 \hdotsfor{5}\\
 0&0&0&\ldots&A_{k-1,k}\\
 A_{k1}&0&0&\ldots&0
-\end{Vmatrix},
+\end{pmatrix},
 \end{equation*}
 \emph{where \(A_{j,j+1}\) is an \(n_j\times n_{j+1}\) matrix and \(A_{k1}\) is an \(n_k\times n_1\) matrix.}
 
@@ -1111,7 +1111,7 @@ The proof of Theorem \ref{book:statement:7:4:theorem:3} is rather long and is om
 
 \refstepcounter{subsection}\label{book:subsection:7:4:3}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Stochastic matrices.}{3. Stochastic matrices.}}
-\textbf{\thesubsection. Stochastic matrices.} Recall the following definition (see [ВА I, Ch. 2, § 3, Exercise 4]).
+\textbf{\thesubsection. Stochastic matrices.} Recall the following definition (see [IA~I, Ch. 2, § 3, Exercise 4]).
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:7:4:definition:2}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A matrix \(P=(p_{ij})\in M_n(\mathbb{R})\) is called \emph{stochastic} if
 
@@ -1190,11 +1190,11 @@ Finally, if \(P\) is a doubly stochastic matrix and \(\dim\operatorname{Ker}(P-E
 
 \begin{equation*}
 \widetilde{P}=\lim_{k\to\infty}\frac{1}{k}\sum_{j=0}^{k-1}P^j=
-\begin{Vmatrix}
+\begin{pmatrix}
 1/n&1/n&\ldots&1/n\\
 \hdotsfor{4}\\
 1/n&1/n&\ldots&1/n
-\end{Vmatrix}.
+\end{pmatrix}.
 \end{equation*}
 A row-stochastic matrix \(P\) sends a row probability vector \(\mathbf x\) to the row probability vector \(\mathbf xP\), since \(P\mathbf1=\mathbf1\). If \(P>0\), every component of \(\mathbf xP\) is positive. Let a system have states \(s_1,\ldots,\allowbreak s_n\) and be observed at times \(t_0<t_1<\cdots\). Let \(\mathbf p_k=[p_1(t_k),\ldots,\allowbreak p_n(t_k)]\) be the row vector of its unconditional state probabilities. Suppose that, given the current state \(s_i\), the conditional probability of next entering \(s_j\) is \(p_{ij}\), independent both of the earlier history and of the time step. The rows of \(P=(p_{ij})\) sum to one. The law of total probability gives\footnote{Translator’s note. The original mixed row-stochastic matrices with column probability vectors, and omitted the conditional independence of the earlier history. With the alternative convention \(p_{ij}=\Pr(s_i\mid s_j)\) the matrix is column-stochastic and acts on the left of a column vector.}
 
@@ -1213,11 +1213,11 @@ The process described here is called a \emph{homogeneous Markov chain}
 \BookStatementStart\BookStatementLabel{book:statement:7:4:example:unnumbered}{Example}\textbf{\BookStatementHead{neutral}{Example}.} The transition matrix
 
 \begin{equation*}
-P=\begin{Vmatrix}1-p & p\\ q & 1-q\end{Vmatrix}
+P=\begin{pmatrix}1-p & p\\ q & 1-q\end{pmatrix}
 \end{equation*}
 describes a simple message with two possible values, “yes” and “no,” and errors in transmission (“yes \(\to\) no” with probability \(p\) and “no \(\to\) yes” with probability \(q\), with \(1-p\) for “yes \(\to\) yes” and \(1-q\) for “no \(\to\) no”).
 
-Writing \(P=Q+E\), where \(Q=\begin{Vmatrix}-p & p\\ q & -q\end{Vmatrix}\), we have \(Q^2=-(p+q)Q\). Since \(0\leqslant p,q\leqslant1\), the implication \(p+q=0\Longrightarrow P=E\) gives the trivial case. Now let \(p+q>0\). Then
+Writing \(P=Q+E\), where \(Q=\begin{pmatrix}-p & p\\ q & -q\end{pmatrix}\), we have \(Q^2=-(p+q)Q\). Since \(0\leqslant p,q\leqslant1\), the implication \(p+q=0\Longrightarrow P=E\) gives the trivial case. Now let \(p+q>0\). Then
 
 \begin{equation*}
 \begin{aligned}
@@ -1229,7 +1229,7 @@ P^k&=(Q+E)^k=\sum_{j=0}^k\binom{k}{j}Q^j
 Clearly, \(-1\leqslant1-p-q\leqslant1\). For \(1-p-q=1\) we return to the trivial case \(P=E\). If \(1-p-q=-1\), we have \(p=q=1\), so that\footnote{Translator’s note. The original printed \(Q^k\) instead of \(Q^j\) in the first sum and omitted \(\binom{k}{j}\) from the second.}
 
 \begin{equation*}
-P=\begin{Vmatrix}0 & 1\\ 1 & 0\end{Vmatrix},\qquad P^{2k}=E,\qquad P^{2k+1}=P,
+P=\begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix},\qquad P^{2k}=E,\qquad P^{2k+1}=P,
 \end{equation*}
 and hence the limit \(P^\infty\) does not exist.
 
@@ -1237,15 +1237,15 @@ Now consider the general case \(-1<1-p-q<1\). We have \(\lim_{k\to\infty}(1-p-q)
 
 \begin{equation*}
 P^\infty=\lim_{k\to\infty}P^k=E+\frac{1}{p+q}Q
-=\begin{Vmatrix}
+=\begin{pmatrix}
 q/(p+q)&p/(p+q)\\
 q/(p+q)&p/(p+q)
-\end{Vmatrix}.
+\end{pmatrix}.
 \end{equation*}
 In particular, for \(0<p=q<1\) we have
 
 \begin{equation*}
-\lim_{k\to\infty}P^k=\begin{Vmatrix}1/2&1/2\\ 1/2&1/2\end{Vmatrix}.
+\lim_{k\to\infty}P^k=\begin{pmatrix}1/2&1/2\\ 1/2&1/2\end{pmatrix}.
 \end{equation*}
 Finally, every nonzero nonnegative matrix \(A=(a_{ij})\) in the space \(SMag_n(\mathbb{Q})\) of semimagic matrices of order \(n\) (see Example \ref{book:statement:1:1:example:8} in Chapter \ref{book:chapter:1}, § \ref{book:section:1:1}) gives rise to a doubly stochastic matrix \(P=(p_{ij})\). Indeed, if \(\sum_j a_{ij}=\alpha=\sum_i a_{ij}\), \(1\leqslant i,j\leqslant n\), and \(0\neq\alpha\in\mathbb{Q}\), it suffices to put \(p_{ij}=a_{ij}/\alpha\). This is another illustration of Theorem \ref{book:statement:7:4:theorem:5}.\footnote{Translator’s note. The original printed \(p_{ij}=1/\alpha\), omitting the entry \(a_{ij}\) in the numerator.}
 
@@ -1726,14 +1726,14 @@ Part IV of book C gives a thorough introduction to another model of the Lobachev
 \BookSectionLabel{book:section:7:6}
 \refstepcounter{subsection}\label{book:subsection:7:6:1}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Strassen’s problem.}{1. Strassen’s problem.}}
-\textbf{\thesubsection. Strassen’s problem.} As with the Gaussian quantity \(\Gamma_n\) (see Remark 2 in [ВА I, Chapter 1, § 3]), it is of considerable interest to estimate how many operations are needed to multiply two square matrices of large order \(n\). Multiplication of two numbers is more costly than addition, so the number of multiplications chiefly determines an a priori estimate of the computing time required.
+\textbf{\thesubsection. Strassen’s problem.} As with the Gaussian quantity \(\Gamma_n\) (see Remark 2 in [IA~I, Chapter 1, § 3]), it is of considerable interest to estimate how many operations are needed to multiply two square matrices of large order \(n\). Multiplication of two numbers is more costly than addition, so the number of multiplications chiefly determines an a priori estimate of the computing time required.
 
 The entry-by-entry method for multiplying two \(n\times n\) matrices uses \(n^3\) multiplications of matrix entries and \(n^2(n-1)\) additions. Start with \(n=2\).\footnote{Translator’s note. The original printed \(aA+bB\) for the upper-left block in place of \(aA+bC\). The operation counts here concern the entry-by-entry method.}
 
 \begin{equation*}
-\begin{Vmatrix}a&b\\c&d\end{Vmatrix}
-\cdot\begin{Vmatrix}A&B\\C&D\end{Vmatrix}
-=\begin{Vmatrix}aA+bC&aB+bD\\cA+dC&cB+dD\end{Vmatrix}.
+\begin{pmatrix}a&b\\c&d\end{pmatrix}
+\cdot\begin{pmatrix}A&B\\C&D\end{pmatrix}
+=\begin{pmatrix}aA+bC&aB+bD\\cA+dC&cB+dD\end{pmatrix}.
 \end{equation*}
 \OriginalAnchor{340}
 From the identities
@@ -1846,7 +1846,7 @@ A proof can be found, for example, in \emph{M. Hall}, The Theory of Groups (Russ
 
 \BookStatementStart\BookStatementLabel{book:statement:7:6:definition:unnumbered}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} If \(|\Pi|=n^2+n+1\), we speak of a \emph{projective plane of order \(n\)}.
 
-[ВА III] will show that for any prime \(p\) and any positive integer \(k\), there exists a field \(\mathbb{F}_q=GF(q)\) with \(q=p^k\) elements (we already know this for \(k=1\)). If \(V\) is a three-dimensional vector space over \(\mathbb{F}_q\), then \(\mathbb{F}_q\mathbb{P}^2=\mathbb{P}(V)\) is a Desarguesian projective plane (see [2]) of order \(q\). Non-Desarguesian projective planes also exist for some prime powers \(q=p^k\) with \(k>1\). Most remarkably, no projective plane of order \(n\neq p^k\) has yet been constructed.\footnote{Translator’s note. The original phrasing would allow a universal reading. For instance, every projective plane of order four is Desarguesian.}
+[IA~III] will show that for any prime \(p\) and any positive integer \(k\), there exists a field \(\mathbb{F}_q=GF(q)\) with \(q=p^k\) elements (we already know this for \(k=1\)). If \(V\) is a three-dimensional vector space over \(\mathbb{F}_q\), then \(\mathbb{F}_q\mathbb{P}^2=\mathbb{P}(V)\) is a Desarguesian projective plane (see [2]) of order \(q\). Non-Desarguesian projective planes also exist for some prime powers \(q=p^k\) with \(k>1\). Most remarkably, no projective plane of order \(n\neq p^k\) has yet been constructed.\footnote{Translator’s note. The original phrasing would allow a universal reading. For instance, every projective plane of order four is Desarguesian.}
 
 \BookStatementStart\BookStatementLabel{book:statement:7:6:conjecture:unnumbered:p342}{Conjecture}\textbf{\BookStatementHead{neutral}{Conjecture}.} \emph{The order of every finite projective plane is a power of some prime \(p\).}
 

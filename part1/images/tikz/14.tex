@@ -1,0 +1,22 @@
+% Original page 104. The same parallelogram area after a shear.
+\begin{tikzpicture}[book diagram]
+  \coordinate (o) at (0,0);
+  \coordinate (a) at (3.82,.54);
+  \coordinate (b) at (.99,1.54);
+  \coordinate (ab) at ($(a)+(b)$);
+  \coordinate (lb) at ($(o)!-.58!(b)$);
+  \coordinate (alb) at ($(a)+(lb)$);
+  \coordinate (shifted top) at ($(alb)+(b)$);
+  \draw[book arrow] (-1.54,0)--(6.22,0) node[below] {$\mathbf e_1$};
+  \draw[book arrow] (0,-1.15)--(0,2.76) node[left] {$\mathbf e_2$};
+  \draw[line width=.8pt] (o)--(a)--(ab)--(b)--cycle;
+  \draw (lb)--(o) (a)--(alb);
+  \draw[book hidden] (b)--(shifted top) (o)--(alb) (lb)--(alb);
+  \foreach \p in {b,shifted top,lb,alb}{
+    \draw[fill=white] (\p) circle[x radius=1.6pt,y radius=1.05pt];
+  }
+  \node[above left] at (b) {$A^{(2)}$};
+  \node[right] at (a) {$A^{(1)}$};
+  \node[below] at (lb) {$\lambda A^{(2)}$};
+  \node[below,xshift=3pt,yshift=-2pt] at (alb) {$A^{(1)}+\lambda A^{(2)}$};
+\end{tikzpicture}

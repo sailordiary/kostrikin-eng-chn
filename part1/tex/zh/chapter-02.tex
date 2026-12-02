@@ -1,0 +1,1435 @@
+\setcounter{chapter}{1}
+\chapter[\BookHeading{矩阵}{矩阵}]{矩阵}
+\label{book:chapter:2}
+\OriginalAnchor{065}
+第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节引入的矩形矩阵在数学中随处可见，久而久之，便有了矩阵论这一独立的数学分支。矩阵论形成于十九世纪中叶，后来随着线性代数的发展，矩阵论日趋完备，方法也变得更为简洁。直到今天，它仍是重要的研究工具，既适合处理实际问题，也适合研究现代数学中的抽象构造。本章将介绍矩阵论的一些基本结果。
+
+向量空间之间的\Term{线性映射}{linear map}自然地与矩阵相联系。线性代数与几何课程 \mbox{[IA II]} 将确切说明这种联系。本章只从代数的角度介绍空间、\Term{向量}{vector}、\Term{线性相关性}{linear dependence}和向量组的\Term{秩}{rank}等概念，以解决眼下的问题。
+
+\setcounter{section}{0}
+\section[\BookHeading{行向量空间与列向量空间}{行向量空间与列向量空间}]{行向量空间与列向量空间}
+\BookSectionLabel{book:section:2:1}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:1:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}引入}{引入}}
+\textbf{\thesubsection\quad 引入}\quad 在讨论线性方程组时，我们看过几种含义不同、长度同为 \(n\) 的行。一类是矩阵的行 \((a_{i1}, a_{i2}, \ldots, a_{in})\)，其中 \(1 \leqslant i \leqslant m\)，矩阵为 \(A = (a_{ij})\)，大小为 \(m \times n\)。另一类是以 \(A\) 为系数矩阵的线性方程组的解 \((x_{1}^{0}, x_{2}^{0}, \ldots, x_{n}^{0})\)。第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节将方程组或矩阵化为阶梯形时，除了作第 (I) 类初等变换，还用到了两种重要操作：把一行乘以一个数，以及把两行加起来。对齐次线性方程组的解也可作同样的操作。事实上，若 \((x_{1}^{\prime}, x_{2}^{\prime}, \ldots, x_{n}^{\prime})\) 与 \((x_{1}^{\prime\prime}, x_{2}^{\prime\prime}, \ldots, x_{n}^{\prime\prime})\) 都是方程组
+\begin{equation*}
+a _ {i 1} x _ {1} + a _ {i 2} x _ {2} + \dots + a _ {i n} x _ {n} = 0, \quad i = 1, 2, \dots , m,
+\end{equation*}
+的解，且 \(\alpha, \beta\) 是任意两个实数，那么下列一行
+\begin{equation*}
+(\alpha x _ {1} ^ {\prime} + \beta x _ {1} ^ {\prime \prime}, \alpha x _ {2} ^ {\prime} + \beta x _ {2} ^ {\prime \prime}, \dots , \alpha x _ {n} ^ {\prime} + \beta x _ {n} ^ {\prime \prime})
+\end{equation*}
+也是该方程组的解，因为
+\begin{equation*}
+\begin{array}{r l} & a _ {i 1} (\alpha x _ {1} ^ {\prime} + \beta x _ {1} ^ {\prime \prime}) + a _ {i 2} (\alpha x _ {2} ^ {\prime} + \beta x _ {2} ^ {\prime \prime}) + \ldots + a _ {i n} (\alpha x _ {n} ^ {\prime} + \beta x _ {n} ^ {\prime \prime}) = \\ & \quad = \alpha (a _ {i 1} x _ {1} ^ {\prime} + a _ {i 2} x _ {2} ^ {\prime} + \ldots + a _ {i n} x _ {n} ^ {\prime}) + \beta (a _ {i 1} x _ {1} ^ {\prime \prime} + a _ {i 2} x _ {2} ^ {\prime \prime} + \ldots + a _ {i n} x _ {n} ^ {\prime \prime}) = 0. \end{array}
+\end{equation*}
+\OriginalParagraphAnchor{066}%
+另一方面，无论一行表示什么，它都是“通用”集合 \(\mathbb{R}^{n}\) 的元素。这个集合是实数集 \(\mathbb{R}\) 的 \(n\) 重笛卡尔积。因此，我们希望研究一个共同的对象，使它的性质可以直接用在矩阵和齐次方程组的解上。
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:1:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}基本定义}{基本定义}}
+\textbf{\thesubsection\quad 基本定义}\quad 设 \(n\) 为固定的自然数。实数域 \(\mathbb{R}\) 上长度为 \(n\) 的行向量空间，是集合 \(\mathbb{R}^{n}\) 连同向量加法与向量的\Term{数乘}{scalar multiplication}运算。它的元素称为\Term{行向量}{row vector}，也简称向量。数乘所用的\Term{标量}{scalar}是实数。标量用拉丁或希腊小写字母表示，向量和矩阵一样，用拉丁大写字母表示。向量 \(X = (x_{1}, x_{2}, \ldots, x_{n})\) 实质上可以看成一个 \(1 \times n\) 矩阵。设 \(Y = (y_{1}, y_{2}, \ldots, y_{n})\) 是另一个向量，\(\lambda\) 是标量。根据定义，
+\begin{equation*}
+\begin{array}{c} {X + Y = (x _ {1} + y _ {1}, x _ {2} + y _ {2}, \dots , x _ {n} + y _ {n}),} \\ {\lambda X = (\lambda x _ {1}, \lambda x _ {2}, \dots , \lambda x _ {n}).} \end{array}
+\end{equation*}
+以下仍用通常的零符号 0 表示\Term{零向量}{zero vector} \((0,0,\ldots,\allowbreak 0)\)。另外，通常把 \(\mathbb{R}^{1}\) 与 \(\mathbb{R}\) 等同起来。
+
+读者熟悉的实数运算规则可以移用于 \(\mathbb{R}^{n}\)。逐条列出这些规则虽有些枯燥，却能说清楚后续线性代数与几何课程中所研究的抽象向量空间究竟是什么。
+
+\BookHangingLabel{1}{VS\textsubscript{1}：}\(X + Y = Y + X\) 对任意向量 \(X, Y \in \mathbb{R}^{n}\) 成立，称为交换律。
+
+\BookHangingLabel{1}{VS\textsubscript{2}：}\((X+Y)+Z=X+(Y+Z)\) 对任意三个向量 \(X,Y,Z\in\mathbb{R}^{n}\) 成立，称为结合律。
+
+\BookHangingLabel{1}{VS\textsubscript{3}：}存在零向量 \(0\)，使得 \(X + 0 = X\) 对所有 \(X \in \mathbb{R}^{n}\) 成立。
+
+\BookHangingLabel{1}{VS\textsubscript{4}：}对每个 \(X \in \mathbb{R}^{n}\)，都有一个相反向量，也称加法逆元，记为 \(-X\)，使得 \(X + (-X) = 0\)。
+
+\BookHangingLabel{1}{VS\textsubscript{5}：}\(1X = X\) 对所有 \(X \in \mathbb{R}^{n}\) 成立。
+
+\BookHangingLabel{1}{VS\textsubscript{6}：}\((\alpha\beta)X = \alpha(\beta X)\) 对所有 \(\alpha, \beta \in \mathbb{R}, X \in \mathbb{R}^{n}\) 成立。
+
+\BookHangingLabel{1}{VS\textsubscript{7}：}\((\alpha +\beta)X = \alpha X + \beta X\)。
+
+\BookHangingLabel{1}{VS\textsubscript{8}：}\(\alpha (X + Y) = \alpha X + \alpha Y\)。
+
+由上述规则可以推出，VS\textsubscript{3} 和 VS\textsubscript{4} 中的向量 \(0\) 与 \(-X\) 都是唯一的。讨论抽象向量空间时，这些规则就是公理。这些结论都很直接，这里省去推导。\BookMarginHint{11}
+
+同在第一学期开设的解析几何课程解释了“向量空间”或“线性空间”这一名称的来历。该课程在笛卡尔平面上的点，也就是向量，与\CJKglue
+\OriginalAnchor{067}%
+它们的\Term{坐标}{coordinates} \((x, y)\) 之间建立一一对应。按平行四边形法则求向量之和，以及把向量乘以一个数，恰好对应于 \(\mathbb{R}^{2}\) 中行向量的两种运算。
+
+除了长度为 \(n\) 的行向量空间，也可考虑由 \(n\) 行一列的\Term{列向量}{column vector}构成的列向量空间。按第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节的约定，列向量写成
+\begin{equation*}
+\begin{pmatrix} x _ {1} \\ x _ {2} \\ \vdots \\ x _ {n} \end{pmatrix} = [ x _ {1}, x _ {2}, \dots , x _ {n} ],
+\end{equation*}
+行向量空间与列向量空间的区别只是书写上的约定，但我们很快就会看到，保留两种写法很有用。通常根据上下文就能判断所用的是列向量还是行向量，所以无需另设记号。
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:1:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}线性组合与线性生成空间}{线性组合与线性生成空间}}
+\textbf{\thesubsection\quad 线性组合与线性生成空间}\quad 设 \(X_{1}\)、\(X_{2}, \ldots, X_{k}\) 是空间 \(\mathbb{R}^{n}\) 中的向量，\(\alpha_{1}, \alpha_{2}, \ldots, \alpha_{k}\) 是标量。向量 \(X = \alpha_{1}X_{1} + \alpha_{2}X_{2} + \ldots + \alpha_{k}X_{k}\) 称为向量 \(X_{i}\) 以 \(\alpha_{i}\) 为系数的\Term{线性组合}{linear combination}。例如，
+\begin{equation*}
+(2, 3, 5, 5) - 3 (1, 1, 1, 1) + 2 (1, 0, - 1, - 1) = (1, 0, 0, 0).
+\end{equation*}
+再设 \(Y = \beta_{1}X_{1} + \beta_{2}X_{2} + \ldots + \beta_{k}X_{k}\) 是同一组向量 \(X_{i}\) 以 \(\beta_{i}\) 为系数的线性组合，且 \(\alpha, \beta \in \mathbb{R}\)。则下面的向量
+\begin{equation*}
+\begin{array}{r l} \alpha X + \beta Y = & \\ = \alpha (\alpha_ {1} X _ {1} + \alpha_ {2} X _ {2} + \dots + \alpha_ {k} X _ {k}) + \beta (\beta_ {1} X _ {1} + \beta_ {2} X _ {2} + \dots + \beta_ {k} X _ {k}) = & \\ = (\alpha \alpha_ {1} + \beta \beta_ {1}) X _ {1} + (\alpha \alpha_ {2} + \beta \beta_ {2}) X _ {2} + \dots + (\alpha \alpha_ {k} + \beta \beta_ {k}) X _ {k} \end{array}
+\end{equation*}
+仍是向量 \(X_{i}\) 的线性组合，其系数为 \(\alpha\alpha_{i}+\beta\beta_{i}\)。因此，集合 \(V\) 若由向量组 \(X_{1}, X_{2}, \ldots, X_{k}\) 的所有线性组合构成，就具有如下性质：
+\begin{equation}\label{book:equation:2:1:1:1}
+X, Y \in V \Longrightarrow \alpha X + \beta Y \in V
+\end{equation}
+对所有 \(\alpha, \beta \in \mathbb{R}\) 都成立。特别地，这个集合总含有零向量。
+
+通常把 \(V\) 记为 \(\langle X_1, X_2, \ldots, X_k \rangle\)，称为向量组 \(X_1\)、\(X_2, \ldots, X_k\) 的\Term{线性生成空间}{linear span}，也称线性包。我们还说空间 \(\langle X_1, X_2, \ldots, X_k \rangle\) 由 \(X_1, X_2, \ldots, X_k\) 张成，或由向量 \(X_1, X_2, \ldots, X_k\) 生成。
+
+也可以定义任意子集 \(S \subset \mathbb{R}^{n}\) 的线性生成空间。这里的 \(\langle S \rangle\) 是从 \(S\) 中任取有限多个向量所作的所有线性组合构成的集合。若 \(V\) 是 \(\mathbb{R}^{n}\) 中的线性生成空间，显然 \(\langle V \rangle = V\)，因为其中任意有限多个向量的线性组合仍属于\CJKglue
+\OriginalAnchor{068}%
+同一个空间。特别地，\(S \subset V \Longrightarrow \langle S \rangle \subset V\)。因此，也可以把线性生成空间 \(\langle S \rangle\) 定义为所有包含向量集 \(S\) 的线性生成空间的交集。这里所说的空间都在 \(\mathbb{R}^{n}\) 中：
+\begin{equation}\label{book:equation:2:1:2:1}
+\langle S \rangle = \bigcap_ {S \subset V} V.
+\end{equation}
+乍看之下，式 \eqref{book:equation:2:1:2:1} 右端一族线性生成空间的交集 \(\bigcap V\) 是否仍是线性生成空间，并不显然。但若 \(X, Y \in \bigcap V\)，则\(X, Y \in V\) 对这一族中的每个线性生成空间 \(V\) 都成立。因此 \(\alpha X + \beta Y \in V\) 对所有 \(\alpha, \beta \in \mathbb{R}\) 都成立，从而得到所需的包含关系 \(\alpha X + \beta Y \in \bigcap V\)。另一方面，并集 \(U \cup V\) 一般未必是线性生成空间，即使 \(U\) 与 \(V\) 本身都是线性生成空间。例如可取 \(U = \{(\lambda, 0) \mid \lambda \in \mathbb{R}\}\)、\(V = \{(0, \lambda) \mid \lambda \in \mathbb{R}\}\)，即 \(\mathbb{R}^2\) 中的两条坐标轴。
+
+下面看两个一般性的例子。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:1:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}设
+\begin{equation*}
+\begin{array}{c} U _ {m} = \{(\lambda_ {1}, \dots , \lambda_ {m}, 0, \dots , 0) | \lambda_ {i} \in \mathbb {R} \} \subset \mathbb {R} ^ {n}, \\ V _ {m} = \{(0, \dots , 0, \lambda_ {m + 1}, \dots , \lambda_ {n}) | \lambda_ {i} \in \mathbb {R} \} \subset \mathbb {R} ^ {n}, \end{array}
+\end{equation*}
+其中 \(0 < m < n\)。可直接验证，\(U_m, V_m\) 都是线性生成空间，且 \(\langle U_m, V_m \rangle = \mathbb{R}^n\)、\(U_m \cap V_m = \{0\}\)。\BookMarginHint{12}
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:1:example:2}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}在空间 \(\mathbb{R}^{n}\) 中，考虑如下单位行向量：
+\begin{equation}\label{book:equation:2:1:3:1}
+E _ {(1)} = (1, 0, \dots , 0), \quad E _ {(2)} = (0, 1, \dots , 0), \quad \dots , \quad E _ {(n)} = (0, 0, \dots , 1).
+\end{equation}
+任一向量 \(X = (x_{1}, x_{2}, \ldots, x_{n})\) 都可以唯一地写成 \(X = x_{1}E_{(1)} + x_{2}E_{(2)} + \ldots + x_{n}E_{(n)}\)。因此，
+\begin{equation*}
+\mathbb {R} ^ {n} = \langle E _ {(1)}, E _ {(2)}, \dots , E _ {(n)} \rangle .
+\end{equation*}
+相应的单位列向量记为
+\begin{equation*}\label{book:equation:2:1:3-prime:1}
+E ^ {(1)} = [ 1, 0, \dots , 0 ], \quad E ^ {(2)} = [ 0, 1, \dots , 0 ], \quad \dots , \quad E ^ {(n)} = [ 0, 0, \dots , 1 ].\tag{\ensuremath{3^{\prime}}}
+\end{equation*}
+\setcounter{subsection}{3}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:1:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}线性相关性}{线性相关性}}
+\textbf{\thesubsection\quad 线性相关性}\quad 设 \(X_{1}, \ldots, X_{k}\) 是空间 \(\mathbb{R}^{n}\) 中的向量。如果存在 \(k\) 个不全为零的数 \(\alpha_{1}, \ldots, \alpha_{k}\)，使得
+\begin{equation}\label{book:equation:2:1:4:1}
+\alpha_ {1} X _ {1} + \alpha_ {2} X _ {2} + \ldots + \alpha_ {k} X _ {k} = 0
+\end{equation}
+其中右端为零向量，那么就称这个向量组\Term{线性相关}{linearly dependent}，式 \eqref{book:equation:2:1:4:1} 也称为一个非平凡的线性关系。如果 \(\alpha_{1}X_{1} + \alpha_{2}X_{2} + \ldots + \alpha_{k}X_{k} = 0 \Longrightarrow \alpha_{1} = \alpha_{2} = \ldots = \alpha_{k} = 0\)，则称向量 \(X_{1}, X_{2}, \ldots, X_{k}\) \Term{线性无关}{linearly independent}。
+
+由第 \ref{book:subsection:2:1:3} 小节的例 \ref{book:statement:2:1:example:2} 可知，单位向量 \(E_{(1)}, E_{(2)}, \ldots, E_{(n)}\) 线性无关。单个非零向量 \(X \neq 0\) 显然也总是线性无关的，因为 \((\lambda X = 0, X \neq 0) \Longrightarrow \lambda = 0\)。此外，向量组 \(X_1, \ldots, X_k\) 是否线性无关，\allowbreak
+\OriginalAnchor{069}%
+与这些向量的排列次序无关，因为式 \eqref{book:equation:2:1:4:1} 中的各项 \(\alpha_{i}X_{i}\) 可以任意调换次序。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:1:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}下列结论成立。
+
+\BookHangingLabel{0}{i)}若向量组 \(\{X_{1},\ldots,\allowbreak X_{k}\}\) 含有一个线性相关的子组，则该向量组本身线性相关。
+
+\BookHangingLabel{0}{ii)}线性无关向量组 \(\{X_{1},\ldots,\allowbreak X_{k}\}\) 的任何子组都线性无关。
+
+\BookHangingLabel{0}{iii)}若向量 \(X_{1}, \ldots, X_{k}\) 线性相关，则至少有一个是其余向量的线性组合。
+
+\BookHangingLabel{0}{iv)}若向量 \(X_{1}, \ldots, X_{k}\) 中有一个能用其余向量线性表示，则向量 \(X_{1}, \ldots, X_{k}\) 线性相关。
+
+\BookHangingLabel{0}{v)}若向量 \(X_{1},\ldots,\allowbreak X_{k}\) 线性无关，而 \(X_{1},\ldots,\allowbreak X_{k},X\) 线性相关，则 \(X\) 是向量 \(X_{1},\ldots,\allowbreak X_{k}\) 的线性组合。
+
+\BookHangingLabel{0}{vi)}若向量 \(X_{1},\ldots,\allowbreak X_{k}\) 线性无关，而向量 \(X_{k+1}\) 不能用它们线性表示，则向量组 \(X_{1},\ldots,\allowbreak X_{k},X_{k+1}\) 线性无关。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} i) 例如，设前 \(s\) 个向量 \(X_{1}, \ldots, X_{s}, s < k\) 线性相关，即
+\begin{equation*}
+\alpha_ {1} X _ {1} + \dots + \alpha_ {s} X _ {s} = 0,
+\end{equation*}
+其中 \(\alpha_{i}\) 不全为零。再令 \(\alpha_{s+1} = \ldots = \alpha_{k} = 0\)，便得到一个非平凡的线性关系
+\begin{equation*}
+\alpha_ {1} X _ {1} + \dots + \alpha_ {s} X _ {s} + \alpha_ {s + 1} X _ {s + 1} + \dots + \alpha_ {k} X _ {k} = 0.
+\end{equation*}
+\BookHangingLabel{0}{ii)}是 i) 的逆否命题。
+
+\BookHangingLabel{0}{iii)}例如，设式 \eqref{book:equation:2:1:4:1} 中 \(\alpha_{k} \neq 0\)，则\footnote{译者注。俄文原版误将末项的向量印为 \(X_k\)。将 \(\alpha_k X_k\) 以外的各项移到等号右端后，最后一项应含有 \(X_{k-1}\)。}
+\begin{equation*}
+X _ {k} = - \frac {\alpha_ {1}}{\alpha_ {k}} X _ {1} - \ldots - \frac {\alpha_ {k - 1}}{\alpha_ {k}} X _ {k - 1}.
+\end{equation*}
+\BookHangingLabel{0}{iv)}例如，设 \(X_{k} = \beta_{1}X_{1} + \ldots + \beta_{k-1}X_{k-1}\)。令 \(\alpha_{1} = \beta_{1}, \ldots, \alpha_{k-1} = \beta_{k-1}\)、\(\alpha_{k} = -1\)，便得到式 \eqref{book:equation:2:1:4:1} 所示的关系，其中系数 \(\alpha_{k} \neq 0\)。
+
+\BookHangingLabel{0}{v)}由 iii) 可知，只要下列非平凡的线性关系
+\begin{equation*}
+\beta_ {1} X _ {1} + \ldots + \beta_ {k} X _ {k} + \beta X = 0
+\end{equation*}
+满足 \(\beta \neq 0\)，就得到所需的结论。事实上，若 \(\beta = 0\)，则 \(\beta_{1} = \ldots = \beta_{k} = 0\)，因为按假设 \(X_{1}, \ldots, X_{k}\) 线性无关。
+
+\BookHangingLabel{0}{vi)}是 v) 的直接推论。\BookProofEnd{}
+
+\setcounter{subsection}{4}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:1:5}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}基与维数}{基与维数}}
+\textbf{\thesubsection\quad 基与维数}\quad 先给出一个重要定义。
+
+\BookStatementStart\BookStatementLabel{book:statement:2:1:definition:unnumbered}{定义}\textbf{\BookStatementHead{definition}{定义}。}设 \(V\) 是 \(\mathbb{R}^{n}\) 中一个非零的线性生成空间。向量组 \(X_{1},\ldots,\allowbreak X_{r}\in V\) 称为 \(V\) 的\Term{基}{basis}，\allowbreak
+\OriginalAnchor{070}%
+条件是该向量组线性无关，且它生成的空间就是 \(V\)，即
+\begin{equation*}
+\langle X _ {1}, \dots , X _ {r} \rangle = V.
+\end{equation*}
+由基和线性生成空间的定义可知，每个向量 \(X \in V\) 都能唯一地写成 \(X = \alpha_{1}X_{1} + \ldots + \alpha_{r}X_{r}\)。系数 \(\alpha_{1}, \ldots, \alpha_{r} \in \mathbb{R}\) 称为向量 \(X\) 关于基 \(X_{1}, \ldots, X_{r}\) 的坐标。
+
+前面已经看到，式 \eqref{book:equation:2:1:3:1} 中线性无关的单位向量生成 \(\mathbb{R}^{n}\)。因此 \(\{E_{(1)}, E_{(2)}, \ldots, E_{(n)}\}\) 是空间 \(\mathbb{R}^{n}\) 的一组基，通常称为标准基。\(\mathbb{R}^{n}\) 还有许多别的基。例如，向量
+\begin{equation*}
+\begin{array}{r} E _ {(1)} ^ {\prime} = E _ {(1)}, \quad E _ {(2)} ^ {\prime} = E _ {(1)} + E _ {(2)}, \quad E _ {(3)} ^ {\prime} = E _ {(1)} + E _ {(2)} + E _ {(3)}, \\ \ldots , \quad E _ {(n)} ^ {\prime} = E _ {(1)} + E _ {(2)} + \ldots + E _ {(n)} \end{array}
+\end{equation*}
+也构成空间 \(\mathbb{R}^{n}\) 的一组基，请仔细验证这一点。\BookMarginHint{13}接下来有两个问题。\(\mathbb{R}^{n}\) 中的每个线性生成空间都有基吗？若有，同一空间的各组基所含向量的数目是否相同？两个问题的答案都是肯定的。下面的引理是证明的基础。
+
+\BookStatementStart\BookStatementLabel{book:statement:2:1:lemma:unnumbered}{引理}\textbf{\BookStatementHead{result}{引理}。}设 \(V\) 是 \(\mathbb{R}^n\) 中的一个线性生成空间，其一组基为 \(X_1, \ldots, X_r\)，而 \(Y_1, Y_2, \ldots, Y_s\) 是 \(V\) 中的一组线性无关向量。则 \(s \leqslant r\)。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}和 \(V\) 中的任意向量一样，\(Y_{1}, \ldots, Y_{s}\) 都是基向量的线性组合。设
+\begin{equation*}
+\begin{array}{r l} & Y _ {1} = a _ {1 1} X _ {1} + a _ {2 1} X _ {2} + \ldots + a _ {r 1} X _ {r}, \\ & Y _ {2} = a _ {1 2} X _ {1} + a _ {2 2} X _ {2} + \ldots + a _ {r 2} X _ {r}, \\ & \quad \dots \dots \\ & Y _ {s} = a _ {1 s} X _ {1} + a _ {2 s} X _ {2} + \ldots + a _ {r s} X _ {r}, \end{array}
+\end{equation*}
+其中 \(a_{ij}\) 是标量。它们是向量 \(Y_{j}\) 的坐标，因而唯一确定，不过眼下无需用到这一点。
+
+用反证法，假设 \(s > r\)。取向量 \(Y_{j}\) 以 \(x_{j}\) 为系数的线性组合：
+\begin{equation*}
+\begin{array}{l} x _ {1} Y _ {1} + \ldots + x _ {s} Y _ {s} = \\ \quad = (a _ {1 1} x _ {1} + a _ {1 2} x _ {2} + \ldots + a _ {1 s} x _ {s}) X _ {1} + \ldots + (a _ {r 1} x _ {1} + a _ {r 2} x _ {2} + \ldots + a _ {r s} x _ {s}) X _ {r}. \end{array}
+\end{equation*}
+再考虑下面的方程组，它有 \(r\) 个线性方程、\(s\) 个未知量：
+\begin{equation*}
+\begin{array}{l} a _ {1 1} x _ {1} + a _ {1 2} x _ {2} + \ldots + a _ {1 s} x _ {s} = 0, \\ \dots \dots \\ a _ {r 1} x _ {1} + a _ {r 2} x _ {2} + \ldots + a _ {r s} x _ {s} = 0. \end{array}
+\end{equation*}
+由假设 \(s > r\)，根据第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节推论 \ref{book:statement:1:3:corollary:2}，这个方程组有非零解\CJKecglue
+\OriginalAnchor{071}%
+\((x_{1}^{0},\ldots ,x_{s}^{0})\)。于是得到一个非平凡的线性关系
+\begin{equation*}
+x _ {1} ^ {0} Y _ {1} + x _ {2} ^ {0} Y _ {2} + \dots + x _ {s} ^ {0} Y _ {s} = 0,
+\end{equation*}
+这与引理的假设矛盾。因此 \(s \leqslant r\)。\BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:1:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}每个非零的线性生成空间 \(V \subset \mathbb{R}^{n}\) 都有有限基。\(V\) 的任意一组基都含有同样多的向量，个数为 \(r \leqslant n\)。这个数称为空间 \(V\) 的\Term{维数}{dimension}，记为 \(\dim_{\mathbb{R}} V\)，或简写为 \(\dim V\)。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}按假设，这个空间至少含有一个非零向量 \(X_{1}\)，它可以是行向量，也可以是列向量。假设已经在 \(V\) 中找到一组线性无关的向量 \(X_{1},\ldots,\allowbreak X_{k}\)。若该向量组生成的空间 \(\langle X_{1},\ldots,\allowbreak X_{k}\rangle\) 还不是 \(V\)，就从 \(V\) 中选一个向量 \(X_{k+1} \not\in\langle X_{1},\ldots,\allowbreak X_{k}\rangle\)。也就是说，\(X_{k+1}\) 不是向量 \(X_{1},\ldots,\allowbreak X_{k}\) 的线性组合。由定理 \ref{book:statement:2:1:theorem:1} 的 vi)，向量组 \(X_{1},\ldots,\allowbreak X_{k},X_{k+1}\) 仍线性无关。这个扩充过程不能无限进行下去，因为每个向量 \(X_{i}\) 都在 \(\mathbb{R}^{n}=\langle E_{(1)},E_{(2)},\ldots,\allowbreak E_{(n)}\rangle\) 中，而刚证过的引理表明，\(\mathbb{R}^{n}\) 中的任一线性无关向量组至多含 \(n\) 个向量。因此，扩充过程必在某个自然数 \(r\leqslant n\) 处停止，此时线性无关向量组 \(X_{1},\ldots,\allowbreak X_{k},\ldots,\allowbreak X_{r}\in V\) 已是极大的。换言之，向量组 \(X_{1},\ldots,\allowbreak X_{r},X\) 线性相关，其中 \(X\neq0\) 是 \(V\) 中任意一个非零向量。于是由定理 \ref{book:statement:2:1:theorem:1} 的 v) 可知 \(X\in\langle X_{1},\ldots,\allowbreak X_{r}\rangle\)。所以 \(V=\langle X_{1},\ldots,\allowbreak X_{r}\rangle\)，向量 \(X_{1},\ldots,\allowbreak X_{r}\) 构成 \(V\) 的一组基。
+
+现设 \(Y_{1},\ldots,\allowbreak Y_{s}\) 是 \(V\) 的另一组基。由引理，\(s \leqslant r\)。将两组向量 \(X_{1},\ldots,\allowbreak X_{r}\) 与 \(Y_{1},\ldots,\allowbreak Y_{s}\) 互换，再用同一引理可得 \(r \leqslant s\)。所以 \(s = r\)，定理得证。\BookProofEnd{}
+
+顺便指出，上述论证对行向量空间和列向量空间都适用。
+
+综上，若 \(V\) 是 \(\mathbb{R}^{n}\) 中的非零线性生成空间，它就对应一个正整数 \(r \leqslant n\)，称为它的维数，即 \(r = \dim V\)。特别地，\(\dim \mathbb{R}^{n} = n\)。维数是空间的一个重要数值参数，还可用多种方式来刻画。其中一种方式用到了向量组的秩。具体来说，若 \(\{X_{1}, X_{2}, \ldots\}\) 是空间 \(\mathbb{R}^{n}\) 中一个可能含有无穷多个向量的向量组，那么按照上述结果，线性生成空间 \(\langle X_{1}, \ldots \rangle\) 的维数不超过 \(n\)。我们把这个维数称为向量组 \(\{X_{1}, X_{2}, \ldots\}\) 的秩：
+\begin{equation*}
+\operatorname{rank} \left\{X _ {1}, X _ {2}, \dots \right\} = \dim \left\langle X _ {1}, X _ {2}, \dots \right\rangle .
+\end{equation*}
+若 \(V = \{0\}\)，则约定 \(\dim V = 0\)。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\OriginalAnchor{072}
+\BookExerciseStart{1}{}{book:statement:2:1:exercise:1}线性生成空间 \(\langle U \cup V \rangle\) 称为\Term{向量子空间}{vector subspace} \(U\) 与 \(V\) 的和。
+\begin{equation*}
+U + V = \left\langle U \cup V \right\rangle = \{u + v \mid u \in U, v \in V \}.
+\end{equation*}
+\BookExerciseContinue{}若 \(U \cap V = 0\)，则称和 \(U + V\) 为直和，记作 \(U \oplus V\)。
+
+\BookExerciseContinue{}设 \(V = V_{1} \oplus V_{2}\)，且 \(X = X_{1} + X_{2} = X_{1}^{\prime} + X_{2}^{\prime}\) 是向量 \(X \in V\) 的两种分解，其中 \(X_{1}, X_{1}^{\prime} \in V_{1}\)，\(X_{2}, X_{2}^{\prime} \in V_{2}\)。于是 \(X_{1} - X_{1}^{\prime} = X_{2}^{\prime} - X_{2} \in V_{1} \cap V_{2}\)。由于 \(V_{1} \cap V_{2} = 0\)，可知 \(X_{1} = X_{1}^{\prime}\)、\(X_{2} = X_{2}^{\prime}\)。
+
+\BookExerciseContinue{}证明逆命题。若表示 \(X = X_1 + X_2\)（其中 \(X_i \in V_i\)，\(i = 1,2\)）对每个向量 \(X \in V\) 都是唯一的，则和 \(V = V_1 + V_2\) 是直和。更一般地，设 \(V\) 是诸子空间 \(V_1, \ldots, V_k \subset \mathbb{R}^n\) 的和。称这个和为直和 \(V = V_1 \oplus \ldots \oplus V_k\)，条件是每个向量 \(X \in V\) 都可以唯一地写成 \(X = X_1 + \ldots + X_k\)，其中 \(X_i \in V_i\)。
+
+\BookExerciseStart{2}{}{book:statement:2:1:exercise:2}设 \(V, V_{1}\) 和 \(V_{2}\) 都是 \(\mathbb{R}^{n}\) 中的线性生成空间，且 \(V \subset V_{1} + V_{2}\)。等式 \(V = (V \cap V_{1}) + (V \cap V_{2})\) 是否总成立？在 \(V_{1} \subset V\) 的特殊情形下，这个等式是否成立？
+
+\BookExerciseStart{3}{}{book:statement:2:1:exercise:3}设 \(V\) 是 \(\mathbb{R}^{n}\) 中的线性生成空间。若 \(V = U \oplus W\) 是一个直和分解，则 \(W\) 为 \(U\) 的补空间，反过来，\(U\) 也是 \(W\) 在 \(V\) 中的一个补空间。\(U\) 在 \(V\) 中的补空间是否唯一？将 \(W\) 与集合论中的补集 \(V\setminus U\) 比较（见第 \ref{book:chapter:1} 章第 \ref{book:section:1:5} 节）。
+
+\BookExerciseStart{4}{}{book:statement:2:1:exercise:4}证明向量 \(X_{1}=(1,2,3)\)、\(X_{2}=(3,2,1)\) 线性无关，并考察它们的线性生成空间 \(V=\langle X_{1},X_{2}\rangle\)。证明向量 \(X=(-5,2,9)\) 属于 \(V\)，求它在基 \(X_{1},X_{2}\) 下的坐标。再在 \(\mathbb{R}^{3}\) 中找出 \(V\) 的至少一个补空间。
+
+\BookExerciseStart{5}{}{book:statement:2:1:exercise:5}证明向量组 \(X_{1},\ldots,\allowbreak X_{n}\)（取自 \(\mathbb{R}^{n}\)）生成 \(\mathbb{R}^{n}\) 的充要条件是这组向量线性无关。
+
+\BookExerciseStart{6}{}{book:statement:2:1:exercise:6}证明任意一组线性无关的向量 \(X_{1}, \ldots, X_{k}\)，只要它们属于线性生成空间 \(V \subset \mathbb{R}^{n}\)，就能扩充成 \(V\) 的一组基。
+
+\BookExerciseStart{7}{}{book:statement:2:1:exercise:7}设 \(U\) 和 \(V\) 是 \(\mathbb{R}^{n}\) 中的线性生成空间。证明若 \(U \cap V = 0\)，则 \(\dim (U + V) = \dim U + \dim V\)。
+
+\BookExerciseStart{8}{}{book:statement:2:1:exercise:8}求向量 \((0,1,1)\)、\((1,0,1)\)、\((1,1,0)\) 所成向量组的秩。
+
+\setcounter{section}{1}
+\section[\BookHeading{矩阵的秩}{矩阵的秩}]{矩阵的秩}
+\BookSectionLabel{book:section:2:2}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:2:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}再看线性方程组}{再看线性方程组}}
+\textbf{\thesubsection\quad 再看线性方程组}\quad 在由长度为 \(m\) 的列向量组成的向量空间 \(\mathbb{R}^{m}\) 中，取 \(n\) 个向量
+\begin{equation*}
+A ^ {(j)} = [ a _ {1 j}, a _ {2 j}, \dots , a _ {m j} ], \quad j = 1, 2, \dots , n,
+\end{equation*}
+并考察它们的线性生成空间 \(V = \langle A^{(1)}, A^{(2)}, \ldots, A^{(n)} \rangle\)。另给定向量 \(B = [b_1, b_2, \ldots, b_m]\)。问 \(B\) 是否属于线性生成空间 \(V \subset \mathbb{R}^m\)？若属于，它在第 \ref{book:section:2:1} 节的标准基 \eqref{book:equation:2:1:3-prime:1} 下的坐标 \(b_1, \ldots, b_m\) 如何用向量 \(A^{(j)}\) 的坐标表示？若 \(\dim V = n\)，问题的第二部分问的就是向量 \(B\) 在基 \(A^{(1)}, \ldots, A^{(n)}\) 下的坐标。我们取向量\CJKecglue
+\OriginalAnchor{073}%
+\(A^{(j)}\) 的线性组合，系数 \(x_{j}\) 任意，得到方程 \(x_{1}A^{(1)} + \ldots + x_{n}A^{(n)} = B\)。把这个方程写成如下形式
+\begin{equation}\label{book:equation:2:2:1:1}
+x _ {1} \left(\begin{array}{c} a _ {1 1} \\ a _ {2 1} \\ \vdots \\ a _ {m 1} \end{array}\right) + x _ {2} \left(\begin{array}{c} a _ {1 2} \\ a _ {2 2} \\ \vdots \\ a _ {m 2} \end{array}\right) + \dots + x _ {n} \left(\begin{array}{c} a _ {1 n} \\ a _ {2 n} \\ \vdots \\ a _ {m n} \end{array}\right) = \left(\begin{array}{c} b _ {1} \\ b _ {2} \\ \vdots \\ b _ {m} \end{array}\right)
+\end{equation}
+便可看出，它其实是含 \(n\) 个未知量的 \(m\) 个线性方程的另一种写法。
+\begin{equation}\label{book:equation:2:2:2:1}
+\begin{array}{c} {a _ {1 1} x _ {1} + a _ {1 2} x _ {2} + \ldots + a _ {1 n} x _ {n} = b _ {1},} \\ {a _ {2 1} x _ {1} + a _ {2 2} x _ {2} + \ldots + a _ {2 n} x _ {n} = b _ {2},} \\ {\dots \dots .} \\ {a _ {m 1} x _ {1} + a _ {m 2} x _ {2} + \ldots + a _ {m n} x _ {n} = b _ {m}.} \end{array}
+\end{equation}
+这正是我们在第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节第一次遇到的方程组。当时还引入了以下两个矩阵
+\begin{equation}\label{book:equation:2:2:3:1}
+\begin{aligned}
+A&=\left(\begin{array}{cccc}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+a_{m1}&a_{m2}&\cdots&a_{mn}
+\end{array}\right),\\
+(A\mid B)&=\left(\begin{array}{ccccIc}
+a_{11}&a_{12}&\cdots&a_{1n}&b_1\\
+a_{21}&a_{22}&\cdots&a_{2n}&b_2\\
+\vdots&\vdots&&\vdots&\vdots\\
+a_{m1}&a_{m2}&\cdots&a_{mn}&b_m
+\end{array}\right).
+\end{aligned}
+\end{equation}
+它们分别是线性方程组 \eqref{book:equation:2:2:2:1} 的系数矩阵和增广矩阵。乍看之下，我们似乎转了一圈，又回到了原处，徒费了时间，一无所获。其实我们已经有了一些重要概念，接下来只须熟悉怎样运用它们。
+
+这里不妨再说明一下记号。为了简便，常把和 \(s_{1} + s_{2} + \ldots + s_{n}\) 记作 \(\sum_{i=1}^{n} s_{i}\)。其中 \(s_{1}, \ldots, s_{n}\) 可以是各种类型的量，如数、行向量等，只要满足数或向量的加法法则即可。以下求和法则
+\begin{equation*}
+\sum_ {i = 1} ^ {n} t s _ {i} = t \sum_ {i = 1} ^ {n} s _ {i}, \quad \sum_ {i = 1} ^ {n} (s _ {i} + t _ {i}) = \sum_ {i = 1} ^ {n} s _ {i} + \sum_ {i = 1} ^ {n} t _ {i}
+\end{equation*}
+不难理解。
+
+我们也会用到二重和
+\begin{equation*}
+\sum_ {j = 1} ^ {n} \sum_ {i = 1} ^ {m} a _ {i j} = \sum_ {j = 1} ^ {n} \left(\sum_ {i = 1} ^ {m} a _ {i j}\right) = \sum_ {i = 1} ^ {m} \left(\sum_ {j = 1} ^ {n} a _ {i j}\right) = \sum_ {i, j} a _ {i j},
+\end{equation*}
+\OriginalAnchor{074}
+其中两个求和指标的先后次序可以互换。把 \(a_{ij}\) 排成一个 \(m \times n\) 的矩形矩阵，这一点就很清楚了。既可以先按行求和，也可以先按列求和。
+
+其余类型的求和在用到时再说明。
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:2:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}矩阵的秩}{矩阵的秩}}
+\textbf{\thesubsection\quad 矩阵的秩}\quad 设 \(A\) 是 \(m \times n\) 的矩形矩阵，见式 \eqref{book:equation:2:2:3:1}。前面引入的线性生成空间 \(V = \langle A^{(1)}, A^{(2)}, \ldots, A^{(n)} \rangle\) 称为 \(A\) 的\Term{列空间}{column space}。现在将 \(V\) 记作 \(V_{\mathrm{B}}(A)\)，或简记为 \(V_{\mathrm{B}}\)，下标取自俄语中表示“竖直”的词。维数 \(r_{\mathrm{B}}(A) = \dim V_{\mathrm{B}}\) 称为矩阵 \(A\) 的列秩。同样定义矩阵 \(A\) 的行秩 \(r_{\Gamma}(A) = \dim V_{\Gamma}\)，其中 \(V_{\Gamma} = \langle A_{(1)}, A_{(2)}, \ldots, A_{(m)} \rangle\) 是矩阵 \(A\) 的\Term{行空间}{row space}，即 \(\mathbb{R}^{n}\) 中由行向量 \(A_{(i)} = (a_{i1}, a_{i2}, \ldots, a_{in})\)（\(i = 1, 2, \ldots, m\)）生成的线性生成空间，下标取自俄语中表示“水平”的词。换言之，
+\begin{equation*}
+r _ {\mathrm{B}} (A) = \operatorname{rank} \left\{A ^ {(1)}, A ^ {(2)}, \dots , A ^ {(n)} \right\},
+\end{equation*}
+\begin{equation*}
+r _ {\Gamma} (A) = \operatorname{rank} \left\{A _ {(1)}, A _ {(2)}, \dots , A _ {(m)} \right\}
+\end{equation*}
+分别是矩阵 \(A\) 的列向量组和行向量组的秩。由第 \ref{book:section:2:1} 节定理 \ref{book:statement:2:1:theorem:2}，\(r_{\mathrm{B}}(A)\) 和 \(r_{\Gamma}(A)\) 都定义明确。
+沿用第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节的术语。称矩阵 \(A'\) 由 \(A\) 作第 (I) 类初等变换得到，条件是 \(A'_{(s)} = A_{(t)}\)、\(A'_{(t)} = A_{(s)}\) 对某对指标 \(s \neq t\) 成立，且 \(A'_{(i)} = A_{(i)}\) 对 \(i \neq s, t\) 成立。若 \(A'_{(i)} = A_{(i)}\) 对所有 \(i \neq s\) 成立，且 \(A'_{(s)} = A_{(s)} + \lambda A_{(t)}, s \neq t, \lambda \in \mathbb{R}\)，则称对 \(A\) 作了第 (II) 类初等变换。这里所说的初等变换都是对矩阵 \(A\) 的行作的。
+
+注意，这两类初等变换都是可逆的。对 \(A\) 作一次初等变换得到 \(A'\) 后，再作一次同类初等变换便可恢复 \(A\)。
+
+\BookStatementStart\BookStatementLabel{book:statement:2:2:lemma:unnumbered}{引理}\textbf{\BookStatementHead{result}{引理}。}若矩阵 \(A'\) 由矩形矩阵 \(A\) 经有限次初等行变换得到，则有以下等式。
+
+\BookHangingLabel{0}{i)}\(r_{\Gamma}(A') = r_{\Gamma}(A);\)
+
+\BookHangingLabel{0}{ii)}\(r_{\mathrm{B}}(A') = r_{\mathrm{B}}(A).\)
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}只须考虑 \(A'\) 由 \(A\) 作一次初等变换得到的情形。
+
+\BookHangingLabel{0}{i)}由于
+\begin{equation*}
+\langle A _ {(1)}, \dots , A _ {(s)}, \dots , A _ {(t)}, \dots , A _ {(m)} \rangle = \langle A _ {(1)}, \dots , A _ {(t)}, \dots , A _ {(s)}, \dots , A _ {(m)} \rangle ,
+\end{equation*}
+\OriginalAnchor{075}
+第 (I) 类初等变换保持 \(r_{\Gamma}(A)\) 不变。又有
+\begin{equation*}
+A _ {(s)} ^ {\prime} = A _ {(s)} + \lambda A _ {(t)} \Longrightarrow A _ {(s)} = A _ {(s)} ^ {\prime} - \lambda A _ {(t)},
+\end{equation*}
+因此
+\begin{equation*}
+\begin{array}{c} \langle A _ {(1)}, \ldots , A _ {(s)} + \lambda A _ {(t)}, \ldots , A _ {(t)}, \ldots , A _ {(m)} \rangle = \\ = \langle A _ {(1)}, \ldots , A _ {(s)}, \ldots , A _ {(t)}, \ldots , A _ {(m)} \rangle , \end{array}
+\end{equation*}
+故第 (II) 类初等变换也保持 \(r_{\Gamma}(A)\) 不变。
+
+\BookHangingLabel{0}{ii)}设 \(A^{\prime(j)}\)（\(1 \leqslant j \leqslant n\)）为矩阵 \(A'\) 的各列。下面证明
+\begin{equation}\label{book:equation:2:2:4:1}
+\sum_ {j = 1} ^ {n} \lambda_ {j} A ^ {(j)} = 0 \Longleftrightarrow \sum_ {j = 1} ^ {n} \lambda_ {j} A ^ {\prime (j)} = 0.
+\end{equation}
+为此，考虑系数矩阵分别为 \(A\) 和 \(A\)' 的两个齐次线性方程组 \(\mathcal{S}\) 和 \(\mathcal{S}'\)，它们都写成 \eqref{book:equation:2:2:1:1} 的形式，常数项所在的列为零。
+\begin{equation*}
+\mathcal{S}: \sum_{j=1}^{n}x_j A^{(j)}=0,\qquad \mathcal{S}':\sum_{j=1}^{n}x_j A^{\prime(j)}=0.
+\end{equation*}
+这里的矩阵 \(A\) 和 \(A'\) 的关系表明，\(\mathcal{S}'\) 可以由 \(\mathcal{S}\) 经一次第 (I) 类或第 (II) 类初等变换得到。由第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节定理 \ref{book:statement:1:3:theorem:1}，方程组 \(\mathcal{S}\) 与 \(\mathcal{S}'\) 等价，也就是说，任一方程组的每个解 \((\lambda_1, \lambda_2, \ldots, \lambda_n)\) 也是另一组的解。这正是 \eqref{book:equation:2:2:4:1} 的双向蕴涵。
+
+因此，在一个矩阵中线性无关的任一组列向量，到了另一个矩阵中，同编号的列向量仍然线性无关。极大线性无关组当然也如此。由此得到 \(r_{\mathrm{B}}(A') = r_{\mathrm{B}}(A)\)。 \BookProofEnd{}
+
+本节的主要结果如下。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:2:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}对任意 \(m \times n\) 的矩形矩阵 \(A\)，均有 \(r_{\mathrm{B}}(A) = r_{\Gamma}(A)\)。这个数称为矩阵 \(A\) 的秩，记作 \(\operatorname{rank} A\)。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节定理 \ref{book:statement:1:3:theorem:2}，对行 \(A_{(i)}\) 作有限次初等变换，可以把矩阵 \(A\) 化为\Term{阶梯形}{echelon form}\footnote{译者注。式 \eqref{book:equation:2:2:5:1} 示意第一个主元在第一列的情形。对非零矩阵，即使最左边几列全为零，也只需在证明中使用实际的主元列 \(j_1<\cdots<j_r\)。零矩阵的行秩和列秩均为零。}
+\begin{equation}\label{book:equation:2:2:5:1}
+\bar {A} = \left(\begin{array}{@{}ccccccccc@{}} \bar {a} _ {1 1} & \dots & \bar {a} _ {1 k} & \dots & \bar {a} _ {1 l} & \dots & \bar {a} _ {1 s} & \dots & \bar {a} _ {1 n} \\ 0 & \dots & \bar {a} _ {2 k} & \dots & \bar {a} _ {2 l} & \dots & \bar {a} _ {2 s} & \dots & \bar {a} _ {2 n} \\ 0 & \dots & 0 & \dots & \bar {a} _ {3 l} & \dots & \bar {a} _ {3 s} & \dots & \bar {a} _ {3 n} \\ 0 & \dots & 0 & \dots & 0 & \dots & \bar {a} _ {r s} & \dots & \bar {a} _ {r n} \\ 0 & \dots & 0 & \dots & 0 & \dots & 0 & \dots & 0 \\ 0 & \dots & 0 & \dots & 0 & \dots & 0 & \dots & 0 \end{array}\right)
+\end{equation}
+\OriginalAnchor{076}
+其中 \(\bar{a}_{11}\bar{a}_{2k}\bar{a}_{3l}\ldots\bar{a}_{rs}\neq0\)。由引理，
+\begin{equation*}
+r _ {\mathrm{B}} (A) = r _ {\mathrm{B}} (\bar {A}), \qquad r _ {\Gamma} (A) = r _ {\Gamma} (\bar {A}),
+\end{equation*}
+所以只须证明 \(r_{\mathrm{B}}(\bar{A}) = r_{\Gamma}(\bar{A})\)。
+
+把矩阵 \(A\) 和 \(\bar A\) 中编号为 \(1,k,l,\ldots,\allowbreak s\) 的列称为基列，它们对应于方程组 \eqref{book:equation:2:2:2:1} 的\Term{主未知量}{leading unknowns} \(x_{1}, x_{k}, x_{l}, \ldots, x_{s}\)。这样命名有如下理由。假定有关系
+\begin{equation*}
+\lambda_ {1} \bar {A} ^ {(1)} + \lambda_ {k} \bar {A} ^ {(k)} + \lambda_ {l} \bar {A} ^ {(l)} + \dots + \lambda_ {s} \bar {A} ^ {(s)} = 0,
+\end{equation*}
+其中的列向量分别为
+\begin{equation*}
+\begin{array}{c} \overline {{A}} ^ {(1)} = [ \bar {a} _ {1 1}, 0, \ldots , 0 ], \quad \overline {{A}} ^ {(k)} = [ \bar {a} _ {1 k}, \bar {a} _ {2 k}, 0, \ldots , 0 ], \\ \ldots , \quad \overline {{A}} ^ {(s)} = [ \bar {a} _ {1 s}, \bar {a} _ {2 s}, \ldots , \bar {a} _ {r s}, 0, \ldots , 0 ] \end{array}
+\end{equation*}
+它们都是矩阵 \eqref{book:equation:2:2:5:1} 的列。逐行比较可得
+\begin{equation*}
+\lambda_ {s} \bar {a} _ {r s} = 0, \quad \ldots , \quad \lambda_ {l} \bar {a} _ {3 l} = 0, \quad \lambda_ {k} \bar {a} _ {2 k} = 0, \quad \lambda_ {1} \bar {a} _ {1 1} = 0,
+\end{equation*}
+由 \(\bar{a}_{11}\bar{a}_{2k}\bar{a}_{3l}\ldots\bar{a}_{rs}\neq0\) 可知 \(\lambda_{1}=\lambda_{k}=\lambda_{l}=\ldots=\lambda_{s}=0\)。因此 \(\operatorname{rank} \{\overline{A}^{(1)},\allowbreak \overline{A}^{(k)},\allowbreak \overline{A}^{(l)},\ldots,\allowbreak \overline{A}^{(s)}\}=r\)，且 \(r_{\mathrm{B}}(\overline{A})\geqslant r\)。空间 \(\overline{V}_{\mathrm{B}}\) 由矩阵 \(\overline{A}\) 的列向量生成，可以与删去 \(\overline{A}\) 最后 \(m-r\) 个零行后所得矩阵的列空间等同。因此 \(r_{\mathrm{B}}(\overline{A})=\dim\overline{V}_{\mathrm{B}}\leqslant\dim\mathbb{R}^{r}=r\)。合并两条不等式，得到 \(r_{\mathrm{B}}(\overline{A})=r\)。不等式 \(r_{\mathrm{B}}(\overline{A})\leqslant r\) 也可以直接由矩阵 \(\overline{A}\) 的每一列都是基列的线性组合得到，留给读者自行验证。\BookMarginHint{14}
+
+另一方面，矩阵 \(\overline{A}\) 的全体非零行构成一个线性无关组。若有关系
+\begin{equation*}
+\lambda_ {1} \bar {A} _ {(1)} + \lambda_ {2} \bar {A} _ {(2)} + \dots + \lambda_ {r} \bar {A} _ {(r)} = 0, \quad \lambda_ {i} \in \mathbb {R},
+\end{equation*}
+像讨论列向量时那样，依次得到
+\begin{equation*}
+\lambda_ {1} \bar {a} _ {1 1} = 0, \quad \lambda_ {2} \bar {a} _ {2 k} = 0, \quad \dots , \quad \lambda_ {r} \bar {a} _ {r s} = 0,
+\end{equation*}
+所以 \(\lambda_{1}=\lambda_{2}=\ldots=\lambda_{r}=0\)。因此 \(r_{\Gamma}(\bar{A})=r=r_{\mathrm{B}}(\bar{A})\)。 \BookProofEnd{}
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:2:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}相容性判据}{相容性判据}}
+\textbf{\thesubsection\quad 相容性判据}\quad 矩阵 \(A\) 的阶梯形可以帮助回答关于线性方程组的一系列问题，见第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节。选择基列，或者说选择方程组 \eqref{book:equation:2:2:2:1} 的主未知量，有一定的自由度。\footnote{译者注。列的次序固定时，对矩阵作初等行变换化为阶梯形，再按主元位置选出的基列是唯一的。第 \(j\) 列是主元列，当且仅当前 \(j\) 列的秩大于前 \(j-1\) 列的秩。若允许交换列，则可以得到其他的基列组。} 不过，由定理 \ref{book:statement:2:2:theorem:1} 及其证明可以得出下述推论。
+
+\BookStatementStart\BookStatementLabel{book:statement:2:2:corollary:unnumbered}{推论}\textbf{\BookStatementHead{result}{推论}。}线性方程组 \eqref{book:equation:2:2:2:1} 中主未知量的个数，与把它化为阶梯形的方式无关，等于 \(\operatorname{rank} A\)，其中 \(A\) 是方程组的系数矩阵。
+
+\OriginalParagraphAnchor{077}%
+事实上，主未知量的个数等于矩阵 \(\overline{A}\) 的非零行数，见式 \eqref{book:equation:2:2:5:1}，也就是矩阵 \(A\) 的秩。秩由矩阵本身决定，与消元过程中采用的具体步骤无关。 \BookProofEnd{}
+
+下一章将给出一种求矩阵 \(A\) 的秩的有效方法，无须先把 \(A\) 化为阶梯形。这样，基于秩的结论用起来就更方便了。这里举一个简单而实用的例子，给出第 \ref{book:chapter:1} 章已经提及的线性方程组有解的判据。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:2:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}}（克罗内克–卡佩利，Kronecker–Capelli）。线性方程组 \eqref{book:equation:2:2:2:1} 相容，当且仅当它的系数矩阵与增广矩阵的秩相等，见式 \eqref{book:equation:2:2:3:1}。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}本节开头已经指出，判断写成 \eqref{book:equation:2:2:1:1} 形式的方程组 \eqref{book:equation:2:2:2:1} 是否相容，就是判断由常数项组成的列向量 \(B\) 能否写成列向量 \(A^{(j)}\) 的线性组合，其中这些列取自矩阵 \(A\)。如果能这样表示，即方程组 \eqref{book:equation:2:2:2:1} 相容，那么 \(B \in \langle A^{(1)}, \ldots, A^{(n)} \rangle\)，且 \(\operatorname{rank}\{A^{(1)}, \ldots, A^{(n)}\} = \operatorname{rank}\{A^{(1)}, \ldots, A^{(n)}, B\}\)。于是由定理 \ref{book:statement:2:2:theorem:1} 有 \(\operatorname{rank} A = r_{\mathrm{B}}(A) = r_{\mathrm{B}}((A\mid B)) = \operatorname{rank}(A\mid B)\)。
+
+反过来，若矩阵 \(A\) 和 \((A\mid B)\) 的秩相等，取 \(\{A^{(j_1)},\ldots,\allowbreak  A^{(j_r)}\}\) 为矩阵 \(A\) 的列向量中的一个极大线性无关组，则添上一列所得的向量组 \(\{A^{(j_1)},\ldots,\allowbreak A^{(j_r)},B\}\) 线性相关。由第 \ref{book:section:2:1} 节定理 \ref{book:statement:2:1:theorem:1} 的 v)，\(B\) 是基列的线性组合，因而也是全体列向量 \(A^{(j)}\) 的线性组合。所以方程组 \eqref{book:equation:2:2:2:1} 相容。 \BookProofEnd{}
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:2:2:exercise:1}不把 \(m \times n\) 的矩阵 \(A = (a_{ij})\) 化为阶梯形，证明定理 \ref{book:statement:2:2:theorem:1}。
+
+\BookExerciseContinue{}提示。设 \(\dim V_{\Gamma}(A)=r,\dim V_{\mathrm{B}}(A)=s\)。选取 \(r\) 个基行，不失一般性，可设它们是前 \(r\) 行 \(A_{(1)}, A_{(2)}, \ldots, A_{(r)}\)。由矩阵 \(A\) 的前 \(r\) 行组成一个 \(r \times n\) 的截短矩阵 \(\widetilde{A}=(A_{(1)}, A_{(2)}, \ldots, A_{(r)})\)。在 \(\widetilde{A}\) 中选取 \(t\) 个基列，其中 \(t=\dim V_{\mathrm{B}}(\widetilde{A})\)。重新编号后，设它们是 \(\widetilde{A}^{(1)}, \ldots, \widetilde{A}^{(t)}\)。因为 \(V_{\mathrm{B}}(\widetilde{A}) \subset \mathbb{R}^{r}\)，所以 \(t \leqslant r\)。对每一列 \(A^{(k)}, k > t\)，须找出标量 \(\lambda_{1}, \ldots, \lambda_{t} \in \mathbb{R}\)，使 \(A^{(k)} = \lambda_{1}A^{(1)} + \ldots + \lambda_{t}A^{(t)}\)，即 \(a_{ik} = \sum_{p=1}^{t} \lambda_{p}a_{ip}, 1 \leqslant i \leqslant m\)。当 \(i \leqslant r\) 时，关系已经成立，因为截短后的各列满足 \(\widetilde{A}^{(k)} = \lambda_{1}\widetilde{A}^{(1)} + \ldots + \lambda_{t}\widetilde{A}^{(t)}\)。当 \(i > r\) 时，用前 \(r\) 行来表示第 \(i\) 行，即 \(A_{(i)} = \mu_{1}A_{(1)} + \ldots + \mu_{r}A_{(r)}\)。由此得 \(a_{ik} = \sum_{l=1}^{r} \mu_{l}a_{lk} = \sum_{l=1}^{r} \mu_{l} \sum_{p=1}^{t} \lambda_{p}a_{lp} = \sum_{p=1}^{t} \lambda_{p} \sum_{l=1}^{r} \mu_{l}a_{lp} = \sum_{p=1}^{t} \lambda_{p}a_{ip}\)。这样得到的\CJKglue
+\OriginalAnchor{078}%
+列间线性关系表明 \(s \leqslant t\)。由 \(t \leqslant r\) 可得 \(s \leqslant r\)。再考察所谓的转置矩阵
+\begin{equation*}
+{}^t\!A = \left(\begin{array}{c c c c} a _ {1 1} & a _ {2 1} & \dots & a _ {m 1} \\ a _ {1 2} & a _ {2 2} & \dots & a _ {m 2} \\ a _ {1 n} & a _ {2 n} & \dots & a _ {m n} \end{array}\right)
+\end{equation*}
+\BookExerciseContinue{}它的大小为 \(n \times m\)。由于 \(r_{\Gamma}(^{t}A) = r_{\mathrm{B}}(A)\)、\(r_{\mathrm{B}}(^{t}A) = r_{\Gamma}(A)\)，由上面的论证可得 \(r \leqslant s\)。因此 \(r = s\)。
+
+\BookExerciseStart{2}{}{book:statement:2:2:exercise:2}与行变换类似，交换矩阵 \(A\) 的第 \(s\) 列和第 \(t\) 列，称为第 (I) 类初等变换。把第 \(t\) 列乘以标量 \(\lambda\) 再加到第 \(s\) 列上，称为第 (II) 类初等变换。
+
+\BookExerciseContinue{}写出矩阵 \(A\) 的列阶梯形。对矩阵 \(\overline{A}\)，见式 \eqref{book:equation:2:2:5:1}，作初等列变换，将它化为
+\begin{equation*}
+\widetilde {A} = \operatorname{diag} \left(\widetilde {a} _ {1 1}, \widetilde {a} _ {2 2}, \dots , \widetilde {a} _ {r r}, 0, \dots , 0\right),
+\end{equation*}
+\BookExerciseContinue{}其中 \(\widetilde{a}_{11} = \bar{a}_{11},\widetilde{a}_{22} = \bar{a}_{2k},\widetilde{a}_{33} = \bar{a}_{3l},\ldots ,\widetilde{a}_{rr} = \bar{a}_{rs};\prod_{i = 1}^{r}\widetilde{a}_{ii}\neq 0.\)
+
+\BookExerciseStart{3}{}{book:statement:2:2:exercise:3}证明若 \(a_{0} \neq 0\)，则方阵
+\begin{equation*}
+A = \left(\begin{array}{c c c c c c} 0 & 0 & \dots & 0 & 0 & a _ {0} \\ 1 & 0 & \dots & 0 & 0 & a _ {1} \\ 0 & 1 & \dots & 0 & 0 & a _ {2} \\ \vdots & \vdots & \ddots & \vdots & \vdots & \vdots \\ 0 & 0 & \dots & 1 & 0 & a _ {n - 2} \\ 0 & 0 & \dots & 0 & 1 & a _ {n - 1} \end{array}\right)
+\end{equation*}
+\BookExerciseContinue{}的秩等于 \(n\)。
+
+\BookExerciseStart{4}{}{book:statement:2:2:exercise:4}将以下两个矩阵的秩相等的条件
+\begin{equation*}
+A = \left(\begin{array}{c c c c} \alpha_ {1} & \alpha_ {2} & \ldots & \alpha_ {n} \\ \beta_ {1} & \beta_ {2} & \ldots & \beta_ {n} \end{array}\right), \qquad B = \left(\begin{array}{c c c c} \alpha_ {1} & \alpha_ {2} & \ldots & \alpha_ {n} \\ \beta_ {1} & \beta_ {2} & \ldots & \beta_ {n} \\ \gamma_ {1} & \gamma_ {2} & \ldots & \gamma_ {n} \end{array}\right)
+\end{equation*}
+\BookExerciseContinue{}表述为关于平面上 \(n\) 条直线的几何性质。
+
+\setcounter{section}{2}
+\section[\BookHeading{线性映射与矩阵运算}{线性映射与矩阵运算}]{线性映射与矩阵运算}
+\BookSectionLabel{book:section:2:3}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:3:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}矩阵与映射}{矩阵与映射}}
+\textbf{\thesubsection\quad 矩阵与映射}\quad 设 \(\mathbb{R}^{n}\) 和 \(\mathbb{R}^{m}\) 分别是长度为 \(n\) 和 \(m\) 的列向量所成的向量空间。再设 \(A = (a_{ij})\) 是一个 \(m \times n\) 的矩阵。定义映射 \(\varphi_{A}: \mathbb{R}^{n} \to \mathbb{R}^{m}\)，对任意 \(X = [x_{1}, x_{2}, \ldots, x_{n}] \in \mathbb{R}^{n}\) 令
+\begin{equation}\label{book:equation:2:3:1:1}
+\varphi_ {A} (X) = x _ {1} A ^ {(1)} + x _ {2} A ^ {(2)} + \dots + x _ {n} A ^ {(n)},
+\end{equation}
+其中 \(A^{(1)},\ldots,\allowbreak A^{(n)}\) 是矩阵 \(A\) 的各列，可与第 \ref{book:section:2:2} 节的式 \eqref{book:equation:2:2:1:1} 对照。各列的长度均为 \(m\)，所以式 \eqref{book:equation:2:3:1:1} 的右端是列向量 \(Y=[y_{1},y_{2},\ldots,\allowbreak y_{m}]\in\mathbb{R}^{m}\)。把式 \eqref{book:equation:2:3:1:1} 按分量写开，得到
+\begin{equation*}\label{book:equation:2:3:1-prime:1}
+y _ {i} = \sum_ {j = 1} ^ {n} a _ {i j} x _ {j}, \qquad i = 1, 2, \dots , m.\tag{\ensuremath{1^{\prime}}}
+\end{equation*}
+\OriginalParagraphAnchor{079}%
+若 \(X = X^{\prime} + X^{\prime \prime} = [x_{1}^{\prime} + x_{1}^{\prime \prime}, x_{2}^{\prime} + x_{2}^{\prime \prime}, \ldots, x_{n}^{\prime} + x_{n}^{\prime \prime}],\) 则有
+\begin{equation*}
+\begin{aligned}
+\varphi_A(X^{\prime}+X^{\prime\prime})
+&=\sum_{i=1}^{n}(x_i^{\prime}+x_i^{\prime\prime})A^{(i)}\\
+&=\sum_{i=1}^{n}x_i^{\prime}A^{(i)}+\sum_{i=1}^{n}x_i^{\prime\prime}A^{(i)}\\
+&=\varphi_A(X^{\prime})+\varphi_A(X^{\prime\prime}).
+\end{aligned}
+\end{equation*}
+同理，
+\begin{equation*}
+\varphi_ {A} (\lambda X) = \sum_ {i = 1} ^ {n} \lambda x _ {i} A ^ {(i)} = \lambda \sum_ {i = 1} ^ {n} x _ {i} A ^ {(i)} = \lambda \varphi_ {A} (X), \qquad \lambda \in \mathbb {R}.
+\end{equation*}
+反过来，设 \(\varphi\)：\(\mathbb{R}^{n} \to \mathbb{R}^{m}\) 是第 \ref{book:chapter:1} 章第 \ref{book:section:1:5} 节所说的集合之间的映射，并满足以下两个性质。
+
+\BookHangingLabel{0}{i)}\(\varphi(X' + X'') = \varphi(X') + \varphi(X'')\) 对任意 \(X', X'' \in \mathbb{R}^n\) 成立。
+
+\BookHangingLabel{0}{ii)}\(\varphi(\lambda X)=\lambda\varphi(X)\) 对任意 \(X\in\mathbb{R}^{n},\lambda\in\mathbb{R}\) 成立。
+
+由第 \ref{book:section:2:1} 节第 \ref{book:subsection:2:1:3} 小节可知，\(\mathbb{R}^{n} = \langle E^{(1)},\ldots,\allowbreak E^{(n)}\rangle\) 是标准基列向量的线性生成空间，故
+\begin{equation*}
+X = [ x _ {1}, x _ {2}, \dots , x _ {n} ] = \sum_ {j = 1} ^ {n} x _ {j} E ^ {(j)}.
+\end{equation*}
+由性质 i) 和 ii) 可得
+\begin{equation}\label{book:equation:2:3:2:1}
+\varphi (X) = \varphi \Bigl (\sum_ {j = 1} ^ {n} x _ {j} E ^ {(j)} \Bigr) = \sum_ {j = 1} ^ {n} x _ {j} \varphi (E ^ {(j)}).
+\end{equation}
+式 \eqref{book:equation:2:3:2:1} 表明，映射 \(\varphi\) 由它在各个基列向量上的取值完全确定。令
+\begin{equation}\label{book:equation:2:3:3:1}
+\varphi \big (E ^ {(j)} \big) = [ a _ {1 j}, a _ {2 j}, \dots , a _ {m j} ] = A ^ {(j)} \in \mathbb {R} ^ {m},
+\end{equation}
+由此可见，给定 \(\varphi\) 等价于给定矩形矩阵 \(A = (a_{ij})\)，大小为 \(m \times n\)，各列为 \(A^{(1)}, \ldots, A^{(n)}\)。又因为式 \eqref{book:equation:2:3:1:1} 与式 \eqref{book:equation:2:3:2:1} 一致，所以可以记为 \(\varphi = \varphi_{A}\)。
+
+\BookStatementStart\BookStatementLabel{book:statement:2:3:definition:unnumbered:p79}{定义}\textbf{\BookStatementHead{definition}{定义}。}满足性质 i) 和 ii) 的映射 \(\varphi = \varphi_{A} \colon \mathbb{R}^{n} \to \mathbb{R}^{m}\) 称为从 \(\mathbb{R}^{n}\) 到 \(\mathbb{R}^{m}\) 的线性映射。这种映射也常称为线性变换，尤其是当 \(n = m\) 时。矩阵 \(A\) 称为 \(\varphi_{A}\) 的\Term{线性映射的矩阵}{matrix of a linear map}。
+
+设 \(\varphi_{A},\varphi_{A^{\prime}}\) 是两个线性映射 \(\mathbb{R}^{n}\to\mathbb{R}^{m}\)，矩阵分别为 \(A=(a_{ij})\) 和 \(A^{\prime}=(a_{ij}^{\prime})\)。\(\varphi_{A}=\varphi_{A^{\prime}}\) 当且仅当 \(\varphi_{A}(X)=\varphi_{A^{\prime}}(X)\) 对每个 \(X\in\mathbb{R}^{n}\) 成立。特别地，\(A^{\prime(j)}=\varphi_{A^{\prime}}(E^{(j)})=\varphi_{A}(E^{(j)})=A^{(j)},1\leqslant j\leqslant n\)，所以 \(a_{ij}^{\prime}=a_{ij}\)，从而 \(A^{\prime}=A\)。
+
+\OriginalParagraphAnchor{080}%
+我们将以上结果归纳如下。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}从 \(\mathbb{R}^{n}\) 到 \(\mathbb{R}^{m}\) 的线性映射与 \(m \times n\) 矩阵一一对应。
+
+要定义线性映射 \(S \to T\)，须先在集合 \(S\) 和 \(T\) 上有相应的向量空间运算。性质 i) 和 ii) 正是针对 \(S\) 和 \(T\) 分别为 \(\mathbb{R}^n\) 和 \(\mathbb{R}^m\) 的子空间的情形。
+
+考虑 \(m = 1\) 的特殊情形。这时，线性映射 \(\varphi\colon \mathbb{R}^{n} \to \mathbb{R}\) 通常称为 \(n\) 个变量的线性函数，由 \(n\) 个标量 \(a_{1}, a_{2}, \ldots, a_{n}\) 确定。
+\begin{equation}\label{book:equation:2:3:4:1}
+\varphi (X) = \varphi (x _ {1}, x _ {2}, \dots , x _ {n}) = a _ {1} x _ {1} + a _ {2} x _ {2} + \dots + a _ {n} x _ {n}.
+\end{equation}
+\BookStatementStart\BookStatementLabel{book:statement:2:3:remark:unnumbered:p80}{注}\textbf{\BookStatementHead{neutral}{注}。}在中学数学中，一元函数 \(x \mapsto ax + b\) 也称为线性函数。这里仅把满足性质 i) 和 ii) 的函数称为线性函数。
+
+式 \eqref{book:equation:2:3:4:1} 中的线性函数可以相加，也可以乘以标量。固定 \(n\) 和 \(m\) 后，任意线性映射 \(\mathbb{R}^{n} \to \mathbb{R}^{m}\) 也都有这两种运算。事实上，设 \(\varphi_{A}, \varphi_{B}: \mathbb{R}^{n} \to \mathbb{R}^{m}\) 是两个这样的映射。映射
+\begin{equation*}
+\varphi = \alpha \varphi_ {A} + \beta \varphi_ {B} \colon \mathbb {R} ^ {n} \to \mathbb {R} ^ {m}, \quad \alpha , \beta \in \mathbb {R},
+\end{equation*}
+在各个向量上的取值定义如下。
+\begin{equation*}
+\varphi (X) = \alpha \varphi_ {A} (X) + \beta \varphi_ {B} (X).
+\end{equation*}
+右端就是列向量的线性组合。
+
+因为
+\begin{equation*}
+\begin{aligned}
+\varphi(X^{\prime}+X^{\prime\prime})
+&=\alpha\varphi_A(X^{\prime}+X^{\prime\prime})
+  +\beta\varphi_B(X^{\prime}+X^{\prime\prime})\\
+&=\alpha\{\varphi_A(X^{\prime})+\varphi_A(X^{\prime\prime})\}
+  +\beta\{\varphi_B(X^{\prime})+\varphi_B(X^{\prime\prime})\}\\
+&=\{\alpha\varphi_A(X^{\prime})+\beta\varphi_B(X^{\prime})\}
+  +\{\alpha\varphi_A(X^{\prime\prime})+\beta\varphi_B(X^{\prime\prime})\}\\
+&=\varphi(X^{\prime})+\varphi(X^{\prime\prime}),
+\end{aligned}
+\end{equation*}
+\begin{equation*}
+\begin{aligned}
+\varphi(\lambda X)
+&=\alpha\varphi_A(\lambda X)+\beta\varphi_B(\lambda X)\\
+&=\alpha\lambda\varphi_A(X)+\beta\lambda\varphi_B(X)\\
+&=\lambda\{\alpha\varphi_A(X)+\beta\varphi_B(X)\}=\lambda\varphi(X)
+\end{aligned}
+\end{equation*}
+所以 \(\varphi\) 是线性映射。这里用到了第 \ref{book:section:2:1} 节的公理 VS\textsubscript{1}–VS\textsubscript{8}。由定理 \ref{book:statement:2:3:theorem:1} 可知，存在唯一的矩阵 \(C\)，使得 \(\varphi = \varphi_C\)。为求 \(C\)，按式 \eqref{book:equation:2:3:3:1} 写出它的第 \(j\) 列。
+\begin{equation*}
+\begin{array}{c} [ c _ {1 j}, c _ {2 j}, \dots , c _ {m j} ] = C ^ {(j)} = \varphi_ {C} (E ^ {(j)}) = \\ \qquad = \alpha \varphi_ {A} (E ^ {(j)}) + \beta \varphi_ {B} (E ^ {(j)}) = \alpha A ^ {(j)} + \beta B ^ {(j)} = \\ \qquad \qquad = [ \alpha a _ {1 j} + \beta b _ {1 j}, \alpha a _ {2 j} + \beta b _ {2 j}, \dots , \alpha a _ {m j} + \beta b _ {m j} ]. \end{array}
+\end{equation*}
+\OriginalParagraphAnchor{081}%
+矩阵 \(C = (c_{ij})\) 的元素为 \(c_{ij} = \alpha a_{ij} + \beta b_{ij}\)，这个矩阵称为矩阵 \(A\) 与 \(B\) 以 \(\alpha\) 和 \(\beta\) 为系数的线性组合。
+\begin{equation}\label{book:equation:2:3:5:1}
+\begin{array}{c} \alpha \left(\begin{array}{c c c} a _ {1 1} & \ldots & a _ {1 n} \\ a _ {m 1} & \ldots & a _ {m n} \end{array}\right) + \beta \left(\begin{array}{c c c} b _ {1 1} & \ldots & b _ {1 n} \\ b _ {m 1} & \ldots & b _ {m n} \end{array}\right) = \\ = \left(\begin{array}{c c c} \alpha a _ {1 1} + \beta b _ {1 1} & \ldots & \alpha a _ {1 n} + \beta b _ {1 n} \\ \alpha a _ {m 1} + \beta b _ {m 1} & \ldots & \alpha a _ {m n} + \beta b _ {m n} \end{array}\right). \end{array}
+\end{equation}
+因此
+\begin{equation}\label{book:equation:2:3:6:1}
+\alpha \varphi_ {A} + \beta \varphi_ {B} = \varphi_ {\alpha A + \beta B}.
+\end{equation}
+以后常用到线性函数的线性组合仍是线性函数这一事实。
+
+最后，把第 \ref{book:section:2:1} 节向量空间公理 VS\textsubscript{1}–VS\textsubscript{8} 中的行向量 \(X\)、\(Y\)、\(Z\) 换成 \(m \times n\) 矩阵，并采用式 \eqref{book:equation:2:3:5:1} 定义的运算，就得到公理 MS\textsubscript{1}–MS\textsubscript{8}。因此，全体 \(m \times n\) 矩阵构成向量空间。也可以把这个空间看成行向量空间 \(\mathbb{R}^{mn}\) 的一种紧凑写法：把长度为 \(mn\) 的行向量分成长度均为 \(n\) 的若干段，再把各段逐行排开。
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:3:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}矩阵乘法}{矩阵乘法}}
+\textbf{\thesubsection\quad 矩阵乘法}\quad 式 \eqref{book:equation:2:3:5:1} 和式 \eqref{book:equation:2:3:6:1} 表明，在 \(m \times n\) 矩阵与映射 \(\mathbb{R}^{n} \to \mathbb{R}^{m}\) 的对应下，映射的加法和数乘分别对应矩阵的加法和数乘。任意集合之间的映射还有一种重要运算，叫作映射的复合，也称映射的乘积，见第 \ref{book:chapter:1} 章第 \ref{book:section:1:5} 节第 \ref{book:subsection:1:5:2} 小节。可以预料，两个线性映射的复合也对应某种矩阵运算。
+
+设 \(\varphi_{B}\colon\mathbb{R}^{n}\to\mathbb{R}^{s},\varphi_{A}\colon\mathbb{R}^{s}\to\mathbb{R}^{m}\) 是两个线性映射，\(\varphi_{C}=\varphi_{A}\circ\varphi_{B}\) 是它们的复合。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookDiagram{diagram-081}
+\end{minipage}\end{figure}
+
+先验证 \(\varphi = \varphi_{A} \circ \varphi_{B}\) 是线性映射。这可以直接由定义中的两个性质看出。
+\begin{equation*}
+\begin{aligned}
+\mathrm{i)}\quad \varphi(X^{\prime}+X^{\prime\prime})
+&=\varphi_A(\varphi_B(X^{\prime}+X^{\prime\prime}))\\
+&=\varphi_A(\varphi_B(X^{\prime})+\varphi_B(X^{\prime\prime}))\\
+&=\varphi_A(\varphi_B(X^{\prime}))+\varphi_A(\varphi_B(X^{\prime\prime}))\\
+&=\varphi(X^{\prime})+\varphi(X^{\prime\prime});
+\end{aligned}
+\end{equation*}
+\begin{equation*}
+\OriginalDisplayAnchor{082}
+\begin{aligned}
+\mathrm{ii)}\quad \varphi(\lambda X)
+&=\varphi_A(\varphi_B(\lambda X))=\varphi_A(\lambda\varphi_B(X))\\
+&=\lambda\varphi_A(\varphi_B(X))=\lambda\varphi(X);
+\end{aligned}
+\end{equation*}
+因此，由定理 \ref{book:statement:2:3:theorem:1} 可知，\(\varphi\) 有唯一确定的矩阵 \(C\)。
+
+考察这些映射依次作用于列向量的过程。
+\begin{equation*}
+[ x _ {1}, \ldots , x _ {n} ] \stackrel {{\varphi_ {B}}} {{\longmapsto}} [ y _ {1}, \ldots , y _ {s} ] \stackrel {{\varphi_ {A}}} {{\longmapsto}} [ z _ {1}, \ldots , z _ {m} ]
+\end{equation*}
+按式 \eqref{book:equation:2:3:1-prime:1} 展开，得到
+\begin{equation*}
+\begin{aligned}
+z_i
+&=\sum_{k=1}^{s} a_{ik}y_k
+=\sum_{k=1}^{s}a_{ik}\sum_{j=1}^{n}b_{kj}x_j\\
+&=\sum_{j=1}^{n}\left(\sum_{k=1}^{s}a_{ik}b_{kj}\right)x_j.
+\end{aligned}
+\end{equation*}
+另一方面，
+\begin{equation*}
+z _ {i} = \sum_ {j = 1} ^ {n} c _ {i j} x _ {j}, \quad i = 1, 2, \dots , m.
+\end{equation*}
+比较这两个表达式，并注意每个 \(x_{j}\)（\(j = 1, 2, \ldots, n\)）都可以独立地取任意实数，便得到
+\begin{equation}\label{book:equation:2:3:7:1}
+c _ {i j} = \sum_ {k = 1} ^ {s} a _ {i k} b _ {k j}, \quad 1 \leqslant i \leqslant m, 1 \leqslant j \leqslant n.
+\end{equation}
+把矩阵 \(C = (c_{ij})\) 称为矩阵 \(A\) 与矩阵 \(B\) 的乘积，记作
+\begin{equation*}
+C = A B.
+\end{equation*}
+因此，矩形矩阵 \((a_{ik})\)（大小为 \(m \times s\)）与矩形矩阵 \((b_{kj})\)（大小为 \(s \times n\)）的乘积，是矩形矩阵 \((c_{ij})\)（大小为 \(m \times n\)），其元素 \(c_{ij}\) 由式 \eqref{book:equation:2:3:7:1} 给出。\footnote{译者注。原版在矩阵乘法的定义中印作 \((b_{ki})\)。按式 \eqref{book:equation:2:3:7:1}，矩阵 \(B\) 的列指标是 \(j\)。}
+
+由此证明了下面的定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}矩阵分别为 \(A\)、\(B\) 的两个线性映射的复合 \(\varphi_{A}\varphi_{B}\) 仍是线性映射，其矩阵为 \(C = AB\)。换句话说，
+\begin{equation}\label{book:equation:2:3:8:1}
+\varphi_ {A} \varphi_ {B} = \varphi_ {A B}.
+\end{equation}
+式 \eqref{book:equation:2:3:8:1} 与式 \eqref{book:equation:2:3:6:1} 相互补充。
+
+计算矩阵乘积 \(AB\) 时，可以直接使用式 \eqref{book:equation:2:3:7:1}。只有当 \(A\) 的列数等于 \(B\) 的行数时，乘积 \(AB\) 才有定义。此时各元素可按式 \eqref{book:equation:2:3:7:1} 算出。将 \(A\) 的第 \(i\) 行 \(A_{(i)}\) 与 \(B\) 的第 \(j\) 列 \(B^{(j)}\) 相乘。
+\begin{equation}\label{book:equation:2:3:9:1}
+c _ {i j} = (a _ {i 1}, \dots , a _ {i s}) [ b _ {1 j}, \dots , b _ {s j} ] = A _ {(i)} B ^ {(j)}.
+\end{equation}
+\OriginalParagraphAnchor{083}%
+\(AB\) 的行数等于 \(A\) 的行数，列数等于 \(B\) 的列数。特别地，两个同阶方阵的乘积总有定义，不过一般仍有 \(AB \neq BA\)。下面给出一例。\footnote{译者注。原版在不等号右侧的矩阵中，把 1 写在了 \((1,2)\) 处。将两矩阵反序相乘，1 应在 \((2,1)\) 处。}
+\begin{equation*}
+\begin{aligned}
+\begin{pmatrix}1&0\\0&0\end{pmatrix}
+\begin{pmatrix}0&0\\1&0\end{pmatrix}
+&=\begin{pmatrix}0&0\\0&0\end{pmatrix}\\
+&\neq\begin{pmatrix}0&0\\1&0\end{pmatrix}
+=\begin{pmatrix}0&0\\1&0\end{pmatrix}
+\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+\end{aligned}
+\end{equation*}
+定义矩阵运算还有许多别的办法，例如可以让行与行相乘。上述规则之所以格外重要，在于它来自映射的复合，而映射是数学中最基本的概念之一。
+
+\BookStatementStart\BookStatementLabel{book:statement:2:3:corollary:unnumbered:p83}{推论}\textbf{\BookStatementHead{result}{推论}。}矩阵乘法满足结合律。
+\begin{equation*}
+A (B C) = (A B) C.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由定理 \ref{book:statement:2:3:theorem:2} 和式 \eqref{book:equation:2:3:8:1}，矩阵乘法对应于线性映射的复合。由第 \ref{book:chapter:1} 章第 \ref{book:section:1:5} 节定理 \ref{book:statement:1:5:theorem:1}，映射的复合满足结合律。也可以用式 \eqref{book:equation:2:3:7:1} 直接计算，得到同一结果。\BookProofEnd{}
+
+矩阵乘法还满足分配律。
+\begin{equation}\label{book:equation:2:3:10:1}
+(A + B) C = A C + B C, \quad D (A + B) = D A + D B,
+\end{equation}
+其中 \(A\)、\(B\)、\(C\)、\(D\) 是大小分别为 \(m \times s\)、\(m \times s\)、\(s \times n\)、\(n \times m\) 的任意矩阵。
+
+记 \(A = (a_{ij})\)、\(B = (b_{ij})\) 和 \(C = (c_{ij})\)。由实数的分配律，对任意 \(i\) 和 \(j\) 都有
+\begin{equation*}
+\sum_{k=1}^{s} (a_{ik} + b_{ik})c_{kj} = \sum_{k=1}^{s} a_{ik} c_{kj} + \sum_{k=1}^{s} b_{ik} c_{kj},
+\end{equation*}
+左端给出元素 \(g_{ij}\)，取自矩阵 \((A+B)C\)。右端给出元素 \(h_{ij}\) 和 \(h_{ij}'\)，分别取自矩阵 \(AC\) 和 \(BC\)。式 \eqref{book:equation:2:3:10:1} 中的第二条分配律可用同样的方法验证。\BookMarginHint{15}\footnote{译者注。原版在这里及原版第 84 页的乘积转置公式证明中，将求和上限写成了 \(n\)。按式 \eqref{book:equation:2:3:7:1}，这个上限应是第一个因子的列数，也就是第二个因子的行数 \(s\)。}
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:3:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}矩阵的转置}{矩阵的转置}}
+\textbf{\thesubsection\quad 矩阵的转置}\quad 以下两个矩阵
+\begin{equation*}
+A = \left(\begin{array}{c c c c} a _ {1 1} & a _ {1 2} & \dots & a _ {1 n} \\ a _ {2 1} & a _ {2 2} & \dots & a _ {2 n} \\ a _ {m 1} & a _ {m 2} & \dots & a _ {m n} \end{array}\right), \qquad {} ^ {t} A = \left(\begin{array}{c c c c} a _ {1 1} & a _ {2 1} & \dots & a _ {m 1} \\ a _ {1 2} & a _ {2 2} & \dots & a _ {m 2} \\ a _ {1 n} & a _ {2 n} & \dots & a _ {m n} \end{array}\right)
+\end{equation*}
+的大小分别为 \(m \times n\) 和 \(n \times m\)。把其中任一个矩阵的行变为列、列变为\CJKglue
+\OriginalAnchor{084}%
+行，就得到另一个矩阵。这个矩阵称为原矩阵的\Term{转置矩阵}{transpose matrix}，这种操作称为转置。第 \ref{book:section:2:2} 节习题 \ref{book:statement:2:2:exercise:1} 中已经出现过转置矩阵。由定义直接可得
+\begin{equation*}
+^ t ({} ^ {t} A) = A, \qquad {} ^ {t} (A + B) = ^ {t} A + ^ {t} B, \qquad {} ^ {t} (\lambda A) = \lambda {} ^ {t} A.
+\end{equation*}
+矩阵乘积的转置还满足另一条公式。若
+\begin{equation*}
+A = \left(\begin{array}{c c c c} a _ {1 1} & a _ {1 2} & \dots & a _ {1 s} \\ a _ {2 1} & a _ {2 2} & \dots & a _ {2 s} \\ a _ {m 1} & a _ {m 2} & \dots & a _ {m s} \end{array}\right), \qquad B = \left(\begin{array}{c c c c} b _ {1 1} & b _ {1 2} & \dots & b _ {1 n} \\ b _ {2 1} & b _ {2 2} & \dots & b _ {2 n} \\ b _ {s 1} & b _ {s 2} & \dots & b _ {s n} \end{array}\right)
+\end{equation*}
+并且
+\begin{equation*}
+{ } ^ { t } A = ( a _ { k i } ^ { \prime } ) , \qquad { } ^ { t } B = ( b _ { j k } ^ { \prime } ) ,
+\end{equation*}
+则
+\begin{equation*}
+a _ {k i} ^ {\prime} = a _ {i k}, \quad b _ {j k} ^ {\prime} = b _ {k j}.
+\end{equation*}
+为求矩阵
+\begin{equation*}
+C = A B = \left(\begin{array}{c c c c} c _ {1 1} & c _ {1 2} & \dots & c _ {1 n} \\ c _ {2 1} & c _ {2 2} & \dots & c _ {2 n} \\ c _ {m 1} & c _ {m 2} & \dots & c _ {m n} \end{array}\right),
+\end{equation*}
+\begin{equation*}
+D = ^ {t} B \cdot {} ^ {t} A = \left(\begin{array}{c c c c} d _ {1 1} & d _ {1 2} & \dots & d _ {1 m} \\ d _ {2 1} & d _ {2 2} & \dots & d _ {2 m} \\ d _ {n 1} & d _ {n 2} & \dots & d _ {n m} \end{array}\right)
+\end{equation*}
+的元素，使用式 \eqref{book:equation:2:3:7:1} 得到
+\begin{equation*}
+c _ {i j} = \sum_ {k = 1} ^{s} a _ {i k} b _ {k j}, d _ {j i} = \sum_ {k = 1} ^{s} b _ {j k} ^ {\prime} a _ {k i} ^ {\prime} = \sum_ {k = 1} ^{s} a _ {i k} b _ {k j},
+\end{equation*}
+\(d_{ji} = c_{ij}\) 对所有 \(1 \leqslant i \leqslant m\) 和 \(1 \leqslant j \leqslant n\) 成立。因此 \(^{t}C = D\)，写回原来的记号就是
+\begin{equation*}
+{ } ^ { t } ( A B ) = { } ^ { t } B \cdot { } ^ { t } A .
+\end{equation*}
+更一般地，只要矩阵 \(A_{1}, A_{2}, \ldots, A_{r}\) 的乘积有定义，就有
+\begin{equation*}
+{ } ^ { t } ( A _ { 1 } A _ { 2 } \dots A _ { r } ) = { } ^ { t } A _ { r } \dots { } ^ { t } A _ { 2 } { } ^ { t } A _ { 1 } .
+\end{equation*}
+由第 \ref{book:section:2:2} 节定理 \ref{book:statement:2:2:theorem:1}，\(^{t}A\) 与 \(A\) 的秩相等。
+
+\setcounter{subsection}{3}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:3:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}矩阵乘积的秩}{矩阵乘积的秩}}
+\textbf{\thesubsection\quad 矩阵乘积的秩}\quad 设 \(A\)、\(B\) 是大小分别为 \(m \times s\) 和 \(s \times n\) 的任意矩阵。矩阵 \(AB\) 的秩有怎样的性质？
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}下列不等式成立。
+\begin{equation*}
+\operatorname{rank} A B \leqslant \min \left\{\operatorname{rank} A, \operatorname{rank} B \right\}.
+\end{equation*}
+\BookStatementStart\OriginalAnchor{085}\textbf{\BookStatementHead{proof}{证明}。}式 \eqref{book:equation:2:3:7:1} 给出了行 \(C_{(i)}\) 和列 \(C^{(j)}\) 在乘积 \(C = AB\) 中的计算式。
+\begin{equation}\label{book:equation:2:3:11:1}
+C _ {(i)} = A _ {(i)} B, \qquad C ^ {(j)} = A B ^ {(j)}.
+\end{equation}
+先把矩阵 \(A\) 的秩看作其行空间的维数。
+\begin{equation*}
+r _ {1} = \operatorname{rank}   A = \dim \langle A _ {(1)}, A _ {(2)}, \dots , A _ {(m)} \rangle ,
+\end{equation*}
+不失一般性，可设 \(A_{(1)},\ldots,\allowbreak A_{(r_1)}\) 为一组基行。事实上，对 \(A\) 的行作置换，\(C\) 的行也随之作相同的置换。这种第 (I) 类初等变换既不改变 \(A\) 的秩，也不改变 \(C\) 的秩。于是
+\begin{equation*}
+A _ {(k)} = \sum_ {i = 1} ^ {r _ {1}} \lambda_ {k i} A _ {(i)}, \qquad r _ {1} <   k \leqslant m,
+\end{equation*}
+再由分配律 (10)，得
+\begin{equation*}
+\begin{aligned}
+C_{(k)} &=A_{(k)}B=\left(\sum_{i=1}^{r_1}\lambda_{ki} A_{(i)}\right)B\\
+&=\sum_{i=1}^{r_1}\lambda_{ki}(A_{(i)}B)
+=\sum_{i=1}^{r_1}\lambda_{ki}C_{(i)},
+\end{aligned}
+\end{equation*}
+从而
+\begin{equation*}
+\langle C _ {(1)}, \dots , C _ {(m)} \rangle = \langle C _ {(1)}, \dots , C _ {(r _ {1})} \rangle .
+\end{equation*}
+因此
+\begin{equation*}
+\operatorname{rank} C = \dim \left\langle C _ {(1)}, \dots , C _ {(m)} \right\rangle \leqslant r _ {1} = \operatorname{rank} A.
+\end{equation*}
+类似地，把矩阵 \(B\) 的秩看作其列空间的维数。
+\begin{equation*}
+r _ {2} = \operatorname{rank} B = \dim \langle B ^ {(1)}, B ^ {(2)}, \ldots , B ^ {(n)} \rangle
+\end{equation*}
+不失一般性，可取 \(B^{(1)}, \ldots, B^{(r_{2})}\) 为基列。于是
+\begin{equation*}
+B ^ {(k)} = \sum_ {j = 1} ^ {r _ {2}} \mu_ {k j} B ^ {(j)},
+\end{equation*}
+\begin{equation*}
+\begin{aligned}
+C^{(k)} &=AB^{(k)}
+=A\left(\sum_{j=1}^{r_2}\mu_{kj}B^{(j)}\right)\\
+&=\sum_{j=1}^{r_2}\mu_{kj}AB^{(j)}
+=\sum_{j=1}^{r_2}\mu_{kj}C^{(j)},
+\end{aligned}
+\end{equation*}
+\begin{equation*}
+r _ {2} <   k \leqslant n,
+\end{equation*}
+由此可得
+\begin{equation*}
+\operatorname{rank} C = \dim \left\langle C ^ {(1)}, \dots , C ^ {(n)} \right\rangle \leqslant r _ {2} = \operatorname{rank} B.\hspace{.3em}\square
+\end{equation*}
+这个不等式可以严格成立。例如，第 \ref{book:subsection:2:3:2} 小节给出的两个矩阵满足\(A \neq 0\) 且 \(B \neq 0\)，但 \(AB\) 等于零。定理 \ref{book:statement:2:3:theorem:3} 说明，矩阵的乘积不会使秩增大。
+
+\setcounter{subsection}{4}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:3:5}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}方阵}{方阵}}
+\OriginalParagraphAnchor{086}%
+\textbf{\thesubsection\quad 方阵}\quad 全体 \(n\) 阶实方阵 \((a_{ij})\)（各元素 \(a_{ij}\) 都是实数）的集合记作 \(M_{n}(\mathbb{R})\)，也可简记为 \(M_{n}\)。正如第 \ref{book:subsection:2:3:1} 小节末尾所指出的，\(M_{n}(\mathbb{R})\) 可以看作一个向量空间。由第 \ref{book:subsection:2:3:2} 小节可知，\(M_{n}(\mathbb{R})\) 中任意两个矩阵的积仍属于 \(M_{n}(\mathbb{R})\)，且矩阵乘法满足结合律和分配律。
+
+\BookStatementStart\BookStatementLabel{book:statement:2:3:definition:unnumbered:p86}{定义}\textbf{\BookStatementHead{definition}{定义}。}固定阶数 \(n\) 的方阵构成一个（结合）矩阵环。容易验证，数乘满足 \(\lambda AB = (\lambda A)B = A(\lambda B)\)，其中标量 \(\lambda \in \mathbb{R}\)。\BookMarginHint{16}因此 \(M_{n}(\mathbb{R})\) 也称为 \(\mathbb{R}\) 上的矩阵代数。
+
+第 \ref{book:chapter:4} 章将系统介绍这些术语。这里先来看单位矩阵 \(E = (\delta_{kj})\)，其中
+\begin{equation*}
+\delta_ {k j} = \left\{ \begin{array}{l l} 1, & \IfLabel\; k = j, \\ 0, & \IfLabel\; k \neq j, \end{array} \right.
+\end{equation*}
+是\Term{克罗内克 \BookOriginalScript{δ} 符号}{Kronecker delta}。显然 \(E\) 的秩为 \(n\)。在矩阵乘法法则 (7) 中把 \(b_{kj}\) 换成 \(\delta_{kj}\)，就得到
+\begin{equation*}
+E A = A = A E, \quad \quad A \in M _ {n} (\mathbb {R}).
+\end{equation*}
+更一般地，
+\begin{equation}\label{book:equation:2:3:12:1}
+\operatorname{diag} _ {n} (\lambda) A = \lambda A = A \operatorname{diag} _ {n} (\lambda),
+\end{equation}
+其中
+\begin{equation*}
+\operatorname{diag} _ {n} (\lambda) = \lambda E = \left(\begin{array}{c c c c} \lambda & 0 & \dots & 0 \\ 0 & \lambda & \dots & 0 \\ 0 & 0 & \dots & \lambda \end{array}\right)
+\end{equation*}
+是我们已经见过的数量矩阵（见第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节）。因此，把矩阵 \(A\) 乘以标量 \(\lambda\)，等同于把 \(A\) 乘以相应的数量矩阵。
+
+等式 \eqref{book:equation:2:3:12:1} 表明，\(\operatorname{diag}_{n}(\lambda)\) 与任意矩阵 \(A\) 对易。这一点容易验证，而它的逆命题在应用中十分重要。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}若 \(M_{n}\) 中的一个矩阵与 \(M_{n}\) 中的每个矩阵都对易，则它是数量矩阵。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(E_{ij}\) 是第 \(i\) 行第 \(j\) 列上的元素为 1、其余元素都为 0 的矩阵。若 \(Z = (z_{ij})\) 是定理中的矩阵，则它特别与每个 \(E_{ij}\) 对易。
+\begin{equation*}
+Z E _ {i j} = E _ {i j} Z, \quad i, j = 1, 2, \dots , n.
+\end{equation*}
+\OriginalParagraphAnchor{087}%
+算出等式两端的矩阵积，得到
+\begin{equation*}
+\underset{j}{\begin{pmatrix}
+0 & \dots & z_{1i} & \dots & 0\\
+0 & \dots & z_{2i} & \dots & 0\\[4pt]
+0 & \dots & z_{ni} & \dots & 0
+\end{pmatrix}},\qquad
+\begin{pmatrix}
+0 & 0 & \dots & 0\\[4pt]
+z_{j1} & z_{j2} & \dots & z_{jn}\\[4pt]
+0 & 0 & \dots & 0
+\end{pmatrix}\;{\scriptstyle i}
+\end{equation*}
+这两个矩阵分别只有第 \(j\) 列和第 \(i\) 行可能非零。比较相应元素，就有 \(z_{ki} = 0\)（\(k \neq i\)）和 \(z_{ii} = z_{jj}\)。让 \(i\) 和 \(j\) 取遍各个指标，即得所求。\BookProofEnd{}
+
+给定矩阵 \(A \in M_n(\mathbb{R})\)，我们可以问，是否存在矩阵 \(A' \in M_n(\mathbb{R})\)，使得 \(AA' = E = A'A\)。先注意到
+\begin{equation}\label{book:equation:2:3:13:1}
+A A ^ {\prime} = E = A ^ {\prime \prime} A \Longrightarrow A ^ {\prime \prime} = A ^ {\prime}.
+\end{equation}
+事实上，\(A'' = A''E = A''(AA') = (A''A)A' = EA' = A'\)。因此，如果 \(A'\) 存在，它必唯一，称为 \(A\) 的\Term{逆矩阵}{inverse matrix}，记作 \(A^{-1}\)。
+\begin{equation}\label{book:equation:2:3:14:1}
+A A ^ {- 1} = E = A ^ {- 1} A.
+\end{equation}
+当 (14) 成立时，也称 \(A\) 为\Term{可逆矩阵}{invertible matrix}。
+
+\BookStatementStart\BookStatementLabel{book:statement:2:3:definition:unnumbered:p87}{定义}\textbf{\BookStatementHead{definition}{定义}。}设 \(A \in M_{n}(\mathbb{R})\)。若 \(A\) 的行向量组线性无关（因而它的列向量组也线性无关），即 \(A\) 的秩为 \(n\)，则称 \(A\) 为\Term{非奇异矩阵}{nonsingular matrix}。若 \(A\) 的秩小于 \(n\)，则称 \(A\) 为\Term{奇异矩阵}{singular matrix}。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:5}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}矩阵 \(A \in M_{n}(\mathbb{R})\) 可逆，当且仅当它非奇异。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}1) 若 \(AB=E\)，则由定理 \ref{book:statement:2:3:theorem:3} 可得
+\begin{equation*}
+n = \operatorname{rank} E = \operatorname{rank} A B \leqslant \min \left\{\operatorname{rank} A, \operatorname{rank} B \right\} \leqslant n,
+\end{equation*}
+所以 \(A\) 的秩为 \(n\)。若 \(BA=E\)，按此顺序对乘积的秩作同样的估计即可。\footnote{译者注。原书的表述涵盖两种情形，但只写出了 \(AB=E\) 时的秩估计。若 \(BA=E\)，证明中只需用 \(BA\) 的秩替代 \(AB\) 的秩。}
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{1}
+\item 
+若 \(A\) 的秩为 \(n\)，则
+
+\end{enumerate}
+\begin{equation*}
+\langle E ^ {(1)}, \dots , E ^ {(n)} \rangle = \mathbb {R} ^ {n} = \langle A ^ {(1)}, \dots , A ^ {(n)} \rangle ,
+\end{equation*}
+因此
+\begin{equation}\label{book:equation:2:3:15:1}
+E ^ {(j)} = \sum_ {i = 1} ^ {n} a _ {i j} ^ {\prime} A ^ {(i)}, \qquad 1 \leqslant j \leqslant n,
+\end{equation}
+其中系数 \(a_{ij}^{\prime}\) 唯一确定，由这些系数组成矩阵 \(A^{\prime} = (a_{ij}^{\prime}) \in M_{n}(\mathbb{R})\)。根据本节第 \ref{book:subsection:2:3:1} 小节的式 \eqref{book:equation:2:3:1:1} 和式 \eqref{book:equation:2:3:2:1}，可将式 \eqref{book:equation:2:3:15:1} 改写为
+\begin{equation*}
+E ^ {(j)} = A A ^ {\prime (j)}, \qquad 1 \leqslant j \leqslant n,
+\end{equation*}
+\OriginalParagraphAnchor{088}%
+从而
+\begin{equation*}
+E = (E ^ {(1)}, \ldots , E ^ {(n)}) = (A A ^ {\prime (1)}, \ldots , A A ^ {\prime (n)}) = A A ^ {\prime}.
+\end{equation*}
+这里分别用各自的列向量写出矩阵 \(E\) 和 \(AA'\)。
+
+注意，若 \(A\) 非奇异，则其转置矩阵 \(^{t}A\) 也非奇异（见第 \ref{book:subsection:2:3:3} 小节）。根据上面的论证，存在矩阵 \(B\)，使得 \(^{t}A \cdot B = E\)。再令 \(A'' = ^{t}B\)，由第 \ref{book:subsection:2:3:3} 小节的转置公式得到
+\begin{equation*}
+E = ^ {t} E = ^ {t} (^ {t} A \cdot B) = ^ {t} B \cdot^ {t} (^ {t} A) = A ^ {\prime \prime} A.
+\end{equation*}
+于是
+\begin{equation*}
+A A ^ {\prime} = E = A ^ {\prime \prime} A.
+\end{equation*}
+由 \eqref{book:equation:2:3:13:1} 可知 \(A'' = A'\)，再由 \eqref{book:equation:2:3:14:1} 得 \(A' = A^{-1}\)，所以 \(A\) 可逆。\BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{corollary}{book:statement:2:3:corollary:1}\textbf{\BookStatementHead{result}{推论 \BookStatementValue}。}若 \(B\) 和 \(C\) 分别是 \(m\) 阶和 \(n\) 阶非奇异方阵，而 \(A\) 是任意 \(m \times n\) 矩阵，则
+\begin{equation*}
+\operatorname{rank} B A C = \operatorname{rank} A.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由定理 \ref{book:statement:2:3:theorem:3} 和定理 \ref{book:statement:2:3:theorem:5} 可得
+\begin{equation*}
+\begin{aligned}
+\operatorname{rank}(BAC)&\leqslant \operatorname{rank}(BA)=\operatorname{rank}\bigl(BA(CC^{-1})\bigr)\\
+&=\operatorname{rank}\bigl((BAC)C^{-1}\bigr)\leqslant\operatorname{rank}(BAC).
+\end{aligned}
+\end{equation*}
+故 \(BAC\) 的秩等于 \(BA\) 的秩。同理可得
+\begin{equation*}
+\operatorname{rank} B A = \operatorname{rank} A.\hspace{.3em}\square
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{corollary}{book:statement:2:3:corollary:2}\textbf{\BookStatementHead{result}{推论 \BookStatementValue}。}若 \(A, B \in M_n(\mathbb{R})\)，且 \(AB = E\) 或 \(BA = E\)，则 \(B = A^{-1}\)。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}定理 \ref{book:statement:2:3:theorem:5} 证明的第 1) 部分表明，由 \(AB = E\) 或 \(BA = E\) 可知 \(\operatorname{rank} A = n\)，故 \(A\) 非奇异，从而可逆。第一种情形左乘 \(A^{-1}\)，第二种情形右乘它，即得所求。 \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{corollary}{book:statement:2:3:corollary:3}\textbf{\BookStatementHead{result}{推论 \BookStatementValue}。}若 \(A, B, \ldots, C, D\) 都是非奇异的 \(n \times n\) 矩阵，则乘积 \(AB \ldots CD\) 也非奇异，且
+\begin{equation*}
+(A B \dots C D) ^ {- 1} = D ^ {- 1} C ^ {- 1} \dots B ^ {- 1} A ^ {- 1}.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}推论 \ref{book:statement:2:3:corollary:1} 表明 \(G = AB \ldots CD\) 非奇异，等式 \(G^{-1} = D^{-1}C^{-1} \ldots B^{-1}A^{-1}\) 可直接验证。
+\begin{equation*}
+\begin{array}{r l} G (D ^ {- 1} C ^ {- 1} \dots B ^ {- 1} A ^ {- 1}) & = A B \dots C (D D ^ {- 1}) C ^ {- 1} \dots B ^ {- 1} A ^ {- 1} = \\ & = A B \dots (C C ^ {- 1}) \dots B ^ {- 1} A ^ {- 1} = \dots = E.\hspace{.3em}\square \end{array}
+\end{equation*}
+\OriginalParagraphAnchor{089}%
+第 \ref{book:subsection:2:3:7} 小节将介绍一种常用而方便的求逆矩阵的方法，也可用来给出定理 \ref{book:statement:2:3:theorem:5} 的另一种证明。
+
+第 \ref{book:chapter:3} 章将给出 \(A^{-1}\) 的显式公式。给定数值矩阵 \(A\)，求 \(A^{-1}\) 通常需要大量运算，计算两个矩阵的乘积也是如此。实际中常遇到阶数 \(n = 100\) 甚至更高的矩阵。设 \(A\) 和 \(B\) 是两个这样的矩阵。计算 \(C = AB\) 时，要用公式 \eqref{book:equation:2:3:7:1} 或 \eqref{book:equation:2:3:9:1} 求出 \(n^{2}\) 个元素 \(c_{ij}\)。计算每个元素需要乘法和加法共 \(2n - 1\) 次，合计 \((2n - 1)n^{2}\) 次运算。\(n = 100\) 时约为两百万次。这对现代计算机来说相对容易，但若要求矩阵 \(A\) 的幂 \(A^{m}\)，且 \(m \geqslant 1000\)，就会遇到实际困难。按定义，\(A^{m} = AA^{m-1}\)。由结合律很容易推出 \(A^{m} = A^{k}A^{m-k}, 0 \leqslant k \leqslant m\)（见定理 \ref{book:statement:2:3:theorem:2} 的\hyperref[book:statement:2:3:corollary:unnumbered:p83]{推论}），第 \ref{book:chapter:4} 章将在更一般的情形下说明这一点。计算 \(A^{m}\) 时，可以针对矩阵 \(A\) 的特点采用一些技巧，也可以借助线性代数的其他方法。下面来看三个例子。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:3:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}若
+\begin{equation*}
+A = \operatorname{diag} (\alpha_ {1}, \dots , \alpha_ {n}) = \left(\begin{array}{c c c} \alpha_ {1} & \dots & 0 \\ 0 & \dots & \alpha_ {n} \end{array}\right),
+\end{equation*}
+则显然
+\begin{equation*}
+A ^ {m} = \operatorname{diag} (\alpha_ {1} ^ {m}, \ldots , \alpha_ {n} ^ {m}) = \left(\begin{array}{c c c} \alpha_ {1} ^ {m} & \ldots & 0 \\ 0 & \ldots & \alpha_ {n} ^ {m} \end{array}\right).
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:3:example:2}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}设
+\begin{equation*}
+A = \left(\begin{array}{c c} a & c \\ 0 & b \end{array}\right).
+\end{equation*}
+当 \(a\neq b\) 时，对 \(m\geqslant 1\) 作归纳可得\footnote{译者注。原书的分式要求 \(a\neq b\)；右端的多项式在 \(a=b\) 时仍有定义，从而得到此时的公式。}
+\begin{equation*}
+A ^ {m} = \left(\begin{array}{c c} a ^ {m} & c \frac {a ^ {m} - b ^ {m}}{a - b} \\ 0 & b ^ {m} \end{array}\right),
+\end{equation*}
+其中
+\begin{equation*}
+\frac {a ^ {m} - b ^ {m}}{a - b} = \sum_{k=0}^{m-1} a^{m-1-k} b^k.
+\end{equation*}
+特别地，当 \(a = b\) 时，有
+\begin{equation*}
+\left(\begin{array}{c c} a & c \\ 0 & b \end{array}\right) ^ {m} = \left(\begin{array}{c c} a ^ {m} & m a ^ {m - 1} c \\ 0 & a ^ {m} \end{array}\right).
+\end{equation*}
+\BookStatementStart\OriginalAnchor{090}\BookNumberedStatement{example}{book:statement:2:3:example:3}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}对正整数 \(m\) 作归纳，不难验证矩阵
+\begin{equation*}
+A = \left(\begin{array}{c c} 0 & 1 \\ 1 & 1 \end{array}\right)
+\end{equation*}
+的 \(m\) 次幂为
+\begin{equation}\label{book:equation:2:3:16:1}
+A ^ {m} = \left(\begin{array}{c c} f _ {m - 1} & f _ {m} \\ f _ {m} & f _ {m + 1} \end{array}\right),
+\end{equation}
+其中整数 \(f_{0}=0\)，\(f_{1}=1\)，\(f_{2}=1\)，\(f_{3}=2\)，……由下列递推关系确定。
+\begin{equation*}
+f _ {m + 1} = f _ {m} + f _ {m - 1}.
+\end{equation*}
+这就是斐波那契数（见第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节末尾的例 \ref{book:statement:1:3:example:2}）。\BookMarginHint{17}
+
+取矩阵
+\begin{equation*}
+B = \left(\begin{array}{c c} - \frac {\lambda_ {2}}{5} & \frac {1}{5} \\ - \sqrt {5} \lambda_ {1} & \sqrt {5} \end{array}\right)
+\end{equation*}
+它的行列式为 1（见第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节），其中
+\begin{equation*}
+\lambda_ {1} = \frac {1 + \sqrt {5}}{2}, \quad \lambda_ {2} = \frac {1 - \sqrt {5}}{2}.
+\end{equation*}
+稍作计算便得\BookMarginHint{18}
+\begin{equation*}
+B ^ {- 1} = \left(\begin{array}{c c} \sqrt {5} & - \frac {1}{5} \\ \sqrt {5} \lambda_ {1} & - \frac {\lambda_ {2}}{5} \end{array}\right), \qquad A = B ^ {- 1} \cdot \left(\begin{array}{c c} \lambda_ {1} & 0 \\ 0 & \lambda_ {2} \end{array}\right) \cdot B.
+\end{equation*}
+若 \(A\)、\(B\)、\(C\) 是三个任意的 \(n \times n\) 矩阵，其中 \(B\) 非奇异，且 \(A = B^{-1}CB\)，则
+\begin{equation*}
+A ^ {m} = B ^ {- 1} C B \cdot B ^ {- 1} C B \cdot B ^ {- 1} C B \cdot \ldots \cdot B ^ {- 1} C B = B ^ {- 1} C ^ {m} B
+\end{equation*}
+因为中间相邻的因子 \(BB^{-1}\) 都等于 \(E\)，可以消去。在这里，由例 \ref{book:statement:2:3:example:1} 和式 \eqref{book:equation:2:3:16:1} 可得
+\begin{equation*}
+\begin{aligned}
+\begin{pmatrix} f_{m-1}&f_m\\ f_m&f_{m+1} \end{pmatrix}
+&= A^m = B^{-1}\begin{pmatrix} \lambda_1&0\\0&\lambda_2 \end{pmatrix}^{m}B\\[3pt]
+&= B^{-1}\begin{pmatrix} \lambda_1^m&0\\0&\lambda_2^m \end{pmatrix}B\\[3pt]
+&= \begin{pmatrix} \sqrt{5}& -\tfrac15\\ \sqrt{5}\lambda_1&-\tfrac{\lambda_2}{5}\end{pmatrix}
+\begin{pmatrix} \lambda_1^m&0\\0&\lambda_2^m \end{pmatrix}B\\[3pt]
+&= \begin{pmatrix}
+\sqrt{5}\lambda_1^{m}& -\tfrac{\lambda_2^m}{5}\\
+\sqrt{5}\lambda_1^{m+1}&-\tfrac{\lambda_2^{m+1}}5
+\end{pmatrix}
+\begin{pmatrix} -\tfrac{\lambda_2}{5}&\tfrac15\\ -\sqrt{5}\lambda_1&\sqrt{5} \end{pmatrix}\\[3pt]
+&= \begin{pmatrix}
+*&\tfrac1{\sqrt{5}}(\lambda_1^m-\lambda_2^m)\\
+*&*
+\end{pmatrix}
+\end{aligned}
+\end{equation*}
+星号表示这里用不到的元素。
+
+\OriginalParagraphAnchor{091}%
+比较等式两端矩阵的对应元素，可得第 \(m\) 个斐波那契数
+\begin{equation*}
+f _ {m} = \frac {\lambda_ {1} ^ {m} - \lambda_ {2} ^ {m}}{\sqrt {5}} = \frac {1}{\sqrt {5}} \left\{\left(\frac {1 + \sqrt {5}}{2}\right) ^ {m} - \left(\frac {1 - \sqrt {5}}{2}\right) ^ {m} \right\}.
+\end{equation*}
+当 \(m\) 趋于无穷时，\(f_{m} \sim \frac{1}{\sqrt{5}}\lambda_{1}^{m}\)，即斐波那契数的增长近似于等比数列，因为 \(\lim_{m \to \infty} \left( \frac{1 - \sqrt{5}}{2} \right)^{m} = 0\)。
+
+\setcounter{subsection}{5}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:3:6}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}矩阵的等价类}{矩阵的等价类}}
+\textbf{\thesubsection\quad 矩阵的等价类}\quad 沿用定理 \ref{book:statement:2:3:theorem:4} 证明中的记号，用 \(E_{st}\) 表示大小为 \(m \times m\) 的矩阵，其第 \(s\) 行第 \(t\) 列上的元素为 1，其余元素都为 0。这类矩阵有时称为\Term{矩阵单位}{matrix unit}。在 \(M_m(\mathbb{R})\) 中，考虑下面三类\Term{初等矩阵}{elementary matrix}。
+\begin{equation*}
+\begin{aligned}
+F_{s,t}&= E-E_{ss}-E_{tt}+E_{st}+E_{ts}\\
+&=\begin{pmatrix}
+1&&&&&&&&\\
+&\ddots&&&&&&&\\
+&&0&&&&1&&\\
+&&&\ddots&&&&&\\
+&&&&1&&&&\\
+&&&&&\ddots&&&\\
+&&1&&&&0&&\\
+&&&&&&&\ddots&\\
+&&&&&&&&1
+\end{pmatrix},\quad s\neq t;
+\end{aligned}\tag{I}
+\end{equation*}
+\begin{equation*}
+\begin{aligned}
+F_{s,t}(\lambda)&=E+\lambda E_{st}\\
+&=\begin{pmatrix}
+1&&&&&&\\
+&\ddots&&&&&\\
+\cdots&\cdots&1&\cdots&\lambda&\cdots&\cdots\\
+&&&\ddots&&&\\
+&&&&1&&\\
+&&&&&\ddots&\\
+&&&&&&1
+\end{pmatrix},\quad s\neq t;
+\end{aligned}\tag{II}
+\end{equation*}
+\begin{equation*}
+F _ {s} (\lambda) = E + (\lambda - 1) E _ {s s} = \operatorname{diag} (1, \dots , 1, \lambda , 1, \dots , 1), \quad \lambda \neq 0.\tag{III}
+\end{equation*}
+设 \(A\) 为任意 \(m \times n\) 矩阵。直接计算可知，\(A' = FA\) 由 \(A\) 作一次初等行变换得到。\BookMarginHint{19}当 \(F = F_{s,t}\) 时，这是第 (I) 类变换；当 \(F = F_{s,t}(\lambda)\) 时，这是第 (II) 类变换。
+
+当 \(F = F_{s}(\lambda)\) 时，称相应的行变换为第 (III) 类初等变换，即把第 \(s\) 行 \(A_{(s)}\) 乘以 \(\lambda\)。同样，右乘时用同类的 \(n\) 阶初等矩阵。此时 \(A'' = AF\) 由 \(A\) 作一次初等列变换得到。\footnote{\label{trnote:elementary-matrix-orders}译者注。原书沿用左乘的记号 \(F\)。对 \(m\times n\) 矩阵 \(A\)，左乘的初等矩阵为 \(m\) 阶，右乘为 \(n\) 阶。}由第 \ref{book:section:2:2} 节第 \ref{book:subsection:2:2:2} 小节和该节习题 2 可知，对 \(A\) 的行和列作第 (I) 类和第 (II) 类初等变换，可将它化为一个矩阵，该矩阵有一个非奇异的对角子矩阵，位于\CJKglue
+\OriginalAnchor{092}%
+左上角，大小为 \(r \times r\)，其中 \(r = \operatorname{rank} A\)，子矩阵以外的元素全为零（\(r = 0\) 时，\(A\) 是零矩阵）。由于
+\begin{equation*}
+\begin{aligned}
+&\begin{pmatrix}
+a_1&&&&&&\\
+&a_2&&&&&\\
+&&\ddots&&&&\\
+&&&a_r&&&\\
+&&&&0&&\\
+&&&&&\ddots&\\
+&&&&&&0
+\end{pmatrix}\\
+&\quad=F_1(a_1)F_2(a_2)\dots F_r(a_r)
+\begin{pmatrix}
+1&&&&&&\\
+&1&&&&&\\
+&&\ddots&&&&\\
+&&&1&&&\\
+&&&&0&&\\
+&&&&&\ddots&\\
+&&&&&&0
+\end{pmatrix},
+\end{aligned}
+\end{equation*}
+再作第 (III) 类初等变换，就能把 \(A\) 化为形如
+\begin{equation}\label{book:equation:2:3:17:1}
+\left(\begin{array}{c c} E _ {r} & 0 \\ 0 & 0 \end{array}\right)
+\end{equation}
+的矩阵。这里 \(E_{r}\) 是 \(M_{r}(\mathbb{R})\) 中的单位矩阵，三个零分别表示大小为 \(r \times (n-r)\)、\((m-r) \times r\) 和 \((m-r) \times (n-r)\) 的零矩阵。因此，
+\begin{equation}\label{book:equation:2:3:18:1}
+P _ {k} P _ {k - 1} \dots P _ {1} A Q _ {1} Q _ {2} \dots Q _ {l} = \left(\begin{array}{c c} E _ {r} & 0 \\ 0 & 0 \end{array}\right),
+\end{equation}
+其中 \(P_{i}\) 是 \(m\) 阶初等矩阵，\(Q_{j}\) 是 \(n\) 阶初等矩阵。
+
+前面已经指出，初等变换都可逆。相应初等矩阵的逆如下。
+\begin{equation*}
+\begin{array}{c} (F _ {s, t}) ^ {- 1} = F _ {s, t}, \qquad F _ {s, t} (\lambda) ^ {- 1} = F _ {s, t} (- \lambda), \\ F _ {s} (\lambda) ^ {- 1} = F _ {s} (\lambda^ {- 1}). \end{array}
+\end{equation*}
+由定理 \ref{book:statement:2:3:theorem:5} 的推论 \ref{book:statement:2:3:corollary:3}，矩阵 \(P = P_k P_{k-1} \ldots P_1\) 和 \(Q = Q_1 Q_2 \ldots Q_l\) 也可逆。
+\begin{equation*}
+P ^ {- 1} = P _ {1} ^ {- 1} \dots P _ {k - 1} ^ {- 1} P _ {k} ^ {- 1}, \qquad Q ^ {- 1} = Q _ {l} ^ {- 1} \dots Q _ {2} ^ {- 1} Q _ {1} ^ {- 1}.
+\end{equation*}
+注意，\(P_{i}^{-1}, Q_{j}^{-1}\) 也都是初等矩阵。
+
+设 \(A\)、\(B\) 是两个大小为 \(m \times n\) 的矩阵。若存在 \(m\) 阶非奇异矩阵 \(P\) 和 \(n\) 阶非奇异矩阵 \(Q\)，使得 \(B = PAQ\)，则称 \(A\) 和 \(B\) 等价，记作 \(A \sim B\)。
+
+容易看出，\ensuremath{\sim} 是一个等价关系。
+
+\BookHangingLabel{0}{i)}\(A\sim A\) \((P = E_{m},Q = E_{n})\)；
+
+\BookHangingLabel{0}{ii)}\OriginalAnchor{093}\(A \sim B \Longrightarrow B \sim A\)，因为 \(B = PAQ \Longrightarrow A = P^{-1}BQ^{-1}\)；
+\BookHangingLabel{0}{iii)}若 \(B = P'AQ'\)，则有 \(C = P''BQ'' \Longrightarrow C = PAQ\)，其中 \(P = P''P'\)，\(Q = Q'Q''\)。
+
+根据第 \ref{book:chapter:1} 章第 \ref{book:section:1:6} 节介绍的一般原理，全体 \(m \times n\) 矩阵按关系 \(\sim\) 分成彼此不交的等价类。等价矩阵的秩相等，见定理 \ref{book:statement:2:3:theorem:5} 的推论 \ref{book:statement:2:3:corollary:1}。再由式 \eqref{book:equation:2:3:18:1} 的推导过程可知，可以取式 \eqref{book:equation:2:3:17:1} 所示的矩阵作为各类的代表元。
+
+于是得到如下结论。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:6}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}全体 \(m \times n\) 矩阵分成 \(p = \min(m, n) + 1\) 个等价类。秩为 \(r\) 的矩阵都属于同一类，代表元为式 \eqref{book:equation:2:3:17:1} 所示的矩阵。
+
+\BookStatementStart\BookStatementLabel{book:statement:2:3:corollary:unnumbered:p93}{推论}\textbf{\BookStatementHead{result}{推论}。}任意非奇异的 \(n \times n\) 矩阵都可以写成初等矩阵的乘积。
+
+事实上，所有 \(n\) 阶非奇异矩阵的秩均为 \(n\)，所以它们属于同一个以单位矩阵为代表元的等价类。将式 \eqref{book:equation:2:3:18:1}
+\begin{equation*}
+P _ {k} P _ {k - 1} \dots P _ {1} A Q _ {1} Q _ {2} \dots Q _ {l} = E,
+\end{equation*}
+改写为
+\begin{equation}\label{book:equation:2:3:19:1}
+A = P _ {1} ^ {- 1} \dots P _ {k - 1} ^ {- 1} P _ {k} ^ {- 1} Q _ {l} ^ {- 1} \dots Q _ {2} ^ {- 1} Q _ {1} ^ {- 1},
+\end{equation}
+即得所求。\BookProofEnd{}
+
+矩阵 \(A\) 分解成初等矩阵的乘积时，分解可以有多种。任取一种分解，就可以用来求逆矩阵。由式 \eqref{book:equation:2:3:19:1} 得
+\begin{equation*}
+A ^ {- 1} = Q _ {1} Q _ {2} \dots Q _ {l} P _ {k} P _ {k - 1} \dots P _ {1} = Q P.
+\end{equation*}
+\setcounter{subsection}{6}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:3:7}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}逆矩阵的计算}{逆矩阵的计算}}
+\textbf{\thesubsection\quad 逆矩阵的计算}\quad 在第 \ref{book:subsection:2:3:6} 小节的论证中，只作行变换，并从增广矩阵 \((A\mid E)\) 出发，其大小为 \(n \times 2n\)。若 \(A \in M_{n}(\mathbb{R})\) 非奇异，就得到如下变换序列
+\begin{equation*}
+\begin{array}{c} (A \mid E) \xrightarrow {P _ {1}} (P _ {1} A \mid P _ {1} E) \xrightarrow {P _ {2}} \dots \\ \dots \xrightarrow {P _ {k}} (P _ {k} \dots P _ {2} P _ {1} A \mid P _ {k} \dots P _ {2} P _ {1} E) = (E \mid A ^ {\prime}). \end{array}
+\end{equation*}
+到第 \(k\) 步，增广矩阵左半部分的 \(A\) 已化为单位矩阵 \(E\)。这时右半部分就是唯一的 \(A' = A^{-1}\)。若 \(A\) 是奇异矩阵，过程可能提前结束，只需将 \(A\) 化为阶梯形，并求出它的秩 \(r\) = \(\operatorname{rank} A\)。
+
+\OriginalParagraphAnchor{094}%
+按第 \ref{book:subsection:2:3:6} 小节开头给出的矩阵表示法，取 \(n = 3\)，就有
+\begin{equation*}
+\begin{array}{c} F _ {1, 2} (- 3) = \left(\begin{array}{c c c} 1 & - 3 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{array}\right), \qquad F _ {3, 2} (4) = \left(\begin{array}{c c c} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 4 & 1 \end{array}\right), \\ F _ {1, 3} = \left(\begin{array}{c c c} 0 & 0 & 1 \\ 0 & 1 & 0 \\ 1 & 0 & 0 \end{array}\right). \end{array}
+\end{equation*}
+实际计算时，可直接作初等行变换。左边的 \(n \times n\) 初等矩阵 \(P_{i}\) 只用来指明具体要作哪一种变换。
+
+这里再说明一下各个记号的含义。
+
+\(P_{i}=F_{s,t}\) 表示交换第 \(s\) 行和第 \(t\) 行；
+
+\(P_{i}=F_{s,t}(\lambda)\) 表示在第 \(s\) 行上加上第 \(t\) 行的 \(\lambda\) 倍；
+
+\(P_{i}=F_{s}(\lambda)\) 表示将第 \(s\) 行乘以 \(\lambda\)。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:3:example:4}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}设
+\begin{equation*}
+A = \left(\begin{array}{c c c} 0 & 2 & 0 \\ 1 & 1 & - 1 \\ 2 & 1 & - 1 \end{array}\right).
+\end{equation*}
+作如下变换
+\begingroup\allowdisplaybreaks[1]
+\begin{gather*}
+(A\mid E)=\left(\begin{array}{rrrIrrr}
+0 & 2 & 0 & 1 & 0 & 0 \\
+1 & 1 & -1 & 0 & 1 & 0 \\
+2 & 1 & -1 & 0 & 0 & 1
+\end{array}\right)\xrightarrow{F_{1,2}}\left(\begin{array}{rrrIrrr}
+1 & 1 & -1 & 0 & 1 & 0 \\
+0 & 2 & 0 & 1 & 0 & 0 \\
+2 & 1 & -1 & 0 & 0 & 1
+\end{array}\right) \\[3pt]
+\xrightarrow{F_{3,1}(-2)}\left(\begin{array}{rrrIrrr}
+1 & 1 & -1 & 0 & 1 & 0 \\
+0 & 2 & 0 & 1 & 0 & 0 \\
+0 & -1 & 1 & 0 & -2 & 1
+\end{array}\right) \\[3pt]
+\xrightarrow{F_{2}(1/2)}\left(\begin{array}{rrrIrrr}
+1 & 1 & -1 & 0 & 1 & 0 \\
+0 & 1 & 0 & 1/2 & 0 & 0 \\
+0 & -1 & 1 & 0 & -2 & 1
+\end{array}\right) \\[3pt]
+\xrightarrow{F_{1,2}(-1)}\left(\begin{array}{rrrIrrr}
+1 & 0 & -1 & -1/2 & 1 & 0 \\
+0 & 1 & 0 & 1/2 & 0 & 0 \\
+0 & -1 & 1 & 0 & -2 & 1
+\end{array}\right) \\[3pt]
+\xrightarrow{F_{3,2}(1)}\left(\begin{array}{rrrIrrr}
+1 & 0 & -1 & -1/2 & 1 & 0 \\
+0 & 1 & 0 & 1/2 & 0 & 0 \\
+0 & 0 & 1 & 1/2 & -2 & 1
+\end{array}\right) \\[3pt]
+\xrightarrow{F_{1,3}(1)}\left(\begin{array}{rrrIrrr}
+1 & 0 & 0 & 0 & -1 & 1 \\
+0 & 1 & 0 & 1/2 & 0 & 0 \\
+0 & 0 & 1 & 1/2 & -2 & 1
+\end{array}\right).
+\end{gather*}
+\endgroup
+\OriginalParagraphAnchor{095}%
+因此
+\begin{equation*}
+A ^ {- 1} = \left(\begin{array}{c c c} 0 & - 1 & 1 \\ 1 / 2 & 0 & 0 \\ 1 / 2 & - 2 & 1 \end{array}\right).
+\end{equation*}
+为节省篇幅，可以把若干同类变换合在一步中进行。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:3:example:5}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}设
+\begin{equation*}
+A = \left(\begin{array}{c c c c} - 1 & 1 & 1 & 1 \\ 1 & - 1 & 1 & 1 \\ 1 & 1 & - 1 & 1 \\ 1 & 1 & 1 & - 1 \end{array}\right).
+\end{equation*}
+作如下变换
+\begingroup\allowdisplaybreaks[1]
+\begin{gather*}
+(A\mid E)=\left(\begin{array}{rrrrIrrrr}
+-1 & 1 & 1 & 1 & 1 & 0 & 0 & 0 \\
+1 & -1 & 1 & 1 & 0 & 1 & 0 & 0 \\
+1 & 1 & -1 & 1 & 0 & 0 & 1 & 0 \\
+1 & 1 & 1 & -1 & 0 & 0 & 0 & 1
+\end{array}\right) \\[3pt]
+\xrightarrow{\substack{F_{1,4}(1)\\F_{1,3}(1)\\F_{1,2}(1)}}\left(\begin{array}{rrrrIrrrr}
+2 & 2 & 2 & 2 & 1 & 1 & 1 & 1 \\
+1 & -1 & 1 & 1 & 0 & 1 & 0 & 0 \\
+1 & 1 & -1 & 1 & 0 & 0 & 1 & 0 \\
+1 & 1 & 1 & -1 & 0 & 0 & 0 & 1
+\end{array}\right) \\[3pt]
+\xrightarrow{F_{1}(1/2)}\left(\begin{array}{rrrrIrrrr}
+1 & 1 & 1 & 1 & 1/2 & 1/2 & 1/2 & 1/2 \\
+1 & -1 & 1 & 1 & 0 & 1 & 0 & 0 \\
+1 & 1 & -1 & 1 & 0 & 0 & 1 & 0 \\
+1 & 1 & 1 & -1 & 0 & 0 & 0 & 1
+\end{array}\right) \\[3pt]
+\xrightarrow{\substack{F_{4,1}(-1)\\F_{3,1}(-1)\\F_{2,1}(-1)}}\left(\begin{array}{rrrrIrrrr}
+1 & 1 & 1 & 1 & 1/2 & 1/2 & 1/2 & 1/2 \\
+0 & -2 & 0 & 0 & -1/2 & 1/2 & -1/2 & -1/2 \\
+0 & 0 & -2 & 0 & -1/2 & -1/2 & 1/2 & -1/2 \\
+0 & 0 & 0 & -2 & -1/2 & -1/2 & -1/2 & 1/2
+\end{array}\right) \\[3pt]
+\xrightarrow{\substack{F_{4}(-1/2)\\F_{3}(-1/2)\\F_{2}(-1/2)}}\left(\begin{array}{rrrrIrrrr}
+1 & 1 & 1 & 1 & 1/2 & 1/2 & 1/2 & 1/2 \\
+0 & 1 & 0 & 0 & 1/4 & -1/4 & 1/4 & 1/4 \\
+0 & 0 & 1 & 0 & 1/4 & 1/4 & -1/4 & 1/4 \\
+0 & 0 & 0 & 1 & 1/4 & 1/4 & 1/4 & -1/4
+\end{array}\right) \\[3pt]
+\xrightarrow{\substack{F_{1,4}(-1)\\F_{1,3}(-1)\\F_{1,2}(-1)}}\left(\begin{array}{rrrrIrrrr}
+1 & 0 & 0 & 0 & -1/4 & 1/4 & 1/4 & 1/4 \\
+0 & 1 & 0 & 0 & 1/4 & -1/4 & 1/4 & 1/4 \\
+0 & 0 & 1 & 0 & 1/4 & 1/4 & -1/4 & 1/4 \\
+0 & 0 & 0 & 1 & 1/4 & 1/4 & 1/4 & -1/4
+\end{array}\right).
+\end{gather*}
+\endgroup
+因此 \(A^{-1} = (1/4)A\)。
+
+其实，这个例子也可以不作行变换。由定理 \ref{book:statement:2:3:theorem:3}，奇异方阵与任意同阶方阵的乘积仍是奇异矩阵，而
+\begin{equation*}
+A ^ {2} = \left(\begin{array}{c c c c} 4 & 0 & 0 & 0 \\ 0 & 4 & 0 & 0 \\ 0 & 0 & 4 & 0 \\ 0 & 0 & 0 & 4 \end{array}\right) = 4 E,
+\end{equation*}
+\OriginalParagraphAnchor{096}%
+所以 \(A\) 非奇异，\(A^{-1}\) 存在。于是
+\begin{equation*}
+A = A ^ {2} A ^ {- 1} = 4 E \cdot A ^ {- 1} = 4 A ^ {- 1} \Longrightarrow A ^ {- 1} = \frac {1}{4} A.
+\end{equation*}
+\BookStatementStart\BookStatementLabel{book:statement:2:3:remark:unnumbered:p96}{注}\textbf{\BookStatementHead{neutral}{注}。}连续作行变换时，常见的错误是：前一步已经改变了某一行，后面作行加法时却仍使用这一行原来的元素。例如，下面的写法
+\begin{equation*}
+A \underset { \begin{array}{c} F _ {1, 2} (1) \end{array} } {\overset {F _ {2, 1} (1)} {\longrightarrow}} A ^ {\prime}
+\end{equation*}
+有歧义。应该先作 \(F_{1,2}(1)\)，再作 \(F_{2,1}(1)\)，还是先作 \(F_{2,1}(1)\)，再作 \(F_{1,2}(1)\)？抑或同时作这两次变换？\BookMarginHint{20}三种做法会给出 \(A_{(1)}^{\prime}\) 和 \(A_{(2)}^{\prime}\) 的不同表达式。例 \ref{book:statement:2:3:example:5} 把同类且彼此对易的变换写在一起。在计算机上实现这个算法时，应为整套初等变换规定一个先后次序。\footnote{译者注。例 \ref{book:statement:2:3:example:5} 每一步合写的变换都彼此对易，所以同一步内的次序不影响结果。变换同属一类并不能保证它们对易。}
+
+上述计算秩或逆矩阵的方法称为 \(P\)-化简。更一般地，将矩阵化为标准形 \eqref{book:equation:2:3:17:1} 的方法称为 \((P, Q)\)-化简。
+
+\setcounter{subsection}{7}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:3:8}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}解空间}{解空间}}
+\textbf{\thesubsection\quad 解空间}\quad 如第 \ref{book:section:2:2} 节和第 \ref{book:section:2:3} 节开头所述，设线性方程组的系数矩阵 \(A\) 为 \(m \times n\) 矩阵，常数项组成列向量 \(B \in \mathbb{R}^{m}\)，这个方程组可以简写为
+\begin{equation}\label{book:equation:2:3:20:1}
+A X = B
+\end{equation}
+这里 \(X = [x_{1}, \ldots, x_{n}]\) 是一个 \(n\) 维列向量。若 \(m = n\)，且方阵 \(A\) 非奇异（见第 \ref{book:subsection:2:3:5} 小节），在式 \eqref{book:equation:2:3:20:1} 两边左乘 \(A^{-1}\)，得到唯一的解 \(X = EX = (A^{-1}A)X = A^{-1}(AX) = A^{-1}B\)。这样的记法简洁明了，实际计算时还需求出逆矩阵 \(A^{-1}\)。现在用矩阵记法来描述齐次线性方程组
+\begin{equation}\label{book:equation:2:3:21:1}
+A X = 0.
+\end{equation}
+的全部解。前面已经看到，若 \(X^{(1)}\) 和 \(X^{(2)}\) 都是这个齐次方程组的解，那么它们的任意线性组合也是解，因为
+\begin{equation*}
+A (\alpha_ {1} X ^ {(1)} + \alpha_ {2} X ^ {(2)}) = \alpha_ {1} A X ^ {(1)} + \alpha_ {2} A X ^ {(2)} = 0.
+\end{equation*}
+因此，这个齐次方程组的\Term{解空间}{solution space}就是线性生成空间
+\begin{equation*}
+V _ {A} = \left\langle X \in \mathbb {R} ^ {n} \mid A X = 0 \right\rangle \subset \mathbb {R} ^ {n}.
+\end{equation*}
+\OriginalParagraphAnchor{097}%
+设 \(s = \dim V_A\)，\(r = \operatorname{rank} A\)。根据定义，\(s \leqslant n\)，\(r \leqslant \min(m, n)\)。\(s\) 与 \(r\) 有什么关系？
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:7}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\(r + s = n\)。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}选定 \(X^{(1)},\ldots,\allowbreak X^{(s)}\) 作为线性生成空间 \(V_{A}\) 的一组基，再把它扩充为 \(X^{(1)},\ldots,\allowbreak X^{(s)},X^{(s+1)},\ldots,\allowbreak X^{(n)}\)，得到整个空间 \(\mathbb{R}^{n}\) 的一组基。第 \ref{book:section:2:1} 节定理 \ref{book:statement:2:1:theorem:2} 的证明表明，这样的扩充总能做到，另见第 \ref{book:section:2:1} 节习题 \ref{book:statement:2:1:exercise:6}。对于任意向量 \(X=\sum_{i=1}^{n}\alpha_{i}X^{(i)}\in\mathbb{R}^{n}\)，都有
+\begin{equation*}
+A X = \sum_ {i = 1} ^ {n} \alpha_ {i} A X ^ {(i)} = \alpha_ {s + 1} A X ^ {(s + 1)} + \dots + \alpha_ {n} A X ^ {(n)},
+\end{equation*}
+于是，线性生成空间
+\begin{equation*}
+\begin{aligned}
+V_{\mathrm{B}}(A)
+&=\langle A^{(1)},\ldots,A^{(n)}\rangle\\
+&=\langle x_1 A^{(1)}+\cdots+x_n A^{(n)}\mid x_i\in\mathbb{R}\rangle\\
+&=\langle AX\mid X\in\mathbb{R}^{n}\rangle\subset\mathbb{R}^{m},
+\end{aligned}
+\end{equation*}
+是第 \ref{book:section:2:2} 节定义的矩阵 \(A\) 的列空间，也就是 \(\langle AX^{(s+1)},\ldots,\allowbreak AX^{(n)}\rangle\)。\footnote{译者注。原版误将系数 \(x_i\) 的条件写成 \(x_i\in\mathbb{R}^{n}\)。这些系数满足 \(x_i\in\mathbb{R}\)，是向量 \(X\in\mathbb{R}^{n}\) 的各个分量。}
+
+特别地，\(r = \dim V_{\mathrm{B}}(A) \leqslant n - s\)。而且，向量 \(AX^{(s+1)}, \ldots, AX^{(n)}\) 线性无关。事实上，若
+\begin{equation*}
+0 = \sum_ {k \geqslant s + 1} \beta_ {k} A X ^ {(k)} = A \Big (\sum_ {k \geqslant s + 1} \beta_ {k} X ^ {(k)} \Big)
+\end{equation*}
+就有 \(\sum_{k\geqslant s+1}\beta_{k}X^{(k)}\in V_{A}\)。由于 \(X^{(s+1)},\ldots,\allowbreak X^{(n)}\) 与解空间的基合起来线性无关，只能有 \(\beta_{s+1}=\ldots=\beta_{n}=0\)。因此 \(r = n - s\)。\BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:2:3:remark:unnumbered:p97}{注}\textbf{\BookStatementHead{neutral}{注}。}用第 \ref{book:section:2:3} 节第 \ref{book:subsection:2:3:1} 小节中线性映射的术语来说，
+\begin{equation*}
+V _ {A} = \operatorname{Ker} \varphi_ {A}, \quad V _ {\mathrm{B}} (A) = \operatorname{Im} \varphi_ {A}
+\end{equation*}
+分别是矩阵 \(A\) 所对应的映射 \(\varphi_{A}: \mathbb{R}^{n} \rightarrow \mathbb{R}^{m}\) 的\Term{核}{kernel}和像。借助这种观点，可以看出前面引入的矩阵概念从何而来。
+
+为求 \(V_{A}\) 的一组基，先在 \(A\) 中选出 \(r\) 个基列。可以将 \(A\) 化为阶梯形来选取，也可以用第 \ref{book:chapter:3} 章的方法。重新排列各列（相当于给未知量重新编号），可使最前面的 \(r\) 列 \(A^{(1)},\ldots,\allowbreak A^{(r)}\) 恰好是基列。在重新编号后的未知量 \(x_{1}^{\prime},x_{2}^{\prime},\ldots,\allowbreak x_{n}^{\prime}\) 中，主未知量是 \(x_{1}^{\prime},\ldots,\allowbreak x_{r}^{\prime}\)。在这组基列中添入任一其余列，所得的 \(r+1\) 列（\(A^{(1)},\ldots,\allowbreak A^{(r)}, A^{(r+k)}, k>0\)）必线性相关。由第 \ref{book:section:2:1} 节定理 \ref{book:statement:2:1:theorem:1} 的 v) 可写出下列关系
+\begin{equation*}
+x _ {1} ^ {(k)} A ^ {(1)} + x _ {2} ^ {(k)} A ^ {(2)} + \dots + x _ {r} ^ {(k)} A ^ {(r)} + A ^ {(r + k)} = 0, \quad k = 1, 2, \dots , n - r.
+\end{equation*}
+\OriginalParagraphAnchor{098}%
+列向量
+\begin{equation}\label{book:equation:2:3:22:1}
+\begin{array}{r c l r c l r c l} X ^ {(1)} & = & [ x _ {1} ^ {(1)}, \quad x _ {2} ^ {(1)}, \quad \ldots , \quad x _ {r} ^ {(1)}, \quad 1, 0, \ldots , 0 ], \\ X ^ {(2)} & = & [ x _ {1} ^ {(2)}, \quad x _ {2} ^ {(2)}, \quad \ldots , \quad x _ {r} ^ {(2)}, \quad 0, 1, \ldots , 0 ], \\ \cdots \\ X ^ {(n - r)} & = & [ x _ {1} ^ {(n - r)}, x _ {2} ^ {(n - r)}, \ldots , x _ {r} ^ {(n - r)}, 0, 0, \ldots , 1 ] \end{array}
+\end{equation}
+共有 \(n - r\) 个。看它们各自的最后 \(n - r\) 个分量，就知道这些向量线性无关。它们又是齐次方程组 \eqref{book:equation:2:3:21:1} 的解，因此由定理 \ref{book:statement:2:3:theorem:7}，它们构成解空间 \(V_{A}\) 的一组基。要得到解 \(X^{(k)}\)，只需给重新编号后的自由未知量（即带撇号的自由未知量）赋值
+\begin{equation*}
+x _ {r + 1} ^ {\prime} = 0, \dots , x _ {r + k} ^ {\prime} = 1, \dots , x _ {n} ^ {\prime} = 0.
+\end{equation*}
+秩为 \(r\) 的齐次方程组 \(AX = 0\) 的解空间的任意一组基，都称为这个方程组的\Term{基础解系}{fundamental system of solutions}。向量组 \eqref{book:equation:2:3:22:1} 称为标准基础解系。由第 \ref{book:section:2:2} 节定理 \ref{book:statement:2:2:theorem:1} 的\hyperref[book:statement:2:2:corollary:unnumbered]{推论}，这个基础解系的秩 \(s = \dim V_{A} = n - r\)，等于线性方程组的自由未知量个数。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:2:3:exercise:1}给定映射
+\begin{equation*}
+\begin{array}{l} \text {a)} [ x _ {1}, x _ {2}, \ldots , x _ {n} ] \mapsto [ x _ {n}, \ldots , x _ {2}, x _ {1} ]; \\ \text {b)} [ x _ {1}, x _ {2}, \ldots , x _ {n} ] \mapsto [ x _ {1}, x _ {2} ^ {2}, \ldots , x _ {n} ^ {n} ]; \\ \text {c)} [ x _ {1}, x _ {2}, \ldots , x _ {n} ] \mapsto [ x _ {1}, x _ {1} + x _ {2}, \ldots , x _ {1} + x _ {2} + \ldots + x _ {n} ]. \end{array}
+\end{equation*}
+\BookExerciseContinue{}其中哪些是线性映射？
+
+\BookExerciseStart{2}{}{book:statement:2:3:exercise:2}证明
+\begin{equation*}
+\left(\begin{array}{c c c} 1 & a & c \\ 0 & 1 & b \\ 0 & 0 & 1 \end{array}\right) ^ {m} = \left(\begin{array}{c c c} 1 & m a & \frac {m (m - 1)}{2} a b + m c \\ 0 & 1 & m b \\ 0 & 0 & 1 \end{array}\right).
+\end{equation*}
+\BookExerciseContinue{}求 \(\left(\begin{array}{ccc}1 & a & c \\ 0 & 1 & b \\ 0 & 0 & 1\end{array}\right)\) 的逆矩阵。
+
+\BookExerciseStart{3}{}{book:statement:2:3:exercise:3}验证 \(\left(\begin{matrix}0&-1\\ 1&-1\end{matrix}\right)^{3}=E\)。
+
+\BookExerciseStart{4}{}{book:statement:2:3:exercise:4}马尔可夫矩阵也称为\Term{随机矩阵}{stochastic matrix}，在应用中十分重要。\footnote{译者注。原版的定义对每一行求和。本题使用概率列向量及其像 \(PX\)。逐一代入标准基列向量可知，要使 \(PX\) 对每个概率列向量 \(X\) 都仍是概率向量，矩阵每一列的元素之和必须等于 1。} 它的定义如下。
+\begin{equation*}
+P = (p _ {i j}), \qquad p _ {i j} \geqslant 0, \qquad \sum_ {i = 1} ^ {n} p _ {i j} = 1, \qquad j = 1, 2, \dots , n.
+\end{equation*}
+\BookExerciseContinue{}与马尔可夫矩阵相对应的线性映射 \(\varphi_{P}\) 通常作用于一种称为概率向量的列向量上
+\begin{equation*}
+X = [ x _ {1}, \dots , x _ {n} ], \qquad x _ {i} \geqslant 0, \qquad \sum_ {i = 1} ^ {n} x _ {i} = 1.
+\end{equation*}
+\BookExerciseContinue{}\OriginalAnchor{099}这些定义来自自然科学中的问题。下面的结论说明了它们之间的关系。请证明这些结论，至少证明 \(n = 2\) 的情形。
+
+\BookHangingLabel{3}{a)}矩阵 \(P \in M_{n}(\mathbb{R})\) 是马尔可夫矩阵，当且仅当对任意概率向量 \(X\)，\(PX\) 也是概率向量。这里 \(PX = \varphi_{P}(X)\)。
+
+\BookHangingLabel{3}{b)}若 \(P\) 是正的马尔可夫矩阵 \((\forall i, j p_{ij} > 0)\)，则对任意概率向量 \(X\)，\(PX\) 是正的概率向量，即它的所有分量都严格大于零。
+
+\BookHangingLabel{3}{c)}若 \(P\) 和 \(Q\) 是马尔可夫矩阵，则 \(PQ\) 也是马尔可夫矩阵。特别地，马尔可夫矩阵的任意非负整数次幂 \(P^{k}\) 仍是马尔可夫矩阵。
+
+\BookExerciseStart{5}{}{book:statement:2:3:exercise:5}求 \(^{t}H \cdot H\)，其中
+\begin{equation*}
+H = \left(\begin{array}{c c c c} 1 & 1 & 1 & 1 \\ 1 & - 1 & 1 & - 1 \\ 1 & 1 & - 1 & - 1 \\ 1 & - 1 & - 1 & 1 \end{array}\right).
+\end{equation*}
+\BookExerciseStart{6}{}{book:statement:2:3:exercise:6}对应于 \(S_{n}\) 中一个长度为 \(n\) 的轮换，见第 \ref{book:chapter:1} 章第 \ref{book:section:1:8} 节，对单位矩阵 \(E_{n}\) 的行作置换，得到\Term{置换矩阵}{permutation matrix}\footnote{译者注。原版示意矩阵省略了倒数第二行次对角线上的 \(1\)。这里补出该项，以明确矩阵的循环排列。}
+\begin{equation*}
+P=\left(\begin{array}{cccccc}
+0&0&\cdots&0&0&1\\
+1&0&\cdots&0&0&0\\
+0&1&\ddots&\vdots&\vdots&\vdots\\
+\vdots&\ddots&\ddots&\vdots&\vdots&\vdots\\
+0&0&\cdots&1&0&0\\
+0&0&\cdots&0&1&0
+\end{array}\right),
+\end{equation*}
+\BookExerciseContinue{}验证 \(P^{n}=E\)。
+
+\BookExerciseStart{7}{}{book:statement:2:3:exercise:7}证明
+\begin{equation*}
+\operatorname{rank} (A + B) \leqslant \operatorname{rank} A + \operatorname{rank} B
+\end{equation*}
+\BookExerciseContinue{}对任意两个 \(m \times n\) 矩阵 \(A\) 和 \(B\) 都成立。
+
+\BookExerciseStart{8}{}{book:statement:2:3:exercise:8}证明对任意 \(m \times s\) 矩阵 \(A\) 和任意 \(s \times n\) 矩阵 \(B\)，都有
+\begin{equation*}
+\operatorname{rank} A + \operatorname{rank} B - s \leqslant \operatorname{rank} A B.
+\end{equation*}
+\BookExerciseStart{9}{}{book:statement:2:3:exercise:9}设 \(A\)、\(B\)、\(C\) 是 \(n\) 阶方阵。证明若 \(ABC = 0\)，则
+\begin{equation*}
+\operatorname{rank} A + \operatorname{rank} B + \operatorname{rank} C \leqslant 2 n.
+\end{equation*}
+\BookExerciseStart{10}{}{book:statement:2:3:exercise:10}求下列矩阵的秩。
+\begin{equation*}
+A = \left(\begin{array}{c c c c} x _ {1} y _ {1} & x _ {1} y _ {2} & \dots & x _ {1} y _ {n} \\ x _ {2} y _ {1} & x _ {2} y _ {2} & \dots & x _ {2} y _ {n} \\ x _ {n} y _ {1} & x _ {n} y _ {2} & \dots & x _ {n} y _ {n} \end{array}\right).
+\end{equation*}
+\BookExerciseContinue{}提示。证明 \(A = [x_{1}, \ldots, x_{n}] (y_{1}, \ldots, y_{n})\)。
+
+\BookExerciseStart{11}{}{book:statement:2:3:exercise:11}证明若 \(A = (a_{ij})\) 是非奇异的对称矩阵 \((a_{ij} = a_{ji})\)，则 \(A^{-1}\) 也是对称矩阵。
+
+\BookExerciseStart{12}{}{book:statement:2:3:exercise:12}求 \(A^{-1}\) 和 \(F^{-1}\)，其中
+\begin{equation*}
+A = \left(\begin{array}{c c c c c} 5 & 4 & 3 & 2 & 1 \\ 4 & 8 & 6 & 4 & 2 \\ 3 & 6 & 9 & 6 & 3 \\ 2 & 4 & 6 & 8 & 4 \\ 1 & 2 & 3 & 4 & 5 \end{array}\right), \qquad F = \left(\begin{array}{c c c c} 2 & 3 & 2 & 1 \\ 3 & 6 & 4 & 2 \\ 4 & 8 & 6 & 3 \\ 2 & 4 & 3 & 2 \end{array}\right).
+\end{equation*}
+\BookExerciseStart{13}{}{book:statement:2:3:exercise:13}\OriginalAnchor{100}验证
+\begin{equation*}
+A = \left(\begin{array}{c c} a & b \\ c & d \end{array}\right),   a d - b c \neq 0 \implies A ^ {- 1} = \frac {1}{a d - b c} \left(\begin{array}{c c} d & - b \\ - c & a \end{array}\right).
+\end{equation*}
+\BookExerciseContinue{}特别地，
+\begin{equation*}
+a d - b c = 1 \Longrightarrow A ^ {- 1} = \left(\begin{array}{c c} d & - b \\ - c & a \end{array}\right).
+\end{equation*}
+\BookExerciseContinue{}当 \(ad - bc = 0\) 时，\(A^{-1}\) 是否存在？
+
+\BookExerciseStart{14}{}{book:statement:2:3:exercise:14}证明任意矩阵
+\begin{equation*}
+A = \left(\begin{array}{c c} a & b \\ c & d \end{array}\right)
+\end{equation*}
+\BookExerciseContinue{}都满足恒等式
+\begin{equation}\label{book:equation:2:3:23:1}
+A ^ {2} = (a + d) A - (a d - b c) E
+\end{equation}
+\BookExerciseContinue{}换言之，\(A\) 是二次方程 \(x^{2} - (a + d)x + (ad - bc) = 0\) 的一个“根”。
+
+\BookExerciseStart{15}{}{book:statement:2:3:exercise:15}当 \(ad - bc \neq 0\) 时，利用式 \eqref{book:equation:2:3:23:1} 求逆矩阵 \(A^{-1}\)。
+
+\BookExerciseStart{16}{}{book:statement:2:3:exercise:16}证明若 \(\left(\begin{array}{cc}a & b \\ c & d\end{array}\right)^{m}=0\)，则 \(\left(\begin{array}{cc}a & b \\ c & d\end{array}\right)^{2}=0\)。
+
+\BookExerciseStart{17}{}{book:statement:2:3:exercise:17}说明下列论证的理由。设用水平线和竖直线将 \(m \times s\) 矩阵 \(X\) 分块，得到
+\begin{equation*}
+X = \left(\begin{array}{c c c c} X _ {1 1} & X _ {1 2} & \dots & X _ {1 k} \\ X _ {2 1} & X _ {2 2} & \dots & X _ {2 k} \\ X _ {l 1} & X _ {l 2} & \dots & X _ {l k} \end{array}\right)
+\end{equation*}
+\BookExerciseContinue{}其中，同一分块行内的矩阵 \(X_{i1},\ldots,\allowbreak X_{ik}\) 都有 \(m_i\) 行 \((m_1+\ldots+m_l=m)\)，同一分块列内的矩阵 \(X_{1j},\ldots,\allowbreak X_{lj}\) 都有 \(s_j\) 列 \((s_1+\ldots+s_k=s)\)。\footnote{译者注。原版的总行数求和式到 \(m_i\) 为止。该式应计入全部 \(l\) 个分块行。} 若
+\begin{equation*}
+Y = \left(\begin{array}{c c c c} Y _ {1 1} & Y _ {1 2} & \dots & Y _ {1 r} \\ Y _ {2 1} & Y _ {2 2} & \dots & Y _ {2 r} \\ Y _ {k 1} & Y _ {k 2} & \dots & Y _ {k r} \end{array}\right)
+\end{equation*}
+\BookExerciseContinue{}是 \(s \times n\) 矩阵，其中各块 \(Y_{ij}\) 的大小为 \(s_i \times n_j\)（\(n_1 + \ldots + n_r = n\)），那么乘积 \(Z = XY\) 有定义。矩阵 \(Z = (z_{ij})\) 也可以看作分块矩阵，各块 \(Z_{ij}\) 形式上可用式 \eqref{book:equation:2:3:7:1} 计算
+\begin{equation*}
+Z _ {i j} = X _ {i 1} Y _ {1 j} + X _ {i 2} Y _ {2 j} + \dots + X _ {i k} Y _ {k j}.
+\end{equation*}
+\BookExerciseContinue{}根据分块的大小，矩阵 \(X_{i\nu}, Y_{\nu j}\) 的乘积 \(X_{i\nu}Y_{\nu j}\) 有定义。即便是下面这个简单的例子，分块也能简化计算。
+\begin{equation*}
+\left(\begin{array}{c c} E & A \\ 0 & E \end{array}\right) \left(\begin{array}{c c} A & 0 \\ - E & B \end{array}\right) = \left(\begin{array}{c c} 0 & A B \\ - E & B \end{array}\right),
+\end{equation*}
+\BookExerciseContinue{}这里 \(A\)、\(B\)、\(E\) 和 \(0 \in M_{n}(\mathbb{R})\)，\(E\) 是单位矩阵，0 是零矩阵。
+
+\BookExerciseStart{18}{}{book:statement:2:3:exercise:18}证明：将矩阵
+\begin{equation*}
+X = \left(x _ {i j}\right) \in M _ {n} (\mathbb {R})
+\end{equation*}
+\BookExerciseContinue{}\OriginalAnchor{101}左乘 \(T = (t_{ij}) \in M_n(\mathbb{R})\)，相当于对它的行 \(X_{(1)}, \ldots, X_{(n)}\) 作线性组合；右乘 \(T\)，相当于对它的列 \(X^{(1)}, \ldots, X^{(n)}\) 作线性组合。特别地，若
+\begin{equation*}
+T = \left(\begin{array}{c c c c c} 1 & t _ {1 2} & t _ {1 3} & \dots & t _ {1 n} \\ 0 & 1 & t _ {2 3} & \dots & t _ {2 n} \\ 0 & 0 & 0 & \dots & 1 \end{array}\right)
+\end{equation*}
+\BookExerciseContinue{}是上单位三角矩阵，则
+\begin{equation*}
+T X = \left(\begin{array}{c} X _ {(1)} + t _ {1 2} X _ {(2)} + \dots + t _ {1 n} X _ {(n)} \\ X _ {(2)} + \dots + t _ {2 n} X _ {(n)} \\ \dots \\ X _ {(n)} \end{array}\right)
+\end{equation*}
+\BookExerciseContinue{}可以由 \(X\) 经过一系列第 (II) 类初等行变换得到。

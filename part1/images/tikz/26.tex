@@ -1,0 +1,8 @@
+% Figure 26, source p. 246. Adjacent intervals in Sturm's theorem.
+\begin{tikzpicture}[book diagram,x=0.95cm,
+  vertex/.style={circle,draw,fill=white,inner sep=0pt,minimum size=3pt}]
+  \draw (0,0)--(8.55,0);
+  \foreach \x/\lab in {0/a_{j-1},2.3/c,4.08/a_j,6.45/c',8.55/a_{j+1}} {
+    \node[vertex,label=below:{$\lab$}] at (\x,0) {};
+  }
+\end{tikzpicture}

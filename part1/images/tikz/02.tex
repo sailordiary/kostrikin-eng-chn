@@ -1,0 +1,16 @@
+% Tetrahedral phosphorus molecule, original page 17.
+\begin{tikzpicture}[book diagram]
+  \coordinate (left) at (0,0);
+  \coordinate (upperleft) at (1.04,1.64);
+  \coordinate (upperright) at (2.69,1.52);
+  \coordinate (right) at (3.30,0);
+  \draw (left)--(upperleft)--(upperright)--(right)--cycle
+    (left)--(upperright);
+  \draw[book hidden] (upperleft)--(right)
+    ($(left)!.5!(upperleft)$)--($(right)!.54!(upperright)$)
+    ($(left)!.49!(right)$)--($(upperleft)!.49!(upperright)$);
+  \node[below left] at (left) {$\mathrm{P}$};
+  \node[above left] at (upperleft) {$\mathrm{P}$};
+  \node[above right] at (upperright) {$\mathrm{P}$};
+  \node[below right] at (right) {$\mathrm{P}$};
+\end{tikzpicture}

@@ -271,12 +271,12 @@ x_i=\sum_{j=r+1}^n\alpha_{ij}z_j,\qquad i=r+2,\ldots,n,
 using the matrix \(A\) of size \((n-r)\times(n-r)\).
 
 \begin{equation*}
-A=\begin{Vmatrix}
+A=\begin{pmatrix}
 \mu_{r+1}/\mu&\mu_{r+2}/\mu&\ldots&\mu_n/\mu\\
 \alpha_{r+2,r+1}&\alpha_{r+2,r+2}&\ldots&\alpha_{r+2,n}\\
 \hdotsfor{4}\\
 \alpha_{n,r+1}&\alpha_{n,r+2}&\ldots&\alpha_{n,n}
-\end{Vmatrix}.
+\end{pmatrix}.
 \end{equation*}
 Since we want to use only rectangular frames, we must choose the matrix \(A\) to be orthogonal. The squares of the entries in its first row add up to 1, as required, and we are free to choose the entries \(\alpha_{ij}\). Thus we can construct an orthogonal matrix \(A\) (see subsection \ref{book:subsection:3:1:5} in § \ref{book:section:3:1} of Chapter \ref{book:chapter:3}). Substitution yields
 
@@ -311,7 +311,7 @@ has the same form in the basis \((\mathbf{e}_i)\) as in the basis \((\mathbf{e}_
 so the change-of-basis matrix from \((\mathbf{e}_i)\) to \((\mathbf{e}_i')\) has the form
 
 \begin{equation*}
-B=\begin{Vmatrix}B_1&0\\0&B_2\end{Vmatrix}
+B=\begin{pmatrix}B_1&0\\0&B_2\end{pmatrix}
 \end{equation*}
 where \(B_1\) is an orthogonal matrix of size \(r\times r\) and \(B_2\) is an orthogonal matrix of size \((n-r)\times(n-r)\). Taking into account the translation of the origin and the fact that the expressions for \(Q\) have no coordinates with indices \(>r+1\), we obtain
 
@@ -439,7 +439,7 @@ g_1(\lambda_1,\ldots,\lambda_{n-1})=g_2(\lambda_1,\ldots,\lambda_{n-1}),\\
 h_1(\lambda_1,\ldots,\lambda_{n-1})=h_2(\lambda_1,\ldots,\lambda_{n-1}).
 \end{array}
 \end{equation}
-From [ВА I] we know that two polynomial functions \(f_i:\lambda\mapsto f_i(\lambda)\) of degree \(m\) that agree at \(k\geqslant m+1\) distinct values of \(\lambda\) agree as polynomials, so \(f_1(X)=f_2(X)\). The following statement generalizes this fact to polynomials in several variables (see [ВА I, Chapter 6, § 1, Exercise 2]). If the polynomials \(f_1(X_1,\ldots,\allowbreak X_{n-1})\) and \(f_2(X_1,\ldots,\allowbreak X_{n-1})\) define the same polynomial function \(\mathbb{R}^{n-1}\to\mathbb{R}\), then the polynomials are equal, meaning that their coefficients are equal. To prove this, expand the polynomials in powers of one variable and use induction on \(n\).
+From [IA~I] we know that two polynomial functions \(f_i:\lambda\mapsto f_i(\lambda)\) of degree \(m\) that agree at \(k\geqslant m+1\) distinct values of \(\lambda\) agree as polynomials, so \(f_1(X)=f_2(X)\). The following statement generalizes this fact to polynomials in several variables (see [IA~I, Chapter 6, § 1, Exercise \ref{book:statement:5:2:exercise:2}]). If the polynomials \(f_1(X_1,\ldots,\allowbreak X_{n-1})\) and \(f_2(X_1,\ldots,\allowbreak X_{n-1})\) define the same polynomial function \(\mathbb{R}^{n-1}\to\mathbb{R}\), then the polynomials are equal, meaning that their coefficients are equal. To prove this, expand the polynomials in powers of one variable and use induction on \(n\).
 
 Applying this statement, we pass from \eqref{book:equation:5:2:5:1} to the equalities
 
@@ -580,12 +580,12 @@ Q(\dot{o}+\mathbf{x})=\sum_{i,j=1}^n\varphi_{ij}x_ix_j+2\sum_{i=1}^n\varphi_ix_i
 and form two matrices, the matrix \(F=(\varphi_{ij})\) of the quadratic form \(q\) and the augmented matrix
 
 \begin{equation*}
-\widetilde{F}=\left\|\begin{array}{cccc}
+\widetilde{F}=\left(\begin{array}{cccc}
 \varphi_{11} & \ldots & \varphi_{1n} & \varphi_1\\
 \cdot & \cdot & \cdot & \cdot\\
 \varphi_{n1} & \ldots & \varphi_{nn} & \varphi_n\\
 \varphi_1 & \ldots & \varphi_n & \varphi_0
-\end{array}\right\|.
+\end{array}\right).
 \end{equation*}
 By definition, \(r=\operatorname{rank}F\) and \(\widetilde{r}=\operatorname{rank}\widetilde{F}\). For convenience, set
 
@@ -1621,7 +1621,7 @@ Theorem \ref{book:statement:5:3:theorem:5} now implies that \(\widetilde{\mathbf
 \BookExerciseContinue{}Every row of the incidence matrix \(J\) contains three ones, corresponding to the three points on a single line. Each row is also a codeword of \(H\) of weight 3. The codewords of weight 4 form the matrix \(\widetilde{J}\).
 
 \begin{equation*}
-J=\begin{Vmatrix}
+J=\begin{pmatrix}
 0&1&1&0&1&0&0\\
 0&0&1&1&0&1&0\\
 0&0&0&1&1&0&1\\
@@ -1629,9 +1629,9 @@ J=\begin{Vmatrix}
 0&1&0&0&0&1&1\\
 1&0&1&0&0&0&1\\
 1&1&0&1&0&0&0
-\end{Vmatrix},
+\end{pmatrix},
 \qquad
-\widetilde{J}=\begin{Vmatrix}
+\widetilde{J}=\begin{pmatrix}
 1&0&0&1&0&1&1\\
 1&1&0&0&1&0&1\\
 1&1&1&0&0&1&0\\
@@ -1639,7 +1639,7 @@ J=\begin{Vmatrix}
 1&0&1&1&1&0&0\\
 0&1&0&1&1&1&0\\
 0&0&1&0&1&1&1
-\end{Vmatrix}.
+\end{pmatrix}.
 \end{equation*}
 \OriginalAnchor{254}
 \begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
@@ -1804,7 +1804,7 @@ has a unique pole with respect to any nondegenerate quadric \(\widetilde{C}\subs
 \end{equation*}
 has exactly one solution.
 
-\BookHangingLabel{0}{2)}It is natural to study quadrics, like algebraic varieties in general, from the complex point of view. Complex projective varieties embedded in \(\mathbb{CP}^n\) allow us to settle many subtle questions that cannot be resolved in the real case. This is reminiscent of the problem of finding the roots of a polynomial with real coefficients. From [ВА I] we know that a complete solution to that problem requires the field \(\mathbb{C}\). Part 3 of textbook [2] gives a detailed comparison of \(\mathbb{RP}^n\) and \(\mathbb{CP}^n\). An important role is played by the complexification \(\mathbb{P}(V^{\mathbb{C}})\) of the projective space \(\mathbb{P}(V)\) over \(\mathbb{R}\), in the spirit of Chapter \ref{book:chapter:3}, § \ref{book:section:3:4}. The canonical embedding \(V\subset V^{\mathbb{C}}\) lets us associate each \(\mathbb{R}\)-line in \(V\) with its complexification, a \(\mathbb{C}\)-line in \(V^{\mathbb{C}}\). This defines the embedding \(\mathbb{P}(V)\subset\mathbb{P}(V^{\mathbb{C}})\). The points of \(\mathbb{P}(V^{\mathbb{C}})\) are the “complex points” of the real projective space \(\mathbb{P}(V)\).
+\BookHangingLabel{0}{2)}It is natural to study quadrics, like algebraic varieties in general, from the complex point of view. Complex projective varieties embedded in \(\mathbb{CP}^n\) allow us to settle many subtle questions that cannot be resolved in the real case. This is reminiscent of the problem of finding the roots of a polynomial with real coefficients. From [IA~I] we know that a complete solution to that problem requires the field \(\mathbb{C}\). Part 3 of textbook [2] gives a detailed comparison of \(\mathbb{RP}^n\) and \(\mathbb{CP}^n\). An important role is played by the complexification \(\mathbb{P}(V^{\mathbb{C}})\) of the projective space \(\mathbb{P}(V)\) over \(\mathbb{R}\), in the spirit of Chapter \ref{book:chapter:3}, § \ref{book:section:3:4}. The canonical embedding \(V\subset V^{\mathbb{C}}\) lets us associate each \(\mathbb{R}\)-line in \(V\) with its complexification, a \(\mathbb{C}\)-line in \(V^{\mathbb{C}}\). This defines the embedding \(\mathbb{P}(V)\subset\mathbb{P}(V^{\mathbb{C}})\). The points of \(\mathbb{P}(V^{\mathbb{C}})\) are the “complex points” of the real projective space \(\mathbb{P}(V)\).
 
 \OriginalAnchor{259}
 \subsubsection*{Exercises}

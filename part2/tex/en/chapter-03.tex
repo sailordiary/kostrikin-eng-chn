@@ -55,7 +55,7 @@ The inner product given by \eqref{book:equation:3:1:1:1}, called the \emph{stand
 \begin{equation}\label{book:equation:3:1:2:1}
 (f\mid g)=\int_a^b f(t)g(t)\,dt
 \end{equation}
-(where \([a,b]\) is a fixed interval in \(\mathbb{R}\)) also defines an inner product on \(V\), as follows readily from the properties of the definite integral. It would be inconvenient to express this same inner product \eqref{book:equation:3:1:2:1} in terms of the “natural” basis \(1,t,\ldots,\allowbreak t^{n-1}\). Note that \eqref{book:equation:3:1:2:1} also defines an inner product on the infinite-dimensional space \(C(a,b)\) of continuous functions (on the interval \([a,b]\)). The corresponding infinite-dimensional Euclidean vector space is denoted by \(C_2(a,b)\).
+(where \([a,b]\) is a fixed nondegenerate interval in \(\mathbb{R}\)) also defines an inner product on \(V\), as follows readily from the properties of the definite integral. It would be inconvenient to express this same inner product \eqref{book:equation:3:1:2:1} in terms of the “natural” basis \(1,t,\ldots,\allowbreak t^{n-1}\). Note that \eqref{book:equation:3:1:2:1} also defines an inner product on the infinite-dimensional space \(C(a,b)\) of continuous functions (on the interval \([a,b]\)). The corresponding infinite-dimensional Euclidean vector space is denoted by \(C_2(a,b)\).
 
 \subsection[\BookHeading{Basic Metric Concepts}{Basic Metric Concepts}]{Basic Metric Concepts}
 \label{book:subsection:3:1:2}
@@ -286,7 +286,7 @@ We have seen that choosing an orthonormal basis in a Euclidean vector space \(V\
 \end{equation}
 \emph{(where \((*\mid *)'\) is the inner product on \(V'\)).}
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Choose an orthonormal basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) of \(V\) and an orthonormal basis \((\mathbf{e}'_1),\ldots,\allowbreak \mathbf{e}'_n\) of \(V'\). The correspondence
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Choose an orthonormal basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) of \(V\) and an orthonormal basis \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\) of \(V'\). The correspondence
 
 \begin{equation*}
 f\colon\mathbf{x}=x_1\mathbf{e}_1+\ldots+x_n\mathbf{e}_n\mapsto\mathbf{x}'=x_1\mathbf{e}'_1+\ldots+x_n\mathbf{e}'_n,
@@ -425,7 +425,7 @@ The set of all symplectic linear operators on \(V\) is called the \emph{symplect
 In matrix form, the condition for \(\mathcal{A}\) to belong to \(\mathrm{Sp}(2m)\) is
 
 \begin{equation*}
-{}^t A\cdot J_0\cdot A=J_0=\begin{Vmatrix}0&-E_m\\E_m&0\end{Vmatrix}.
+{}^t A\cdot J_0\cdot A=J_0=\begin{pmatrix}0&-E_m\\E_m&0\end{pmatrix}.
 \end{equation*}
 Here \(A\) is called a \emph{symplectic matrix}. It follows that \(\det A=\pm1\). In fact, \(\det A=1\), as follows directly from Theorem \ref{book:statement:1:4:theorem:10} (item \ref{book:subsection:1:4:10} of Chapter \ref{book:chapter:1}, § \ref{book:section:1:4}).
 
@@ -438,12 +438,12 @@ For \(m=1\) we have the isomorphism \(\mathrm{Sp}(2)\cong\mathrm{SL}(2,\mathbb{R
 
 \begin{equation*}
 \begin{aligned}
-{}^t\begin{Vmatrix}\alpha&\beta\\\gamma&\delta\end{Vmatrix}\cdot
-\begin{Vmatrix}0&-1\\1&0\end{Vmatrix}\cdot
-\begin{Vmatrix}\alpha&\beta\\\gamma&\delta\end{Vmatrix}
+{}^t\begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix}\cdot
+\begin{pmatrix}0&-1\\1&0\end{pmatrix}\cdot
+\begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix}
 &={}\\
-&=\begin{Vmatrix}0&-(\alpha\delta-\beta\gamma)\\\alpha\delta-\beta\gamma&0\end{Vmatrix}
-=\begin{Vmatrix}0&-1\\1&0\end{Vmatrix}
+&=\begin{pmatrix}0&-(\alpha\delta-\beta\gamma)\\\alpha\delta-\beta\gamma&0\end{pmatrix}
+=\begin{pmatrix}0&-1\\1&0\end{pmatrix}
 \end{aligned}
 \end{equation*}
 imply that \(\alpha\delta-\beta\gamma=1\). \BookProofEnd{}
@@ -541,14 +541,14 @@ K=(E+A)^{-1}(E-A),\qquad A=(E+K)^{-1}(E-K),
 \begin{equation*}
 t^n\chi_A(1/t)=\pm\chi_A(t).
 \end{equation*}
-\BookExerciseStart{7}{}{book:statement:3:1:exercise:7}Let \(A=[A_{(1)},\ldots,\allowbreak A_{(n)}]\) be any matrix whose rows are pairwise orthogonal. Prove that
+\BookExerciseStart{7}{}{book:statement:3:1:exercise:7}Let \(A=(A_{(1)},\ldots,\allowbreak A_{(n)})\) be any matrix whose rows are pairwise orthogonal. Prove that
 
 \begin{equation*}
 |\det A|=\|A_{(1)}\|\cdot\|A_{(2)}\|\cdots\|A_{(n)}\|
 \end{equation*}
 \BookExerciseContinue{}where the norm is the standard vector norm in \(\mathbb{R}^n\).
 
-\BookExerciseStart{8}{}{book:statement:3:1:exercise:8}Let \(X=[X_{(1)},\ldots,\allowbreak X_{(n)}]\) be any matrix in \(M_n(\mathbb{R})\). Prove that
+\BookExerciseStart{8}{}{book:statement:3:1:exercise:8}Let \(X=(X_{(1)},\ldots,\allowbreak X_{(n)})\) be any matrix in \(M_n(\mathbb{R})\). Prove that
 
 \begin{equation*}
 |\det X|\leqslant\|X_{(1)}\|\cdot\|X_{(2)}\|\cdots\|X_{(n)}\|
@@ -856,7 +856,7 @@ d(\mathbf{x},\mathbf{y})=\left(\sum_{i=1}^{n}|x_i-y_i|^2\right)^{1/2},
 \begin{equation*}
 d_1(\mathbf{x},\mathbf{y})=\max(|x_i-y_i|),\qquad d_2(\mathbf{x},\mathbf{y})=\sum_{i=1}^{n}|x_i-y_i|
 \end{equation*}
-are complete. (Check that \(d_1\) and \(d_2\) are metrics. For \(d\) this follows from Example \ref{book:statement:3:2:example:2}.)
+are complete. (Check that \(d_1\) and \(d_2\) are metrics. For \(d\) this follows from Example \ref{book:statement:3:2:example:3}.)
 
 Let \(V\) be a real or complex vector space with a metric \(d\). The case in which \(d\) satisfies two additional conditions is particularly important.
 
@@ -1158,7 +1158,7 @@ For a symmetric operator (a real self-adjoint operator), Lemma \ref{book:stateme
 Choose in \(L\) an orthonormal basis \((\mathbf{e}_1,\mathbf{e}_2)\). The matrix of \(\mathcal{A}_L\) in this basis is the symmetric \(2\times2\) matrix
 
 \begin{equation*}
-A_L=\begin{Vmatrix}a&b\\b&d\end{Vmatrix}
+A_L=\begin{pmatrix}a&b\\b&d\end{pmatrix}
 \end{equation*}
 with characteristic polynomial
 
@@ -1186,7 +1186,7 @@ We are now ready to prove the main theorem.
 \OriginalAnchor{133}
 the restriction of \(\mathcal{A}\) to \(V'\) and repeating the argument, we find an eigenvector \(\mathbf{e}_2\) with \(\mathcal{A}\mathbf{e}_2=\lambda_2\mathbf{e}_2\), \(\|\mathbf{e}_2\|=1\), and \(\lambda_2\in\mathbb{R}\). The linear span \(\langle\mathbf{e}_1,\mathbf{e}_2\rangle\) is invariant under \(\mathcal{A}\), so its orthogonal complement is invariant and has dimension \(\dim V-2\). Continuing in this way, by induction on \(\dim V\) or by repeating the procedure as many times as necessary, we obtain the required \(n=\dim V\) mutually orthogonal unit vectors \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\). \BookProofEnd{}
 
-\BookStatementStart\BookNumberedStatement{remark}{book:statement:3:3:remark:2}\textbf{\BookStatementHead{neutral}{Remark \BookStatementValue}.} We have shown that the characteristic equation of any symmetric matrix \(A\in M_n(\mathbb{R})\) has only real roots. We can therefore apply the theorems of Descartes, Budan–Fourier, and Sturm from [ВА I] to study the relative positions of these roots. The geometric and algebraic multiplicities of each root \(\lambda\) of \(\chi_A(t)=0\) coincide, as follows directly from Theorem \ref{book:statement:3:3:theorem:6} here and Theorem \ref{book:statement:2:3:theorem:6} of Ch. \ref{book:chapter:2}, § \ref{book:section:2:3}.
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:3:3:remark:2}\textbf{\BookStatementHead{neutral}{Remark \BookStatementValue}.} We have shown that the characteristic equation of any symmetric matrix \(A\in M_n(\mathbb{R})\) has only real roots. We can therefore apply the theorems of Descartes, Budan–Fourier, and Sturm from [IA~I] to study the relative positions of these roots. The geometric and algebraic multiplicities of each root \(\lambda\) of \(\chi_A(t)=0\) coincide, as follows directly from Theorem \ref{book:statement:3:3:theorem:6} here and Theorem \ref{book:statement:2:3:theorem:6} of Ch. \ref{book:chapter:2}, § \ref{book:section:2:3}.
 
 \BookStatementStart\BookNumberedStatement{remark}{book:statement:3:3:remark:3}\textbf{\BookStatementHead{neutral}{Remark \BookStatementValue}.} By Theorem \ref{book:statement:3:3:theorem:6}, every self-adjoint operator \(\mathcal{A}\colon V\to V\) has \(n=\dim V\) pairwise orthogonal eigendirections. The action of \(\mathcal{A}\) amounts to stretching the space in the \(k\)th direction by a factor of \(|\lambda_k|\), where \(\lambda_k\) is the corresponding eigenvalue. When \(\lambda_k<0\), there is also a reflection across the hyperplane orthogonal to the \(k\)th direction.
 
@@ -1337,12 +1337,12 @@ Conversely, an operator with a matrix \(A\) of the form \eqref{book:equation:3:3
 A diagonal unitary matrix \(A\) is usually written as
 
 \begin{equation*}
-A=\begin{Vmatrix}
+A=\begin{pmatrix}
 e^{i\varphi_1} & & & \\
 &e^{i\varphi_2} & & \\
 & &\ddots & \\
 & & &e^{i\varphi_n}
-\end{Vmatrix},
+\end{pmatrix},
 \end{equation*}
 using Euler’s formula \(e^{i\varphi}=\cos\varphi+i\sin\varphi\).
 
@@ -1353,46 +1353,46 @@ V=V_1\oplus V_2\oplus\ldots\oplus V_m,
 \end{equation}
 on each of which \(\mathcal{A}\) induces an orthogonal linear operator. Putting together orthonormal bases in \(V_i\), \(i=1,\ldots,\allowbreak m\), gives an orthonormal basis in \(V\). We obtain what is called a \emph{canonical basis} for the orthogonal linear operator \(\mathcal{A}\) by requiring that no two-dimensional subspace in \eqref{book:equation:3:3:11:1} split into a direct sum of one-dimensional invariant subspaces. We can always arrange this and will assume that \eqref{book:equation:3:3:11:1} has this property.
 
-Now consider the matrix of \(\mathcal{A}\) in the canonical basis. If \(A_i:=[\mathcal{A}|_{V_i}]\) is the matrix of the restriction of \(\mathcal{A}\) to \(V_i\), then
+Now consider the matrix of \(\mathcal{A}\) in the canonical basis. If \(A_i:=\operatorname{Mat}(\mathcal{A}|_{V_i})\) is the matrix of the restriction of \(\mathcal{A}\) to \(V_i\), then
 
 \begin{equation*}
 A=A_1\dotplus\ldots\dotplus A_m=
-\begin{Vmatrix}
+\begin{pmatrix}
 A_1 & & & \\
 &A_2 & & \\
 & &\ddots & \\
 & & &A_m
-\end{Vmatrix}.
+\end{pmatrix}.
 \end{equation*}
 Thus it suffices to consider the case in which \(V\) has no nonzero proper invariant subspaces and \(\dim V=1\) or \(\dim V=2\). If \(\dim V=1\)\footnote{Translator’s note. The original said there were no invariant subspaces. The zero space and the whole space are always invariant.}
 \OriginalAnchor{138}
 and \(V=\langle\mathbf{e}\rangle\) with \(\|\mathbf{e}\|=1\), then \(\mathcal{A}\mathbf{e}=\lambda\mathbf{e}\) with \(\lambda=\pm1\) (Lemma \ref{book:statement:3:3:lemma:4}). If \(\dim V=2\) and \(V=\langle\mathbf{e}_1,\mathbf{e}_2\rangle\) with \((\mathbf{e}_i\mid\mathbf{e}_j)=\delta_{ij}\), then in this orthonormal basis
 
 \begin{equation*}
-A=\begin{Vmatrix}a&b\\c&d\end{Vmatrix},\qquad a,b,c,d\in\mathbb{R}.
+A=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad a,b,c,d\in\mathbb{R}.
 \end{equation*}
 Suppose that \(\det A=ad-bc=-1\). Then the characteristic polynomial \(\chi_A(t)=t^2-(a+d)t-1\) has two real roots, so \(\mathcal{A}\) has an eigenvector. This contradicts the condition imposed on \(V\). We conclude that \(\det A=1\). The usual formula for the inverse matrix \(A^{-1}\) gives
 
 \begin{equation*}
-A^{-1}=\begin{Vmatrix}d&-b\\-c&a\end{Vmatrix}.
+A^{-1}=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.
 \end{equation*}
 On the other hand, by orthogonality,
 
 \begin{equation*}
-A^{-1}={}^tA=\begin{Vmatrix}a&c\\b&d\end{Vmatrix}.
+A^{-1}={}^tA=\begin{pmatrix}a&c\\b&d\end{pmatrix}.
 \end{equation*}
 Comparing the two expressions for \(A^{-1}\), we obtain
 
 \begin{equation*}
-A=\begin{Vmatrix}a&-c\\c&a\end{Vmatrix},\qquad a^2+c^2=1.
+A=\begin{pmatrix}a&-c\\c&a\end{pmatrix},\qquad a^2+c^2=1.
 \end{equation*}
 Thus, with \(a=\cos\varphi\) and \(c=\sin\varphi\), we have
 
 \begin{equation*}
-A=\begin{Vmatrix}
+A=\begin{pmatrix}
 \cos\varphi&-\sin\varphi\\
 \sin\varphi&\cos\varphi
-\end{Vmatrix},
+\end{pmatrix},
 \end{equation*}
 so the linear operator \(\mathcal{A}\) acts as a rotation in the plane \(V\).
 
@@ -1401,7 +1401,7 @@ Suppose the first \(r\) summands \(V_1,\ldots,\allowbreak V_r\) in \eqref{book:e
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:3:theorem:10}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{For every orthogonal linear operator \(\mathcal{A}\) on \(V\), there is an orthonormal basis of \(V\) in which the matrix of the operator is}
 
 \begin{equation*}
-\begin{Vmatrix}
+\begin{pmatrix}
 \cos\varphi_1&-\sin\varphi_1&&&&&\\
 \sin\varphi_1&\cos\varphi_1&&&&&\\
 &&\ddots&&&&\\
@@ -1409,7 +1409,7 @@ Suppose the first \(r\) summands \(V_1,\ldots,\allowbreak V_r\) in \eqref{book:e
 &&&\sin\varphi_r&\cos\varphi_r&&\\
 &&&&&-E_k&\\
 &&&&&&E_l
-\end{Vmatrix},\qquad k+l+2r=n.
+\end{pmatrix},\qquad k+l+2r=n.
 \end{equation*}
 \OriginalAnchor{139}
 \refstepcounter{subsection}\label{book:subsection:3:3:7}
@@ -1595,11 +1595,11 @@ Conversely, suppose \(\mathcal{A}\mathcal{B}=\mathcal{B}\mathcal{A}\). By Lemma 
 Theorem \ref{book:statement:3:3:theorem:6} and the remarks that follow it show that for every positive definite operator \(\mathcal{A}\) there is an orthonormal basis of \(V\) in which its matrix \(A\) has diagonal form
 
 \begin{equation}\label{book:equation:3:3:14:1}
-A=\begin{Vmatrix}
+A=\begin{pmatrix}
 \lambda_1 & & \\
 & \ddots & \\
 & & \lambda_n
-\end{Vmatrix}
+\end{pmatrix}
 \end{equation}
 with positive eigenvalues \(\lambda_1,\ldots,\allowbreak \lambda_n\in\mathbb{R}\). Conversely, interpret any matrix \(A\) of the form \eqref{book:equation:3:3:14:1} as the matrix of a Hermitian (symmetric) operator \(\mathcal{A}\) relative to some orthonormal basis of \(V\). Then the condition \(\lambda_1>0,\ldots,\allowbreak \lambda_n>0\) ensures that \(\mathcal{A}\) is positive definite. We denote this property by \(\mathcal{A}>0\).
 
@@ -1702,14 +1702,14 @@ But if \(\mathcal{Q}\) commutes with \(\mathcal{P}^2\), then \(\mathcal{Q}\) com
 \BookExerciseStart{2}{}{book:statement:3:3:exercise:2}A \emph{Jacobi matrix} is a real matrix of the form
 
 \begin{equation*}
-J=\begin{Vmatrix}
+J=\begin{pmatrix}
 a_1&-b_1&0&\dots&0&0\\
 -c_1&a_2&-b_2&\dots&0&0\\
 0&-c_2&a_3&\dots&0&0\\
 \hdotsfor{6}\\
 \dots&\dots&\dots&\dots&a_{n-1}&-b_{n-1}\\
 0&0&0&\dots&-c_{n-1}&a_n
-\end{Vmatrix},\qquad b_ic_i>0,\quad 1\leqslant i\leqslant n-1.
+\end{pmatrix},\qquad b_ic_i>0,\quad 1\leqslant i\leqslant n-1.
 \end{equation*}
 \BookExerciseContinue{}Prove that \(\operatorname{Spec}(J)\) is always real and simple.
 
@@ -1723,7 +1723,7 @@ a_1&-b_1&0&\dots&0&0\\
 
 \BookExerciseStart{7}{}{book:statement:3:3:exercise:7}Let \(\mathcal{A}\) and \(\mathcal{B}\) be Hermitian (symmetric) operators, and suppose that one of them, say \(\mathcal{A}\), is positive definite. Prove that \(\operatorname{Spec}(\mathcal{AB})\) is real.
 
-\BookExerciseStart{8}{}{book:statement:3:3:exercise:8}Let \(q(\mathbf{x})\) be a quadratic form on a Euclidean space \(\mathbb{E}\) with inner product \((*\mid *)\). At which points of the unit sphere \((\mathbf{x}\mid\mathbf{x})=1\) does \(q\) attain its maximum or minimum? More generally, at which points of the unit sphere does \(q\) take a stationary value, so that all its directional derivatives vanish there? Prove the following statement.
+\BookExerciseStart{8}{}{book:statement:3:3:exercise:8}Let \(q(\mathbf{x})\) be a quadratic form on a Euclidean space \(\mathbb{E}\) with inner product \((*\mid *)\). At which points of the unit sphere \((\mathbf{x}\mid\mathbf{x})=1\) does \(q\) attain its maximum or minimum? More generally, at which points of the unit sphere does \(q\) take a stationary value, so that its directional derivative along every tangent direction to the sphere vanishes there? Prove the following statement.
 
 \BookExerciseContinue{}\emph{The quadratic form \(q(\mathbf{x})\) takes stationary values at precisely those points of the unit sphere that correspond to eigenvectors of the symmetric operator \(\mathcal{F}\) defined by \(q(\mathbf{x})=(\mathcal{F}\mathbf{x}\mid\mathbf{x})\).}
 
@@ -1779,7 +1779,7 @@ As we have seen several times, reducing the matrix of a linear operator \(\mathc
 \BookStatementStart\BookNumberedStatement{example}{book:statement:3:4:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let \(n=2m\), and let \(\mathcal{J}\) be the operator with matrix
 
 \begin{equation}\label{book:equation:3:4:1:1}
-J=\begin{Vmatrix}
+J=\begin{pmatrix}
 0&-1&&&&&\\
 1&0&&&&&\\
 &&0&-1&&&\\
@@ -1787,7 +1787,7 @@ J=\begin{Vmatrix}
 &&&&\ddots&&\\
 &&&&&0&-1\\
 &&&&&1&0
-\end{Vmatrix}
+\end{pmatrix}
 \end{equation}
 \OriginalAnchor{148}
 (see the \hyperref[book:statement:1:4:corollary:unnumbered:p56]{corollary} to Theorem \ref{book:statement:1:4:theorem:9} in Chapter \ref{book:chapter:1}, § \ref{book:section:1:4}). Clearly \(\mathcal{J}\) defines a complex structure on \(V\), since \(J^2=-E\).
@@ -1901,7 +1901,7 @@ Under this decomposition we write the \(\mathbb{C}\)-linear operator \(\mathcal{
 the matrix in the basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n;\,i\mathbf{e}_1,\ldots,\allowbreak i\mathbf{e}_n)\) of \(U_{\mathbb{R}}\) for the realified operator \(\mathcal{A}_{\mathbb{R}}\) is
 
 \begin{equation}\label{book:equation:3:4:4:1}
-A_{\mathbb{R}}=\begin{Vmatrix}A_1&-A_2\\A_2&A_1\end{Vmatrix}.
+A_{\mathbb{R}}=\begin{pmatrix}A_1&-A_2\\A_2&A_1\end{pmatrix}.
 \end{equation}
 We see that only certain linear operators on \(U_{\mathbb{R}}\) arise as realifications of operators on \(U\).
 
@@ -1920,18 +1920,18 @@ In other words, \(\mathcal{L}(U)_{\mathbb{R}}\) is a subalgebra of \(\mathcal{L}
 In our basis, the linear operator \(\mathcal{J}\) representing the complex structure has matrix
 
 \begin{equation}\label{book:equation:3:4:5:1}
-J_0=\begin{Vmatrix}0&-E\\E&0\end{Vmatrix},\qquad E=E_n.
+J_0=\begin{pmatrix}0&-E\\E&0\end{pmatrix},\qquad E=E_n.
 \end{equation}
 By construction \(\mathcal{A}_{\mathbb{R}}\cdot\mathcal{J}=\mathcal{J}\cdot\mathcal{A}_{\mathbb{R}}\), in agreement with the readily verified matrix identity \(A_{\mathbb{R}}\cdot J_0=J_0\cdot A_{\mathbb{R}}\). Moreover, from the condition
 
 \begin{equation*}
-\begin{Vmatrix}A_1&A_3\\A_2&A_4\end{Vmatrix}\cdot\begin{Vmatrix}0&-E\\E&0\end{Vmatrix}
-=\begin{Vmatrix}0&-E\\E&0\end{Vmatrix}\cdot\begin{Vmatrix}A_1&A_3\\A_2&A_4\end{Vmatrix},
+\begin{pmatrix}A_1&A_3\\A_2&A_4\end{pmatrix}\cdot\begin{pmatrix}0&-E\\E&0\end{pmatrix}
+=\begin{pmatrix}0&-E\\E&0\end{pmatrix}\cdot\begin{pmatrix}A_1&A_3\\A_2&A_4\end{pmatrix},
 \end{equation*}
 which becomes, upon multiplying the block matrices,
 
 \begin{equation*}
-\begin{Vmatrix}A_3&-A_1\\A_4&-A_2\end{Vmatrix}=\begin{Vmatrix}-A_2&-A_4\\A_1&A_3\end{Vmatrix},
+\begin{pmatrix}A_3&-A_1\\A_4&-A_2\end{pmatrix}=\begin{pmatrix}-A_2&-A_4\\A_1&A_3\end{pmatrix},
 \end{equation*}
 we obtain \(A_3=-A_2\) and \(A_4=A_1\). Thus every \(2n\times 2n\) matrix over \(\mathbb{R}\) that commutes with \(J_0\) has the form \eqref{book:equation:3:4:4:1}.
 
@@ -1979,10 +1979,10 @@ We now prove the following.
 
 \begin{equation*}
 \begin{gathered}
-\det\mathcal{A}_{\mathbb{R}}=\det A_{\mathbb{R}}=\det\begin{Vmatrix}A_1&-A_2\\A_2&A_1\end{Vmatrix}=\\
-=\det\begin{Vmatrix}A_1+iA_2&-A_2+iA_1\\A_2&A_1\end{Vmatrix}
-=\det\begin{Vmatrix}A_1+iA_2&0\\A_2&A_1-iA_2\end{Vmatrix}=\\
-=\det\begin{Vmatrix}A&0\\A_2&\overline{A}\end{Vmatrix}
+\det\mathcal{A}_{\mathbb{R}}=\det A_{\mathbb{R}}=\det\begin{pmatrix}A_1&-A_2\\A_2&A_1\end{pmatrix}=\\
+=\det\begin{pmatrix}A_1+iA_2&-A_2+iA_1\\A_2&A_1\end{pmatrix}
+=\det\begin{pmatrix}A_1+iA_2&0\\A_2&A_1-iA_2\end{pmatrix}=\\
+=\det\begin{pmatrix}A&0\\A_2&\overline{A}\end{pmatrix}
 =\det A\cdot\det\overline{A}=|\det A|^2.\quad\square
 \end{gathered}
 \end{equation*}
@@ -2198,7 +2198,7 @@ The general problem stated above is based on considering an orthonormal system o
 \begin{equation*}
 (\varphi_i\mid\varphi_j)=\delta_{ij}
 \end{equation*}
-and linear combinations \(\sum_i\alpha_i\varphi_i(t)\) with coefficients \(\alpha_i\) that depend on the function \(f\in C_2(a,b)\) being “approximated.” The approximation problem is meaningful only if the functions \(\varphi_i(t)\) are sufficiently well behaved, being infinitely differentiable or even analytic.
+and linear combinations \(\sum_i\alpha_i\varphi_i(t)\) with coefficients \(\alpha_i\) that depend on the function \(f\in C_2(a,b)\) being “approximated.” In this subsection we take the functions \(\varphi_i(t)\) to be infinitely differentiable, or even analytic.
 
 If the function \(f(t)\) describes a periodic process in physics or mechanics, it is natural to construct the system \(\{\varphi_n(t)\}\) from the elementary periodic functions \(\sin nt,\ \cos nt,\ n=0,1,\ldots\). In general, the usual space of polynomials \(\mathbb{R}[t]\) provides a good source of orthonormal systems. The system \(\{\varphi_n(t)\}\) is constructed simply by applying successively the Gram–Schmidt orthogonalization process we already know. We will soon look at these two important examples (\(\sin\), \(\cos\), and \(\mathbb{R}[t]\)). For now, let us make precise what it means to approximate, or find an approximation to, the function \(f(t)\).
 
@@ -2321,7 +2321,7 @@ x_1(\mathbf{e}_1\mid\mathbf{e}_j)+x_2(\mathbf{e}_2\mid\mathbf{e}_j)+\ldots+x_m(\
 Use equation \eqref{book:equation:3:5:3:1}, replacing \(\varphi_j\) by \(\mathbf{e}_j\). If \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m\) form an orthonormal system, then \(x_j=(f\mid\mathbf{e}_j),\ 1\leqslant j\leqslant m\) is the desired solution. It would be unnatural to tie the existence of a solution, that is, the possibility of dropping a unique perpendicular from \(f\) to \(U\), to a particular basis. We know that any basis can be orthogonalized. Thus system \eqref{book:equation:3:5:6:1} always has a unique solution. This means that the determinant
 
 \begin{equation*}
-\det\bigl\|(\mathbf{e}_i\mid\mathbf{e}_j)\bigr\|_{1\leqslant i,j\leqslant m},
+\det\bigl((\mathbf{e}_i\mid\mathbf{e}_j)\bigr)_{1\leqslant i,j\leqslant m},
 \end{equation*}
 \OriginalAnchor{160}
 called the \emph{Gram determinant} of the system of vectors \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m\), is nonzero. The Gram determinant is clearly zero if one of the vectors \(\mathbf{e}_k\) is a linear combination of the others. In effect, we have proved the following theorem.
@@ -2372,7 +2372,7 @@ determinate “normal” system
 (\mathbf{e}_1\mid\mathbf{e}_n)x_1^0+(\mathbf{e}_2\mid\mathbf{e}_n)x_2^0+\ldots+(\mathbf{e}_n\mid\mathbf{e}_n)x_n^0=(\mathbf{f}\mid\mathbf{e}_n)
 \end{gathered}
 \end{equation*}
-with Gram determinant \(\det\|(\mathbf{e}_i\mid\mathbf{e}_j)\|\ne0\).
+with Gram determinant \(\det\bigl((\mathbf{e}_i\mid\mathbf{e}_j)\bigr)\ne0\).
 
 \refstepcounter{subsection}\label{book:subsection:3:5:4}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Trigonometric polynomials.}{4. Trigonometric polynomials.}}

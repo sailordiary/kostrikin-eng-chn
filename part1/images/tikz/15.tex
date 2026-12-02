@@ -1,0 +1,17 @@
+% Figure 15, source p. 141. Inclusions among matrix groups.
+\begin{tikzpicture}[book diagram,x=1cm,y=0.88cm,
+  vertex/.style={circle,draw,fill=white,inner sep=0pt,minimum size=3pt}]
+  \coordinate (R) at (0,4.2);
+  \coordinate (Q) at (-1.15,3.15);
+  \coordinate (SR) at (1.15,3.15);
+  \coordinate (SQ) at (0,2.1);
+  \coordinate (SZ) at (0,1.05);
+  \coordinate (e) at (0,0);
+  \draw (R)--(Q)--(SQ)--(SR)--cycle (SQ)--(SZ)--(e);
+  \node[vertex,label=above:{$\mathrm{GL}_n(\mathbb R)$}] at (R) {};
+  \node[vertex,label=left:{$\mathrm{GL}_n(\mathbb Q)$}] at (Q) {};
+  \node[vertex,label=right:{$\mathrm{SL}_n(\mathbb R)$}] at (SR) {};
+  \node[vertex,label=right:{$\mathrm{SL}_n(\mathbb Q)$}] at (SQ) {};
+  \node[vertex,label=right:{$\mathrm{SL}_n(\mathbb Z)$}] at (SZ) {};
+  \node[vertex,label=right:{$e$}] at (e) {};
+\end{tikzpicture}

@@ -1,0 +1,26 @@
+% Adapted from the AlJabr-1 font setup.
+% Copyright 2018 Wen-Wei Li. Licensed under CC BY 4.0.
+% See SOURCES.md and AlJabr-LICENSE.txt.
+\ProvidesFile{aj-fonts.tex}
+
+% Keep fontspec's default Latin Modern families for Western text.
+\newfontfamily\BookOriginalScriptFont{Noto Serif}
+\DeclareRobustCommand{\BookOriginalScript}[1]{{\BookOriginalScriptFont #1}}
+
+\setCJKmainfont[ItalicFont=AR PL UKai CN]{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+
+\setCJKfamilyfont{kai}{AR PL UKai CN}
+\setCJKfamilyfont{song}[ItalicFont=AR PL UKai CN]{Noto Serif CJK SC}
+\setCJKfamilyfont{fangsong}{Noto Serif CJK SC}
+\setCJKfamilyfont{hei}{Noto Sans CJK SC}
+\setCJKfamilyfont{hei2}{Noto Sans CJK SC}
+\setCJKfamilyfont{sectionfont}{Noto Sans CJK SC}
+\setCJKfamilyfont{pffont}{Noto Sans CJK SC}
+
+\newcommand{\kaishu}{\CJKfamily{kai}}
+\newcommand{\songti}{\CJKfamily{song}}
+\newcommand{\heiti}{\CJKfamily{hei}}
+\newcommand{\thmheiti}{\CJKfamily{hei2}}
+\newcommand{\fangsong}{\CJKfamily{fangsong}}

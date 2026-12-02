@@ -1,7 +1,7 @@
 \chapter[\BookHeading{空间与型}{空间与型}]{空间与型}
 \label{book:chapter:1}
 \OriginalAnchor{011}
-荒野中的森林与精心养护的公园，或与人们整齐栽种的林地有什么不同，想来无须解释。尽管三者各有不同，共同之处却多得很。一个既没尝过蘑菇、也不懂欣赏修剪齐整的草坪的外星来客，大概只会看见成片的绿色，其间遍布高矮不一、形状各异的东西，也就是我们所说的树。把本章同 [\BookOriginalScript{ВА} I] 第 2 章作一比较，也会碰到类似的情形。那一章讲的是\Term{坐标空间}{coordinate space}。我们将借助公理引入抽象的线性空间。因为其中的元素叫作\Term{向量}{vector}，所以下文更多地称它为\Term{向量空间}{vector space}。这套公理实质上早在 1888 年就由朱塞佩·皮亚诺（Giuseppe Peano）建立，十分适合研究在线性代数中居于核心地位的\Term{线性映射}{linear map}理论，特别是\Term{线性算子}{linear operator}理论。这时，\Term{矩阵}{matrix}的概念似乎退居次要地位。首要的是所研究对象的不变性质，这些性质不依赖于\Term{基}{basis}的选取。
+野生的森林、精心养护的公园、人们整齐栽种的林地，三者的区别想来无须解释。它们也有许多共同之处。一个既没尝过蘑菇、也不懂欣赏修剪齐整的草坪的外星来客，大概只会看见成片的绿色，其间遍布高矮不一、形状各异的东西，也就是我们所说的树。本章与 [IA~I] 第 2 章的关系，也有些相似。那一章讲的是\Term{坐标空间}{coordinate space}。我们将借助公理引入抽象的线性空间。因为其中的元素叫作\Term{向量}{vector}，所以下文更多地称它为\Term{向量空间}{vector space}。这套公理实质上早在 1888 年就由朱塞佩·皮亚诺（Giuseppe Peano）建立，十分适合研究在线性代数中居于核心地位的\Term{线性映射}{linear map}理论，特别是\Term{线性算子}{linear operator}理论。这时，\Term{矩阵}{matrix}的概念似乎退居次要地位。首要的是所研究对象的不变性质，这些性质不依赖于\Term{基}{basis}的选取。
 
 不过，在深入这片抽象的森林之前，不妨再到那座整饬的公园里走一趟，重温长度为 \(n\) 的\Term{行向量}{row vector}所构成的具体空间。我们特意重述一部分熟悉的内容，让读者更容易过渡到抽象的情形。
 
@@ -9,7 +9,7 @@
 \BookSectionLabel{book:section:1:1}
 \subsection[\BookHeading{引入动机与公理化}{引入动机与公理化}]{引入动机与公理化}
 \label{book:subsection:1:1:1}
-在 [\BookOriginalScript{ВА} I, 第 2 章] 中，我们研究了 \(n\) 维向量空间 \(\mathbb{R}^n=\{(x_1,\ldots,\allowbreak x_n)\mid x_i\in\mathbb{R}\}\)，其中的元素是长度为 \(n\) 的行。我们还研究了线性映射 \(\mathbb{R}^n\to\mathbb{R}^m\)，它们与 \(m\times n\) 的矩阵一一对应。当 \(m=n\) 时，线性映射 \(\varphi_A:\mathbb{R}^n\to\mathbb{R}^n\) 成为\Term{双射}{bijection}的充要条件是\Term{行列式}{determinant}满足 \(\det A\ne0\)。借助这一条件，可以用\Term{克拉默法则}{Cramer's rule}求解与 \(\varphi_A\) 及 \(\mathbb{R}^n\) 中某个固定向量相联系的\Term{线性方程组}{system of linear equations}。当 \(\det A=0\) 时，\Term{齐次线性方程组}{homogeneous linear system}的解构成 \(\mathbb{R}^n\) 的一个\Term{向量子空间}{vector subspace}。不过，正如我们当时指出的，这个向量子空间（更确切地说，这个\textbf{线性生成空间}，linear span）是性质不同的对象。虽然 \(\mathbb{R}^n\) 有一组基 \((1,0,\ldots,\allowbreak 0),\ldots,\allowbreak (0,\ldots,\allowbreak 0,1)\)，但线性生成空间 \(U\subset\mathbb{R}^n\) 通常没有这种形式的基。这种不便源于 \(\mathbb{R}^n\) 过于具体。
+在 [IA~I, 第 2 章] 中，我们研究了 \(n\) 维向量空间 \(\mathbb{R}^n=\{(x_1,\ldots,\allowbreak x_n)\mid x_i\in\mathbb{R}\}\)，其中的元素是长度为 \(n\) 的行。我们还研究了线性映射 \(\mathbb{R}^n\to\mathbb{R}^m\)，它们与 \(m\times n\) 的矩阵一一对应。当 \(m=n\) 时，线性映射 \(\varphi_A:\mathbb{R}^n\to\mathbb{R}^n\) 成为\Term{双射}{bijection}的充要条件是\Term{行列式}{determinant}满足 \(\det A\ne0\)。借助这一条件，可以用\Term{克拉默法则}{Cramer's rule}求解与 \(\varphi_A\) 及 \(\mathbb{R}^n\) 中某个固定向量相联系的\Term{线性方程组}{system of linear equations}。当 \(\det A=0\) 时，\Term{齐次线性方程组}{homogeneous linear system}的解构成 \(\mathbb{R}^n\) 的一个\Term{向量子空间}{vector subspace}。不过，正如我们当时指出的，这个向量子空间（更确切地说，这个\textbf{线性生成空间}，linear span）是性质不同的对象。虽然 \(\mathbb{R}^n\) 有一组基 \((1,0,\ldots,\allowbreak 0),\ldots,\allowbreak (0,\ldots,\allowbreak 0,1)\)，但线性生成空间 \(U\subset\mathbb{R}^n\) 通常没有这种形式的基。这种不便源于 \(\mathbb{R}^n\) 过于具体。
 
 \OriginalAnchor{012}
 实际上，我们此前用到、下文将重新列出的性质 VS\textsubscript{1}–VS\textsubscript{8} 也适用于 \(\mathbb{R}^n\) 以外的空间。以学校里学过的微分方程 \(d^2x/dt^2+x=0\) 为例。它的\Term{通解}{general solution}可以写成 \(x(t)=\alpha\sin t+\beta\cos t\)。如果 \(\alpha_0,\beta_0\) 使得 \(\alpha_0\sin t+\beta_0\cos t=0\) 对一切 \(t\) 都成立，那么依次取 \(t_1=\pi/2\) 和 \(t_2=0\)，便得到 \(\alpha_0=0=\beta_0\)。由此可见，\Term{特解}{particular solution} \(\sin t\) 和 \(\cos t\) 具有\Term{线性无关性}{linear independence}。按照下面的定义，方程 \(d^2x/dt^2+x=0\) 的全体解构成一个二维向量空间。
@@ -33,7 +33,7 @@
 \BookHangingLabel{1}{VS\textsubscript{7}:}\((\alpha+\beta)\mathbf{x}=\alpha\mathbf{x}+\beta\mathbf{x}\)；
 \BookHangingLabel{1}{VS\textsubscript{8}:}\(\lambda(\mathbf{x}+\mathbf{y})=\lambda\mathbf{x}+\lambda\mathbf{y}\)。
 
-请注意，在等式 VS\textsubscript{7} 的左边，符号 \(+\) 作用于域 \(\mathfrak{K}\) 中的元素（即标量），而在右边则作用于向量。严格说来，宜用不同的符号表示加法群 \(V\) 与域 \(\mathfrak{K}\) 中的加法（例如 \(\oplus\) 和 \(+\)），也宜用不同的符号表示 \(\mathfrak{K}\times V\) 上及 \(\mathfrak{K}\) 中的乘法（例如 \(\odot\) 和 \(\cdot\)）。通常，具体指的是哪种运算从上下文便可看出，因此不必这样区分。不过，为了说明这一点的意义并防止可能的错误，不妨考虑正实数集 \(V=\mathbb{R}_{+}\)。令 \(x\oplus y=xy\)（即 \(\mathbb{R}\) 中的普通乘法），并令 \(\lambda\odot x=x^\lambda\)（即将 \(x\in\mathbb{R}_{+}\) 取 \(\lambda\in\mathbb{R}\) 次幂），就不难验证公理 VS\textsubscript{1}–VS\textsubscript{8} 均成立。\BookMarginHint{1}因此 \(V\) 是 \(\mathbb{R}\) 上的向量空间。在这个空间里，\allowbreak
+请注意，在等式 VS\textsubscript{7} 的左边，符号 \(+\) 作用于域 \(\mathfrak{K}\) 中的元素（即标量），而在右边则作用于向量。严格说来，最好用不同的符号表示加法群 \(V\) 与域 \(\mathfrak{K}\) 中的加法（例如 \(\oplus\) 和 \(+\)），也宜用不同的符号表示 \(\mathfrak{K}\times V\) 上及 \(\mathfrak{K}\) 中的乘法（例如 \(\odot\) 和 \(\cdot\)）。通常，具体指的是哪种运算从上下文便可看出，因此不必这样区分。不过，为了说明这一点的意义并防止可能的错误，不妨考虑正实数集 \(V=\mathbb{R}_{+}\)。令 \(x\oplus y=xy\)（即 \(\mathbb{R}\) 中的普通乘法），并令 \(\lambda\odot x=x^\lambda\)（即将 \(x\in\mathbb{R}_{+}\) 取 \(\lambda\in\mathbb{R}\) 次幂），就可以逐条验证公理 VS\textsubscript{1}–VS\textsubscript{8}。\BookMarginHint{1}因此 \(V\) 是 \(\mathbb{R}\) 上的向量空间。在这个空间里，\allowbreak
 \OriginalAnchor{013}%
 充当零向量的是 \(1\in\mathbb{R}_{+}\)。显然，这时若沿用通常的记号 \(x+y=xy\)、\(\lambda x=x^\lambda\)，很容易让人困惑。
 
@@ -57,9 +57,9 @@
 \begin{equation*}
 \lambda_1\mathbf{x}_1+\ldots+\lambda_n\mathbf{x}_n=\sum_{i=1}^{n}\lambda_i\mathbf{x}_i,
 \end{equation*}
-它称为向量 \(\mathbf{x}_i\) 的\Term{线性组合}{linear combination}，系数为 \(\lambda_i\)。更一般地，若 \(I\) 是一个可能无限的指标族，且 \(M=\{\mathbf{x}_i\in V\mid i\in I\}\) 是 \(V\) 中的一个向量子集，那么在构造线性组合 \(\sum_{i\in I}\lambda_i\mathbf{x}_i\) 时\CJKglue
+它称为向量 \(\mathbf{x}_i\) 的\Term{线性组合}{linear combination}，系数为 \(\lambda_i\)。更一般地，设 \(I\) 是一个可以无限的指标集，且 \(M=\{\mathbf{x}_i\in V\mid i\in I\}\) 是 \(V\) 中的一个向量子集，那么在构造线性组合 \(\sum_{i\in I}\lambda_i\mathbf{x}_i\) 时\CJKglue
 \OriginalAnchor{014}%
-其系数 \(\lambda_i\in\mathfrak{K}\) 可以任意选取，不过其中只有有限多个非零。显然，
+其系数 \(\lambda_i\in\mathfrak{K}\) 可任意选取，只要求其中至多有有限多个非零。显然，
 \begin{equation*}
 \lambda\left(\sum\lambda_i\mathbf{x}_i\right)=\sum(\lambda\lambda_i)\mathbf{x}_i
 \end{equation*}
@@ -78,7 +78,7 @@
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:1:1:definition:2}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 设 \(V\) 是域 \(\mathfrak{K}\) 上的向量空间，\(U\subset V\) 是它的一个子集，在 \(V\) 中构成\Term{加法子群}{additive subgroup}，且对数乘封闭。限制到 \(U\) 后，原先在 \(V\) 中定义的运算便赋予 \(U\) 一个向量空间结构。此时称它为 \(V\) 的向量子空间（也称\emph{线性子空间}）。
 
-任意多个向量子空间的交仍是向量子空间（见第 \ref{book:section:1:2} 节第 \ref{book:subsection:1:2:4} 小节开头。这是一个简单的练习，[\BookOriginalScript{ВА} I] 讨论了群的情形）。\BookMarginHint{2}可见，线性生成空间 \(\langle M\rangle\)（由向量族 \(M\subset V\) 张成）是 \(V\) 的一个向量子空间，而且显然 \(\langle M\rangle\) 是 \(V\) 中包含 \(M\) 的最小向量子空间。也可以说，\(\langle M\rangle\) 是由向量 \(\mathbf{x}\in M\) \emph{张成}，或由向量 \(\mathbf{x}\in M\) \emph{生成}的向量子空间。如果 \(M\) 本身就是一个向量子空间，那么 \(\langle M\rangle=M\)。
+任意多个向量子空间的交仍是向量子空间（见第 \ref{book:section:1:2} 节第 \ref{book:subsection:1:2:4} 小节开头。证明并不难，[IA~I] 已讨论过群的情形）。\BookMarginHint{2}可见，线性生成空间 \(\langle M\rangle\)（由向量族 \(M\subset V\) 张成）是 \(V\) 的一个向量子空间，显然，\(\langle M\rangle\) 还是 \(V\) 中包含 \(M\) 的最小向量子空间。也可以说，\(\langle M\rangle\) 是由向量 \(\mathbf{x}\in M\) \emph{张成}，或由向量 \(\mathbf{x}\in M\) \emph{生成}的向量子空间。如果 \(M\) 本身就是一个向量子空间，那么 \(\langle M\rangle=M\)。
 
 下面举几个后文会用到的向量空间的例子。
 
@@ -89,9 +89,9 @@
 更一般地，若域 \(\mathfrak{K}\) 是其\Term{子域}{subfield} \(\mathfrak{P}\) 的扩域，则 \(\mathfrak{K}\) 可视为 \(\mathfrak{P}\) 上的向量空间。例如，复数域 \(\mathbb{C}\) 是实数域 \(\mathbb{R}\) 上的向量空间，而 \(\mathbb{R}\) 是有理数域 \(\mathbb{Q}\) 上的向量空间。
 
 \OriginalAnchor{015}
-\BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:3}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}}（\emph{\(n\) 维坐标空间 \(\mathfrak{K}^n\)}。参见 [\BookOriginalScript{ВА} I, 第 2 章]，其中的域 \(\mathbb{R}\) 可换成任意域 \(\mathfrak{K}\)）。当 \(n=1\) 时，就得到上一例。我们很快会看到（见第 \ref{book:section:1:3} 节），任意向量子空间 \(U\subset\mathfrak{K}^n\) 都是某个齐次线性方程组的\Term{解空间}{solution space}。
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:3}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}}（\emph{\(n\) 维坐标空间 \(\mathfrak{K}^n\)}。参见 [IA~I, 第 2 章]，其中的域 \(\mathbb{R}\) 可换成任意域 \(\mathfrak{K}\)）。当 \(n=1\) 时，就得到上一例。我们很快会看到（见第 \ref{book:section:1:3} 节），任意向量子空间 \(U\subset\mathfrak{K}^n\) 都是某个齐次线性方程组的\Term{解空间}{solution space}。
 
-\BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:4}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}}（\textbf{函数空间}，function space）。[\BookOriginalScript{ВА} I, 第 1 章第 4 节第 1 小节] 引入了函数环 \(K^X\)。它实际上还可看作 \(K\) 上的向量空间（这时须将\textbf{环}，ring \(K\) 换成域）。设 \(X\) 是任意集合，\(\mathfrak{K}\) 是一个域，\(\mathfrak{K}^X\) 是所有映射（函数）\(f:X\to\mathfrak{K}\) 组成的集合，配备逐点加法和数乘运算：
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:4}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}}（\textbf{函数空间}，function space）。[IA~I, 第 1 章第 4 节第 1 小节] 引入了函数环 \(K^X\)。它实际上还可看作 \(K\) 上的向量空间（这时须将\textbf{环}，ring \(K\) 换成域）。设 \(X\) 是任意集合，\(\mathfrak{K}\) 是一个域，\(\mathfrak{K}^X\) 是所有映射（函数）\(f:X\to\mathfrak{K}\) 组成的集合，配备逐点加法和数乘运算：
 \begin{equation*}
 \begin{array}{ll}
 (f+g)(x)=f(x)+g(x)&\ForAll\quad x\in X;\\
@@ -106,7 +106,7 @@
 \begin{equation*}
 f=f(1)\delta_1+f(2)\delta_2+\ldots+f(n)\delta_n.
 \end{equation*}
-若集合 \(X\) 是无限集，就无法直接写出类似的展开式，因为给无限多个向量求和，需要先指定适当的拓扑。
+若集合 \(X\) 是无限集，就无法直接写出类似的展开式，因为要使无穷多个向量的和有意义，须先指定适当的拓扑。
 
 分析学中最常考察定义在整条实轴上或区间 \((a,b)\subset\mathbb{R}\) 上的实值函数。容易验证，向量空间 \(\mathbb{R}^{(a,b)}\) 包含若干向量子空间，例如所有连续函数组成的空间 \(\mathbb{R}_{\mathrm{cont}}^{(a,b)}\)，以及所有连续可微函数组成的空间 \(\mathbb{R}_{\mathrm{diff}}^{(a,b)}\) 等。这是因为函数相加或作数乘后，前述性质都仍然成立。
 
@@ -114,7 +114,7 @@ f=f(1)\delta_1+f(2)\delta_2+\ldots+f(n)\delta_n.
 
 \BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:6}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}设 \(g(t)\) 是闭区间 \([0,1]\) 上一个固定的连续实值函数，在某个区间 \(J\subset[0,1]\) 上处处非零。设 \(V_n(g)\) 是所有形如 \(f(t)g(t)\) 的函数组成的集合，其中 \(f(t)\) 是次数 \(\leqslant n-1\) 的多项式。那么 \(V_n(g)\) 是包含在 \(\mathbb{R}_{\mathrm{cont}}^J\) 中的向量空间。
 
-\BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:7}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}}（\textbf{矩阵空间}，space of matrices）。按矩阵运算的规则（见 [\BookOriginalScript{ВА} I, 第 2 章]），任意一个 \(m\times n\) 的矩形矩阵都可以乘以域 \(\mathfrak{K}\) 的元素，任意两个同样大小的矩阵都可以相加，运算结果仍是同样大小的矩阵。这里各条公理都成立，所以所有 \(m\times n\) 的矩阵构成一个向量空间。当 \(m=n\) 时，由\Term{方阵}{square matrix}组成的环 \(M_n(\mathfrak{K})\) 同时也是 \(\mathfrak{K}\) 上的一个向量空间，因此称为\Term{代数}{algebra}。我们将在第 \ref{book:chapter:2} 章第 \ref{book:section:2:2} 节给出一般定义，例 \ref{book:statement:1:1:example:2} 和例 \ref{book:statement:1:1:example:4} 中的对象也都满足该定义。
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:7}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}}（\textbf{矩阵空间}，space of matrices）。按矩阵运算的规则（见 [IA~I, 第 2 章]），任意一个 \(m\times n\) 的矩形矩阵都可以乘以域 \(\mathfrak{K}\) 的元素，任意两个同样大小的矩阵都可以相加，运算结果仍是同样大小的矩阵。这里各条公理都成立，所以所有 \(m\times n\) 的矩阵构成一个向量空间。当 \(m=n\) 时，由\Term{方阵}{square matrix}组成的环 \(M_n(\mathfrak{K})\) 同时也是 \(\mathfrak{K}\) 上的一个向量空间，因此称为\Term{代数}{algebra}。我们将在第 \ref{book:chapter:2} 章第 \ref{book:section:2:2} 节给出一般定义，例 \ref{book:statement:1:1:example:2} 和例 \ref{book:statement:1:1:example:4} 中的对象也都满足该定义。
 
 \OriginalAnchor{016}
 \BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:8}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。} 若矩阵 \(A\in M_n(\mathbb{Q})\) 的各行与各列的元素之和均相等，就称其为\textbf{半幻矩阵}（semimagic matrix，或\textbf{半幻方}，semimagic square）：
@@ -125,7 +125,7 @@ f=f(1)\delta_1+f(2)\delta_2+\ldots+f(n)\delta_n.
 
 参见 Van den Essen A. Magic squares and linear algebra[J]. The American Mathematical Monthly, 1990, 97 (1): 60-62.
 
-幻方自古以来就引人关注。它们在这里值得研究，理由很容易看出。半幻方所成的集合 \(\mathrm{SMag}_n(\mathbb{Q})\) 与幻方所成的集合 \(\mathrm{Mag}_n(\mathbb{Q})\)（其中包括所有 \(n\) 阶幻方），都是 \(\mathbb{Q}\) 上的向量空间，并且
+幻方自古以来就引人关注。这里要研究的是它们所构成的空间。半幻方所成的集合 \(\mathrm{SMag}_n(\mathbb{Q})\) 与幻方所成的集合 \(\mathrm{Mag}_n(\mathbb{Q})\)（其中包括所有 \(n\) 阶幻方），都是 \(\mathbb{Q}\) 上的向量空间，并且
 \begin{equation*}
 \mathrm{Mag}_n(\mathbb{Q})\subset\mathrm{SMag}_n(\mathbb{Q})\subset M_n(\mathbb{Q}).
 \end{equation*}
@@ -135,9 +135,9 @@ f=f(1)\delta_1+f(2)\delta_2+\ldots+f(n)\delta_n.
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 关于几何解释的几点说明}{3 关于几何解释的几点说明}}
 \textbf{\thesubsection\quad 关于几何解释的几点说明}\quad 通常把向量空间 \(V\) 称为\emph{实的}（当 \(\mathfrak{K}=\mathbb{R}\) 时）或\emph{复的}（当 \(\mathfrak{K}=\mathbb{C}\) 时）。这时标量就是通常意义下的数。从应用角度看，这两种情形最值得关注。不过，相当一部分理论与域 \(\mathfrak{K}\) 的性质无关。
 
-在我们生活的三维空间里，取所有从同一固定点出发的有向线段，就得到了向量空间的一个最自然的模型。将线段乘以数 \(\lambda\in\mathbb{R}\)，会把长度变为原长的 \(|\lambda|\) 倍；若 \(\lambda<0\)，方向同时反转。有向线段按平行四边形法则相加。如果约定能够通过\Term{平移}{translation}重合的两条有向线段相等，那么这个实向量空间也是自由几何向量所成的集合。\footnote{译者注。 原书将长度的伸缩倍数误作 \(\lambda\)，应为 \(|\lambda|\)。}
+在我们生活的三维空间里，取所有从同一固定点出发的有向线段，就得到了一个很自然的向量空间模型。将线段乘以数 \(\lambda\in\mathbb{R}\)，会把长度变为原长的 \(|\lambda|\) 倍；若 \(\lambda<0\)，方向同时反转。有向线段按平行四边形法则相加。如果约定能够通过\Term{平移}{translation}重合的两条有向线段相等，那么这个实向量空间也是自由几何向量所成的集合。\footnote{译者注。 原书将长度的伸缩倍数误作 \(\lambda\)，应为 \(|\lambda|\)。}
 
-物理三维空间 \(\mathbb{R}_{\Phi}^{3}\) 中的对象通常用图形来表示。遇到多维空间时（\textbf{维数}，dimension将在第 \ref{book:section:1:2} 节讨论），我们的直觉便经受严峻的考验。即便如此，经常借助几何图像依然既有用又必要。它能帮助我们建立牢固的联想，让理论变得生动。
+物理三维空间 \(\mathbb{R}_{\Phi}^{3}\) 中的对象通常用图形来表示。遇到多维空间时（\textbf{维数}，dimension将在第 \ref{book:section:1:2} 节讨论），原来的空间直觉就不那么可靠了。即便如此，经常借助几何图像依然既有用又必要。它能帮助我们建立牢固的联想，让理论变得生动。
 
 向量空间的几何之所以让人不习惯，也可能与域 \(\mathfrak{K}\) 的性质有关。例如，若 \(\mathfrak{K}=\mathbb{C}\)，那么 \(\mathbb{C}\) 上的直线就是一维坐标空间 \(\mathbb{C}^{1}\)。它可以直观地表示为复数平面 \(\mathbb{R}^{2}\)，这个平面不能与 \(\mathbb{C}^{2}\) 混淆。数 \(z=x+iy\in\mathbb{C}^{1}\) 对应于点 \((x,y)\in\mathbb{R}^2\)。乘以 \(a\neq 0\) 相当于\CJKglue
 \OriginalAnchor{017}%
@@ -145,19 +145,19 @@ f=f(1)\delta_1+f(2)\delta_2+\ldots+f(n)\delta_n.
 
 还要指出，物理空间 \(\mathbb{R}_{\Phi}^{3}\) 远比同维数的坐标空间拥有更丰富的结构，因为在 \(\mathbb{R}_{\Phi}^{3}\) 中，向量的长度、向量之间的夹角，以及图形的面积和体积都有定义。我们用图形来表示抽象向量空间的性质时，往往不自觉地把这些额外信息也带了进去，而此时抽象向量空间的公理还很简单。后续各章才会系统引入度量概念，丰富这套公理所描述的结构。
 
-从下面的例子还可以看出，向量空间 \(V\) 的几何性质在很大程度上取决于其标量所在的域。若 \(\mathfrak{K}\) 是\Term{有限域}{finite field}，那么从 \(\mathbb{R}^{3}\) 借来的几何图像便会显得“有孔”，因为 \(\mathfrak{K}\) 是离散的。不过，有时可以巧妙利用 \(\mathfrak{K}\) 的这一局限（见图 \ref{book:figure:01}），用另一类离散图形来表现 \(\mathfrak{K}\) 上的\Term{线性几何}{linear geometry}。例如，\(n\) 维坐标空间 \(\mathbb{F}_{2}^{n}\) 定义在二元素域 \(\mathbb{F}_{2}=\{0,1\}\cong\mathbb{Z}_{2}\) 上。这个空间可以自然地等同于顶点集 \(\{(\varepsilon_{1},\varepsilon_{2},\ldots,\allowbreak \varepsilon_{n});\ \varepsilon_{i}=0\) 或 \(\varepsilon_{i}=1\}\)。这些\Term{顶点}{vertex}来自 \(n\) 维立方体，该立方体位于 \(\mathbb{R}^{n}\) 中。
+从下面的例子还可以看出，向量空间 \(V\) 的几何性质在很大程度上取决于其标量所在的域。若 \(\mathfrak{K}\) 是\Term{有限域}{finite field}，那么从 \(\mathbb{R}^{3}\) 借来的几何图像便会显得“有孔”，因为 \(\mathfrak{K}\) 是离散的。不过，有时反倒可以利用 \(\mathfrak{K}\) 的这一特点（见图 \ref{book:figure:01}），用另一类离散图形来表现 \(\mathfrak{K}\) 上的\Term{线性几何}{linear geometry}。例如，\(n\) 维坐标空间 \(\mathbb{F}_{2}^{n}\) 定义在二元素域 \(\mathbb{F}_{2}=\{0,1\}\cong\mathbb{Z}_{2}\) 上。这个空间可以自然地等同于顶点集 \(\{(\varepsilon_{1},\varepsilon_{2},\ldots,\allowbreak \varepsilon_{n});\ \varepsilon_{i}=0\) 或 \(\varepsilon_{i}=1\}\)。这些\Term{顶点}{vertex}来自 \(n\) 维立方体，该立方体位于 \(\mathbb{R}^{n}\) 中。
 
 \begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
 \BookNumberedDiagram{01}
 \end{minipage}\end{figure}
 
 
-向量子空间 \(\Pi_{n}\) 由点 \((\varepsilon_{1},\varepsilon_{2},\ldots,\allowbreak \varepsilon_{n})\) 构成，这些点满足 \(\varepsilon_{1}+\varepsilon_{2}+\ldots+\varepsilon_{n}=0\)。它给出了最简单的单错检测码（回顾 \(1+0=0+1=1\)，\(0+0=0=1+1\)。见 [\BookOriginalScript{ВА} I，第 4 章，第 4 节，第 7 小节]）。具体来说，我们约定只有点 \((\varepsilon_{1},\varepsilon_{2},\ldots,\allowbreak \varepsilon_{n})\in\Pi_{n}\) 才对应编码后的信号。如果收到一个信号 \((\varepsilon_{1}',\varepsilon_{2}',\ldots,\allowbreak \varepsilon_{n}')\)，且 \(\varepsilon_{1}'+\varepsilon_{2}'+\ldots+\varepsilon_{n}'=1\)，就有充分理由断定消息在传输中受外界干扰而失真。当然，这种\Term{奇偶校验码}{parity-check code}无法检出两处错误，因为这时 \((\varepsilon_{1}',\varepsilon_{2}',\ldots,\allowbreak \varepsilon_{n}')\in\Pi_{n}\)。\footnote{译者注。 原书误称此码能纠正一处错误。翻转的位数为奇数时，模 \(2\) 的校验和会改变，错误因而可以检出。当 \(n\geqslant2\) 时，收到的 \(10\cdots0\) 与 \(00\cdots0\)、\(11\cdots0\) 都只差一位，故即使只翻转一位，也无法保证恢复原码字。}
+向量子空间 \(\Pi_{n}\) 由点 \((\varepsilon_{1},\varepsilon_{2},\ldots,\allowbreak \varepsilon_{n})\) 构成，这些点满足 \(\varepsilon_{1}+\varepsilon_{2}+\ldots+\varepsilon_{n}=0\)。它给出了最简单的单错检测码（回顾 \(1+0=0+1=1\)，\(0+0=0=1+1\)。见 [IA~I，第 4 章，第 4 节，第 7 小节]）。具体来说，我们约定只有点 \((\varepsilon_{1},\varepsilon_{2},\ldots,\allowbreak \varepsilon_{n})\in\Pi_{n}\) 才对应编码后的信号。如果收到一个信号 \((\varepsilon_{1}',\varepsilon_{2}',\ldots,\allowbreak \varepsilon_{n}')\)，且 \(\varepsilon_{1}'+\varepsilon_{2}'+\ldots+\varepsilon_{n}'=1\)，就有充分理由断定消息在传输中受外界干扰而失真。当然，这种\Term{奇偶校验码}{parity-check code}无法检出两处错误，因为这时 \((\varepsilon_{1}',\varepsilon_{2}',\ldots,\allowbreak \varepsilon_{n}')\in\Pi_{n}\)。\footnote{译者注。 原书误称此码能纠正一处错误。翻转的位数为奇数时，模 \(2\) 的校验和会改变，错误因而可以检出。当 \(n\geqslant2\) 时，收到的 \(10\cdots0\) 与 \(00\cdots0\)、\(11\cdots0\) 都只差一位，故即使只翻转一位，也无法保证恢复原码字。}
 
 \OriginalAnchor{018}
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
-\textbf{1.} 下列集合是否构成域 \(\mathbb{R}\) 上的向量空间？
+\BookExerciseNumber{1.1.1}{\textbf{1.}} 下列集合是否构成域 \(\mathbb{R}\) 上的向量空间？
 
 \BookHangingLabel{3}{a)}\(M_n(\mathbb{R})\) 中\Term{秩}{rank}为固定值 \(r\) 的矩阵；
 \BookHangingLabel{3}{b)}\Term{对称矩阵}{symmetric matrix}（\({}^tA=A\)），取自 \(M_n(\mathbb{R})\)；
@@ -167,13 +167,13 @@ f=f(1)\delta_1+f(2)\delta_2+\ldots+f(n)\delta_n.
 \BookHangingLabel{3}{f)}\(M_n(\mathbb{R})\) 中迹为正的矩阵；
 \BookHangingLabel{3}{g)}形如 \(f(t)=(a_1+\ldots+a_n)-a_1t-\ldots-a_nt^n\) 的多项式，其中 \(n\) 固定，且 \(a_i\in\mathbb{R}\)。
 
-\textbf{2.} 行向量的坐标空间 \(\mathbb{F}_p^n\) 有多少个元素？这里的行向量 \((x_1,\ldots,\allowbreak x_n)\) 长度为 \(n\)，分量取自有限域 \(\mathbb{F}_p\)，其中共有 \(p\) 个元素。在 \(\mathbb{F}_p^n\) 中，方程 \(\alpha_1x_1+\alpha_2x_2+\ldots+\alpha_nx_n=0\) 有多少个解？其中 \(\alpha_i\in\mathbb{F}_p\) 不全为零。
+\BookExerciseNumber{1.1.2}{\textbf{2.}} 行向量的坐标空间 \(\mathbb{F}_p^n\) 有多少个元素？这里的行向量 \((x_1,\ldots,\allowbreak x_n)\) 长度为 \(n\)，分量取自有限域 \(\mathbb{F}_p\)，其中共有 \(p\) 个元素。在 \(\mathbb{F}_p^n\) 中，方程 \(\alpha_1x_1+\alpha_2x_2+\ldots+\alpha_nx_n=0\) 有多少个解？其中 \(\alpha_i\in\mathbb{F}_p\) 不全为零。
 
 \section[\BookHeading{维数与基}{维数与基}]{维数与基}
 \BookSectionLabel{book:section:1:2}
 \subsection[\BookHeading{线性相关性}{线性相关性}]{线性相关性}
 \label{book:subsection:1:2:1}
-仿照 [\BookOriginalScript{ВА} I，第 2 章]，我们引入如下定义。
+仿照 [IA~I，第 2 章]，我们引入如下定义。
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:1:2:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 设向量 \(\mathbf{v}_1,\ldots,\allowbreak \mathbf{v}_n\) 属于空间 \(V\)。如果它们有一个非平凡的线性组合等于零，就称这组向量具有\Term{线性相关性}{linear dependence}。换言之，存在不全为零的标量 \(\alpha_1,\ldots,\allowbreak \alpha_n\)，使得
 \begin{equation*}
@@ -185,7 +185,7 @@ f=f(1)\delta_1+f(2)\delta_2+\ldots+f(n)\delta_n.
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:2:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} 向量 \(\mathbf{v}_1,\ldots,\allowbreak \mathbf{v}_n\)（\(n\geqslant 2\)）具有线性相关性，当且仅当其中一个是其余各个的线性组合。如果向量组 \(\mathbf{v}_1,\ldots,\allowbreak \mathbf{v}_n\) 的某个子组具有线性相关性，整组也具有线性相关性。换句话说，如果一个向量组具有线性无关性，它的任意子组也具有线性无关性。
 
-我们有意略去证明，因为它相当显然，只需重复 [\BookOriginalScript{ВА} I，第 2 章，第 1 节] 中相应定理的证明。那里实际上还证明了下面的定理。
+我们有意略去证明，因为它相当显然，只需重复 [IA~I，第 2 章，第 1 节] 中相应定理的证明。那里实际上还证明了下面的定理。
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:2:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} 在空间 \(V\) 中，如果具有线性无关性的向量组 \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_s\) 中的每个向量都能由向量组 \(\mathbf{f}_1,\ldots,\allowbreak \mathbf{f}_t\) 中的向量作线性组合得到，则 \(s\leqslant t\)。
 
@@ -214,11 +214,11 @@ x_1\mathbf{e}_1+\ldots+x_s\mathbf{e}_s
 \alpha_{t1}x_1+\alpha_{t2}x_2+\ldots+\alpha_{ts}x_s &= 0.
 \end{aligned}
 \end{equation*}
-按假设 \(s>t\)，这个齐次线性方程组有一个非零解 \((\beta_1,\ldots,\allowbreak \beta_s)\)（参见 [\BookOriginalScript{ВА} I，第 1 章第 3 节，推论 2]，以及 [\BookOriginalScript{ВА} I，第 4 章第 3 节]，后一处对系数取自任意标量域的线性方程组作了一个对这里的论证很重要的说明）。于是 \(\beta_1\mathbf{e}_1+\ldots+\beta_s\mathbf{e}_s=\mathbf{0}\) 给出了一个非平凡的线性关系，与定理的假设矛盾。因此 \(s\leqslant t\)。\BookProofEnd{}
+按假设 \(s>t\)，这个齐次线性方程组有一个非零解 \((\beta_1,\ldots,\allowbreak \beta_s)\)（参见 [IA~I，第 1 章第 3 节，推论 2]，以及 [IA~I，第 4 章第 3 节]，后一处对系数取自任意标量域的线性方程组作了对这里的论证很重要的说明）。于是 \(\beta_1\mathbf{e}_1+\ldots+\beta_s\mathbf{e}_s=\mathbf{0}\) 给出了一个非平凡的线性关系，与定理的假设矛盾。因此 \(s\leqslant t\)。\BookProofEnd{}
 
 \BookStatementStart\BookStatementLabel{book:statement:1:2:corollary:unnumbered:p19}{推论}\textbf{\BookStatementHead{result}{推论}。}\emph{任意两个等价且各自具有线性无关性的向量组，若同在} \(V\) \emph{中，就含有相同数目（可能无穷多个）的向量。}
 
-如果两组向量中，任一组的每个向量都是另一组中向量的线性组合，就称这两组向量\emph{等价}。当然，两个等价且各自具有线性相关性的向量组可以含有不同数目的向量。两个等价的向量组也可能一组具有线性无关性，另一组具有线性相关性。但若从 \(V\) 中给定的向量组里任取两个具有线性无关性的极大子组（\emph{极大}是指加入更多向量后，所得子组便不再具有线性无关性），那么这两个子组含有相同数目的向量。应用定理 \ref{book:statement:1:2:theorem:1} 和定理 \ref{book:statement:1:2:theorem:2} 即可证明。\footnote{译者注。 前面的论证比较的是有限向量组。若 \(B,C\) 是同一线性生成空间的两组无限基，将 \(B\) 中每个向量写成 \(C\) 中向量的有限线性组合。所有这些有限支集的并恰为 \(C\)，因为任何遗漏的基向量都无法由 \(B\) 张成。因此 \(|C|\leqslant |B|\cdot\aleph_0=|B|\)。交换两组基得反向不等式。}
+如果两组向量中，任一组的每个向量都是另一组中向量的线性组合，就称这两组向量\emph{等价}。当然，两个等价且各自具有线性相关性的向量组可以含有不同数目的向量。两个等价的向量组也可能一组线性无关性，另一组线性相关性。但若从 \(V\) 中给定的向量组里任取两个具有线性无关性的极大子组（\emph{极大}是指加入更多向量后，所得子组便不再具有线性无关性），那么这两个子组含有相同数目的向量。应用定理 \ref{book:statement:1:2:theorem:1} 和定理 \ref{book:statement:1:2:theorem:2} 即可证明。\footnote{译者注。 前面的论证比较的是有限向量组。若 \(B,C\) 是同一线性生成空间的两组无限基，将 \(B\) 中每个向量写成 \(C\) 中向量的有限线性组合。所有这些有限支集的并恰为 \(C\)，因为任何遗漏的基向量都无法由 \(B\) 张成。因此 \(|C|\leqslant |B|\cdot\aleph_0=|B|\)。交换两组基得反向不等式。}
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:1:2:definition:2}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 给定一组向量，取其中任意一个线性无关的极大子组。这个子组所含向量的个数称为原向量组的秩。
 
@@ -238,7 +238,7 @@ x_1\mathbf{e}_1+\ldots+x_s\mathbf{e}_s
 \begin{enumerate}
 \renewcommand{\labelenumi}{\theenumi)}
 \item 
-坐标空间 \(\mathfrak{K}^n\) 的维数为 \(n\)（参见 [\BookOriginalScript{ВА} I，第 2 章]）。倘若并非如此，我们就不得不承认这个维数定义不完善。
+坐标空间 \(\mathfrak{K}^n\) 的维数为 \(n\)（参见 [IA~I，第 2 章]）。倘若并非如此，我们就不得不承认这个维数定义不完善。
 
 \item 
 大小为 \(m\times n\) 的矩阵空间的维数为 \(mn\)。只要把矩阵的各个元素排成长度为 \(mn\) 的一行，并将 \(m\times n\) 矩阵的空间与坐标空间 \(\mathfrak{K}^{mn}\) 等同起来，就容易看出这一点。
@@ -257,7 +257,7 @@ x_1\mathbf{e}_1+\ldots+x_s\mathbf{e}_s
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:1:2:definition:4}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 设 \(V\) 是 \(n\) 维向量空间，其基域为 \(\mathfrak{K}\)。任取 \(n\) 个具有线性无关性的向量 \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\in V\)，它们组成的向量组称为该空间 \(V\) 的（有限线性）基。
 
-为方便起见，约定零维空间的基是空的向量集合。\(V\) 中基的存在性由 \(n\) 维空间的定义直接可知。下面的定理将说明，如何由给定的基实际构造出新的基。
+为方便起见，约定零维空间的基是空的向量集合。\(V\) 中基的存在性由 \(n\) 维空间的定义直接可知。下面的定理说明怎样从给定的基出发，构造新的基。
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:2:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设} \(V\) \emph{是} \(\mathfrak{K}\) \emph{上的向量空间，其基为} \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\)。\emph{则下列结论成立：}
 
@@ -305,7 +305,7 @@ x_1\mathbf{e}_1+\ldots+x_s\mathbf{e}_s
 \alpha_1\mathbf{f}_1+\ldots+\alpha_s\mathbf{f}_s
 +\beta_1\mathbf{e}_{i_1}+\ldots+\beta_t\mathbf{e}_{i_t}=\mathbf{0}
 \end{equation*}
-必有系数 \(\beta_k\ne 0\)，其中 \(k\) 是非零的这类系数的最大下标。这样一来，向量 \(\mathbf{e}_{i_k}\) 就能由 \eqref{book:equation:1:2:2:1} 中在它之前的各向量线性表示，与构造矛盾。另一方面，由 i)，\(V\) 中的每个向量都可由基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 线性表示，因此也可由 \eqref{book:equation:1:2:1:1} 线性表示，进而可由 \eqref{book:equation:1:2:2:1} 线性表示。于是，具有线性无关性的向量组 \eqref{book:equation:1:2:2:1} 是极大的。它是空间 \(V\) 的一个基，而 \(\mathbf{e}_{i_1},\ldots,\allowbreak \mathbf{e}_{i_t}\) 就是所求补入的向量。\BookProofEnd{}
+其中必有某个系数 \(\beta_k\ne 0\)，这里取 \(k\) 为这类非零系数的最大下标。这样一来，向量 \(\mathbf{e}_{i_k}\) 就能由 \eqref{book:equation:1:2:2:1} 中在它之前的各向量线性表示，与构造矛盾。另一方面，由 i)，\(V\) 中的每个向量都可由基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 线性表示，因此也可由 \eqref{book:equation:1:2:1:1} 线性表示，进而可由 \eqref{book:equation:1:2:2:1} 线性表示。于是，具有线性无关性的向量组 \eqref{book:equation:1:2:2:1} 是极大的。它是空间 \(V\) 的一个基，而 \(\mathbf{e}_{i_1},\ldots,\allowbreak \mathbf{e}_{i_t}\) 就是所求补入的向量。\BookProofEnd{}
 
 \OriginalAnchor{022}
 证明 ii) 时所用的论证，传统上称为\Term{施泰尼茨交换原理}{Steinitz exchange principle}。由 ii) 直接得到
@@ -314,7 +314,7 @@ V_1\mathrel{\underset{\ne}{\subset}}V_2\Longrightarrow r_1<r_2,
 \end{equation*}
 其中 \(V_1,V_2\) 是 \(V\) 的向量子空间，维数分别为 \(r_1,r_2\)。
 
-\BookStatementStart\BookNumberedStatement{remark}{book:statement:1:2:remark:1}\textbf{\BookStatementHead{neutral}{注 \BookStatementValue}。}有限维空间 \(V\) 的各个基所含元素的个数相同。有时可以把基视为 \(V\) 的一个子集。不过，采用矩阵形式来处理时，基中各元素的编号或次序很重要，后面会看到这一点。基的指标集带有什么结构，大多取决于问题本身；指标也并不总是自然数。例如，由\BookOriginalScript{δ} 函数组成的基 \((\delta_x\mid x\in X)\)（见第 \ref{book:section:1:1} 节例 \ref{book:statement:1:1:example:4}）属于空间 \(\mathfrak{K}^X\)，其中 \(\mathfrak{K}\) 是域，\(|X|<\infty\)。自然可以用元素 \(x\in X\) 给这个基编号。若 \(X\) 还是\Term{有限群}{finite group}，则向量空间 \(\mathfrak{K}^X\)，也就是由定义在 \(X\) 上、取值于域 \(\mathfrak{K}\) 的函数组成的空间，可以赋予维数为 \(|X|\)、以 \(\mathfrak{K}\) 为基域的代数结构（见第 \ref{book:section:1:1} 节第 \ref{book:subsection:1:1:2} 小节末尾的定义）。为此，令
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:1:2:remark:1}\textbf{\BookStatementHead{neutral}{注 \BookStatementValue}。}有限维空间 \(V\) 的各个基所含元素的个数相同。有时可以把基视为 \(V\) 的一个子集。不过，采用矩阵形式来处理时，基中各元素的编号或次序很重要，后面会看到这一点。基的指标集具有什么结构，主要取决于所讨论的问题。指标也可以取自然数以外的对象。例如，由\BookOriginalScript{δ} 函数组成的基 \((\delta_x\mid x\in X)\)（见第 \ref{book:section:1:1} 节例 \ref{book:statement:1:1:example:4}）属于空间 \(\mathfrak{K}^X\)，其中 \(\mathfrak{K}\) 是域，\(|X|<\infty\)。自然可以用元素 \(x\in X\) 给这个基编号。若 \(X\) 还是\Term{有限群}{finite group}，则向量空间 \(\mathfrak{K}^X\)，也就是由定义在 \(X\) 上、取值于域 \(\mathfrak{K}\) 的函数组成的空间，可以赋予维数为 \(|X|\)、以 \(\mathfrak{K}\) 为基域的代数结构（见第 \ref{book:section:1:1} 节第 \ref{book:subsection:1:1:2} 小节末尾的定义）。为此，令
 \begin{equation*}
 \delta_x\ast\delta_{x'}=\delta_{xx'}\qquad\forall x,x'\in X
 \end{equation*}
@@ -359,12 +359,12 @@ f(\alpha),\quad f'(\alpha),\quad \ldots,\quad \frac{f^{(n-1)}(\alpha)}{(n-1)!}.
 \end{equation}
 系数 \(a_{ij}\in\mathfrak{K}\) 确定矩阵
 \begin{equation*}
-A=(a_{ij})=\begin{Vmatrix}
+A=(a_{ij})=\begin{pmatrix}
 a_{11}&a_{12}&\ldots&a_{1n}\\
 a_{21}&a_{22}&\ldots&a_{2n}\\
 \cdots&\cdots&\cdots&\cdots\\
 a_{n1}&a_{n2}&\ldots&a_{nn}
-\end{Vmatrix},
+\end{pmatrix},
 \end{equation*}
 它称为从基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 到 \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\) 的\Term{换基矩阵}{change-of-basis matrix}。值得强调的是，向量 \(\mathbf{e}'_j\) 关于基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 的坐标就是第 \(j\) 列的各个元素，这里所指的矩阵为 \(A\)。
 
@@ -389,7 +389,7 @@ a_{n1}&a_{n2}&\ldots&a_{nn}
 \lambda_n&=a_{n1}\lambda'_1+a_{n2}\lambda'_2+\ldots+a_{nn}\lambda'_n,
 \end{aligned}
 \end{equation}
-或者，按我们在 [\BookOriginalScript{ВА} I，第 2 章] 中的写法，
+或者，按我们在 [IA~I，第 2 章] 中的写法，
 \begin{equation*}\label{book:equation:1:2:4-prime:1}
 X=AX',\tag{$4'$}
 \end{equation*}
@@ -407,7 +407,7 @@ X'=A^{-1}X,\qquad A^{-1}=(a'_{ij}).
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:2:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{当一个空间从基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\)（该空间为 \(V\)）换到基 \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\)，且换基由矩阵 \(A\) 确定时，向量在新基下的坐标可由旧坐标经过可逆线性变换得到，其矩阵为 \(A^{-1}\)。}
 
-值得注意的是，若由公式 \eqref{book:equation:1:2:3:1} 用原基明确表示带撇的新基，那么公式 \eqref{book:equation:1:2:4:1} 自然给出的是用带撇的新坐标表示旧坐标的关系（留意求和的次序）。反过来用旧坐标表示新坐标，则须对换基矩阵求逆，计算比较繁琐。借助坐标，可以把向量运算化为标量运算（例如对 \(\mathbb{R}\) 中的数作运算）。选取合适的\Term{坐标系}{coordinate system}，也就是合适的基，往往能大幅简化计算。接下来我们将利用基或坐标系的概念，从代数上把维数相同的向量空间等同起来。
+值得注意的是，若由公式 \eqref{book:equation:1:2:3:1} 用原基明确表示带撇的新基，那么公式 \eqref{book:equation:1:2:4:1} 自然给出的是用带撇的新坐标表示旧坐标的关系（留意求和的次序）。反过来用旧坐标表示新坐标，则须对换基矩阵求逆，计算比较繁琐。借助坐标，可以把向量运算化为标量运算（例如对 \(\mathbb{R}\) 中的数作运算）。选取合适的\Term{坐标系}{coordinate system}，也就是合适的基，往往能大幅简化计算。接下来将用基或坐标系说明，维数相同的向量空间在代数上是怎样对应的。
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:1:2:definition:6}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}对向量空间 \(V\) 和 \(W\)，设它们同在域 \(\mathfrak{K}\) 上。若存在一个双射 \(f:V\to W\)，满足下式，则称这两个空间\Term{同构}{isomorphism}：
 \begin{equation}\label{book:equation:1:2:6:1}
@@ -445,11 +445,11 @@ f(\alpha\mathbf{x}+\beta\mathbf{y})
 \end{equation*}
 这正表明该映射具有同构的性质。\BookProofEnd{}
 
-这个定理实质上说，在 \(V\) 中选定一个基之后，就可以转到 \(\mathfrak{K}^n\) 中。不过，如果只在 \(\mathfrak{K}^n\) 中研究线性问题，就会很不方便，因为我们真正要得到的是完全不依赖于基特殊性质的结论。此外，转到 \(\mathfrak{K}^n\) 后，许多向量空间的直观意义也会丢失，例如通常的三维空间、多项式空间等。
+这个定理实质上说，在 \(V\) 中选定一个基之后，就可以转到 \(\mathfrak{K}^n\) 中。不过，如果只在 \(\mathfrak{K}^n\) 中研究线性问题，就会很不方便，因为我们真正要得到的是完全不依赖于基特殊性质的结论。此外，直接转到 \(\mathfrak{K}^n\)，常会使我们看不出原来向量空间的直观含义，例如通常的三维空间或多项式空间的含义。
 
 \textbf{提醒。}两个向量空间 \(V,W\) 之间若存在同构，它只在以下两种特殊情形中是唯一的。a) \(V=W=\{\mathbf{0}\}\)。b) \(\dim V=1=\dim W\)，且 \(\mathfrak{K}\) 是二元素域（试证明）。\BookMarginHint{5}在其他所有情形下，同构都有多个。
 
-有时，两个向量空间之间可以定义一个同构，它不依赖于任何任意选择，例如在 \(V\) 和 \(W\) 中选择基。我们把这类同构称为\Term{典范同构}{canonical isomorphism}或\Term{自然同构}{natural isomorphism}，其余则称为“偶然的”同构。下一节会遇到自然同构的一个典型例子。
+有时，两个向量空间之间可以定义一个同构，它无须作任意选择，例如无须在 \(V\) 和 \(W\) 中各选一个基。我们把这类同构称为\Term{典范同构}{canonical isomorphism}或\Term{自然同构}{natural isomorphism}，其余则称为“偶然的”同构。下一节会遇到自然同构的一个典型例子。
 
 \OriginalAnchor{026}
 \subsection[\BookHeading{向量子空间的交与和}{向量子空间的交与和}]{向量子空间的交与和}
@@ -478,7 +478,7 @@ U=\{\mathbf{u}_1+\mathbf{u}_2\mid\mathbf{u}_1\in U_1,\ \mathbf{u}_2\in U_2\}.
 \begin{equation*}
 \dim U=k,\qquad\dim W=l,\qquad\dim(U\cap W)=m.
 \end{equation*}
-由于 \((U\cap W)\subset U,W\)，可知 \(m\leqslant k,\ m\leqslant l\)。在 \(U\cap W\) 中选取一个基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)\)。由定理 \ref{book:statement:1:2:theorem:3}，可将它一方面补成基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m;\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_{k-m})\)，它是向量子空间 \(U\) 的基，另一方面补成基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m;\mathbf{b}_1,\ldots,\allowbreak \mathbf{b}_{l-m})\)，它是向量子空间 \(W\) 的基。和 \(U+W\) 中的每个向量都可写成 \(\mathbf{u}+\mathbf{w}\)，其中 \(\mathbf{u}\in U,\ \mathbf{w}\in W\)。因此
+由于 \((U\cap W)\subset U,W\)，可知 \(m\leqslant k,\ m\leqslant l\)。在 \(U\cap W\) 中选取一个基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)\)。由定理 \ref{book:statement:1:2:theorem:3}，可把它补成 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m;\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_{k-m})\)，作为向量子空间 \(U\) 的一组基；也可把它补成 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m;\mathbf{b}_1,\ldots,\allowbreak \mathbf{b}_{l-m})\)，作为向量子空间 \(W\) 的一组基。和 \(U+W\) 中的每个向量都可写成 \(\mathbf{u}+\mathbf{w}\)，其中 \(\mathbf{u}\in U,\ \mathbf{w}\in W\)。因此
 \begin{equation*}
 U+W=\langle\mathbf{e}_1,\ldots,\mathbf{e}_m;\mathbf{a}_1,\ldots,\mathbf{a}_{k-m};\mathbf{b}_1,\ldots,\mathbf{b}_{l-m}\rangle.
 \end{equation*}
@@ -509,7 +509,7 @@ U+W=\langle\mathbf{e}_1,\ldots,\mathbf{e}_m;\mathbf{a}_1,\ldots,\mathbf{a}_{k-m}
 
 关于这里采用的术语，说明如下。
 
-\BookStatementStart\BookNumberedStatement{remark}{book:statement:1:2:remark:2}\textbf{\BookStatementHead{neutral}{注 \BookStatementValue}。} \(n\) 维空间 \(V\) 存在任何更小维数的向量子空间。将 \(V\) 放在下列向量子空间链的末尾，一看便知。
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:1:2:remark:2}\textbf{\BookStatementHead{neutral}{注 \BookStatementValue}。} \(n\) 维空间 \(V\) 中，每一种更低的维数都有相应的向量子空间。从以下以 \(V\) 为末项的向量子空间链就能看出这一点。
 \begin{equation*}
 0\subset V_1\subset V_2\subset\cdots\subset V_{n-1}\subset V_n=V=\langle\mathbf{e}_1,\ldots,\mathbf{e}_n\rangle,
 \end{equation*}
@@ -537,7 +537,7 @@ U=U_1+U_2+\cdots+U_m
 \begin{equation*}
 U=U_1\oplus U_2\oplus\cdots\oplus U_m.
 \end{equation*}
-只要求 \eqref{book:equation:1:2:9:1} 对零向量有唯一的写法，也足以使和 \eqref{book:equation:1:2:8:1} 成为直和，即
+要证明和 \eqref{book:equation:1:2:8:1} 是直和，只须证明零向量按 \eqref{book:equation:1:2:9:1} 分解的方式唯一，即
 \begin{equation*}
 \mathbf{0}=\mathbf{u}_1+\mathbf{u}_2+\cdots+\mathbf{u}_m\implies\mathbf{u}_1=\mathbf{0},\ \mathbf{u}_2=0,\ \ldots,\ \mathbf{u}_m=0.
 \end{equation*}
@@ -545,7 +545,7 @@ U=U_1\oplus U_2\oplus\cdots\oplus U_m.
 \begin{equation*}
 \mathbf{u}_1+\mathbf{u}_2+\cdots+\mathbf{u}_m=\mathbf{u}=\mathbf{u}'_1+\mathbf{u}'_2+\cdots+\mathbf{u}'_m
 \end{equation*}
-可以得到 \(\mathbf{0}=(\mathbf{u}_1-\mathbf{u}'_1)+(\mathbf{u}_2-\mathbf{u}'_2)+\cdots+(\mathbf{u}_m-\mathbf{u}'_m)\)，其中 \(\mathbf{u}_i-\mathbf{u}'_i\in U_i\)。根据假设，\(\mathbf{u}_i-\mathbf{u}'_i=\mathbf{0}\)（\(1\leqslant i\leqslant m\)），也就是 \(\mathbf{u}_1=\mathbf{u}'_1\)、\(\mathbf{u}_2=\mathbf{u}'_2\)、…、\(\mathbf{u}_m=\mathbf{u}'_m\)，因此满足直和分解的要求。
+可以得到 \(\mathbf{0}=(\mathbf{u}_1-\mathbf{u}'_1)+(\mathbf{u}_2-\mathbf{u}'_2)+\cdots+(\mathbf{u}_m-\mathbf{u}'_m)\)，其中 \(\mathbf{u}_i-\mathbf{u}'_i\in U_i\)。根据假设，\(\mathbf{u}_i-\mathbf{u}'_i=\mathbf{0}\)（\(1\leqslant i\leqslant m\)），也就是 \(\mathbf{u}_1=\mathbf{u}'_1\)、\(\mathbf{u}_2=\mathbf{u}'_2\)、…、\(\mathbf{u}_m=\mathbf{u}'_m\)，所以两个分解相同。
 
 约定如下记号：
 \begin{equation*}
@@ -619,7 +619,7 @@ U_i\cap(U_1+\cdots+\widehat{U}_i+\cdots+U_m)=\mathbf{0}
 
 \subsection[\BookHeading{商空间}{商空间}]{商空间}
 \label{book:subsection:1:2:6}
-一般来说，给定向量子空间 \(L\subset V\) 可以有多个互补向量子空间 \(M\subset V\)，满足 \(V=L\oplus M\)。但是，所有这样的补空间都同构于同一个向量空间，后者完全由 \(V\) 和 \(L\) 以不变的方式构造出来，无须任意选择。
+一般来说，给定向量子空间 \(L\subset V\) 可以有多个互补向量子空间 \(M\subset V\)，满足 \(V=L\oplus M\)。但是，所有这样的补空间都同构于同一个向量空间，这个空间由 \(V\) 和 \(L\) 直接构造，无须额外作出任何选择。
 
 把 \(V\) 和 \(L\) 看作加法记号下的阿贝尔群。集合
 \begin{equation*}
@@ -644,7 +644,7 @@ U_i\cap(U_1+\cdots+\widehat{U}_i+\cdots+U_m)=\mathbf{0}
 
 \BookStatementStart\setcounter{bookexample}{6}\BookNumberedStatement{example}{book:statement:1:2:example:7}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}设 \(V=\mathbb{R}^2\) 是\Term{坐标平面}{coordinate plane}，\(L\) 是 \(x\) 轴。与之互补的向量子空间 \(M\) 可以是任何经过 \(O\) 且不同于水平轴的直线（见图 \ref{book:figure:02}）。
 
-补空间 \(M\) 与每一条平行于 \(x\) 轴的直线恰好相交于一点，所以 \(M\) 为所有这类直线组成的集合提供了参数。这个集合正是 \(V/L\)。
+补空间 \(M\) 与每一条平行于 \(x\) 轴的直线恰好相交于一点，所以可以用 \(M\) 上的点为这些平行线编号。这个集合正是 \(V/L\)。
 
 \begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
 \BookNumberedDiagram{02}
@@ -670,49 +670,49 @@ U_i\cap(U_1+\cdots+\widehat{U}_i+\cdots+U_m)=\mathbf{0}
 \OriginalAnchor{032}
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
-\textbf{1.} 给定维数 \(k\)（\(1\leqslant k\leqslant n\)），问 \(n\) 维向量空间 \(V\) 在域 \(\mathbb{F}_q\)（含 \(q\) 个元素）上有多少个这一维数的向量子空间？
+\BookExerciseNumber{1.2.1}{\textbf{1.}} 给定维数 \(k\)（\(1\leqslant k\leqslant n\)），设 \(n\) 维向量空间 \(V\) 定义在域 \(\mathbb{F}_q\) 上（该域含 \(q\) 个元素）。这个空间有多少个给定维数的向量子空间？
 
-\textbf{2.} 求下列各类 \(n\) 阶实方阵所成空间的维数：a) 对称矩阵；b) 反对称矩阵；c) \Term{矩阵的迹}{trace of a matrix}为零的矩阵。
+\BookExerciseNumber{1.2.2}{\textbf{2.}} 求下列各类 \(n\) 阶实方阵所成空间的维数：a) 对称矩阵；b) 反对称矩阵；c) \Term{矩阵的迹}{trace of a matrix}为零的矩阵。
 
-\textbf{3.} 考虑一元多项式 \(f(t)\) 所成的空间，其中次数 \(\leqslant n\) 且 \(f(1)=0\)。这个空间的维数是多少？求它的一组基。
+\BookExerciseNumber{1.2.3}{\textbf{3.}} 考虑一元多项式 \(f(t)\) 所成的空间，其中次数 \(\leqslant n\) 且 \(f(1)=0\)。这个空间的维数是多少？求它的一组基。
 
-\textbf{4.} 证明和 \(U=U_1+U_2+\ldots+U_m\) 是直和，当且仅当
+\BookExerciseNumber{1.2.4}{\textbf{4.}} 证明和 \(U=U_1+U_2+\ldots+U_m\) 是直和，当且仅当
 \begin{equation*}
 (U_1+\ldots+U_{i-1})\cap U_i=\mathbf{0},\qquad 1<i\leqslant m.
 \end{equation*}
-\textbf{5.} 求从基 \((1,t,\ldots,\allowbreak t^{n-1})\)（属于空间 \(P_n\)）到同一空间的基 \((1,(t-\alpha),\ldots,\allowbreak (t-\alpha)^{n-1})\) 的换基矩阵。
+\BookExerciseNumber{1.2.5}{\textbf{5.}} 求从基 \((1,t,\ldots,\allowbreak t^{n-1})\)（属于空间 \(P_n\)）到同一空间的基 \((1,(t-\alpha),\ldots,\allowbreak (t-\alpha)^{n-1})\) 的换基矩阵。
 
-\textbf{6.} 设 \(\theta\) 是在 \(\mathbb{Q}\) 上不可约的多项式 \(f\in\mathbb{Q}[t]\) 的一个复根。求在 \(\mathbb{Q}\) 上的空间 \(\mathbb{Q}[\theta]=\langle 1,\theta,\ldots,\allowbreak \theta^k,\ldots\rangle_{\mathbb{Q}}\) 的维数。
+\BookExerciseNumber{1.2.6}{\textbf{6.}} 设 \(\theta\) 是在 \(\mathbb{Q}\) 上不可约的多项式 \(f\in\mathbb{Q}[t]\) 的一个复根。求在 \(\mathbb{Q}\) 上的空间 \(\mathbb{Q}[\theta]=\langle 1,\theta,\ldots,\allowbreak \theta^k,\ldots\rangle_{\mathbb{Q}}\) 的维数。
 
-\textbf{7.} 证明直和不满足消去律，即两个和 \(U\oplus W_1=U\oplus W_2\) 虽有同一加项 \(U\)，一般不能据此推出 \(W_1=W_2\)。
+\BookExerciseNumber{1.2.7}{\textbf{7.}} 证明直和不满足消去律，即两个和 \(U\oplus W_1=U\oplus W_2\) 虽有同一加项 \(U\)，一般不能据此推出 \(W_1=W_2\)。
 
-\textbf{8.} 判断商空间 \(\mathfrak{K}[t]/L\) 是否有限维，其中：
+\BookExerciseNumber{1.2.8}{\textbf{8.}} 判断商空间 \(\mathfrak{K}[t]/L\) 是否有限维，其中：
 
 \BookHangingLabel{3}{a)}\(L\) 是向量子空间 \(P_n\)，即变量 \(t\) 的次数 \(\leqslant n-1\) 的多项式所成的空间；
 \BookHangingLabel{3}{b)}\(L\) 是能被 \(t^n\) 整除的多项式所成的向量子空间；
 \BookHangingLabel{3}{c)}\(L\) 是关于 \(t^2\) 的多项式所成的向量子空间。
 
-\textbf{9.} 证明下列格拉斯曼公式的类似式：
+\BookExerciseNumber{1.2.9}{\textbf{9.}} 证明下列格拉斯曼公式的类似式：
 \begin{equation*}
 \operatorname{codim}(U+W)+\operatorname{codim}(U\cap W)=\operatorname{codim}U+\operatorname{codim}W
 \end{equation*}
 （\(U\) 和 \(W\) 是余维数有限的向量子空间，所属的向量空间 \(V\) 不必是有限维的。）
 
-\textbf{10.} 沿用第 \ref{book:section:1:1} 节例 \ref{book:statement:1:1:example:8} 的术语，考虑下列平凡的半幻方：
+\BookExerciseNumber{1.2.10}{\textbf{10.}} 沿用第 \ref{book:section:1:1} 节例 \ref{book:statement:1:1:example:8} 的术语，考虑下列平凡的半幻方：
 \begin{equation*}
-0,\qquad E=\begin{Vmatrix}1&&&\\&1&&\\&&\ddots&\\&&&1\end{Vmatrix},\qquad D=\begin{Vmatrix}&&&1\\&&1&\\&\reflectbox{\(\ddots\)}&&\\1&&&\end{Vmatrix},\qquad S=\begin{Vmatrix}1&1&\ldots&1\\1&1&\ldots&1\\\multicolumn{4}{c}{\ldots\ldots\ldots}\\1&1&\ldots&1\end{Vmatrix}.
+0,\qquad E=\begin{pmatrix}1&&&\\&1&&\\&&\ddots&\\&&&1\end{pmatrix},\qquad D=\begin{pmatrix}&&&1\\&&1&\\&\reflectbox{\(\ddots\)}&&\\1&&&\end{pmatrix},\qquad S=\begin{pmatrix}1&1&\ldots&1\\1&1&\ldots&1\\\multicolumn{4}{c}{\ldots\ldots\ldots}\\1&1&\ldots&1\end{pmatrix}.
 \end{equation*}
 问题是，\(\dim\operatorname{SMag}_n(\mathbb{Q})\) 和 \(\dim\operatorname{Mag}_n(\mathbb{Q})\) 各是多少？显然，\(\operatorname{SMag}_2(\mathbb{Q})=\langle E,D\rangle_{\mathbb{Q}}\)。在这种情形下，\(S=E+D\) 是唯一的幻方，相差一个有理数因子的视为同一个。若 \(n=3\)，则可以举出以下一个不那么显然的幻方：
 \begin{equation*}
-A=\begin{Vmatrix}1&2&0\\0&1&2\\2&0&1\end{Vmatrix}.
+A=\begin{pmatrix}1&2&0\\0&1&2\\2&0&1\end{pmatrix}.
 \end{equation*}
 计算 \(n=3\) 和 \(n=4\) 时上述空间的维数。
 
-\textbf{11.} 证明以下直和分解 \((n\geqslant3)\)：
+\BookExerciseNumber{1.2.11}{\textbf{11.}} 证明以下直和分解 \((n\geqslant3)\)：
 \begin{equation*}
 \operatorname{SMag}_n(\mathbb{Q})=\operatorname{Mag}_n(\mathbb{Q})\oplus\mathbb{Q}E\oplus\mathbb{Q}D.
 \end{equation*}
-\textbf{12.} 设 \(V_1,\ldots,\allowbreak V_k\) 是 \(n\) 维向量空间 \(V\) 的向量子空间。证明若 \(\dim V_1+\ldots+\dim V_k>n(k-1)\)，则 \(\bigcap_{i=1}^k V_i\ne\mathbf{0}\)。这是由公式 \eqref{book:equation:1:2:7:1} 得出的结论的直接推广。
+\BookExerciseNumber{1.2.12}{\textbf{12.}} 设 \(V_1,\ldots,\allowbreak V_k\) 是 \(n\) 维向量空间 \(V\) 的向量子空间。证明若 \(\dim V_1+\ldots+\dim V_k>n(k-1)\)，则 \(\bigcap_{i=1}^k V_i\ne\mathbf{0}\)。这是由公式 \eqref{book:equation:1:2:7:1} 得出的结论的直接推广。
 
 \OriginalAnchor{033}
 \section[\BookHeading{对偶空间}{对偶空间}]{对偶空间}
@@ -731,7 +731,7 @@ f(\alpha\mathbf{x}+\beta\mathbf{y})=\alpha f(\mathbf{x})+\beta f(\mathbf{y})\qqu
 \begin{equation}\label{book:equation:1:3:1:1}
 f(\mathbf{x})=\lambda_1\beta_1+\ldots+\lambda_n\beta_n,
 \end{equation}
-其中 \(\beta_i=f(\mathbf e_i)\) 是仅依赖于所选基的标量。反过来，显然在给定基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 时，任意一组标量 \(\beta_i\in\mathfrak K\), \(i=1,\ldots,\allowbreak n\) 都恰好对应一个线性泛函。但须注意，线性泛函的定义及其等价关系式
+其中 \(\beta_i=f(\mathbf e_i)\) 是在所选基下确定的标量。反过来，显然在给定基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 时，任意一组标量 \(\beta_i\in\mathfrak K\), \(i=1,\ldots,\allowbreak n\) 都恰好对应一个线性泛函。但须注意，线性泛函的定义及其等价表述
 \begin{equation*}
 f(\mathbf{x}+\mathbf y)=f(\mathbf{x})+f(\mathbf y),\quad f(\lambda\mathbf{x})=\lambda f(\mathbf{x})
 \end{equation*}
@@ -760,11 +760,11 @@ f(\mathbf{x}+\mathbf y)=f(\mathbf{x})+f(\mathbf y),\quad f(\lambda\mathbf{x})=\l
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:1:3:definition:2}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}对于刚引入的加法和数乘，全体线性泛函构成向量空间 \(V^*=\mathcal L(V,\mathfrak K)\)，称为 \(V\) 的\Term{对偶空间}{dual space}，也称\emph{共轭空间}或\emph{对偶向量空间}。
 
-\BookStatementStart\BookStatementLabel{book:statement:1:3:remark:unnumbered}{注}\textbf{\BookStatementHead{neutral}{注}。}同时讨论空间 \(V\) 和 \(V^*\) 时，把 \(V^*\) 的元素称为\emph{协变向量}（或\textbf{协向量}，covector），把 \(V\) 的元素称为\Term{逆变向量}{contravariant vector}。在第 \ref{book:chapter:6} 章将重点讨论的一般\Term{张量}{tensor}理论中，协向量属于 \((1,0)\) 型张量（秩为 \(1\) 的\textbf{协变张量}，covariant tensor），而向量属于 \((0,1)\) 型张量（秩为 \(1\) 的\textbf{逆变张量}，contravariant tensor）。用新的术语来说，\((1,0)\) 型张量是这样一种对应：它给空间 \(V\) 的每一组基指定一组由 \(n\) 个标量组成的数 \(\beta_1,\ldots,\allowbreak \beta_n\)，使得基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 和 \((\mathbf e'_1,\ldots,\allowbreak \mathbf e'_n)\) 所对应的不带撇和带撇的两组数（这里
+\BookStatementStart\BookStatementLabel{book:statement:1:3:remark:unnumbered}{注}\textbf{\BookStatementHead{neutral}{注}。}同时讨论空间 \(V\) 和 \(V^*\) 时，把 \(V^*\) 的元素称为\emph{协变向量}（或\textbf{协向量}，covector），把 \(V\) 的元素称为\Term{逆变向量}{contravariant vector}。在第 \ref{book:chapter:6} 章将重点讨论的一般\Term{张量}{tensor}理论中，协向量属于 \((1,0)\) 型张量（秩为 \(1\) 的\textbf{协变张量}，covariant tensor），而向量属于 \((0,1)\) 型张量（秩为 \(1\) 的\textbf{逆变张量}，contravariant tensor）。用新的术语来说，\((1,0)\) 型张量是这样一种对应：它给空间 \(V\) 的每一组基指定一组 \(n\) 个标量 \(\beta_1,\ldots,\allowbreak \beta_n\)，使得基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 和 \((\mathbf e'_1,\ldots,\allowbreak \mathbf e'_n)\) 所对应的不带撇和带撇的两组数（这里
 \begin{equation*}
 \mathbf e'_j=\sum_{i=1}^n a_{ij}\mathbf e_i,\qquad j=1,\ldots,n,
 \end{equation*}
-）通过关系式 \eqref{book:equation:1:3:2:1} 联系起来。对于 \((0,1)\) 型张量，它们由相应基下的两组标量 \((\lambda_1,\ldots,\allowbreak \lambda_n)\)、\((\lambda'_1,\ldots,\allowbreak \lambda'_n)\) 确定，同样的关系由第 \ref{book:section:1:2} 节的公式 \eqref{book:equation:1:2:4:1} 表达。表示\emph{协}和\emph{逆}的前缀在数学中常见，例如在最一般意义下的协变和逆变\Term{函子}{functor}中。它们的含义大致相同，以上最简单的例子已能说明这一点。下文将引入张量的通用记号。
+）通过关系式 \eqref{book:equation:1:3:2:1} 联系起来。对于 \((0,1)\) 型张量，它们由相应基下的两组标量 \((\lambda_1,\ldots,\allowbreak \lambda_n)\)、\((\lambda'_1,\ldots,\allowbreak \lambda'_n)\) 确定，同样的关系由第 \ref{book:section:1:2} 节的公式 \eqref{book:equation:1:2:4:1} 表达。表示\emph{协}和\emph{逆}的前缀在数学中常见，例如在最一般意义下的协变和逆变\Term{函子}{functor}中。以上最简单的例子也反映出这些前缀的一般含义。下文将引入张量的通用记号。
 
 我们已经看到，选定一组基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\)（属于空间 \(V\)），就能建立一一对应 \(\Phi\colon f\mapsto(\beta_1,\ldots,\allowbreak \beta_n)\)，把线性泛函与 \(n\) 个标量组成的数组联系起来。把这些数组看作坐标空间 \(\mathfrak K^n\) 中的向量。若 \(f\mapsto(\beta_1,\ldots,\allowbreak \beta_n)\)，\(g\mapsto(\gamma_1,\ldots,\allowbreak \gamma_n)\)，则
 \begin{equation*}
@@ -817,7 +817,7 @@ f&=\beta_1e^1+\beta_2e^2+\ldots+\beta_ne^n,
 \begin{equation*}
 f(\mathbf{x})=(f,\mathbf{x})=\alpha_1\beta_1+\alpha_2\beta_2+\ldots+\alpha_n\beta_n.
 \end{equation*}
-另一方面，我们也得到两个便于计算的公式，分别给出坐标 \(\alpha_k\)（向量 \(\mathbf{x}\) 在基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 下）和坐标 \(\beta_i\)（协向量或线性泛函 \(f\) 在基 \((e^1,\ldots,\allowbreak e^n)\) 下）：
+另一方面，我们也得到两个便于计算的公式，分别给出两类坐标：\(\alpha_k\) 是向量 \(\mathbf{x}\) 在基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 下的坐标，\(\beta_i\) 则是协向量或线性泛函 \(f\) 在基 \((e^1,\ldots,\allowbreak e^n)\) 下的坐标：
 \begin{equation}\label{book:equation:1:3:4:1}
 \alpha_k=(e^k,\mathbf{x}),\qquad \beta_k=(f,\mathbf{e}_k).
 \end{equation}
@@ -833,7 +833,7 @@ f(\mathbf{x})=(f,\mathbf{x})=\alpha_1\beta_1+\alpha_2\beta_2+\ldots+\alpha_n\bet
 (f,\mathbf{e}_k)=\left(\sum_i\beta_i e^i,\mathbf{e}_k\right)
 =\sum_i\beta_i(e^i,\mathbf{e}_k)=\beta_k.
 \end{equation*}
-\BookStatementStart\BookStatementLabel{book:statement:1:3:example:unnumbered}{例}\textbf{\BookStatementHead{neutral}{例}。}设 \(V=P_n=\langle1,t,\ldots,\allowbreak t^{n-1}\rangle\) 为一个 \(n\) 维实向量空间，由次数 \(\leqslant n-1\) 的多项式组成。映射 \(f_\lambda:\varphi\mapsto\varphi(\lambda)\) 把每个多项式 \(\varphi(t)=\varphi_0+\varphi_1t+\ldots+\varphi_{n-1}t^{n-1}\) 映为它在 \(\lambda\in\mathbb{R}\) 处的值，显然是线性的。在任取的 \(n\) 个互异实数处求值，所得泛函构成对偶空间 \(V^*\) 的一组基，因为次数至多为 \(n-1\) 的多项式若在这 \(n\) 个点上都为零，就只能是零多项式。再引入函数 \(f:V\mapsto\mathbb{R}\)，形如 \(f(\varphi)=\mu\varphi^{(k)}(\lambda)\)，是很方便的。这里 \(\varphi^{(k)}\) 表示第 \(k\) 阶导数，所求导的是多项式 \(\varphi\)，而 \(\mu,\lambda\) 是给定的数。由于 \(f(\alpha\varphi+\beta\psi)=\mu(\alpha\varphi+\beta\psi)^{(k)}(\lambda)=\mu(\alpha\varphi^{(k)}(\lambda)+\beta\psi^{(k)}(\lambda))=\alpha f(\varphi)+\beta f(\psi)\)，所以 \(f\in V^*\)。特别地，线性泛函
+\BookStatementStart\BookStatementLabel{book:statement:1:3:example:unnumbered}{例}\textbf{\BookStatementHead{neutral}{例}。}设 \(V=P_n=\langle1,t,\ldots,\allowbreak t^{n-1}\rangle\) 为一个 \(n\) 维实向量空间，由次数 \(\leqslant n-1\) 的多项式组成。映射 \(f_\lambda:\varphi\mapsto\varphi(\lambda)\) 把每个多项式 \(\varphi(t)=\varphi_0+\varphi_1t+\ldots+\varphi_{n-1}t^{n-1}\) 映为它在 \(\lambda\in\mathbb{R}\) 处的值，显然是线性的。在任取的 \(n\) 个互异实数处求值，所得泛函构成对偶空间 \(V^*\) 的一组基，因为次数至多为 \(n-1\) 的多项式若在这 \(n\) 个点上都为零，就只能是零多项式。也可引入函数 \(f:V\mapsto\mathbb{R}\)，令 \(f(\varphi)=\mu\varphi^{(k)}(\lambda)\)。这里 \(\varphi^{(k)}\) 表示第 \(k\) 阶导数，所求导的是多项式 \(\varphi\)，而 \(\mu,\lambda\) 是给定的数。由于 \(f(\alpha\varphi+\beta\psi)=\mu(\alpha\varphi+\beta\psi)^{(k)}(\lambda)=\mu(\alpha\varphi^{(k)}(\lambda)+\beta\psi^{(k)}(\lambda))=\alpha f(\varphi)+\beta f(\psi)\)，所以 \(f\in V^*\)。特别地，线性泛函
 \begin{equation*}
 e^k:\varphi\mapsto\frac{\varphi^{(k)}(0)}{k!}=\varphi_k,\qquad k=0,1,\ldots,n-1,
 \end{equation*}
@@ -882,12 +882,12 @@ e^k:\varphi\mapsto\frac{\varphi^{(k)}(0)}{k!}=\varphi_k,\qquad k=0,1,\ldots,n-1,
 \end{equation*}
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由引理 \ref{book:statement:1:3:lemma:1}，如果向量 \(\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_n\) 线性相关，则行列式等于零。现在设它们线性无关，于是 \(V=\langle\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_n\rangle\)。记 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 为 \(V\) 中与 \((f_1,\ldots,\allowbreak f_n)\) 对偶的一组基，并记 \(\alpha_{1j},\ldots,\allowbreak \alpha_{nj}\) 为向量 \(\mathbf{a}_j\) 在该基下的坐标。则
 \begin{equation*}
-\begin{Vmatrix}
+\begin{pmatrix}
 \alpha_{11}&\alpha_{12}&\cdots&\alpha_{1n}\\
 \alpha_{21}&\alpha_{22}&\cdots&\alpha_{2n}\\
 \multicolumn{4}{c}{\dotfill}\\
 \alpha_{n1}&\alpha_{n2}&\cdots&\alpha_{nn}
-\end{Vmatrix}
+\end{pmatrix}
 \end{equation*}
 就是从基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 到基 \((\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_n)\) 的换基矩阵。由\CJKglue
 \OriginalAnchor{038}%
@@ -918,7 +918,7 @@ i=i_1,\ldots,i_r;\quad j=j_1,\ldots,j_r.
 \end{equation*}
 最后只需注意 \(\overline{f_i}(\mathbf{a}_j)=f_i(\mathbf{a}_j)\)。\BookProofEnd{}
 
-这里又涉及矩阵的秩（参见 [\BookOriginalScript{ВА} I，第 2 章第 2 节]），它的性质就不再重复讨论。
+这里又涉及矩阵的秩（参见 [IA~I，第 2 章第 2 节]），它的性质就不再重复讨论。
 
 \subsection[\BookHeading{齐次线性方程组解集的几何解释}{齐次线性方程组解集的几何解释}]{齐次线性方程组解集的几何解释}
 \label{book:subsection:1:3:5}
@@ -935,7 +935,7 @@ f_1(\mathbf{x})=0,\ldots,f_m(\mathbf{x})=0,
 
 \BookHangingLabel{0}{ii)}\emph{任意向量子空间 \(U\subset V\) 都是某个形如 \eqref{book:equation:1:3:7:1} 的方程组的解空间。}
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 命题 i) 已在 [\BookOriginalScript{ВА} I，第 2 章，第 3 节] 中证明，不过现在相同的推理会显得更自然。不失一般性，设向量 \(f_1,\ldots,\allowbreak f_r\) 线性无关。其余各 \(f_i\) 都是这些向量的线性组合，所以方程组 \eqref{book:equation:1:3:7:1} 实际上等价于下列方程组
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 命题 i) 已在 [IA~I，第 2 章，第 3 节] 中证明，不过现在相同的推理会显得更自然。不失一般性，设向量 \(f_1,\ldots,\allowbreak f_r\) 线性无关。其余各 \(f_i\) 都是这些向量的线性组合，所以方程组 \eqref{book:equation:1:3:7:1} 实际上等价于下列方程组
 \begin{equation*}\label{book:equation:1:3:7-prime:1}
 f_1(\mathbf{x})=0,\ldots,f_r(\mathbf{x})=0.\tag{7'}
 \end{equation*}
@@ -945,9 +945,9 @@ f_1(\mathbf{x})=0,\ldots,f_r(\mathbf{x})=0.\tag{7'}
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
-\textbf{1.} 由定义容易看出（见第 \ref{book:section:1:1} 节习题 1），取矩阵的迹的函数 \(\operatorname{tr}\colon X\mapsto\operatorname{tr}X\) 在空间 \(V=M_n(\mathfrak{K})\) 上是线性的，这个空间由所有 \(n\) 阶、元素属于域 \(\mathfrak{K}\) 的方矩阵组成。证明：每个线性泛函 \(f\) 在 \(V\) 上都具有形式 \(f(X)=\operatorname{tr}AX\)，且矩阵 \(A=A_f\) 唯一确定。
+\BookExerciseNumber{1.3.1}{\textbf{1.}} 由定义容易看出（见第 \ref{book:section:1:1} 节习题 1），取矩阵的迹的函数 \(\operatorname{tr}\colon X\mapsto\operatorname{tr}X\) 在空间 \(V=M_n(\mathfrak{K})\) 上是线性的，这个空间由所有 \(n\) 阶、元素属于域 \(\mathfrak{K}\) 的方矩阵组成。证明：每个线性泛函 \(f\) 在 \(V\) 上都具有形式 \(f(X)=\operatorname{tr}AX\)，且矩阵 \(A=A_f\) 唯一确定。
 
-\textbf{2.} 设 \(a(t)\) 是来自 \(\mathbb{R}[t]\) 的一个固定多项式，\(P_n\) 是由次数 \(\leqslant n-1\) 的实系数多项式组成的向量子空间。考虑 \(P_n\) 上的下列函数：
+\BookExerciseNumber{1.3.2}{\textbf{2.}} 设 \(a(t)\) 是来自 \(\mathbb{R}[t]\) 的一个固定多项式，\(P_n\) 是由次数 \(\leqslant n-1\) 的实系数多项式组成的向量子空间。考虑 \(P_n\) 上的下列函数：
 \BookLabelledDisplay{3}{a)}{%
 f(u)=\int_{-1}^1 a(t)u(t)\,dt,\qquad u(t)\in P_n;
 }
@@ -963,11 +963,11 @@ f(u)=\left.\frac{d^3u}{dt^3}\right|_{t=-1}.
 }
 其中哪些函数在 \(P_n\) 上是线性的？\footnote{译者注。 在 c) 中，\(f(2u)=4f(u)\)，因此该映射在实数域上线性的充要条件是它恒为零。即使 \(a\) 不为零，也可能出现这一情形，例如取 \(n=1\)、\(a(t)=t-\tfrac12\)。}
 
-\textbf{3.} 设 \(V\) 是向量空间，函数 \(f,g\in V^*\) 满足 \(\operatorname{Ker}f=\operatorname{Ker}g\)。证明 \(g=\lambda f\)，其中 \(\lambda\) 是某个标量。
+\BookExerciseNumber{1.3.3}{\textbf{3.}} 设 \(V\) 是向量空间，函数 \(f,g\in V^*\) 满足 \(\operatorname{Ker}f=\operatorname{Ker}g\)。证明 \(g=\lambda f\)，其中 \(\lambda\) 是某个标量。
 
-\textbf{4.} 设 \(\mathbf{x}\) 是空间 \(V\) 中的一个非零向量。函数 \(f\in V^*\) 能否由条件 \(f(\mathbf{x})=1\) 唯一确定？
+\BookExerciseNumber{1.3.4}{\textbf{4.}} 设 \(\mathbf{x}\) 是空间 \(V\) 中的一个非零向量。函数 \(f\in V^*\) 能否由条件 \(f(\mathbf{x})=1\) 唯一确定？
 
-\textbf{5.} 证明：对于任意非零线性泛函 \(f\)，其定义在 \(n\) 维向量空间 \(V\) 上，基域为 \(\mathfrak{K}\)，任取 \(i\)（\(i=1,\ldots,\allowbreak n\)），都能找到一组基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 张成 \(V\)，并且满足
+\BookExerciseNumber{1.3.5}{\textbf{5.}} 证明：对于任意非零线性泛函 \(f\)，其定义在 \(n\) 维向量空间 \(V\) 上，基域为 \(\mathfrak{K}\)，任取 \(i\)（\(i=1,\ldots,\allowbreak n\)），都能找到一组基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 张成 \(V\)，并且满足
 \begin{equation*}
 \forall\alpha_1,\ldots,\alpha_n\in\mathfrak{K}\qquad f(\alpha_1\mathbf{e}_1+\ldots+\alpha_n\mathbf{e}_n)=\alpha_i.
 \end{equation*}
@@ -990,7 +990,7 @@ f_i\colon \mathbf{v}\mapsto f(\mathbf{a}_1,\ldots,\mathbf{a}_{i-1},\mathbf{v},\m
 f_i(\alpha\mathbf{x}+\beta\mathbf{y})=\alpha f_i(\mathbf{x})+\beta f_i(\mathbf{y})\qquad
 \forall\mathbf{x},\mathbf{y}\in V_i,\qquad\alpha,\beta\in\mathfrak{K}.
 \end{equation}
-第 \ref{book:chapter:2} 章将继续研究形如 (1) 的线性映射，现在只作一项一般性的说明。与线性泛函的情形一样，不难验证，若 \(\alpha f+\beta g\) 是两个 \(p\) 线性映射的线性组合，它仍是 \(p\) 线性映射。因此，集合 \(\mathcal{L}(V_1,\ldots,\allowbreak V_p;U)\)（由所有 \(p\) 线性映射 \(V_1\times\ldots\times V_p\to U\) 组成），可以视作定义在 \(\mathfrak{K}\) 上的向量空间。
+第 \ref{book:chapter:2} 章将继续研究 (1) 在只有一个变元时给出的线性映射，现在只作一项一般性的说明。与线性泛函的情形一样，不难验证，若 \(\alpha f+\beta g\) 是两个 \(p\) 线性映射的线性组合，它仍是 \(p\) 线性映射。因此，集合 \(\mathcal{L}(V_1,\ldots,\allowbreak V_p;U)\)（由所有 \(p\) 线性映射 \(V_1\times\ldots\times V_p\to U\) 组成），可以视作定义在 \(\mathfrak{K}\) 上的向量空间。
 
 最简单的例子是取 \(V_1=V_2=\ldots=V_p=U=\mathfrak{K}\)（均为一维向量空间），并令
 \begin{equation*}
@@ -1002,7 +1002,7 @@ f(v_1,\ldots,v_p)=v_1\ldots v_p.
 \begin{equation*}
 f(\mathbf{v}_1,\ldots,\mathbf{v}_p)=l^1(\mathbf{v}_1)\ldots l^p(\mathbf{v}_p),
 \end{equation*}
-就是 \(V_1\times\ldots\times V_p\) 上的多线性型。它称为线性泛函（线性型）\(l^1,\ldots,\allowbreak l^p\) 的\Term{张量积}{tensor product}，记作 \(f=l^1\otimes l^2\otimes\ldots\otimes l^p\)，也可以简记为 \(l^1l^2\ldots l^p\)（次序不可颠倒）。
+就是 \(V_1\times\ldots\times V_p\) 上的多线性型。这个型称为线性泛函（线性型）\(l^1,\ldots,\allowbreak l^p\) 的\Term{张量积}{tensor product}，记作 \(f=l^1\otimes l^2\otimes\ldots\otimes l^p\)，也可以简记为 \(l^1l^2\ldots l^p\)（次序不可颠倒）。
 
 可以证明，若各 \(V_i\) 均为有限维，\(V_1\times\ldots\times V_p\) 上任意多线性型都是线性泛函的张量积的有限和，不过目前还用不到这一事实。当 \(V_1=\ldots=V_p=V\) 时，令 \(V^p=V\times\ldots\times V\)（即 \(p\) 个集合 \(V\) 的笛卡儿积）。在这种情况下，下面的记法很方便：\footnote{译者注。 原书未明列有限维条件。在有限支集的序列空间上，型 \(\sum_i x_iy_i\) 限制到前 \(n\) 个坐标组成的子空间上，秩为 \(n\)。若是 \(r\) 个线性泛函乘积之和，每个这种限制的秩至多为 \(r\)。}
 \begin{equation*}
@@ -1020,11 +1020,11 @@ f(\mathbf{v}_{\pi(1)},\mathbf{v}_{\pi(2)},\ldots,\mathbf{v}_{\pi(p)})=\varepsilo
 \end{equation*}
 其中 \(\varepsilon_\pi\) 是\Term{置换的符号}{sign of a permutation}，则称 \(f\) 为\Term{反对称型}{skew-symmetric form}。若 \(\operatorname{char}\mathfrak K\ne 2\)，也称\Term{交替型}{alternating form}。当 \(\dim V=p\) 时，就有一个熟悉的反对称型的例子，即矩阵 \(A\) 的行列式，把它看作各行或各列的函数。\footnote{译者注。 特征为 2 时，交替性要求任意两个自变量相等时型的取值为零。置换符号条件只给出对称性。例如 \(\mathbb F_2\) 上的双线性型 \((x,y)\mapsto xy\) 是对称的，但在 \((1,1)\) 处取值为 \(1\)。}
 
-这里给出这些一般定义，是为了把已经遇到和以后还将研究的各种具体概念纳入同一个框架。第 \ref{book:chapter:6} 章才会普遍使用张量记法。
+这些一般定义把前面遇到的概念和后面将要研究的具体概念统一起来。第 \ref{book:chapter:6} 章才会普遍使用张量记法。
 
 \subsection[\BookHeading{双线性型}{双线性型}]{双线性型}
 \label{book:subsection:1:4:2}
-目前只考虑 \(V_1=V_2=V\) 的情形。我们讨论一种\Term{双线性型}{bilinear form}（\(p=2\)），记作 \(f\)，定义在 \(V\) 上，尽管严格说来，称它为 \(V^2\) 上的型更准确。按照一般定义，双线性型 \(f\) 若定义在向量空间 \(V\) 上，且所用的域为 \(\mathfrak{K}\)，就具有下列性质：
+目前只考虑 \(V_1=V_2=V\) 的情形。我们讨论一种\Term{双线性型}{bilinear form}（\(p=2\)），记作 \(f\)，定义在 \(V\) 上，尽管严格说来，称它为 \(V^2\) 上的型更准确。按照一般定义，双线性型 \(f\) 若定义在向量空间 \(V\) 上（基域为 \(\mathfrak{K}\)），便满足下列等式：
 \begin{equation}\label{book:equation:1:4:2:1}
 \begin{aligned}
 f(\alpha\mathbf{u}+\beta\mathbf{v},\mathbf{w})&=\alpha f(\mathbf{u},\mathbf{w})+\beta f(\mathbf{v},\mathbf{w}),\\
@@ -1039,7 +1039,7 @@ f(\mathbf{w},\alpha\mathbf{u}+\beta\mathbf{v})&=\alpha f(\mathbf{w},\mathbf{u})+
 \mathbf{y}=y_1\mathbf{e}_1+\ldots+y_n\mathbf{e}_n,
 \end{equation*}
 \OriginalAnchor{042}
-现在用定义性质 \eqref{book:equation:1:4:2:1}，把取值 \(f(\mathbf{u},\mathbf{v})\) 用型 \(f\) 的 \(n^2\) 个标量 \(f(\mathbf{e}_i,\mathbf{e}_j)\) 表示出来。具体来说，
+由定义中的性质 \eqref{book:equation:1:4:2:1}，数值 \(f(\mathbf{u},\mathbf{v})\) 可用型 \(f\) 在基向量对上的 \(n^2\) 个取值 \(f(\mathbf{e}_i,\mathbf{e}_j)\) 表示。具体来说，
 \begin{equation}\label{book:equation:1:4:3:1}
 \begin{aligned}
 f(\mathbf{x},\mathbf{y})=f\Big(\sum_i x_i\mathbf{e}_i,\sum_j y_j\mathbf{e}_j\Big)
@@ -1091,9 +1091,9 @@ F'={}^tA\cdot F\cdot A,
 
 \BookStatementStart\BookStatementLabel{book:statement:1:4:corollary:unnumbered:p43}{推论}\textbf{\BookStatementHead{result}{推论}。} \emph{秩 \(\operatorname{rank} f\) 是双线性型 \(f\) 的不变量，与基的选取无关。}
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 将 [\BookOriginalScript{ВА} I，第 3 章，§ 3] 中定理 5 的推论 1 应用于 \eqref{book:equation:1:4:5:1} 中的合同矩阵即可。\BookProofEnd{}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 将 [IA~I，第 3 章，§ 3] 中定理 \ref{book:statement:1:4:theorem:5} 的推论 \ref{book:statement:1:4:corollary:1} 应用于 \eqref{book:equation:1:4:5:1} 中的合同矩阵即可。\BookProofEnd{}
 
-关于双线性型的秩，还可以这样证明。用 \(L_f\) 表示满足下述条件的所有 \(\mathbf{x}\in V\) 所成的集合：\(f(\mathbf{x},\mathbf{y})=0\) 对每个 \(\mathbf{y}\in V\) 都成立。简记为 \(f(\mathbf{x},V)=0\)。容易验证，\(L_f\) 是 \(V\) 的一个向量子空间，称为型 \(f\) 的\Term{左根}{left radical}，或其\Term{核}{kernel}。显然，\(\dim L_f\) 只取决于 \(f\)。设 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是 \(V\) 的一个基。条件 \(\mathbf{x}\in L_f\) 等价于
+关于双线性型的秩不依赖于基的选择，还可作如下证明。记 \(L_f\) 为下列向量所成的集合，其中 \(\mathbf{x}\in V\) 满足如下条件：\(f(\mathbf{x},\mathbf{y})=0\) 对每个 \(\mathbf{y}\in V\) 都成立。简记为 \(f(\mathbf{x},V)=0\)。容易验证，\(L_f\) 是 \(V\) 的一个向量子空间，称为型 \(f\) 的\Term{左根}{left radical}，或其\Term{核}{kernel}。显然，\(\dim L_f\) 只取决于 \(f\)。设 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是 \(V\) 的一个基。条件 \(\mathbf{x}\in L_f\) 等价于
 \begin{equation*}
 f(\mathbf{x},\mathbf{e}_1)=0,\quad\ldots,\quad f(\mathbf{x},\mathbf{e}_n)=0.
 \end{equation*}
@@ -1101,7 +1101,7 @@ f(\mathbf{x},\mathbf{e}_1)=0,\quad\ldots,\quad f(\mathbf{x},\mathbf{e}_n)=0.
 
 线性泛函 \(f_j\) 的坐标是标量 \(f_j(\mathbf{e}_i)\)，也就是系数 \(f(\mathbf{e}_i,\mathbf{e}_j)=f_{ij}\)，固定 \(j\) 时，这些坐标构成矩阵 \(F\) 的第 \(j\) 列。\footnote{译者注。 原书误写为第 \(i\) 行。固定 \(j\) 时，这些坐标构成第 \(j\) 列。}
 
-因此，线性泛函组 \(f_1,\ldots,\allowbreak f_n\in V^*\) 的秩等于矩阵 \(F=(f_{ij})\) 的秩。若该秩为 \(r\)，则由 [\BookOriginalScript{ВА} I，第 2 章，§ 3] 的定理 7 知 \(\dim L_f=n-r\)。换言之，
+因此，线性泛函组 \(f_1,\ldots,\allowbreak f_n\in V^*\) 的秩等于矩阵 \(F=(f_{ij})\) 的秩。若该秩为 \(r\)，则由 [IA~I，第 2 章，§ 3] 的定理 \ref{book:statement:1:4:theorem:7} 知 \(\dim L_f=n-r\)。换言之，
 \begin{equation*}
 r=\dim V-\dim L_f
 \end{equation*}
@@ -1109,7 +1109,7 @@ r=\dim V-\dim L_f
 
 \subsection[\BookHeading{对称型与反对称型}{对称型与反对称型}]{对称型与反对称型}
 \label{book:subsection:1:4:4}
-按照第 \ref{book:subsection:1:4:1} 小节的约定，双线性型 \(f:V\times V\to\mathfrak{K}\) 在 \(f(\mathbf{x},\mathbf{y})=f(\mathbf{y},\mathbf{x})\) 对所有 \(\mathbf{x},\mathbf{y}\in V\) 都成立时称为\emph{对称的}，在 \(f(\mathbf{x},\mathbf{y})=-f(\mathbf{y},\mathbf{x})\) 时称为\emph{反对称的}。这一术语与对称多项式和反对称多项式的概念（见 [\BookOriginalScript{ВА} I]）一致，也和矩阵的用语一致：当 \(A=(a_{ij})\) 满足\CJKecglue
+按照第 \ref{book:subsection:1:4:1} 小节的约定，双线性型 \(f:V\times V\to\mathfrak{K}\) 在 \(f(\mathbf{x},\mathbf{y})=f(\mathbf{y},\mathbf{x})\) 对所有 \(\mathbf{x},\mathbf{y}\in V\) 都成立时称为\emph{对称的}，在 \(f(\mathbf{x},\mathbf{y})=-f(\mathbf{y},\mathbf{x})\) 时称为\emph{反对称的}。这一术语与对称多项式和反对称多项式的概念（见 [IA~I]）一致，也和矩阵的用语一致：当 \(A=(a_{ij})\) 满足\CJKecglue
 \OriginalAnchor{044}%
 \({}^tA=A\) 时称它为对称矩阵，满足 \({}^tA=-A\) 时称它为反对称矩阵。由于 \(f(\mathbf{y},\mathbf{x})={}^tf(\mathbf{y},\mathbf{x})\)（这里转置的是一个 \(1\times1\) 矩阵，也就是一个标量），由 \(f(\mathbf{x},\mathbf{y})=\varepsilon f(\mathbf{y},\mathbf{x})\)、\(\varepsilon=\pm1\) 和关系式 \eqref{book:equation:1:4:4:1} 可得
 \begin{equation*}
@@ -1153,7 +1153,7 @@ F=\frac{1}{2}(F+{}^tF)+\frac{1}{2}(F-{}^tF)
 \OriginalAnchor{045}
 \subsection[\BookHeading{二次型}{二次型}]{二次型}
 \label{book:subsection:1:4:5}
-考察\Term{对称双线性型}{symmetric bilinear form}便引出下面这个重要概念。它在数学的多个分支中自然出现。
+\Term{对称双线性型}{symmetric bilinear form}引出下面这个概念，它在数学的多个分支中都会用到。
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:1:4:definition:2}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 设 \(V\) 是 \(\mathfrak{K}\) 上的有限维向量空间。\Term{二次型}{quadratic form}是满足下列两个条件的函数 \(q:V\to\mathfrak{K}\)：
 
@@ -1189,7 +1189,7 @@ q(\mathbf{x})=f(\mathbf{x},\mathbf{x})+\frac{1}{2}q(\mathbf{0}).
 \end{equation*}
 由于 \(f\) 是双线性型，有 \(f(\mathbf{0},\mathbf{0})=0\)。因此，令 \(\mathbf{x}=\mathbf{0}\) 可得 \(q(\mathbf{0})=\frac{1}{2}q(\mathbf{0})\)，即 \(q(\mathbf{0})=0\)。于是 \(q(\mathbf{x})=f(\mathbf{x},\mathbf{x})\)。\BookProofEnd{}
 
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:1:4:definition:3}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 二次型 \(q=q_f\) 关于基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\)（所在空间为 \(V\)）的矩阵，定义为极双线性型的矩阵 \(F\)，其中该极型 \(f\) 对应于 \(q\)。
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:1:4:definition:3}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 二次型 \(q=q_f\) 关于基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\)（在空间 \(V\) 中）的矩阵，就是矩阵 \(F\)，它表示极双线性型 \(f\) 在同一组基下的取值，该极型与 \(q\) 相对应。
 
 因此 \(F=(f_{ij})\)，其中
 \begin{equation*}
@@ -1200,7 +1200,7 @@ f_{ij}=\frac{1}{2}\{q(\mathbf{e}_i+\mathbf{e}_j)-q(\mathbf{e}_i)-q(\mathbf{e}_j)
 \begin{equation}\label{book:equation:1:4:9:1}
 q(\mathbf{x})={}^tX\cdot F\cdot X=\sum_{i,j}f_{ij}x_ix_j.
 \end{equation}
-因此，正如其名称所示，二次型是坐标 \(x_1,\ldots,\allowbreak x_n\) 的齐次\Term{二次函数}{quadratic function}，这些坐标对应于向量 \(\mathbf{x}=x_1\mathbf{e}_1+\ldots+x_n\mathbf{e}_n\)。值得特别注意的是\Term{对角矩阵}{diagonal matrix} \(F\) 的情形。
+因此，二次型是关于坐标 \(x_1,\ldots,\allowbreak x_n\) 的齐次\Term{二次函数}{quadratic function}，其中向量为 \(\mathbf{x}=x_1\mathbf{e}_1+\ldots+x_n\mathbf{e}_n\)。名称中的“二次”正是由此而来。值得特别注意的是\Term{对角矩阵}{diagonal matrix} \(F\) 的情形。
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:1:4:definition:4}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 如果二次型 \(q\) 在基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\)（所在空间为 \(V\)）下，对任意向量 \(\mathbf{x}=\sum x_i\mathbf{e}_i\in V\)，函数值 \(q(\mathbf{x})\) 均由下式给出，就称该型在这一基下具有\Term{典范形}{canonical form}或\emph{对角形}：
 \begin{equation*}
@@ -1208,7 +1208,7 @@ q(\mathbf{x})=\sum_i f_{ii}x_i^2.
 \end{equation*}
 此时称基 \((\mathbf{e}_i)\) 为 \(q\) 的\Term{典范基}{canonical basis}。
 
-同样的术语也适用于相应的极双线性型 \(f\)：
+相应的极双线性型 \(f\) 也采用同样的术语：
 \begin{equation*}
 f(\mathbf{x},\mathbf{y})=\sum_i f_{ii}x_i y_i.
 \end{equation*}
@@ -1265,7 +1265,7 @@ q(x_1,\ldots,x_n)&=\\
 &=f_{11}x_1^2+2f_{12}x_1x_2+2f_{13}x_1x_3+\ldots+2f_{1n}x_1x_n+\sum_{i,j\ne1}f_{ij}x_ix_j
 \end{aligned}
 \end{equation*}
-（原式中的和形如 \(f_{1j}x_1x_j+f_{j1}x_jx_1\)，而 \(f_{j1}=f_{1j}\)，因而得到两倍的乘积。）先设 \(f_{11}\ne0\)，并利用不含 \(x_1\) 的项的系数配成完全平方：
+（原式中的和形如 \(f_{1j}x_1x_j+f_{j1}x_jx_1\)，而 \(f_{j1}=f_{1j}\)，因而得到两倍的乘积。）先设 \(f_{11}\ne0\)，将含第一变量的项配成完全平方，再把调整后的其余各项（均不含 \(x_1\)）归入余下的二次型：
 \begin{equation*}
 q(x_1,\ldots,x_n)=\frac{1}{f_{11}}(f_{11}x_1+f_{12}x_2+\ldots+f_{1n}x_n)^2+\sum_{i,j\ne1}f'_{ij}x_ix_j.
 \end{equation*}
@@ -1323,9 +1323,9 @@ q(\mathbf{x})=x_1^2+\ldots+x_s^2-x_{s+1}^2-\ldots-x_r^2,
 
 上述推导表明，当 \(\mathfrak{K}=\mathbb{R}\) 时，可以得到定理 \ref{book:statement:1:4:theorem:4} 推论 \ref{book:statement:1:4:corollary:1} 的一个更强版本。
 
-\BookStatementStart\BookPrimedStatement{corollary}{book:statement:1:4:corollary:1-prime}{-1}{\ensuremath{{}^{\prime}}}\textbf{\BookStatementHead{result}{推论 \BookStatementValue}。} 实向量空间上的每个二次型 \(q\)（该空间记为 \(V\)）都可化为标准形。
+\BookStatementStart\BookPrimedStatement{corollary}{book:statement:1:4:corollary:1-prime}{-1}{\ensuremath{{}^{\prime}}}\textbf{\BookStatementHead{result}{推论 \BookStatementValue}。} 每个二次型 \(q\)，只要定义在实向量空间 \(V\) 上，就都可化为标准形。
 
-秩 \(r\) 之外，二次型 \(q\)（定义在向量空间 \(V\) 上，基域是 \(\mathbb{R}\)）又有了一个数值特征，即标准形中系数为正的项数 \(s\)，这些项的系数均为 \(1\)。数 \(s\) 也与把 \(q\) 化为标准形的方式无关。
+除秩 \(r\) 外，二次型 \(q\) 在实向量空间 \(V\) 上（基域为 \(\mathbb{R}\)）还有一个数值特征，即标准形中正平方项的个数 \(s\)。这些项的系数均为 \(1\)。数 \(s\) 也与把 \(q\) 化为标准形的方式无关。
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:5}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}（\textbf{惯性定律}，law of inertia）。}设 \(q\) 是 \(n\) 维向量空间 \(V\) 上的二次型，基域为 \(\mathbb{R}\)。标准形 \eqref{book:equation:1:4:11:1} 中的整数 \(r\) 和 \(s\)（\(s\leqslant r\leqslant n\)）只取决于 \(q\)。
 
@@ -1386,7 +1386,7 @@ q(\mathbf{a})=-(a'_{t+1})^2-\ldots-(a'_r)^2\leqslant0
 
 在典范基 \((\mathbf{e}_i)\) 下写出的实二次型 \(q(\mathbf{x})=\lambda_1x_1^2+\lambda_2x_2^2+\ldots+\lambda_nx_n^2\) 显然当且仅当各系数 \(\lambda_i\) 均为正时才正定。这只需注意到 \(\lambda_i=q(\mathbf{e}_i)\) 即可。
 
-与正定二次型极化对应的双线性型也称为\emph{正定}。同类术语同样适用于矩阵。例如，当实对称矩阵 \(F\) 所对应的二次型正定时，称 \(F\) 为\emph{正定}。\Term{正定型}{positive definite form}的标准形所对应的是单位矩阵，因此由定理 \ref{book:statement:1:4:theorem:4} 的推论 \ref{book:statement:1:4:corollary:2} 可得以下结论。
+由正定二次型经极化得到的双线性型也称为\emph{正定}。同类术语同样适用于矩阵。例如，当实对称矩阵 \(F\) 所对应的二次型正定时，称 \(F\) 为\emph{正定}。\Term{正定型}{positive definite form}的标准形所对应的是单位矩阵，因此由定理 \ref{book:statement:1:4:theorem:4} 的推论 \ref{book:statement:1:4:corollary:2} 可得以下结论。
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:6}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{任意正定矩阵 \(F\) 都可写成}
 \begin{equation}\label{book:equation:1:4:12:1}
@@ -1436,7 +1436,7 @@ f_{21}&f_{22}&\ldots&f_{2k}\\
 f_{k1}&f_{k2}&\ldots&f_{kk}
 \end{vmatrix},\;\ldots
 \end{equation}
-这里矩阵是 \(F=(f_{ij})\)。显然，\(\Delta_n=\det F\)。为方便起见，再令 \(\Delta_0=1\)。下面用一种特别的方法将二次型 \(q\) 化成典范形，说明顺序主子式的作用。
+这里矩阵是 \(F=(f_{ij})\)。显然，\(\Delta_n=\det F\)。为方便起见，再令 \(\Delta_0=1\)。下面用一种特定方法将二次型 \(q\) 化为典范形，由此可见顺序主子式的作用。
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:7}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}（\textbf{雅可比法}，Jacobi\textquoteright{}s method）。}\emph{设 \(q\) 是 \(V\) 上的二次型，其矩阵 \(F\) 的所有顺序主子式 \eqref{book:equation:1:4:13:1} 均非零。}
 
@@ -1549,9 +1549,9 @@ f(\mathbf{x},\mathbf{y})=\sum_{i,j=1}^n f_{ij}x_iy_j={}^t XFY,\qquad f_{ij}=f(\m
 \begin{equation}\label{book:equation:1:4:15:1}
 f(\mathbf{x},\mathbf{y})=\sum_{1\leqslant i<j\leqslant n} f_{ij}(x_iy_j-x_jy_i).
 \end{equation}
-由 [\BookOriginalScript{ВА} I，第 3 章第 2 节] 可知，反对称矩阵 \(F\)（阶数为 \(n\)）的行列式满足关系 \(\{1+(-1)^{n-1}\}\det F=0\)，所以不等式 \(\det F\ne0\)（型 \(f\) 非退化的条件）只有在 \(n\) 为偶数时才可能成立。我们将用另一种方法得到这个结论，并把型 \(f\) 化为典范形。
+由 [IA~I，第 3 章第 2 节] 可知，反对称矩阵 \(F\)（阶数为 \(n\)）的行列式满足关系 \(\{1+(-1)^{n-1}\}\det F=0\)，所以不等式 \(\det F\ne0\)（型 \(f\) 非退化的条件）只有在 \(n\) 为偶数时才可能成立。我们将用另一种方法得到这个结论，并把型 \(f\) 化为典范形。
 
-为此，引入平面 \(W\)，位于 \(V\) 中。若 \(W\) 是满足 \(f|_W\ne0\) 的二维向量子空间，就称它为\emph{双曲}（或\emph{辛}）平面。这样的向量子空间确实存在，因为对任何向量 \(\mathbf{e}'_1\ne0\)，都存在向量 \(\mathbf{e}'_2\) 使 \(f(\mathbf{e}'_1,\mathbf{e}'_2)\ne0\)。用适当的标量乘 \(\mathbf{e}'_2\)，便可设 \(f(\mathbf{e}'_1,\mathbf{e}'_2)=1\)。显然，\(f(\mathbf{e}'_1,\mathbf{e}'_1)=0=f(\mathbf{e}'_2,\mathbf{e}'_2)\)。
+为此，考虑 \(W\)，即 \(V\) 中的一个平面。若 \(W\) 是满足 \(f|_W\ne0\) 的二维向量子空间，就称它为\emph{双曲}（或\emph{辛}）平面。这样的向量子空间确实存在，因为对任何向量 \(\mathbf{e}'_1\ne0\)，都存在向量 \(\mathbf{e}'_2\) 使 \(f(\mathbf{e}'_1,\mathbf{e}'_2)\ne0\)。用适当的标量乘 \(\mathbf{e}'_2\)，便可设 \(f(\mathbf{e}'_1,\mathbf{e}'_2)=1\)。显然，\(f(\mathbf{e}'_1,\mathbf{e}'_1)=0=f(\mathbf{e}'_2,\mathbf{e}'_2)\)。
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:9}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{设 \(V\) 是一个配有非退化反对称型 \(f\) 的向量空间。则 \(\dim V=2m\)，且 \(V\) 是 \(m\) 个\Term{双曲平面}{hyperbolic plane}的直和，这些平面关于 \(f\) 两两\Term{辛正交}{skew-orthogonal}。}
 
@@ -1590,13 +1590,13 @@ f(\mathbf{e}''_{2i-1},\mathbf{e}''_{2i})=1.\quad\square
 \end{equation*}
 \BookStatementStart\BookStatementLabel{book:statement:1:4:corollary:unnumbered:p56}{推论}\textbf{\BookStatementHead{result}{推论}。}\emph{每个非奇异反对称矩阵 \(F\)（大小为 \(2m\times2m\)）都与下列矩阵合同}
 \begin{equation*}
-J=\left\|\begin{array}{ccccc}
+J=\left(\begin{array}{ccccc}
 0&-1&\ldots&0&0\\
 1&0&\ldots&0&0\\
 \multicolumn{5}{c}{\cdots\quad\cdots\quad\cdots}\\
 0&0&\ldots&0&-1\\
 0&0&\ldots&1&0
-\end{array}\right\|,
+\end{array}\right),
 \end{equation*}
 \emph{即存在\Term{非奇异矩阵}{nonsingular matrix} \(A\) 使得 \({}^t AFA=J\)。}
 
@@ -1604,10 +1604,10 @@ J=\left\|\begin{array}{ccccc}
 
 \BookStatementStart\BookStatementLabel{book:statement:1:4:remark:unnumbered}{注}\textbf{\BookStatementHead{neutral}{注}。}该定理及其推论在任意特征 \(\ne2\) 的域上都成立。通常取
 \begin{equation*}
-J_0=\left\|\begin{array}{cc}
+J_0=\left(\begin{array}{cc}
 0&-E_m\\
 E_m&0
-\end{array}\right\|.
+\end{array}\right).
 \end{equation*}
 作为标准反对称矩阵。重新排列基向量即可由 \(J\) 得到 \(J_0\)。
 
@@ -1641,10 +1641,10 @@ f(\mathbf{x},\mathbf{y})=(x'_1y'_2-x'_2y'_1)+\ldots+(x'_{2m-1}y'_{2m}-x'_{2m}y'_
 \label{book:subsection:1:4:10}
 由定理 \ref{book:statement:1:4:theorem:9} 的\hyperref[book:statement:1:4:corollary:unnumbered:p56]{推论}，对任何非奇异反对称矩阵 \(F\)，都存在矩阵 \(A\) 使得
 \begin{equation*}
-{}^t AFA=\left\|\begin{array}{cc}
+{}^t AFA=\left(\begin{array}{cc}
 0&-E_m\\
 E_m&0
-\end{array}\right\|=J_0.
+\end{array}\right)=J_0.
 \end{equation*}
 因此 \((\det A)^2\det F=1\)，即 \(\det F\) 是基域 \(\mathfrak{K}\) 中的平方。这提示我们考虑商域（分式域）
 \begin{equation*}
@@ -1654,7 +1654,7 @@ E_m&0
 \begin{equation*}
 \mathbb{Z}[t]=\mathbb{Z}[t_{12},t_{13},\ldots,t_{n-1,n}]
 \end{equation*}
-该环有 \(n(n-1)/2\) 个独立变量。再取反对称矩阵 \(T=(t_{ij})\)，使 \(t_{ji}=-t_{ij}\) 在 \(i<j\) 时成立。我们知道，\(\det T\) 是域 \(\mathbb{Q}(t)\) 中的平方。另一方面，\(\det T\) 是 \(\mathbb{Z}[t]\) 中的多项式。因此（这里隐含地用到了 \(\mathbb{Z}[t]\) 中分解为因子的唯一性，见 [\BookOriginalScript{ВА} I] 与 [\BookOriginalScript{ВА} III]），\(\det T\) 是 \(\mathbb{Z}[t]\) 中某个多项式的平方：
+该环有 \(n(n-1)/2\) 个独立变量。再取反对称矩阵 \(T=(t_{ij})\)，使 \(t_{ji}=-t_{ij}\) 在 \(i<j\) 时成立。我们知道，\(\det T\) 是域 \(\mathbb{Q}(t)\) 中的平方。另一方面，\(\det T\) 是 \(\mathbb{Z}[t]\) 中的多项式。因此（这里隐含地用到了 \(\mathbb{Z}[t]\) 中分解为因子的唯一性，见 [IA~I] 与 [IA~III]），\(\det T\) 是 \(\mathbb{Z}[t]\) 中某个多项式的平方：
 \begin{equation*}
 \det T=P_n(t)^2.
 \end{equation*}
@@ -1664,19 +1664,19 @@ E_m&0
 \end{equation*}
 这只需计算下列矩阵的行列式即可得到：
 \begin{equation*}
-\left\|\begin{array}{cc}
+\left(\begin{array}{cc}
 0&t\\
 -t&0
-\end{array}\right\|,\qquad
-\left\|\begin{array}{cccc}
+\end{array}\right),\qquad
+\left(\begin{array}{cccc}
 0&t_{12}&t_{13}&t_{14}\\
 -t_{12}&0&t_{23}&t_{24}\\
 -t_{13}&-t_{23}&0&t_{34}\\
 -t_{14}&-t_{24}&-t_{34}&0
-\end{array}\right\|.
+\end{array}\right).
 \end{equation*}
 \OriginalAnchor{058}
-\(\operatorname{Pf}(F)\) 表示在 \(\operatorname{Pf}_n(f_{ij})\) 中用系数 \(f_{ij}\)（反对称矩阵 \(F\) 的系数）代替 \(t_{ij}\) 所得的结果。下面的多项式恒等式具有整数系数，因此可以在任意域上代入求值。在特征为 2 时，还须要求矩阵的对角线为零。于是有如下定理。
+\(\operatorname{Pf}(F)\) 就是 \(\operatorname{Pf}_n(f_{ij})\)，也就是用反对称矩阵的元素 \(f_{ij}\)（取自 \(F\)）代入通用多项式的变量 \(t_{ij}\) 所得的值。下面的多项式恒等式具有整数系数，因此可以在任意域上代入求值。在特征为 2 时，还须要求矩阵的对角线为零。于是有如下定理。
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:10}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{若 \(F\) 为偶数阶 \(n\times n\) 的反对称矩阵且对角线为零，则}
 \begin{equation*}
@@ -1702,35 +1702,35 @@ E_m&0
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
-\textbf{1.} 设 \(\Delta_1,\ldots,\allowbreak \Delta_n=\det F\) 是实二次型 \(q\) 的顺序主子式，其矩阵为 \(F\)。证明：\(q\) 与 \(F\) 都是负定的，当且仅当不等式 \((-1)^k\Delta_k>0\) 对 \(k=1,2,\ldots,\allowbreak n\) 均成立。
+\BookExerciseNumber{1.4.1}{\textbf{1.}} 设 \(\Delta_1,\ldots,\allowbreak \Delta_n=\det F\) 是实二次型 \(q\) 的顺序主子式，其矩阵为 \(F\)。证明：\(q\) 与 \(F\) 都是负定的，当且仅当不等式 \((-1)^k\Delta_k>0\) 对 \(k=1,2,\ldots,\allowbreak n\) 均成立。
 
-\textbf{2.} 举例说明：
+\BookExerciseNumber{1.4.2}{\textbf{2.}} 举例说明：
 
 \BookHangingLabel{3}{a)}一个正定矩阵 \(A=(a_{ij})\)，使 \(a_{ij}<0\) 对某些指标对 \((i,j)\) 成立。
 
 \BookHangingLabel{3}{b)}一个矩阵 \(A=(a_{ij})\)，使 \(a_{ij}>0\) 对所有指标 \(i,j\) 都成立，同时该矩阵并非正定。
 
-\textbf{3.} 求 \(\lambda,\mu\in\mathbb{R}\)，使下列矩阵
+\BookExerciseNumber{1.4.3}{\textbf{3.}} 求 \(\lambda,\mu\in\mathbb{R}\)，使下列矩阵
 \begin{equation*}
-\left\|\begin{array}{ccc}
+\left(\begin{array}{ccc}
 1&\lambda&\lambda\\
 \lambda&1&\lambda\\
 \lambda&\lambda&1
-\end{array}\right\|,\qquad
-\left\|\begin{array}{ccc}
+\end{array}\right),\qquad
+\left(\begin{array}{ccc}
 1&1&\mu\\
 1&\mu&1\\
 \mu&1&1
-\end{array}\right\|
+\end{array}\right)
 \end{equation*}
 为正定。
 
 \OriginalAnchor{059}
-\textbf{4.} 设 \(\mathbf{x}=[x_1,x_2,x_3]\in\mathbb{C}^3\)，\(Q(\mathbf{x})=x_1^3+x_2^3+x_3^3-3x_1x_2x_3\)，而 \(\varepsilon\) 是 1 的一个本原三次方根。利用表达式
+\BookExerciseNumber{1.4.4}{\textbf{4.}} 设 \(\mathbf{x}=[x_1,x_2,x_3]\in\mathbb{C}^3\)，\(Q(\mathbf{x})=x_1^3+x_2^3+x_3^3-3x_1x_2x_3\)，而 \(\varepsilon\) 是 1 的一个本原三次方根。利用表达式
 \begin{equation*}
 Q(\mathbf{x})=(x_1+x_2+x_3)(x_1+\varepsilon x_2+\varepsilon^2 x_3)(x_1+\varepsilon^2 x_2+\varepsilon x_3),
 \end{equation*}
 验证 \(Q(\mathbf{x})Q(\mathbf{y})=Q(\mathbf{z})\)，其中 \(\mathbf{z}=[z_1,z_2,z_3]\)，且 \(z_i=z_i(\mathbf{x},\mathbf{y})=\sum_{j,k}a_{jk}^{(i)}x_jy_k\) 是对称双线性型。求出这些型的显式表达式。
 
-\textbf{5.} 设 \(A\) 为任意实对称矩阵，\(\varepsilon=\varepsilon(A)\) 为充分小的实数。证明矩阵 \(B=E+\varepsilon A\) 为正定。
+\BookExerciseNumber{1.4.5}{\textbf{5.}} 设 \(A\) 为任意实对称矩阵，\(\varepsilon=\varepsilon(A)\) 为充分小的实数。证明矩阵 \(B=E+\varepsilon A\) 为正定。
 

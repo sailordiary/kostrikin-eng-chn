@@ -1,0 +1,12 @@
+% Original page 19. Coordinates count the intervals of the printed grid.
+\begin{tikzpicture}[book diagram,x=1.65mm,y=1.65mm]
+  \draw[line width=.34pt] (0,0) grid[step=1] (38,19);
+  \foreach \xl/\yb/\xr/\yt/\temperature in {3/6/9/12/-100,12/4/21/15/-273,26/6/35/12/-50}{
+    \draw[line width=.34pt,fill=white] (\xl,\yb) rectangle (\xr,\yt);
+    \node at ({(\xl+\xr)/2},{(\yb+\yt)/2}) {$\temperature$};
+  }
+  \node[above] at (17,19) {$100$};
+  \node[left] at (0,9) {$300$};
+  \node[right] at (38,9) {$0$};
+  \node[below] at (17,0) {$50$};
+\end{tikzpicture}

@@ -1,0 +1,9 @@
+% Original page 37. Composition of two mappings.
+\begin{tikzpicture}[book diagram]
+  \node (u) at (0,0) {$U$};
+  \node (v) at (1.85,-1.70) {$V$};
+  \node (w) at (3.70,0) {$W$};
+  \draw[book arrow] (u)--(w) node[midway,above] {$f\circ g$};
+  \draw[book arrow] (u)--(v) node[midway,below left] {$g$};
+  \draw[book arrow] (v)--(w) node[midway,below right] {$f$};
+\end{tikzpicture}

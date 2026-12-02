@@ -1,0 +1,196 @@
+\chapter[\BookHeading{附录\enspace 关于多项式的未决问题}{附录\space 关于多项式的未决问题}]{附录\enspace 关于多项式的未决问题}
+\OriginalAnchor{259}
+截至 2000 年，下面标有星号的问题在数学文献中尚无解答。其余问题原则上已有解答，有的使用非代数方法，有的依赖较深的结果。至于未决问题，只要能解决，什么方法都可以用。
+
+每道问题后面附有简短的说明，帮助读者理解题意并开阔眼界。随附的参考文献只列出最必要的几项。
+
+\section*{\BookAnchor{open-problem:1}1 雅可比问题 \(^*\)}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{1 雅可比问题 \(^*\)}{1 雅可比问题 *}}
+设\(f_{1},\ldots,\allowbreak f_{n}\in\mathbb{C}[X_{1},\ldots,\allowbreak X_{n}]\)。记\(\mathcal{D}_{j}f_{i}=\partial f_{i}/\partial X_{j}\)为多项式\(f_{i}\)对第\(j\)个变量\(X_{j}\)的\Term{偏导数}{partial derivative}，也就是施加偏微分算子所得的结果，见第 \ref{book:chapter:6} 章第 \ref{book:section:6:1} 节习题 \ref{book:statement:6:1:exercise:9}。假定\(f_{i}(0,\ldots,\allowbreak 0)=0,\ 1\leqslant i\leqslant n\)。用下面的公式引入新变量\(X_{1}^{\prime},\ldots,\allowbreak X_{n}^{\prime}\)
+\begin{equation*}
+X _ {1} ^ {\prime} = f _ {1} (X _ {1}, \dots , X _ {n}), \quad \dots , \quad X _ {n} ^ {\prime} = f _ {n} (X _ {1}, \dots , X _ {n}).
+\end{equation*}
+多项式映射\(F = (f_1, \ldots, f_n) \colon X_i \mapsto X'_i, 1 \leqslant i \leqslant n\)确定了多项式代数\(\mathbb{C}[X_1, \ldots, X_n]\)上的一个自同态，即从这个代数到它自身的同态。它的\Term{雅可比矩阵}{Jacobian matrix}
+\begin{equation*}
+J (F) = \left(\begin{array}{c c c} \mathcal {D} _ {1} f _ {1} & \dots & \mathcal {D} _ {n} f _ {1} \\ \vdots & \ddots & \vdots \\ \mathcal {D} _ {1} f _ {n} & \dots & \mathcal {D} _ {n} f _ {n} \end{array} \right)
+\end{equation*}
+可逆当且仅当行列式
+\begin{equation*}
+\det J (F) = \left| \begin{array}{c c c} \mathcal {D} _ {1} f _ {1} & \dots & \mathcal {D} _ {n} f _ {1} \\ \vdots & \ddots & \vdots \\ \mathcal {D} _ {1} f _ {n} & \dots & \mathcal {D} _ {n} f _ {n} \end{array} \right|,
+\end{equation*}
+是非零常数，即\(\mathbb C^*\)中的元素。这个行列式称为\Term{雅可比行列式}{Jacobian determinant}，通常是一个多项式。
+
+若\(F\)是自同构，便存在多项式\(g_{1}, \ldots, g_{n}\)使得
+\begin{equation*}
+X _ {1} = g _ {1} (X _ {1} ^ {\prime}, \dots , X _ {n} ^ {\prime}), \quad \dots , \quad X _ {n} = g _ {n} (X _ {1} ^ {\prime}, \dots , X _ {n} ^ {\prime}),
+\end{equation*}
+不难验证，此时雅可比行列式可逆。反过来是否成立？换言之，下面的蕴含式是否成立？
+\begin{equation*}\label{book:equation:0:0:star:1}
+\det J (F) \in \mathbb {C} ^ {*} \Longrightarrow F\BookAutomorphismLabel?\tag{*}
+\end{equation*}
+\OriginalParagraphAnchor{260}%
+这就是奥特–海因里希·凯勒（Ott-Heinrich Keller）于 1939 年提出的雅可比问题。本节原文撰写时，所有\(n \geqslant 2\)的情形均未解决。
+
+代数\(\mathbb C[X_1,\ldots,\allowbreak X_n]\)的自同构群有两个容易写出的子群。一个是由所有可逆线性变换构成的群\(GL_{n}\)，另一个是群\(B_{n}\)，其元素由如下形式的“三角”多项式映射复合而成。
+\begin{equation*}
+X _ {i} \mapsto X _ {i} + t _ {i} (X _ {i + 1}, \dots , X _ {n}), \quad 1 \leqslant i \leqslant n, \quad t _ {i} \in \mathbb {C} [ X _ {1}, \dots , X _ {n} ].
+\end{equation*}
+不难验证这些映射可逆。例如，\(n = 3\)时有
+\begin{equation*}
+X _ {1} ^ {\prime} = X _ {1} + t _ {1} (X _ {2}, X _ {3}), \quad X _ {2} ^ {\prime} = X _ {2} + t _ {2} (X _ {3}), \quad X _ {3} ^ {\prime} = X _ {3}.
+\end{equation*}
+由此得到
+\begin{equation*}
+\begin{array}{c} X _ {1} = X _ {1} ^ {\prime} - t _ {1} (X _ {2} ^ {\prime} - t _ {2} (X _ {3} ^ {\prime}), X _ {3} ^ {\prime}), \\ X _ {2} = X _ {2} ^ {\prime} - t _ {2} (X _ {3} ^ {\prime}), \qquad X _ {3} = X _ {3} ^ {\prime}. \end{array}
+\end{equation*}
+每个固定标量的自同构都能由\(GL_{n}\)和\(B_{n}\)中的元素复合而成吗？有人猜想，当\(n \geqslant 3\)时答案是否定的。永田雅宜（Masayoshi Nagata）的猜想进一步断言，即便对下面这个具体的自同构\(F: X_{i} \mapsto X_{i}'\)，答案也是否定的。
+\begin{equation*}
+\begin{array}{c} {X _ {1} ^ {\prime} = X _ {1} - 2 X _ {2} (X _ {1} X _ {3} + X _ {2} ^ {2}) - X _ {3} (X _ {1} X _ {3} + X _ {2} ^ {2}) ^ {2},} \\ {X _ {2} ^ {\prime} = X _ {2} + X _ {3} (X _ {1} X _ {3} + X _ {2} ^ {2}), \qquad X _ {3} ^ {\prime} = X _ {3}.} \end{array}
+\end{equation*}
+这里\(\det J(F)=1\)，逆式为
+\begin{equation*}
+\begin{array}{r} X _ {1} = X _ {1} ^ {\prime} + 2 X _ {2} ^ {\prime} (X _ {1} ^ {\prime} X _ {3} ^ {\prime} + X _ {2} ^ {\prime 2}) - X _ {3} ^ {\prime} (X _ {1} ^ {\prime} X _ {3} ^ {\prime} + X _ {2} ^ {\prime 2})^2, \\ X _ {2} = X _ {2} ^ {\prime} - X _ {3} ^ {\prime} (X _ {1} ^ {\prime} X _ {3} ^ {\prime} + X _ {2} ^ {\prime 2}), \qquad X _ {3} = X _ {3} ^ {\prime}. \end{array}
+\end{equation*}
+研究雅可比问题有多种途径，包括代数几何方法和分析方法。将这些方法结合起来，已经取得了一些结果。令\(\deg F = \max_{1 \leqslant i \leqslant n} \deg f_i\)。原版称，\(n=2\)且\(\deg F \leqslant 150\)时，问题（*）的答案是肯定的。此外已经证明，容许作\(GL_n\)中的线性坐标变换时，只需考虑下列形式的多项式。
+\begin{equation*}
+f _ {i} = X _ {i} + h _ {i} (X _ {1}, \dots , X _ {n}), \quad 1 \leqslant i \leqslant n,
+\end{equation*}
+其中各分量\(h_i\)都是三次齐次型（\(\deg h_i=3\)）。\(J(H)\)是\(H=(h_{1},\ldots,\allowbreak h_{n})\)的雅可比矩阵，且是幂零的，即\((J(H))^{n}=0\)。这种归约有时会增加变量的个数\(n\)。
+
+关于当时雅可比问题已有的结果，可参阅 M. de Bondt 与 A. van den Essen 的综述\textquotedblleft{}Recent progress on the Jacobian conjecture\textquotedblright{}，\emph{Annales Polonici Mathematici} 87（2005），第 1–11 页。
+
+\leavevmode\BookAnchor{open-note:1}\textbf{译者注（2026 年 12 月 2 日核查）。}对复数域上的原题，Alpöge 于 2026 年公布了三维反例。该映射的雅可比行列式恒等于 \(-2\)，却有包含三个不同点的纤维。陶哲轩给出了直接验证。添入恒等坐标便得每个 \(n\geq 3\) 的反例。二维情形仍未见公认的解决。原文所称二维次数上界 150 未得到所核文献的支持。 Moh 的论文排除了 \(\deg F\leq 100\) 的反例，Guccione 等人的预印本将排除范围推进至 \(\deg F<108\)。三维反例参见 Gao，arXiv:2608.00222，以及 Tao，\textquotedblleft{}A Digestion of the Jacobian Conjecture Counterexample\textquotedblright{}，2026 年 7 月 21 日。次数界参见 Moh，\emph{Journal für die reine und angewandte Mathematik} 340（1983），第 140–212 页，以及 Guccione 等，arXiv:2204.14178。
+
+同题另问到的三变量 Nagata 自同构已由 Shestakov 与 Umirbaev 证明为野生自同构，即不能写成所列线性与三角自同构的复合。二维情形则有 Jung–van der Kulk 定理，仿射与三角自同构生成全部多项式自同构。 Nagata 公式中的量 \(X_1X_3+X_2^2\) 在变换下保持不变，令 \(Q'=X_1'X_3'+(X_2')^2\)，直接代入可得逆式第一分量中的末项为 \(-X_3'(Q')^2\)。俄文本漏排这个平方，且 \(J(F)=1\) 应读作 \(\det J(F)=1\)。参见 I. P. Shestakov 与 U. U. Umirbaev，\emph{Proceedings of the National Academy of Sciences} 100（2003），第 12561–12563 页。
+
+\OriginalAnchor{261}
+\section*{\BookAnchor{open-problem:2}2 判别式问题 \(^*\)}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{2 判别式问题 \(^*\)}{2 判别式问题 *}}
+这是戈林（\BookOriginalScript{Евгений Алексеевич Горин}）提出的问题。设
+\begin{equation*}
+f (X) = X ^ {n} + a _ {2} X ^ {n - 2} + \dots + a _ {n}
+\end{equation*}
+是首一多项式，其系数\(a_{i}\)，\(2 \leqslant i \leqslant n\)，都是\(\mathbb{C}\)上的有理函数，即\(\mathbb{C}(z)\)中的元素。设判别式\(D(f)\)恒等于 1。这样一个\(f\)的系数\(a_{i}\)中能有非常数吗？
+
+已知结果如下。
+
+（a）假设各\(a_{i}\)的极点只可能在 0 和\(\infty\)。将\(a_{i} = p/q\)写成既约分式，则其分母是变量的幂乘以一个非零常数。若\(\deg p > \deg q\)，则无穷远点也是极点。在这些条件下，各系数\(a_{i}, 2 \leqslant i \leqslant n,\)都是常数。
+
+（b）若\(n = 3\)或\(n = 4\)，则所有\(a_{i}\)都是常数。
+
+当\(n = 3\)时，问题化为求方程\(u^{2} + v^{3} = 1\)的有理解，见第 \ref{book:chapter:6} 章第 \ref{book:section:6:2} 节第 \ref{book:subsection:6:2:4} 小节。这又可归约为三次费马方程。已知若\(f^{n} + g^{n} = h^{n}\)，其中\(f,g,h\in\mathbb C[z]\)且\(\gcd(f,g,h)=1\)，那么当\(n>2\)时，多项式\(f,g,h\)必为常数。当\(n = 4\)时可利用费拉里的三次预解式。原文撰写时，\(n = 5\)的情形仍无解答。
+
+\leavevmode\BookAnchor{open-note:2}\textbf{译者注（2026 年 12 月 2 日核查）。}原题要求 \(a_i\in\mathbb C(z)\)、首一、\(X^{n-1}\) 项系数为零，并且判别式恒等于 \(1\)。在所核文献中，次数 \(n=3,4\) 及极点局限在 \(\{0,\infty\}\) 的情形已有肯定的常数性结论。 Anikonov 等按这一题设列出上述特例，并将 \(n=5\) 留为未决。此次检索未找到针对同一题设的五次解答或一般解答。极点条件的分母表述应为既约分母 \(q\) 是 \(z\) 的幂的非零常数倍。是否在 \(\infty\) 还有极点，另由 \(\deg p>\deg q\) 判断。参见 Yu. E. Anikonov 等，\textquotedblleft{}Inversion of Mapping and Inverse Problems\textquotedblright{}，\emph{Siberian Electronic Mathematical Reports} 9（2012），第 387 页。
+
+\section*{\BookAnchor{open-problem:3}3 多项式环的两个生成元}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{3 多项式环的两个生成元}{3 多项式环的两个生成元}}
+Abhyankar–Moh 定理断言，如果\(\mathbb{C}[f(z), g(z)] = \mathbb{C}[z]\)，即两个非常数多项式\(f,g\)生成整个多项式环，那么\(\deg f\mid\deg g\)或\(\deg g\mid\deg f\)。
+
+当时还没有这个定理的简单证明。这里的问题是找出一种初等方法。
+
+Lin–Zaidenberg 定理载于《苏联科学院报告》1983 年第 271 卷第 5 期。它断言，若一对多项式\(f, g \in \mathbb{C}[z]\)能分离\(\mathbb{C}\)中的点，也就是说，\(z_1 \neq z_2 \Longrightarrow f(z_1) \neq f(z_2)\)或\(g(z_1) \neq g(z_2)\)，则
+\begin{equation*}
+\mathbb {C} [ f (z), g (z) ] = \mathbb {C} [ (z - c) ^ {k}, (z - c) ^ {l} ],
+\end{equation*}
+其中\(c \in \mathbb{C}\)，且\(\gcd(k,l)=1\)。特别地，方程组\(f'(z) = 0\)、\(g'(z) = 0\)至多只有一个解。这个结论比 Abhyankar–Moh 定理稍强。对于 Lin–Zaidenberg 定理，也希望能找到初等证明。
+
+这里关于分离点的命题，不能直接把\(\mathbb C\)换成\(\mathbb R\)。如果把一对多项式\(f,g\)换成三个多项式\(f,g,h\)，或换成更多个多项式，看来也未必有类似的定理。
+
+\leavevmode\BookAnchor{open-note:3}\textbf{译者注（2026 年 12 月 2 日核查）。} Abhyankar–Moh 的次数整除定理和 Lin–Zaidenberg 的平面曲线定理均已成立。 Palka 给出了两者的新证明，方法使用拟射影曲面的极小模型。在其论文中，Abhyankar–Moh–Suzuki 定理另有一个利用 \(\mathbb Q\)-无环曲面基本性质的证明。参见 K. Palka，\emph{Journal of Algebra and Its Applications} 14（2015），1540012。
+
+Abhyankar–Moh 的次数整除结论对实系数且满足 \(\mathbb R[f,g]=\mathbb R[z]\) 的两个非常数生成元仍成立，扩张系数到 \(\mathbb C\) 即可。 Lin–Zaidenberg 定理中仅要求分离实点则确实不够。例如 \(z^2,z^3+z\) 分离实点，却在复点 \(i,-i\) 取相同的有序对，且两者的导数没有共同零点。三生成元也没有同样的次数整除结论。例如 \(z^2,z^3,z^5+z\) 生成 \(\mathbb C[z]\)，而 \(2,3,5\) 两两互不整除。
+
+\OriginalAnchor{262}
+\section*{\BookAnchor{open-problem:4}4 临界点与临界值 \(^*\)}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{4 临界点与临界值 \(^*\)}{4 临界点与临界值 *}}
+这组问题由布拉戈韦斯特·森多夫（\BookOriginalScript{Благовест Сендов}）、斯蒂芬·斯梅尔（Stephen Smale）、柯斯特利金和埃内斯特·维因贝格（\BookOriginalScript{Эрнест Борисович Винберг}）提出。设\(f(z)\)是一个复系数多项式，\(\Theta_{f} = \{\theta \in \mathbb{C} \mid f'(\theta) = 0\}\)是它的\Term{临界点}{critical point}集合，即导数\(f'(x)\)的零点集合。函数值\(f(\theta)\)称为\Term{临界值}{critical value}，这里\(\theta \in \Theta_{f}\)。
+
+（a）证明：若多项式\(f(z) = \prod_{k=1}^{n}(z - c_k)\)的次数\(n \geqslant 2\)，且它的所有零点都在单位圆盘\(D_1 = \{z \in \mathbb{C} | |z| \leqslant 1\}\)内，那么对每个\(c_k\)，圆盘\(\{z \in \mathbb{C} | |z - c_k| \leqslant 1\}\)都至少包含一个临界点。
+
+关于这一方向的结果，可参阅 M. J. Miller 的论文，载于 \emph{Transactions of the American Mathematical Society} 321（1990），第 1 期，第 285–303 页。
+
+关于多项式临界点在代数与几何中的作用，可参阅 M. Marden 的 \emph{Geometry of Polynomials}，美国数学学会，罗得岛州普罗维登斯，1966 年。
+
+森多夫的问题细化了 Marden 书中的一个著名结论。若圆盘\(D_{r}\)包含多项式\(f(z)\)的所有零点，它也包含该多项式导数的所有零点。若\(f(z)\)的所有零点都是实数，回顾第 \ref{book:chapter:6} 章第 \ref{book:section:6:4} 节定理 \ref{book:statement:6:4:theorem:3} 的证明，就不难理解这一结论。
+
+（b）证明：若\(f\)是次数为\(n\)的复系数多项式，且\(f(0)=0\)、\(f'(0)\neq 0\)，则
+\begin{equation*}
+\min _ {\theta \in \Theta_ {f}} \left| \frac {f (\theta)}{\theta} \right| \frac {1}{| f ^ {\prime} (0) |} \leqslant \frac {n - 1}{n}.
+\end{equation*}
+斯梅尔证明了存在一个临界点\(\theta\)满足
+\begin{equation*}
+\frac {| f (\theta) |}{| \theta f ^ {\prime} (0) |} \leqslant 4,
+\end{equation*}
+这给出了所求形式的一个界，只是常数更大。次数\(n \leqslant 4\)时，这个问题早已解决。常数\((n - 1)/n\)无法再减小，例子\(f(z) = z^{n} - \frac{n - 1}{n}z\)表明了这一点。
+
+（c）用\(C_n\)表示满足下列条件的\Term{保守多项式}{conservative polynomial}\(f(z) = z^n + a_1 z^{n-1} + \ldots + a_{n-1}z\)的集合：\(f'(\theta) = 0 \Longrightarrow f(\theta) = \theta\)。因此，将保守多项式看成映射\(f: \mathbb{C} \to \mathbb{C}\)时，它固定原点以及自己的每个临界点。
+
+Tischler 证明了\(|C_n| = \binom{2n - 2}{n - 1}\)，见 1989 年的 \emph{Journal of Complexity}。所以对于次数为\(n\)且在原点的导数非零的保守多项式，斯梅尔问题化为证明不等式\(|f'(0)| \geqslant \frac{n}{n - 1}\)，原则上可以通过有限枚举解决。为此需要明确描述\(C_n\)中的多项式。当时只有\(n \leqslant 6\)的情形已有这样的描述。在同样的导数非零假设下，较弱的不等式\(|f'(0)| > 1\)对所有\(f \in C_n\)都成立。
+
+\OriginalParagraphAnchor{263}%
+研究保守多项式的零点和不动点的几何分布，会是一件很有意思的事。
+
+（d）设\(f\)是次数为\(n\)的实系数多项式，且它的临界点全为实数\((\Theta_f \subset \mathbb{R})\)。记这类多项式的集合为\(\mathcal{P}_n\)。按以下方法，为每个\(f \in \mathcal{P}_n\)定义一个向量\(\mathrm{cr}f \in \mathbb{R}^{n-1}\)。记\(\theta_1, \ldots, \theta_{n-1}\)为\(f\)的临界点，计及重数并按非降次序排列。于是\(\mathrm{cr}f = (f(\theta_1), \ldots, f(\theta_{n-1}))\)就是临界值向量。向量\((c_1, \ldots, c_{n-1}) \in \mathbb{R}^{n-1}\)要能写成\(\mathrm{cr}f\)，其中\(f \in \mathcal{P}_n\)，就必须满足\((-1)^k(c_k - c_{k+1}) \geqslant 0\)对每个\(k\)都成立，或者\((-1)^k(c_k - c_{k+1}) \leqslant 0\)对每个\(k\)都成立。也就是说，序列\(c_1, \ldots, c_{n-1}\)呈“锯齿形”。
+
+已有一个较复杂的证明表明，对每个锯齿形向量\(c = (c_{1}, \ldots, c_{n-1})\)，都存在多项式\(f \in\mathcal P_n\)使得\(\operatorname{cr}f=c\)。固定首项系数的符号后，该多项式在仿射换元\(x \mapsto ax + b\)的意义下唯一，其中\(a, b \in \mathbb{R}\)且\(a\)为正。
+
+这个结论有没有初等证明？
+
+\leavevmode\BookAnchor{open-note:4}\textbf{译者注（2026 年 12 月 2 日核查）。}\textbf{（a）}森多夫猜想与原题的闭单位圆盘条件完全相同。 Brown 与 Xiang 的工作完成了 \(n\leq 8\) 的证明，陶哲轩证明了充分高次数的情形。2026 年，Lech Mazur 公开了覆盖所有次数的计算机辅助证明，陶哲轩给出独立整理的论证与 Lean 形式化。论证还得到单位圆盘内部的根与某临界点的距离严格小于 \(1\)。参见 T. Tao，\emph{Acta Mathematica} 229（2022），第 347–392 页，以及 Tao，\textquotedblleft{}A Digestion of the Proof of Sendov\textquoteright{}s Conjecture\textquotedblright{}，2026 年 8 月 12 日。
+
+\textbf{（b）} 2026 年，Adamczewski 与 Colbrook 的预印本报告了次数 \(29984\) 的复系数反例。作者以区间算术认证了 \(f(0)=0\)、\(f'(0)=1\) 时临界点上 \(|f(\theta)/\theta|\) 的最小值严格大于 \(1\)。这会同时否定原题的界 \((n-1)/n\)。 Besevic 的 11 月预印本又报告了一个经机器认证的 \(1109\) 次例子。 Goel 的预印本证明随次数趋于无穷时最优常数趋于 \(4\)，并提供了 Lean 形式化。预印本编号分别为 arXiv:2610.36158、Hexagon 2611.01296v1 和 arXiv:2611.17373。
+
+\textbf{（c）}在 \(C_n\) 中应用（b）须先要求 \(f'(0)\ne 0\)。例如 \(z^n\in C_n\) 的原点是临界不动点。满足此前提时，题中不等式等价于 \(|f'(0)|\geq n/(n-1)\)，文献也称其为柯斯特利金猜想。 Crane 证明了实正乘子的情形。如果 \(n-1\) 个有限临界点彼此不同，就有 \(f'(0)=n/(n-1)\)。 Fan、Liao 与 Wang 在线发表的论文给出所有这类多项式的较弱下界 \(|f'(0)|>1\)。截至核查日期，一般复数乘子的原题未见解决。参见 E. Crane，arXiv:math/0411604，定理 3。另见 S. Fan、L. Liao 与 Y. Wang，\emph{Journal of Complexity}，论文号 102094，推论 3.1。
+
+Tischler 用双色平面树刻画保守多项式的仿射共轭类。 Danielyan 等给出了可由树导出代数方程组的表述，适用于任意次数。参见 D. Tischler，\emph{Journal of Complexity} 5（1989），第 438–456 页。另见 S. Danielyan 等，\emph{Linear Algebra and its Applications} 684（2024），第 37–62 页，特别是第 3.3 节。
+
+\textbf{（d）}唯一性须预先固定首项系数的符号，并选取相应的锯齿不等式方向。全等的临界值向量 \((v,\ldots,\allowbreak v)\) 可由 \(x^n+v\) 与 \(-x^n+v\) 同时实现，这两个多项式不可能通过 \(x\mapsto ax+b\)、\(a>0\) 相互得到。 Milnor 与 Tresser 的定理 3.2 包含重复临界点，附录 A 给出与原题直接对应的证明。它以临界点间的间距为参数，建立临界值差映射的可逆性。参见 J. Milnor 与 C. Tresser，\emph{Communications in Mathematical Physics} 209（2000），第 123–178 页。
+
+\section*{\BookAnchor{open-problem:5}5 牛顿法的全局收敛}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{5 牛顿法的全局收敛}{5 牛顿法的全局收敛}}
+参见 S. 斯梅尔的论文，载于 \emph{Bulletin of the American Mathematical Society} 1985 年第 13 卷第 2 期。黎曼球面\(S\)是复数集\(\mathbb C\)添上符号\(\infty\)所得的集合。\(S\)上的有理自映射指形如\(z \mapsto P(z)/Q(z)\)的映射，其中\(P\)、\(Q\)为多项式。
+
+设\(N_{f}: S \rightarrow S\)是\(n\)次复系数多项式\(f(z)\)的\Term{牛顿映射}{Newton map}。按第 \ref{book:chapter:6} 章第 \ref{book:section:6:4} 节第 \ref{book:subsection:6:4:7} 小节的公式（\ref{book:equation:6:4:12:1}），
+\begin{equation*}
+N _ {f} (z) = z - \frac {f (z)}{f ^ {\prime} (z)}.
+\end{equation*}
+\(\zeta \in \mathbb{C} \subset S\)是\(N_{f}\)的一个不动点，即\(N_{f}(\zeta) = \zeta\)，当且仅当\(\zeta\)是\(f\)的零点。若根\(\zeta\)的重数是\(m\)，则导数\(N_{f}'\)在此处取值\(N_{f}'(\zeta) = (m-1)/m\)。对于单根，这个值为零。
+
+用牛顿法求\(f\)的根，可以看作对\(N_{f}\)作迭代。初始值满足\(N_{f}^{0}(\zeta_{0}) = \zeta_{0}\)，迭代式为\(\zeta_{m} = N_{f}(\zeta_{m-1}) = N_{f}^{m}(\zeta_{0})\)。现代的研究把\((N_{f}, S)\)看成一个动力系统，可以运用动力系统理论中发展成熟的方法。
+
+如前所述，\(|N_{f}^{\prime}(\zeta)| < 1\)。因此存在一个邻域\(U\)，包含点\(\zeta\)，使得\(\lim_{m \to \infty} N_{f}^{m}(z) = \zeta\)对其中每个\(z \in U\)都成立。此时称\(\zeta\)为汇点，即\(N_{f}\)的吸引不动点。开集\(B = \bigcup_{m \geqslant 0} N_{f}^{-m}(U)\)称为\(\zeta\)的\Term{吸引域}{basin of attraction}。称\(\alpha \in \mathbb{C}\)为周期为\(k\)的吸引周期点，如果它在映射\CJKecglue
+\OriginalAnchor{264}%
+\(N_{f}\)下满足\(N_{f}^{k}(\alpha) = \alpha\)及\(|(N_{f}^{k})'(\alpha)| < 1\)，并要求\(k\)是最小正周期。当\(k > 1\)时，各点\(\alpha, N_{f}(\alpha), \ldots, N_{f}^{k-1}(\alpha)\)彼此不同。存在一个邻域\(U \ni \alpha\)，使得迭代\(N_{f}^{i}(z)\)对每个\(z \in U\)都渐近于周期轨道\(\alpha, N_{f}(\alpha), \ldots, N_{f}^{k-1}(\alpha)\)，因而没有趋于不动点。由此可见，若\(N_{f}\)有周期\(k \geqslant 2\)的吸引周期点，便不可能声称\(N_{f}\)对几乎所有\(z \in \mathbb{C}\)都收敛到根。不难构造多项式\(f\)，使它具有任意给定的次数\(n \geqslant 3\)，而相应的\(N_{f}\)具有这种吸引周期点。例如，当\(n = 3\)时，可取\(f_{0}(z) = \frac{1}{2}z^{3} - z + 1\)。与\(f_{0}\)充分接近的多项式也具有这个性质。
+
+当\(n = 2\)时，情形完全不同。设\(f(z) = z^{2} + az + b\)有两个不同的根\(\zeta, \eta\)，并令\(L\)为线段\([\zeta, \eta]\)的垂直平分线。直接验证便知，对每个\(z \in \mathbb{C} \setminus L\)，也就是对几乎所有的初始点，序列\(\{N_{f}^{m}(z)\}\)都收敛到\(\zeta\)或\(\eta\)。这也是一道很好的练习。例如，取\(f(z) = z^{2} - d\)，其中\(d \in \mathbb{R}\)且\(d > 0\)。此时\(L = i\mathbb{R}\)是经过线段\([- \sqrt{d}, \sqrt{d}]\)中点的虚轴。有\(N_{f}(t) \in \mathbb{R}\)，只要\(t \in \mathbb{R}\)且非零。对同样的非零实参数，有\(N_{f}(it) = it + \frac{t^{2} + d}{2it} = i\left(t - \frac{t^{2} + d}{2t}\right) \in i\mathbb{R}\)。由此可知，迭代结果若是有限值，就满足\(N_{f}^{m}(it) \in i\mathbb{R}\)。因此，若从纯虚数\(z = it\)出发，迭代点始终留在\(L\)添上无穷远点所得的集合内，牛顿法无法逼近\(\sqrt{d}\)或\(-\sqrt{d}\)。反过来，只要\(\operatorname{Re} z \neq 0\)，迭代便收敛到两根之一，尽管收敛未必很快。
+
+再作一点说明。取换元\(z \mapsto \alpha z\)，其中\(\alpha\)的模充分大，可将多项式\(f_0\)（次数为\(n\)）化为\(f_1(z) = b_0z^n + \ldots + b_n\)，使得\(|b_0| \geqslant |b_k|\)对所有\(k\)都成立。多项式\(f_1\)和\(\lambda f_1\)的零点及临界点相同，其中\(\lambda \in \mathbb{C}^*\)。同样，\(N_{\lambda f_1} = N_{f_1}\)。因此讨论牛顿法时，可以只要求\(f\)取自\(\mathcal{P}_n(1)\)，即系数的模都不超过 1 的首一多项式所成的集合。由第 \ref{book:chapter:6} 章第 \ref{book:section:6:3} 节引理 \ref{book:statement:6:3:lemma:3}，\(f \in \mathcal{P}_n(1)\)的所有零点都在圆盘\(D_2 = \{z \in \mathbb{C} | |z| \leqslant 2\}\)内。令
+\begin{equation*}
+B _ {f} = \{z \in \mathbb {C} | \lim _ {m \to \infty} N _ {f} ^ {m} (z) = \zeta (z), f (\zeta (z)) = 0 \}
+\end{equation*}
+为\(N_{f}\)的各个根吸引盆的并集，其中每个吸引域以一个多项式的根为吸引不动点。换言之，\(B_{f}\)是牛顿法应用于\(f\)时的收敛区域。
+
+集合\(\mathcal{P}_{n}(1)\)的这一性质，使我们只需考察交集\(B_{f} \cap D_{2}\)，将其面积记为\(v(B_{f} \cap D_{2})\)。下面的比值
+\begin{equation*}
+A _ {f} = \frac {v (B _ {f} \cap D _ {2})}{v (D _ {2})} = \frac {v (B _ {f} \cap D _ {2})}{4 \pi}
+\end{equation*}
+\OriginalAnchor{265}
+可以理解为从\(D_{2}\)中均匀随机选取初始点时，牛顿法收敛的概率。现在可以提出主要问题了。
+
+令
+\begin{equation*}
+A _ {n} = \inf _ {f \in \mathcal {P} _ {n} (1)} A _ {f}.
+\end{equation*}
+显然有\(0 \leqslant A_{n} \leqslant 1\)。由上文知，\(A_{2} = 1\)，且\(A_{n} < 1\)在\(n \geqslant 3\)时成立。
+
+证明对每个次数都有\(A_{n} > 0\)。如果还能给出\(A_{n}\)关于次数\(n\)的估计，就更好了。
+
+据原版记载，当时甚至还没有证明\(A_{3} > 0\)。
+
+\leavevmode\BookAnchor{open-note:5}\textbf{译者注（2026 年 12 月 2 日核查）。} Friedman 已证明固定次数的统一正下界。其定理 3.1 控制通向外凸包顶点根的吸引域内圆盘。对本书的首一多项式，若根的模 \(s>1\)，系数界给出 \(s^n\leq\sum_{j=0}^{n-1}s^j\)，从而 \(s\leq 2-2^{-n}\)。因此可沿 Friedman 的不变曲线从其顶点根出发，选距根 \(2^{-n-1}\) 的点，取得完全落在 \(D_2\) 内的吸引域圆盘。这样得到 \(A_n\geq 2^{-2n-4}n^{-C n^2\log n}>0\)，其中 \(C>0\) 为绝对常数。此处应以最坏情形的下确界定义 \(A_n\)。若所有根都重合于 \(r\)，则牛顿映射延拓为 \(r+(1-1/n)(z-r)\)，从圆盘内任一点出发均收敛。参见 J. Friedman，\emph{Journal of Complexity} 5（1989），第 12–33 页。
+
+原文关于收敛的几处细节须按如下方式理解。根 \(\zeta\) 若重数为 \(m\)，则 \(N_f'(\zeta)=1-1/m\)。吸引周期中的 \(k\) 指最小正周期。二次例 \(f(z)=z^2-d\) 的虚轴应视为球面上的 \(i\mathbb R\cup\{\infty\}\)，其中 \(N_f(0)=\infty\)。\(B_f\) 是根对应的吸引不动点的吸引域之并。周期大于一的吸引循环说明逐个多项式的几乎处处收敛可以失败，这与固定次数下统一的正面积结论相容。
+
+
+\BookClosingEpigraph{“我还有许多事要告诉你们，\\
+但你们现在还领受不了。”}{《约翰福音》16:12}

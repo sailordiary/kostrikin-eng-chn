@@ -1,0 +1,1733 @@
+\setcounter{chapter}{0}
+\chapter[\BookHeading{代数的起源}{代数的起源}]{代数的起源}
+\label{book:chapter:1}
+\OriginalAnchor{011}
+代数从何处开始？粗略地说，它发端于整数的加法、乘法和乘方。把数字换成字母，表面上只是形式上的变化，却并非显而易见，也没有唯一的做法。这样一来，在远比整数一般的代数系统中，也可以按相似的规则运算。要彻底回答开头的问题，固然要追溯久远的年代，探寻数学思想是如何萌生的。要完整作答，更难的是说明现代代数的基本结构，如群、环、域、\Term{模}{module}等。这正是本书很大一部分篇幅要讲的内容。因此，单靠第一章恐怕还谈不上回答这个问题。
+
+好在代数的大部分公理化理论，表面虽抽象，背后却藏着十分具体的理论或实际问题。这些问题的解决，曾为意义深远的推广提供了契机，有时甚至使人不得不寻求推广。反过来，发展起来的理论又为解决新问题提供了动力和手段。理论与应用之间复杂的相互作用贯穿整个数学，在代数里尤其显著，这也在一定程度上说明了我们为何采用同心圆式讲法。
+
+我们先简略谈谈这门学科的历史，然后提出几个问题，为后面各章作准备。其中一个问题将成为研究线性方程组、矩阵理论和行列式理论的起点。我们会介绍高斯消元法，并初步考察线性方程组的解。
+
+在这个阶段就引进标准记号和术语很有益处，为此我们将简要回顾集合与映射的有关知识。
+
+我们还将引进\Term{等价关系}{equivalence relation}和映射的分解这两个重要概念。接下来，在解释数学归纳法时，我们建立几个初等的组合关系。我们将特别讨论\Term{置换}{permutation}，因为行列式理论以它为基础。
+
+最后一节介绍整数最基本的算术性质。后文会用到这些性质，它们也为在更复杂的代数系统中建立类似的算术提供了范本。
+
+\OriginalParagraphAnchor{012}%
+本章内容只比中学课程多走了几步，只需要读者愿意从稍一般的角度看问题。也可以从第 \ref{book:section:1:3} 节开始阅读。
+
+\setcounter{section}{0}
+\section[\BookHeading{代数概说}{代数概说}]{代数概说}
+\BookSectionLabel{book:section:1:1}
+如今人们谈到数学的“代数化”，也就是代数的思想与方法渗入理论数学和应用数学的各个分支，是有道理的。这种现象到二十世纪中叶已经十分明显，不过并非历来如此。数学同人类活动的其他领域一样，也会受风尚影响。代数方法的流行有其内在缘由，只是人们有时候也会着迷过头。滥用代数形式，把问题的实质掩盖起来，其弊不下于忽视代数本身。如今，人们把一部著作能避免这种形式主义视为长处，这是有道理的。
+
+撇开这两种极端，代数自古就是数学的重要组成部分。几何也一样，不过这里不妨借用十九世纪的索菲·热尔曼（Sophie Germain）那句名言：“代数是以符号写成的几何，几何则是落实到图形上的代数。”此后情形有了变化，不过用\Term{布尔巴基}{N. Bourbaki}的话说，似乎已有共识：“数学对象的‘本性’说到底是次要的。比如，一个结果写成‘纯粹’的几何定理，还是借助解析几何写成代数定理，并没有多大关系。”
+
+按照“重要的是数学对象之间的关系”这一原则，代数被定义为研究各种集合中元素的代数运算的学问。这个说法有些同义反复，初学者也很难明白。代数运算本身源于初等算术，而所谓“高等算术”，即数论，其中许多结论恰恰能由代数观点给出最自然的证明。
+
+代数结构是带有代数运算的集合，它的意义远超数论中的应用。研究许多数学对象，如拓扑空间、多复变函数，往往可以为它们构造合适的代数结构，即使这些结构无法充分刻画研究对象，至少也能反映其本质特征。对现实世界中的对象也可以作类似的处理。
+
+\OriginalParagraphAnchor{013}%
+量子力学的创始人之一保罗·狄拉克（Paul Dirac）早在四十五年多以前就对此发表过明确的看法：“现代物理学要求数学越来越抽象，也要求发展数学的基础。例如，非欧几何和非交换代数一度被视为纯粹的想象产物，或者只是热衷于逻辑推理的结果，如今却公认是描绘物理世界全貌所必需的。”
+
+代数工具在许多方面都很有用，例如研究量子力学中的基本粒子、固体和晶体的性质，分析经济学中的模型问题，以及设计现代电子计算机。研究固体和晶体时，\Term{群表示论}{group representation theory}尤其重要。
+
+反过来，代数也从其他学科吸收养分，其中包括数学的其他分支。例如，代数的同调方法源于拓扑学和代数数论。代数的面貌以及人们看待代数的方式会因时代而变，也就不足为奇了。这里无法细说这些变化，篇幅固然有限，更主要的是学科史必须写得具体，而这有赖于对这门学科的深入了解。下面只简略列出几个时期和一些人物。
+
+\begingroup\setlength{\tabcolsep}{3pt}\small\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpre}{\smallskipamount}\setlength{\LTpost}{\smallskipamount}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr0.46\linewidth-1.84\tabcolsep-1.38\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.54\linewidth-2.16\tabcolsep-1.62\arrayrulewidth\relax}|}
+\hline
+古巴比伦文明与古埃及文明。希腊文明。丢番图（\BookOriginalScript{Διόφαντος}）的《算术》（公元三世纪）。 & 正整数和正有理数集合上的算术运算。代数公式用于几何和天文计算。提出倍立方和三等分角等尺规作图问题，这些问题在很久以后仍吸引着代数学家。\\\hline
+中世纪的东方文明。花剌子模人穆罕默德·伊本·穆萨·花拉子米（Muḥammad ibn Mūsā al-Khwārizmī）撰写《复原与对消计算概要》（约 825 年）。 & 一次、二次代数方程。“代数”一词由此产生。\\\hline
+文艺复兴时期。\newline 费罗（Scipione del Ferro，1465–1526）\newline 塔尔塔利亚（Niccolò Tartaglia，1500–1557）\newline 卡尔达诺（Gerolamo Cardano，1501–1576）\newline 费拉里（Lodovico Ferrari，1522–1565）\newline 韦达（François Viète，1540–1603）\newline 邦贝利（Rafael Bombelli，1526–1572） & 解一般的三次和四次代数方程。\newline 创立现代代数记号。\\\hline
+十七至十八世纪。\newline 笛卡尔（René Descartes，1596–1650）\newline 费马（Pierre de Fermat，1601–1665）\newline 牛顿（Isaac Newton，1643–1727） & 解析几何的诞生，为几何与代数建立了牢固的联系。数论研究趋于活跃。\\\hline
+\OriginalAnchor{014}莱布尼茨（Gottfried Wilhelm Leibniz，1646–1716）\newline 欧拉（Leonhard Euler，1707–1783）\newline 达朗贝尔（1717–1783）\newline \Term{拉格朗日}{Lagrange}（1736–1813）\newline 克拉默（Gabriel Cramer，1704–1752）\newline 拉普拉斯（Pierre-Simon Laplace，1749–1827）\newline 范德蒙德（Alexandre-Théophile Vandermonde，1735–1796） & 多项式的代数理论得到发展。人们努力寻找解代数方程的通用公式，并开始着手证明数值系数方程的根的存在性。行列式理论开始形成。\\\hline
+十九世纪至二十世纪初。\newline 高斯（Carl Friedrich Gauß，1777–1855）\newline 狄利克雷（Peter Gustav Lejeune Dirichlet，1805–1859）\newline 库默尔（Ernst Eduard Kummer，1810–1893）\newline 克罗内克（Leopold Kronecker，1823–1891）\newline 戴德金（Richard Dedekind，1831–1916）\newline 佐洛塔廖夫（\BookOriginalScript{Е. И. Золотарёв}，1847–1878）\newline 沃罗诺伊（\BookOriginalScript{Г. Ф. Вороной}，1868–1908）\newline 马尔可夫（\BookOriginalScript{А. А. Марков}，1856–1922） & 证明关于数值系数方程的根的存在性的基本定理。代数数论得到迅速发展。\\\hline
+切比雪夫（\BookOriginalScript{П. Л. Чебышёв}，1821–1894）\newline 埃尔米特（Charles Hermite，1822–1901）\newline 罗巴切夫斯基（\BookOriginalScript{Н. И. Лобачевский}，1792–1856）\newline 赫尔维茨（Adolf Hurwitz，1859–1919） & 探索代数方程的近似求解方法。寻找能保证根按要求分布的系数条件。\\\hline
+鲁菲尼（Paolo Ruffini，1765–1822）\newline 阿贝尔（Niels Henrik Abel，1802–1829）\newline 雅可比（Carl Gustav Jacob Jacobi，1804–1851）\newline 伽罗瓦（Évariste Galois，1811–1832）\newline 黎曼（Bernhard Riemann，1826–1866）\newline 柯西（Augustin-Louis Cauchy，1789–1857）\newline \Term{卡米尔·若尔当}{Camille Jordan}（1838–1922）\newline 西洛（Ludwig Sylow，1832–1918） & 解决 \(n \geqslant 5\) 次一般方程不能用根式求解的问题。代数函数理论得到发展。伽罗瓦理论创立。有限群理论初步形成，主要以置换群为基础。\\\hline
+\Term{赫尔曼·格拉斯曼}{Hermann Grassmann}（1809–1877）\newline 西尔维斯特（James Joseph Sylvester，1814–1897）\newline 凯莱（Arthur Cayley，1821–1895）\newline 哈密顿（William Rowan Hamilton，1805–1865）\newline 布尔（George Boole，1815–1864）\newline 索菲斯·李（Sophus Lie，1842–1899）\newline 弗罗贝尼乌斯（Ferdinand Georg Frobenius，1849–1917）\newline 若瑟夫·塞雷（Joseph-Alfred Serret，1819–1885）\newline 马克斯·诺特（Max Noether，1844–1921）\newline 格拉韦（\BookOriginalScript{Д. А. Граве}，1863–1939）\newline 庞加莱（1854–1912）\newline 克莱因（Felix Klein，1849–1925）\newline 伯恩赛德（William Burnside，1852–1927）\newline 莫林（\BookOriginalScript{Ф. Э. Молин}，1861–1941）\newline \Term{I. 舒尔}{I. Schur}（1875–1941）\newline 外尔（Hermann Weyl，1885–1955）\newline 恩里克斯（Federigo Enriques，1871–1946） & 线性代数的方法迅速发展。\newline 四元数发现以后，超复数系统理论随之诞生。这类系统现在称作代数。特别是连续群即李群理论的发展，为\Term{李代数}{Lie algebra}理论奠定了基础。\Term{代数几何}{algebraic geometry}和\Term{不变量理论}{invariant theory}成为数学的重要分支。十九世纪的数学尚未分得很细，不少大家都在多个领域做出了独创工作。\\\hline
+冯·诺依曼（John von Neumann，1903–1957）\newline 希尔伯特（David Hilbert，1862–1943）\newline 埃利·嘉当（Élie Cartan，1869–1951）\newline 亨泽尔（Kurt Hensel，1861–1941）\newline 施泰尼茨（Ernst Steinitz，1871–1928）\newline 埃米·诺特（Emmy Noether，1882–1935）\newline \OriginalAnchor{015}阿廷（Emil Artin，1898–1962）\newline 布尔巴基的《数学原本》。 & 二十世纪上半叶，整个数学体系发生了根本性的重构。代数不再以研究代数方程为其专长，转而沿着更为抽象的公理化道路向前发展。\\\hline
+\multicolumn{2}{|>{\raggedright\arraybackslash}p{\dimexpr\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|}{环、模、范畴和同调理论的语言普及开来。许多原来彼此分散的理论被纳入泛代数的统一体系。模型论诞生于代数与数理逻辑的交界处。旧有的理论也有了新的进展，应用范围随之扩展。现代代数几何、代数拓扑、代数 \(K\) 理论和代数群理论都是例子。有限群理论曾有过几次令人瞩目的飞跃。}\\\hline
+\end{longtable}\endgroup
+如今整个代数学仍在蓬勃发展，俄罗斯数学家对此贡献良多。俄国代数研究能达到很高水平，很大程度上得益于切博塔廖夫（\BookOriginalScript{Н. Г. Чеботарёв}，1894–1947）、施密特（\BookOriginalScript{О. Ю. Шмидт}，1891–1956）、马尔采夫（\BookOriginalScript{А. И. Мальцев}，1909–1967）、库罗什（1908–1971）、诺维科夫（\BookOriginalScript{П. С. Новиков}，1901–1975）和法捷耶夫（1907–1989）等学者。
+
+\setcounter{section}{1}
+\section[\BookHeading{若干模型问题}{若干模型问题}]{若干模型问题}
+\BookSectionLabel{book:section:1:2}
+下面四个问题难度不同。前三个问题也各有侧重，在这里只用来说明为什么要研究各种域、向量空间、群及其表示。这些代数理论将在后文介绍。这几个问题的“解法”已有不少专著讨论。第四个问题为研究线性方程组作准备。读者不妨当场试着求解，先不看下一节给出的论证。
+
+\setcounter{subsection}{0}
+\subsection[\BookHeading{方程能否用根式求解}{方程能否用根式求解}]{方程能否用根式求解}
+\label{book:subsection:1:2:1}
+初等代数给出的公式
+\begin{equation}\label{book:equation:1:2:1:1}
+x _ {1, 2} = \frac {- b \pm \sqrt {b ^ {2} - 4 a c}}{2 a}
+\end{equation}
+给出了二次方程的两个解 \(x_{1}, x_{2}\)，这里的方程是 \(ax^{2} + bx + c = 0\)。\footnote{\label{trnote:quadratic-formula}译者注。二次方程求根公式 \eqref{book:equation:1:2:1:1} 的前提是 \(a\ne 0\)。当 \(a=0\) 时，应按一次方程或常数方程处理。}
+
+三次方程
+\begin{equation*}
+x ^ {3} + a x ^ {2} + b x + c = 0
+\end{equation*}
+用代换 \(x \mapsto x - a/3\) 可以化为 \(x^{3} + px + q = 0\)。这个方程的根 \(x_{1}, x_{2}, x_{3}\) 可用系数表示如下。令
+\begin{equation}\label{book:equation:1:2:2:1}
+\begin{array}{r l} D = - 4 p ^ {3} - 27 q ^ {2}, & \varepsilon = \frac {- 1 + \sqrt {- 3}}{2}, \\ u = \sqrt [ 3 ]{- \frac {27}{2} q + \frac {3}{2} \sqrt {- 3 D}}, & v = \sqrt [ 3 ]{- \frac {27}{2} q - \frac {3}{2} \sqrt {- 3 D}} \end{array}
+\end{equation}
+\OriginalParagraphAnchor{016}%
+选取立方根使 \(uv = -3p\)，即可证明\BookMarginHint{1}
+\begin{equation}\label{book:equation:1:2:3:1}
+x _ {1} = \frac {1}{3} (u + v), \qquad x _ {2} = \frac {1}{3} (\varepsilon^ {2} u + \varepsilon v), \qquad x _ {3} = \frac {1}{3} (\varepsilon u + \varepsilon^ {2} v).
+\end{equation}
+公式 \eqref{book:equation:1:2:2:1} 和 \eqref{book:equation:1:2:3:1} 称为卡尔达诺公式（1545 年），也与文艺复兴时期的其他意大利数学家，如费罗和塔尔塔利亚有关。这些公式同公式 \eqref{book:equation:1:2:1:1} 一样，对任意字母系数 \(a\)、\(b\)、\(c\)、\(p\)、\(q\) 都适用。例如可以给这些字母任取有理数值。四次方程的根也有类似的公式。此后近三百年间，人们屡次试图用根式求解一般的五次方程，却始终未能成功。直到 1813 年，鲁菲尼才给出了初步证明。阿贝尔于 1827 年独立给出了完全严格的证明。这个定理说，一般方程
+\begin{equation*}
+x ^ {n} + a _ {1} x ^ {n - 1} + \dots + a _ {n} = 0
+\end{equation*}
+在 \(n > 4\) 时不能用根式求解。\footnote{\label{trnote:ruffini-abel}译者注。鲁菲尼于 1799 年首次发表关于一般五次方程不能以根式求解的论证，1813 年发表的是后续版本。阿贝尔于 1824 年发表了关于五次方程的严格证明，1826 年又发表了更详尽的论证。鲁菲尼的论证可参见 F. Brunk，\emph{The Development of Galois Theory}，第 \ref{book:chapter:2} 章。阿贝尔的详证刊于 \emph{Journal für die reine und angewandte Mathematik} 1（1826），第 65–84 页，DOI 10.1515/crll.1826.1.65。}
+
+1831 年，年仅二十岁的埃瓦里斯特·伽罗瓦在这个领域做出了奠基性的发现，到 1846 年才为人所知。他给出了判断任意 \(n\) 次方程能否用根式求解的通用判据，例如可以考察任意有理系数方程，因而适用范围不限于一般方程。他给每个 \(n\) 次\Term{多项式}{polynomial}或方程配备一个分裂域，并考虑分裂域中保持系数域各元素不动的全体\Term{自同构}{automorphism}，其数目至多为 \(n!\) 个。这就是今天所谓的该域或原多项式的伽罗瓦群。\footnote{\label{trnote:galois-base-field}译者注。这里讨论在系数域上的伽罗瓦群。分裂域的自同构逐点固定系数域，后文对应关系中的子域是包含系数域的中间域。}
+
+我们将在 \mbox{[IA III]} 更详细地讨论伽罗瓦理论，并用群的内在性质刻画一类特殊的群，即可解群。一个有理系数 \(n\) 次方程能用根式求解，当且仅当相应的伽罗瓦群可解。例如，考虑五次方程
+\begin{equation*}
+x ^ {5} - a x - 1 = 0,
+\end{equation*}
+其中 \(a\) 为某个整数。相应的伽罗瓦群 \(G_{a}\) 以某种复杂的方式依赖于 \(a\)。\(G_{0}\) 是四阶循环群，而所有循环群都是阿贝尔群，因而可解，所以方程
+\begin{equation*}
+x ^ {5} - 1 = 0
+\end{equation*}
+能用根式求解。相比之下，\(G_{1}\) 与 120 阶\Term{对称群}{symmetric group} \(S_{5}\) 具有相同的结构。 \mbox{[IA III]} 将证明后者不可解，所以方程
+\begin{equation*}
+x ^ {5} - x - 1 = 0.
+\end{equation*}
+也不能用根式求解。
+
+\OriginalParagraphAnchor{017}%
+从实际应用来看，能否用根式显式写出代数方程的根并不十分重要，各种计算近似根的方法更为实用。这丝毫无损于伽罗瓦成果之美，也无损于这些成果对后来数学思想发展的巨大影响。正是伽罗瓦奠定了群论的基础。他建立了分裂域中包含系数域的\Term{子域}{subfield}与其伽罗瓦群的\Term{子群}{subgroup}之间的一一对应。二十世纪又有新的抽象构造充实了这种对应，使之成为研究数学对象不可缺少的手段。
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{多原子分子的状态问题}{多原子分子的状态问题}]{多原子分子的状态问题}
+\label{book:subsection:1:2:2}
+可以把分子看成由一组原子核组成的粒子系统，原子核周围有电子。如果系统起初的构型接近平衡构型，那么在一定条件下，系统的各个粒子会始终停留在各自的平衡位置附近，速度也不会太大。这样的运动称为相对于平衡构型的振动，这样的系统称为稳定系统。
+
+在线性近似下，分子在稳定平衡位置附近的微小振动都可以表示为简正振动的叠加。考虑分子的内在对称性，在许多情况下就能求出分子的势能和简正频率。分子结构的对称性由分子的点群描述。这个有限群的不同实现，即它的不可约表示，连同这些表示对应的群上函数，也就是表示的特征标，决定分子的振动参数。\footnote{\label{trnote:molecular-frequencies}译者注。简正振动的叠加适用于平衡点附近的线性化模型。点群及其表示决定振动空间的对称性分解，可据此判断对称性所要求的简并和光谱选律。实际振动频率还取决于原子质量及平衡构型处的势能二阶导数。}
+
+例如，水分子 \(H_{2}O\)（图 \ref{book:figure:01}）对应克莱因四元群，这是两个二阶循环群的直积。磷分子 \(P_{4}\)（图 \ref{book:figure:02}）中的四个磷原子位于正四面体的顶点。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{01}{}
+\end{minipage}\end{figure}
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{02}{}
+\end{minipage}\end{figure}
+
+它对应于 24 阶对称群 \(S_{4}\)。这些群的不可约表示将在 \mbox{[IA III]} 中研究。\allowbreak
+\OriginalAnchor{018}%
+很难想象，离开群论，分子结构理论还能发展到今天的地步。群论早在这之前就已用于晶体学。1891 年，俄国杰出的晶体学家费奥多罗夫（\BookOriginalScript{Е. С. Фёдоров}）列出了 230 种晶体学空间群，德国学者熊弗利斯（Arthur Schönflies）随后也得出了同样的结果。这些群描述了自然界中晶体的所有对称性。此后，人们一直用群论研究对称性如何影响晶体的物理性质。
+
+\setcounter{subsection}{2}
+\subsection[\BookHeading{消息编码问题}{消息编码问题}]{消息编码问题}
+\label{book:subsection:1:2:3}
+在设计地面或空间的自动通信系统时，通常把一个有序序列称为串或字，并用这样的序列
+\begin{equation*}
+a = (a _ {1}, a _ {2}, \dots , a _ {n})
+\end{equation*}
+作为基本消息。这个串长为 \(n\)，其中 \(a_{i}=0\) 或 \(a_{i}=1\)。计算机很容易进行模 2 加法和乘法，符号 0、1 本身也便于以电信号传输，例如可借不同时隙内信号的相位，或者信号的有无，来区分 1 和 0。因此，域 \(\mathrm{GF}(2)\)（见第 \ref{book:chapter:4} 章第 \ref{book:section:4:3} 节）自然成为信息处理的基本工具。有时选用其他有限域的元素作为 \(a_{i}\) 更方便。
+
+大气放电、空间噪声等干扰会把 0 变为 1，也会把 1 变为 0。为了抵御干扰，我们取足够长的 \(a\)，并采用一种专门的编码方式：从所有可能的串中选取一个子集 \(S_0\) 作为码。全集记为 \(S\)，选出的串称为码字。只要出错的位置不太多，就可以从收到的失真字中恢复发送的 \(a\)。把这个失真字记作 \(a'\)。这样就得到纠错码。
+
+代数编码理论近年来有了很大的发展，也提出了许多巧妙的编码办法。它主要研究一些特殊的线性码。选择 \(S_{0}\) 时，要构造特定的矩形矩阵，并求解系数取自给定有限域的线性方程组。第 \ref{book:chapter:4} 章会给出这类码的一个简单例子。
+
+\setcounter{subsection}{3}
+\subsection[\BookHeading{加热板问题}{加热板问题}]{加热板问题}
+\label{book:subsection:1:2:4}
+设想有一台用来获得低温的装置。它用一块开有三个孔的平面矩形薄板作阀片，见图 \ref{book:figure:03}。
+
+阀片上画有方格网，也称格点网。落在四条轮廓线上的格点称为边界格点，其余称为内部格点。\allowbreak
+\OriginalAnchor{019}%
+直接测量表明，给薄板加热或冷却时，每个内部格点的温度都等于与它相邻的四个格点的温度的算术平均值，无论这些邻点在内部还是在边界上。我们希望装置的各个部件
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{03}{}
+\end{minipage}\end{figure}
+
+在与轮廓各段接触时，能使相应的边界格点达到图 \ref{book:figure:03} 标出的温度。这能做到吗？如果能，板内各点的温度分布是否唯一？\BookMarginHint{2}\footnote{\label{trnote:heated-plate-steady-state}译者注。四邻格点平均关系描述的是稳态温度的离散模型。加热或冷却过程中随时间变化的温度一般不满足这一关系。图 \ref{book:figure:03} 四边标示的温度适用于各边除角点外的格点。外框四个角点都不是任何内部格点的四邻，可以各自赋值。}
+
+\setcounter{section}{2}
+\section[\BookHeading{线性方程组初步}{线性方程组初步}]{线性方程组初步}
+\BookSectionLabel{book:section:1:3}
+实系数的一元线性方程 \(ax = b\)，以及如下形式的方程组
+\begin{equation}\label{book:equation:1:3:1:1}
+\begin{array}{l} a x + b y = e, \\ c x + d y = f \end{array}
+\end{equation}
+在中学就已经学过如何求解，其中 \(a, b, c, d, e, f\) 为实数。我们的目标是学习处理最一般的线性方程组，简称线性方程组，其形式为
+\begin{equation}\label{book:equation:1:3:2:1}
+\begin{array}{r l} & a _ {1 1} x _ {1} + a _ {1 2} x _ {2} + \ldots + a _ {1 n} x _ {n} = b _ {1}, \\ & a _ {2 1} x _ {1} + a _ {2 2} x _ {2} + \ldots + a _ {2 n} x _ {n} = b _ {2}, \\ & \dots \dots \\ & a _ {m 1} x _ {1} + a _ {m 2} x _ {2} + \ldots + a _ {m n} x _ {n} = b _ {m}. \end{array}
+\end{equation}
+这里 \(m\)、\(n\) 是任意正整数。
+
+从 \eqref{book:equation:1:3:1:1} 到 (2)，表面上只是增加了方程和未知量的个数，实际上却是一个根本性的变化。(2) 这样的系统几乎见于数学的各个分支。线性方法是数学中发展得最成熟的一类方法，往往以求解线性方程组为最后一步。举例来说，十九世纪末，(2) 这类线性方程组的理论就是积分方程理论的先导。\allowbreak
+\OriginalAnchor{020}%
+积分方程在力学和物理学中极为重要。许多用计算机求解的实际问题，也都可以归结为求解 (2) 这类方程组。
+
+\setcounter{subsection}{0}
+\subsection[\BookHeading{术语}{术语}]{术语}
+\label{book:subsection:1:3:1}
+\BookHangingLabel{0}{(2)}的系数记号既简明又方便。系数 \(a_{ij}\) 读作“\(a\) 下标 \(i\)、\(j\)”，例如 \(a_{12}\) 的两个下标要分别读作“一、二”，不能读作“十二”。这是第 \(i\) 个方程中第 \(j\) 个未知量 \(x_{j}\) 的系数。数 \(b_{i}\) 称为第 \(i\) 个方程的常数项。若 \(b_{i} = 0\) 对 \(i = 1, 2, \ldots, m\) 都成立，就称 (2) 为\Term{齐次线性方程组}{homogeneous linear system}。无论 \(b_{i}\) 取什么值，都把下列线性方程组
+\begin{equation*}\label{book:equation:1:3:2-sup-0:1}
+\begin{array}{l} a _ {1 1} x _ {1} + a _ {1 2} x _ {2} + \ldots + a _ {1 n} x _ {n} = 0, \\ a _ {2 1} x _ {1} + a _ {2 2} x _ {2} + \ldots + a _ {2 n} x _ {n} = 0, \\ \ldots \\ a _ {m 1} x _ {1} + a _ {m 2} x _ {2} + \ldots + a _ {m n} x _ {n} = 0 \end{array}\tag{\ensuremath{2^{0}}}
+\end{equation*}
+称为与 \eqref{book:equation:1:3:2:1} 对应的齐次方程组，也称 (2) 的化简方程组。各未知量的系数排成如下矩形表格
+\begin{equation}\label{book:equation:1:3:3:1}
+\left(\begin{array}{c c c c} a _ {1 1} & a _ {1 2} & \dots & a _ {1 n} \\ a _ {2 1} & a _ {2 2} & \dots & a _ {2 n} \\ \dots \dots \\ a _ {m 1} & a _ {m 2} & \dots & a _ {m n} \end{array}\right),
+\end{equation}
+称为尺寸 \(m \times n\) 的矩阵，也可称 \(m \times n\) 矩阵。当 \(m = n\) 时，称为 \(n\) 阶\Term{方阵}{square matrix}。它可简记为（\(a_{ij}\)）或 \(A\)。(3) 的第 \(i\) 行是（\(a_{i1}, a_{i2}, \ldots, a_{in}\)），第 \(j\) 列是
+\begin{equation*}
+\left(\begin{array}{c} a _ {1 j} \\ a _ {2 j} \\ \vdots \\ a _ {m j} \end{array}\right),
+\end{equation*}
+为节省篇幅，后文把这一列横着写在方括号内，记作 \([a_{1j}, a_{2j}, \ldots, a_{mj}]\)。对方阵来说，元素 \(a_{11}, a_{22}, \ldots, a_{nn}\) 构成了\Term{主对角线}{main diagonal}。如果矩阵 \((a_{ij})\) 在主对角线以外的元素全为零，有时记作
+\begin{equation*}
+\operatorname{diag} (a _ {1 1}, a _ {2 2}, \dots , a _ {n n})
+\end{equation*}
+并称为\Term{对角矩阵}{diagonal matrix}。若 \(a_{11} = a_{22} = \ldots = a_{nn} = a\)，则记为 \(\operatorname{diag}_{n}(a)\)，称为\Term{数量矩阵}{scalar matrix}。矩阵 \(\operatorname{diag}_{n}(1)\) 称作\Term{单位矩阵}{identity matrix}，通常记为 \(E_{n}\)。矩阵的尺寸已经确定时，只写 \(E\) 也可以。
+
+\OriginalParagraphAnchor{021}%
+除矩阵 \eqref{book:equation:1:3:3:1} 外，还考虑 (2) 的\Term{增广矩阵}{augmented matrix} \((a_{ij} \mid b_i)\)，它是在 \eqref{book:equation:1:3:3:1} 中添加常数项所在的一列 \([b_1, b_2, \ldots, b_m]\) 得到的。为了看得清楚，用一条竖线把这一列与其他各列隔开。
+
+把未知量 \(x_{i}\) 依次换成数 \(x_{i}^{0}\)，如果 (2) 中的每个方程都成为恒等式，这 \(n\) 个数按顺序组成的 \(x_{1}^{0}, x_{2}^{0}, \ldots, x_{n}^{0}\) 就称为 \eqref{book:equation:1:3:2:1} 的一个解，其中 \(x_{i}^{0}\) 是它的第 \(i\) 个分量。也可以说 \(x_{1}^{0}, x_{2}^{0}, \ldots, x_{n}^{0}\) 满足 \eqref{book:equation:1:3:2:1} 的所有方程。没有解的方程组称为不相容方程组。有解的称为相容方程组，其中恰有一个解的称为确定方程组，解多于一个的称为不定方程组。我们接下来要回答的问题是，给定线性方程组是否相容？如果相容，它的全部解是什么？
+
+回到第 \ref{book:section:1:2} 节第 \ref{book:subsection:1:2:4} 小节中的问题。按此处采用的计数，图 \ref{book:figure:03} 有 416 个内部格点，按任意顺序将它们编号为 1 到 416。随后再给 204 个边界格点编号。根据给定的规则计算编号为 \(i\) 的内部点的温度 \(t_{i}\)，就可以写出 416 条诸如
+\begin{equation*}
+t _ {e} = \frac {t _ {a} + t _ {b} + t _ {c} + t _ {d}}{4}.
+\end{equation*}
+这样的关系式，见图 \ref{book:figure:04}。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{04}{}
+\end{minipage}\end{figure}
+
+譬如 \(a, b, c \leqslant 416\) 且 \(d > 416\)，那么上面的关系可写成线性方程
+\begin{equation*}
+- t _ {a} - t _ {b} - t _ {c} + 4 t _ {e} = t _ {d}
+\end{equation*}
+它的右端为 \(t_{d} = -273, -100, -50, 0, 50, 100, 300\)，视具体的边界位置而定，也可能有其他情形。这些方程合在一起，构成 (2) 形式的方形线性方程组，其中 \(n = m = 416\)。未知量 \(t_{i}\) 的系数只有 0、\(-1\) 和 4，其中绝大多数为 0。这个方程组相容吗？如果相容，解唯一吗？\footnote{\label{trnote:heated-plate-grid}译者注。图 \ref{book:figure:03} 的外框是 \(38\times 19\) 格，三个矩形孔依次为 \(6\times 6\)、\(9\times 11\)、\(9\times 6\) 格。按图可数得 427 个内部格点和 208 个边界格点。对任何给定的有限网格，建立方程组并讨论其解的存在性与唯一性的方法相同。}
+
+这样，我们就把一个定性问题换成了一个精确的数学问题。在用数学研究物理现象时，这类存在性和唯一性问题很常见。
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{线性方程组的等价性}{线性方程组的等价性}]{线性方程组的等价性}
+\label{book:subsection:1:3:2}
+假设还给定另一个规模相同的线性方程组
+\begin{equation*}\label{book:equation:1:3:2-prime:1}
+\begin{array}{r l} & {a _ {1 1} ^ {\prime} x _ {1} + a _ {1 2} ^ {\prime} x _ {2} + \ldots + a _ {1 n} ^ {\prime} x _ {n} = b _ {1} ^ {\prime},} \\ & {a _ {2 1} ^ {\prime} x _ {1} + a _ {2 2} ^ {\prime} x _ {2} + \ldots + a _ {2 n} ^ {\prime} x _ {n} = b _ {2} ^ {\prime},} \\ & {\dots \dots .} \\ & {a _ {m 1} ^ {\prime} x _ {1} + a _ {m 2} ^ {\prime} x _ {2} + \ldots + a _ {m n} ^ {\prime} x _ {n} = b _ {m} ^ {\prime}.} \end{array}\tag{\ensuremath{2^{\prime}}}
+\end{equation*}
+如果第 \(i\) 和第 \(k\) 个方程以外的方程保持原样，\allowbreak
+\OriginalAnchor{022}%
+只把这两个方程对调，就说 (2') 由 \eqref{book:equation:1:3:2:1} 经过第 (I) 类初等变换得到。如果 \((2')\) 中除了第 \(i\) 个方程外，其余方程都与 \eqref{book:equation:1:3:2:1} 相同，而第 \(i\) 个方程为
+\begin{equation*}\label{book:equation:1:3:star:1}
+(a _ {i 1} + c a _ {k 1}) x _ {1} + \dots + (a _ {i n} + c a _ {k n}) x _ {n} = b _ {i} + c b _ {k},\tag{*}
+\end{equation*}
+其中 \(c\) 为某个数，也就是 \(a_{ij}^{\prime}=a_{ij}+ca_{kj}, b_{i}^{\prime}=b_{i}+cb_{k}\)，则说对 \eqref{book:equation:1:3:2:1} 作了第 (II) 类初等变换。\footnote{\label{trnote:row-addition-indices}译者注。第 (II) 类变换中须有 \(i\ne k\)。把一个方程本身的 \(-1\) 倍加到该方程上，会得到恒等式 \(0=0\)，因而可能改变解集。}
+
+若线性方程组 \eqref{book:equation:1:3:2:1} 和 \eqref{book:equation:1:3:2-prime:1} 都不相容，或都相容且有完全相同的解，就称它们等价。用 \((a) \sim (b)\) 表示方程组 (a) 与 (b) 等价。于是 \((a) \sim (a)\)。若 \((a) \sim (b)\)，则 \((b) \sim (a)\)。若 \((a) \sim (b)\) 且 \((b) \sim (c)\)，则 \((a) \sim (c)\)。
+
+下面的定理给出了方程组等价的一个充分条件。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:3:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}若一个线性方程组可以对另一个依次作有限次初等变换得到，则两者等价。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}只须证明 \eqref{book:equation:1:3:2:1} 与对它作一次初等变换所得的 (2') 等价。
+
+初等变换是可逆的，所以由 \eqref{book:equation:1:3:2-prime:1} 也可以经过一次初等变换得到 \eqref{book:equation:1:3:2:1}。对第 (I) 类变换，再把第 \(i\) 与第 \(k\) 个方程对调一次，就回到原方程组。同样地，对第 (II) 类变换，把 \eqref{book:equation:1:3:2-prime:1} 的第 \(k\) 个方程乘以 \((-c)\) 后加到第 \(i\) 个方程上，就得到 \eqref{book:equation:1:3:2:1} 的第 \(i\) 个方程。
+
+现在证明 \eqref{book:equation:1:3:2:1} 的任一解 \((x_{1}^{0},\ldots,\allowbreak x_{n}^{0})\) 也是 \eqref{book:equation:1:3:2-prime:1} 的解。若所作的是第 (I) 类变换，方程本身没有改变，只改变了书写顺序。因此，原来满足这些方程的 \(x_{1}^{0},x_{2}^{0},\ldots,\allowbreak x_{n}^{0}\) 仍满足变换后的方程。若所作的是第 (II) 类变换，除第 \(i\) 个方程外，其余方程都没变，所以 \((x_{1}^{0},x_{2}^{0},\ldots,\allowbreak x_{n}^{0})\) 仍满足这些方程。第 \(i\) 个方程变成了 (*) 的形式。这个解满足 \eqref{book:equation:1:3:2:1} 的第 \(i\) 个和第 \(k\) 个方程，故有
+\begin{equation*}
+\begin{array}{r} a _ {i 1} x _ {1} ^ {0} + \ldots + a _ {i n} x _ {n} ^ {0} = b _ {i}, \\ a _ {k 1} x _ {1} ^ {0} + \ldots + a _ {k n} x _ {n} ^ {0} = b _ {k}. \end{array}
+\end{equation*}
+将第二个恒等式的两端乘以 \(c\)，再与第一个恒等式的对应两端相加，合并各项，便得到 \(x_{i}=x_{i}^{0}\) 时的恒等式 \eqref{book:equation:1:3:star:1}。
+
+根据上面所说的可逆性，同样的论证表明，\((2')\) 的任一解也是 \eqref{book:equation:1:3:2:1} 的解。
+
+\OriginalParagraphAnchor{023}%
+由反证法可知，若其中一个方程组不相容，另一个也不相容。\BookProofEnd{}
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:1:3:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}化为阶梯形}{化为阶梯形}}
+\textbf{\thesubsection\quad 化为阶梯形}\quad 对给定方程组依次施加初等变换，可以得到形式较简单的方程组。
+
+先注意，系数 \(a_{i1}\) 中至少有一个不为零，否则就没有必要写出未知量 \(x_{1}\)。如果 \(a_{11}=0\)，就找一个使 \(a_{j1}\neq0\) 的 \(j\)，把第一个方程与第 \(j\) 个方程对调，这属于第 (I) 类变换。这样第一个方程中第一个未知量的系数便不为零，记作 \(a_{11}^{\prime}\)。对新方程组的第 \(i\) 个方程 \((i=2,3,\ldots,\allowbreak m)\)，从它的两端分别减去第一个方程的对应两端的 \(c_{i}\) 倍，倍数须选得恰好使 \(x_{1}\) 的系数变为 0。这样要作 \(m-1\) 次第 (II) 类初等变换。显然，取 \(c_{i}=a_{i1}/a_{11}^{\prime}\) 即可。所得方程组中，\(x_{1}\) 只出现在第一个方程。第二个未知量可能也不出现在任何编号 \(i>1\) 的方程中。设 \(x_{k}\) 是在第一个方程以外的某个方程中出现的未知量里编号最小的一个。于是得到方程组
+\begin{equation*}
+\begin{array}{@{}r@{\quad}r@{\;}c@{}r@{}l@{}}
+ a_{11}^{\prime}x_1 +{} &                       & \dots & {}+a_{1n}^{\prime}x_n & {}=b_1^{\prime}, \\
+                      & a_{2k}^{\prime}x_k +{} & \dots & {}+a_{2n}^{\prime}x_n & {}=b_2^{\prime}, \\
+                      & \hdotsfor{4} \\
+                      & a_{mk}^{\prime}x_k +{} & \dots & {}+a_{mn}^{\prime}x_n & {}=b_m^{\prime}, \\
+ \multicolumn{5}{@{}c@{}}{k>1,\quad a_{11}^{\prime}\neq 0.}
+\end{array}
+\end{equation*}
+暂且不管第一个方程，对余下的方程重复这个过程。经过一系列初等变换，原方程组就化为
+\begin{equation*}
+\begin{array}{@{}r@{\quad}r@{\quad}r@{\;}c@{}r@{}l@{}}
+ a_{11}^{\prime\prime}x_1 +{} &                             &                             & \dots & {}+a_{1n}^{\prime\prime}x_n & {}=b_1^{\prime\prime}, \\
+                            & a_{2k}^{\prime\prime}x_k +{} &                             & \dots & {}+a_{2n}^{\prime\prime}x_n & {}=b_2^{\prime\prime}, \\
+                            &                             & a_{3l}^{\prime\prime}x_l +{} & \dots & {}+a_{3n}^{\prime\prime}x_n & {}=b_3^{\prime\prime}, \\
+                            &                             & \hdotsfor{4} \\
+                            &                             & a_{ml}^{\prime\prime}x_l +{} & \dots & {}+a_{mn}^{\prime\prime}x_n & {}=b_m^{\prime\prime}, \\
+ \multicolumn{6}{@{}c@{}}{l>k>1,\quad a_{11}^{\prime\prime}\neq 0,\quad a_{2k}^{\prime\prime}\neq 0.}
+\end{array}
+\end{equation*}
+因为第一个方程未被改变，当然有 \(a_{1j}^{\prime\prime}=a_{1j}^{\prime}, b_{1}^{\prime\prime}=b_{1}^{\prime}\)。只要还能这样做，就一直继续。等到不只当前的未知量，\allowbreak
+\OriginalAnchor{024}%
+譬如第 \(j\) 个，连同往后直到第 \(n\) 个未知量的系数都为零时，过程就得停止。在这里，首列含有主元，(2) 化为
+\begin{equation}\label{book:equation:1:3:4:1}
+\begin{array}{@{}r@{\quad}r@{\quad}r@{\quad}r@{\;}c@{}r@{}l@{}}
+ \bar{a}_{11}x_1 +{} &                   &                   &                   & \dots & {}+\bar{a}_{1n}x_n & {}=\bar{b}_1, \\
+                    & \bar{a}_{2k}x_k +{} &                   &                   & \dots & {}+\bar{a}_{2n}x_n & {}=\bar{b}_2, \\
+                    &                   & \bar{a}_{3l}x_l +{} &                   & \dots & {}+\bar{a}_{3n}x_n & {}=\bar{b}_3, \\
+                    &                   &                   & \hdotsfor{4} \\
+                    &                   &                   & \bar{a}_{rs}x_s +{} & \dots & {}+\bar{a}_{rn}x_n & {}=\bar{b}_r, \\
+                    &                   &                   &                   &       & 0                  & {}=\bar{b}_{r+1}, \\
+                    &                   &                   &                   &       & 0                  & {}=\bar{b}_m.
+\end{array}
+\end{equation}
+其中
+\begin{equation*}
+\bar {a} _ {1 1} \bar {a} _ {2 k} \bar {a} _ {3 l} \dots \bar {a} _ {r s} \neq 0, \quad 1 <   k <   l <   \dots <   s.
+\end{equation*}
+若 \(r = m\)，那么 (4) 中就没有形如 \(0 = \bar{b}_{i}\) 的方程。称 (4) 这样的方程组具有阶梯形。
+
+“阶梯形”当时并非通行名称，也可叫作梯形或拟三角形等，用哪个名称并不要紧。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:3:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}任何线性方程组都等价于一个阶梯形方程组。
+
+证明直接由上面的推导得出。\footnote{\label{trnote:echelon-zero-columns}译者注。每一步都从剩余方程中最靠左的非零系数列选取主元，跳过剩余系数全为零的列。被跳过的未知量是自由未知量。若所有剩余系数都为零，须保留左端为零的方程，以检验右端。若原方程组的系数全为零，则式 \eqref{book:equation:1:3:4:1} 中 \(r=0\)。}
+
+有时直接对方程组的增广矩阵 \((a_{ij} \mid b_i)\) 作初等变换，比对方程组作变换更方便。定理 \ref{book:statement:1:3:theorem:2} 的证明方法同样适用于下面的结论。
+
+\BookStatementStart\BookPrimedStatement{theorem}{book:statement:1:3:theorem:2-prime}{0}{\ensuremath{{}^{\prime}}}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}任何矩阵都可以通过初等变换化为阶梯形。
+
+\setcounter{subsection}{3}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:1:3:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}讨论线性方程组}{讨论线性方程组}}
+\textbf{\thesubsection\quad 讨论线性方程组}\quad 由定理 \ref{book:statement:1:3:theorem:1} 和定理 \ref{book:statement:1:3:theorem:2}，只须考察阶梯形方程组 \eqref{book:equation:1:3:4:1} 的相容性和解的唯一性。
+
+先来讨论相容性。如果 (4) 中有形如 \(0 = \bar{b}_{t}\) 的方程，且 \(\bar{b}_{t} \neq 0\)，那么显然方程组不相容，因为无论未知量取什么值，都无法满足等式 \(0 = \bar{b}_{t}\)。我们来证明，如果 (4) 中没有这样的方程，方程组就相容。
+
+设 \(t>r\) 时都有 \(\bar{b}_{t}=0\)。把 \(x_{1}, x_{k}, x_{l}, \ldots, x_{s}\)，也就是第一、第二、……、第 \(r\) 个方程开头的未知量，称作主未知量。如果还有其余的未知量，就称它们为自由未知量。按定义，主未知量共有 \(r\) 个。
+
+给自由未知量任取一些值，代入 \eqref{book:equation:1:3:4:1} 的各个方程。这样，对于 \(x_{s}\) 就只剩下一个方程，即第 \(r\) 个方程\CJKglue
+\OriginalAnchor{025}%
+形如 \(ax_{s} = b\)，其中 \(a = \bar{a}_{rs} \neq 0\)，所以这个方程有唯一解。把求得的 \(x_{s} = x_{s}^{0}\) 代入前 \(r-1\) 个方程，再沿 (4) 从下往上逐一求解，就可看出，只要给定自由未知量的值，各主未知量就都有唯一确定的值。
+
+我们证明了下面的定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:3:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}线性方程组相容，当且仅当将它化为阶梯形以后，其中不含形如 \(0 = \bar{b}_{t}\) 且 \(\bar{b}_{t} \neq 0\) 的方程。若此条件成立，自由未知量可以任意取值。给定它们的值后，主未知量由方程组唯一确定。
+
+假定方程组相容，下面考察它何时有唯一解。如果 (4) 含有自由未知量，方程组显然是不定的。因为自由未知量可以任意取值，而每给定一组值，定理 \ref{book:statement:1:3:theorem:3} 就确定了一组主未知量的值。如果没有自由未知量，那么所有未知量都是主未知量，仍由定理 \ref{book:statement:1:3:theorem:3}，方程组唯一确定它们。因此方程组是确定的。
+
+没有自由未知量，当且仅当 \(r = n\)。
+
+我们证明了下面的命题。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:3:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}相容的线性方程组 \eqref{book:equation:1:3:2:1} 是确定的，当且仅当由它得到的阶梯形方程组 \eqref{book:equation:1:3:4:1} 满足 \(r = n\)。
+
+当 \(m = n\) 时，将线性方程组化为阶梯形后，也可以写成下面的三角形形式
+\begin{equation}\label{book:equation:1:3:5:1}
+\begin{array}{c} \bar {a} _ {1 1} x _ {1} + \bar {a} _ {1 2} x _ {2} + \ldots + \bar {a} _ {1 n} x _ {n} = \bar {b} _ {1}, \\ \bar {a} _ {2 2} x _ {2} + \ldots + \bar {a} _ {2 n} x _ {n} = \bar {b} _ {2}, \\ \dots \dots \\ \bar {a} _ {n n} x _ {n} = \bar {b} _ {n}, \end{array}
+\end{equation}
+这里并不要求每个 \(i\) 都满足 \(\bar{a}_{ii} \neq 0\)。(5) 只要求第 \(k\) 个方程中不出现下标满足 \(i < k\) 的未知量 \(x_{i}\)，阶梯形方程组自然满足这一条件。
+
+顺便记下一个后面要用到的定义。若矩阵 \((a_{ij})\) 在 \(i > j\) 时都有 \(a_{ij} = 0\)，则称为\Term{上三角矩阵}{upper triangular matrix}。下三角矩阵的定义类似。
+
+由定理 \ref{book:statement:1:3:theorem:3} 和定理 \ref{book:statement:1:3:theorem:4} 可得下面的推论。
+
+\BookStatementStart\BookNumberedStatement{corollary}{book:statement:1:3:corollary:1}\textbf{\BookStatementHead{result}{推论 \BookStatementValue}。}当 \(m = n\) 时，线性方程组 \eqref{book:equation:1:3:2:1} 相容且确定，当且仅当\CJKglue
+\OriginalAnchor{026}%
+把它化为阶梯形以后，得到满足 \(\bar{a}_{11}\bar{a}_{22}\ldots\bar{a}_{nn} \neq 0\) 的 (5) 型方程组。
+
+注意，这个条件与方程组的右端无关。因此，当 \(m = n\) 时，(2) 相容且确定，当且仅当与它对应的齐次方程组（\ref{book:equation:1:3:2-sup-0:1}）相容且确定。而齐次方程组总是相容的，例如它有零解
+\begin{equation*}
+x _ {1} ^ {0} = 0, \dots , x _ {n} ^ {0} = 0.
+\end{equation*}
+条件 \(\bar{a}_{11}\bar{a}_{22}\ldots\bar{a}_{nn}\neq0\) 意味着齐次方程组只有零解。这样就得到推论 \ref{book:statement:1:3:corollary:1} 的另一种形式，不必提到阶梯形。
+
+\BookStatementStart\BookPrimedStatement{corollary}{book:statement:1:3:corollary:1-prime}{0}{\ensuremath{{}^{\prime}}}\textbf{\BookStatementHead{result}{推论 \BookStatementValue}。}当 \(m = n\) 时，线性方程组 \eqref{book:equation:1:3:2:1} 相容且确定，当且仅当与它对应的齐次方程组 \eqref{book:equation:1:3:2-sup-0:1} 只有零解。
+
+\(n > m\) 的情形值得单独讨论。
+
+\BookStatementStart\BookNumberedStatement{corollary}{book:statement:1:3:corollary:2}\textbf{\BookStatementHead{result}{推论 \BookStatementValue}。}若 \(n > m\)，则相容的方程组 \eqref{book:equation:1:3:2:1} 是不定的。特别地，\(n > m\) 时，齐次方程组总有非零解。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}无论如何都有 \(r \leqslant m\)，因为 \eqref{book:equation:1:3:4:1} 的方程数不超过 (2) 的方程数。两端恒为零的方程可以舍去。所以 \(n > m\) 蕴含 \(n > r\)，因此，若 \eqref{book:equation:1:3:2:1} 相容，由定理 \ref{book:statement:1:3:theorem:4} 可知它是不定的。最后注意，齐次方程组是不定的，当且仅当它有非零解。\BookProofEnd{}
+
+下表汇总了我们得到的一部分结果。
+
+\begingroup\setlength{\tabcolsep}{3pt}\small\renewcommand{\arraystretch}{1.13}
+\par\nopagebreak[4]\smallskip\noindent\makebox[\linewidth][c]{%
+\begin{tabular}{|>{\centering\arraybackslash}p{\dimexpr0.24\linewidth-2.40\tabcolsep-1.44\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr0.17\linewidth-1.70\tabcolsep-1.02\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr0.17\linewidth-1.70\tabcolsep-1.02\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr0.21\linewidth-2.10\tabcolsep-1.26\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr0.21\linewidth-2.10\tabcolsep-1.26\arrayrulewidth\relax}|}
+\cline{2-5}
+\multicolumn{1}{r|}{} & \multicolumn{4}{c|}{线性方程组类型}\\
+\cline{2-5}
+\multicolumn{1}{r|}{} & 一般 & 齐次 & \(n > m\)\newline 非齐次 & \(n > m\)\newline 齐次\\
+\hline
+解的个数 & 0, 1, \(\infty\) & 1, \(\infty\) & 0, \(\infty\) & \(\infty\)\\
+\hline
+\end{tabular}}\par\smallskip\endgroup
+\setcounter{subsection}{4}
+\subsection[\BookHeading{若干说明和例子}{若干说明和例子}]{若干说明和例子}
+\label{book:subsection:1:3:5}
+上面介绍的解线性方程组的方法称为高斯消元法，也叫逐次消元法。\(n\) 较小时，这个方法很方便，也适于在计算机上实现。不过出于各种理由，其他解法常常更实用，例如迭代法。特别是当系数已知，而所求的解只须达到一定精度时，更是如此。在理论研究中，首先要紧的是给出线性方程组相容或确定的条件，\allowbreak
+\OriginalAnchor{027}%
+以及用系数和常数项写出解的通式，无须将方程组化为阶梯形。推论 \ref{book:statement:1:3:corollary:1-prime} 在一定程度上满足了第一个要求。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:3:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}再来看第 \ref{book:section:1:2} 节的加热板问题。第 \ref{book:subsection:1:3:1} 小节已经说明，这个问题归结为考察一个具体的线性方程组。这个方程组有相当多的未知量 \(t_i\)，我们将它记为 HP（Heated Plate）。按照推论 \ref{book:statement:1:3:corollary:1-prime} 的判据，考虑与 HP 对应的齐次方程组 HHP（Homogeneous Heated Plate）。也就是说，现在把薄板上所有边界格点的温度都取为零。设 \(e\) 是使 \(|t_e|\) 最大的内部格点的编号。由条件
+\begin{equation*}
+t _ {e} = \frac {t _ {a} + t _ {b} + t _ {c} + t _ {d}}{4}
+\end{equation*}
+结合三角不等式和绝对值的最大性，可知四个邻点的温度绝对值必须都达到这个最大值，即 \(|t_{e}| = |t_{a}| = |t_{b}| = |t_{c}| = |t_{d}|\)。沿着网格的四个方向任选一个方向，每次移一格，就会依次经过满足 \(|t_{i}| = |t_{e}|\) 的格点，直至到达温度为零的边界格点。因此 \(|t_{e}| = 0\)，于是每个 \(i\) 都有 \(t_{i} = 0\)。这样，HHP 只有零解，因此 HP 相容且确定。原来提出的加热板问题至此得到解决。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:3:example:2}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}给定线性方程组
+\begin{equation*}
+\begin{aligned}
+x_1 &= 1, \\
+x_2 &= 1, \\
+-x_1-x_2+x_3 &= 0, \\
+&\ \vdots \\
+-x_{n-2}-x_{n-1}+x_n &= 0.
+\end{aligned}
+\end{equation*}
+这个线性方程组相容，且有唯一解。它的系数矩阵是下三角矩阵，求解时可以从第一式往下逐式计算。\footnote{\label{trnote:fibonacci-lower-triangular}译者注。原版称此形式为阶梯形。按前文采用的约定，同时倒转方程和未知量的次序即可得到阶梯形。}
+
+按递推定义，这组解正是前 \(n\) 个\Term{斐波那契数}{Fibonacci numbers} \(f_{1}, f_{2}, \ldots, f_{n}\) 依次排成的序列。这些数与叶序有关。叶序是指叶片在植物体上的排列方式。我们希望得到一个解析公式，在 \(n = 1000\) 或 \(n\) 取其他值时，都能直接计算第 \(n\) 个斐波那契数。你可能会说，只要有耐心，依照这些数的递推定义，也能算出 \(f_{1000}\)。但逐项递推并没有给出所求的公式。第 \ref{book:chapter:2} 章和第 \ref{book:chapter:3} 章会给出 \(f_{n}\) 的两种表达式。当然，这道具体的题还可以用更直接的方法来解。
+
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:1:3:remark:1}\textbf{\BookStatementHead{neutral}{注 \BookStatementValue}。}有时求线性方程组的解，无须先化为阶梯形，这样更方便。方程组的矩阵含有许多零时尤其如此。在这里，做一点练习胜过长篇解释。
+
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:1:3:remark:2}\textbf{\BookStatementHead{neutral}{注 \BookStatementValue}。}用高斯消元法求解线性方程组需要多少次算术运算？将这个次数记作 \(\Gamma_{n}\)，设方程组由 \(n\) 个方程和 \(n\) 个未知量组成。这个问题并非无关紧要。如今用计算机处理大规模方程组已很平常，当 \(n\) 很大时，应当事先估计求解所需的计算时间。
+
+\OriginalParagraphAnchor{028}%
+乘法比加法费时，因此这里只计乘法和除法。以下把这两种运算简称为运算。不妨假定线性方程组有唯一解，即所有未知量都是主未知量。暂不考虑各方程的右端。必要时先交换两行，使第一个主元非零。这一步不计乘除次数。为了从编号 \(i > 1\) 的方程中消去 \(x_{1}\)，我们得先算 \(l_{i} = a_{i1}/a_{11}\)，这用一次除法，再算 \(n-1\) 个乘积 \(l_{i}a_{1j}, j = 2, 3, \ldots, n\)，\footnote{译者注。原版印作 \(l_i a_{ij}\)。从第 \(i\) 个方程中减去第一个方程的 \(l_i\) 倍，因此应使用第一行的系数 \(a_{1j}\)。}共需 \(n\) 次运算。按约定，从第 \(i\) 个方程减去第一个方程的 \(l_{i}\) 倍，这里的减法不计。由于 \(i = 2, 3, \ldots, n\)，消去 \(x_{1}\) 共需 \(n(n - 1)\) 次运算。第二步处理的是 \(n-1\) 阶方程组，需要 \((n - 1)(n - 2)\) 次运算。第三步需要 \((n - 2)(n - 3)\) 次，依此类推。将方程组的左端化成 (5) 的三角形形式，所需的总运算次数为
+\begin{equation*}
+\Gamma (n) = n (n - 1) + (n - 1) (n - 2) + \dots + 1 (1 - 1).
+\end{equation*}
+不难验证下式，读者也可以自己证明或参看第 \ref{book:section:1:7} 节。\BookMarginHint{3}
+\begin{equation*}
+\Gamma (n) = \frac {n ^ {3} - n}{3}.
+\end{equation*}
+沿 (5) 从下往上求出解的分量 \(x_{n}^{0}, x_{n-1}^{0}, \ldots, x_{1}^{0}\)，总共只需要
+\begin{equation*}
+1 + 2 + 3 + \ldots + n = \frac {n (n + 1)}{2}
+\end{equation*}
+次运算。当 \(n\) 很大时，这一步对总次数的影响很小。因此，高斯消元法的运算次数可以用 \(\Gamma_{n}=n^{3}/3\) 来估计，精度已足够好。
+
+1969 年，施特拉森（Volker Strassen）提出了另一种方法，详见 \mbox{[IA II]}。该方法只需
+\begin{equation*}
+\mathsf{S}_{n} = C \cdot n^{\log_{2} 7} \approx C \cdot n^{2.81}
+\end{equation*}
+次运算。在 \(n\) 非常大时，这能省去大量乘除运算，代价是要作更多的加法。不过，\(\mathsf{S}_{n}\) 中的常数 \(C\) 很大，程序也不易实现，因此这种优势主要体现在理论上。
+
+这两种方法都是典型的数学算法，适于求解一大类问题。以后还会看到其他算法的例子。在计算机已广泛使用的今天，算法的作用非常重要。除了算法本身，对其复杂性作出估计也很重要。
+
+\setcounter{section}{3}
+\section[\BookHeading{低阶行列式}{低阶行列式}]{低阶行列式}
+\BookSectionLabel{book:section:1:4}
+\OriginalAnchor{029}
+介绍高斯消元法时，我们并没有细究主未知量的系数具体是多少，只要这些系数不为零即可。现在把消元过程写得细一些，先只看小规模的方形线性方程组。这样做可以启发一些思考，也可作为第 \ref{book:chapter:3} 章建立一般行列式理论的起点。
+
+和第 \ref{book:section:1:3} 节一样，考虑两个方程、两个未知量的方程组
+\begin{equation}\label{book:equation:1:4:1:1}
+\begin{array}{c} a _ {1 1} x _ {1} + a _ {1 2} x _ {2} = b _ {1}, \\ a _ {2 1} x _ {1} + a _ {2 2} x _ {2} = b _ {2} \end{array}
+\end{equation}
+试着为解的两个分量 \(x_{1}^{0}, x_{2}^{0}\) 分别求出通式。
+
+把矩阵 \(\left(\begin{matrix}a_{11}&a_{12}\\ a_{21}&a_{22}\end{matrix}\right)\) 所对应的表达式 \(a_{11}a_{22}-a_{21}a_{12}\) 称为它的行列式，并把它记为
+\begin{equation*}
+\left| \begin{array}{c c} a _ {1 1} & a _ {1 2} \\ a _ {2 1} & a _ {2 2} \end{array} \right|.
+\end{equation*}
+这样就给方阵配上了一个数
+\begin{equation}\label{book:equation:1:4:2:1}
+\left| \begin{array}{c c} a _ {1 1} & a _ {1 2} \\ a _ {2 1} & a _ {2 2} \end{array} \right| = a _ {1 1} a _ {2 2} - a _ {2 1} a _ {1 2}.
+\end{equation}
+为了从 \eqref{book:equation:1:4:1:1} 消去 \(x_{2}\)，把第一个方程乘以 \(a_{22}\)，再加上第二个方程乘以 \(-a_{12}\) 所得的方程，便得到
+\begin{equation*}
+\left| \begin{array}{c c} a _ {1 1} & a _ {1 2} \\ a _ {2 1} & a _ {2 2} \end{array} \right| x _ {1} = b _ {1} a _ {2 2} - b _ {2} a _ {1 2}.
+\end{equation*}
+右端也可以看作矩阵 \(\left(\begin{array}{cc}b_{1}&a_{12}\\ b_{2}&a_{22}\end{array}\right)\) 的行列式。假设 \(\left|\begin{array}{cc}a_{11}&a_{12}\\ a_{21}&a_{22}\end{array}\right|\neq0\)，那么
+\begin{equation}\label{book:equation:1:4:3:1}
+x _ {1} = \frac {\left| \begin{array}{c c} b _ {1} & a _ {1 2} \\ b _ {2} & a _ {2 2} \end{array} \right|}{\left| \begin{array}{c c} a _ {1 1} & a _ {1 2} \\ a _ {2 1} & a _ {2 2} \end{array} \right|}, \qquad x _ {2} = \frac {\left| \begin{array}{c c} a _ {1 1} & b _ {1} \\ a _ {2 1} & b _ {2} \end{array} \right|}{\left| \begin{array}{c c} a _ {1 1} & a _ {1 2} \\ a _ {2 1} & a _ {2 2} \end{array} \right|}.
+\end{equation}
+有了求两个方程、两个未知量的线性方程组的解的公式，还可以求解另一些方程组。所谓求解方程组，就是找出它的所有解。举例来说，考虑\CJKglue
+\OriginalAnchor{030}%
+两个齐次方程、三个未知量的方程组
+\begin{equation}\label{book:equation:1:4:4:1}
+\begin{array}{l} {a _ {1 1} x _ {1} + a _ {1 2} x _ {2} + a _ {1 3} x _ {3} = 0,} \\ {a _ {2 1} x _ {1} + a _ {2 2} x _ {2} + a _ {2 3} x _ {3} = 0.} \end{array}
+\end{equation}
+我们关心的是这个方程组的非零解，所以至少有一个 \(x_{i}\) 不为零。例如设 \(x_{3} \neq 0\)。将各个方程的两端都除以 \(-x_{3}\)，并设 \(y_{1} = -x_{1}/x_{3}\)、\(y_{2} = -x_{2}/x_{3}\)，就可以把方程组 \eqref{book:equation:1:4:4:1} 写成同 (1) 一样的形式
+\begin{equation*}
+\begin{array}{l} {a _ {1 1} y _ {1} + a _ {1 2} y _ {2} = a _ {1 3},} \\ {a _ {2 1} y _ {1} + a _ {2 2} y _ {2} = a _ {2 3},} \end{array}
+\end{equation*}
+假设 \(\left|\begin{array}{cc}a_{11}&a_{12}\\ a_{21}&a_{22}\end{array}\right|\neq0\)，由 \eqref{book:equation:1:4:3:1} 可得\footnote{译者注。原版中 \(y_2\) 的分子行列式右上角印作 \(a_{12}\)。按上面方程组的右端，该项应为 \(a_{13}\)，也和式 \eqref{book:equation:1:4:5:1} 一致。}
+\begin{equation*}
+y _ {1} = - \frac {x _ {1}}{x _ {3}} = \frac {\left| \begin{array}{c c} a _ {1 3} & a _ {1 2} \\ a _ {2 3} & a _ {2 2} \end{array} \right|}{\left| \begin{array}{c c} a _ {1 1} & a _ {1 2} \\ a _ {2 1} & a _ {2 2} \end{array} \right|}, \qquad y _ {2} = - \frac {x _ {2}}{x _ {3}} = \frac {\left| \begin{array}{c c} a _ {1 1} & a _ {1 3} \\ a _ {2 1} & a _ {2 3} \end{array} \right|}{\left| \begin{array}{c c} a _ {1 1} & a _ {1 2} \\ a _ {2 1} & a _ {2 2} \end{array} \right|}.
+\end{equation*}
+由 \eqref{book:equation:1:4:4:1} 求出的只是 \(x_{1}, x_{2}, x_{3}\) 之间的比例，这并不奇怪。方程组是齐次的，所以如果 \((x_{1}^{0}, x_{2}^{0}, x_{3}^{0})\) 是一个解，\(c\) 是任意数，那么 \((cx_{1}^{0}, cx_{2}^{0}, cx_{3}^{0})\) 也是解。因此可以取
+\begin{equation}\label{book:equation:1:4:5:1}
+x _ {1} = - \left| \begin{array}{c c} a _ {1 3} & a _ {1 2} \\ a _ {2 3} & a _ {2 2} \end{array} \right|, \quad x _ {2} = - \left| \begin{array}{c c} a _ {1 1} & a _ {1 3} \\ a _ {2 1} & a _ {2 3} \end{array} \right|, \quad x _ {3} = \left| \begin{array}{c c} a _ {1 1} & a _ {1 2} \\ a _ {2 1} & a _ {2 2} \end{array} \right|
+\end{equation}
+将这一组解的各个 \(x_{i}\) 同乘一个数 \(c\)，就能得到方程组的任意解。要让答案看起来更对称些，只须注意下列恒等式
+\begin{equation*}
+\left| \begin{array}{cc}a & b\\ c & d \end{array} \right| = -\left| \begin{array}{cc}b & a\\ d & c \end{array} \right|,
+\end{equation*}
+它由 \eqref{book:equation:1:4:2:1} 立即得到。因此 (5) 也可以写成
+\begin{equation}\label{book:equation:1:4:6:1}
+x _ {1} = \left| \begin{array}{c c} a _ {1 2} & a _ {1 3} \\ a _ {2 2} & a _ {2 3} \end{array} \right|, \quad x _ {2} = - \left| \begin{array}{c c} a _ {1 1} & a _ {1 3} \\ a _ {2 1} & a _ {2 3} \end{array} \right|, \quad x _ {3} = \left| \begin{array}{c c} a _ {1 1} & a _ {1 2} \\ a _ {2 1} & a _ {2 2} \end{array} \right|.
+\end{equation}
+推导这些公式时，我们假定 \(\left|\begin{matrix}a_{11}&a_{12}\\ a_{21}&a_{22}\end{matrix}\right|\neq0\)。不难验证，只要 (6) 中的行列式有一个不为零，我们证明的结论就仍成立。\BookMarginHint{4}如果三个行列式都为零，公式 \eqref{book:equation:1:4:6:1} 当然也给出一个解，也就是零解，但这时并不能断定\CJKglue
+\OriginalAnchor{031}%
+任意解都由它乘以一个数得到。想想由两个相同的方程 \(x_{1} + x_{2} + x_{3} = 0\) 组成的方程组。\BookMarginHint{5}
+
+现在来看三个方程、三个未知量的方程组\footnote{译者注。原版这个方程组的右端全是零。这里写为式 \eqref{book:equation:1:4:7:1} 中使用的一般右端 \(b_1,b_2,b_3\)。这不影响 \(x_1\) 的系数的计算。}
+\begin{equation*}
+\begin{array}{l} {a _ {1 1} x _ {1} + a _ {1 2} x _ {2} + a _ {1 3} x _ {3} = b _ {1},} \\ \\ {a _ {2 1} x _ {1} + a _ {2 2} x _ {2} + a _ {2 3} x _ {3} = b _ {2},} \\ \\ {a _ {3 1} x _ {1} + a _ {3 2} x _ {2} + a _ {3 3} x _ {3} = b _ {3}.} \end{array}
+\end{equation*}
+我们想从方程组中消去 \(x_{2}\) 和 \(x_{3}\)，以求得 \(x_{1}\) 的值。为此，分别用 \(c_{1}\)、\(c_{2}\)、\(c_{3}\) 乘以第一个、第二个、第三个方程，再把它们相加。适当选取 \(c_{1}, c_{2}, c_{3}\)，使所得方程中含 \(x_{2}\) 和 \(x_{3}\) 的项消失。令相应的系数为零，便得到关于 \(c_{1}, c_{2}\) 和 \(c_{3}\) 的方程组
+\begin{equation*}
+\begin{array}{l} {a _ {1 2} c _ {1} + a _ {2 2} c _ {2} + a _ {3 2} c _ {3} = 0,} \\ \\ {a _ {1 3} c _ {1} + a _ {2 3} c _ {2} + a _ {3 3} c _ {3} = 0,} \end{array}
+\end{equation*}
+这个方程组与 \eqref{book:equation:1:4:4:1} 同类，因此可以取
+\begin{equation*}
+c _ {1} = \left| \begin{array}{c c} a _ {2 2} & a _ {3 2} \\ a _ {2 3} & a _ {3 3} \end{array} \right|, \quad c _ {2} = - \left| \begin{array}{c c} a _ {1 2} & a _ {3 2} \\ a _ {1 3} & a _ {3 3} \end{array} \right|, \quad c _ {3} = \left| \begin{array}{c c} a _ {1 2} & a _ {2 2} \\ a _ {1 3} & a _ {2 3} \end{array} \right|.
+\end{equation*}
+略作整理，便得到关于 \(x_{1}\) 的式子
+\begin{equation}\label{book:equation:1:4:7:1}
+\begin{array}{r l} & {\left(a _ {1 1} \left| \begin{array}{c c} a _ {2 2} & a _ {2 3} \\ a _ {3 2} & a _ {3 3} \end{array} \right| - a _ {2 1} \left| \begin{array}{c c} a _ {1 2} & a _ {1 3} \\ a _ {3 2} & a _ {3 3} \end{array} \right| + a _ {3 1} \left| \begin{array}{c c} a _ {1 2} & a _ {1 3} \\ a _ {2 2} & a _ {2 3} \end{array} \right|\right) x _ {1} =} \\ & {\qquad = b _ {1} \left| \begin{array}{c c} a _ {2 2} & a _ {2 3} \\ a _ {3 2} & a _ {3 3} \end{array} \right| - b _ {2} \left| \begin{array}{c c} a _ {1 2} & a _ {1 3} \\ a _ {3 2} & a _ {3 3} \end{array} \right| + b _ {3} \left| \begin{array}{c c} a _ {1 2} & a _ {1 3} \\ a _ {2 2} & a _ {2 3} \end{array} \right|.} \end{array}
+\end{equation}
+其中 \(x_{1}\) 的系数称为矩阵
+\begin{equation*}
+\left(\begin{array}{c c c} a _ {1 1} & a _ {1 2} & a _ {1 3} \\ a _ {2 1} & a _ {2 2} & a _ {2 3} \\ a _ {3 1} & a _ {3 2} & a _ {3 3} \end{array}\right)
+\end{equation*}
+的行列式，记为
+\begin{equation*}
+\left| \begin{array}{c c c} a _ {1 1} & a _ {1 2} & a _ {1 3} \\ a _ {2 1} & a _ {2 2} & a _ {2 3} \\ a _ {3 1} & a _ {3 2} & a _ {3 3} \end{array} \right|.
+\end{equation*}
+因此，三阶行列式取为\CJKglue
+\OriginalAnchor{032}%
+下式
+\begin{equation}\label{book:equation:1:4:8:1}
+\begin{array}{r l} & {\left| \begin{array}{c c c} a _ {1 1} & a _ {1 2} & a _ {1 3} \\ a _ {2 1} & a _ {2 2} & a _ {2 3} \\ a _ {3 1} & a _ {3 2} & a _ {3 3} \end{array} \right| =} \\ & {\qquad = a _ {1 1} \left| \begin{array}{c c} a _ {2 2} & a _ {2 3} \\ a _ {3 2} & a _ {3 3} \end{array} \right| - a _ {2 1} \left| \begin{array}{c c} a _ {1 2} & a _ {1 3} \\ a _ {3 2} & a _ {3 3} \end{array} \right| + a _ {3 1} \left| \begin{array}{c c} a _ {1 2} & a _ {1 3} \\ a _ {2 2} & a _ {2 3} \end{array} \right| =} \\ & {= a _ {1 1} a _ {2 2} a _ {3 3} + a _ {1 2} a _ {2 3} a _ {3 1} + a _ {1 3} a _ {2 1} a _ {3 2} - a _ {1 1} a _ {2 3} a _ {3 2} - a _ {1 2} a _ {2 1} a _ {3 3} - a _ {1 3} a _ {2 2} a _ {3 1},} \end{array}
+\end{equation}
+这里用二阶行列式表示三阶行列式。不难看出，式 \eqref{book:equation:1:4:7:1} 的右端可以从 \(x_{1}\) 的系数得到，只须把 \(a_{11}\) 换成 \(b_{1}\)、把 \(a_{21}\) 换成 \(b_{2}\)，再把 \(a_{31}\) 换成 \(b_{3}\)。因此，式 \eqref{book:equation:1:4:7:1} 可写成
+\begin{equation*}
+\left| \begin{array}{c c c} a _ {1 1} & a _ {1 2} & a _ {1 3} \\ a _ {2 1} & a _ {2 2} & a _ {2 3} \\ a _ {3 1} & a _ {3 2} & a _ {3 3} \end{array} \right| x _ {1} = \left| \begin{array}{c c c} b _ {1} & a _ {1 2} & a _ {1 3} \\ b _ {2} & a _ {2 2} & a _ {2 3} \\ b _ {3} & a _ {3 2} & a _ {3 3} \end{array} \right|.
+\end{equation*}
+假设 \(x_{1}\) 的系数不为零，再对 \(x_{2}\)、\(x_{3}\) 作相同的计算，就能把 \(x_{1}, x_{2}, x_{3}\) 分别表示成
+\begin{equation}\label{book:equation:1:4:9:1}
+\frac{\begin{vmatrix}b_1&a_{12}&a_{13}\\b_2&a_{22}&a_{23}\\b_3&a_{32}&a_{33}\end{vmatrix}}
+     {\begin{vmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\end{vmatrix}},
+\quad
+\frac{\begin{vmatrix}a_{11}&b_1&a_{13}\\a_{21}&b_2&a_{23}\\a_{31}&b_3&a_{33}\end{vmatrix}}
+     {\begin{vmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\end{vmatrix}},
+\quad
+\frac{\begin{vmatrix}a_{11}&a_{12}&b_1\\a_{21}&a_{22}&b_2\\a_{31}&a_{32}&b_3\end{vmatrix}}
+     {\begin{vmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\end{vmatrix}}.
+\end{equation}
+同样的推理显然也适用于四个、五个乃至更多方程的情形，其中未知量与方程同样多。取四个方程为例，先为由三个齐次方程、四个未知量组成的方程组推导类似 (6) 的解的公式。然后回到四个方程、四个未知量的情形，把四个方程依次乘以适当的数并相加，消去 \(x_{2}\)、\(x_{3}\)、\(x_{4}\)，相应的乘数依次为 \(c_{1}\)、\(c_{2}\)、\(c_{3}\)、\(c_{4}\)。这些 \(c_{i}\)（\(i = 1, 2, 3, 4\)）的值由前面那个由三个齐次方程组成的方程组确定。
+
+这样得到的 \(x_{1}\) 的系数，由三阶行列式按 \eqref{book:equation:1:4:8:1} 的方式构成，我们把它称为四阶行列式。
+
+对 \(x_{2}, x_{3}, x_{4}\) 作同样的推导，就能为 \(x_{i}\) 得到类似 (9) 的公式。这个过程可以一直继续下去。运用数学归纳法（见第 \ref{book:section:1:7} 节），便可将上述推导推广到任意有限阶。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\OriginalAnchor{033}
+\BookExerciseStart{1}{}{book:statement:1:4:exercise:1}下图给出三阶行列式展开时各乘积的符号规则，借此更容易记住公式 \eqref{book:equation:1:4:8:1}。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookDiagram{diagram-033}
+\end{minipage}\end{figure}
+
+\BookExerciseContinue{}求四阶行列式的类似规则。
+
+\BookExerciseStart{2}{}{book:statement:1:4:exercise:2}证明三阶行列式展开式中的六项不可能同时为正。
+
+\BookExerciseStart{3}{}{book:statement:1:4:exercise:3}验证下式。
+\begin{equation*}
+\left| \begin{array}{c c c} a _ {1 1} & a _ {1 2} & a _ {1 3} \\ a _ {2 1} & a _ {2 2} & a _ {2 3} \\ a _ {3 1} & a _ {3 2} & a _ {3 3} \end{array} \right| = \left| \begin{array}{c c c} a _ {1 1} & a _ {2 1} & a _ {3 1} \\ a _ {1 2} & a _ {2 2} & a _ {3 2} \\ a _ {1 3} & a _ {2 3} & a _ {3 3} \end{array} \right|, \quad \left| \begin{array}{c c c} 0 & a & b \\ - a & 0 & c \\ - b & - c & 0 \end{array} \right| = 0.
+\end{equation*}
+\setcounter{section}{4}
+\section[\BookHeading{集合与映射}{集合与映射}]{集合与映射}
+\BookSectionLabel{book:section:1:5}
+在前两节里，我们遇到了元素性质各异的集合，也遇到了集合之间的映射。例如，线性方程组的解集是集合，把每个二阶矩阵对应到它的行列式则给出了一个映射。即使只在直观上熟悉这些概念，也有助于学习后面的内容。
+
+\setcounter{subsection}{0}
+\subsection[\BookHeading{集合}{集合}]{集合}
+\label{book:subsection:1:5:1}
+一些对象合在一起便构成一个集合，其中的每个对象称为集合的一个元素。
+
+只有有限个不同元素的集合，可以通过列出它的全部元素来描述，通常把这些元素写在花括号里。例如，\(\{1, 2, 4, 8\}\) 由不小于 1、不大于 10 的 2 的幂组成。集合通常用某种文字的大写字母表示，其元素用同一种或另一种文字的小写字母表示。
+
+一些特别重要的集合有标准记号，最好沿用这些记号。例如，\(\mathbb{N}\)、\(\mathbb{Z}\)、\(\mathbb{Q}\)、\(\mathbb{R}\) 分别表示正整数（自然数）的集合、所有整数的集合、有理数的集合和实数的集合。
+
+给定集合 \(S\)，\(a \in S\) 表示 \(a\) 是 \(S\) 的元素，否则就记为 \(a \notin S\)。
+
+\OriginalParagraphAnchor{034}%
+若下列蕴涵成立，就说 \(S\) 是 \(T\) 的子集，记为 \(S \subset T\)，也说 \(S\) 包含于 \(T\)。
+\begin{equation*}
+\forall x \quad x \in S \Longrightarrow x \in T.
+\end{equation*}
+关于记号，可参看“给读者的建议”。
+
+两个集合 \(S\) 与 \(T\) 的元素完全一样，就说这两个集合相等。用符号表示为
+\begin{equation*}
+S = T \Longleftrightarrow S \subset T, T \subset S
+\end{equation*}
+其中的双向箭头表示“当且仅当”，也就是说，两个方向的蕴涵都成立。
+
+空集 \(\varnothing\) 不含任何元素，按定义它是每个集合的子集。如果 \(S \subset T\)，但 \(S \neq \varnothing\) 且 \(S \neq T\)，称 \(S\) 为 \(T\) 的真子集。\footnote{译者注。本书约定，真子集既不能是全集，也不能是空集。通行的定义只要求它不等于全集。}要指定一个子集 \(S \subset T\)，常常可以给出只为 \(S\) 中元素所具备的某种性质。例如，
+\begin{equation*}
+\{n \in \mathbb {Z} \mid n = 2 m \quad \ForSome \quad m \in \mathbb {Z} \}
+\end{equation*}
+是所有偶数的集合，而
+\begin{equation*}
+\mathbb {N} = \{n \in \mathbb {Z} \mid n > 0 \}
+\end{equation*}
+是自然数的集合。
+
+两个集合 \(S\) 与 \(T\) 的交集是
+\begin{equation*}
+S \cap T = \{x \mid x \in S, x \in T \},
+\end{equation*}
+它们的并集是
+\begin{equation*}
+S \cup T = \{x \mid x \in S \;\OrLabel\; x \in T \}.
+\end{equation*}
+交集 \(S \cap T\) 可能是空集，此时说 \(S\) 和 \(T\) 不相交。交与并满足诸如下列的恒等式
+\begin{equation*}
+\begin{array}{l} R \cap (S \cup T) = (R \cap S) \cup (R \cap T), \\ R \cup (S \cap T) = (R \cup S) \cap (R \cup T), \end{array}
+\end{equation*}
+这些恒等式留给读者验证。\BookMarginHint{6}借助图 \ref{book:figure:05}，不难作出论证。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{05}{}
+\end{minipage}\end{figure}
+
+差 \(S \setminus T\) 由下列元素组成：在集合 \(S\) 与 \(T\) 中，属于 \(S\) 而不属于 \(T\) 的元素。这里并不要求 \(T \subset S\)。\(S \setminus T\) 也可记作 \(S - T\)。
+
+\OriginalParagraphAnchor{035}%
+如果 \(T\) 是 \(S\) 的子集，那么 \(S \setminus T\) 也称为 \(T\) 在 \(S\) 中的补集。令 \(R = S \setminus T\)，便有 \(R \cap T = \varnothing\)，\(R \cup T = S\)。注意交、并、补三种运算分别对应逻辑联结词“且”“或”“非”。
+
+再设 \(X\)、\(Y\) 是任意两个集合。取一对元素 \((x, y)\)，其中 \(x \in X\)、\(y \in Y\)。这两个元素按所写的次序组成有序对。两个有序对相等，即 \((x_{1}, y_{1}) = (x_{2}, y_{2})\)，当且仅当 \(x_{1} = x_{2}\) 且 \(y_{1} = y_{2}\)。
+
+两个集合 \(X\) 与 \(Y\) 的\Term{笛卡尔积}{Cartesian product}，是所有这样的有序对 \((x, y)\) 组成的集合。
+\begin{equation*}
+X \times Y = \{(x, y) \mid x \in X, y \in Y \}.
+\end{equation*}
+例如，设 \(\mathbb{R}\) 是所有实数的集合。那么笛卡尔平方 \(\mathbb{R}^{2} = \mathbb{R} \times \mathbb{R}\) 就是平面上各点相对于给定坐标轴的有序坐标对所组成的集合。同样可以定义三个集合的笛卡尔积 \(X_{1} \times X_{2} \times X_{3}\)，即 \((= (X_{1} \times X_{2}) \times X_{3} = X_{1} \times (X_{2} \times X_{3}))\)，\footnote{译者注。这里的等式是把嵌套的有序对与有序三元组自然地等同起来以后才成立的。}以及四个或更多集合的笛卡尔积。
+
+当 \(X_{1} = X_{2} = \ldots = X_{k}\) 时，简记为
+\begin{equation*}
+X ^ {k} = X \times X \times \dots \times X
+\end{equation*}
+并称之为集合 \(X\) 的 \(k\) 次笛卡尔幂。\(X^{k}\) 的元素是长度为 \(k\) 的序列 \((x_{1}, x_{2}, \ldots, x_{k})\)，也叫作串。
+
+为了体会集合 \(X \times Y\) 与 \(X \cup Y\) 有何区别，取 \(X\) 与 \(Y\) 为基数有限的集合。基数的英文是 cardinality。
+\begin{equation*}
+| X | = \operatorname{Card} X = n, \quad | Y | = \operatorname{Card} Y = m.
+\end{equation*}
+这时
+\begin{equation*}
+| X \times Y | = n m, \quad | X \cup Y | = n + m - | X \cap Y |.
+\end{equation*}
+如果不明白这一点，可以把各个定义重新读一遍。
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{映射}{映射}]{映射}
+\label{book:subsection:1:5:2}
+映射或函数的概念在数学中居于核心地位。给定集合 \(X\) 与 \(Y\)，从定义域 \(X\) 到陪域 \(Y\) 的映射 \(f\) 给每个 \(x \in X\) 指定一个 \(f(x) \in Y\)，也可写成 \(fx\) 或 \(f_x\)。当 \(Y = X\) 时，又称 \(f\) 为集合 \(X\) 到自身的变换。映射可记为 \(f : X \longrightarrow Y\) 或 \(X \stackrel{f}{\longrightarrow} Y\)。
+
+映射 \(f\) 的\Term{像}{image}是全体形如 \(f(x)\) 的元素组成的集合。
+\begin{equation*}
+\operatorname{Im} f = \{f (x) \mid x \in X \} = f (X) \subset Y
+\end{equation*}
+其中 Im 是英文 image 的缩写。
+
+\OriginalParagraphAnchor{036}%
+集合
+\begin{equation*}
+f ^ {- 1} (y) = \{x \in X \mid f (x) = y \}
+\end{equation*}
+称为元素 \(y \in Y\) 的原像。更一般地，对 \(Y_0 \subset Y\)，定义\footnote{译者注。原版的条件印作 \(f(x)\subset Y_0\)。这里要求映射的取值是元素，所以改为 \(f(x)\in Y_0\)。}
+\begin{equation*}
+f ^ {- 1} (Y _ {0}) = \{x \in X \mid f (x) \in Y _ {0} \} = \bigcup_ {y \in Y _ {0}} f ^ {- 1} (y).
+\end{equation*}
+若 \(y \in Y \setminus \operatorname{Im} f\)，则显然 \(f^{-1}(y) = \varnothing\)。
+
+映射 \(f\colon X \to Y\) 满足 \(\operatorname{Im} f = Y\) 时，称为满射，也说它是到陪域上的映射。若由 \(x \neq x'\) 可推出 \(f(x) \neq f(x')\)，就称它为单射。最后，如果 \(f\colon X \to Y\) 既是满射又是单射，就称它为\Term{双射}{bijection}，也叫一一对应。原文的对应法语术语依次为 surjective、injective、bijective。
+
+按定义，两个映射相等，记作 \(f = g\)，是指它们的定义域相同，陪域也相同，即
+\begin{equation*}
+X \xrightarrow {f} Y, \qquad X \xrightarrow {g} Y,
+\end{equation*}
+且 \(\forall x \in X \quad f(x) = g(x)\)。把自变量 \(x\)（即元素 \(x \in X\)）映为 \(f(x) \in Y\)，通常用带竖杠的箭头表示，写作 \(x \mapsto f(x)\)。
+
+例如，设 \(f_{n}\) 为第 \(n\) 个斐波那契数，见第 \ref{book:section:1:3} 节。对应关系 \(n \mapsto f_{n}\) 定义了映射 \(\mathbb{N} \to \mathbb{N}\)。显然它不是满射。由 \(f_{1} = f_{2} = 1\) 可知，它也不是单射。设 \(\mathbb{R}_{+}\) 是所有正实数的集合。以下三个映射
+\begin{equation*}
+f \colon \mathbb {R} \to \mathbb {R}, \qquad g \colon \mathbb {R} \to \mathbb {R} _ {+} \cup \{0 \}, \qquad h \colon \mathbb {R} _ {+} \to \mathbb {R} _ {+},
+\end{equation*}
+都按同一规则 \(x \rightarrow x^{2}\) 定义，却彼此不同。\(f\) 既非满射也非单射，\(g\) 是满射但非单射，\(h\) 则是双射。可见，指定定义域和陪域是定义映射或函数不可缺少的一步。
+
+\Term{恒等映射}{identity map} \(e_{X}: X \to X\) 把每个元素 \(x \in X\) 映为它自身。如果 \(X\) 是 \(Y\) 的子集，即 \(X \subset Y\)，有时要用到一种特别的映射，称作\Term{嵌入}{embedding} \(I: X \to Y\)。它把每个 \(x \in X\) 映为自身，只是把这个元素看作 \(Y\) 中的元素。若 \(f: X \to Y\) 与 \(g: X' \to Y'\) 满足 \(X \subset X'\)、\(Y \subset Y'\) 以及 \(\forall x \in X f(x) = g(x)\)，就把 \(f\) 称为 \(g\) 的限制，也把 \(g\) 称为 \(f\) 的延拓。例如，嵌入 \(I: X \to Y\) 就是恒等映射 \(e_{Y}: Y \to Y\) 的限制。
+
+后面还会讨论多元函数。借助前面定义的集合 \(X\) 的笛卡尔幂 \(X^{n}\)，我们可以把\CJKglue
+\OriginalAnchor{037}%
+多元函数 \(f(x_{1},\ldots,\allowbreak x_{n})\)，其中 \(x_{i}\in X\)，\(i=1,\ldots,\allowbreak n\)，看成一个普通的映射 \(f\colon X^{n}\to Y\)。
+
+两个映射 \(g\colon U \to V\) 与 \(f\colon V \to W\) 的\Term{映射的复合}{composition of maps}，也叫它们的乘积或叠合，是映射
+\begin{equation*}
+f \circ g \colon U \to W,
+\end{equation*}
+它由下式确定。
+\begin{equation*}
+(f \circ g) (u) = f \big (g (u) \big) \quad \forall u \in U.
+\end{equation*}
+这个定义可用下列三角形图表示。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookDiagram{diagram-037a}
+\end{minipage}\end{figure}
+
+这个图称为交换图。也就是说，无论直接取 \(f \circ g\) 还是经由中间的 \(V\)，从 \(U\) 到 \(W\) 的结果都一样。注意，复合并非对任意两个映射 \(f\) 和 \(g\) 都有定义。按前面的记号，两者须有共同的集合 \(V\)，即 \(g\) 的陪域和 \(f\) 的定义域要相同。不过，集合 \(X\) 到自身的两个变换总可以复合。
+
+以后我们常把 \(f \circ g\) 简记为 \(fg\)。显然恒等式
+\begin{equation*}
+f e _ {X} = f, \quad e _ {Y} f = f
+\end{equation*}
+对任意映射 \(f: X \rightarrow Y\) 都成立，这很容易验证。\BookMarginHint{7}映射的复合，也就是映射相乘，还有以下重要性质。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:5:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}映射的复合满足结合律。也就是说，若
+\begin{equation*}
+h \colon U \to V, \qquad g \colon V \to W, \qquad f \colon W \to T
+\end{equation*}
+是三个映射，则
+\begin{equation*}
+f (g h) = (f g) h.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}下图直观地给出了所需的全部推理。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookDiagram{diagram-037b}
+\end{minipage}\end{figure}
+
+\OriginalParagraphAnchor{038}%
+图中 \(\alpha = gh\)、\(\beta = fg\)。根据映射相等的定义，只须比较 \(f(gh): U \to T\) 和 \((fg)h: U \to T\) 在任意一点 \(u \in U\) 的值。由映射复合的定义可得
+\begin{equation*}
+(f (g h)) u = f ((g h u)) = f (g (h u)) = (f g) (h u) = ((f g) h) u.\hspace{.3em}\square
+\end{equation*}
+映射 \(X \to X\) 的复合一般不满足交换律，即 \(fg \neq gf\)。看一个简单例子，令 \(X = \{a, b\}\) 是一个两元素集合，取 \(f(a) = b\)、\(f(b) = a\)、\(g(a) = a\)、\(g(b) = a\)，就容易看出这一点。再举一个例子，设 \(f\) 和 \(g\) 是 \(X\) 到 \(X\) 的常值映射，即 \(f(x)\) 和 \(g(x)\) 的值不随 \(x\) 改变。那么 \(f \neq g \Longrightarrow fg \neq gf\)。
+
+有些函数有逆函数。设 \(f: X \to Y\) 与 \(g: Y \to X\) 是两个映射，则 \(fg\) 和 \(gf\) 都有定义。若 \(fg = e_{Y}\)，就称 \(f\) 为 \(g\) 的左逆，称 \(g\) 为 \(f\) 的右逆。若两种次序的复合都是恒等映射，即
+\begin{equation}\label{book:equation:1:5:1:1}
+f g = e _ {Y}, \quad g f = e _ {X},
+\end{equation}
+则称 \(g\) 为 \(f\) 的双侧逆映射，或简称逆映射，而 \(f\) 也是 \(g\) 的逆映射。将 \(f\) 的逆映射记为 \(f^{-1}\)。所以 \(f(u) = v \Longleftrightarrow f^{-1}(v) = u\)。
+
+假设另有映射 \(g'\)：\(Y \rightarrow X\)，满足
+\begin{equation*}\label{book:equation:1:5:1-prime:1}
+f g ^ {\prime} = e _ {Y}, \quad g ^ {\prime} f = e _ {X},\tag{\ensuremath{1^{\prime}}}
+\end{equation*}
+由 \eqref{book:equation:1:5:1:1}、\eqref{book:equation:1:5:1-prime:1} 和定理 \ref{book:statement:1:5:theorem:1} 可得
+\begin{equation*}
+g ^ {\prime} = e _ {X} g ^ {\prime} = (g f) g ^ {\prime} = g \left(f g ^ {\prime}\right) = g e _ {Y} = g.
+\end{equation*}
+所以，\(f\) 的双侧逆映射只要存在，就是唯一的。因此可以用记号 \(f^{-1}\) 表示这个唯一的逆映射。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:5:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}映射 \(f: X \to Y\) 有逆映射，当且仅当它是双射，也就是一一对应。
+
+定理的证明要用到下面的引理，这条引理本身也值得注意。
+
+\BookStatementStart\BookStatementLabel{book:statement:1:5:lemma:unnumbered}{引理}\textbf{\BookStatementHead{result}{引理}。}设
+\begin{equation*}
+f \colon X \to Y, \qquad g \colon Y \to X
+\end{equation*}
+为任意两个映射。如果 \(gf = e_X\)，则 \(f\) 是单射，\(g\) 是满射。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}确实，设 \(x, x' \in X\) 且 \(f(x) = f(x')\)。那么
+\begin{equation*}
+x = e _ {X} (x) = (g f) x = g (f x) = (g f) x ^ {\prime} = e _ {X} (x ^ {\prime}) = x ^ {\prime}.
+\end{equation*}
+\OriginalParagraphAnchor{039}%
+所以 \(f\) 是单射。再任取 \(X\) 中的一个元素 \(x\)，则
+\begin{equation*}
+x = e _ {X} (x) = (g f) x = g (f x),
+\end{equation*}
+这就证明了 \(g\) 是满射。\BookProofEnd{}
+
+下面证明定理 \ref{book:statement:1:5:theorem:2}。先设 \(f\) 有逆映射 \(g = f^{-1}\)。由 \eqref{book:equation:1:5:1:1} 和引理可知，\(f\) 既是满射又是单射，也就是双射。反过来，假定 \(f\) 是双射，那么对每个 \(y \in Y\) 都能找到唯一的 \(x \in X\)，使 \(f(x) = y\)。令 \(g(y) = x\)，便定义了满足 \eqref{book:equation:1:5:1:1} 的映射 \(g: Y \to X\)。所以 \(f^{-1} = g\)。\BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:1:5:corollary:unnumbered}{推论}\textbf{\BookStatementHead{result}{推论}。}若 \(f: X \to Y\) 是双射，则 \(f^{-1}\) 也是双射，并且
+\begin{equation}\label{book:equation:1:5:2:1}
+(f ^ {- 1}) ^ {- 1} = f.
+\end{equation}
+再设 \(f\): \(X \to Y\) 和 \(h\): \(Y \to Z\) 是两个双射。
+
+那么它们的复合 \(hf\) 也是双射，并且
+\begin{equation}\label{book:equation:1:5:3:1}
+(h f) ^ {- 1} = f ^ {- 1} h ^ {- 1}.
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由定理 \ref{book:statement:1:5:theorem:2}，\(f\) 是双射就有逆映射 \(f^{-1}\)。而 \(f^{-1}\) 有逆映射，仍由定理 \ref{book:statement:1:5:theorem:2}，它也是双射。把 \eqref{book:equation:1:5:1:1} 改写成 \(ff^{-1} = e_{Y}\)、\(f^{-1}f = e_{X}\)，便可看出二者互为逆映射，由此得到 \eqref{book:equation:1:5:2:1}。再根据题设和定理 \ref{book:statement:1:5:theorem:2}，映射
+\begin{equation*}
+f ^ {- 1} \colon Y \to X, \qquad h ^ {- 1} \colon Z \to Y
+\end{equation*}
+及其复合
+\begin{equation*}
+f ^ {- 1} h ^ {- 1} \colon Z \to X.
+\end{equation*}
+都存在。由等式
+\begin{equation*}
+\begin{aligned}(hf)(f^{-1}h^{-1}) &= ((hf)f^{-1})h^{-1} \\ &= \bigl(h(ff^{-1})\bigr)h^{-1} = hh^{-1} = e_Z,\end{aligned}
+\end{equation*}
+\begin{equation*}
+\begin{aligned}(f^{-1}h^{-1})(hf) &= f^{-1}\bigl(h^{-1}(hf)\bigr) \\ &= f^{-1}\bigl((h^{-1}h)f\bigr) = f^{-1}f = e_X,\end{aligned}
+\end{equation*}
+可知 \(f^{-1}h^{-1}\) 是 \(hf\) 的逆映射。\BookProofEnd{}\footnote{\label{trnote:composite-inverse}译者注。原版在第二个复合等式中漏印了一个等号，多印了一个 \(h\)，并把被求逆的复合映射 \(hf\) 写成了 \(f\)。这里按式 \eqref{book:equation:1:5:3:1} 订正。}
+
+“后继”映射 \(\sigma : \mathbb{N} \to \mathbb{N}\) 由规则 \(\sigma(n) = n + 1\) 定义。它是单射，却不是满射，因为 1 不在其像集 \(\operatorname{Im} \sigma\) 中。有限集合到自身的单射则不会有这种情形。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:5:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}若 \(X\) 是有限集合，且变换 \(f\colon X \to X\) 是单射，则 \(f\) 是双射。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}只须证明 \(f\) 是满射，也就是说，对任意 \(x \in X\)，都能找到 \(x'\) 使 \(f(x') = x\)。定义
+\begin{equation*}
+f ^ {k} (x) = f (f \dots (f x) \dots) = f (f ^ {k - 1} x), \quad k = 1, 2, \dots
+\end{equation*}
+由于 \(X\) 有限，这列元素中一定有重复项。不妨设 \(f^{m}(x) = f^{n}(x)\)，其中 \(m > n\)。若 \(n > 0\)，\allowbreak
+\OriginalAnchor{040}%
+由 \(f(f^{m-1}x) = f(f^{n-1}x)\) 和 \(f\) 的单射性可知 \(f^{m-1}(x) = f^{n-1}(x)\)。反复消去最外层的 \(f\)，便得到
+\begin{equation*}
+f ^ {m - n} (x) = f ^ {0} (x) = e _ {X} (x) = x.
+\end{equation*}
+因此 \(f(x') = x\)，其中 \(x' = f^{m-n-1}(x)\)。\BookProofEnd{}
+
+容易看出，有限集合到自身的满射也是双射。
+
+再谈谈基数。两个集合 \(X\) 与 \(Y\) 的基数相同，当且仅当存在双射 \(f: X \rightarrow Y\)。和 \(\mathbb{N}\) 或 \(\mathbb{Z}\) 有相同基数的集合称为可数集。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:1:5:exercise:1}设 \(\Omega = \{+, -, ++, +-, -+, --, +++, \ldots\}\) 是由加号和减号组成的所有有限序列的集合，\(f : \Omega \to \Omega\) 是把 \(\omega = \omega_1 \omega_2 \ldots \omega_n \in \Omega\) 变成 \(\omega' = \omega_1 \dot{\omega}_1 \omega_2 \dot{\omega}_2 \ldots \omega_n \dot{\omega}_n\) 的变换。若 \(\dot{\omega}_k = -\)，对应的是 \(\omega_k = +\)。若 \(\dot{\omega}_k = +\)，对应的是 \(\omega_k = -\)。证明在 \(f(f\omega)\) 中，任何长度 \(>4\) 的连续片段都含有 \(++\) 或 \(--\)。
+
+\BookExerciseStart{2}{}{book:statement:1:5:exercise:2}映射 \(f: \mathbb{N} \to \mathbb{N}\) 按规则 \(n \mapsto n^{2}\) 定义。它有右逆吗？给出 \(f\) 的两个左逆映射。
+
+\BookExerciseStart{3}{}{book:statement:1:5:exercise:3}设 \(f: X \to Y\) 是映射，\(S, T\) 是 \(X\) 的子集。证明
+\begin{equation*}
+f (S \cup T) = f (S) \cup f (T), \quad f (S \cap T) \subset f (S) \cap f (T).
+\end{equation*}
+\BookExerciseContinue{}举例说明，第二个包含关系一般不能改写成等式。
+
+\BookExerciseStart{4}{}{book:statement:1:5:exercise:4}集合 \(S\) 的所有子集所组成的集合记为
+\begin{equation*}
+\mathcal {P} (S) = \{T \mid T \subset S \}.
+\end{equation*}
+\BookExerciseContinue{}例如，若 \(S = \{s_1, s_2, \ldots, s_n\}\) 是含 \(n\) 个元素的有限集合，那么 \(\mathcal{P}(S)\) 包含空集 \(\varnothing\)、\(n\) 个单元素集合 \(\{s_1\}, \{s_2\}, \ldots, \{s_n\}\)、\(n(n-1)/2\) 个双元素集合 \(\{s_i, s_j\}\)，其中 \(1 \leqslant i < j \leqslant n\)，依此类推，直到 \(T = S\)。集合 \(\mathcal{P}(S)\) 的基数是多少？
+
+\BookExerciseStart{5}{}{book:statement:1:5:exercise:5}设 \(f: X \to Y\) 是映射，对某个 \(b = f(a)\)，其中 \(a \in X\)，其原像
+\begin{equation*}
+f ^ {- 1} (b) = f ^ {- 1} (f (a)) = \{x \mid f (x) = f (a) \}
+\end{equation*}
+\BookExerciseContinue{}有时也称为元素 \(b \in \operatorname{Im} f\) 上的纤维。证明整个集合 \(X\) 是不相交的纤维的并，这些纤维组成 \(X\) 的一个划分。
+
+\BookExerciseContinue{}提醒。记号 \(f^{-1}(b)\) 不意味着存在逆映射。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{06}{}
+\end{minipage}\end{figure}
+
+\BookExerciseStart{6}{}{book:statement:1:5:exercise:6}证明可数集的有限次笛卡尔幂仍是可数集。
+
+\BookExerciseStart{7}{}{book:statement:1:5:exercise:7}两个集合 \(S\) 与 \(T\) 的对称差记为 \(S\triangle T\)，定义为 \(S\triangle T = (S \setminus T) \cup (T \setminus S)\)，见图 \ref{book:figure:06}。证明 \(S \triangle T = (S \cup T) \setminus (S \cap T)\)。\footnote{\label{trnote:symmetric-difference}译者注。原版第 7 题最后一式的左端印成了 \(S\setminus T\)。由定义，右端包含 \(S\setminus T\) 和 \(T\setminus S\)，对应的是 \(S\triangle T\)。}
+
+\setcounter{section}{5}
+\section[\BookHeading{等价关系与映射的分解}{等价关系与映射的分解}]{等价关系与映射的分解}
+\BookSectionLabel{book:section:1:6}
+\OriginalAnchor{041}
+第 \ref{book:section:1:3} 节介绍了线性方程组的等价关系。这里从更一般的角度来考察等价的概念。无论在逻辑推理中还是在日常生活中，人们常常不知不觉地用到各种等价关系。
+
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:1:6:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}二元关系}{二元关系}}
+\textbf{\thesubsection\quad 二元关系}\quad 给定任意两个集合 \(X\)、\(Y\)，任何子集 \(\omega \subset X \times Y\) 都称为 \(X\) 与 \(Y\) 之间的二元关系。当 \(Y = X\) 时，简称 \(X\) 上的二元关系。有序对 \((x,y)\in\omega\) 也可写作 \(x\omega y\)，表示 \(x\) 与 \(y\) 具有关系 \(\omega\)。这种写法很方便。例如，实数集 \(\mathbb{R}\) 上的次序 \(<\) 是 \(\mathbb{R}\) 上的一个二元关系，由平面 \(\mathbb{R}^{2}\) 中位于直线 \(x-y=0\) 上方的所有点构成，见图 \ref{book:figure:07}。较繁的记号 \((x,y)\in\omega\) 此时可以直接写成普通不等式 \(x<y\)。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{07}{}
+\end{minipage}\end{figure}
+
+对每个函数 \(f: X \to Y\)，它的图像是子集
+\begin{equation*}
+\Gamma (f) = \{(x, y) \mid x \in X, y = f (x) \} \subset X \times Y,
+\end{equation*}
+这是 \(X\) 与 \(Y\) 之间的一个关系。数学分析课程会在平面 \(\mathbb{R}^{2}\) 中研究函数 \(\mathbb{R} \rightarrow \mathbb{R}\) 的图像。显然，并非每个关系 \(\omega\) 都能成为某个映射 \(X \rightarrow Y\) 的图像。必要且充分的条件是，对每个 \(x \in X\) 都恰有一个元素 \(y\) 满足 \(x\omega y\)。事实上，只要给定 \(X\)、\(Y\) 和图像 \(\Gamma(f)\)，就能恢复 \(f\)。
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:1:6:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}等价关系}{等价关系}}
+\textbf{\thesubsection\quad 等价关系}\quad \(X\) 上的二元关系 \(\sim\) 称为等价关系，如果对所有 \(x\)、\(x'\)、\(x'' \in X\)，以下条件都成立。
+
+\BookHangingLabel{0}{i)}\(x \sim x\)，即\Term{自反性}{reflexivity}。
+
+\BookHangingLabel{0}{ii)}\(x \sim x' \Longrightarrow x' \sim x\)，即对称性。
+
+\BookHangingLabel{0}{iii)}在 \(x \sim x'\) 的条件下，有 \(x' \sim x'' \Longrightarrow x \sim x''\)，即\Term{传递性}{transitivity}。
+
+记号 \(a \nsim b\) 表示元素 \(a, b \in X\) 不等价。
+
+由所有与 \(x\) 等价的元素构成的子集
+\begin{equation*}
+\bar {x} = \{x ^ {\prime} \in X \mid x ^ {\prime} \sim x \} \subset X
+\end{equation*}
+称为含 \(x\) 的\Term{等价类}{equivalence class}。由第 i) 条，\(x \sim x\)，所以确实有 \(x \in \bar{x}\)。任意 \(x' \in \bar{x}\) 都称为等价类 \(\bar{x}\) 的代表元。
+
+\OriginalParagraphAnchor{042}%
+下面的断言成立。
+
+关系 \ensuremath{\sim} 的所有等价类构成集合 \(X\) 的一个划分，这就是说，\(X\) 是两两不相交的子集的并。这个划分可记为 \(\pi_{\sim}(X)\)。
+
+事实上，因为 \(x \in \bar{x}\)，所以 \(X = \bigcup_{x \in X} \bar{x}\)。若 \(\overline{x'} \cap \overline{x''} \neq \varnothing\)，取 \(x \in \overline{x'} \cap \overline{x''}\)，则 \(x \sim x'\)，并且 \(x \sim x''\)。由对称性和传递性可得 \(x' \sim x''\)，从而 \(\overline{x'} = \overline{x''}\)。因此不同的等价类互不相交。\BookProofEnd{}
+
+设 \(\Pi = \mathbb{R}^{2}\) 是带直角坐标系的实平面。规定 \(\sim\) 表示两点 \(P, P' \in \Pi\) 位于同一条水平直线上。这样显然得到一个等价关系，其等价类为各条水平直线，见图 \ref{book:figure:08}。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{08}{}
+\end{minipage}\end{figure}
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{09}{}
+\end{minipage}\end{figure}
+
+\Term{双曲线}{hyperbola}族 \(\Gamma_{\rho}\) 由方程 \(xy = \rho > 0\) 给出，见图 \ref{book:figure:09}。它在区域 \(\Pi_{+} \subset \Pi\) 上定义了一个等价关系：两点同属一支双曲线时等价。该区域由点 \(P(x, y)\) 组成，坐标满足 \(x > 0, y > 0\)。这些几何例子直观地说明，下面的逆命题也成立。
+
+若有一个划分 \(\pi(X)\)，把集合 \(X\) 划分成互不相交的非空子集 \(C_x\)，那么这些 \(C_x\) 恰是某个等价关系 \(\sim\) 的全部等价类。
+
+事实上，按条件，每个 \(x \in X\) 恰好属于一个子集 \(C_a\)。只需规定，\(x \sim x'\) 当且仅当 \(x\) 和 \(x'\) 同属于一个子集 \(C_a\)。显然，这个关系 \(\sim\) 具有自反性、对称性和传递性，因而是等价关系。由 \(x \in C_a \Longrightarrow \bar{x} = C_a\)，按 \(\sim\) 的定义即可看出 \(\pi(X) = \pi_{\sim}(X)\)。\BookProofEnd{}
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:1:6:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}映射的分解}{映射的分解}}
+\textbf{\thesubsection\quad 映射的分解}\quad 由上可知，等价关系与集合 \(X\) 的划分一一对应。通常把等价关系 \ensuremath{\sim} 所对应的划分记为 \(X\)/\ensuremath{\sim}，称为 \(X\) 关于 \ensuremath{\sim} 的\Term{商集}{quotient set}。满射
+\begin{equation}\label{book:equation:1:6:1:1}
+p \colon x \mapsto p (x) = \bar {x}
+\end{equation}
+称为从 \(X\) 到商集 \(X/\sim\) 的自然映射，也称典范投影。
+
+\OriginalParagraphAnchor{043}%
+设 \(X, Y\) 是两个集合，\(f: X \to Y\) 是一个映射。定义二元关系 \(\omega_f\) 为
+\begin{equation*}
+\forall x, x ^ {\prime} \in X \quad x \omega_ {f} x ^ {\prime} \Longleftrightarrow f (x) = f (x ^ {\prime}),
+\end{equation*}
+这个关系显然具有自反性 \((f(x) = f(x))\)、对称性 \((f(x') = f(x) \implies f(x) = f(x'))\) 和传递性 \((f(x) = f(x') \& f(x') = f(x'') \implies f(x) = f(x''))\)。所以 \(\omega_f\) 是 \(X\) 上的等价关系。相应的等价类 \(\bar{x}\) 是第 \ref{book:section:1:5} 节习题 \ref{book:statement:1:5:exercise:5} 所说的纤维，也就是原像。换句话说，
+\begin{equation*}
+\bar {x} = \{x ^ {\prime} \mid f (x ^ {\prime}) = f (x) \}.
+\end{equation*}
+映射 \(f\colon X\to Y\) 诱导出映射 \(\bar{f}\colon X/\omega_{f}\to Y\)，定义如下。
+\begin{equation*}
+\bar {f} (\bar {x}) = f (x),
+\end{equation*}
+等价地，
+\begin{equation}\label{book:equation:1:6:2:1}
+\bar {f} p (x) = f (x),
+\end{equation}
+这里 \(p\) 是 \eqref{book:equation:1:6:1:1} 中的自然映射。由于
+\begin{equation*}
+\bar {x} = \overline {{x ^ {\prime}}} \Longleftrightarrow f (x) = f (x ^ {\prime}),
+\end{equation*}
+所以用关系式 \eqref{book:equation:1:6:2:1} 定义 \(\bar f\)，其取值不依赖于如何选取等价类 \(\bar{x}\) 的代表元 \(x\)。这时称 \(\bar f\) \Term{定义明确}{well-defined}。下面的交换图
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookDiagram{diagram-043}
+\end{minipage}\end{figure}
+
+展示了这一分解。
+\begin{equation}\label{book:equation:1:6:3:1}
+f = \bar {f} \cdot p
+\end{equation}
+也就是把映射 \(f\) 写成满射 \(p\) 与单射 \(\bar f\) 的复合。\(\bar f\) 的单射性可由下列等价式看出。
+\begin{equation*}
+\bar {f} (\bar {x} _ {1}) = \bar {f} (\bar {x} _ {2}) \Longleftrightarrow f (x _ {1}) = f (x _ {2}) \Longleftrightarrow \bar {x} _ {1} = \bar {x} _ {2}.
+\end{equation*}
+显然，\(\bar{f}\) 是满射当且仅当 \(f\) 是满射。若 \(f'\)：\(X/\omega_{f} \rightarrow Y\) 是另一个满足 \eqref{book:equation:1:6:3:1} 的映射，也就是 \(f' \cdot p = f\)，则由
+\begin{equation*}
+f ^ {\prime} (\bar {x}) = f ^ {\prime} (p x) = \left(f ^ {\prime} p\right) x = f (x) = \bar {f} (\bar {x})
+\end{equation*}
+结合 \eqref{book:equation:1:6:2:1} 即得 \(f'=\bar f\)。因此，使上面的三角形图交换的映射 \(\bar{f}\) 是唯一的。\footnote{\label{trnote:induced-map-bar}译者注。原版有几处漏印横线。定义明确、单射及唯一性的结论都指从商集 \(X/\omega_f\) 出发的诱导映射 \(\bar f\)。}
+
+\setcounter{subsection}{3}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:1:6:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}有序集}{有序集}}
+\OriginalParagraphAnchor{044}%
+\textbf{\thesubsection\quad 有序集}\quad 集合 \(X\) 上的一个序，指 \(X\) 上的一个二元关系 \(\leqslant\)，它具有自反性 \((x \leqslant x)\)、反对称性，即由 \(x \leqslant y\) 和 \(y \leqslant x\) 推出 \(x = y\)，以及传递性，即由 \(x \leqslant y\) 和 \(y \leqslant z\) 推出 \(x \leqslant z\)。若 \(x \leqslant y\) 且 \(x \neq y\)，就记为 \(x < y\)。\(x \leqslant y\) 也可以写成 \(y \geqslant x\)。给定一对元素 \(x, x' \in X\)，它们在 \(\leqslant\) 下未必可比。若 \(X\) 中每一对元素都满足 \(x \leqslant x'\) 或 \(x' \leqslant x\)，就称 \(X\) 为全序集，也叫链。不要求任意两元素可比时，就称这种关系为 \(X\) 上的偏序。
+
+集合 \(X = \mathcal{P}(S)\) 由 \(S\) 的所有子集组成，见第 \ref{book:section:1:5} 节习题 \ref{book:statement:1:5:exercise:4}。其上的通常包含关系为 \(R \subseteq T\)。再如自然数集 \(\mathbb{N}\) 上有整除关系 \(d \mid n\)，表示 \(n\) 被 \(d\) 整除。两者都是偏序集的例子。
+
+设 \(X\) 是任意偏序集，\(x\) 和 \(y\) 是其中的元素。若 \(x < y\) 且不存在满足 \(x < z < y\) 的 \(z\)，就称 \(y\) 覆盖 \(x\)。在 \(\operatorname{Card} X < \infty\) 的情形，\(x < y\) 当且仅当存在一列元素 \(x = x_{1}, x_{2}, \ldots, x_{n-1}, x_{n} = y\)，其中 \(x_{i+1}\) 覆盖 \(x_{i}\)。画有限偏序集的平面图时，覆盖很有用。把 \(X\) 中的元素画成点，若 \(y\) 覆盖 \(x\)，就把 \(y\) 放在 \(x\) 的上方，用线段连接二者。从 \(y\) 到 \(x\) 的下降折线表示二者可比较，这样的折线可能不止一条。不可比较的 \(x\) 与 \(y\) 之间没有这样的连线。图 \ref{book:figure:10} 中有两幅分别表示自然数列起始的一段和集合 \(\mathcal{P}(\{a, b, c\})\)。\(\mathbb{N}\) 自带全序，\(\mathcal{P}(S)\) 上的序则已在上面说明。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{10}{}
+\end{minipage}\end{figure}
+
+若 \(n \in X\) 满足对任意元素都有 \(x \leqslant n\)，其中 \(x \in X\)，则称 \(n\) 为偏序集 \(X\) 的最大元。若 \(m \in X\) 满足由 \(m \leqslant x \in X\) 总能推出 \(x = m\)，则称 \(m\) 为极大元。最大元一定是极大元，反过来未必成立。
+
+\OriginalParagraphAnchor{045}%
+极大元可以有多个。最大元一旦存在，就是唯一的。对最小元和极小元也有类似的结论。图 \ref{book:figure:10} 左边两图均有最大元和最小元。右图有三个极大元和一个最小元，却没有最大元。
+
+布尔代数、格等带有偏序的代数结构在代数学中占有重要地位，已有许多深入的结果。本书在这里只介绍这种常见的二元关系，并用图说明怎样表示它。后面还可借助这样的图，看清群的各子群之间或域的各子域之间的包含关系。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:1:6:exercise:1}证明由图 \ref{book:figure:08} 得到的商集 \(\mathbb{R}^{2}/\sim\) 与任一条与 Ox 轴有且仅有一个交点的直线 \(l\) 之间存在双射。
+
+\BookExerciseStart{2}{}{book:statement:1:6:exercise:2}约定 \(P(x,y) \sim P(x',y')\) 表示实坐标平面 \(\mathbb{R}^2\) 中的两点满足 \(x' - x \in \mathbb{Z}\) 且 \(y' - y \in \mathbb{Z}\)。证明 \(\sim\) 是等价关系，而且商集 \(\mathbb{R}^2 / \sim\) 可以在几何上表示为环面，即圆环形物体表面上的点，见图 \ref{book:figure:11}。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{11}{}
+\end{minipage}\end{figure}
+
+\BookExerciseStart{3}{}{book:statement:1:6:exercise:3}证明，含有两个、三个和四个元素的集合，分别有 2、5 和 15 个不同的商集。
+
+\BookExerciseStart{4}{}{book:statement:1:6:exercise:4}设 \ensuremath{\sim} 是集合 \(X\) 上的等价关系，\(f\): \(X \to Y\) 是满足下列条件的映射。
+\begin{equation*}
+x \sim x ^ {\prime} \Longrightarrow f (x) = f (x ^ {\prime}).
+\end{equation*}
+\BookExerciseContinue{}证明这个条件使得 \(f\) 与 \(\sim\) 相容。它比第 \ref{book:subsection:1:6:3} 小节考虑的条件弱，但仍足以使诱导映射 \(\bar{f}: \bar{x} \mapsto f(x)\) 定义明确，其定义域为 \(X / \sim\)、陪域为 \(Y\)。由此得到分解 \(f = \bar{f} \cdot p\)。不过，\(\bar{f}\) 不一定是单射。什么条件能保证 \(\bar{f}\) 是单射？
+
+\BookExerciseStart{5}{}{book:statement:1:6:exercise:5}用图表示下列偏序集。
+
+\BookHangingLabel{3}{1)}\(\mathcal{P}(\{a,b,c,d\})\)。
+
+\BookHangingLabel{3}{2)}整数 24 的所有正因数组成的集合。偏序关系已在正文中给出。
+
+\setcounter{section}{6}
+\section[\BookHeading{数学归纳法原理}{数学归纳法原理}]{数学归纳法原理}
+\BookSectionLabel{book:section:1:7}
+\OriginalAnchor{046}
+我们假定读者已经熟悉自然数，即全体正整数构成的集合 \(\mathbb{N} = \{1, 2, 3, \ldots\}\)。实际上，研究 \(\mathbb{N}\) 的出发点是皮亚诺公理体系，由朱塞佩·皮亚诺（Giuseppe Peano，1858–1932）提出。从皮亚诺公理（此处从略）可以推出自然数加法、乘法和全序的性质（见第 \ref{book:section:1:6} 节第 \ref{book:subsection:1:6:4} 小节），确切地说，这些性质适用于 \(\mathbb{N} \cup \{0\}\)。特别地，可以证明下面这条直观上显然的结论。每个非空集合 \(S \subset \mathbb{N}\) 都有最小元素，即存在自然数 \(s \in S\)，比 \(S\) 中其余各数都小。借助这条结论，可以从皮亚诺公理推出下述原理。
+
+\textbf{归纳原理。}设每个 \(n \in \mathbb{N}\) 都有一个相应的命题 \(M(n)\)。再假定可以证明 \(M(l)\) 对任意给定的 \(l\) 成立，只要 \(M(k)\) 对所有 \(k < l\) 成立。另假定可以单独验证 \(M(1)\)。
+
+那么，\(M(n)\) 对所有 \(n \in \mathbb{N}\) 成立。
+
+事实上，假设子集
+\begin{equation*}
+S = \{s \mid s \in \mathbb{N},\ \neg M(s)\} \subseteq \mathbb{N}
+\end{equation*}
+非空。由上面的结论，\(S\) 有最小元素 \(s_{0}\)。因此 \(M(s_{0})\) 不成立，而 \(M(s)\) 对每个 \(s < s_{0}\) 都成立。但按假设，此时我们能够证明 \(M(s_{0})\) 成立，矛盾。
+
+这里仅指出，数学归纳法反映了自然数列的一个根本性质，很难再用更简单的概念来说明这个性质。还有一点值得留意。用完全归纳法证明时，必须先确立归纳基础，即验证所讨论的性质或命题在 \(n\) 较小时成立。若疏忽了这一步，就可能得出“所有学生同样高”之类的荒谬结论。试看下面的推理。一个学生都没有或只有一名学生时，“其中的学生身高都一样”确实成立。作归纳假设，人数 \(\leqslant n\) 的任一学生集合都有此性质。在一个有 \(n+1\) 名学生的集合中，依归纳假设，前 \(n\) 名学生一样高，后 \(n\) 名学生也一样高。这两组有 \(n-1\) 名学生重合。只要其中有一名学生，两组各自相同的身高就必然相等，于是这 \(n+1\) 名学生的身高也都相同。实际上，第一项有实质内容的断言涉及任意两名学生组成的集合，而这个断言恰恰不成立。那么，归纳基础应验证到哪一步？通常从\CJKglue
+\OriginalAnchor{047}%
+证明中就能看出来。在上面这个简单的例子中，关键条件是两个集合的交集非空，也就是 \(n - 1 \geqslant 1\)，从而 \(n \geqslant 2\)。
+
+在较复杂的情形下，尤其是借助递推关系来归纳地定义或构造对象时，务必仔细处理归纳基础。例如，斐波那契数 \(f_{5m}\)（见第 \ref{book:section:1:3} 节例 \ref{book:statement:1:3:example:2}）对任何整数 \(m \geqslant 1\) 都能被 5 整除。这是由等式 \(f_5 = 5\) 和还有待推导的关系式 \(f_{5(m+1)} = 5f_{5m+1} + 3f_{5m}\) 得出的。另一方面也要避免走向另一个极端。即使验证了 \(M(k)\) 对各个 \(k\) 都成立，其中的下标取遍自然数列中一个足够长的区间 \(1 \leqslant k \leqslant l\)，也不能就此断言 \(M(n)\) 对所有 \(n \in \mathbb{N}\) 都成立。这种推断称为不完全归纳。
+
+下面是两个颇出人意料的例子。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:7:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}费马数是指形如 \(F_{n}=2^{2^{n}}+1\) 的数，其中 \(n=0,1,\ldots\)。费马猜想这些数都是素数。前五个费马数确实是素数，但对于 \(F_{5}\)，欧拉得到了分解 \(F_{5}=4294967297=641\cdot6700417\)。人们一直试图用最新的电子计算机找出哪怕一个新的费马素数，在本书写作时仍未成功。这方面当时的一项新进展，是验证了 \(F_{1945}\) 能被 \(5\cdot2^{1947}+1\) 整除。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:7:example:2}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}逐一查看 \(n=1,2,\ldots,\allowbreak 40\) 时欧拉所提多项式 \(n^{2}-n+41\) 的值，很容易猜想它对任意 \(n\) 的取值都是素数（关于素数，见第 \ref{book:section:1:9} 节）。然而，\(41^{2}-41+41=41^{2}\)。
+
+这样的例子还可以举出很多。
+
+用归纳法时，有时最重要的是把待证命题写成合适的形式。假定要求和
+\begin{equation*}
+\mathbf {p} _ {k} (n) = 1 ^ {k} + 2 ^ {k} + 3 ^ {k} + \dots + (n - 1) ^ {k} + n ^ {k}, \quad k = 1, 2, 3.
+\end{equation*}
+如果事先知道下面这些待证的公式，问题就容易多了。\footnote{\label{trnote:sum-of-squares}译者注。原版将平方和公式的分母印成了 \(2\)。取 \(n=1\) 即可验出应为 \(6\)，后文的 \(\Gamma(n)\) 也是用这个值算得的。}
+\begin{equation*}
+\begin{gathered}
+\mathbf{p}_1(n) = \frac{n(n+1)}{2}, \quad \mathbf{p}_2(n) = \frac{n(n+1)(2n+1)}{6},\\
+\mathbf{p}_3(n) = \left[\frac{n(n+1)}{2}\right]^2.
+\end{gathered}
+\end{equation*}
+我们还将在讨论多项式的根时研究一般的幂和 \(\mathbf{p}_{k}(n)\)（见第 \ref{book:chapter:6} 章）。现在先注意，第 \ref{book:section:1:3} 节第 \ref{book:subsection:1:3:5} 小节遇到的和 \(\Gamma(n)\) 可以写成
+\begin{equation*}
+\begin{array}{c} \Gamma (n) = n (n - 1) + \ldots + k (k - 1) + \ldots + 1 \cdot (1 - 1) = \\ = \sum_ {k = 1} ^ {n} k ^ {2} - \sum_ {k = 1} ^ {n} k = \mathbf {p} _ {2} (n) - \mathbf {p} _ {1} (n) \end{array}
+\end{equation*}
+（下文将经常使用求和记号 \(\sum\)。）把上面给出的 \(\mathbf{p}_{2}(n)\) 和\CJKecglue
+\OriginalAnchor{048}%
+\(\mathbf{p}_{1}(n)\) 的表达式代入，便得 \(\Gamma(n) = (n^{3} - n)/3\)。当然，直接对 \(\Gamma(n)\) 使用归纳法，也不难得到同样的结果。
+
+\(\mathbf{p}_{1}(n)\) 的形式不难猜到，\(\mathbf{p}_{2}(n)\) 和 \(\mathbf{p}_{3}(n)\) 的形式就不那么显然了。至于关系式
+\begin{equation*}
+\mathbf {p} _ {5} + \mathbf {p} _ {7} = 2 \left[ \frac {n (n + 1)}{2} \right] ^ {4}
+\end{equation*}
+则要有个明确的思路才能找到。这里确实可以给出这样一个思路，不过我们关心的是怎样证明这些关系式。对每个关系式，都要通过直接计算完成从 \(n\) 到 \(n + 1\) 的归纳步骤。把这一有益的练习留给读者。\BookMarginHint{8}
+
+顺便提一句，做这道练习时，下面的二项式公式会派上用场。
+\begin{equation}\label{book:equation:1:7:1:1}
+(a + b) ^ {n} = a ^ {n} + \binom {n} {1} a ^ {n - 1} b + \dots + \binom {n} {k} a ^ {n - k} b ^ {k} + \dots + b ^ {n}.
+\end{equation}
+这里 \(a\) 和 \(b\) 可以是任意数。式中的二项式系数 \(\binom{n}{k}\) 是 \(a^{n-k}b^{k}\) 的系数，计算公式为
+\begin{equation}\label{book:equation:1:7:2:1}
+\binom {n} {k} = \frac {n !}{k ! (n - k) !} = \frac {n (n - 1) \dots (n - k + 1)}{k (k - 1) \dots 2 \cdot 1},
+\end{equation}
+其中 \(n! = n(n - 1) \ldots 2 \cdot 1\)，读作 \(n\) 的阶乘。阶乘增长很快，例如 \(6! = 720\)、\(10! = 3628800\)，而 \(100! > 10^{150}\)。不妨为式 \eqref{book:equation:1:7:2:1} 补充两个约定。令 \(0! = 1\)，并规定 \(\binom{n}{k} = 0\)，当 \(k < 0\) 时采用此约定。还要注意，
+\begin{equation*}
+\binom{n}{n - k} = \binom{n}{k}
+\end{equation*}
+这就是二项式系数的对称性。
+
+式 \eqref{book:equation:1:7:1:1} 在 \(n\) 等于 1 或 2 时显然成立。我们对 \(n\) 作归纳证明。假定该式对所有指数 \(\leqslant n\) 均成立，把式 \eqref{book:equation:1:7:1:1} 两边乘以 \(a + b\)，得
+\begin{equation*}
+\begin{array}{c} (a + b) ^ {n + 1} = (a + b) ^ {n} (a + b) = \\ \quad = a ^ {n} (a + b) + \ldots + \binom {n} {k} a ^ {n - k} b ^ {k} (a + b) + \ldots + b ^ {n} (a + b) = \\ \quad = a ^ {n + 1} + a ^ {n} b + \ldots + \binom {n} {k - 1} a ^ {n + 2 - k} b ^ {k - 1} + \binom {n} {k - 1} a ^ {n + 1 - k} b ^ {k} + \\ \quad \quad \quad + \binom {n} {k} a ^ {n + 1 - k} b ^ {k} + \binom {n} {k} a ^ {n - k} b ^ {k + 1} + \ldots + a b ^ {n} + b ^ {n + 1}. \end{array}
+\end{equation*}
+合并同类项可知，\allowbreak
+\OriginalAnchor{049}%
+单项式 \(a^{n+1-k}b^{k}\) 的系数是
+\begin{equation*}
+\begin{array}{c} \binom {n} {k - 1} + \binom {n} {k} = \frac {n !}{(k - 1) ! (n - k + 1) !} + \frac {n !}{k ! (n - k) !} = \\ \qquad = \frac {n !}{(k - 1) ! (n - k) !} \left[ \frac {1}{n - k + 1} + \frac {1}{k} \right] = \\ \qquad = \frac {n !}{(k - 1) ! (n - k) !} \cdot \frac {n + 1}{k (n - k + 1)} = \frac {(n + 1) !}{k ! (n + 1 - k) !} = \binom {n + 1} {k}, \end{array}
+\end{equation*}
+这就是把式 \eqref{book:equation:1:7:2:1} 中二项式系数的上标加一所得的结果。这样，式 \eqref{book:equation:1:7:1:1} 对所有 \(n \in \mathbb{N}\) 都成立。
+
+如果写成
+\begin{equation*}
+(a + b) ^ {n} = (a + b) (a + b) \dots (a + b),
+\end{equation*}
+将右边各因子依次编号为 1 到 \(n\)，再考察这些编号的子集
+\begin{equation*}
+1 \leqslant i _ {1} <   i _ {2} <   \dots <   i _ {k} \leqslant n,
+\end{equation*}
+从这些编号对应的因子中取第二项，其余因子取第一项，乘积就是 \(a^{n-k}b^{k}\)。因此 \(\binom{n}{k}\) 等于 \(n\) 元集合中含 \(k\) 个元素的子集数。稍显旧式的说法，是用
+\begin{equation*}
+C _ {n} ^ {k} = \binom{n}{k}
+\end{equation*}
+表示从 \(n\) 个元素中选取 \(k\) 个的组合数，意思相同。
+
+特别地，集合 \(\mathcal{P}(\{s_{1},\ldots,\allowbreak s_{n}\})\)（见第 \ref{book:section:1:5} 节习题 \ref{book:statement:1:5:exercise:4}）的基数等于
+\begin{equation*}
+\binom{n}{0} + \binom{n}{1} + \dots + \binom{n}{n - 1} + \binom{n}{n}.
+\end{equation*}
+在式 \eqref{book:equation:1:7:1:1} 中令 \(a = b = 1\)，得
+\begin{equation*}
+2 ^ {n} = \binom{n}{0} + \binom{n}{1} + \binom{n}{2} + \dots + \binom{n}{n - 1} + \binom{n}{n}.
+\end{equation*}
+因此，
+\begin{equation*}
+\operatorname{Card} \mathcal {P} (\{s _ {1}, s _ {2}, \dots , s _ {n} \}) = 2 ^ {n}.
+\end{equation*}
+初等组合论证几乎总会用到二项式系数。下面是一个直观的几何例子。
+
+\BookStatementStart\OriginalAnchor{050}\BookStatementLabel{book:statement:1:7:example:unnumbered}{例}\textbf{\BookStatementHead{neutral}{例}。}《美国数学月刊》1977 年第 84 卷第 6 期刊有一道著名的圆盘分割题。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{12}{}
+\end{minipage}\end{figure}
+
+题目要求确定圆盘被分成的区域数 \(R_{n}\)。连接圆周上的定点所得到的 \(\binom{n}{2}\) 条弦将圆盘分割成若干区域，所取定点共有 \(n\) 个，且任意三条弦在圆盘内部不交于同一点（见图 \ref{book:figure:12}）。由 \(n = 1, 2, 3, 4, 5\) 时的结果，容易猜想 \(R_{n} = 2^{n-1}\)。实际的公式是 \(R_{n} = 1 + \binom{n}{2} + \binom{n}{4}\)。试证明它。\BookMarginHint{9}
+
+证明定理或构造对象时，有时采用较复杂的归纳方法更方便。例如，双重归纳法原理如下。设任意两个自然数 \(m\) 和 \(n\) 都有一个相应的命题 \(Y(m, n)\)，并且满足下列条件。
+
+\BookHangingLabel{0}{i)}\(Y(m, 1)\) 和 \(Y(1, n)\) 对所有 \(m\) 和 \(n\) 都成立。
+
+\BookHangingLabel{0}{ii)}当 \(k,l>1\) 时，若 \(Y(k-1,l)\) 和 \(Y(k,l-1)\) 都成立，则 \(Y(k,l)\) 也成立。
+
+条件 ii) 也可改用下列条件。
+
+ii') 当 \(k,l>1\) 时，若 \(Y(k', l')\) 对所有满足 \(k' \leqslant k, l' \leqslant l, k' + l' < k + l\) 的下标都成立，则 \(Y(k, l)\) 也成立。
+
+那么，命题 \(Y(m,n)\) 对任意两个自然数 \(m\) 和 \(n\) 都成立。\footnote{\label{trnote:double-induction}译者注。原版将条件 (ii) 与 (ii\ensuremath{{}^{\prime}}) 称为等价。这里将它们写成两种可选的归纳条件，两者都可以通过对指标和 \(m+n\) 归纳得出结论。}
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:1:7:exercise:1}记
+\begin{equation*}
+s (n) = \sin \varphi + \sin 2 \varphi + \dots + \sin n \varphi ,
+\end{equation*}
+\begin{equation*}
+c (n) = \cos \varphi + \cos 2 \varphi + \dots + \cos n \varphi .
+\end{equation*}
+\BookExerciseContinue{}对 \(n\) 作归纳，证明在 \(\sin(\varphi/2)\ne0\) 时有下列公式。
+\begin{equation*}
+s (n) = \frac {\sin (n \varphi / 2) \sin ((n + 1) \varphi / 2)}{\sin (\varphi / 2)}, \quad c (n) = \frac {\sin (n \varphi / 2) \cos ((n + 1) \varphi / 2)}{\sin (\varphi / 2)}.
+\end{equation*}
+\BookExerciseContinue{}当 \(\sin(\varphi/2)=0\) 时，两和分别为 \(s(n)=0\) 和 \(c(n)=n\)。
+
+\BookExerciseStart{2}{}{book:statement:1:7:exercise:2}有下列公式。
+\BookLabelledDisplay{3}{a)}{%
+\sum_ {k = 1} ^ {n} \cot ^ {2} \left(\frac {k \pi}{2 n + 1}\right) = \frac {n (2 n - 1)}{3};
+}
+\BookLabelledDisplay{3}{b)}{%
+\sum_ {k = 0} ^ {n} \binom{2 k}{k} \binom{2 n - 2 k}{n - k} = 4 ^ {n}.
+}
+\BookExerciseContinue{b)}至少对 \(n \leqslant 5\) 验证这两个公式。
+
+\setcounter{section}{7}
+\section[\BookHeading{置换}{置换}]{置换}
+\BookSectionLabel{book:section:1:8}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:1:8:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}置换的标准记法}{置换的标准记法}}
+\textbf{\thesubsection\quad 置换的标准记法}\quad 沿着第 \ref{book:section:1:5} 节的思路，我们来考察有限集合到自身的双射。由此可以引出几个重要的代数概念。
+
+设 \(\Omega\) 是一个有 \(n\) 个元素的有限集合。由于元素的具体性质与这里的问题无关，不妨取 \(\Omega = \{1,2,\ldots,\allowbreak n\}\)。记 \(S_n = S(\Omega)\) 为所有双射 \(\Omega \to \Omega\) 所成的集合，其中的元素通常用小写\CJKglue
+\OriginalAnchor{051}%
+希腊字母表示，称作置换。只有恒等映射 \(e = e_{\Omega}\) 仍用拉丁字母表示。
+
+任意置换 \(\pi\colon i\mapsto\pi(i),\;i=1,2,\ldots,\allowbreak n,\) 都可展开写成
+\begin{equation*}
+\pi = \left( \begin{array}{c c c c} 1 & 2 & \dots & n \\ i _ {1} & i _ {2} & \dots & i _ {n} \end{array} \right),
+\end{equation*}
+把每个元素的像全部列出，也可以写成
+\begin{equation*}
+\pi : \quad \begin{array}{c c c c c} & 1 & 2 & \ldots & n \\ & \Downarrow & \Downarrow & & \Downarrow \\ & i _ {1} & i _ {2} & \ldots & i _ {n} \end{array} ,
+\end{equation*}
+其中 \(i_{k} = \pi(k)\)，\(k = 1, \ldots, n\)。下排依次列出重新排列后的符号 \(1, 2, \ldots, n\)。
+
+置换 \(\sigma\)、\(\tau \in S_{n}\) 的乘法遵循映射的复合的一般规则，即 \((\sigma\tau)(i) = \sigma(\tau(i))\)。例如，对置换
+\begin{equation*}
+\sigma = \left( \begin{array}{c c c c} 1 & 2 & 3 & 4 \\ 2 & 3 & 4 & 1 \end{array} \right), \quad \tau = \left( \begin{array}{c c c c} 1 & 2 & 3 & 4 \\ 4 & 3 & 2 & 1 \end{array} \right)
+\end{equation*}
+有
+\begin{equation*}
+\sigma \tau = \left( \begin{array}{c c c c} 1 & 2 & 3 & 4 \\ 2 & 3 & 4 & 1 \end{array} \right) \left( \begin{array}{c c c c} 1 & 2 & 3 & 4 \\ 4 & 3 & 2 & 1 \end{array} \right) = \begin{array}{c c c c} 1 & 2 & 3 & 4 \\ \downarrow & \downarrow & \downarrow & \downarrow \\ 4 & 3 & 2 & 1 \\ \downarrow & \downarrow & \downarrow & \downarrow \\ 1 & 4 & 3 & 2 \end{array} = \left( \begin{array}{c c c c} 1 & 2 & 3 & 4 \\ 1 & 4 & 3 & 2 \end{array} \right).
+\end{equation*}
+另一方面，
+\begin{equation*}
+\tau \sigma = \left( \begin{array}{c c c c} 1 & 2 & 3 & 4 \\ 4 & 3 & 2 & 1 \end{array} \right) \left( \begin{array}{c c c c} 1 & 2 & 3 & 4 \\ 2 & 3 & 4 & 1 \end{array} \right) = \left( \begin{array}{c c c c} 1 & 2 & 3 & 4 \\ 3 & 2 & 1 & 4 \end{array} \right),
+\end{equation*}
+因此 \(\sigma\tau\neq\tau\sigma\)。
+
+由第 \ref{book:section:1:5} 节的结果，置换乘法满足以下规律。
+
+\BookHangingLabel{0}{i)}乘法满足结合律，即 \((\alpha\beta)\gamma = \alpha(\beta\gamma)\) 对所有 \(\alpha, \beta, \gamma \in S_{n}\) 成立。
+
+\BookHangingLabel{0}{ii)}\(S_{n}\) 有\Term{单位元}{identity element} \(e\)，即 \(\pi e = \pi = e\pi\) 对所有 \(\pi \in S_{n}\) 成立。
+
+\BookHangingLabel{0}{iii)}对任意置换 \(\pi \in S_{n}\)，都有逆置换 \(\pi^{-1}\)，并且 \(\pi\pi^{-1} = \pi^{-1}\pi = e\)。
+
+根据这三条性质，再加上几条此处暂且不讨论的一般原则（见第 \ref{book:chapter:4} 章），我们可以把 \(S_{n}\) 看成一个\Term{群}{group}。具体说，集合 \(S_{n}\) 连同其元素之间自然的乘法，也就是置换的复合，称为对称群，其次数为 \(n\)
+\OriginalAnchor{052}
+（也说是 \(n\) 个符号上或 \(n\) 个点上的对称群）。对我们来说，这暂时只是一条方便的术语约定。采用这个名称，是为了把注意力从集合 \(S_{n}\) 本身转向置换的乘法，着重研究 \(S_{n}\) 中各元素复合时呈现的性质。早在一百七十多年前，对称群 \(S_{n}\) 就已促成一般群论和伽罗瓦理论的诞生。由它引出的数学思想之丰富，令人惊叹。
+
+\BookStatementStart\BookStatementLabel{book:statement:1:8:remark:unnumbered:p52}{注}\textbf{\BookStatementHead{neutral}{注}。}有时人们把群 \(S_{n}\) 的元素称为“代换”，而用“置换”指数字 1、2、……、\(n\) 按某一固定顺序排列所得的结果。由于这些排列和群 \(S_{n}\) 的元素一一对应，而“置换”这一说法容易让人想到操作，相比之下较少让人想到静止的排列，所以本书只用“置换”来称呼这些元素。下文还会谈到把数代入多项式等操作。这也进一步说明了采用上述术语约定的好处。
+
+若还需要理由，至少可以在相关学术文献和亚历山德罗夫（\BookOriginalScript{П. С. Александров}）的教材《解析几何讲义》（科学出版社，1968 年，第 767 页）中找到。
+
+下面求阶 \(|S_n|\)，也就是群 \(S_n\) 的元素数。可选取适当的置换 \(\sigma\)，把符号 1 送到任意一个像 \(\sigma(1)\)，恰有 \(n\) 种可能。固定 \(\sigma(1)\) 后，\(\sigma(2)\) 只能取剩下的 \(n - 1\) 个符号中的一个，因此不同的有序对 \(\sigma(1), \sigma(2)\) 共有 \((n - 1) + (n - 1) + \ldots + (n - 1) = n(n - 1)\) 个。相应地，\(\sigma(3)\) 有 \(n - 2\) 种选择，依此类推。给出 \(\sigma(1), \sigma(2), \ldots, \sigma(n)\) 的所有选法，也就是所有不同置换，恰有 \(n(n - 1) \ldots 2 \cdot 1 = n!\) 种。因此，
+\begin{equation*}
+\operatorname{Card} S _ {n} = | S _ {n} | = n!.
+\end{equation*}
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:1:8:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}置换的轮换结构}{置换的轮换结构}}
+\textbf{\thesubsection\quad 置换的轮换结构}\quad 现在把 \(S_{n}\) 中的置换分解成较简单的置换的乘积。用上文的 \(\sigma\)、\(\tau \in S_{4}\) 为例，可以借图 \ref{book:figure:13} 说明分解的思路。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{13}{}
+\end{minipage}\end{figure}
+
+置换 \(\sigma\) 可以简记为 \(\sigma = (1\,2\,3\,4)\)，也就是\CJKglue
+\OriginalAnchor{053}%
+写成如下任一等价形式
+\begin{equation*}
+\sigma = (2\,3\,4\,1) = (3\,4\,1\,2) = (4\,1\,2\,3),
+\end{equation*}
+这个置换称为长度为 4 的轮换。而置换
+\begin{equation*}
+\tau = (1\,4)(2\,3)
+\end{equation*}
+是两个长度为 2 的轮换 (1 4) 和 (2 3) 的乘积。这两个轮换互不相交，也称为独立轮换。注意
+\begin{equation*}
+\sigma^{2} = (1\,3)(2\,4), \qquad \sigma^{4} = (\sigma^{2})^{2} = e, \qquad \tau^{2} = e.
+\end{equation*}
+现在设\(\pi\)是\(S_{n}\)中的任意置换。用归纳法定义它的幂\(\pi^{s}\)（见第 \ref{book:section:1:5} 节定理 \ref{book:statement:1:5:theorem:3} 的证明）
+\begin{equation*}
+\pi^{s} = \begin{cases}
+\pi(\pi^{s-1}), & \IfLabel\quad s>0, \\
+e, & \IfLabel\quad s=0, \\
+\pi^{-1}((\pi^{-1})^{-s-1}), & \IfLabel\quad s<0.
+\end{cases}
+\end{equation*}
+由此定义，显然有
+\begin{equation*}
+\pi^ {s} \pi^ {t} = \pi^ {s + t} = \pi^ {t} \pi^ {s}, \quad s, t \in \mathbb {Z}
+\end{equation*}
+把由\(\pi\)或\(\pi^{-1}\)组成的两段乘积接起来，就得到\(s\)和\(t\)同号时的等式。把乘积中相邻的\(\pi\pi^{-1}\)或\(\pi^{-1}\pi\)化为\(e\)，就得到\(s\)和\(t\)异号时的等式。由于\(|\Omega| < \infty\)，对每个置换\(\pi \in S_n\)都存在最小的自然数\(q = q(\pi)\)，使得各个不同的幂都包含在集合\(\langle\pi\rangle = \{e, \pi, \ldots, \pi^{q-1}\}\)中，且\(\pi^q = e\)。\footnote{译者注。原文未注明须取最小的正整数。舍去这个要求，周期的正整数倍也满足原文所列条件。} 数\(q\)称为置换\(\pi\)的阶。例如，上面两个置换\(\sigma\)和\(\tau\)的阶分别为 4 和 2。
+
+称两点\(i, j \in \Omega\)关于\(\pi\)等价，如果等式\(j = \pi^{s}(i)\)对某个\(s \in \mathbb{Z}\)成立。由于
+\begin{equation*}
+\begin{gathered}
+i=\pi^0(i),\qquad j=\pi^s(i)\Longrightarrow i=\pi^{-s}(j),\\
+j=\pi^s(i),\quad k=\pi^t(j)\Longrightarrow k=\pi^{s+t}(i),
+\end{gathered}
+\end{equation*}
+可见这是 \(\Omega\) 上的自反、对称且传递的关系（见第 \ref{book:section:1:6} 节第 \ref{book:subsection:1:6:2} 小节）。根据等价关系的一般性质，可将集合分解为
+\begin{equation}\label{book:equation:1:8:1:1}
+\Omega = \Omega_ {1} \cup \dots \cup \Omega_ {p}
+\end{equation}
+这就把集合\(\Omega\)分成了两两不相交的类\(\Omega_{1},\ldots,\allowbreak \Omega_{p}\)，通常也称为\(\pi\)-轨道。“轨道”一词正说明了这里的构造。每个点\(i\in\Omega\)恰属于一条轨道。若\(i\in\Omega_{k}\)，那么\(\Omega_{k}\)就由各个幂在点\(i\)处的像组成。逐次施加\(\pi\)，得到\(i,\pi(i),\pi^{2}(i),\ldots,\allowbreak \pi^{l_{k}-1}(i)\)。数\(l_{k}=|\Omega_{k}|\)是\(\pi\)-轨道\(\Omega_{k}\)的长度。显然有
+\begin{equation*}
+l _ {k} \leqslant q = \operatorname{Card} \langle \pi \rangle , \quad \pi^ {l _ {k}} (i) = i,
+\end{equation*}
+\OriginalParagraphAnchor{054}%
+其中\(l_{k}\)是具有这一性质的最小正整数。令\footnote{译者注。原版的两行记法漏掉了把末项送回首项的一列。}
+\begin{equation*}
+\begin{gathered}
+\pi_k = (i\,\pi(i)\,\ldots\,\pi^{l_k-1}(i))\\
+=\begin{pmatrix}
+i & \pi(i) & \ldots & \pi^{l_k-2}(i) & \pi^{l_k-1}(i)\\
+\pi(i) & \pi^2(i) & \ldots & \pi^{l_k-1}(i) & i
+\end{pmatrix},
+\end{gathered}
+\end{equation*}
+便得到一个长度为\(l_{k}\)的轮换。
+
+采用\((1\ 2\ 3\ \ldots\ l)\)或\((1,2,3,\ldots,\allowbreak l)\)的写法，只是习惯和方便的问题。轮换\(\pi_{k}\)固定集合\(\Omega\setminus\Omega_{k}\)中的所有点，而且\(\pi(j)=\pi_{k}(j)\)对每个点\(j\in\Omega_{k}\)都成立。由此可见，\(\pi_{s},\pi_{t},s\neq t\) 所移动的点分属不同轨道，故称为不相交轮换，也称独立轮换。由于\(\pi^{l_{k}}(i)=i\)对每个\(i\in\Omega_{k}\)成立，所以\(\pi_{k}^{l_{k}}=e\)。
+
+划分 (1) 因而给出置换 \(\pi\) 的乘积分解
+\begin{equation}\label{book:equation:1:8:2:1}
+\pi = \pi_ {1} \pi_ {2} \dots \pi_ {p},
+\end{equation}
+其中各轮换彼此可交换。等式\(\pi = \pi_{1}\pi_{2}\ldots\pi_{p} = \pi_{\rho(1)}\pi_{\rho(2)}\ldots\pi_{\rho(p)}\)对于下标的任意置换\(\rho\)都成立。例如，可以设\(l_{1}\geqslant l_{2}\geqslant\ldots\geqslant l_{m}>l_{m+1}=\ldots=l_{p}=1\)。
+
+若轮换\(\pi_{k} = (i)\)的长度为 1，它就是恒等置换。因此在乘积 (2) 中自然可以略去这样的轮换，得到
+\begin{equation}\label{book:equation:1:8:3:1}
+\pi = \pi_ {1} \pi_ {2} \dots \pi_ {m}, \qquad l _ {k} > 1, \qquad 1 \leqslant k \leqslant m.
+\end{equation}
+例如，置换
+\begin{equation*}
+\pi = \left( \begin{array}{c c c c c c c c} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ 2 & 3 & 4 & 5 & 1 & 7 & 6 & 8 \end{array} \right) \in S _ {8}
+\end{equation*}
+可以写成
+\begin{equation}\label{book:equation:1:8:4:1}
+\pi = (1\,2\,3\,4\,5)(6\,7)(8) = (1\,2\,3\,4\,5)(6\,7).
+\end{equation}
+这种简写省去了关于固定点的信息。(1 2 3 4 5)(6 7) 可以看作\(S_{n}\)中的置换，其中\(n \geqslant 7\)可以任取。不过，一旦固定\(n\)，这个写法便没有歧义。
+
+下面说明分解 \eqref{book:equation:1:8:3:1} 的唯一性。假设还有一个不相交轮换的乘积分解\(\pi = \alpha_{1}\alpha_{2}\ldots\alpha_{r}\)，并取一个符号\(i\)，使它在\(\pi\)作用下移动。那么\(\pi_{s}(i)\neq i\)和\(\alpha_{t}(i)\neq i\)分别只对\(\pi_{1},\ldots,\allowbreak \pi_{m}\)中的一个轮换和\(\alpha_{1},\ldots,\allowbreak \alpha_{r}\)中的一个轮换成立。于是\(\pi_{s}(i)=\pi(i)=\alpha_{t}(i)\)。假设已经知道
+\begin{equation}\label{book:equation:1:8:5:1}
+\pi_ {s} ^ {k} (i) = \pi^ {k} (i) = \alpha_ {t} ^ {k} (i),
+\end{equation}
+对这些等式施加置换\(\pi\)，并利用\(\pi\)和\(\pi_{s}^{k}\)、\(\alpha_{t}^{k}\)都可交换，便得到
+\begin{equation*}
+\pi \pi_s^k(i) = \pi^{k+1}(i) = \pi \alpha_t^k(i),
+\end{equation*}
+由此可得\(\pi_{s}^{k}\pi(i)=\pi^{k+1}(i)=\alpha_{t}^{k}\pi(i)\)，最后得到
+\begin{equation*}
+\pi_ {s} ^ {k + 1} (i) = \pi^ {k + 1} (i) = \alpha_ {t} ^ {k + 1} (i).
+\end{equation*}
+\OriginalParagraphAnchor{055}%
+因此，等式 \eqref{book:equation:1:8:5:1} 对所有\(k = 0, 1, 2, \ldots\)成立。只要知道轮换的各次幂把任意一个被移动的符号分别送到哪里，就能唯一确定这个轮换。故\(\pi_{s} = \alpha_{t}\)。接着对 \(m\) 或 \(r\) 作归纳。
+
+我们由此证明了下面的定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:8:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}任取\(\pi \neq e\)，若它属于\(S_{n}\)，就能写成长度\(\geqslant 2\)的不相交轮换的乘积。除了各轮换的排列顺序外，这种乘积分解是唯一的。
+
+下面来看长度为 2 的轮换。
+
+\BookStatementStart\BookStatementLabel{book:statement:1:8:definition:unnumbered:p55}{定义}\textbf{\BookStatementHead{definition}{定义}。}长度为 2 的轮换称为\Term{对换}{transposition}。
+
+任一对换均形如\(\tau = (ij)\)，并固定 \(i\)、\(j\) 以外的所有符号。由定理 \ref{book:statement:1:8:theorem:1} 可得下面的推论。
+
+\BookStatementStart\BookStatementLabel{book:statement:1:8:corollary:unnumbered:p55}{推论}\textbf{\BookStatementHead{result}{推论}。}每个置换\(\pi \in S_{n}\)都是若干对换的乘积。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由定理 \ref{book:statement:1:8:theorem:1}，只须把每个轮换写成对换的乘积。例如，可以这样分解
+\begin{equation*}
+(1\,2\,\dots\,l-1\,l) = (1\,l)(1\,l-1)\dots(1\,3)(1\,2).\hspace{.3em}\square
+\end{equation*}
+定理 \ref{book:statement:1:8:theorem:1} 和它的推论还需要一点说明。根据轮换\(\sigma = (i_{1} i_{2} i_{3} \ldots i_{l-1} i_{l})\)的定义，有
+\begin{equation*}
+i _ {1} \mapsto i _ {2}, \quad i _ {2} \mapsto i _ {3}, \quad \ldots , \quad i _ {l - 1} \mapsto i _ {l}, \quad i _ {l} \mapsto i _ {1}
+\end{equation*}
+以及
+\begin{equation*}
+j \mapsto j, \quad j \in \Omega \setminus \left\{i _ {1}, i _ {2}, \dots , i _ {l - 1}, i _ {l} \right\},
+\end{equation*}
+因此，也可以将同一个轮换写成\(\sigma = (i_{2} i_{3} \ldots i_{l} i_{1})\)，即将\(\sigma\)中的编号作循环移位。定理 \ref{book:statement:1:8:theorem:1} 所说的唯一性是指分解中的各个轮换本身，轮换记号可以循环移位。推论中的对换乘积分解则有多种写法。例如，
+\begin{equation*}
+\begin{array}{r} \sigma = (i _ {1} i _ {2} i _ {3} \dots i _ {l - 1} i _ {l}) = (i _ {1} i _ {l}) (i _ {1} i _ {l - 1}) \dots (i _ {1} i _ {3}) (i _ {1} i _ {2}), \\ \sigma = (i _ {2} i _ {3} \dots i _ {l - 1} i _ {l} i _ {1}) = (i _ {2} i _ {1}) (i _ {2} i _ {l}) (i _ {2} i _ {l - 1}) \dots (i _ {2} i _ {3}). \end{array}
+\end{equation*}
+同一个置换 \(\sigma\) 的这两种写法都含有 \(l-1\) 个对换，只有\((i_{2} i_{1}) = (i_{1} i_{2})\)是共同的。而且，对换一般不可交换，分解所用的对换数也不是置换的不变量。例如，在\(S_{4}\)中有
+\begin{equation*}
+(1\,2\,3) = (1\,3)(1\,2) = (2\,3)(1\,3) = (1\,3)(2\,4)(1\,2)(1\,4).
+\end{equation*}
+\setcounter{subsection}{2}
+\subsection[\BookHeading{置换的符号}{置换的符号}]{置换的符号}
+\label{book:subsection:1:8:3}
+\OriginalAnchor{056}
+下面的定理很重要。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:8:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设 \(\pi\) 是\(S_{n}\)中的一个置换，
+\begin{equation}\label{book:equation:1:8:6:1}
+\pi = \tau_ {1} \tau_ {2} \dots \tau_ {k}
+\end{equation}
+是把\(\pi\)分解为对换乘积的任意一种写法。
+
+那么，数
+\begin{equation}\label{book:equation:1:8:7:1}
+\varepsilon_ {\pi} = (- 1) ^ {k},
+\end{equation}
+称为\Term{置换的符号}{sign of a permutation}，也称符号数，用于区分置换的奇偶性。这个数完全由 \(\pi\) 决定，与分解 \eqref{book:equation:1:8:6:1} 的方式无关。换言之，对给定的置换 \(\pi\)，整数 \(k\) 的奇偶性总是一样的。此外，
+\begin{equation}\label{book:equation:1:8:8:1}
+\varepsilon_ {\alpha \beta} = \varepsilon_ {\alpha} \varepsilon_ {\beta}
+\end{equation}
+对任意\(\alpha, \beta \in S_{n}\)成立。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}1) 假设除 (6) 外，还有一个分解
+\begin{equation*}\label{book:equation:1:8:6-prime:1}
+\pi = \tau_1^{\prime}\tau_2^{\prime}\dots\tau_{k^{\prime}}^{\prime},\tag{\ensuremath{6^{\prime}}}
+\end{equation*}
+其中\(k\)和\(k'\)的奇偶性不同。因此整数\(k + k'\)为奇数。由于\((\tau_s')^2 = e\)，可以在等式\(\tau_1\tau_2\ldots\tau_k = \tau_1'\tau_2'\ldots\tau_{k'}'\)两边依次右乘\(\tau_{k'}', \ldots, \tau_2', \tau_1'\)，得到\(\tau_1\tau_2\ldots\tau_k\tau_{k'}'\ldots\tau_2'\tau_1' = e\)。这里的等式由 \eqref{book:equation:1:8:6:1} 和 \eqref{book:equation:1:8:6-prime:1} 得出。现在问题归结为下面的情形。设
+\begin{equation}\label{book:equation:1:8:9:1}
+e = \sigma_ {1} \sigma_ {2} \dots \sigma_ {m - 1} \sigma_ {m}, \quad m > 0,
+\end{equation}
+是把恒等置换写成 \(m > 0\) 个对换的乘积。只须证明 \(m\) 为偶数。
+
+为此，只要说明怎样从 \eqref{book:equation:1:8:9:1} 出发，把 \(e\) 改写成 \(m-2\) 个对换的乘积。若 \(m\) 为奇数，反复这样做，最终只剩下一个对换\(\tau\)。但显然\(e \neq \tau\)。所以，关键是证明能把 \eqref{book:equation:1:8:9:1} 的因子数从 \(m\) 减到 \(m-2\)。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{1}
+\item 
+固定任意一个自然数\(s\)，满足\(1 \leqslant s \leqslant n\)，并且出现在\(\sigma_{2}, \ldots, \sigma_{m}\)中的某个对换里。具体地，设
+
+\end{enumerate}
+\begin{equation*}
+e = \sigma_ {1} \dots \sigma_ {p - 1} \sigma_ {p} \sigma_ {p + 1} \dots \sigma_ {m},
+\end{equation*}
+其中\(\sigma_{p}=(st)\)，且\(\sigma_{p+1},\ldots,\allowbreak \sigma_{m}\)都不含\(s\)。\(\sigma_{p-1}\)有四种可能。
+
+\BookHangingLabel{0}{a)}\(\sigma_{p-1} = (st)\)。此时可从 \(e\) 的乘积中删去\(\sigma_{p-1}\sigma_{p} = (st)(st)\)这两个因子，只剩 \(m-2\) 个对换。
+
+\BookHangingLabel{0}{b)}\(\sigma_{p-1} = (sr)\)，\(r \neq s, t;\)此时
+\begin{equation*}
+\sigma_ {p - 1} \sigma_ {p} = (s r) (s t) = (s t) (r t),
+\end{equation*}
+这把 \(s\) 的这次出现向左移了一个位置，而 \(m\) 不变。
+
+\BookHangingLabel{0}{c)}\OriginalAnchor{057}\(\sigma_{p-1} = (tr)\)，\(r \neq s, t\)。此时
+\begin{equation*}
+\sigma_ {p - 1} \sigma_ {p} = (t r) (s t) = (s r) (t r),
+\end{equation*}
+同情形 b) 一样，\(s\) 左移一个位置，而 \(m\) 不变。
+
+\BookHangingLabel{0}{d)}\(\sigma_{p-1} = (qr)\)，\(\{q,r\}\cap\{s,t\}=\varnothing\)。此时
+\begin{equation*}
+\sigma_ {p - 1} \sigma_ {p} = (q r) (s t) = (s t) (q r).
+\end{equation*}
+在情形 a) 下，目的已经达到。在情形 b) 至 d) 下，重复上述过程，将\(s\)的这次出现每次向左移一个位置。最终，或者落入情形 a)，或者到达最左端，成为\(e = \sigma_{1}^{\prime}\sigma_{2}^{\prime}\ldots\sigma_{m}^{\prime}\)，其中\(\sigma_{1}^{\prime} = (st^{\prime})\)，而\(s\)没有出现在\(\sigma_{2}^{\prime},\ldots,\allowbreak \sigma_{m}^{\prime}\)中。于是\(\sigma_{k}^{\prime}(s)=s\)对\(k>1\)成立，并且有\(s=e(s)=\sigma_{1}^{\prime}(s)=t^{\prime}\neq s\)。这个矛盾说明，在找到可以抵消的两个因子之前，向左移的过程不可能结束。因此\(\varepsilon_{\pi}\)与所选的分解无关。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{2}
+\item 
+若\(\alpha = \tau_1 \ldots \tau_k\)，\(\beta = \tau_{k+1} \ldots \tau_{k+l}\)，则\(\alpha\beta = \tau_1 \ldots \tau_k \tau_{k+1} \ldots \tau_{k+l}\)，因而\(\varepsilon_\alpha = (-1)^k\)，\(\varepsilon_\beta = (-1)^l\)，\(\varepsilon_{\alpha\beta} = (-1)^{k+l} = (-1)^k(-1)^l = \varepsilon_\alpha\varepsilon_\beta\)。\BookProofEnd{}
+
+\end{enumerate}
+\BookStatementStart\BookStatementLabel{book:statement:1:8:definition:unnumbered:p57}{定义}\textbf{\BookStatementHead{definition}{定义}。}置换\(\pi \in S_{n}\)在\(\varepsilon_{\pi} = 1\)时称为偶置换，在\(\varepsilon_{\pi} = -1\)时称为奇置换。
+
+由定义可知，所有对换都是奇置换，而且\(\varepsilon_{e}=1\)。
+
+\BookStatementStart\BookStatementLabel{book:statement:1:8:corollary:unnumbered:p57}{推论}\textbf{\BookStatementHead{result}{推论}。}设置换\(\pi \in S_{n}\)分解成长度分别为\(l_{1}, l_{2}, \ldots, l_{m}\)的不相交轮换的乘积。那么
+\begin{equation*}
+\varepsilon_ {\pi} = (- 1) ^ {\sum_ {k = 1} ^ {m} (l _ {k} - 1)}.
+\end{equation*}
+事实上，根据定理 \ref{book:statement:1:8:theorem:2}，
+\begin{equation*}
+\varepsilon_ {\pi} = \varepsilon_ {\pi_ {1} \dots \pi_ {m}} = \varepsilon_ {\pi_ {1}} \dots \varepsilon_ {\pi_ {m}}.
+\end{equation*}
+又有\(\varepsilon_{\pi_k} = (-1)^{l_k - 1}\)，因为\(\pi_k\)可以写成\(l_k - 1\)个对换的乘积（见定理 \ref{book:statement:1:8:theorem:1} 的\hyperref[book:statement:1:8:corollary:unnumbered:p55]{推论}的证明）。最终得到
+\begin{equation*}
+\varepsilon_ {\pi} = (- 1) ^ {l _ {1} - 1} \dots (- 1) ^ {l _ {m} - 1} = (- 1) ^ {\sum_ {k = 1} ^ {m} (l _ {k} - 1)}.\hspace{.3em}\square
+\end{equation*}
+\BookStatementStart\BookStatementLabel{book:statement:1:8:example:unnumbered:p57}{例}\textbf{\BookStatementHead{neutral}{例}。}设\(\pi=\left(\begin{array}{@{}*{10}{c@{\mkern4mu}}c@{}}1&2&3&4&5&6&7&8&9&10&11\\5&4&6&7&2&9&1&3&8&11&10\end{array}\right)\)。于是\(\pi=(1\ 5\ 2\ 4\ 7)(3\ 6\ 9\ 8)(10\ 11)\)，故\(l_{1}=5, l_{2}=4, l_{3}=2\)且\(\varepsilon_{\pi}=(-1)^{4+3+1}=1\)。
+
+把\(S_{n}\)写成并集\(S_{n}=A_{n}\cup\bar{A}_{n}\)，其中
+\begin{equation*}
+A _ {n} = \{\pi \in S _ {n} \mid \varepsilon_ {\pi} = 1 \}
+\end{equation*}
+是全体偶置换组成的集合，\(\bar{A}_{n} = S_{n} \setminus A_{n}\)是全体奇置换组成的集合。设\(n\geqslant2\)。\footnote{译者注。式 \eqref{book:equation:1:8:11:1} 需要这个条件。当\(n=1\)时，只有一个偶置换，而且没有对换。} 任取一个对换\(\tau = (ij)\)。在\(S_{n}\)上，按\(L_{\tau}: \pi \mapsto \tau \pi\)定义的映射是双射。事实上，它是单射，因为\(\tau \alpha = \tau \beta \Longrightarrow \alpha = \beta\)，再应用第 \ref{book:section:1:5} 节定理 \ref{book:statement:1:5:theorem:3} 即可。也可直接注意到\(L_{\tau}^{2}\)是恒等映射，所以\(L_{\tau}^{-1} = L_{\tau}\)。为直观起见，把\(L_{\tau}\)写成一个置换，其\CJKglue
+\OriginalAnchor{058}%
+次数为 \(N = n!\)，作用在集合\(S_{n} = \{\pi_{1} = e, \pi_{2}, \pi_{3}, \ldots, \pi_{N}\}\)上
+\begin{equation}\label{book:equation:1:8:10:1}
+L _ {\tau} = \left( \begin{array}{c c c c c} \pi_ {1} & \pi_ {2} & \pi_ {3} & \dots & \pi_ {N} \\ \tau \pi_ {1} & \tau \pi_ {2} & \tau \pi_ {3} & \dots & \tau \pi_ {N} \end{array} \right).
+\end{equation}
+同样，
+\begin{equation*}\label{book:equation:1:8:10-prime:1}
+R _ {\tau} = \left( \begin{array}{c c c c c} \pi_ {1} & \pi_ {2} & \pi_ {3} & \dots & \pi_ {N} \\ \pi_ {1} \tau & \pi_ {2} \tau & \pi_ {3} \tau & \dots & \pi_ {N} \tau \end{array} \right).\tag{\ensuremath{10^{\prime}}}
+\end{equation*}
+也是\(S_{n}\)上的置换。后面还会用到映射 \eqref{book:equation:1:8:10:1} 和\eqref{book:equation:1:8:10-prime:1}，而且是在更一般的情形中。眼下只须注意，\(\varepsilon_{\tau\pi} = \varepsilon_{\tau}\varepsilon_{\pi} = -\varepsilon_{\pi}\)，因此
+\begin{equation*}
+L _ {\tau} (A _ {n}) = \bar {A} _ {n}, \quad L _ {\tau} (\bar {A} _ {n}) = A _ {n}.
+\end{equation*}
+可见\(S_{n}\)中的偶置换与奇置换一样多，所以
+\begin{equation}\label{book:equation:1:8:11:1}
+| A _ {n} | = \frac {1}{2} | S _ {n} | = \frac {n !}{2}.
+\end{equation}
+\setcounter{subsection}{3}
+\subsection[\BookHeading{\(S_{n}\) 在函数上的作用}{Sₙ 在函数上的作用}]{\(S_{n}\) 在函数上的作用}
+\label{book:subsection:1:8:4}
+也可以数出置换\(\sigma \in S_{n}\)的\(\sigma\)-\Term{逆序}{inversion}有多少个，以此定义置换的符号（见本节习题 \ref{book:statement:1:8:exercise:5}）。这里先给出定理 \ref{book:statement:1:8:theorem:2} 的另一种证明，它基于\Term{反对称函数}{skew-symmetric function}的概念。这个概念本身很重要，后面也会用到。
+
+\BookStatementStart\BookStatementLabel{book:statement:1:8:definition:unnumbered:p58}{定义}\textbf{\BookStatementHead{definition}{定义}。}设\(\pi \in S_{n}\)，\(f\) 是任意 \(n\) 元函数。定义
+\begin{equation}\label{book:equation:1:8:12:1}
+(\pi\circ f)(x_1,\dots,x_n)=f(x_{\pi(1)},\dots,x_{\pi(n)}).
+\end{equation}
+称函数\(g = \pi \circ f\)是\(\pi\)作用于 \(f\) 得到的。
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:1:8:lemma:1}\textbf{\BookStatementHead{result}{引理 \BookStatementValue}。}设\(\alpha, \beta\)是\(S_{n}\)中的任意两个置换。那么
+\begin{equation*}
+(\alpha \beta) \circ f = \alpha \circ (\beta \circ f).
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}根据定义式 \eqref{book:equation:1:8:12:1}，
+\begin{equation*}
+(\alpha \circ (\beta \circ f)) (x _ {1}, \dots , x _ {n}) = (\beta \circ f) (x _ {\alpha 1}, \dots , x _ {\alpha n}),
+\end{equation*}
+令\(y_{k}=x_{\alpha k}\)，并注意到\(y_{\beta i}=x_{\alpha(\beta i)}\)，便有
+\begin{equation*}
+\begin{aligned}
+(\alpha\circ(\beta\circ f))(x_1,\ldots,x_n)
+  &= (\beta\circ f)(y_1,\ldots,y_n)\\
+  &= f(y_{\beta 1},\ldots,y_{\beta n})
+   = f(x_{\alpha(\beta 1)},\ldots,x_{\alpha(\beta n)})\\
+  &= f(x_{(\alpha\beta)1},\ldots,x_{(\alpha\beta)n})\\
+  &= ((\alpha\beta)\circ f)(x_1,\ldots,x_n).\hspace{.3em}\square
+\end{aligned}
+\end{equation*}
+\BookStatementStart\BookStatementLabel{book:statement:1:8:definition:unnumbered:p58:2}{定义}\textbf{\BookStatementHead{definition}{定义}。}设\(f\)是\(n\)元函数。若下式对任意相邻的一对位置和任意自变量取值都成立，就称它为反对称函数。
+\begin{equation*}
+f (\dots , x _ {k}, x _ {k + 1}, \dots) = - f (\dots , x _ {k + 1}, x _ {k}, \dots),
+\end{equation*}
+\OriginalParagraphAnchor{059}%
+也就是说，对调任意两个相邻的自变量，\(f\) 的值就变为原值的相反数。
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:1:8:lemma:2}\textbf{\BookStatementHead{result}{引理 \BookStatementValue}。}对调反对称函数的任意两个自变量，函数值就变为原值的相反数。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设对调的是第 \(i\) 个和第 \(j\) 个自变量，其中 \(i < j\)。对这两个自变量之间所隔的自变量个数 \(l = j-i-1\) 作归纳。当 \(l = 0\) 时，结论就是反对称函数的定义。假设引理对 \(j-i-1 < l\) 的所有情形都成立。那么
+\begin{equation*}
+\begin{aligned}
+&f(\ldots,x_i,x_{i+1},\ldots,x_{j-1},x_j,\ldots)\\
+&\quad=-f(\ldots,x_{i+1},x_i,\ldots,x_{j-1},x_j,\ldots)\\
+&\quad=\phantom{-}f(\ldots,x_{i+1},x_j,\ldots,x_{j-1},x_i,\ldots)\\
+&\quad=-f(\ldots,x_j,x_{i+1},\ldots,x_{j-1},x_i,\ldots).\hspace{.3em}\square
+\end{aligned}
+\end{equation*}
+还要确认反对称函数可以不恒等于零。下面是最简单的例子。
+
+\BookStatementStart\BookStatementLabel{book:statement:1:8:example:unnumbered:p59}{例}\textbf{\BookStatementHead{neutral}{例}。}设
+\begin{equation*}
+\Delta_ {n} = \Delta_ {n} (x _ {1}, x _ {2}, \dots , x _ {n}) = \prod_ {1 \leqslant j <   i \leqslant n} (x _ {i} - x _ {j}).
+\end{equation*}
+记号\(\prod\)用于记乘积，如同\(\sum\)用于记和一样。选定任意两个相邻的自变量\(x_{k}, x_{k+1}\)，可写出
+\begin{equation*}
+\Delta_ {n} = (x _ {k + 1} - x _ {k}) [ (x _ {k + 1} - x _ {k - 1}) \dots (x _ {k + 1} - x _ {1}) (x _ {k} - x _ {k - 1}) \dots (x _ {k} - x _ {1}) ] \cdot A \cdot B,
+\end{equation*}
+其中
+\begin{equation*}
+A = \prod_ {1 \leqslant j <   i <   k} (x _ {i} - x _ {j}),
+\end{equation*}
+\begin{equation*}
+B = \prod_ {s = k + 2} ^ {n} [ (x _ {s} - x _ {s - 1}) \dots (x _ {s} - x _ {k + 1}) (x _ {s} - x _ {k}) \dots (x _ {s} - x _ {1}) ].
+\end{equation*}
+对调\(x_{k}\)和\(x_{k+1}\)时，下列因子
+\begin{equation*}
+[ (x _ {k + 1} - x _ {k - 1}) \dots (x _ {k + 1} - x _ {1}) \cdot (x _ {k} - x _ {k - 1}) \dots (x _ {k} - x _ {1}) ],
+\end{equation*}
+以及 \(A\) 和 \(B\) 显然都不变，而
+\begin{equation*}
+(x _ {k} - x _ {k + 1}) = - (x _ {k + 1} - x _ {k}).
+\end{equation*}
+这说明
+\begin{equation*}
+\Delta_ {n} (\dots , x _ {k}, x _ {k + 1}, \dots) = - \Delta_ {n} (\dots , x _ {k + 1}, x _ {k}, \dots), \quad 1 \leqslant k \leqslant n - 1.
+\end{equation*}
+由引理 \ref{book:statement:1:8:lemma:2} 还有
+\begin{equation*}
+\Delta_ {n} (\dots , x _ {i}, \dots , x _ {j}, \dots) = - \Delta_ {n} (\dots , x _ {j}, \dots , x _ {i}, \dots).
+\end{equation*}
+此外，\(\Delta_{n}(x_{1},\ldots,\allowbreak x_{n})\neq0\)在\(x_{1},\ldots,\allowbreak x_{n}\)两两不同时成立。
+
+\OriginalParagraphAnchor{060}%
+\textbf{定理 \ref{book:statement:1:8:theorem:2} 的第二种证明。}任取一个反对称函数 \(f\)，它有 \(n\) 个自变量 \(x_{1},\ldots,\allowbreak x_{n}\)。由引理 \ref{book:statement:1:8:lemma:1}，\(\pi=\tau_{1}\tau_{2}\ldots\tau_{k}\) 在 \(f\) 上的作用，就是依次施加对换 \(\tau_{k},\tau_{k-1},\ldots,\allowbreak \tau_{1}\)，也就是 \(k\) 次将 \(f\) 乘以 \(-1\)。
+\begin{equation*}
+\pi \circ f = \left(\tau_ {1} \dots \tau_ {k - 1}\right) \circ \left(\tau_ {k} \circ f\right) = - \left(\tau_ {1} \dots \tau_ {k - 1}\right) \circ f = \dots = (- 1) ^ {k} f = \varepsilon_ {\pi} f.
+\end{equation*}
+这个等式的左端只取决于 \(\pi\)，与分解方式无关。因此，等式 \eqref{book:equation:1:8:7:1} 给出的映射 \(\varepsilon: \pi \mapsto \varepsilon_{\pi}\) 只取决于置换 \(\pi\)。这里须选取一个不恒为零的函数 \(f\)，以便区分原函数和它的相反数。例如，可以选用刚讨论过的函数 \(f = \Delta_{n}\)。
+
+对这样的函数 \(f\)，按引理 \ref{book:statement:1:8:lemma:1} 计算置换 \(\alpha\beta\) 的作用，可得
+\begin{equation*}
+\begin{array}{c} \varepsilon_ {\alpha \beta} f = (\alpha \beta) \circ f = \alpha \circ (\beta \circ f) = \alpha \circ (\varepsilon_ {\beta} f) = \varepsilon_ {\beta} (\alpha \circ f) = \\ = \varepsilon_ {\beta} (\varepsilon_ {\alpha} f) = (\varepsilon_ {\beta} \varepsilon_ {\alpha}) f, \end{array}
+\end{equation*}
+于是得到关系式 \eqref{book:equation:1:8:8:1}。\BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:1:8:remark:unnumbered:p60}{注}\textbf{\BookStatementHead{neutral}{注}。}后面还会多次用到 \(S_{n}\) 在函数上的作用。 \mbox{[IA III]} 将介绍这一作用的一般形式。到目前为止，我们已能把“在 \(f(x_{1},\ldots,\allowbreak x_{n})\) 中交换 \(x_{i}\) 与 \(x_{j}\)”简写为 \(\tau \circ f\)，其中 \(\tau = (ij)\) 是对换。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:1:8:exercise:1}数学分析中会证明斯特林公式（James Stirling）
+\begin{equation*}
+n! \sim \sqrt {2 \pi n} n ^ {n} e ^ {- n},
+\end{equation*}
+\BookExerciseContinue{}其中 \(e = 2.718281\ldots\) 是自然对数的底，\(\pi = 3.141592\ldots\)。这里的符号 \(\sim\) 表示，比值 \(\sqrt{2\pi n} n^n e^{-n}/n!\) 在 \(n \to \infty\) 时趋于 1。
+
+\BookExerciseContinue{}利用带余项的斯特林公式给出的下界，验证 \(100! > 9.33\times10^{157}\)。\(S_{100}\) 中有多少个长度为 100 的轮换？\footnote{\label{trnote:stirling-remainder}译者注。斯特林公式首项在 \(n=100\) 时约为 \(9.32485\times10^{157}\)。罗宾斯的余项估计给出更紧的下界，将首项乘以 \(\exp(1/1201)\) 即得约 \(9.332615\times10^{157}\)。参见 H. Robbins，\textquotedblleft{}A Remark on Stirling\textquoteright{}s Formula\textquotedblright{}，\emph{American Mathematical Monthly} 62（1955），第 26–29 页。}
+
+\BookExerciseStart{2}{}{book:statement:1:8:exercise:2}求置换 (4) 及下列置换的阶。
+\begin{equation*}
+\pi = \left( \begin{array}{c c c c c c c c} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ 3 & 6 & 8 & 2 & 1 & 4 & 5 & 7 \end{array} \right).
+\end{equation*}
+\BookExerciseStart{3}{}{book:statement:1:8:exercise:3}设置换 \(\pi\) 具有 \eqref{book:equation:1:8:3:1} 的形式，由 \(m\) 个互不相交的轮换组成。它固定的符号数（点数）为
+\begin{equation*}
+m ^ {\prime} = n - \sum_ {k = 1} ^ {m} l _ {k}
+\end{equation*}
+\BookExerciseContinue{}数 \(d(\pi) = n - (m + m')\) 称为置换 \(\pi\) 的减量。验证 \(\varepsilon_{\pi} = (-1)^{d(\pi)}\)。
+
+\BookExerciseStart{4}{}{book:statement:1:8:exercise:4}\OriginalAnchor{061}求下列置换的符号。
+\begin{equation*}
+\pi = \left( \begin{array}{c c c c c c} 1 & 2 & 3 & \dots & n - 1 & n \\ n & n - 1 & n - 2 & \dots & 2 & 1 \end{array} \right).
+\end{equation*}
+\BookExerciseStart{5}{}{book:statement:1:8:exercise:5}设 \(\Omega = \{1, 2, \ldots, n\}\)，\(\Omega \times \Omega\) 为它的笛卡尔平方。有序对 \((i, j) \in \Omega \times \Omega\) 称为关于置换 \(\sigma \in S_n\) 的逆序，简称 \(\sigma\)-逆序，条件是 \(i < j\) 而 \(\sigma(i) > \sigma(j)\)。令
+\begin{equation*}
+\operatorname{sgn} \sigma = \prod_ {1 \leqslant i <   j \leqslant n} \frac {\sigma (j) - \sigma (i)}{j - i}.
+\end{equation*}
+\BookExerciseContinue{}\((\sigma(j)-\sigma(i))/(j-i)\) 是非零有理数，当且仅当 \((i,j)\) 是 \(\sigma\)-逆序时才为负。又因为 \(\sigma:\Omega\to\Omega\) 是双射，所以 \(\operatorname{sgn}\sigma=(-1)^{k}\)，其中 \(k\) 是 \(\sigma\)-逆序的总数。若 \(\tau=(ij)\) 为一个对换，则 \(\operatorname{sgn}\tau=-1\)。不难看出
+\begin{equation*}
+\begin{array}{c} (\sigma (j) \sigma (i)) \sigma = \\ = \left( \begin{array}{c c c c c} \dots & \sigma (j) & \dots & \sigma (i) & \dots \\ \dots & \sigma (i) & \dots & \sigma (j) & \dots \end{array} \right) \left( \begin{array}{c c c c c} \dots & i & \dots & j & \dots \\ \dots & \sigma (i) & \dots & \sigma (j) & \dots \end{array} \right) = \\ = \left( \begin{array}{c c c c c} \dots & i & \dots & j & \dots \\ \dots & \sigma (j) & \dots & \sigma (i) & \dots \end{array} \right). \end{array}
+\end{equation*}
+\BookExerciseContinue{}因此，原先的 \(\sigma\)-逆序 \((i,j)\) 在置换 \(\tau\sigma\) 中已不再是逆序，其中 \(\tau = (\sigma(j)\sigma(i))\) 是一个对换。
+
+\BookExerciseContinue{}证明存在 \(k\) 个对换 \(\tau_{1},\ldots,\allowbreak \tau_{k}\)，使得
+\begin{equation*}
+\tau_ {k} \tau_ {k - 1} \dots \tau_ {1} \sigma = e
+\end{equation*}
+\BookExerciseContinue{}为恒等置换。于是 \(\sigma = \tau_{1} \ldots \tau_{k-1} \tau_{k}\)，并且 \(\operatorname{sgn} \sigma = (-1)^{k} = \varepsilon_{\sigma}\)。这里的两个记号表示同一个置换不变量。\(\operatorname{sgn}\) 源于拉丁语 signum，意为“符号”。我们由此又得到一种便于确定置换符号的方法。例如，置换 (4) 的逆序共有五个，即 (1, 5)、(2, 5)、(3, 5)、(4, 5)、(6, 7)，所以 \(\operatorname{sgn} \pi = -1\)。实际计算时，在置换 \(\pi\) 的第二行，数出有多少个数 \(j\) 大于 \(i\) 却排在 \(i\) 前面。最后把 \(i = 1, 2, \ldots, n - 1\) 时得到的计数相加。
+
+\setcounter{section}{8}
+\section[\BookHeading{整数算术}{整数算术}]{整数算术}
+\BookSectionLabel{book:section:1:9}
+本节简要介绍整数整除性的一些基本性质，供后文随时引用。第 \ref{book:chapter:5} 章会补充相关结果，并把整除理论推广到更一般的代数系统。
+
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:1:9:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}算术基本定理}{算术基本定理}}
+\textbf{\thesubsection\quad \hyperref[book:statement:1:9:theorem:unnumbered]{算术基本定理}}\quad 整数 \(s\) 称为整数 \(n\) 的因子，也称约数，如果 \(n = st\) 对某个 \(t \in \mathbb{Z}\) 成立。此时 \(n\) 称为 \(s\) 的倍数。\(n\) 能被 \(s\) 整除记作 \(s\mid n\)，不能被整除则记作 \(s\nmid n\)。整除是 \(\mathbb{Z}\) 上的传递关系。进一步说，若\CJKecglue
+\OriginalAnchor{062}%
+\(m|n\) 且 \(n|m\)，则 \(n = \pm m\)，称整数 \(n\) 和 \(m\) 相伴。若整数 \(p\) 满足 \(|p|>1\)，且只有 \(\pm p\) 和 \(\pm 1\) 这几个平凡因子，就称它为素数。通常只取 \(>1\) 的正素数。
+
+素数的基本作用由下列定理揭示。
+
+\BookStatementStart\BookStatementLabel{book:statement:1:9:theorem:unnumbered}{定理}\textbf{\BookStatementHead{result}{定理}（算术基本定理）。}任一正整数，只要 \(n \neq 1\)，都能写成素数的乘积 \(n = p_{1}p_{2} \ldots p_{s}\)。除因子的排列顺序外，这样的分解是唯一的。
+
+将相同的素因子合并，并更换记号，便得到
+\begin{equation*}
+n = p _ {1} ^ {\varepsilon_ {1}} p _ {2} ^ {\varepsilon_ {2}} \dots p _ {k} ^ {\varepsilon_ {k}}, \quad \varepsilon_ {i} > 0, \quad 1 \leqslant i \leqslant k.
+\end{equation*}
+非零有理数 \(a = n/m \in \mathbb{Q}\) 也有类似的分解。乘积前可能带负号，指数 \(\varepsilon_{i}\) 可正可负。
+
+注意，由所有素数组成的集合
+\begin{equation*}
+P = \{2, 3, 5, 7, 11, 13, \dots \}
+\end{equation*}
+是无限集，这就是欧几里得（\BookOriginalScript{Εὐκλείδης}）的定理。事实上，若只有有限多个素数，设为 \(p_{1}, p_{2}, \ldots, p_{t}\)，则由\hyperref[book:statement:1:9:theorem:unnumbered]{算术基本定理}，数 \(c = p_{1}p_{2} \ldots p_{t} + 1\) 必能被某个 \(p_{i}\) 整除。重排素数下标后，不妨设 \(c = p_{1}c'\)。于是 \(p_{1}(c' - p_{2} \ldots p_{t}) = 1\)，这不可能，因为在 \(\mathbb{Z}\) 中，1 的因子只有 \(\pm1\)。\BookProofEnd{}
+
+我们将在第 \ref{book:chapter:5} 章证明\hyperref[book:statement:1:9:theorem:unnumbered]{算术基本定理}。乍看之下，这个结论似乎显而易见。定理说的是整数的整除性，这是乘法的性质，但证明要用到 \(\mathbb{Z}\) 上的乘法和加法。
+
+为了说明这一点，考察 \(\mathbb{N}\) 的子集
+\begin{equation*}
+S = \{4 k + 1 \mid k = 0, 1, 2, \dots \}.
+\end{equation*}
+它对乘法封闭。
+\begin{equation*}
+(4 k _ {1} + 1) (4 k _ {2} + 1) = 4 k _ {3} + 1.
+\end{equation*}
+当 \(n>1\) 时，对 \(n \in S\) 归纳，不难证明存在分解 \(n = q_1 \ldots q_t\)，其中每个 \(q_i\) 都不能分解为 \(S\) 中两个大于 1 的数的乘积。这对应于\hyperref[book:statement:1:9:theorem:unnumbered]{算术基本定理}的第一部分。我们称这样的数为拟素数，例如 5、9、13、17、21 和 49。\BookMarginHint{10}
+
+\hyperref[book:statement:1:9:theorem:unnumbered]{算术基本定理}的第二部分对 \(S\) 不成立。例如，数 \(441 \in S\) 有两种本质上不同的拟素数乘积分解，即 \(441 = 9 \cdot 49 = 21^{2}\)。
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:1:9:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}\(\mathbb{Z}\) 中的最大公约数与最小公倍数}{ℤ 中的最大公约数与最小公倍数}}
+\OriginalParagraphAnchor{063}%
+\textbf{\thesubsection\quad \(\mathbb{Z}\) 中的最大公约数与最小公倍数}\quad 任意两个非零整数 \(n\) 和 \(m\) 都可写成同一组素数的幂的乘积
+\begin{equation*}
+n = \pm p _ {1} ^ {\alpha_ {1}} p _ {2} ^ {\alpha_ {2}} \dots p _ {k} ^ {\alpha_ {k}}, \qquad m = \pm p _ {1} ^ {\beta_ {1}} p _ {2} ^ {\beta_ {2}} \dots p _ {k} ^ {\beta_ {k}},
+\end{equation*}
+这里允许指数为零，并照例规定 \(p_{i}^{0}=1\)。据此定义下面两个整数。
+\begin{equation}\label{book:equation:1:9:1:1}
+\begin{aligned}
+\gcd(n,m) &= p_1^{\gamma_1}p_2^{\gamma_2}\cdots p_k^{\gamma_k},\\
+\operatorname{lcm}(n,m) &= p_1^{\delta_1}p_2^{\delta_2}\cdots p_k^{\delta_k},
+\end{aligned}
+\end{equation}
+其中 \(\gamma_i=\min(\alpha_i,\beta_i)\)，\(\delta_i=\max(\alpha_i,\beta_i)\)，\(i=1,2,\ldots,\allowbreak k\)。
+
+因为 \(d\mid n \Longrightarrow d=\pm p_1^{\alpha'_1}\cdots p_k^{\alpha'_k}\)，其中 \(0\leqslant\alpha'_i\leqslant\alpha_i\)，所以由 \eqref{book:equation:1:9:1:1} 得出以下性质。
+
+\BookHangingLabel{0}{i)}\(\gcd(n,m)\mid n\)，\(\gcd(n,m)\mid m\)。若 \(d\mid n\) 且 \(d\mid m\)，则 \(d\mid\gcd(n,m)\)。
+\BookHangingLabel{0}{ii)}\(n\mid\operatorname{lcm}(n,m)\)，\(m\mid\operatorname{lcm}(n,m)\)。若 \(n\mid u\) 且 \(m\mid u\)，则 \(\operatorname{lcm}(n,m)\mid u\)。
+
+由性质 i) 和 ii) 可知，\(\gcd\) 和 \(\operatorname{lcm}\) 分别给出整数 \(n\)、\(m\) 的最大公约数和最小公倍数。当 \(n\)、\(m\) 都为正时，有
+\begin{equation}\label{book:equation:1:9:2:1}
+\gcd (n, m) \cdot \operatorname{lcm} (n, m) = n m.
+\end{equation}
+若 \(\gcd(n,m)=1\)，就称整数 \(n\)、\(m\) 互素。此时关系式 \eqref{book:equation:1:9:2:1} 化为 \(\operatorname{lcm}(n,m)=nm\)。
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:1:9:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}\(\mathbb{Z}\) 中的带余除法}{ℤ 中的带余除法}}
+\textbf{\thesubsection\quad \(\mathbb{Z}\) 中的带余除法}\quad 给定 \(a,b\in\mathbb{Z}\)，且 \(b>0\)，总能找到 \(q,r\in\mathbb{Z}\)，使得
+\begin{equation*}
+a = b q + r, \quad 0 \leqslant r <   b
+\end{equation*}
+若只要求 \(b \neq 0\)，则余数满足 \(0 \leqslant r < |b|\)。
+
+事实上，集合
+\begin{equation*}
+S = \{a - b s \mid s \in \mathbb {Z}, a - b s \geqslant 0 \},
+\end{equation*}
+非空，因为 \(a - b(-a^{2}) \geqslant 0\)。因此 \(S\) 有最小元，记为 \(r = a - bq\)。由定义，\(r \geqslant 0\)。若 \(r \geqslant b\)，就有 \(r - b = a - b(q + 1) \in S\)，而这个数比 \(r\) 小，矛盾。因此必有 \(r < b\)。\BookProofEnd{}
+
+这个简单的论证也给出了一个在有限步内求出商 \(q\) 和余数 \(r\) 的算法。利用 \(\mathbb{Z}\) 中的带余除法，可以换一种方式定义最大公约数，进而利用关系式 \eqref{book:equation:1:9:2:1} 定义最小公倍数。
+
+具体地说，给定不同时为零的整数 \(n\)、\(m\)，令
+\begin{equation}\label{book:equation:1:9:3:1}
+J = \{n u + m v \mid u, v \in \mathbb {Z} \}.
+\end{equation}
+\OriginalParagraphAnchor{064}%
+取 \(J\) 中最小的正整数 \(d = nu_{0} + mv_{0}\)。用带余除法写成 \(n = dq + r\)，\(0 \leqslant r < d\)。根据 \(d\) 的选取方式，再由
+\begin{equation*}
+r = n - d q = n - (n u _ {0} + m v _ {0}) q = n (1 - u _ {0} q) + m (- v _ {0} q) \in J
+\end{equation*}
+可知 \(r = 0\)，所以 \(d\) 整除 \(n\)。同理可证 \(d\) 整除 \(m\)。现在设 \(d'\) 是 \(n\) 和 \(m\) 的任一公因子，则
+\begin{equation*}
+d ^ {\prime} | n, d ^ {\prime} | m \Longrightarrow d ^ {\prime} | n u _ {0}, d ^ {\prime} | m v _ {0} \Longrightarrow d ^ {\prime} | (n u _ {0} + m v _ {0}) \Longrightarrow d ^ {\prime} | d.
+\end{equation*}
+因此，\(d\) 具有最大公约数的一切性质，故 \(d = \gcd(n, m)\)。这给出如下结论。
+
+两个不同时为零的整数 \(n\)、\(m\) 的最大公约数总可以写成
+\begin{equation}\label{book:equation:1:9:4:1}
+\gcd (n, m) = n u + m v, \quad u, v \in \mathbb {Z}.
+\end{equation}
+特别地，整数 \(n\)、\(m\) 互素，当且仅当
+\begin{equation*}\label{book:equation:1:9:4-prime:1}
+n u + m v = 1\tag{\ensuremath{4^{\prime}}}
+\end{equation*}
+对某些 \(u,v\in\mathbb{Z}\) 成立。
+
+前文已证明 \(n\)、\(m\) 互素可推出关系式 \eqref{book:equation:1:9:4-prime:1}。反过来，若 \(n\)、\(m\) 满足 \eqref{book:equation:1:9:4-prime:1}，则
+\begin{equation*}
+d | n, d | m \Longrightarrow d | n u, d | m v \Longrightarrow d | (n u + m v) \Longrightarrow d | 1 \Longrightarrow d = \pm 1.\hspace{.3em}\square
+\end{equation*}
+两式的证明也给出了求最大公约数的方法。任取集合 \(J\) 中的一个正整数，见 \eqref{book:equation:1:9:3:1}，然后用带余除法逐步减小它，直到得到 \(J\) 中最小的正整数，即最大公约数。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:1:9:exercise:1}每个奇素数都具有 \(4k + 1\) 或 \(4k-1\) 的形式。利用第 \ref{book:subsection:1:9:1} 小节中集合 \(S\) 对乘法封闭这一性质，证明形如 \(4k-1\) 的素数有无穷多个。
+
+\BookExerciseStart{2}{}{book:statement:1:9:exercise:2}借助下面这个需要另作证明的结论，证明形如 \(4k + 1\) 的素数有无穷多个。
+
+\BookExerciseContinue{}若 \(n,m\in\mathbb{Z}\)，\(\gcd(n,m)=1\)，且奇素数 \(p\) 整除 \(n^2+m^2\)，则 \(p=4k+1\)。\footnote{\label{trnote:sum-of-two-squares-odd-prime}译者注。原版第 2 题漏写了「奇」。取 \(n=m=1\)，素数 \(2\) 整除 \(n^2+m^2\)，而它除以 \(4\) 的余数为 \(2\)。}
+
+\BookExerciseStart{3}{}{book:statement:1:9:exercise:3}若自然数 \(n\) 恰有 \(r\) 个不同的素因子 \(p_{1}, \ldots, p_{r}\)，则不超过 \(n\) 且与 \(n\) 互素的正整数个数为
+\begin{equation*}
+\varphi (n) = n \left(1 - \frac {1}{p _ {1}}\right) \dots \left(1 - \frac {1}{p _ {r}}\right).
+\end{equation*}
+\BookExerciseContinue{}函数 \(\varphi:\mathbb{N}\to\mathbb{N}\) 称为欧拉函数。
+
+\BookExerciseContinue{}验证公式给出的 \(\varphi(n)\)，分别考虑 \(n \leqslant 25\) 和 \(n = p^{m}\) 的情形。\footnote{\label{trnote:totient-at-one}译者注。原版第 3 题要求计数小于 \(n\) 的正整数，在 \(n=1\) 时与乘积公式不合。这里计数不超过 \(n\) 的正整数，故 \(\varphi(1)=1\)。}
+
+\BookExerciseStart{4}{}{book:statement:1:9:exercise:4}运用二项式公式对 \(n\) 归纳，证明若 \(p\) 是素数，则 \(n^{p} - n\) 对每个 \(n \in \mathbb Z\) 都能被 \(p\) 整除。

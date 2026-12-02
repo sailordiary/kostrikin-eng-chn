@@ -1,0 +1,1612 @@
+\setcounter{chapter}{1}
+\chapter[\BookHeading{Matrices}{Matrices}]{Matrices}
+\label{book:chapter:2}
+\OriginalAnchor{065}
+The rectangular matrices introduced in § \ref{book:section:1:3} of Chapter \ref{book:chapter:1} occur so often that they eventually became the subject of a branch of mathematics in their own right, matrix theory. Its origins go back to the mid-nineteenth century. It reached maturity and acquired its elegance later, as linear algebra developed. Matrix theory remains an important tool for research, suited both to practical problems and to the abstract constructions of modern mathematics. This chapter presents its elementary results.
+
+Matrices arise naturally in the study of linear maps between vector spaces. The course in linear algebra and geometry \mbox{[IA II]} will make that assertion precise. Here we develop the notions of space, vector, linear dependence, and rank of a family of vectors from a purely algebraic point of view, to the extent needed for our immediate purposes.
+
+\setcounter{section}{0}
+\section[\BookHeading{Vector Spaces of Row and Column Vectors}{Vector Spaces of Row and Column Vectors}]{Vector Spaces of Row and Column Vectors}
+\BookSectionLabel{book:section:2:1}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:1:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Motivation}{Motivation}}
+\textbf{\thesubsection. Motivation.} In studying systems of linear equations we encountered rows of length \(n\) with different meanings. We considered the rows \((a_{i1}, a_{i2}, \ldots, a_{in})\), \(1 \leqslant i \leqslant m\), of a matrix \(A = (a_{ij})\) of size \(m \times n\) and the solutions \((x_{1}^{0}, x_{2}^{0}, \ldots, x_{n}^{0})\) of a linear system with coefficient matrix \(A\). Besides the elementary operation of type (I), the reduction to echelon form in § \ref{book:section:1:3} of Chapter \ref{book:chapter:1} used two important operations, multiplying a row by a number and adding two rows. We can perform these same operations on solutions of a homogeneous linear system. Indeed, if \((x_{1}^{\prime}, x_{2}^{\prime}, \ldots, x_{n}^{\prime})\) and \((x_{1}^{\prime\prime}, x_{2}^{\prime\prime}, \ldots, x_{n}^{\prime\prime})\) are two solutions of the system
+
+\begin{equation*}
+a _ {i 1} x _ {1} + a _ {i 2} x _ {2} + \dots + a _ {i n} x _ {n} = 0, \quad i = 1, 2, \dots , m,
+\end{equation*}
+and \(\alpha, \beta\) are any two real numbers, then the row
+
+\begin{equation*}
+(\alpha x _ {1} ^ {\prime} + \beta x _ {1} ^ {\prime \prime}, \alpha x _ {2} ^ {\prime} + \beta x _ {2} ^ {\prime \prime}, \dots , \alpha x _ {n} ^ {\prime} + \beta x _ {n} ^ {\prime \prime})
+\end{equation*}
+is also a solution, since
+
+\begin{equation*}
+\begin{array}{r l} & a _ {i 1} (\alpha x _ {1} ^ {\prime} + \beta x _ {1} ^ {\prime \prime}) + a _ {i 2} (\alpha x _ {2} ^ {\prime} + \beta x _ {2} ^ {\prime \prime}) + \ldots + a _ {i n} (\alpha x _ {n} ^ {\prime} + \beta x _ {n} ^ {\prime \prime}) = \\ & \quad = \alpha (a _ {i 1} x _ {1} ^ {\prime} + a _ {i 2} x _ {2} ^ {\prime} + \ldots + a _ {i n} x _ {n} ^ {\prime}) + \beta (a _ {i 1} x _ {1} ^ {\prime \prime} + a _ {i 2} x _ {2} ^ {\prime \prime} + \ldots + a _ {i n} x _ {n} ^ {\prime \prime}) = 0. \end{array}
+\end{equation*}
+\OriginalParagraphAnchor{066}%
+On the other hand, a row of any of these kinds is an element of the common set \(\mathbb{R}^{n}\), the \(n\)th Cartesian power of the set \(\mathbb{R}\) of real numbers. It is therefore useful to study this general object, whose properties will then apply to the rows of a matrix and to solutions of homogeneous systems.
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:1:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Basic Definitions}{Basic Definitions}}
+\textbf{\thesubsection. Basic Definitions.} Fix a natural number \(n\). The vector space of rows of length \(n\) over \(\mathbb{R}\) is the set \(\mathbb{R}^{n}\), whose elements are called \emph{row vectors}, or simply \emph{vectors}, together with addition of vectors and multiplication by real numbers, called scalars. We denote scalars by lowercase Latin or Greek letters and vectors by uppercase Latin letters, as we do matrices. We can regard the vector \(X = (x_{1}, x_{2}, \ldots, x_{n})\) as a matrix of size \(1 \times n\). Let \(Y = (y_{1}, y_{2}, \ldots, y_{n})\) be another vector and \(\lambda\) a scalar. By definition,
+
+\begin{equation*}
+\begin{array}{c} {X + Y = (x _ {1} + y _ {1}, x _ {2} + y _ {2}, \dots , x _ {n} + y _ {n}),} \\ {\lambda X = (\lambda x _ {1}, \lambda x _ {2}, \dots , \lambda x _ {n}).} \end{array}
+\end{equation*}
+We will use the ordinary symbol 0 for the zero vector \((0,0,\ldots,\allowbreak 0)\). We also identify \(\mathbb{R}^{1}\) with \(\mathbb{R}\).
+
+The familiar rules of arithmetic for real numbers extend to \(\mathbb{R}^{n}\). Listing them gives a precise idea of what is meant by an \emph{abstract vector space}, a topic in the subsequent course in linear algebra and geometry.
+
+\BookHangingLabel{1}{VS\textsubscript{1}:}\(X + Y = Y + X\) for all vectors \(X, Y \in \mathbb{R}^{n}\) (commutativity).
+
+\BookHangingLabel{1}{VS\textsubscript{2}:}\((X+Y)+Z=X+(Y+Z)\) for all vectors \(X,Y,Z\in\mathbb{R}^{n}\) (associativity).
+
+\BookHangingLabel{1}{VS\textsubscript{3}:}There is a distinguished vector \(0\), called the zero vector, such that \(X + 0 = X\) for all \(X \in \mathbb{R}^{n}\).
+
+\BookHangingLabel{1}{VS\textsubscript{4}:}For each \(X \in \mathbb{R}^{n}\) there is an opposite vector \(-X\), its additive inverse, such that \(X + (-X) = 0\).
+
+\BookHangingLabel{1}{VS\textsubscript{5}:}\(1X = X\) for all \(X \in \mathbb{R}^{n}\).
+
+\BookHangingLabel{1}{VS\textsubscript{6}:}\((\alpha\beta)X = \alpha(\beta X)\) for all \(\alpha, \beta \in \mathbb{R}, X \in \mathbb{R}^{n}\).
+
+\BookHangingLabel{1}{VS\textsubscript{7}:}\((\alpha +\beta)X = \alpha X + \beta X\).
+
+\BookHangingLabel{1}{VS\textsubscript{8}:}\(\alpha (X + Y) = \alpha X + \alpha Y\).
+
+We take the uniqueness of the vectors \(0\) and \(-X\) in VS\textsubscript{3} and VS\textsubscript{4} as straightforward. The same applies to other immediate consequences of these rules, which serve as axioms for an abstract vector space.
+
+The term “vector space,” also called “linear space,” comes from analytic geometry, a course likewise taught in the first semester. In that course one establishes a one-to-one
+\OriginalAnchor{067}
+correspondence between points or vectors in the Cartesian plane and their coordinates \((x, y)\). Geometric addition by the parallelogram rule and multiplication by a number then correspond to the operations on row vectors in \(\mathbb{R}^{2}\).
+
+Alongside the vector space of rows of length \(n\), we consider the vector space of columns of height \(n\). We write its vectors as
+
+\begin{equation*}
+\begin{pmatrix} x _ {1} \\ x _ {2} \\ \vdots \\ x _ {n} \end{pmatrix} = [ x _ {1}, x _ {2}, \dots , x _ {n} ],
+\end{equation*}
+following the convention of § \ref{book:section:1:3} of Chapter \ref{book:chapter:1}. The distinction between row and column spaces is a matter of convention, but we will soon see the advantage of having both. Context usually makes it clear whether we are working with rows or columns, so there is no need for separate notation for the two spaces.
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:1:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Linear Combinations and Linear Span}{Linear Combinations and Linear Span}}
+\textbf{\thesubsection. Linear Combinations and Linear Span.} Let \(X_{1}\), \(X_{2}, \ldots, X_{k}\) be vectors in \(\mathbb{R}^{n}\) and let \(\alpha_{1}, \alpha_{2}, \ldots, \alpha_{k}\) be scalars. The vector \(X = \alpha_{1}X_{1} + \alpha_{2}X_{2} + \ldots + \alpha_{k}X_{k}\) is called a linear combination of the vectors \(X_{i}\) with coefficients \(\alpha_{i}\). For example,
+
+\begin{equation*}
+(2, 3, 5, 5) - 3 (1, 1, 1, 1) + 2 (1, 0, - 1, - 1) = (1, 0, 0, 0).
+\end{equation*}
+Let \(Y = \beta_{1}X_{1} + \beta_{2}X_{2} + \ldots + \beta_{k}X_{k}\) be a linear combination of the same vectors \(X_{i}\) with coefficients \(\beta_{i}\), and suppose \(\alpha, \beta \in \mathbb{R}\). Then
+
+\begin{equation*}
+\begin{array}{r l} \alpha X + \beta Y = & \\ = \alpha (\alpha_ {1} X _ {1} + \alpha_ {2} X _ {2} + \dots + \alpha_ {k} X _ {k}) + \beta (\beta_ {1} X _ {1} + \beta_ {2} X _ {2} + \dots + \beta_ {k} X _ {k}) = & \\ = (\alpha \alpha_ {1} + \beta \beta_ {1}) X _ {1} + (\alpha \alpha_ {2} + \beta \beta_ {2}) X _ {2} + \dots + (\alpha \alpha_ {k} + \beta \beta_ {k}) X _ {k} \end{array}
+\end{equation*}
+is again a linear combination of the vectors \(X_{i}\), with coefficients \(\alpha\alpha_{i}+\beta\beta_{i}\). Thus the set \(V\) of all linear combinations of a given family of vectors \(X_{1}, X_{2}, \ldots, X_{k}\) has the property
+
+\begin{equation}\label{book:equation:2:1:1:1}
+X, Y \in V \Longrightarrow \alpha X + \beta Y \in V
+\end{equation}
+for all \(\alpha, \beta \in \mathbb{R}\). In particular, \(V\) always contains the zero vector.
+
+We usually write \(V\) as \(\langle X_1, X_2, \ldots, X_k \rangle\) and call it the linear span, or simply the span, of the vectors \(X_1\), \(X_2, \ldots, X_k\). We also say that the span \(\langle X_1, X_2, \ldots, X_k \rangle\) is spanned by \(X_1, X_2, \ldots, X_k\), or generated by the vectors \(X_1, X_2, \ldots, X_k\).
+
+We can define the linear span of any subset \(S \subset \mathbb{R}^{n}\) by taking \(\langle S \rangle\) to be the set of all linear combinations of finite families of vectors from \(S\). Clearly, if \(V\) is a span in \(\mathbb{R}^{n}\), then \(\langle V \rangle = V\), since every linear combination of vectors
+\OriginalAnchor{068}
+in \(V\) belongs to \(V\). In particular, \(S \subset V \Longrightarrow \langle S \rangle \subset V\). Thus the linear span \(\langle S \rangle\) is the intersection of all spans containing the given set \(S\) of vectors in \(\mathbb{R}^{n}\):
+
+\begin{equation}\label{book:equation:2:1:2:1}
+\langle S \rangle = \bigcap_ {S \subset V} V.
+\end{equation}
+It may be unclear at first why the intersection \(\bigcap V\) of a family of spans, as on the right-hand side of \eqref{book:equation:2:1:2:1}, should be a span. If \(X, Y \in \bigcap V\), then \(X, Y \in V\) for every span \(V\) in the family. Hence \(\alpha X + \beta Y \in V\) for all \(\alpha, \beta \in \mathbb{R}\), giving the required inclusion \(\alpha X + \beta Y \in \bigcap V\). The union \(U \cup V\) of two spans \(U\) and \(V\) need not be a span, as the example \(U = \{(\lambda, 0) \mid \lambda \in \mathbb{R}\}\), \(V = \{(0, \lambda) \mid \lambda \in \mathbb{R}\}\) in \(\mathbb{R}^2\) shows.
+
+Consider two general examples.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:1:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let
+
+\begin{equation*}
+\begin{array}{c} U _ {m} = \{(\lambda_ {1}, \dots , \lambda_ {m}, 0, \dots , 0) | \lambda_ {i} \in \mathbb {R} \} \subset \mathbb {R} ^ {n}, \\ V _ {m} = \{(0, \dots , 0, \lambda_ {m + 1}, \dots , \lambda_ {n}) | \lambda_ {i} \in \mathbb {R} \} \subset \mathbb {R} ^ {n}, \end{array}
+\end{equation*}
+where \(0 < m < n\). One readily checks that \(U_m, V_m\) are spans, that \(\langle U_m, V_m \rangle = \mathbb{R}^n\), and that \(U_m \cap V_m = \{0\}\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:1:example:2}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} In \(\mathbb{R}^{n}\), consider the \emph{unit row vectors}
+
+\begin{equation}\label{book:equation:2:1:3:1}
+E _ {(1)} = (1, 0, \dots , 0), \quad E _ {(2)} = (0, 1, \dots , 0), \quad \dots , \quad E _ {(n)} = (0, 0, \dots , 1).
+\end{equation}
+Every vector \(X = (x_{1}, x_{2}, \ldots, x_{n})\) can be written uniquely as \(X = x_{1}E_{(1)} + x_{2}E_{(2)} + \ldots + x_{n}E_{(n)}\). It follows that
+
+\begin{equation*}
+\mathbb {R} ^ {n} = \langle E _ {(1)}, E _ {(2)}, \dots , E _ {(n)} \rangle .
+\end{equation*}
+We denote the \emph{unit column vectors} by
+
+\begin{equation*}\label{book:equation:2:1:3-prime:1}
+E ^ {(1)} = [ 1, 0, \dots , 0 ], \quad E ^ {(2)} = [ 0, 1, \dots , 0 ], \quad \dots , \quad E ^ {(n)} = [ 0, 0, \dots , 1 ].\tag{\ensuremath{3^{\prime}}}
+\end{equation*}
+\setcounter{subsection}{3}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:1:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Linear Dependence}{Linear Dependence}}
+\textbf{\thesubsection. Linear Dependence.} A family of vectors \(X_{1}, \ldots, X_{k}\) in \(\mathbb{R}^{n}\) is called linearly dependent if there are \(k\) numbers \(\alpha_{1}, \ldots, \alpha_{k}\), not all zero, such that
+
+\begin{equation}\label{book:equation:2:1:4:1}
+\alpha_ {1} X _ {1} + \alpha_ {2} X _ {2} + \ldots + \alpha_ {k} X _ {k} = 0
+\end{equation}
+with the zero vector on the right. We then say that \eqref{book:equation:2:1:4:1} is a nontrivial linear dependence. If instead \(\alpha_{1}X_{1} + \alpha_{2}X_{2} + \ldots + \alpha_{k}X_{k} = 0 \Longrightarrow \alpha_{1} = \alpha_{2} = \ldots = \alpha_{k} = 0\), the vectors \(X_{1}, X_{2}, \ldots, X_{k}\) are called linearly independent.
+
+Example \ref{book:statement:2:1:example:2} in subsection \ref{book:subsection:2:1:3} shows that the unit vectors \(E_{(1)}, E_{(2)}, \ldots, E_{(n)}\) are linearly independent. A single nonzero vector \(X \neq 0\) forms a linearly independent family, since \((\lambda X = 0, X \neq 0) \Longrightarrow \lambda = 0\). Moreover, linear independence of the family \(X_1, \ldots, X_k\) does not
+\OriginalAnchor{069}
+depend on the order of the vectors, since the terms \(\alpha_{i}X_{i}\) in \eqref{book:equation:2:1:4:1} can be rearranged arbitrarily.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:1:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} The following statements hold.
+
+\BookHangingLabel{0}{i)}If the family \(\{X_{1},\ldots,\allowbreak X_{k}\}\) contains a linearly dependent subfamily, then the family itself is linearly dependent.
+
+\BookHangingLabel{0}{ii)}Every subfamily of a linearly independent family \(\{X_{1},\ldots,\allowbreak X_{k}\}\) is linearly independent.
+
+\BookHangingLabel{0}{iii)}If the vectors \(X_{1}, \ldots, X_{k}\) are linearly dependent, then at least one of them is a linear combination of the others.
+
+\BookHangingLabel{0}{iv)}If one of the vectors \(X_{1}, \ldots, X_{k}\) is a linear combination of the others, then the vectors \(X_{1}, \ldots, X_{k}\) are linearly dependent.
+
+\BookHangingLabel{0}{v)}If the vectors \(X_{1},\ldots,\allowbreak X_{k}\) are linearly independent and \(X_{1},\ldots,\allowbreak X_{k},X\) are linearly dependent, then \(X\) is a linear combination of \(X_{1},\ldots,\allowbreak X_{k}\).
+
+\BookHangingLabel{0}{vi)}If the vectors \(X_{1},\ldots,\allowbreak X_{k}\) are linearly independent and the vector \(X_{k+1}\) cannot be expressed as a linear combination of them, then the family \(X_{1},\ldots,\allowbreak X_{k},X_{k+1}\) is linearly independent.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} i) Suppose, for instance, that the first \(s\) vectors \(X_{1}, \ldots, X_{s}, s < k\) are linearly dependent, so that
+
+\begin{equation*}
+\alpha_ {1} X _ {1} + \dots + \alpha_ {s} X _ {s} = 0,
+\end{equation*}
+where at least one \(\alpha_{i}\) is nonzero. Setting \(\alpha_{s+1} = \ldots = \alpha_{k} = 0\) gives the nontrivial linear dependence
+
+\begin{equation*}
+\alpha_ {1} X _ {1} + \dots + \alpha_ {s} X _ {s} + \alpha_ {s + 1} X _ {s + 1} + \dots + \alpha_ {k} X _ {k} = 0.
+\end{equation*}
+Statement ii) is the contrapositive of i).
+
+\BookHangingLabel{0}{iii)}Suppose, for instance, that \(\alpha_{k} \neq 0\) in \eqref{book:equation:2:1:4:1}. Then\footnote{Translator’s note. The printed text has \(X_k\) in the last summand. Moving every term except \(\alpha_k X_k\) to the right-hand side shows that the last summand must contain \(X_{k-1}\).}
+\begin{equation*}
+X _ {k} = - \frac {\alpha_ {1}}{\alpha_ {k}} X _ {1} - \ldots - \frac {\alpha_ {k - 1}}{\alpha_ {k}} X _ {k - 1}.
+\end{equation*}
+\BookHangingLabel{0}{iv)}Suppose, for instance, that \(X_{k} = \beta_{1}X_{1} + \ldots + \beta_{k-1}X_{k-1}\). Taking \(\alpha_{1} = \beta_{1}, \ldots, \alpha_{k-1} = \beta_{k-1}\) and \(\alpha_{k} = -1\) gives \eqref{book:equation:2:1:4:1} with a nonzero coefficient \(\alpha_{k} \neq 0\).
+
+\BookHangingLabel{0}{v)}A nontrivial relation
+\begin{equation*}
+\beta_ {1} X _ {1} + \ldots + \beta_ {k} X _ {k} + \beta X = 0
+\end{equation*}
+with \(\beta \neq 0\) gives the desired conclusion by the argument in iii). If \(\beta = 0\), then \(\beta_{1} = \ldots = \beta_{k} = 0\), since \(X_{1}, \ldots, X_{k}\) are linearly independent by hypothesis.
+
+Statement vi) is the contrapositive of v). \BookProofEnd{}
+
+\setcounter{subsection}{4}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:1:5}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Basis and Dimension}{Basis and Dimension}}
+\textbf{\thesubsection. Basis and Dimension.} We now make an important definition.
+
+\BookStatementStart\BookStatementLabel{book:statement:2:1:definition:unnumbered}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} Let \(V\) be a nonzero span in \(\mathbb{R}^{n}\). A family of vectors \(X_{1},\ldots,\allowbreak X_{r}\in V\) is called a basis for \(V\) (or a basis
+\OriginalAnchor{070}
+in \(V\)) if it is linearly independent and its span is \(V\):
+
+\begin{equation*}
+\langle X _ {1}, \dots , X _ {r} \rangle = V.
+\end{equation*}
+By the definitions of a basis and the span of a family of vectors, every vector \(X \in V\) can be written uniquely as \(X = \alpha_{1}X_{1} + \ldots + \alpha_{r}X_{r}\). The coefficients \(\alpha_{1}, \ldots, \alpha_{r} \in \mathbb{R}\) are called the coordinates of \(X\) with respect to the basis \(X_{1}, \ldots, X_{r}\).
+
+As we saw above, the linearly independent unit vectors (3) span \(\mathbb{R}^{n}\). Hence \(\{E_{(1)}, E_{(2)}, \ldots, E_{(n)}\}\) is a basis of \(\mathbb{R}^{n}\). This \emph{standard basis} is one of many bases of \(\mathbb{R}^{n}\). For instance, the vectors
+
+\begin{equation*}
+\begin{array}{r} E _ {(1)} ^ {\prime} = E _ {(1)}, \quad E _ {(2)} ^ {\prime} = E _ {(1)} + E _ {(2)}, \quad E _ {(3)} ^ {\prime} = E _ {(1)} + E _ {(2)} + E _ {(3)}, \\ \ldots , \quad E _ {(n)} ^ {\prime} = E _ {(1)} + E _ {(2)} + \ldots + E _ {(n)} \end{array}
+\end{equation*}
+also form a basis of \(\mathbb{R}^{n}\) (check this carefully). It remains to see whether every span in \(\mathbb{R}^{n}\) has a basis and whether the number of basis vectors is the same for all bases of a given span. The answer to both questions is yes. Our proof uses the following lemma.
+
+\BookStatementStart\BookStatementLabel{book:statement:2:1:lemma:unnumbered}{Lemma}\textbf{\BookStatementHead{result}{Lemma.}} Let \(V\) be a linear span in \(\mathbb{R}^n\) with basis \(X_1, \ldots, X_r\), and let \(Y_1, Y_2, \ldots, Y_s\) be a linearly independent family of vectors in \(V\). Then \(s \leqslant r\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} As vectors in \(V\), \(Y_{1}, \ldots, Y_{s}\) can be expressed as linear combinations of the basis vectors. Write
+
+\begin{equation*}
+\begin{array}{r l} & Y _ {1} = a _ {1 1} X _ {1} + a _ {2 1} X _ {2} + \ldots + a _ {r 1} X _ {r}, \\ & Y _ {2} = a _ {1 2} X _ {1} + a _ {2 2} X _ {2} + \ldots + a _ {r 2} X _ {r}, \\ & \quad \dots \dots \\ & Y _ {s} = a _ {1 s} X _ {1} + a _ {2 s} X _ {2} + \ldots + a _ {r s} X _ {r}, \end{array}
+\end{equation*}
+where \(a_{ij}\) are scalars. They are uniquely determined as the coordinates of \(Y_{j}\), but we will not need uniqueness here.
+
+Suppose for a contradiction that \(s > r\). Form a linear combination of the vectors \(Y_{j}\) with coefficients \(x_{j}\):
+
+\begin{equation*}
+\begin{array}{l} x _ {1} Y _ {1} + \ldots + x _ {s} Y _ {s} = \\ \quad = (a _ {1 1} x _ {1} + a _ {1 2} x _ {2} + \ldots + a _ {1 s} x _ {s}) X _ {1} + \ldots + (a _ {r 1} x _ {1} + a _ {r 2} x _ {2} + \ldots + a _ {r s} x _ {s}) X _ {r}. \end{array}
+\end{equation*}
+Consider the system of \(r\) linear equations in \(s\) unknowns
+
+\begin{equation*}
+\begin{array}{l} a _ {1 1} x _ {1} + a _ {1 2} x _ {2} + \ldots + a _ {1 s} x _ {s} = 0, \\ \dots \dots \\ a _ {r 1} x _ {1} + a _ {r 2} x _ {2} + \ldots + a _ {r s} x _ {s} = 0. \end{array}
+\end{equation*}
+Since \(s > r\), Corollary \ref{book:statement:1:3:corollary:2} of § \ref{book:section:1:3} in Chapter \ref{book:chapter:1} applies and gives a nonzero solution
+\OriginalAnchor{071}
+\((x_{1}^{0},\ldots ,x_{s}^{0})\). We thus obtain a nontrivial linear dependence
+
+\begin{equation*}
+x _ {1} ^ {0} Y _ {1} + x _ {2} ^ {0} Y _ {2} + \dots + x _ {s} ^ {0} Y _ {s} = 0,
+\end{equation*}
+contradicting the hypothesis of the lemma. Hence \(s \leqslant r\). \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:1:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Every nonzero span \(V \subset \mathbb{R}^{n}\) has a finite basis. Every basis of \(V\) has the same number \(r \leqslant n\) of vectors. This number is called the dimension of \(V\) and is denoted by \(\dim_{\mathbb{R}} V\), or simply \(\dim V\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By hypothesis, \(V\) contains at least one nonzero vector \(X_{1}\), whether a row or a column. Suppose we have found a linearly independent family \(X_{1},\ldots,\allowbreak X_{k}\) in \(V\). If the linear span \(\langle X_{1},\ldots,\allowbreak X_{k}\rangle\) is smaller than \(V\), choose a vector \(X_{k+1} \not\in\langle X_{1},\ldots,\allowbreak X_{k}\rangle\) in \(V\). In other words, \(X_{k+1}\) is not a linear combination of \(X_{1},\ldots,\allowbreak X_{k}\). By Theorem \ref{book:statement:2:1:theorem:1}, vi), the family \(X_{1},\ldots,\allowbreak X_{k},X_{k+1}\) is linearly independent. We cannot keep enlarging the independent family indefinitely. All its vectors \(X_{i}\) lie in \(\mathbb{R}^{n}=\langle E_{(1)},E_{(2)},\ldots,\allowbreak E_{(n)}\rangle\), and the lemma shows that every linearly independent family in \(\mathbb{R}^{n}\) has at most \(n\) vectors. Thus for some natural number \(r\leqslant n\), the linearly independent family \(X_{1},\ldots,\allowbreak X_{k},\ldots,\allowbreak X_{r}\in V\) is maximal. That is, the family \(X_{1},\ldots,\allowbreak X_{r},X\) is linearly dependent for every further nonzero vector \(X\neq0\) in \(V\). By Theorem \ref{book:statement:2:1:theorem:1}, v), \(X\in\langle X_{1},\ldots,\allowbreak X_{r}\rangle\). Thus \(V=\langle X_{1},\ldots,\allowbreak X_{r}\rangle\), and the vectors \(X_{1},\ldots,\allowbreak X_{r}\) form a basis of \(V\).
+
+Now suppose \(Y_{1},\ldots,\allowbreak Y_{s}\) is another basis of \(V\). By the lemma, \(s \leqslant r\). Interchanging the families \(X_{1},\ldots,\allowbreak X_{r}\) and \(Y_{1},\ldots,\allowbreak Y_{s}\) and applying the same lemma yields \(r \leqslant s\). Hence \(s = r\), proving the theorem. \BookProofEnd{}
+
+Our arguments apply equally to spaces of rows and spaces of columns.
+
+Thus each nonzero span \(V\) in \(\mathbb{R}^{n}\) has an associated positive integer \(r \leqslant n\), its dimension \(r = \dim V\). In particular, \(\dim \mathbb{R}^{n} = n\). This important numerical invariant can be characterized in several ways. One characterization uses the rank of a family of vectors. If \(\{X_{1}, X_{2}, \ldots\}\) is a possibly infinite family of vectors in \(\mathbb{R}^{n}\), then the dimension of the span \(\langle X_{1}, \ldots \rangle\) is at most \(n\), as we have seen. We call that dimension the rank of the family \(\{X_{1}, X_{2}, \ldots\}\):
+
+\begin{equation*}
+\operatorname{rank} \left\{X _ {1}, X _ {2}, \dots \right\} = \dim \left\langle X _ {1}, X _ {2}, \dots \right\rangle .
+\end{equation*}
+For \(V = \{0\}\), we set \(\dim V = 0\).
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\OriginalAnchor{072}
+\BookExerciseStart{1}{}{book:statement:2:1:exercise:1}The linear span \(\langle U \cup V \rangle\) is called the sum of the subspaces \(U\) and \(V\).
+
+\begin{equation*}
+U + V = \left\langle U \cup V \right\rangle = \{u + v \mid u \in U, v \in V \}.
+\end{equation*}
+\BookExerciseContinue{}If \(U \cap V = 0\), the sum \(U + V\) is called direct and is written \(U \oplus V\).
+
+\BookExerciseContinue{}Suppose \(V = V_{1} \oplus V_{2}\) and \(X = X_{1} + X_{2} = X_{1}^{\prime} + X_{2}^{\prime}\) are two ways of writing the vector \(X \in V\) as a sum of vectors \(X_{1}, X_{1}^{\prime} \in V_{1}\) and \(X_{2}, X_{2}^{\prime} \in V_{2}\). Then \(X_{1} - X_{1}^{\prime} = X_{2}^{\prime} - X_{2} \in V_{1} \cap V_{2}\). Since \(V_{1} \cap V_{2} = 0\), it follows that \(X_{1} = X_{1}^{\prime}\) and \(X_{2} = X_{2}^{\prime}\).
+
+\BookExerciseContinue{}Prove the converse. If the expression \(X = X_1 + X_2\), with \(X_i \in V_i\) for \(i = 1,2\), is unique for every vector \(X \in V\), then the sum \(V = V_1 + V_2\) is direct. More generally, the sum \(V\) of subspaces \(V_1, \ldots, V_k \subset \mathbb{R}^n\) is called the direct sum \(V = V_1 \oplus \ldots \oplus V_k\) if each vector \(X \in V\) has a unique expression of the form \(X = X_1 + \ldots + X_k\) with \(X_i \in V_i\).
+
+\BookExerciseStart{2}{}{book:statement:2:1:exercise:2}Let \(V, V_{1}\) and \(V_{2}\) be subspaces of \(\mathbb{R}^{n}\), and suppose \(V \subset V_{1} + V_{2}\). Is it always true that \(V = (V \cap V_{1}) + (V \cap V_{2})\)? What can be said about this equality in the special case \(V_{1} \subset V\)?
+
+\BookExerciseStart{3}{}{book:statement:2:1:exercise:3}Let \(V\) be a subspace of \(\mathbb{R}^{n}\). If \(V = U \oplus W\) is a direct-sum decomposition, then \(W\) is called a complement of \(U\), and \(U\) is a complement of \(W\) in \(V\). Is a complement of \(U\) in \(V\) uniquely determined? Compare \(W\) with the set-theoretic complement \(V\setminus U\). See § \ref{book:section:1:5} of Chapter \ref{book:chapter:1}.
+
+\BookExerciseStart{4}{}{book:statement:2:1:exercise:4}Show that the vectors \(X_{1}=(1,2,3)\) and \(X_{2}=(3,2,1)\) are linearly independent. Consider their span \(V=\langle X_{1},X_{2}\rangle\). Show that \(X=(-5,2,9)\) lies in \(V\) and find its coordinates in the basis \(X_{1},X_{2}\). Find at least one complement of \(V\) in \(\mathbb{R}^{3}\).
+
+\BookExerciseStart{5}{}{book:statement:2:1:exercise:5}Show that a family of vectors \(X_{1},\ldots,\allowbreak X_{n}\) in \(\mathbb{R}^{n}\) spans \(\mathbb{R}^{n}\) if and only if the vectors are linearly independent.
+
+\BookExerciseStart{6}{}{book:statement:2:1:exercise:6}Show that any linearly independent family of vectors \(X_{1}, \ldots, X_{k}\) in a subspace \(V \subset \mathbb{R}^{n}\) can be extended to a basis of \(V\).
+
+\BookExerciseStart{7}{}{book:statement:2:1:exercise:7}Let \(U\) and \(V\) be subspaces of \(\mathbb{R}^{n}\). Prove that if \(U \cap V = 0\), then \(\dim (U + V) = \dim U + \dim V\).
+
+\BookExerciseStart{8}{}{book:statement:2:1:exercise:8}Find the rank of the family of vectors \((0,1,1)\), \((1,0,1)\), and \((1,1,0)\).
+
+\setcounter{section}{1}
+\section[\BookHeading{The Rank of a Matrix}{The Rank of a Matrix}]{The Rank of a Matrix}
+\BookSectionLabel{book:section:2:2}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:2:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Returning to the Equations}{Returning to the Equations}}
+\textbf{\thesubsection. Returning to the Equations.} In the vector space \(\mathbb{R}^{m}\) of columns of height \(m\), consider the \(n\) vectors
+
+\begin{equation*}
+A ^ {(j)} = [ a _ {1 j}, a _ {2 j}, \dots , a _ {m j} ], \quad j = 1, 2, \dots , n,
+\end{equation*}
+and their linear span \(V = \langle A^{(1)}, A^{(2)}, \ldots, A^{(n)} \rangle\). Let \(B = [b_1, b_2, \ldots, b_m]\) be another vector. Does \(B\) lie in the span \(V \subset \mathbb{R}^m\)? If so, how are its coordinates \(b_1, \ldots, b_m\) relative to the standard basis \eqref{book:equation:2:1:3-prime:1} of § \ref{book:section:2:1} expressed in terms of the coordinates of the vectors \(A^{(j)}\)? When \(\dim V = n\), the second question concerns the coordinates of \(B\) in the basis \(A^{(1)}, \ldots, A^{(n)}\). We take a linear combination of the vectors
+\OriginalAnchor{073}
+\(A^{(j)}\) with arbitrary coefficients \(x_{j}\) and form the equation \(x_{1}A^{(1)} + \ldots + x_{n}A^{(n)} = B\). Writing the columns out explicitly gives
+
+\begin{equation}\label{book:equation:2:2:1:1}
+x _ {1} \left(\begin{array}{c} a _ {1 1} \\ a _ {2 1} \\ \vdots \\ a _ {m 1} \end{array}\right) + x _ {2} \left(\begin{array}{c} a _ {1 2} \\ a _ {2 2} \\ \vdots \\ a _ {m 2} \end{array}\right) + \dots + x _ {n} \left(\begin{array}{c} a _ {1 n} \\ a _ {2 n} \\ \vdots \\ a _ {m n} \end{array}\right) = \left(\begin{array}{c} b _ {1} \\ b _ {2} \\ \vdots \\ b _ {m} \end{array}\right)
+\end{equation}
+which is simply another way to write the following system of \(m\) linear equations in \(n\) unknowns.
+
+\begin{equation}\label{book:equation:2:2:2:1}
+\begin{array}{c} {a _ {1 1} x _ {1} + a _ {1 2} x _ {2} + \ldots + a _ {1 n} x _ {n} = b _ {1},} \\ {a _ {2 1} x _ {1} + a _ {2 2} x _ {2} + \ldots + a _ {2 n} x _ {n} = b _ {2},} \\ {\dots \dots .} \\ {a _ {m 1} x _ {1} + a _ {m 2} x _ {2} + \ldots + a _ {m n} x _ {n} = b _ {m}.} \end{array}
+\end{equation}
+This is precisely the kind of system we first encountered in § \ref{book:section:1:3} of Chapter \ref{book:chapter:1}. There we introduced the coefficient matrix and the augmented matrix
+
+\begin{equation}\label{book:equation:2:2:3:1}
+\begin{aligned}
+A&=\left(\begin{array}{cccc}
+a_{11}&a_{12}&\cdots&a_{1n}\\
+a_{21}&a_{22}&\cdots&a_{2n}\\
+\vdots&\vdots&&\vdots\\
+a_{m1}&a_{m2}&\cdots&a_{mn}
+\end{array}\right),\\
+(A\mid B)&=\left(\begin{array}{ccccIc}
+a_{11}&a_{12}&\cdots&a_{1n}&b_1\\
+a_{21}&a_{22}&\cdots&a_{2n}&b_2\\
+\vdots&\vdots&&\vdots&\vdots\\
+a_{m1}&a_{m2}&\cdots&a_{mn}&b_m
+\end{array}\right).
+\end{aligned}
+\end{equation}
+of the linear system \eqref{book:equation:2:2:2:1}. At first sight we seem to be back where we started, with time lost and nothing gained. We now have several important concepts at our disposal, however. What remains is to learn to use them.
+
+It is convenient here to say a little more about notation. To shorten the notation, we shall often write the sum \(s_{1} + s_{2} + \ldots + s_{n}\) as \(\sum_{i=1}^{n} s_{i}\). The quantities \(s_{1}, \ldots, s_{n}\) may be of any kind, such as numbers or row vectors, for which all the usual laws of addition of numbers or vectors hold. The rules
+
+\begin{equation*}
+\sum_ {i = 1} ^ {n} t s _ {i} = t \sum_ {i = 1} ^ {n} s _ {i}, \quad \sum_ {i = 1} ^ {n} (s _ {i} + t _ {i}) = \sum_ {i = 1} ^ {n} s _ {i} + \sum_ {i = 1} ^ {n} t _ {i}
+\end{equation*}
+are clear enough to need no explanation.
+
+We shall also use double sums
+
+\begin{equation*}
+\sum_ {j = 1} ^ {n} \sum_ {i = 1} ^ {m} a _ {i j} = \sum_ {j = 1} ^ {n} \left(\sum_ {i = 1} ^ {m} a _ {i j}\right) = \sum_ {i = 1} ^ {m} \left(\sum_ {j = 1} ^ {n} a _ {i j}\right) = \sum_ {i, j} a _ {i j},
+\end{equation*}
+\OriginalAnchor{074}
+in which we may choose the order of summation over the two indices. To see why, arrange the quantities \(a_{ij}\) in a rectangular matrix of size \(m \times n\). We can sum the entries by rows or by columns.
+
+Other types of sums will be explained as they arise.
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:2:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}The Rank of a Matrix}{The Rank of a Matrix}}
+\textbf{\thesubsection. The Rank of a Matrix.} The column space of a rectangular matrix \(A\) of size \(m \times n\), shown in \eqref{book:equation:2:2:3:1}, is the span \(V = \langle A^{(1)}, A^{(2)}, \ldots, A^{(n)} \rangle\) introduced above. We now denote \(V\) by \(V_{\mathrm{B}}(A)\), or simply by \(V_{\mathrm{B}}\). The subscript stands for the Russian word for “vertical.” The dimension \(r_{\mathrm{B}}(A) = \dim V_{\mathrm{B}}\) is called the column rank of \(A\). The row rank is defined similarly by \(r_{\Gamma}(A) = \dim V_{\Gamma}\), where \(V_{\Gamma} = \langle A_{(1)}, A_{(2)}, \ldots, A_{(m)} \rangle\) is the row space of \(A\), the span in \(\mathbb{R}^{n}\) of the row vectors \(A_{(i)} = (a_{i1}, a_{i2}, \ldots, a_{in})\) for \(i = 1, 2, \ldots, m\). The subscript stands for the Russian word for “horizontal.” In other words,
+
+\begin{equation*}
+r _ {\mathrm{B}} (A) = \operatorname{rank} \left\{A ^ {(1)}, A ^ {(2)}, \dots , A ^ {(n)} \right\},
+\end{equation*}
+\begin{equation*}
+r _ {\Gamma} (A) = \operatorname{rank} \left\{A _ {(1)}, A _ {(2)}, \dots , A _ {(m)} \right\}
+\end{equation*}
+are the ranks of the families of column vectors and row vectors, respectively. By Theorem \ref{book:statement:2:1:theorem:2} of § \ref{book:section:2:1}, the quantities \(r_{\mathrm{B}}(A)\) and \(r_{\Gamma}(A)\) are well-defined.
+
+Following the terminology introduced in § \ref{book:section:1:3} of Chapter \ref{book:chapter:1}, we say that \(A'\) is obtained from \(A\) by an elementary operation of type (I) if \(A'_{(s)} = A_{(t)}\) and \(A'_{(t)} = A_{(s)}\) for some pair of indices \(s \neq t\), while \(A'_{(i)} = A_{(i)}\) for \(i \neq s, t\). If \(A'_{(i)} = A_{(i)}\) for every \(i \neq s\) and \(A'_{(s)} = A_{(s)} + \lambda A_{(t)}, s \neq t, \lambda \in \mathbb{R}\), we say that an elementary operation of type (II) has been applied to \(A\). These elementary operations act on the rows of \(A\).
+
+Both types of elementary operation are reversible. Thus, if \(A'\) is obtained from \(A\) by one elementary operation, it can be converted back to \(A\) by an elementary operation of the same type.
+
+\BookStatementStart\BookStatementLabel{book:statement:2:2:lemma:unnumbered}{Lemma}\textbf{\BookStatementHead{result}{Lemma.}} If \(A'\) is obtained from a rectangular matrix \(A\) by a finite sequence of elementary row operations, then
+
+\BookHangingLabel{0}{i)}\(r_{\Gamma}(A') = r_{\Gamma}(A);\)
+
+\BookHangingLabel{0}{ii)}\(r_{\mathrm{B}}(A') = r_{\mathrm{B}}(A).\)
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} It suffices to consider the case in which \(A'\) is obtained from \(A\) by a single elementary operation.
+
+\BookHangingLabel{0}{i)}Since
+\begin{equation*}
+\langle A _ {(1)}, \dots , A _ {(s)}, \dots , A _ {(t)}, \dots , A _ {(m)} \rangle = \langle A _ {(1)}, \dots , A _ {(t)}, \dots , A _ {(s)}, \dots , A _ {(m)} \rangle ,
+\end{equation*}
+\OriginalAnchor{075}
+an operation of type (I) leaves \(r_{\Gamma}(A)\) unchanged. Furthermore,
+
+\begin{equation*}
+A _ {(s)} ^ {\prime} = A _ {(s)} + \lambda A _ {(t)} \Longrightarrow A _ {(s)} = A _ {(s)} ^ {\prime} - \lambda A _ {(t)},
+\end{equation*}
+and consequently
+
+\begin{equation*}
+\begin{array}{c} \langle A _ {(1)}, \ldots , A _ {(s)} + \lambda A _ {(t)}, \ldots , A _ {(t)}, \ldots , A _ {(m)} \rangle = \\ = \langle A _ {(1)}, \ldots , A _ {(s)}, \ldots , A _ {(t)}, \ldots , A _ {(m)} \rangle , \end{array}
+\end{equation*}
+so an elementary operation of type (II) also leaves \(r_{\Gamma}(A)\) unchanged.
+
+\BookHangingLabel{0}{ii)}Let \(A^{\prime(j)}\), for \(1 \leqslant j \leqslant n\), be the columns of \(A'\). We shall prove that
+\begin{equation}\label{book:equation:2:2:4:1}
+\sum_ {j = 1} ^ {n} \lambda_ {j} A ^ {(j)} = 0 \Longleftrightarrow \sum_ {j = 1} ^ {n} \lambda_ {j} A ^ {\prime (j)} = 0.
+\end{equation}
+To do so, consider two homogeneous linear systems \(\mathcal{S}\) and \(\mathcal{S}'\) with matrices \(A\) and \(A'\), respectively. We write them as in \eqref{book:equation:2:2:1:1}, with a zero column of constant terms in each case.
+
+\begin{equation*}
+\mathcal{S}: \sum_{j=1}^{n}x_j A^{(j)}=0,\qquad \mathcal{S}':\sum_{j=1}^{n}x_j A^{\prime(j)}=0.
+\end{equation*}
+The matrices \(A\) and \(A'\) are such that \(\mathcal{S}'\) is obtained from \(\mathcal{S}\) by an elementary operation of type (I) or (II). By Theorem \ref{book:statement:1:3:theorem:1} of § \ref{book:section:1:3} in Chapter \ref{book:chapter:1}, \(\mathcal{S}\) and \(\mathcal{S}'\) are equivalent. Every solution \((\lambda_1, \lambda_2, \ldots, \lambda_n)\) of either system is thus a solution of the other, which gives precisely the equivalence (4).
+
+Any linearly independent family of columns of one matrix therefore corresponds to a linearly independent family of columns with the same indices in the other matrix. This applies in particular to maximal linearly independent families, so \(r_{\mathrm{B}}(A') = r_{\mathrm{B}}(A)\). \BookProofEnd{}
+
+The main result of this section is the following theorem.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:2:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} For every rectangular \(m \times n\) matrix \(A\), we have \(r_{\mathrm{B}}(A) = r_{\Gamma}(A)\). This number is called the rank of \(A\) and is denoted by \(\operatorname{rank} A\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By Theorem \ref{book:statement:1:3:theorem:2} of § \ref{book:section:1:3} in Chapter \ref{book:chapter:1}, a finite sequence of elementary operations on the rows \(A_{(i)}\) reduces the matrix \(A\) to echelon form.\footnote{Translator’s note. Display (5) illustrates the case where the first pivot is in column one. For a nonzero matrix, the argument uses the actual pivot columns \(j_1<\cdots<j_r\), including when the first columns vanish. The zero matrix has both row and column rank zero.}
+
+\begin{equation}\label{book:equation:2:2:5:1}
+\bar {A} = \left(\begin{array}{@{}ccccccccc@{}} \bar {a} _ {1 1} & \dots & \bar {a} _ {1 k} & \dots & \bar {a} _ {1 l} & \dots & \bar {a} _ {1 s} & \dots & \bar {a} _ {1 n} \\ 0 & \dots & \bar {a} _ {2 k} & \dots & \bar {a} _ {2 l} & \dots & \bar {a} _ {2 s} & \dots & \bar {a} _ {2 n} \\ 0 & \dots & 0 & \dots & \bar {a} _ {3 l} & \dots & \bar {a} _ {3 s} & \dots & \bar {a} _ {3 n} \\ 0 & \dots & 0 & \dots & 0 & \dots & \bar {a} _ {r s} & \dots & \bar {a} _ {r n} \\ 0 & \dots & 0 & \dots & 0 & \dots & 0 & \dots & 0 \\ 0 & \dots & 0 & \dots & 0 & \dots & 0 & \dots & 0 \end{array}\right)
+\end{equation}
+\OriginalAnchor{076}
+Here \(\bar{a}_{11}\bar{a}_{2k}\bar{a}_{3l}\ldots\bar{a}_{rs}\neq0\). By the lemma,
+
+\begin{equation*}
+r _ {\mathrm{B}} (A) = r _ {\mathrm{B}} (\bar {A}), \qquad r _ {\Gamma} (A) = r _ {\Gamma} (\bar {A}),
+\end{equation*}
+so it suffices to prove that \(r_{\mathrm{B}}(\bar{A}) = r_{\Gamma}(\bar{A})\).
+
+We call the columns of \(A\) and \(\bar A\) indexed by \(1,k,l,\ldots,\allowbreak s\) the basis columns. These columns correspond to the leading unknowns \(x_{1}, x_{k}, x_{l}, \ldots, x_{s}\) of the linear system \eqref{book:equation:2:2:2:1}. To justify the name, suppose there is a relation
+
+\begin{equation*}
+\lambda_ {1} \bar {A} ^ {(1)} + \lambda_ {k} \bar {A} ^ {(k)} + \lambda_ {l} \bar {A} ^ {(l)} + \dots + \lambda_ {s} \bar {A} ^ {(s)} = 0,
+\end{equation*}
+among the column vectors
+
+\begin{equation*}
+\begin{array}{c} \overline {{A}} ^ {(1)} = [ \bar {a} _ {1 1}, 0, \ldots , 0 ], \quad \overline {{A}} ^ {(k)} = [ \bar {a} _ {1 k}, \bar {a} _ {2 k}, 0, \ldots , 0 ], \\ \ldots , \quad \overline {{A}} ^ {(s)} = [ \bar {a} _ {1 s}, \bar {a} _ {2 s}, \ldots , \bar {a} _ {r s}, 0, \ldots , 0 ] \end{array}
+\end{equation*}
+of the matrix (5). It follows that
+
+\begin{equation*}
+\lambda_ {s} \bar {a} _ {r s} = 0, \quad \ldots , \quad \lambda_ {l} \bar {a} _ {3 l} = 0, \quad \lambda_ {k} \bar {a} _ {2 k} = 0, \quad \lambda_ {1} \bar {a} _ {1 1} = 0,
+\end{equation*}
+Since \(\bar{a}_{11}\bar{a}_{2k}\bar{a}_{3l}\ldots\bar{a}_{rs}\neq0\), we have \(\lambda_{1}=\lambda_{k}=\lambda_{l}=\ldots=\lambda_{s}=0\). Thus \(\operatorname{rank} \{\overline{A}^{(1)},\allowbreak \overline{A}^{(k)},\allowbreak \overline{A}^{(l)},\ldots,\allowbreak \overline{A}^{(s)}\}=r\) and \(r_{\mathrm{B}}(\overline{A})\geqslant r\). The space \(\overline{V}_{\mathrm{B}}\) spanned by the columns of \(\overline{A}\) can be identified with the column space of the matrix obtained by deleting the last \(m - r\) zero rows from \(\overline{A}\). Hence \(r_{\mathrm{B}}(\overline{A})=\dim\overline{V}_{\mathrm{B}}\leqslant\dim\mathbb{R}^{r}=r\). Combining the two inequalities gives \(r_{\mathrm{B}}(\overline{A})=r\). The inequality \(r_{\mathrm{B}}(\overline{A})\leqslant r\) also follows because every column of \(\overline{A}\) is a linear combination of the basis columns. Verify this as an exercise.
+
+On the other hand, all nonzero rows of \(\overline{A}\) are linearly independent. As with the columns, any proposed relation
+
+\begin{equation*}
+\lambda_ {1} \bar {A} _ {(1)} + \lambda_ {2} \bar {A} _ {(2)} + \dots + \lambda_ {r} \bar {A} _ {(r)} = 0, \quad \lambda_ {i} \in \mathbb {R},
+\end{equation*}
+gives, in succession,
+
+\begin{equation*}
+\lambda_ {1} \bar {a} _ {1 1} = 0, \quad \lambda_ {2} \bar {a} _ {2 k} = 0, \quad \dots , \quad \lambda_ {r} \bar {a} _ {r s} = 0,
+\end{equation*}
+so \(\lambda_{1}=\lambda_{2}=\ldots=\lambda_{r}=0\). Therefore \(r_{\Gamma}(\bar{A})=r=r_{\mathrm{B}}(\bar{A})\). \BookProofEnd{}
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:2:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}The Consistency Criterion}{The Consistency Criterion}}
+\textbf{\thesubsection. The Consistency Criterion.} The echelon form of \(A\) answers a number of questions about linear systems, as discussed in § \ref{book:section:1:3} of Chapter \ref{book:chapter:1}. It also allows some freedom, for example in the choice of basis columns or, equivalently, of leading unknowns in \eqref{book:equation:2:2:2:1}.\footnote{Translator’s note. If the column order is fixed, the echelon form obtained by row operations determines a unique set of pivot columns. Column \(j\) is a pivot column exactly when the first \(j\) columns have greater rank than the first \(j-1\) columns. A different set of basis columns can be obtained if column swaps are allowed.} Theorem \ref{book:statement:2:2:theorem:1} and its proof give the following corollary.
+
+\BookStatementStart\BookStatementLabel{book:statement:2:2:corollary:unnumbered}{Corollary}\textbf{\BookStatementHead{result}{Corollary.}} The number of leading unknowns of the linear system \eqref{book:equation:2:2:2:1} is independent of how it is reduced to echelon form and equals \(\operatorname{rank} A\), where \(A\) is the coefficient matrix.
+
+\OriginalParagraphAnchor{077}%
+Indeed, the number of leading unknowns is the number of nonzero rows of \(\overline{A}\), as shown in \eqref{book:equation:2:2:5:1}, and this equals the rank of \(A\). Our definition of rank makes it invariant. In other words, rank is an intrinsic property of the matrix, independent of any choices made in reducing it. \BookProofEnd{}
+
+In the next chapter we will obtain an efficient method for computing the rank of a matrix \(A\) without reducing it to echelon form. This will make criteria based on rank more useful. As a simple example, we state a criterion for the solvability of a linear system, a question already raised in Chapter \ref{book:chapter:1}.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:2:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue} (Kronecker–Capelli).} The system of linear equations \eqref{book:equation:2:2:2:1} is consistent if and only if the rank of its coefficient matrix equals the rank of its augmented matrix. See \eqref{book:equation:2:2:3:1}.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} As we saw at the beginning of this section, the consistency of \eqref{book:equation:2:2:2:1}, written in the form \eqref{book:equation:2:2:1:1}, amounts to asking whether the column \(B\) of constant terms can be written as a linear combination of the columns \(A^{(j)}\) of \(A\). If it can, so that \eqref{book:equation:2:2:2:1} is consistent, then \(B \in \langle A^{(1)}, \ldots, A^{(n)} \rangle\) and \(\operatorname{rank}\{A^{(1)}, \ldots, A^{(n)}\} = \operatorname{rank}\{A^{(1)}, \ldots, A^{(n)}, B\}\). It follows from Theorem \ref{book:statement:2:2:theorem:1} that \(\operatorname{rank} A = r_{\mathrm{B}}(A) = r_{\mathrm{B}}((A\mid B)) = \operatorname{rank}(A\mid B)\).
+
+Conversely, suppose the ranks of \(A\) and \((A\mid B)\) agree. If \(\{A^{(j_1)},\ldots,\allowbreak  A^{(j_r)}\}\) is a maximal linearly independent family of columns of \(A\), then the enlarged family \(\{A^{(j_1)},\ldots,\allowbreak A^{(j_r)},B\}\) is linearly dependent. By Theorem \ref{book:statement:2:1:theorem:1}(v) of § \ref{book:section:2:1}, this means that \(B\) is a linear combination of the basis columns and hence of the full family of columns \(A^{(j)}\). Therefore the system \eqref{book:equation:2:2:2:1} is consistent. \BookProofEnd{}
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:2:2:exercise:1}Prove Theorem \ref{book:statement:2:2:theorem:1} without reducing the \(m \times n\) matrix \(A = (a_{ij})\) to echelon form.
+
+\BookExerciseContinue{}Hint. Let \(\dim V_{\Gamma}(A)=r,\dim V_{\mathrm{B}}(A)=s\). Choose \(r\) basis rows. Without loss of generality, suppose they are the first \(r\) rows, \(A_{(1)}, A_{(2)}, \ldots, A_{(r)}\). Consider the shortened \(r \times n\) matrix \(\widetilde{A}=(A_{(1)}, A_{(2)}, \ldots, A_{(r)})\) consisting of the first \(r\) rows of \(A\). Choose \(t\) basis columns of \(\widetilde{A}\), where \(t=\dim V_{\mathrm{B}}(\widetilde{A})\). After renumbering the columns, call them \(\widetilde{A}^{(1)}, \ldots, \widetilde{A}^{(t)}\). Since \(V_{\mathrm{B}}(\widetilde{A}) \subset \mathbb{R}^{r}\), we have \(t \leqslant r\). For each column \(A^{(k)}, k > t\), we must find scalars \(\lambda_{1}, \ldots, \lambda_{t} \in \mathbb{R}\) such that \(A^{(k)} = \lambda_{1}A^{(1)} + \ldots + \lambda_{t}A^{(t)}\), that is, \(a_{ik} = \sum_{p=1}^{t} \lambda_{p}a_{ip}, 1 \leqslant i \leqslant m\). For \(i \leqslant r\), this is clear from the relation \(\widetilde{A}^{(k)} = \lambda_{1}\widetilde{A}^{(1)} + \ldots + \lambda_{t}\widetilde{A}^{(t)}\) among the shortened columns. For \(i > r\), express the \(i\)th row in terms of the first \(r\) rows as \(A_{(i)} = \mu_{1}A_{(1)} + \ldots + \mu_{r}A_{(r)}\). It follows that \(a_{ik} = \sum_{l=1}^{r} \mu_{l}a_{lk} = \sum_{l=1}^{r} \mu_{l} \sum_{p=1}^{t} \lambda_{p}a_{lp} = \sum_{p=1}^{t} \lambda_{p} \sum_{l=1}^{r} \mu_{l}a_{lp} = \sum_{p=1}^{t} \lambda_{p}a_{ip}\). The linear dependence of the columns thus established
+\OriginalAnchor{078}
+shows that \(s \leqslant t\). Since \(t \leqslant r\), we have \(s \leqslant r\). Now consider the transpose
+
+\begin{equation*}
+{}^t\!A = \left(\begin{array}{c c c c} a _ {1 1} & a _ {2 1} & \dots & a _ {m 1} \\ a _ {1 2} & a _ {2 2} & \dots & a _ {m 2} \\ a _ {1 n} & a _ {2 n} & \dots & a _ {m n} \end{array}\right)
+\end{equation*}
+\BookExerciseContinue{}of size \(n \times m\). We have \(r_{\Gamma}(^{t}A) = r_{\mathrm{B}}(A)\) and \(r_{\mathrm{B}}(^{t}A) = r_{\Gamma}(A)\), so the inequality already proved gives \(r \leqslant s\). Therefore \(r = s\).
+
+\BookExerciseStart{2}{}{book:statement:2:2:exercise:2}As with rows, interchanging columns \(s\) and \(t\) of a matrix \(A\) is called an elementary operation of type (I), and adding the \(t\)th column multiplied by a scalar \(\lambda\) to the \(s\)th is called an elementary operation of type (II).
+
+\BookExerciseContinue{}Describe the column echelon form of \(A\). Use elementary column operations to reduce \(\overline{A}\) in \eqref{book:equation:2:2:5:1} to the form
+
+\begin{equation*}
+\widetilde {A} = \operatorname{diag} \left(\widetilde {a} _ {1 1}, \widetilde {a} _ {2 2}, \dots , \widetilde {a} _ {r r}, 0, \dots , 0\right),
+\end{equation*}
+\BookExerciseContinue{}where \(\widetilde{a}_{11} = \bar{a}_{11},\widetilde{a}_{22} = \bar{a}_{2k},\widetilde{a}_{33} = \bar{a}_{3l},\ldots ,\widetilde{a}_{rr} = \bar{a}_{rs};\prod_{i = 1}^{r}\widetilde{a}_{ii}\neq 0.\)
+
+\BookExerciseStart{3}{}{book:statement:2:2:exercise:3}Show that if \(a_{0} \neq 0\), then the square matrix
+
+\begin{equation*}
+A = \left(\begin{array}{c c c c c c} 0 & 0 & \dots & 0 & 0 & a _ {0} \\ 1 & 0 & \dots & 0 & 0 & a _ {1} \\ 0 & 1 & \dots & 0 & 0 & a _ {2} \\ \vdots & \vdots & \ddots & \vdots & \vdots & \vdots \\ 0 & 0 & \dots & 1 & 0 & a _ {n - 2} \\ 0 & 0 & \dots & 0 & 1 & a _ {n - 1} \end{array}\right)
+\end{equation*}
+\BookExerciseContinue{}has rank \(n\).
+
+\BookExerciseStart{4}{}{book:statement:2:2:exercise:4}Express the condition that the two matrices
+
+\begin{equation*}
+A = \left(\begin{array}{c c c c} \alpha_ {1} & \alpha_ {2} & \ldots & \alpha_ {n} \\ \beta_ {1} & \beta_ {2} & \ldots & \beta_ {n} \end{array}\right), \qquad B = \left(\begin{array}{c c c c} \alpha_ {1} & \alpha_ {2} & \ldots & \alpha_ {n} \\ \beta_ {1} & \beta_ {2} & \ldots & \beta_ {n} \\ \gamma_ {1} & \gamma_ {2} & \ldots & \gamma_ {n} \end{array}\right)
+\end{equation*}
+\BookExerciseContinue{}have equal rank as a geometric property of a family of \(n\) lines in the plane.
+
+\setcounter{section}{2}
+\section[\BookHeading{Linear Maps and Matrix Operations}{Linear Maps and Matrix Operations}]{Linear Maps and Matrix Operations}
+\BookSectionLabel{book:section:2:3}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:3:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Matrices and Maps}{Matrices and Maps}}
+\textbf{\thesubsection. Matrices and Maps.} Let \(\mathbb{R}^{n}\) and \(\mathbb{R}^{m}\) be the vector spaces of columns of heights \(n\) and \(m\), respectively. Let \(A = (a_{ij})\) be a matrix of size \(m \times n\). Define the map \(\varphi_{A}: \mathbb{R}^{n} \to \mathbb{R}^{m}\) by setting, for every \(X = [x_{1}, x_{2}, \ldots, x_{n}] \in \mathbb{R}^{n}\),
+
+\begin{equation}\label{book:equation:2:3:1:1}
+\varphi_ {A} (X) = x _ {1} A ^ {(1)} + x _ {2} A ^ {(2)} + \dots + x _ {n} A ^ {(n)},
+\end{equation}
+where \(A^{(1)},\ldots,\allowbreak A^{(n)}\) are the columns of the matrix \(A\). Compare \eqref{book:equation:2:2:1:1} in § \ref{book:section:2:2}. Since they have height \(m\), the right-hand side of \eqref{book:equation:2:3:1:1} is a column vector \(Y=[y_{1},y_{2},\ldots,\allowbreak y_{m}]\in\mathbb{R}^{m}\). Written out coordinate by coordinate, (1) is
+
+\begin{equation*}\label{book:equation:2:3:1-prime:1}
+y _ {i} = \sum_ {j = 1} ^ {n} a _ {i j} x _ {j}, \qquad i = 1, 2, \dots , m.\tag{\ensuremath{1^{\prime}}}
+\end{equation*}
+\OriginalParagraphAnchor{079}%
+If \(X = X^{\prime} + X^{\prime \prime} = [x_{1}^{\prime} + x_{1}^{\prime \prime}, x_{2}^{\prime} + x_{2}^{\prime \prime}, \ldots, x_{n}^{\prime} + x_{n}^{\prime \prime}],\) then
+
+\begin{equation*}
+\begin{aligned}
+\varphi_A(X^{\prime}+X^{\prime\prime})
+&=\sum_{i=1}^{n}(x_i^{\prime}+x_i^{\prime\prime})A^{(i)}\\
+&=\sum_{i=1}^{n}x_i^{\prime}A^{(i)}+\sum_{i=1}^{n}x_i^{\prime\prime}A^{(i)}\\
+&=\varphi_A(X^{\prime})+\varphi_A(X^{\prime\prime}).
+\end{aligned}
+\end{equation*}
+Likewise,
+
+\begin{equation*}
+\varphi_ {A} (\lambda X) = \sum_ {i = 1} ^ {n} \lambda x _ {i} A ^ {(i)} = \lambda \sum_ {i = 1} ^ {n} x _ {i} A ^ {(i)} = \lambda \varphi_ {A} (X), \qquad \lambda \in \mathbb {R}.
+\end{equation*}
+Conversely, suppose \(\varphi\): \(\mathbb{R}^{n} \to \mathbb{R}^{m}\) is a map of sets in the sense of § \ref{book:section:1:5} of Chapter \ref{book:chapter:1} and has the following two properties.
+
+\BookHangingLabel{0}{i)}\(\varphi(X' + X'') = \varphi(X') + \varphi(X'')\) for all \(X', X'' \in \mathbb{R}^n\).
+
+\BookHangingLabel{0}{ii)}\(\varphi(\lambda X)=\lambda\varphi(X)\) for all \(X\in\mathbb{R}^{n},\lambda\in\mathbb{R}\).
+
+As we know from Subsection \ref{book:subsection:2:1:3} of § \ref{book:section:2:1}, \(\mathbb{R}^{n} = \langle E^{(1)},\ldots,\allowbreak E^{(n)}\rangle\) is the linear span of the standard basis columns. Thus
+
+\begin{equation*}
+X = [ x _ {1}, x _ {2}, \dots , x _ {n} ] = \sum_ {j = 1} ^ {n} x _ {j} E ^ {(j)}.
+\end{equation*}
+By properties i) and ii),
+
+\begin{equation}\label{book:equation:2:3:2:1}
+\varphi (X) = \varphi \Bigl (\sum_ {j = 1} ^ {n} x _ {j} E ^ {(j)} \Bigr) = \sum_ {j = 1} ^ {n} x _ {j} \varphi (E ^ {(j)}).
+\end{equation}
+Identity \eqref{book:equation:2:3:2:1} shows that the map \(\varphi\) is completely determined by its values on the basis column vectors. Setting
+
+\begin{equation}\label{book:equation:2:3:3:1}
+\varphi \big (E ^ {(j)} \big) = [ a _ {1 j}, a _ {2 j}, \dots , a _ {m j} ] = A ^ {(j)} \in \mathbb {R} ^ {m},
+\end{equation}
+we see that specifying \(\varphi\) is equivalent to specifying a rectangular matrix \(A = (a_{ij})\) of size \(m \times n\) with columns \(A^{(1)}, \ldots, A^{(n)}\). Moreover, (1) and (2) agree, so we can write \(\varphi = \varphi_{A}\).
+
+\BookStatementStart\BookStatementLabel{book:statement:2:3:definition:unnumbered:p79}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} A map \(\varphi = \varphi_{A} \colon \mathbb{R}^{n} \to \mathbb{R}^{m}\) with properties i) and ii) is called a linear map from \(\mathbb{R}^{n}\) to \(\mathbb{R}^{m}\). Especially when \(n = m\), it is often called a linear transformation. The matrix \(A\) is called the matrix of the linear map \(\varphi_{A}\).
+
+Let \(\varphi_{A},\varphi_{A^{\prime}}\) be two linear maps \(\mathbb{R}^{n}\to\mathbb{R}^{m}\) with matrices \(A=(a_{ij})\) and \(A^{\prime}=(a_{ij}^{\prime})\). Then \(\varphi_{A}=\varphi_{A^{\prime}}\) holds exactly when \(\varphi_{A}(X)=\varphi_{A^{\prime}}(X)\) for every \(X\in\mathbb{R}^{n}\). In particular, \(A^{\prime(j)}=\varphi_{A^{\prime}}(E^{(j)})=\varphi_{A}(E^{(j)})=A^{(j)},1\leqslant j\leqslant n\), so \(a_{ij}^{\prime}=a_{ij}\) and \(A^{\prime}=A\).
+
+\OriginalParagraphAnchor{080}%
+We can summarize our results as follows.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} There is a one-to-one correspondence between linear maps from \(\mathbb{R}^{n}\) to \(\mathbb{R}^{m}\) and matrices of size \(m \times n\).
+
+To speak of a linear map \(S \to T\), the sets \(S\) and \(T\) must carry the required vector-space operations. Properties i) and ii) presuppose that \(S\) and \(T\) are subspaces of \(\mathbb{R}^n\) and \(\mathbb{R}^m\), respectively.
+
+Consider the special case \(m = 1\). The linear map \(\varphi\colon \mathbb{R}^{n} \to \mathbb{R}\), usually called a linear function of \(n\) variables, is specified by the \(n\) scalars \(a_{1}, a_{2}, \ldots, a_{n}\).
+
+\begin{equation}\label{book:equation:2:3:4:1}
+\varphi (X) = \varphi (x _ {1}, x _ {2}, \dots , x _ {n}) = a _ {1} x _ {1} + a _ {2} x _ {2} + \dots + a _ {n} x _ {n}.
+\end{equation}
+\BookStatementStart\BookStatementLabel{book:statement:2:3:remark:unnumbered:p80}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} In secondary-school terminology, the function \(x \mapsto ax + b\) of one variable \(x\) is also called linear. Here that term is reserved for functions satisfying i) and ii).
+
+We can add the linear functions in \eqref{book:equation:2:3:4:1} and multiply them by scalars. The same holds for arbitrary linear maps \(\mathbb{R}^{n} \to \mathbb{R}^{m}\) for fixed \(n\) and \(m\). Indeed, let \(\varphi_{A}, \varphi_{B}: \mathbb{R}^{n} \to \mathbb{R}^{m}\) be two such maps. The map
+
+\begin{equation*}
+\varphi = \alpha \varphi_ {A} + \beta \varphi_ {B} \colon \mathbb {R} ^ {n} \to \mathbb {R} ^ {m}, \quad \alpha , \beta \in \mathbb {R},
+\end{equation*}
+is defined by its values
+
+\begin{equation*}
+\varphi (X) = \alpha \varphi_ {A} (X) + \beta \varphi_ {B} (X).
+\end{equation*}
+The right-hand side is an ordinary linear combination of column vectors.
+
+Since
+
+\begin{equation*}
+\begin{aligned}
+\varphi(X^{\prime}+X^{\prime\prime})
+&=\alpha\varphi_A(X^{\prime}+X^{\prime\prime})
+  +\beta\varphi_B(X^{\prime}+X^{\prime\prime})\\
+&=\alpha\{\varphi_A(X^{\prime})+\varphi_A(X^{\prime\prime})\}
+  +\beta\{\varphi_B(X^{\prime})+\varphi_B(X^{\prime\prime})\}\\
+&=\{\alpha\varphi_A(X^{\prime})+\beta\varphi_B(X^{\prime})\}
+  +\{\alpha\varphi_A(X^{\prime\prime})+\beta\varphi_B(X^{\prime\prime})\}\\
+&=\varphi(X^{\prime})+\varphi(X^{\prime\prime}),
+\end{aligned}
+\end{equation*}
+\begin{equation*}
+\begin{aligned}
+\varphi(\lambda X)
+&=\alpha\varphi_A(\lambda X)+\beta\varphi_B(\lambda X)\\
+&=\alpha\lambda\varphi_A(X)+\beta\lambda\varphi_B(X)\\
+&=\lambda\{\alpha\varphi_A(X)+\beta\varphi_B(X)\}=\lambda\varphi(X)
+\end{aligned}
+\end{equation*}
+it follows that \(\varphi\) is a linear map. Here we have used the axioms VS\textsubscript{1}–VS\textsubscript{8} from § \ref{book:section:2:1} implicitly. By Theorem \ref{book:statement:2:3:theorem:1}, the map has a matrix \(C\), with \(\varphi = \varphi_C\). To find \(C\), we use \eqref{book:equation:2:3:3:1} to write down column \(j\).
+
+\begin{equation*}
+\begin{array}{c} [ c _ {1 j}, c _ {2 j}, \dots , c _ {m j} ] = C ^ {(j)} = \varphi_ {C} (E ^ {(j)}) = \\ \qquad = \alpha \varphi_ {A} (E ^ {(j)}) + \beta \varphi_ {B} (E ^ {(j)}) = \alpha A ^ {(j)} + \beta B ^ {(j)} = \\ \qquad \qquad = [ \alpha a _ {1 j} + \beta b _ {1 j}, \alpha a _ {2 j} + \beta b _ {2 j}, \dots , \alpha a _ {m j} + \beta b _ {m j} ]. \end{array}
+\end{equation*}
+\OriginalParagraphAnchor{081}%
+It is natural to call the matrix \(C = (c_{ij})\) with entries \(c_{ij} = \alpha a_{ij} + \beta b_{ij}\) the linear combination of the matrices \(A\) and \(B\) with coefficients \(\alpha\) and \(\beta\).
+
+\begin{equation}\label{book:equation:2:3:5:1}
+\begin{array}{c} \alpha \left(\begin{array}{c c c} a _ {1 1} & \ldots & a _ {1 n} \\ a _ {m 1} & \ldots & a _ {m n} \end{array}\right) + \beta \left(\begin{array}{c c c} b _ {1 1} & \ldots & b _ {1 n} \\ b _ {m 1} & \ldots & b _ {m n} \end{array}\right) = \\ = \left(\begin{array}{c c c} \alpha a _ {1 1} + \beta b _ {1 1} & \ldots & \alpha a _ {1 n} + \beta b _ {1 n} \\ \alpha a _ {m 1} + \beta b _ {m 1} & \ldots & \alpha a _ {m n} + \beta b _ {m n} \end{array}\right). \end{array}
+\end{equation}
+Hence
+
+\begin{equation}\label{book:equation:2:3:6:1}
+\alpha \varphi_ {A} + \beta \varphi_ {B} = \varphi_ {\alpha A + \beta B}.
+\end{equation}
+We will make frequent use of the fact that linear combinations of linear functions are again linear functions.
+
+To conclude this subsection, replace the row vectors \(X\), \(Y\), and \(Z\) in the vector-space axioms VS\textsubscript{1}–VS\textsubscript{8} of § \ref{book:section:2:1} by matrices of size \(m \times n\). With the operations defined in \eqref{book:equation:2:3:5:1}, the resulting axioms MS\textsubscript{1}–MS\textsubscript{8} give a vector space of matrices of size \(m \times n\). It can be regarded as a compact representation of the vector space \(\mathbb{R}^{mn}\) of rows of length \(mn\), with each row divided into segments of length \(n\) and the segments placed one below another.
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:3:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Matrix Multiplication}{Matrix Multiplication}}
+\textbf{\thesubsection. Matrix Multiplication.} Relations \eqref{book:equation:2:3:5:1} and \eqref{book:equation:2:3:6:1} show that addition and scalar multiplication agree under the correspondence between matrices of size \(m \times n\) and maps \(\mathbb{R}^{n} \to \mathbb{R}^{m}\). For maps of arbitrary sets we also have the important operation of composition, or multiplication, of maps. See Subsection \ref{book:subsection:1:5:2} of § \ref{book:section:1:5} in Chapter \ref{book:chapter:1}. We therefore expect composition of linear maps to correspond to an operation on matrices.
+
+Let \(\varphi_{B}\colon\mathbb{R}^{n}\to\mathbb{R}^{s},\varphi_{A}\colon\mathbb{R}^{s}\to\mathbb{R}^{m}\) be linear maps, and let \(\varphi_{C}=\varphi_{A}\circ\varphi_{B}\) be their composition.
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookDiagram{diagram-081}
+\end{minipage}\end{figure}
+
+First we check that \(\varphi = \varphi_{A} \circ \varphi_{B}\) is linear. This follows directly from the two defining properties.
+
+\begin{equation*}
+\begin{aligned}
+\mathrm{i)}\quad \varphi(X^{\prime}+X^{\prime\prime})
+&=\varphi_A(\varphi_B(X^{\prime}+X^{\prime\prime}))\\
+&=\varphi_A(\varphi_B(X^{\prime})+\varphi_B(X^{\prime\prime}))\\
+&=\varphi_A(\varphi_B(X^{\prime}))+\varphi_A(\varphi_B(X^{\prime\prime}))\\
+&=\varphi(X^{\prime})+\varphi(X^{\prime\prime});
+\end{aligned}
+\end{equation*}
+\begin{equation*}
+\OriginalDisplayAnchor{082}
+\begin{aligned}
+\mathrm{ii)}\quad \varphi(\lambda X)
+&=\varphi_A(\varphi_B(\lambda X))=\varphi_A(\lambda\varphi_B(X))\\
+&=\lambda\varphi_A(\varphi_B(X))=\lambda\varphi(X);
+\end{aligned}
+\end{equation*}
+Therefore, by Theorem \ref{book:statement:2:3:theorem:1}, \(\varphi\) has a uniquely determined matrix \(C\).
+
+Consider the effect of these maps on the columns in the chain
+
+\begin{equation*}
+[ x _ {1}, \ldots , x _ {n} ] \stackrel {{\varphi_ {B}}} {{\longmapsto}} [ y _ {1}, \ldots , y _ {s} ] \stackrel {{\varphi_ {A}}} {{\longmapsto}} [ z _ {1}, \ldots , z _ {m} ]
+\end{equation*}
+We can write the resulting entries explicitly using formula \eqref{book:equation:2:3:1-prime:1}.
+
+\begin{equation*}
+\begin{aligned}
+z_i
+&=\sum_{k=1}^{s} a_{ik}y_k
+=\sum_{k=1}^{s}a_{ik}\sum_{j=1}^{n}b_{kj}x_j\\
+&=\sum_{j=1}^{n}\left(\sum_{k=1}^{s}a_{ik}b_{kj}\right)x_j.
+\end{aligned}
+\end{equation*}
+On the other hand,
+
+\begin{equation*}
+z _ {i} = \sum_ {j = 1} ^ {n} c _ {i j} x _ {j}, \quad i = 1, 2, \dots , m.
+\end{equation*}
+Compare the two expressions, bearing in mind that the \(x_{j}\), with \(j = 1, 2, \ldots, n\), are arbitrary real numbers. We obtain
+
+\begin{equation}\label{book:equation:2:3:7:1}
+c _ {i j} = \sum_ {k = 1} ^ {s} a _ {i k} b _ {k j}, \quad 1 \leqslant i \leqslant m, 1 \leqslant j \leqslant n.
+\end{equation}
+We call \(C = (c_{ij})\) the result of multiplying the matrix \(A\) by the matrix \(B\). We write
+
+\begin{equation*}
+C = A B.
+\end{equation*}
+The product of a rectangular matrix \((a_{ik})\) of size \(m \times s\) and a rectangular matrix \((b_{kj})\) of size \(s \times n\) is therefore the rectangular matrix \((c_{ij})\) of size \(m \times n\) whose entries \(c_{ij}\) are given by \eqref{book:equation:2:3:7:1}.\footnote{Translator’s note. In the definition of matrix multiplication the original prints \((b_{ki})\). The column index of \(B\) is \(j\), as in \eqref{book:equation:2:3:7:1}.}
+
+We have proved the following result.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} The composition \(\varphi_{A}\varphi_{B}\) of two linear maps with matrices \(A\) and \(B\) is a linear map with matrix \(C = AB\). In other words,
+
+\begin{equation}\label{book:equation:2:3:8:1}
+\varphi_ {A} \varphi_ {B} = \varphi_ {A B}.
+\end{equation}
+Relation \eqref{book:equation:2:3:8:1} complements (6).
+
+We can calculate the product \(AB\) of two matrices directly. The product is defined when the number of columns in \(A\) equals the number of rows in \(B\). Under this condition, (7) gives the rule for multiplying row \(i\), \(A_{(i)}\), by column \(j\), \(B^{(j)}\).
+
+\begin{equation}\label{book:equation:2:3:9:1}
+c _ {i j} = (a _ {i 1}, \dots , a _ {i s}) [ b _ {1 j}, \dots , b _ {s j} ] = A _ {(i)} B ^ {(j)}.
+\end{equation}
+\OriginalParagraphAnchor{083}%
+The product \(AB\) has as many rows as \(A\) and as many columns as \(B\). In particular, the product of square matrices of the same order is always defined. Even then, in general \(AB \neq BA\), as in the following example:\footnote{Translator’s note. In the original, the matrix to the right of the inequality sign has a one at position \((1,2)\). Multiplying the two matrices in reverse order puts the one at position \((2,1)\).}
+
+\begin{equation*}
+\begin{aligned}
+\begin{pmatrix}1&0\\0&0\end{pmatrix}
+\begin{pmatrix}0&0\\1&0\end{pmatrix}
+&=\begin{pmatrix}0&0\\0&0\end{pmatrix}\\
+&\neq\begin{pmatrix}0&0\\1&0\end{pmatrix}
+=\begin{pmatrix}0&0\\1&0\end{pmatrix}
+\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+\end{aligned}
+\end{equation*}
+There are many other ways to define operations on matrices, such as multiplying rows by rows. The rule above is distinguished by its origin in the composition of maps, since maps are fundamental throughout mathematics.
+
+\BookStatementStart\BookStatementLabel{book:statement:2:3:corollary:unnumbered:p83}{Corollary}\textbf{\BookStatementHead{result}{Corollary.}} Matrix multiplication is associative.
+
+\begin{equation*}
+A (B C) = (A B) C.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Theorem \ref{book:statement:2:3:theorem:2} and relation \eqref{book:equation:2:3:8:1} identify matrix multiplication with composition of linear maps. Composition of maps is associative by Theorem \ref{book:statement:1:5:theorem:1} of § \ref{book:section:1:5} in Chapter \ref{book:chapter:1}. The identity also follows by calculating directly from \eqref{book:equation:2:3:7:1}. \BookProofEnd{}
+
+We also have the distributive laws
+
+\begin{equation}\label{book:equation:2:3:10:1}
+(A + B) C = A C + B C, \quad D (A + B) = D A + D B,
+\end{equation}
+where \(A\), \(B\), \(C\), and \(D\) are arbitrary matrices of sizes \(m \times s\), \(m \times s\), \(s \times n\), and \(n \times m\), respectively.
+
+Write \(A = (a_{ij})\), \(B = (b_{ij})\), and \(C = (c_{ij})\). By distributivity in the real numbers, the following identity holds for every \(i\) and \(j\).
+
+\begin{equation*}
+\sum_{k=1}^{s} (a_{ik} + b_{ik})c_{kj} = \sum_{k=1}^{s} a_{ik} c_{kj} + \sum_{k=1}^{s} b_{ik} c_{kj},
+\end{equation*}
+Its left-hand side gives the entry \(g_{ij}\) of \((A+B)C\), and the two terms on its right-hand side give the entries \(h_{ij}\) and \(h_{ij}'\) of \(AC\) and \(BC\), respectively. The second law in \eqref{book:equation:2:3:10:1} follows in the same way.\footnote{Translator’s note. The original uses \(n\) as the upper summation limit here and in the proof of the transpose rule on p. 84 of the Russian edition. Formula \eqref{book:equation:2:3:7:1} sums over the shared inner dimension \(s\).}
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:3:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Transposition of Matrices}{Transposition of Matrices}}
+\textbf{\thesubsection. Transposition of Matrices.} The matrices
+
+\begin{equation*}
+A = \left(\begin{array}{c c c c} a _ {1 1} & a _ {1 2} & \dots & a _ {1 n} \\ a _ {2 1} & a _ {2 2} & \dots & a _ {2 n} \\ a _ {m 1} & a _ {m 2} & \dots & a _ {m n} \end{array}\right), \qquad {} ^ {t} A = \left(\begin{array}{c c c c} a _ {1 1} & a _ {2 1} & \dots & a _ {m 1} \\ a _ {1 2} & a _ {2 2} & \dots & a _ {m 2} \\ a _ {1 n} & a _ {2 n} & \dots & a _ {m n} \end{array}\right)
+\end{equation*}
+of sizes \(m \times n\) and \(n \times m\), respectively, are obtained from one another by transposition, which changes rows into columns and columns into
+\OriginalAnchor{084}
+rows. The matrix obtained in this way is the transpose matrix of the original matrix. We already encountered transposition in Exercise \ref{book:statement:2:2:exercise:1} of § \ref{book:section:2:2}. Directly from the definition,
+
+\begin{equation*}
+^ t ({} ^ {t} A) = A, \qquad {} ^ {t} (A + B) = ^ {t} A + ^ {t} B, \qquad {} ^ {t} (\lambda A) = \lambda {} ^ {t} A.
+\end{equation*}
+The transpose of a product satisfies another identity. If
+
+\begin{equation*}
+A = \left(\begin{array}{c c c c} a _ {1 1} & a _ {1 2} & \dots & a _ {1 s} \\ a _ {2 1} & a _ {2 2} & \dots & a _ {2 s} \\ a _ {m 1} & a _ {m 2} & \dots & a _ {m s} \end{array}\right), \qquad B = \left(\begin{array}{c c c c} b _ {1 1} & b _ {1 2} & \dots & b _ {1 n} \\ b _ {2 1} & b _ {2 2} & \dots & b _ {2 n} \\ b _ {s 1} & b _ {s 2} & \dots & b _ {s n} \end{array}\right)
+\end{equation*}
+and
+
+\begin{equation*}
+{ } ^ { t } A = ( a _ { k i } ^ { \prime } ) , \qquad { } ^ { t } B = ( b _ { j k } ^ { \prime } ) ,
+\end{equation*}
+then
+
+\begin{equation*}
+a _ {k i} ^ {\prime} = a _ {i k}, \quad b _ {j k} ^ {\prime} = b _ {k j}.
+\end{equation*}
+To calculate the entries of the matrices
+
+\begin{equation*}
+C = A B = \left(\begin{array}{c c c c} c _ {1 1} & c _ {1 2} & \dots & c _ {1 n} \\ c _ {2 1} & c _ {2 2} & \dots & c _ {2 n} \\ c _ {m 1} & c _ {m 2} & \dots & c _ {m n} \end{array}\right),
+\end{equation*}
+\begin{equation*}
+D = ^ {t} B \cdot {} ^ {t} A = \left(\begin{array}{c c c c} d _ {1 1} & d _ {1 2} & \dots & d _ {1 m} \\ d _ {2 1} & d _ {2 2} & \dots & d _ {2 m} \\ d _ {n 1} & d _ {n 2} & \dots & d _ {n m} \end{array}\right)
+\end{equation*}
+we use \eqref{book:equation:2:3:7:1}:
+
+\begin{equation*}
+c _ {i j} = \sum_ {k = 1} ^{s} a _ {i k} b _ {k j}, d _ {j i} = \sum_ {k = 1} ^{s} b _ {j k} ^ {\prime} a _ {k i} ^ {\prime} = \sum_ {k = 1} ^{s} a _ {i k} b _ {k j},
+\end{equation*}
+This gives \(d_{ji} = c_{ij}\) for all \(1 \leqslant i \leqslant m\) and \(1 \leqslant j \leqslant n\). Hence \(^{t}C = D\), or, in the original notation,
+
+\begin{equation*}
+{ } ^ { t } ( A B ) = { } ^ { t } B \cdot { } ^ { t } A .
+\end{equation*}
+More generally, whenever the matrix product \(A_{1}, A_{2}, \ldots, A_{r}\) is defined,
+
+\begin{equation*}
+{ } ^ { t } ( A _ { 1 } A _ { 2 } \dots A _ { r } ) = { } ^ { t } A _ { r } \dots { } ^ { t } A _ { 2 } { } ^ { t } A _ { 1 } .
+\end{equation*}
+By Theorem \ref{book:statement:2:2:theorem:1} of § \ref{book:section:2:2}, the rank of \(^{t}A\) is also equal to the rank of \(A\).
+
+\setcounter{subsection}{3}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:3:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Rank of a Matrix Product}{Rank of a Matrix Product}}
+\textbf{\thesubsection. Rank of a Matrix Product.} Let \(A\) and \(B\) be arbitrary matrices of sizes \(m \times s\) and \(s \times n\). What can we say about the rank of \(AB\)?
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} The following inequality holds.
+
+\begin{equation*}
+\operatorname{rank} A B \leqslant \min \left\{\operatorname{rank} A, \operatorname{rank} B \right\}.
+\end{equation*}
+\BookStatementStart\OriginalAnchor{085}\textbf{\BookStatementHead{proof}{Proof}.} By \eqref{book:equation:2:3:7:1}, the rows \(C_{(i)}\) and columns \(C^{(j)}\) of the matrix \(C = AB\) are given by
+
+\begin{equation}\label{book:equation:2:3:11:1}
+C _ {(i)} = A _ {(i)} B, \qquad C ^ {(j)} = A B ^ {(j)}.
+\end{equation}
+Interpret the rank of \(A\) as follows.
+
+\begin{equation*}
+r _ {1} = \operatorname{rank}   A = \dim \langle A _ {(1)}, A _ {(2)}, \dots , A _ {(m)} \rangle ,
+\end{equation*}
+We may assume that \(A_{(1)},\ldots,\allowbreak A_{(r_1)}\) are the basis rows. Any required permutation of the rows of \(A\) makes precisely the same permutation of the rows of \(C\), and this elementary transformation of type (I) changes neither the rank of \(A\) nor that of \(C\). Thus
+
+\begin{equation*}
+A _ {(k)} = \sum_ {i = 1} ^ {r _ {1}} \lambda_ {k i} A _ {(i)}, \qquad r _ {1} <   k \leqslant m,
+\end{equation*}
+and by the distributive law (10),
+
+\begin{equation*}
+\begin{aligned}
+C_{(k)} &=A_{(k)}B=\left(\sum_{i=1}^{r_1}\lambda_{ki} A_{(i)}\right)B\\
+&=\sum_{i=1}^{r_1}\lambda_{ki}(A_{(i)}B)
+=\sum_{i=1}^{r_1}\lambda_{ki}C_{(i)},
+\end{aligned}
+\end{equation*}
+so
+
+\begin{equation*}
+\langle C _ {(1)}, \dots , C _ {(m)} \rangle = \langle C _ {(1)}, \dots , C _ {(r _ {1})} \rangle .
+\end{equation*}
+Therefore
+
+\begin{equation*}
+\operatorname{rank} C = \dim \left\langle C _ {(1)}, \dots , C _ {(m)} \right\rangle \leqslant r _ {1} = \operatorname{rank} A.
+\end{equation*}
+Similarly, interpret the rank of \(B\) as the dimension of its column space.
+
+\begin{equation*}
+r _ {2} = \operatorname{rank} B = \dim \langle B ^ {(1)}, B ^ {(2)}, \ldots , B ^ {(n)} \rangle
+\end{equation*}
+Take \(B^{(1)}, \ldots, B^{(r_{2})}\) as the basis columns without loss of generality. Then
+
+\begin{equation*}
+B ^ {(k)} = \sum_ {j = 1} ^ {r _ {2}} \mu_ {k j} B ^ {(j)},
+\end{equation*}
+\begin{equation*}
+\begin{aligned}
+C^{(k)} &=AB^{(k)}
+=A\left(\sum_{j=1}^{r_2}\mu_{kj}B^{(j)}\right)\\
+&=\sum_{j=1}^{r_2}\mu_{kj}AB^{(j)}
+=\sum_{j=1}^{r_2}\mu_{kj}C^{(j)},
+\end{aligned}
+\end{equation*}
+\begin{equation*}
+r _ {2} <   k \leqslant n,
+\end{equation*}
+It follows that
+
+\begin{equation*}
+\operatorname{rank} C = \dim \left\langle C ^ {(1)}, \dots , C ^ {(n)} \right\rangle \leqslant r _ {2} = \operatorname{rank} B.\hspace{.3em}\square
+\end{equation*}
+The inequality can be strict. For example, it is strict when \(A \neq 0\) and \(B \neq 0\) but \(AB\) is zero. See the example in Subsection \ref{book:subsection:2:3:2}. Theorem \ref{book:statement:2:3:theorem:3} says that multiplication cannot increase the rank.
+
+\setcounter{subsection}{4}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:3:5}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Square Matrices}{Square Matrices}}
+\OriginalParagraphAnchor{086}%
+\textbf{\thesubsection. Square Matrices.} Let \((a_{ij})\) be a square matrix of order \(n\) with real entries \(a_{ij}\). The set of all such matrices is usually denoted by \(M_{n}(\mathbb{R})\), or simply \(M_{n}\). As noted at the end of Subsection \ref{book:subsection:2:3:1}, we may regard \(M_{n}(\mathbb{R})\) as a vector space. By Subsection \ref{book:subsection:2:3:2}, the product of any two matrices in \(M_{n}(\mathbb{R})\) again belongs to \(M_{n}(\mathbb{R})\). This product satisfies the associative and distributive laws.
+
+\BookStatementStart\BookStatementLabel{book:statement:2:3:definition:unnumbered:p86}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} The square matrices of any fixed order \(n\) form an associative matrix ring. Scalar multiplication satisfies \(\lambda AB = (\lambda A)B = A(\lambda B)\) for \(\lambda \in \mathbb{R}\), as is readily checked. In view of this, \(M_{n}(\mathbb{R})\) is also called the matrix algebra over \(\mathbb{R}\).
+
+We will have time to get used to these names. Chapter \ref{book:chapter:4} puts the new terminology into a systematic framework. For now, consider the identity matrix \(E = (\delta_{kj})\), where
+
+\begin{equation*}
+\delta_ {k j} = \left\{ \begin{array}{l l} 1, & \IfLabel\; k = j, \\ 0, & \IfLabel\; k \neq j, \end{array} \right.
+\end{equation*}
+is the Kronecker delta. The rank of \(E\) is clearly \(n\). In the matrix multiplication rule \eqref{book:equation:2:3:7:1}, replace \(b_{kj}\) by \(\delta_{kj}\) to obtain
+
+\begin{equation*}
+E A = A = A E, \quad \quad A \in M _ {n} (\mathbb {R}).
+\end{equation*}
+More generally,
+
+\begin{equation}\label{book:equation:2:3:12:1}
+\operatorname{diag} _ {n} (\lambda) A = \lambda A = A \operatorname{diag} _ {n} (\lambda),
+\end{equation}
+where
+
+\begin{equation*}
+\operatorname{diag} _ {n} (\lambda) = \lambda E = \left(\begin{array}{c c c c} \lambda & 0 & \dots & 0 \\ 0 & \lambda & \dots & 0 \\ 0 & 0 & \dots & \lambda \end{array}\right)
+\end{equation*}
+is the scalar matrix introduced in § \ref{book:section:1:3} of Chapter \ref{book:chapter:1}. Thus multiplying a matrix \(A\) by a scalar \(\lambda\) is equivalent to multiplying \(A\) by the corresponding scalar matrix.
+
+Identity \eqref{book:equation:2:3:12:1} expresses the readily verified fact that \(\operatorname{diag}_{n}(\lambda)\) commutes with every matrix \(A\). Its converse is important in applications.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} A matrix in \(M_{n}\) that commutes with every matrix in \(M_{n}\) is a scalar matrix.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Let \(E_{ij}\) be the matrix with a one in row \(i\) and column \(j\) and zero in every other position. If \(Z = (z_{ij})\) is the matrix in the theorem, it commutes in particular with every \(E_{ij}\).
+
+\begin{equation*}
+Z E _ {i j} = E _ {i j} Z, \quad i, j = 1, 2, \dots , n.
+\end{equation*}
+\OriginalParagraphAnchor{087}%
+Multiplying out both sides gives the matrices
+
+\begin{equation*}
+\underset{j}{\begin{pmatrix}
+0 & \dots & z_{1i} & \dots & 0\\
+0 & \dots & z_{2i} & \dots & 0\\[4pt]
+0 & \dots & z_{ni} & \dots & 0
+\end{pmatrix}},\qquad
+\begin{pmatrix}
+0 & 0 & \dots & 0\\[4pt]
+z_{j1} & z_{j2} & \dots & z_{jn}\\[4pt]
+0 & 0 & \dots & 0
+\end{pmatrix}\;{\scriptstyle i}
+\end{equation*}
+whose entries vanish outside column \(j\) and row \(i\), respectively. Comparing their entries gives \(z_{ki} = 0\) for \(k \neq i\) and \(z_{ii} = z_{jj}\). Varying \(i\) and \(j\) yields the result. \BookProofEnd{}
+
+For a given matrix \(A \in M_n(\mathbb{R})\), we may ask whether there exists a matrix \(A' \in M_n(\mathbb{R})\) such that \(AA' = E = A'A\). First observe that
+
+\begin{equation}\label{book:equation:2:3:13:1}
+A A ^ {\prime} = E = A ^ {\prime \prime} A \Longrightarrow A ^ {\prime \prime} = A ^ {\prime}.
+\end{equation}
+Indeed, \(A'' = A''E = A''(AA') = (A''A)A' = EA' = A'\). Thus \(A'\), if it exists, is unique. It is called the inverse matrix of \(A\) and is denoted by \(A^{-1}\).
+
+\begin{equation}\label{book:equation:2:3:14:1}
+A A ^ {- 1} = E = A ^ {- 1} A.
+\end{equation}
+When (14) holds, we say that \(A\) is invertible.
+
+\BookStatementStart\BookStatementLabel{book:statement:2:3:definition:unnumbered:p87}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} A matrix \(A \in M_{n}(\mathbb{R})\) is called a nonsingular matrix if its rows, and hence its columns, are linearly independent. Equivalently, \(A\) has rank \(n\). If its rank is less than \(n\), then \(A\) is called singular.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:5}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} A matrix \(A \in M_{n}(\mathbb{R})\) is invertible if and only if it is nonsingular.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} 1) If \(AB=E\), Theorem \ref{book:statement:2:3:theorem:3} gives
+
+\begin{equation*}
+n = \operatorname{rank} E = \operatorname{rank} A B \leqslant \min \left\{\operatorname{rank} A, \operatorname{rank} B \right\} \leqslant n,
+\end{equation*}
+so \(\operatorname{rank} A = n\). If \(BA=E\), apply the same bound on the rank of a product with the factors reversed.\footnote{Translator’s note. The original states both cases, then gives the rank estimate only for \(AB=E\). When \(BA=E\), the proof uses the rank of \(BA\) in place of the rank of \(AB\).}
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{1}
+\item 
+If \(\operatorname{rank} A = n\), then
+
+\end{enumerate}
+\begin{equation*}
+\langle E ^ {(1)}, \dots , E ^ {(n)} \rangle = \mathbb {R} ^ {n} = \langle A ^ {(1)}, \dots , A ^ {(n)} \rangle ,
+\end{equation*}
+and therefore
+
+\begin{equation}\label{book:equation:2:3:15:1}
+E ^ {(j)} = \sum_ {i = 1} ^ {n} a _ {i j} ^ {\prime} A ^ {(i)}, \qquad 1 \leqslant j \leqslant n,
+\end{equation}
+where the coefficients \(a_{ij}^{\prime}\) of the matrix \(A^{\prime} = (a_{ij}^{\prime}) \in M_{n}(\mathbb{R})\) are uniquely determined. Using equations \eqref{book:equation:2:3:1:1} and \eqref{book:equation:2:3:2:1} of Subsection \ref{book:subsection:2:3:1} of this section, we can rewrite \eqref{book:equation:2:3:15:1} as
+
+\begin{equation*}
+E ^ {(j)} = A A ^ {\prime (j)}, \qquad 1 \leqslant j \leqslant n,
+\end{equation*}
+\OriginalParagraphAnchor{088}%
+whence
+
+\begin{equation*}
+E = (E ^ {(1)}, \ldots , E ^ {(n)}) = (A A ^ {\prime (1)}, \ldots , A A ^ {\prime (n)}) = A A ^ {\prime}.
+\end{equation*}
+Here we have written \(E\) and \(AA'\) in terms of their columns.
+
+Now observe that whenever \(A\) is nonsingular, so is its transpose \(^{t}A\), by Subsection \ref{book:subsection:2:3:3}. The preceding argument therefore gives a matrix \(B\) such that \(^{t}A \cdot B = E\). Using Subsection \ref{book:subsection:2:3:3} once more and setting \(A'' = ^{t}B\), we obtain
+
+\begin{equation*}
+E = ^ {t} E = ^ {t} (^ {t} A \cdot B) = ^ {t} B \cdot^ {t} (^ {t} A) = A ^ {\prime \prime} A.
+\end{equation*}
+Thus
+
+\begin{equation*}
+A A ^ {\prime} = E = A ^ {\prime \prime} A.
+\end{equation*}
+By \eqref{book:equation:2:3:13:1}, \(A'' = A'\). It follows from \eqref{book:equation:2:3:14:1} that \(A' = A^{-1}\), so \(A\) is invertible. \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{corollary}{book:statement:2:3:corollary:1}\textbf{\BookStatementHead{result}{Corollary \BookStatementValue.}} Let \(B\) and \(C\) be nonsingular square matrices of orders \(m\) and \(n\), respectively, and let \(A\) be any \(m \times n\) matrix. Then
+
+\begin{equation*}
+\operatorname{rank} B A C = \operatorname{rank} A.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By Theorems \ref{book:statement:2:3:theorem:3} and \ref{book:statement:2:3:theorem:5},
+
+\begin{equation*}
+\begin{aligned}
+\operatorname{rank}(BAC)&\leqslant \operatorname{rank}(BA)=\operatorname{rank}\bigl(BA(CC^{-1})\bigr)\\
+&=\operatorname{rank}\bigl((BAC)C^{-1}\bigr)\leqslant\operatorname{rank}(BAC).
+\end{aligned}
+\end{equation*}
+so the rank of \(BAC\) equals the rank of \(BA\). The same argument gives
+
+\begin{equation*}
+\operatorname{rank} B A = \operatorname{rank} A.\hspace{.3em}\square
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{corollary}{book:statement:2:3:corollary:2}\textbf{\BookStatementHead{result}{Corollary \BookStatementValue.}} If \(A, B \in M_n(\mathbb{R})\) and either \(AB = E\) or \(BA = E\), then \(B = A^{-1}\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Part 1 of the proof of Theorem \ref{book:statement:2:3:theorem:5} shows that either \(AB = E\) or \(BA = E\) implies \(\operatorname{rank} A = n\). Thus \(A\) is nonsingular and hence invertible. Multiplication by \(A^{-1}\) on the left in the first case and on the right in the second gives the result. \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{corollary}{book:statement:2:3:corollary:3}\textbf{\BookStatementHead{result}{Corollary \BookStatementValue.}} If \(A, B, \ldots, C, D\) are nonsingular \(n \times n\) matrices, then the product \(AB \ldots CD\) is also nonsingular and
+
+\begin{equation*}
+(A B \dots C D) ^ {- 1} = D ^ {- 1} C ^ {- 1} \dots B ^ {- 1} A ^ {- 1}.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Corollary \ref{book:statement:2:3:corollary:1} gives the nonsingularity of \(G = AB \ldots CD\), and the identity \(G^{-1} = D^{-1}C^{-1} \ldots B^{-1}A^{-1}\) follows directly.
+
+\begin{equation*}
+\begin{array}{r l} G (D ^ {- 1} C ^ {- 1} \dots B ^ {- 1} A ^ {- 1}) & = A B \dots C (D D ^ {- 1}) C ^ {- 1} \dots B ^ {- 1} A ^ {- 1} = \\ & = A B \dots (C C ^ {- 1}) \dots B ^ {- 1} A ^ {- 1} = \dots = E.\hspace{.3em}\square \end{array}
+\end{equation*}
+\OriginalParagraphAnchor{089}%
+Subsection \ref{book:subsection:2:3:7} presents a convenient method of finding the inverse of a matrix in practice. It also gives another proof of Theorem \ref{book:statement:2:3:theorem:5}.
+
+An explicit formula for \(A^{-1}\) will be given in Chapter \ref{book:chapter:3}. For now, note that computing \(A^{-1}\) for a matrix \(A\) with numerical entries, or multiplying two matrices, usually requires many operations. In practice one encounters matrices of order \(n = 100\) or higher. For two such matrices \(A\) and \(B\), finding the product \(C = AB\) requires computing \(n^{2}\) entries \(c_{ij}\) by \eqref{book:equation:2:3:7:1} or \eqref{book:equation:2:3:9:1}. Each entry requires \(n\) multiplications and \(n - 1\) additions. This gives a total of \((2n - 1)n^{2}\) operations, about two million when \(n = 100\). Modern computers handle this quite easily, but finding a power \(A^{m}\) of a matrix \(A\) with exponent \(m \geqslant 1000\) involves much more work. By definition, \(A^{m} = AA^{m-1}\). Associativity implies the more general identity \(A^{m} = A^{k}A^{m-k}, 0 \leqslant k \leqslant m\). See the \hyperref[book:statement:2:3:corollary:unnumbered:p83]{corollary} to Theorem \ref{book:statement:2:3:theorem:2}. Chapter \ref{book:chapter:4} will return to this in a more general setting. The methods for computing \(A^{m}\) exploit either the particular form of \(A\) or techniques from linear algebra. The following three examples illustrate them.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:3:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} If
+
+\begin{equation*}
+A = \operatorname{diag} (\alpha_ {1}, \dots , \alpha_ {n}) = \left(\begin{array}{c c c} \alpha_ {1} & \dots & 0 \\ 0 & \dots & \alpha_ {n} \end{array}\right),
+\end{equation*}
+then clearly
+
+\begin{equation*}
+A ^ {m} = \operatorname{diag} (\alpha_ {1} ^ {m}, \ldots , \alpha_ {n} ^ {m}) = \left(\begin{array}{c c c} \alpha_ {1} ^ {m} & \ldots & 0 \\ 0 & \ldots & \alpha_ {n} ^ {m} \end{array}\right).
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:3:example:2}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let
+
+\begin{equation*}
+A = \left(\begin{array}{c c} a & c \\ 0 & b \end{array}\right).
+\end{equation*}
+For \(a\neq b\), induction on \(m\geqslant 1\) gives\footnote{Translator’s note. The quotient in the original requires \(a\neq b\). The polynomial on the right is defined also when \(a=b\) and gives the formula in that case.}
+
+\begin{equation*}
+A ^ {m} = \left(\begin{array}{c c} a ^ {m} & c \frac {a ^ {m} - b ^ {m}}{a - b} \\ 0 & b ^ {m} \end{array}\right),
+\end{equation*}
+where
+
+\begin{equation*}
+\frac {a ^ {m} - b ^ {m}}{a - b} = \sum_{k=0}^{m-1} a^{m-1-k} b^k.
+\end{equation*}
+In particular, when \(a = b\) we get
+
+\begin{equation*}
+\left(\begin{array}{c c} a & c \\ 0 & b \end{array}\right) ^ {m} = \left(\begin{array}{c c} a ^ {m} & m a ^ {m - 1} c \\ 0 & a ^ {m} \end{array}\right).
+\end{equation*}
+\BookStatementStart\OriginalAnchor{090}\BookNumberedStatement{example}{book:statement:2:3:example:3}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Induction on the positive integer \(m\) shows that the \(m\)th power of the matrix
+
+\begin{equation*}
+A = \left(\begin{array}{c c} 0 & 1 \\ 1 & 1 \end{array}\right)
+\end{equation*}
+is
+
+\begin{equation}\label{book:equation:2:3:16:1}
+A ^ {m} = \left(\begin{array}{c c} f _ {m - 1} & f _ {m} \\ f _ {m} & f _ {m + 1} \end{array}\right),
+\end{equation}
+where the integers \(f_{0}=0\), \(f_{1}=1\), \(f_{2}=1\), \(f_{3}=2\), … are defined by the recurrence
+
+\begin{equation*}
+f _ {m + 1} = f _ {m} + f _ {m - 1}.
+\end{equation*}
+These are the Fibonacci numbers. See Example \ref{book:statement:1:3:example:2} at the end of § \ref{book:section:1:3} of Chapter \ref{book:chapter:1}.
+
+Introduce the matrix
+
+\begin{equation*}
+B = \left(\begin{array}{c c} - \frac {\lambda_ {2}}{5} & \frac {1}{5} \\ - \sqrt {5} \lambda_ {1} & \sqrt {5} \end{array}\right)
+\end{equation*}
+of determinant 1, as in § \ref{book:section:1:4} of Chapter \ref{book:chapter:1}, where
+
+\begin{equation*}
+\lambda_ {1} = \frac {1 + \sqrt {5}}{2}, \quad \lambda_ {2} = \frac {1 - \sqrt {5}}{2}.
+\end{equation*}
+A short calculation gives
+
+\begin{equation*}
+B ^ {- 1} = \left(\begin{array}{c c} \sqrt {5} & - \frac {1}{5} \\ \sqrt {5} \lambda_ {1} & - \frac {\lambda_ {2}}{5} \end{array}\right), \qquad A = B ^ {- 1} \cdot \left(\begin{array}{c c} \lambda_ {1} & 0 \\ 0 & \lambda_ {2} \end{array}\right) \cdot B.
+\end{equation*}
+Now suppose three \(n \times n\) matrices \(A\), \(B\), and \(C\), with \(B\) nonsingular, satisfy \(A = B^{-1}CB\). Then
+
+\begin{equation*}
+A ^ {m} = B ^ {- 1} C B \cdot B ^ {- 1} C B \cdot B ^ {- 1} C B \cdot \ldots \cdot B ^ {- 1} C B = B ^ {- 1} C ^ {m} B
+\end{equation*}
+The inner factors \(BB^{-1}\) cancel because they are equal to \(E\). Combining Example \ref{book:statement:2:3:example:1} with \eqref{book:equation:2:3:16:1} gives
+
+\begin{equation*}
+\begin{aligned}
+\begin{pmatrix} f_{m-1}&f_m\\ f_m&f_{m+1} \end{pmatrix}
+&= A^m = B^{-1}\begin{pmatrix} \lambda_1&0\\0&\lambda_2 \end{pmatrix}^{m}B\\[3pt]
+&= B^{-1}\begin{pmatrix} \lambda_1^m&0\\0&\lambda_2^m \end{pmatrix}B\\[3pt]
+&= \begin{pmatrix} \sqrt{5}& -\tfrac15\\ \sqrt{5}\lambda_1&-\tfrac{\lambda_2}{5}\end{pmatrix}
+\begin{pmatrix} \lambda_1^m&0\\0&\lambda_2^m \end{pmatrix}B\\[3pt]
+&= \begin{pmatrix}
+\sqrt{5}\lambda_1^{m}& -\tfrac{\lambda_2^m}{5}\\
+\sqrt{5}\lambda_1^{m+1}&-\tfrac{\lambda_2^{m+1}}5
+\end{pmatrix}
+\begin{pmatrix} -\tfrac{\lambda_2}{5}&\tfrac15\\ -\sqrt{5}\lambda_1&\sqrt{5} \end{pmatrix}\\[3pt]
+&= \begin{pmatrix}
+*&\tfrac1{\sqrt{5}}(\lambda_1^m-\lambda_2^m)\\
+*&*
+\end{pmatrix}
+\end{aligned}
+\end{equation*}
+The asterisks mark entries we do not need.
+
+\OriginalParagraphAnchor{091}%
+Comparing the matrix entries on the two sides gives the \(m\)th Fibonacci number.
+
+\begin{equation*}
+f _ {m} = \frac {\lambda_ {1} ^ {m} - \lambda_ {2} ^ {m}}{\sqrt {5}} = \frac {1}{\sqrt {5}} \left\{\left(\frac {1 + \sqrt {5}}{2}\right) ^ {m} - \left(\frac {1 - \sqrt {5}}{2}\right) ^ {m} \right\}.
+\end{equation*}
+We thus have \(f_{m} \sim \frac{1}{\sqrt{5}}\lambda_{1}^{m}\) for large \(m\), so its growth is asymptotically geometric, since \(\lim_{m \to \infty} \left( \frac{1 - \sqrt{5}}{2} \right)^{m} = 0\).
+
+\setcounter{subsection}{5}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:3:6}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Equivalence Classes of Matrices}{Equivalence Classes of Matrices}}
+\textbf{\thesubsection. Equivalence Classes of Matrices.} As in the proof of Theorem \ref{book:statement:2:3:theorem:4}, write \(E_{st}\) for the \(m \times m\) matrix with a one in row \(s\) and column \(t\) and zeros everywhere else. Such matrices are sometimes called matrix units. Consider the following types of elementary matrix in \(M_m(\mathbb{R})\).
+
+\begin{equation*}
+\begin{aligned}
+F_{s,t}&= E-E_{ss}-E_{tt}+E_{st}+E_{ts}\\
+&=\begin{pmatrix}
+1&&&&&&&&\\
+&\ddots&&&&&&&\\
+&&0&&&&1&&\\
+&&&\ddots&&&&&\\
+&&&&1&&&&\\
+&&&&&\ddots&&&\\
+&&1&&&&0&&\\
+&&&&&&&\ddots&\\
+&&&&&&&&1
+\end{pmatrix},\quad s\neq t;
+\end{aligned}\tag{I}
+\end{equation*}
+\begin{equation*}
+\begin{aligned}
+F_{s,t}(\lambda)&=E+\lambda E_{st}\\
+&=\begin{pmatrix}
+1&&&&&&\\
+&\ddots&&&&&\\
+\cdots&\cdots&1&\cdots&\lambda&\cdots&\cdots\\
+&&&\ddots&&&\\
+&&&&1&&\\
+&&&&&\ddots&\\
+&&&&&&1
+\end{pmatrix},\quad s\neq t;
+\end{aligned}\tag{II}
+\end{equation*}
+\begin{equation*}
+F _ {s} (\lambda) = E + (\lambda - 1) E _ {s s} = \operatorname{diag} (1, \dots , 1, \lambda , 1, \dots , 1), \quad \lambda \neq 0.\tag{III}
+\end{equation*}
+Let \(A\) be an arbitrary \(m \times n\) matrix. It is easy to check that \(A' = FA\) results from applying an elementary row operation of type (I) or (II) to \(A\), according as \(F = F_{s,t}\) or \(F = F_{s,t}(\lambda)\).
+
+When \(F = F_{s}(\lambda)\), we call the operation an elementary row operation of type (III). It multiplies row \(s\), denoted by \(A_{(s)}\), by \(\lambda\). Similarly, right multiplication uses an elementary matrix of order \(n\). Then \(A'' = AF\) is obtained from \(A\) by an elementary column operation.\footnote{\label{trnote:elementary-matrix-orders}Translator’s note. The original retains the notation \(F\) from left multiplication. For an \(m\times n\) matrix \(A\), the elementary matrix used on the left has order \(m\), while the one used on the right has order \(n\).} We already know from Subsection \ref{book:subsection:2:2:2} of § \ref{book:section:2:2} and Exercise \ref{book:statement:2:2:exercise:2} of § \ref{book:section:2:2} that elementary row and column operations of types (I) and (II) reduce \(A\) to a matrix with a nonsingular diagonal block
+\OriginalAnchor{092}
+of size \(r \times r\) in its upper left corner, where \(r = \operatorname{rank} A\). If \(r = 0\), then \(A\) is the zero matrix. Since
+
+\begin{equation*}
+\begin{aligned}
+&\begin{pmatrix}
+a_1&&&&&&\\
+&a_2&&&&&\\
+&&\ddots&&&&\\
+&&&a_r&&&\\
+&&&&0&&\\
+&&&&&\ddots&\\
+&&&&&&0
+\end{pmatrix}\\
+&\quad=F_1(a_1)F_2(a_2)\dots F_r(a_r)
+\begin{pmatrix}
+1&&&&&&\\
+&1&&&&&\\
+&&\ddots&&&&\\
+&&&1&&&\\
+&&&&0&&\\
+&&&&&\ddots&\\
+&&&&&&0
+\end{pmatrix},
+\end{aligned}
+\end{equation*}
+we can use elementary operations of type (III) to reduce \(A\) to the form
+
+\begin{equation}\label{book:equation:2:3:17:1}
+\left(\begin{array}{c c} E _ {r} & 0 \\ 0 & 0 \end{array}\right)
+\end{equation}
+Here \(E_{r}\) is the identity matrix in \(M_{r}(\mathbb{R})\), and the zeros denote zero matrices of sizes \(r \times (n-r)\), \((m-r) \times r\), and \((m-r) \times (n-r)\). Thus
+
+\begin{equation}\label{book:equation:2:3:18:1}
+P _ {k} P _ {k - 1} \dots P _ {1} A Q _ {1} Q _ {2} \dots Q _ {l} = \left(\begin{array}{c c} E _ {r} & 0 \\ 0 & 0 \end{array}\right),
+\end{equation}
+where \(P_{i}\) are elementary matrices of order \(m\), and \(Q_{j}\) are elementary matrices of order \(n\).
+
+We have noted several times that elementary operations are reversible. This corresponds to the existence of the inverses
+
+\begin{equation*}
+\begin{array}{c} (F _ {s, t}) ^ {- 1} = F _ {s, t}, \qquad F _ {s, t} (\lambda) ^ {- 1} = F _ {s, t} (- \lambda), \\ F _ {s} (\lambda) ^ {- 1} = F _ {s} (\lambda^ {- 1}). \end{array}
+\end{equation*}
+By Corollary \ref{book:statement:2:3:corollary:3} to Theorem \ref{book:statement:2:3:theorem:5}, \(P = P_k P_{k-1} \ldots P_1\) and \(Q = Q_1 Q_2 \ldots Q_l\) are also invertible.
+
+\begin{equation*}
+P ^ {- 1} = P _ {1} ^ {- 1} \dots P _ {k - 1} ^ {- 1} P _ {k} ^ {- 1}, \qquad Q ^ {- 1} = Q _ {l} ^ {- 1} \dots Q _ {2} ^ {- 1} Q _ {1} ^ {- 1}.
+\end{equation*}
+Observe that \(P_{i}^{-1}, Q_{j}^{-1}\) are elementary matrices.
+
+Two \(m \times n\) matrices \(A\) and \(B\) are called equivalent, written \(A \sim B\), if there exist nonsingular matrices \(P\) and \(Q\) of orders \(m\) and \(n\), respectively, such that \(B = PAQ\).
+
+The relation \ensuremath{\sim} is readily seen to be an equivalence relation.
+
+\BookHangingLabel{0}{i)}\(A\sim A\) \((P = E_{m},Q = E_{n})\);
+
+\BookHangingLabel{0}{ii)}\OriginalAnchor{093}\(A \sim B \Longrightarrow B \sim A\), since \(B = PAQ \Longrightarrow A = P^{-1}BQ^{-1}\).
+\BookHangingLabel{0}{iii)}If \(B = P'AQ'\), then \(C = P''BQ'' \Longrightarrow C = PAQ\), where \(P = P''P'\) and \(Q = Q'Q''\).
+
+By the general principles in § \ref{book:section:1:6} of Chapter \ref{book:chapter:1}, the set of all matrices of size \(m \times n\) is partitioned by the relation \(\sim\) into disjoint classes of equivalent matrices. Since equivalent matrices have the same rank, by Corollary \ref{book:statement:2:3:corollary:1} to Theorem \ref{book:statement:2:3:theorem:5}, the argument leading to \eqref{book:equation:2:3:18:1} shows that the matrices in \eqref{book:equation:2:3:17:1} can serve as class representatives.
+
+We thus obtain the following result.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:6}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} The set of matrices of size \(m \times n\) splits into \(p = \min(m, n) + 1\) equivalence classes. All matrices of rank \(r\) belong to the class represented by \eqref{book:equation:2:3:17:1}.
+
+\BookStatementStart\BookStatementLabel{book:statement:2:3:corollary:unnumbered:p93}{Corollary}\textbf{\BookStatementHead{result}{Corollary.}} Every nonsingular matrix of size \(n \times n\) can be written as a product of elementary matrices.
+
+Indeed, all nonsingular matrices of order \(n\) have rank \(n\) and belong to a single class represented by the identity matrix. Rewriting \eqref{book:equation:2:3:18:1}
+
+\begin{equation*}
+P _ {k} P _ {k - 1} \dots P _ {1} A Q _ {1} Q _ {2} \dots Q _ {l} = E,
+\end{equation*}
+in the form
+
+\begin{equation}\label{book:equation:2:3:19:1}
+A = P _ {1} ^ {- 1} \dots P _ {k - 1} ^ {- 1} P _ {k} ^ {- 1} Q _ {l} ^ {- 1} \dots Q _ {2} ^ {- 1} Q _ {1} ^ {- 1},
+\end{equation}
+gives the desired result. \BookProofEnd{}
+
+The factorization of \(A\) into elementary matrices need not be unique. Its existence is already useful, for instance in finding the inverse matrix. From \eqref{book:equation:2:3:19:1} we obtain
+
+\begin{equation*}
+A ^ {- 1} = Q _ {1} Q _ {2} \dots Q _ {l} P _ {k} P _ {k - 1} \dots P _ {1} = Q P.
+\end{equation*}
+\setcounter{subsection}{6}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:3:7}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Computing the Inverse Matrix}{Computing the Inverse Matrix}}
+\textbf{\thesubsection. Computing the Inverse Matrix.} In the argument of Subsection \ref{book:subsection:2:3:6}, use only row operations and start with the augmented matrix \((A\mid E)\) of size \(n \times 2n\). If \(A \in M_{n}(\mathbb{R})\) is nonsingular, this gives the sequence
+
+\begin{equation*}
+\begin{array}{c} (A \mid E) \xrightarrow {P _ {1}} (P _ {1} A \mid P _ {1} E) \xrightarrow {P _ {2}} \dots \\ \dots \xrightarrow {P _ {k}} (P _ {k} \dots P _ {2} P _ {1} A \mid P _ {k} \dots P _ {2} P _ {1} E) = (E \mid A ^ {\prime}). \end{array}
+\end{equation*}
+The sequence ends at step \(k\) when the left half of the augmented matrix has become the identity matrix \(E\). The right half then gives the unique answer \(A' = A^{-1}\). For a singular matrix \(A\), the process may end sooner, with \(A\) in echelon form and its rank determined.
+
+\OriginalParagraphAnchor{094}%
+In the matrix realization used at the start of Subsection \ref{book:subsection:2:3:6}, taking \(n = 3\) gives
+
+\begin{equation*}
+\begin{array}{c} F _ {1, 2} (- 3) = \left(\begin{array}{c c c} 1 & - 3 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{array}\right), \qquad F _ {3, 2} (4) = \left(\begin{array}{c c c} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 4 & 1 \end{array}\right), \\ F _ {1, 3} = \left(\begin{array}{c c c} 0 & 0 & 1 \\ 0 & 1 & 0 \\ 1 & 0 & 0 \end{array}\right). \end{array}
+\end{equation*}
+In practice, we carry out the prescribed elementary row operations directly, without writing the elementary matrices of size \(n \times n\) on the left. The matrices \(P_{i}\) specify which operations to perform.
+
+Recall what the symbols mean.
+
+\(P_{i}=F_{s,t}\) means exchange rows \(s\) and \(t\).
+
+\(P_{i}=F_{s,t}(\lambda)\) means add to row \(s\) row \(t\) multiplied by \(\lambda\).
+
+\(P_{i}=F_{s}(\lambda)\) means multiply row \(s\) by \(\lambda\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:3:example:4}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let
+
+\begin{equation*}
+A = \left(\begin{array}{c c c} 0 & 2 & 0 \\ 1 & 1 & - 1 \\ 2 & 1 & - 1 \end{array}\right).
+\end{equation*}
+We obtain
+
+\begingroup\allowdisplaybreaks[1]
+\begin{gather*}
+(A\mid E)=\left(\begin{array}{rrrIrrr}
+0 & 2 & 0 & 1 & 0 & 0 \\
+1 & 1 & -1 & 0 & 1 & 0 \\
+2 & 1 & -1 & 0 & 0 & 1
+\end{array}\right)\xrightarrow{F_{1,2}}\left(\begin{array}{rrrIrrr}
+1 & 1 & -1 & 0 & 1 & 0 \\
+0 & 2 & 0 & 1 & 0 & 0 \\
+2 & 1 & -1 & 0 & 0 & 1
+\end{array}\right) \\[3pt]
+\xrightarrow{F_{3,1}(-2)}\left(\begin{array}{rrrIrrr}
+1 & 1 & -1 & 0 & 1 & 0 \\
+0 & 2 & 0 & 1 & 0 & 0 \\
+0 & -1 & 1 & 0 & -2 & 1
+\end{array}\right) \\[3pt]
+\xrightarrow{F_{2}(1/2)}\left(\begin{array}{rrrIrrr}
+1 & 1 & -1 & 0 & 1 & 0 \\
+0 & 1 & 0 & 1/2 & 0 & 0 \\
+0 & -1 & 1 & 0 & -2 & 1
+\end{array}\right) \\[3pt]
+\xrightarrow{F_{1,2}(-1)}\left(\begin{array}{rrrIrrr}
+1 & 0 & -1 & -1/2 & 1 & 0 \\
+0 & 1 & 0 & 1/2 & 0 & 0 \\
+0 & -1 & 1 & 0 & -2 & 1
+\end{array}\right) \\[3pt]
+\xrightarrow{F_{3,2}(1)}\left(\begin{array}{rrrIrrr}
+1 & 0 & -1 & -1/2 & 1 & 0 \\
+0 & 1 & 0 & 1/2 & 0 & 0 \\
+0 & 0 & 1 & 1/2 & -2 & 1
+\end{array}\right) \\[3pt]
+\xrightarrow{F_{1,3}(1)}\left(\begin{array}{rrrIrrr}
+1 & 0 & 0 & 0 & -1 & 1 \\
+0 & 1 & 0 & 1/2 & 0 & 0 \\
+0 & 0 & 1 & 1/2 & -2 & 1
+\end{array}\right).
+\end{gather*}
+\endgroup
+\OriginalParagraphAnchor{095}%
+Thus
+
+\begin{equation*}
+A ^ {- 1} = \left(\begin{array}{c c c} 0 & - 1 & 1 \\ 1 / 2 & 0 & 0 \\ 1 / 2 & - 2 & 1 \end{array}\right).
+\end{equation*}
+To save space, we can group several operations of the same kind into a single step.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:3:example:5}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let
+
+\begin{equation*}
+A = \left(\begin{array}{c c c c} - 1 & 1 & 1 & 1 \\ 1 & - 1 & 1 & 1 \\ 1 & 1 & - 1 & 1 \\ 1 & 1 & 1 & - 1 \end{array}\right).
+\end{equation*}
+We obtain
+
+\begingroup\allowdisplaybreaks[1]
+\begin{gather*}
+(A\mid E)=\left(\begin{array}{rrrrIrrrr}
+-1 & 1 & 1 & 1 & 1 & 0 & 0 & 0 \\
+1 & -1 & 1 & 1 & 0 & 1 & 0 & 0 \\
+1 & 1 & -1 & 1 & 0 & 0 & 1 & 0 \\
+1 & 1 & 1 & -1 & 0 & 0 & 0 & 1
+\end{array}\right) \\[3pt]
+\xrightarrow{\substack{F_{1,4}(1)\\F_{1,3}(1)\\F_{1,2}(1)}}\left(\begin{array}{rrrrIrrrr}
+2 & 2 & 2 & 2 & 1 & 1 & 1 & 1 \\
+1 & -1 & 1 & 1 & 0 & 1 & 0 & 0 \\
+1 & 1 & -1 & 1 & 0 & 0 & 1 & 0 \\
+1 & 1 & 1 & -1 & 0 & 0 & 0 & 1
+\end{array}\right) \\[3pt]
+\xrightarrow{F_{1}(1/2)}\left(\begin{array}{rrrrIrrrr}
+1 & 1 & 1 & 1 & 1/2 & 1/2 & 1/2 & 1/2 \\
+1 & -1 & 1 & 1 & 0 & 1 & 0 & 0 \\
+1 & 1 & -1 & 1 & 0 & 0 & 1 & 0 \\
+1 & 1 & 1 & -1 & 0 & 0 & 0 & 1
+\end{array}\right) \\[3pt]
+\xrightarrow{\substack{F_{4,1}(-1)\\F_{3,1}(-1)\\F_{2,1}(-1)}}\left(\begin{array}{rrrrIrrrr}
+1 & 1 & 1 & 1 & 1/2 & 1/2 & 1/2 & 1/2 \\
+0 & -2 & 0 & 0 & -1/2 & 1/2 & -1/2 & -1/2 \\
+0 & 0 & -2 & 0 & -1/2 & -1/2 & 1/2 & -1/2 \\
+0 & 0 & 0 & -2 & -1/2 & -1/2 & -1/2 & 1/2
+\end{array}\right) \\[3pt]
+\xrightarrow{\substack{F_{4}(-1/2)\\F_{3}(-1/2)\\F_{2}(-1/2)}}\left(\begin{array}{rrrrIrrrr}
+1 & 1 & 1 & 1 & 1/2 & 1/2 & 1/2 & 1/2 \\
+0 & 1 & 0 & 0 & 1/4 & -1/4 & 1/4 & 1/4 \\
+0 & 0 & 1 & 0 & 1/4 & 1/4 & -1/4 & 1/4 \\
+0 & 0 & 0 & 1 & 1/4 & 1/4 & 1/4 & -1/4
+\end{array}\right) \\[3pt]
+\xrightarrow{\substack{F_{1,4}(-1)\\F_{1,3}(-1)\\F_{1,2}(-1)}}\left(\begin{array}{rrrrIrrrr}
+1 & 0 & 0 & 0 & -1/4 & 1/4 & 1/4 & 1/4 \\
+0 & 1 & 0 & 0 & 1/4 & -1/4 & 1/4 & 1/4 \\
+0 & 0 & 1 & 0 & 1/4 & 1/4 & -1/4 & 1/4 \\
+0 & 0 & 0 & 1 & 1/4 & 1/4 & 1/4 & -1/4
+\end{array}\right).
+\end{gather*}
+\endgroup
+Thus \(A^{-1} = (1/4)A\).
+
+In this example, we could have avoided the row operations. The product of a singular square matrix and any square matrix of the same order is singular by Theorem \ref{book:statement:2:3:theorem:3}, whereas
+
+\begin{equation*}
+A ^ {2} = \left(\begin{array}{c c c c} 4 & 0 & 0 & 0 \\ 0 & 4 & 0 & 0 \\ 0 & 0 & 4 & 0 \\ 0 & 0 & 0 & 4 \end{array}\right) = 4 E,
+\end{equation*}
+\OriginalParagraphAnchor{096}%
+This implies that \(A\) is nonsingular and that \(A^{-1}\) exists. It follows that
+
+\begin{equation*}
+A = A ^ {2} A ^ {- 1} = 4 E \cdot A ^ {- 1} = 4 A ^ {- 1} \Longrightarrow A ^ {- 1} = \frac {1}{4} A.
+\end{equation*}
+\BookStatementStart\BookStatementLabel{book:statement:2:3:remark:unnumbered:p96}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} A common mistake when performing a sequence of row operations is to use the old entries of a row that an earlier operation has already changed. For example, the instruction
+
+\begin{equation*}
+A \underset { \begin{array}{c} F _ {1, 2} (1) \end{array} } {\overset {F _ {2, 1} (1)} {\longrightarrow}} A ^ {\prime}
+\end{equation*}
+is ambiguous. Should we apply \(F_{1,2}(1)\) followed by \(F_{2,1}(1)\), apply \(F_{2,1}(1)\) followed by \(F_{1,2}(1)\), or apply both at once? These choices give different expressions for the rows \(A_{(1)}^{\prime}\) and \(A_{(2)}^{\prime}\). In Example \ref{book:statement:2:3:example:5} each group consists of commuting operations of the same kind. To implement this method on a computer, it is natural to specify an order for the entire sequence of elementary operations.\footnote{Translator’s note. The operations grouped in each step of Example \ref{book:statement:2:3:example:5} commute, so their order within that step does not affect the result. The type of operation alone does not guarantee this.}
+
+This method of computing the rank or inverse is called \(P\)-reduction, or more generally \((P, Q)\)-reduction to the normal form \eqref{book:equation:2:3:17:1}.
+
+\setcounter{subsection}{7}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:2:3:8}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}The Solution Space}{The Solution Space}}
+\textbf{\thesubsection. The Solution Space.} The opening remarks in § \ref{book:section:2:2} and § \ref{book:section:2:3} show that a system of linear equations with coefficient matrix \(A\) of size \(m \times n\) and column of constant terms \(B \in \mathbb{R}^{m}\) can be written compactly as
+
+\begin{equation}\label{book:equation:2:3:20:1}
+A X = B
+\end{equation}
+Here \(X = [x_{1}, \ldots, x_{n}]\) is a column of height \(n\). If \(m = n\) and the square matrix \(A\) is nonsingular, as in Subsection \ref{book:subsection:2:3:5}, multiplying (20) on the left by \(A^{-1}\) gives the unique solution \(X = EX = (A^{-1}A)X = A^{-1}(AX) = A^{-1}B\). This convenient notation still leaves the task of finding the inverse matrix \(A^{-1}\). At the very least, the matrix formalism has a certain elegance. We now use it to describe all solutions of the homogeneous linear system
+
+\begin{equation}\label{book:equation:2:3:21:1}
+A X = 0.
+\end{equation}
+We already know in effect that if \(X^{(1)}\) and \(X^{(2)}\) are solutions of this homogeneous system, so is every linear combination of them:
+
+\begin{equation*}
+A (\alpha_ {1} X ^ {(1)} + \alpha_ {2} X ^ {(2)}) = \alpha_ {1} A X ^ {(1)} + \alpha_ {2} A X ^ {(2)} = 0.
+\end{equation*}
+The solution space of the homogeneous system is therefore the linear span
+
+\begin{equation*}
+V _ {A} = \left\langle X \in \mathbb {R} ^ {n} \mid A X = 0 \right\rangle \subset \mathbb {R} ^ {n}.
+\end{equation*}
+\OriginalParagraphAnchor{097}%
+Let \(s = \dim V_A\) and \(r = \operatorname{rank} A\). By definition, \(s \leqslant n\) and \(r \leqslant \min(m, n)\). How are \(s\) and \(r\) related?
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:7}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} The dimensions satisfy \(r + s = n\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Choose a basis \(X^{(1)},\ldots,\allowbreak X^{(s)}\) of the span \(V_{A}\) and extend it to a basis \(X^{(1)},\ldots,\allowbreak X^{(s)},X^{(s+1)},\ldots,\allowbreak X^{(n)}\) of the whole space \(\mathbb{R}^{n}\). This is always possible, as the proof of Theorem \ref{book:statement:2:1:theorem:2} in § \ref{book:section:2:1} shows. See also Exercise \ref{book:statement:2:1:exercise:6} of § \ref{book:section:2:1}. For any vector \(X=\sum_{i=1}^{n}\alpha_{i}X^{(i)}\in\mathbb{R}^{n}\), we have
+
+\begin{equation*}
+A X = \sum_ {i = 1} ^ {n} \alpha_ {i} A X ^ {(i)} = \alpha_ {s + 1} A X ^ {(s + 1)} + \dots + \alpha_ {n} A X ^ {(n)},
+\end{equation*}
+Thus the span
+
+\begin{equation*}
+\begin{aligned}
+V_{\mathrm{B}}(A)
+&=\langle A^{(1)},\ldots,A^{(n)}\rangle\\
+&=\langle x_1 A^{(1)}+\cdots+x_n A^{(n)}\mid x_i\in\mathbb{R}\rangle\\
+&=\langle AX\mid X\in\mathbb{R}^{n}\rangle\subset\mathbb{R}^{m},
+\end{aligned}
+\end{equation*}
+called the column space of \(A\) in § \ref{book:section:2:2}, is equal to the span \(\langle AX^{(s+1)},\ldots,\allowbreak AX^{(n)}\rangle\).\footnote{Translator’s note. The printed edition gives the coefficients \(x_i\) the condition \(x_i\in\mathbb{R}^{n}\). The coefficients satisfy \(x_i\in\mathbb{R}\) and form the entries of the vector \(X\in\mathbb{R}^{n}\).}
+
+In particular, \(r = \dim V_{\mathrm{B}}(A) \leqslant n - s\). The vectors \(AX^{(s+1)}, \ldots, AX^{(n)}\) are linearly independent. Indeed,
+
+\begin{equation*}
+0 = \sum_ {k \geqslant s + 1} \beta_ {k} A X ^ {(k)} = A \Big (\sum_ {k \geqslant s + 1} \beta_ {k} X ^ {(k)} \Big)
+\end{equation*}
+implies that \(\sum_{k\geqslant s+1}\beta_{k}X^{(k)}\in V_{A}\). By the choice of \(X^{(s+1)},\ldots,\allowbreak X^{(n)}\), this is possible only if \(\beta_{s+1}=\ldots=\beta_{n}=0\). Thus \(r = n - s\). \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:2:3:remark:unnumbered:p97}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} In the language of linear maps, as in Subsection \ref{book:subsection:2:3:1} of § \ref{book:section:2:3},
+
+\begin{equation*}
+V _ {A} = \operatorname{Ker} \varphi_ {A}, \quad V _ {\mathrm{B}} (A) = \operatorname{Im} \varphi_ {A}
+\end{equation*}
+are the kernel and image of the map \(\varphi_{A}: \mathbb{R}^{n} \rightarrow \mathbb{R}^{m}\) associated with \(A\). Here this approach serves primarily to motivate the matrix concepts.
+
+To find a basis of \(V_{A}\), choose from \(A\) a set of \(r\) basis columns, either by reducing \(A\) to echelon form or by the procedure in Chapter \ref{book:chapter:3}. By permuting columns, or equivalently by renumbering the unknowns, we may arrange for the first \(r\) columns \(A^{(1)},\ldots,\allowbreak A^{(r)}\) to be the basis columns. Then among the new unknowns \(x_{1}^{\prime},x_{2}^{\prime},\ldots,\allowbreak x_{n}^{\prime}\), the leading unknowns are \(x_{1}^{\prime},\ldots,\allowbreak x_{r}^{\prime}\). Every family of \(r+1\) columns \(A^{(1)},\ldots,\allowbreak A^{(r)}, A^{(r+k)}, k>0\) is linearly dependent. By Theorem \ref{book:statement:2:1:theorem:1}(v) in § \ref{book:section:2:1}, we can write the relations
+
+\begin{equation*}
+x _ {1} ^ {(k)} A ^ {(1)} + x _ {2} ^ {(k)} A ^ {(2)} + \dots + x _ {r} ^ {(k)} A ^ {(r)} + A ^ {(r + k)} = 0, \quad k = 1, 2, \dots , n - r.
+\end{equation*}
+\OriginalParagraphAnchor{098}%
+The column vectors
+
+\begin{equation}\label{book:equation:2:3:22:1}
+\begin{array}{r c l r c l r c l} X ^ {(1)} & = & [ x _ {1} ^ {(1)}, \quad x _ {2} ^ {(1)}, \quad \ldots , \quad x _ {r} ^ {(1)}, \quad 1, 0, \ldots , 0 ], \\ X ^ {(2)} & = & [ x _ {1} ^ {(2)}, \quad x _ {2} ^ {(2)}, \quad \ldots , \quad x _ {r} ^ {(2)}, \quad 0, 1, \ldots , 0 ], \\ \cdots \\ X ^ {(n - r)} & = & [ x _ {1} ^ {(n - r)}, x _ {2} ^ {(n - r)}, \ldots , x _ {r} ^ {(n - r)}, 0, 0, \ldots , 1 ] \end{array}
+\end{equation}
+are \(n - r\) in number and are linearly independent because of the form of their last \(n - r\) components. They solve the homogeneous system \eqref{book:equation:2:3:21:1}, so by Theorem \ref{book:statement:2:3:theorem:7} they form a basis of its solution space \(V_{A}\). To obtain the solution \(X^{(k)}\), assign the following values to the new, primed free unknowns:
+
+\begin{equation*}
+x _ {r + 1} ^ {\prime} = 0, \dots , x _ {r + k} ^ {\prime} = 1, \dots , x _ {n} ^ {\prime} = 0.
+\end{equation*}
+A basis of the solution space of a homogeneous system \(AX = 0\) of rank \(r\) is called a fundamental system of solutions. The system \eqref{book:equation:2:3:22:1} is called a normal fundamental system. By the \hyperref[book:statement:2:2:corollary:unnumbered]{corollary} to Theorem \ref{book:statement:2:2:theorem:1} of § \ref{book:section:2:2}, its rank \(s = \dim V_{A} = n - r\) equals the number of free unknowns in the linear system.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:2:3:exercise:1}Consider the maps
+
+\begin{equation*}
+\begin{array}{l} \text {a)} [ x _ {1}, x _ {2}, \ldots , x _ {n} ] \mapsto [ x _ {n}, \ldots , x _ {2}, x _ {1} ]; \\ \text {b)} [ x _ {1}, x _ {2}, \ldots , x _ {n} ] \mapsto [ x _ {1}, x _ {2} ^ {2}, \ldots , x _ {n} ^ {n} ]; \\ \text {c)} [ x _ {1}, x _ {2}, \ldots , x _ {n} ] \mapsto [ x _ {1}, x _ {1} + x _ {2}, \ldots , x _ {1} + x _ {2} + \ldots + x _ {n} ]. \end{array}
+\end{equation*}
+\BookExerciseContinue{}Which of them are linear?
+
+\BookExerciseStart{2}{}{book:statement:2:3:exercise:2}Prove that
+
+\begin{equation*}
+\left(\begin{array}{c c c} 1 & a & c \\ 0 & 1 & b \\ 0 & 0 & 1 \end{array}\right) ^ {m} = \left(\begin{array}{c c c} 1 & m a & \frac {m (m - 1)}{2} a b + m c \\ 0 & 1 & m b \\ 0 & 0 & 1 \end{array}\right).
+\end{equation*}
+\BookExerciseContinue{}Find the inverse of \(\left(\begin{array}{ccc}1 & a & c \\ 0 & 1 & b \\ 0 & 0 & 1\end{array}\right)\).
+
+\BookExerciseStart{3}{}{book:statement:2:3:exercise:3}Verify that \(\left(\begin{matrix}0&-1\\ 1&-1\end{matrix}\right)^{3}=E\).
+
+\BookExerciseStart{4}{}{book:statement:2:3:exercise:4}A Markov matrix, also called a stochastic matrix, plays an important role in applications.\footnote{Translator’s note. The printed definition sums over each row. The exercise uses probability columns and the images \(PX\). Taking standard basis columns shows that the entries in every column of the matrix must sum to one for \(PX\) to be a probability vector for every probability column \(X\).} They are defined by
+
+\begin{equation*}
+P = (p _ {i j}), \qquad p _ {i j} \geqslant 0, \qquad \sum_ {i = 1} ^ {n} p _ {i j} = 1, \qquad j = 1, 2, \dots , n.
+\end{equation*}
+\BookExerciseContinue{}The linear maps \(\varphi_{P}\) associated with Markov matrices are usually applied to special column vectors called probability vectors:
+
+\begin{equation*}
+X = [ x _ {1}, \dots , x _ {n} ], \qquad x _ {i} \geqslant 0, \qquad \sum_ {i = 1} ^ {n} x _ {i} = 1.
+\end{equation*}
+\BookExerciseContinue{}\OriginalAnchor{099}These definitions arise from problems in the natural sciences. The following claims show how the definitions fit together. Prove them at least for \(n = 2\).
+
+\BookHangingLabel{2}{a)}A matrix \(P \in M_{n}(\mathbb{R})\) is Markov if and only if it sends every probability vector \(X\) to a probability vector \(PX\). Here \(PX = \varphi_{P}(X)\).
+
+\BookHangingLabel{2}{b)}If \(P\) is a positive Markov matrix \((\forall i, j p_{ij} > 0)\), then for every probability vector \(X\), the vector \(PX\) is a positive probability vector. All its components are strictly positive.
+
+\BookHangingLabel{2}{c)}If \(P\) and \(Q\) are Markov matrices, then \(PQ\) is Markov. In particular, every nonnegative integer power \(P^{k}\) of a Markov matrix is Markov.
+
+\BookExerciseStart{5}{}{book:statement:2:3:exercise:5}Find \(^{t}H \cdot H\) if
+
+\begin{equation*}
+H = \left(\begin{array}{c c c c} 1 & 1 & 1 & 1 \\ 1 & - 1 & 1 & - 1 \\ 1 & 1 & - 1 & - 1 \\ 1 & - 1 & - 1 & 1 \end{array}\right).
+\end{equation*}
+\BookExerciseStart{6}{}{book:statement:2:3:exercise:6}With a cycle of length \(n\) in \(S_{n}\), as in § \ref{book:section:1:8} of Chapter \ref{book:chapter:1}, associate the permutation matrix obtained by permuting the rows of the identity matrix \(E_{n}\):\footnote{Translator’s note. The penultimate row of the original display leaves its subdiagonal entry \(1\) implicit. It is shown here to make the cyclic pattern explicit.}
+
+\begin{equation*}
+P=\left(\begin{array}{cccccc}
+0&0&\cdots&0&0&1\\
+1&0&\cdots&0&0&0\\
+0&1&\ddots&\vdots&\vdots&\vdots\\
+\vdots&\ddots&\ddots&\vdots&\vdots&\vdots\\
+0&0&\cdots&1&0&0\\
+0&0&\cdots&0&1&0
+\end{array}\right),
+\end{equation*}
+\BookExerciseContinue{}Verify that \(P^{n}=E\).
+
+\BookExerciseStart{7}{}{book:statement:2:3:exercise:7}Show that
+
+\begin{equation*}
+\operatorname{rank} (A + B) \leqslant \operatorname{rank} A + \operatorname{rank} B
+\end{equation*}
+\BookExerciseContinue{}for any two matrices \(A\) and \(B\) of size \(m \times n\).
+
+\BookExerciseStart{8}{}{book:statement:2:3:exercise:8}Show that for every matrix \(A\) of size \(m \times s\) and matrix \(B\) of size \(s \times n\),
+
+\begin{equation*}
+\operatorname{rank} A + \operatorname{rank} B - s \leqslant \operatorname{rank} A B.
+\end{equation*}
+\BookExerciseStart{9}{}{book:statement:2:3:exercise:9}Show that if \(ABC = 0\) for square matrices \(A\), \(B\), and \(C\) of order \(n\), then
+
+\begin{equation*}
+\operatorname{rank} A + \operatorname{rank} B + \operatorname{rank} C \leqslant 2 n.
+\end{equation*}
+\BookExerciseStart{10}{}{book:statement:2:3:exercise:10}Find the rank of the matrix
+
+\begin{equation*}
+A = \left(\begin{array}{c c c c} x _ {1} y _ {1} & x _ {1} y _ {2} & \dots & x _ {1} y _ {n} \\ x _ {2} y _ {1} & x _ {2} y _ {2} & \dots & x _ {2} y _ {n} \\ x _ {n} y _ {1} & x _ {n} y _ {2} & \dots & x _ {n} y _ {n} \end{array}\right).
+\end{equation*}
+\BookExerciseContinue{}Hint. Show that \(A = [x_{1}, \ldots, x_{n}] (y_{1}, \ldots, y_{n})\).
+
+\BookExerciseStart{11}{}{book:statement:2:3:exercise:11}Show that if \(A = (a_{ij})\) is a nonsingular symmetric matrix \((a_{ij} = a_{ji})\), then \(A^{-1}\) is also symmetric.
+
+\BookExerciseStart{12}{}{book:statement:2:3:exercise:12}Find \(A^{-1}\) and \(F^{-1}\) if
+
+\begin{equation*}
+A = \left(\begin{array}{c c c c c} 5 & 4 & 3 & 2 & 1 \\ 4 & 8 & 6 & 4 & 2 \\ 3 & 6 & 9 & 6 & 3 \\ 2 & 4 & 6 & 8 & 4 \\ 1 & 2 & 3 & 4 & 5 \end{array}\right), \qquad F = \left(\begin{array}{c c c c} 2 & 3 & 2 & 1 \\ 3 & 6 & 4 & 2 \\ 4 & 8 & 6 & 3 \\ 2 & 4 & 3 & 2 \end{array}\right).
+\end{equation*}
+\BookExerciseStart{13}{}{book:statement:2:3:exercise:13}\OriginalAnchor{100}Verify that
+
+\begin{equation*}
+A = \left(\begin{array}{c c} a & b \\ c & d \end{array}\right),   a d - b c \neq 0 \implies A ^ {- 1} = \frac {1}{a d - b c} \left(\begin{array}{c c} d & - b \\ - c & a \end{array}\right).
+\end{equation*}
+\BookExerciseContinue{}In particular,
+
+\begin{equation*}
+a d - b c = 1 \Longrightarrow A ^ {- 1} = \left(\begin{array}{c c} d & - b \\ - c & a \end{array}\right).
+\end{equation*}
+\BookExerciseContinue{}Does \(A^{-1}\) exist when \(ad - bc = 0\)?
+
+\BookExerciseStart{14}{}{book:statement:2:3:exercise:14}Prove that every matrix
+
+\begin{equation*}
+A = \left(\begin{array}{c c} a & b \\ c & d \end{array}\right)
+\end{equation*}
+\BookExerciseContinue{}satisfies the identity
+
+\begin{equation}\label{book:equation:2:3:23:1}
+A ^ {2} = (a + d) A - (a d - b c) E
+\end{equation}
+\BookExerciseContinue{}In other words, \(A\) is a “root” of the quadratic equation \(x^{2} - (a + d)x + (ad - bc) = 0\).
+
+\BookExerciseStart{15}{}{book:statement:2:3:exercise:15}When \(ad - bc \neq 0\), use \eqref{book:equation:2:3:23:1} to find the inverse matrix \(A^{-1}\).
+
+\BookExerciseStart{16}{}{book:statement:2:3:exercise:16}Prove that if \(\left(\begin{array}{cc}a & b \\ c & d\end{array}\right)^{m}=0\), then \(\left(\begin{array}{cc}a & b \\ c & d\end{array}\right)^{2}=0\).
+
+\BookExerciseStart{17}{}{book:statement:2:3:exercise:17}Justify the following argument. Suppose a matrix \(X\) of size \(m \times s\) is partitioned by horizontal and vertical lines into blocks, so that
+
+\begin{equation*}
+X = \left(\begin{array}{c c c c} X _ {1 1} & X _ {1 2} & \dots & X _ {1 k} \\ X _ {2 1} & X _ {2 2} & \dots & X _ {2 k} \\ X _ {l 1} & X _ {l 2} & \dots & X _ {l k} \end{array}\right)
+\end{equation*}
+\BookExerciseContinue{}where the matrices \(X_{i1},\ldots,\allowbreak X_{ik}\) all have \(m_i\) rows \((m_1+\ldots+m_l=m)\) and the matrices \(X_{1j},\ldots,\allowbreak X_{lj}\) all have \(s_j\) columns \((s_1+\ldots+s_k=s)\).\footnote{Translator’s note. The printed sum of the row counts ends with \(m_i\). The sum must include all \(l\) block rows.} If
+
+\begin{equation*}
+Y = \left(\begin{array}{c c c c} Y _ {1 1} & Y _ {1 2} & \dots & Y _ {1 r} \\ Y _ {2 1} & Y _ {2 2} & \dots & Y _ {2 r} \\ Y _ {k 1} & Y _ {k 2} & \dots & Y _ {k r} \end{array}\right)
+\end{equation*}
+\BookExerciseContinue{}is a matrix of size \(s \times n\) with blocks \(Y_{ij}\) of sizes \(s_i \times n_j\) (\(n_1 + \ldots + n_r = n\)), then the product \(Z = XY\) is defined. The matrix \(Z = (z_{ij})\) can itself be viewed as a block matrix. Its blocks \(Z_{ij}\) are obtained by applying \eqref{book:equation:2:3:7:1} formally:
+
+\begin{equation*}
+Z _ {i j} = X _ {i 1} Y _ {1 j} + X _ {i 2} Y _ {2 j} + \dots + X _ {i k} Y _ {k j}.
+\end{equation*}
+\BookExerciseContinue{}The assumed sizes of \(X_{i\nu}, Y_{\nu j}\) ensure that the product \(X_{i\nu}Y_{\nu j}\) is defined. Partitioning matrices into blocks is convenient even in a simple example such as
+
+\begin{equation*}
+\left(\begin{array}{c c} E & A \\ 0 & E \end{array}\right) \left(\begin{array}{c c} A & 0 \\ - E & B \end{array}\right) = \left(\begin{array}{c c} 0 & A B \\ - E & B \end{array}\right),
+\end{equation*}
+\BookExerciseContinue{}where \(A\), \(B\), \(E\), and \(0 \in M_{n}(\mathbb{R})\), with \(E\) the identity matrix and 0 the zero matrix.
+
+\BookExerciseStart{18}{}{book:statement:2:3:exercise:18}Show that multiplying the matrix
+
+\begin{equation*}
+X = \left(x _ {i j}\right) \in M _ {n} (\mathbb {R})
+\end{equation*}
+\BookExerciseContinue{}\OriginalAnchor{101}on the left by \(T = (t_{ij}) \in M_n(\mathbb{R})\) amounts to taking linear combinations of its rows \(X_{(1)}, \ldots, X_{(n)}\), while multiplication on the right amounts to taking linear combinations of its columns \(X^{(1)}, \ldots, X^{(n)}\). In particular, if
+
+\begin{equation*}
+T = \left(\begin{array}{c c c c c} 1 & t _ {1 2} & t _ {1 3} & \dots & t _ {1 n} \\ 0 & 1 & t _ {2 3} & \dots & t _ {2 n} \\ 0 & 0 & 0 & \dots & 1 \end{array}\right)
+\end{equation*}
+\BookExerciseContinue{}is an upper unitriangular matrix, then
+
+\begin{equation*}
+T X = \left(\begin{array}{c} X _ {(1)} + t _ {1 2} X _ {(2)} + \dots + t _ {1 n} X _ {(n)} \\ X _ {(2)} + \dots + t _ {2 n} X _ {(n)} \\ \dots \\ X _ {(n)} \end{array}\right)
+\end{equation*}
+\BookExerciseContinue{}is obtained from \(X\) by a sequence of elementary row operations of type (II).

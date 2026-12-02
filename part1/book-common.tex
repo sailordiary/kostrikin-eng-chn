@@ -1,0 +1,288 @@
+% Copyright 2026 Yuan-Hang Zhang. All rights reserved.
+% See templates/SOURCES.md for template provenance.
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,array,longtable,multicol,etoolbox,xcolor}
+\usepackage{arydshln}
+% Keep the ordinary column spacing and add padding beside augmented matrix rules.
+\newcolumntype{I}{!{\hspace{2.5pt}\vline\hspace{2.5pt}}}
+\usepackage{tikz}
+\usetikzlibrary{angles,arrows.meta,calc}
+\usepackage{float}
+\usepackage[unicode,linktoc=page]{hyperref}
+\usepackage{hypcap}
+\usepackage{perpage}
+\counterwithout*{footnote}{chapter}
+\MakePerPage{footnote}
+
+\definecolor{BookLinkBlue}{HTML}{244F7A}
+\definecolor{BookLinkTeal}{HTML}{1F645C}
+\definecolor{BookSourceGray}{HTML}{595959}
+\newcommand{\BookClosingEpigraph}[2]{%
+  \par\nobreak\addvspace{\baselineskip}%
+  \noindent\makebox[\linewidth][c]{%
+    \begin{minipage}{.90\linewidth}\centering
+      {\footnotesize\color{BookSourceGray} *\enspace *\enspace *\par}%
+      \smallskip
+      {\itshape #1\par}%
+      \smallskip
+      {\footnotesize\color{BookSourceGray} #2\par}%
+    \end{minipage}}\par
+}
+% Apply the shared palette after AJbook's preamble link setup.
+\AtEndPreamble{%
+  \hypersetup{colorlinks=true,allcolors=BookLinkBlue,urlcolor=BookLinkTeal}}
+
+\makeatletter
+% Keep each note on the same page as its number.
+\AtBeginDocument{%
+  \let\BookFootnoteText\@makefntext
+  \long\def\@makefntext#1{\vbox{\BookFootnoteText{#1}}}%
+}
+\newcommand{\BookShortTitle}[2]{#2}
+\@ifclassloaded{AJbook}{
+  \patchcmd{\frontmatter}{\tableofcontents}{}{\relax}{%
+    \PackageError{kostrikin}{AJbook frontmatter hook changed}{Check that one table of contents follows the title pages.}}
+  \AtBeginDocument{%
+    \let\BookChapterMark\chaptermark
+    \renewcommand{\chaptermark}[1]{\begingroup
+      \let\BookHeading\BookShortTitle
+      \if@mainmatter\BookChapterMark{#1}\else\markboth{#1}{#1}\fi
+      \endgroup}%
+    \renewcommand{\sectionmark}[1]{\begingroup
+      \let\BookHeading\BookShortTitle\markright{\thesection\quad #1}\endgroup}%
+  }
+}{
+  \@ifclassloaded{SNmono}{
+    \setmainfont{Times New Roman}
+    \apptocmd{\backmatter}{\nixchapnum}{}{%
+      \PackageError{kostrikin}{SNmono backmatter hook changed}{Check that the back matter is unnumbered.}}
+  }{
+    \setmainfont{Noto Serif}
+    \usepackage{xeCJK}
+    \setCJKmainfont[ItalicFont=Noto Serif CJK SC]{Noto Serif CJK SC}
+    \usepackage[b5paper,inner=18mm,outer=17mm,top=19mm,bottom=21mm]{geometry}
+  }
+}
+\renewcommand*{\@pnumwidth}{2em}
+\renewcommand*{\@tocrmarg}{3em}
+\newcommand{\BookSectionLabel}[1]{%
+  \begingroup\protected@edef\@currentlabel{\arabic{section}}\label{#1}\endgroup}
+\newcommand{\BookFigureCaption}[2]{%
+  \begingroup
+  \def\fnum@figure{\ifdefined\ChineseEdition 图\else Fig.\fi~\thefigure}%
+  \long\def\@makecaption##1##2{\par\smallskip\centering ##1\ifstrempty{##2}{}{\enspace ##2}\par}%
+  \caption{#2}\label{#1}%
+  \endgroup}
+
+% Write the position at shipout, then use the saved coordinates on the next run.
+% Save the document label command before amsmath can replace it inside a display.
+\AtBeginDocument{\let\BookSourceLabel\label}
+\newcommand{\OriginalAnchor}[1]{%
+  \phantomsection\BookSourceLabel{src:p#1}%
+  \if@filesw
+    \ifnum#1<\BookSourceFirstPage\relax\else
+    \ifnum#1>\BookSourceLastPage\relax\else
+      \pdfsavepos
+      \write\@auxout{\string\BookSourcePosition
+        {\number\ReadonlyShipoutCounter}{\number\numexpr#1\relax}{\number\pdflastypos}}%
+    \fi\fi
+  \fi}
+\newcommand{\OriginalParagraphAnchor}[1]{%
+  \ifvmode\leavevmode\fi
+  \OriginalAnchor{#1}}
+\newcommand{\OriginalDisplayAnchor}[1]{%
+  \hbox to 0pt{\OriginalAnchor{#1}\hss}}
+\newcommand{\BookSourcePosition}[3]{%
+  \csgappto{BookSourceMarks@#1}{\BookSourceMark{#2}{#3}}}
+\newdimen\BookSourceTextLeft
+\newcommand{\BookSourceMark}[2]{%
+  \begingroup
+  \BookSourceTextLeft=\dimexpr1in+\hoffset+\ifodd\c@page\oddsidemargin\else\evensidemargin\fi\relax
+  \normalfont\fontsize{8}{9}\selectfont\color{BookSourceGray}%
+  \ifodd\ReadonlyShipoutCounter
+    \put(\dimexpr\BookSourceTextLeft+\textwidth+5mm\relax,\dimexpr#2sp-\paperheight\relax){\makebox[0pt][l]{#1}}%
+  \else
+    \put(\dimexpr\BookSourceTextLeft-5mm\relax,\dimexpr#2sp-\paperheight\relax){\makebox[0pt][r]{#1}}%
+  \fi
+  \endgroup}
+\AddToHook{shipout/foreground}{\csuse{BookSourceMarks@\number\ReadonlyShipoutCounter}}
+\makeatother
+
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+\renewcommand{\thesection}{\S\ \arabic{section}}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\counterwithout{figure}{chapter}
+\renewcommand{\theHfigure}{\arabic{figure}}
+\urlstyle{same}
+\DeclareRobustCommand{\OriginalPage}[1]{\mbox{\textnormal{\footnotesize[#1]}}}
+\DeclareRobustCommand{\BookProofEnd}{%
+  \unskip\nobreak\hskip .3em\relax\ensuremath{\square}}
+
+% Keep statements and labelled paragraphs breakable with the rest of the text.
+\newcommand{\BookStatementStart}{\par\noindent}
+\makeatletter
+\newcounter{booktheorem}[section]
+\newcounter{bookproposition}[section]
+\newcounter{booklemma}[section]
+\newcounter{bookcorollary}[section]
+\newcounter{bookdefinition}[section]
+\newcounter{bookexample}[section]
+\newcounter{bookremark}[section]
+\newcounter{bookconjecture}[section]
+\newcounter{bookstatementanchor}
+\newcommand{\BookStatementLabel}[2]{%
+  \phantomsection\begingroup\def\@currentlabel{#2}\label{#1}\endgroup}
+\newcommand{\BookNumberedStatement}[2]{%
+  \stepcounter{bookstatementanchor}%
+  \expandafter\def\csname theHbook#1\endcsname{\arabic{bookstatementanchor}}%
+  \refstepcounter{book#1}%
+  \let\BookStatementValue\@currentlabel\label{#2}}
+\newcommand{\BookExerciseItem}[2]{\BookStatementLabel{#2}{#1}\ignorespaces}
+\newcommand{\BookPrimedStatement}[4]{%
+  \protected@edef\BookStatementValue{\number\numexpr\value{book#1}+#3\relax#4}%
+  \BookStatementLabel{#2}{\BookStatementValue}}
+\makeatother
+% Original equation numbers restart at sections. A separate serial keeps links
+% unique even where the source repeats the printed number.
+\counterwithin*{equation}{section}
+\renewcommand{\theequation}{\arabic{equation}}
+\newcounter{bookequationanchor}
+\providecommand{\theHequation}{}
+\renewcommand{\theHequation}{\arabic{bookequationanchor}}
+\AddToHook{env/equation/before}{\stepcounter{bookequationanchor}}
+\newlength{\BookLabelWidth}
+\newcommand{\BookMeasureLabel}[1]{%
+  \settowidth{\BookLabelWidth}{#1}%
+  \ifdim\BookLabelWidth<1.25em\relax\BookLabelWidth=1.25em\relax\fi
+}
+\newcommand{\BookLabelBox}[2]{%
+  \hspace*{#1em}\makebox[\BookLabelWidth][r]{#2}\nobreak\hspace{.38em}%
+}
+% Leave one fixed column for exercise numbers and align the first subpart with later ones.
+\newcommand{\BookExerciseIndent}[1]{%
+  \ifstrempty{#1}{\hangindent=1.88em\relax}{%
+    \BookMeasureLabel{#1}\hangindent=\dimexpr\BookExercisePartIndent em+\BookLabelWidth+.38em\relax}%
+}
+\newcommand{\BookExerciseNumber}[2]{#1}
+\newcommand{\BookExerciseStart}[3]{%
+  \par\noindent\BookStatementLabel{#3}{#1}%
+  \setlength{\BookLabelWidth}{1.5em}\BookLabelBox{0}{\textbf{\BookExerciseNumber{#1.}{#3}}}%
+  \BookExerciseIndent{#2}%
+  \ifstrempty{#2}{}{\hspace{\dimexpr\BookExercisePartIndent em-1.88em\relax}\BookLabelBox{0}{#2}}%
+  \hangafter=1\relax\ignorespaces
+}
+\newcommand{\BookExerciseContinue}[1]{%
+  \par\noindent\BookExerciseIndent{#1}\hangafter=0\relax\ignorespaces}
+\newcommand{\BookHangingLabel}[2]{%
+  \par\noindent\BookMeasureLabel{#2}%
+  \hangindent=\dimexpr #1em+\BookLabelWidth+.38em\relax\hangafter=1\relax
+  \BookLabelBox{#1}{#2}\ignorespaces
+}
+\newcommand{\BookLabelledDisplay}[3]{%
+  \par\addvspace{.3\baselineskip}%
+  \noindent\BookMeasureLabel{#2}\BookLabelBox{#1}{#2}\mbox{$\displaystyle #3$}\par
+  \addvspace{.3\baselineskip}%
+}
+
+\newcommand{\BookTranslatorEmail}{\texttt{zhangyuanhang15 [at] mails (dot) ucas (dot) ac (dot) cn}}
+\newcommand{\BookAlJabrTemplateLink}[1]{%
+  \href{https://github.com/wenweili/AlJabr-1/blob/1e2d0bf4e5b71194b85958ca6b16a6f396ad25be/AJbook.cls}{#1}}
+\newcommand{\BookAlJabrSourceLink}[1]{%
+  \href{https://github.com/wenweili/AlJabr-1/tree/1e2d0bf4e5b71194b85958ca6b16a6f396ad25be}{#1}}
+\ifdefined\ChineseEdition
+  \newcommand{\BookTranslatorName}{张远航}
+  \newcommand{\BookTranslationSource}{据 2020 年俄文电子版译出}
+  \renewcommand{\contentsname}{目录}
+  \renewcommand{\chaptername}{第}
+  \newcommand{\Term}[2]{\textbf{#1}（#2）}
+  \newcommand{\ForAll}{\text{对所有}}
+  \newcommand{\ForSome}{\text{对某个}}
+  \newcommand{\ExternalSumLabel}{\text{外部}}
+  \newcommand{\InternalSumLabel}{\text{内部}}
+  \newcommand{\IfLabel}{\text{若}}
+  \newcommand{\OnlyIfLabel}{\text{仅当}}
+  \newcommand{\OrLabel}{\text{或}}
+  \newcommand{\NormalOperatorLabel}{\text{正规算子}}
+  \newcommand{\TermsOfDegree}[1]{\text{次数}\,#1\,\text{的项}}
+  \newcommand{\LowerDegreeTermsLabel}{\text{低次项}}
+  \newcommand{\ForLabel}{\text{对于}}
+  \newcommand{\WithLabel}{\text{其中}}
+  \newcommand{\EquationSolution}[1]{\text{是方程 }(#1)\text{ 的解}}
+  \newcommand{\TermsWithout}[1]{\text{不含 }#1\text{ 的项}}
+  \newcommand{\AssociativityLabel}{\text{结合律}}
+  \newcommand{\DistributivityLabel}{\text{分配律}}
+  \newcommand{\BookAutomorphismLabel}{\text{ 是自同构}}
+\else
+  \newcommand{\BookTranslatorName}{Yuanhang Zhang}
+  \newcommand{\BookTranslationSource}{Translated from the 2020 Russian electronic edition}
+  \newcommand{\Term}[2]{#2}
+  \newcommand{\ForAll}{\text{for all}}
+  \newcommand{\ForSome}{\text{for some}}
+  \newcommand{\ExternalSumLabel}{\text{external}}
+  \newcommand{\InternalSumLabel}{\text{internal}}
+  \newcommand{\IfLabel}{\text{if}}
+  \newcommand{\OnlyIfLabel}{\text{only if}}
+  \newcommand{\OrLabel}{\text{or}}
+  \newcommand{\NormalOperatorLabel}{\text{normal operator}}
+  \newcommand{\TermsOfDegree}[1]{\text{terms of degree}\,#1}
+  \newcommand{\LowerDegreeTermsLabel}{\text{terms of lower degree}}
+  \newcommand{\ForLabel}{\text{for}}
+  \newcommand{\WithLabel}{\text{with}}
+  \newcommand{\EquationSolution}[1]{\text{is a solution of equation }(#1)}
+  \newcommand{\TermsWithout}[1]{\text{terms without }#1}
+  \newcommand{\AssociativityLabel}{\text{associativity}}
+  \newcommand{\DistributivityLabel}{\text{distributivity}}
+  \newcommand{\BookAutomorphismLabel}{\text{ is an automorphism}}
+\fi
+
+\newcommand{\BookAnchor}[1]{\phantomsection\label{#1}}
+\newcommand{\BookHeading}[2]{\texorpdfstring{#1}{#2}}
+% Previously generated samples still pass the original page as a third argument.
+\newcommand{\WithOriginalPage}[3]{\BookHeading{#1}{#2}}
+\makeatletter
+\newcommand{\BookContents}{%
+  \begingroup\sloppy
+  \ifdefined\ChineseEdition\linespread{.97}\selectfont\fi
+  % Add the destination after the chapter starts its new page, before the heading.
+  \pretocmd{\@schapter}{\pdfbookmark[0]{\contentsname}{book:front:contents}}{}{%
+    \PackageError{kostrikin}{Cannot add the contents bookmark}{Check the class's unnumbered chapter heading.}}%
+  \tableofcontents
+  \endgroup}
+\makeatother
+\newcommand{\BookIndexEntry}[3]{%
+  \par\begingroup\raggedright
+  \settowidth{\hangindent}{#1}\ifdim\hangindent<1.25em\hangindent=1.25em\fi\hangafter=1
+  \noindent #1#2\allowbreak\quad #3\par\endgroup}
+\newcommand{\BookFrontTitle}[1]{%
+  \vspace{1.3em}\par{\huge\bfseries #1\par}\vspace{0.6em}}
+\tikzset{
+  book diagram/.style={line width=.57pt,line cap=round,line join=round,
+    every node/.style={font=\small,inner sep=2pt}},
+  book arrow/.style={-{Stealth[length=2mm,width=1.4mm]}},
+  book hidden/.style={dash pattern=on 3pt off 2pt},
+  book surface/.style={fill=black!16},
+}
+\newsavebox{\BookDiagramBox}
+\newcommand{\BookDiagram}[1]{%
+  \sbox{\BookDiagramBox}{\input{images/tikz/#1.tex}}%
+  \ifdim\wd\BookDiagramBox>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\BookDiagramBox}}%
+  \else\usebox{\BookDiagramBox}\fi}
+\newcommand{\BookReadingGuideTitle}[1]{%
+  \par\begingroup\centering\noindent #1\par\endgroup\medskip}
+\newcommand{\BookDiagramPanel}[2]{%
+  \begin{minipage}[b]{.31\linewidth}\centering
+    \BookDiagram{#1}\par\smallskip\ifdefined\ChineseEdition 图\else Fig.\fi~#2%
+  \end{minipage}}
+\newcommand{\BookNumberedDiagram}[2]{%
+  \setcounter{figure}{\numexpr#1-1\relax}%
+  \capstart\BookDiagram{#1}\BookFigureCaption{book:figure:#1}{#2}}
+\newcommand{\BookGlossary}[3]{%
+  \chapter*{#1}\markboth{#1}{#1}\phantomsection\addcontentsline{toc}{chapter}{#1}%
+  \begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.39\textwidth}%
+                       >{\raggedright\arraybackslash}p{0.57\textwidth}@{}}
+  \textbf{#2} & \textbf{#3}\\\hline\endhead}
+\newcommand{\FinishBookGlossary}{\end{longtable}}

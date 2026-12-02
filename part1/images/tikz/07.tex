@@ -1,0 +1,10 @@
+% Original page 41. The dashed strokes indicate the half-plane x < y.
+\begin{tikzpicture}[book diagram,x=8mm,y=7.2mm]
+  \draw[book arrow] (-2.4,0)--(2.55,0) node[below] {$x$};
+  \draw[book arrow] (0,-1.55)--(0,2.58) node[above left] {$y$};
+  \draw (-1.65,-1.65)--(2.25,2.25);
+  \foreach \x/\y/\xt in {-1.62/-1.62/-.94,-.88/-.88/-.20,-.15/-.15/.40,.35/.35/.85,.83/.83/1.23,1.27/1.27/1.62,1.68/1.68/1.98}{
+    \draw[book hidden] (\x,\y)--(\xt,2.48);
+  }
+  \node[fill=white,inner sep=1pt] at (1.2,1.88) {$x<y$};
+\end{tikzpicture}

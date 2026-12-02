@@ -1,0 +1,28 @@
+% Original page 45. Identifying the square's parallel sides gives a torus.
+\begin{tikzpicture}[book diagram,point/.style={circle,draw,fill=white,inner sep=.67pt}]
+  \draw[book arrow] (-.45,0)--(3.16,0);
+  \draw[book arrow] (0,-.24)--(0,2.70);
+  \draw[book arrow] (0,0)--(2.54,0);
+  \draw[book arrow] (0,0)--(0,2.10);
+  \draw[book arrow] (0,2.10)--(2.54,2.10);
+  \draw[book arrow] (2.54,0)--(2.54,2.10);
+  \node[below left] at (0,0) {$0$};
+  \node[point,label=left:{$(0,1)$}] at (0,2.10) {};
+  \node[point,label=right:{$(1,1)$}] at (2.54,2.10) {};
+  \node[point,label=below:{$(1,0)$}] at (2.54,0) {};
+  \begin{scope}[xshift=5.00cm,yshift=.05cm]
+    \draw (0,1.16)--(4.38,1.16) (0,0)--(4.38,0);
+    \foreach \x/\upper/\lower in {0/{(0,0)}/{(0,1)},2.55/{(1,1)}/{(1,0)}}{
+      \draw (\x,.58) ++(57:.38cm and .58cm) arc[start angle=57,end angle=303,x radius=.38cm,y radius=.58cm];
+      \draw[book arrow] (\x,.58) ++(-26:.38cm and .58cm) arc[start angle=-26,end angle=29,x radius=.38cm,y radius=.58cm];
+      \node[point] at ({\x-.38},.58) {};
+      \node[left,align=center] at ({\x-.38},.58) {$\upper$\\[-.15em]$\lower$};
+    }
+  \end{scope}
+  \begin{scope}[xshift=11.2cm,yshift=1.18cm]
+    \draw (0,0) circle[radius=1.12] (0,0) circle[radius=.26];
+    \draw[book hidden] (.26,0) arc[start angle=180,end angle=0,x radius=.43cm,y radius=.13cm];
+    \draw (.26,0) arc[start angle=180,end angle=360,x radius=.43cm,y radius=.13cm];
+    \draw[book arrow] (.26,0) arc[start angle=180,end angle=274,x radius=.43cm,y radius=.13cm];
+  \end{scope}
+\end{tikzpicture}

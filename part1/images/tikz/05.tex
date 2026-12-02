@@ -1,0 +1,23 @@
+% Original page 34. The shaded sets are R intersect (S union T) and
+% R union (S intersect T).
+\begin{tikzpicture}[book diagram]
+  \begin{scope}
+    \clip (0,0) circle[radius=.72];
+    \fill[book surface] (-.99,0) circle[radius=.72] (.99,0) circle[radius=.72];
+  \end{scope}
+  \foreach \x/\symbol in {-.99/S,0/R,.99/T}{
+    \draw (\x,0) circle[radius=.72];
+    \node at (\x,0) {$\symbol$};
+  }
+  \begin{scope}[xshift=5.3cm]
+    \fill[book surface] (-.62,.37) circle[radius=.87];
+    \begin{scope}
+      \clip (.62,.37) circle[radius=.87];
+      \fill[book surface] (0,-.37) circle[radius=.87];
+    \end{scope}
+    \draw (-.62,.37) circle[radius=.87] (.62,.37) circle[radius=.87] (0,-.37) circle[radius=.87];
+    \node at (-1.70,.78) {$R$};
+    \node at (.93,.57) {$S$};
+    \node at (0,-.80) {$T$};
+  \end{scope}
+\end{tikzpicture}

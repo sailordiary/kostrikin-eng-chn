@@ -1,0 +1,22 @@
+% Figure 18, source p. 169. Complex conjugation.
+\begin{tikzpicture}[book diagram,scale=1.12,>=stealth]
+  \coordinate (O) at (0,0);
+  \coordinate (Z) at (1.9,1.18);
+  \coordinate (C) at (1.9,-1.18);
+  \draw[->] (-0.45,0)--(3,0) node[below] {$x$};
+  \draw[->] (0,-1.62)--(0,1.7) node[left] {$iy$};
+  \draw (Z)--(O)--(C);
+  \draw[dashed] (Z)--(C);
+  \draw (0.61,0) arc[start angle=0,end angle=32,radius=0.61];
+  \draw (0.61,0) arc[start angle=0,end angle=-32,radius=0.61];
+  \foreach \p in {O,Z,C} {\fill[white] (\p) circle (1.2pt); \draw (\p) circle (1.2pt);}
+  \fill (1,0) circle (0.8pt) node[above] {$1$};
+  \fill (0,1) circle (0.8pt) node[left] {$i$};
+  \node[below left] at (O) {$0$};
+  \node[above right] at (Z) {$z$};
+  \node[below right] at (C) {$\bar z$};
+  \node[left] at (1.9,0.6) {$y$};
+  \node[below left] at (1.9,0) {$x$};
+  \node at (0.86,0.32) {$\varphi$};
+  \node at (0.92,-0.32) {$-\varphi$};
+\end{tikzpicture}

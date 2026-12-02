@@ -1,0 +1,86 @@
+{
+  "source": {
+    "page_count": 271,
+    "numbered_figures": 28,
+    "unnumbered_figures": [
+      "reading-guide", "diagram-033", "diagram-037a", "diagram-037b",
+      "diagram-043", "diagram-081", "diagram-103"
+    ],
+    "isbn": "978-5-4439-3264-4",
+    "print_isbn": "978-5-4439-4117-2",
+    "year": 2020,
+    "edition": 4,
+    "cover_pages": [1, 2],
+    "contents_pages": [3, 4, 5, 6],
+    "history_table_pages": [13, 14, 15],
+    "linear_system_table_page": 26,
+    "codeword_table_page": 165,
+    "sturm_table_pages": [248, 249],
+    "contents_subsection_counts": [
+      [0, 4, 5, 0, 2, 4, 0, 4, 3],
+      [5, 3, 8],
+      [3, 2, 3, 4],
+      [4, 5, 6],
+      [6, 3, 4, 3],
+      [5, 5, 3, 8]
+    ],
+    "contents_exercise_sections": [
+      [4, 5, 6, 7, 8, 9],
+      [1, 2, 3],
+      [1, 2, 3, 4],
+      [1, 2, 3],
+      [1, 2, 3, 4],
+      [1, 2, 4]
+    ],
+    "preface_start": 7,
+    "appendix_start": 259,
+    "index_start": 266
+  },
+  "chapters": [
+    {"page": 11, "zh": "代数的起源", "en": "The Origins of Algebra"},
+    {"page": 65, "zh": "矩阵", "en": "Matrices"},
+    {"page": 102, "zh": "行列式", "en": "Determinants"},
+    {"page": 134, "zh": "群、环与域", "en": "Groups, Rings, and Fields"},
+    {"page": 167, "zh": "复数与多项式", "en": "Complex Numbers and Polynomials"},
+    {"page": 208, "zh": "多项式的根", "en": "Roots of Polynomials"}
+  ],
+  "statement_references": {
+    "corollary_parents": {
+      "book:statement:5:3:corollary:unnumbered:p199": "book:statement:5:3:lemma:unnumbered:p198",
+      "book:statement:6:3:corollary:unnumbered:p234": "book:statement:6:3:lemma:1",
+      "book:statement:6:3:corollary:unnumbered:p235": "book:statement:6:3:lemma:2"
+    },
+    "names": {
+      "book:statement:1:9:theorem:unnumbered": {"zh": "算术基本定理", "en": "fundamental theorem of arithmetic"},
+      "book:statement:4:2:theorem:4": {"zh": "凯莱定理", "en": "Cayley’s theorem"},
+      "book:statement:5:3:lemma:unnumbered:p198": {"zh": "高斯引理", "en": "Gauss’s lemma"},
+      "book:statement:5:3:corollary:unnumbered:p199": {"zh": "高斯引理的推论", "en": "corollary to Gauss’s lemma"},
+      "book:statement:6:1:theorem:1": {"zh": "贝祖定理", "en": "Bézout’s factor theorem"},
+      "book:statement:6:2:theorem:1": {"zh": "对称多项式的基本定理", "en": "fundamental theorem of symmetric polynomials"},
+      "book:statement:6:4:theorem:4": {"zh": "鲁歇定理", "en": "Rouché’s theorem"}
+    }
+  },
+  "languages": {
+    "zh": {
+      "compact_exercise_pages": [257, 258],
+      "title": "代数学引论",
+      "part": "第一部分",
+      "subtitle": "代数基础",
+      "author": "柯斯特利金",
+      "appendix": "附录　关于多项式的未决问题",
+      "recommendation": "俄罗斯联邦普通与专业教育部推荐为高等院校数学和应用数学专业用教科书。",
+      "description": "本书讨论线性方程组、矩阵与行列式初步、群、环与域的基本性质、复数和多项式的根。书中收有大量难度不一的习题，另设一篇附录讨论多项式方面的若干未决问题。供大学低年级学生和对数学要求较高的高校学生使用。",
+      "publisher": "莫斯科继续数学教育中心出版社"
+    },
+    "en": {
+      "title": "Introduction to Algebra",
+      "part": "Part I",
+      "subtitle": "Foundations of Algebra",
+      "author": "A. I. Kostrikin",
+      "appendix": "Appendix: Unsolved Problems on Polynomials",
+      "recommendation": "Recommended by the Ministry of General and Professional Education of the Russian Federation as a textbook for university students majoring in mathematics or applied mathematics.",
+      "description": "This book covers systems of linear equations, elementary matrix and determinant theory, basic properties of groups, rings, and fields, complex numbers, and roots of polynomials. It contains many exercises of varying difficulty and an appendix on several unsolved problems concerning polynomials. It is intended for early-year university students and students in programs with advanced mathematics requirements.",
+      "publisher": "Moscow Center for Continuous Mathematical Education Press"
+    }
+  }
+}

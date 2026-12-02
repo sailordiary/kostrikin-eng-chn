@@ -1,0 +1,214 @@
+\chapter[\BookHeading{Appendix: Unsolved Problems on Polynomials}{Appendix: Unsolved Problems on Polynomials}]{Appendix: Unsolved Problems on Polynomials}
+\OriginalAnchor{259}
+Asterisks mark problems for which no solution was known in the mathematical literature as of 2000. The remaining problems have been solved in principle, though the available methods are nonalgebraic or rely on advanced results. Of course, any method that solves an open problem is welcome.
+
+Each problem is accompanied by brief comments to bring out its main features and put it in a broader context. The accompanying bibliography is deliberately short.
+
+\section*{\BookAnchor{open-problem:1}1. The Jacobian problem \(^*\)}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{1. The Jacobian problem \(^*\)}{1. The Jacobian problem *}}
+Let \(f_{1},\ldots,\allowbreak f_{n}\in\mathbb{C}[X_{1},\ldots,\allowbreak X_{n}]\). Here \(\mathcal{D}_{j}f_{i}=\partial f_{i}/\partial X_{j}\) denotes the partial derivative of the polynomial \(f_{i}\) with respect to its \(j\)th variable \(X_{j}\), obtained by applying the partial differentiation operator (see Exercise \ref{book:statement:6:1:exercise:9} in § \ref{book:section:6:1} of Chapter \ref{book:chapter:6}). Assume \(f_{i}(0,\ldots,\allowbreak 0)=0,\ 1\leqslant i\leqslant n\). Introduce new variables \(X_{1}^{\prime},\ldots,\allowbreak X_{n}^{\prime}\) by the formulas
+
+\begin{equation*}
+X _ {1} ^ {\prime} = f _ {1} (X _ {1}, \dots , X _ {n}), \quad \dots , \quad X _ {n} ^ {\prime} = f _ {n} (X _ {1}, \dots , X _ {n}).
+\end{equation*}
+The polynomial map \(F = (f_1, \ldots, f_n) \colon X_i \mapsto X'_i, 1 \leqslant i \leqslant n\) defines an endomorphism, a homomorphism to itself, of the polynomial algebra \(\mathbb{C}[X_1, \ldots, X_n]\). Its Jacobian matrix
+
+\begin{equation*}
+J (F) = \left(\begin{array}{c c c} \mathcal {D} _ {1} f _ {1} & \dots & \mathcal {D} _ {n} f _ {1} \\ \vdots & \ddots & \vdots \\ \mathcal {D} _ {1} f _ {n} & \dots & \mathcal {D} _ {n} f _ {n} \end{array} \right)
+\end{equation*}
+is invertible precisely when the determinant
+
+\begin{equation*}
+\det J (F) = \left| \begin{array}{c c c} \mathcal {D} _ {1} f _ {1} & \dots & \mathcal {D} _ {n} f _ {1} \\ \vdots & \ddots & \vdots \\ \mathcal {D} _ {1} f _ {n} & \dots & \mathcal {D} _ {n} f _ {n} \end{array} \right|,
+\end{equation*}
+called the Jacobian determinant and generally a polynomial, is a nonzero constant, that is, an element of \(\mathbb C^*\).
+
+If \(F\) is an automorphism, there are polynomials \(g_{1}, \ldots, g_{n}\) such that
+
+\begin{equation*}
+X _ {1} = g _ {1} (X _ {1} ^ {\prime}, \dots , X _ {n} ^ {\prime}), \quad \dots , \quad X _ {n} = g _ {n} (X _ {1} ^ {\prime}, \dots , X _ {n} ^ {\prime}),
+\end{equation*}
+and it is easy to verify that the Jacobian is invertible. Does the converse hold? In other words, is the following implication true?
+
+\begin{equation*}\label{book:equation:0:0:star:1}
+\det J (F) \in \mathbb {C} ^ {*} \Longrightarrow F\BookAutomorphismLabel?\tag{*}
+\end{equation*}
+\OriginalParagraphAnchor{260}%
+This is the Jacobian problem, formulated by O. Keller in 1939. It remained open for every \(n \geqslant 2\) at the time of the original discussion.
+
+Two subgroups of automorphisms of the algebra \(\mathbb C[X_1,\ldots,\allowbreak X_n]\) are apparent. One is the group \(GL_{n}\) of all invertible linear transformations. The other is the group \(B_{n}\) whose elements are compositions of triangular polynomial maps of the form
+
+\begin{equation*}
+X _ {i} \mapsto X _ {i} + t _ {i} (X _ {i + 1}, \dots , X _ {n}), \quad 1 \leqslant i \leqslant n, \quad t _ {i} \in \mathbb {C} [ X _ {1}, \dots , X _ {n} ].
+\end{equation*}
+It is easy to verify that these maps are invertible. For example, when \(n = 3\), we have
+
+\begin{equation*}
+X _ {1} ^ {\prime} = X _ {1} + t _ {1} (X _ {2}, X _ {3}), \quad X _ {2} ^ {\prime} = X _ {2} + t _ {2} (X _ {3}), \quad X _ {3} ^ {\prime} = X _ {3}.
+\end{equation*}
+It follows that
+
+\begin{equation*}
+\begin{array}{c} X _ {1} = X _ {1} ^ {\prime} - t _ {1} (X _ {2} ^ {\prime} - t _ {2} (X _ {3} ^ {\prime}), X _ {3} ^ {\prime}), \\ X _ {2} = X _ {2} ^ {\prime} - t _ {2} (X _ {3} ^ {\prime}), \qquad X _ {3} = X _ {3} ^ {\prime}. \end{array}
+\end{equation*}
+Is every automorphism that fixes the scalars a composition of elements of \(GL_{n}\) and \(B_{n}\)? It was conjectured that the answer is negative for \(n \geqslant 3\). More specifically, Nagata conjectured that the answer is negative even for the following particular automorphism \(F: X_{i} \mapsto X_{i}'\).
+
+\begin{equation*}
+\begin{array}{c} {X _ {1} ^ {\prime} = X _ {1} - 2 X _ {2} (X _ {1} X _ {3} + X _ {2} ^ {2}) - X _ {3} (X _ {1} X _ {3} + X _ {2} ^ {2}) ^ {2},} \\ {X _ {2} ^ {\prime} = X _ {2} + X _ {3} (X _ {1} X _ {3} + X _ {2} ^ {2}), \qquad X _ {3} ^ {\prime} = X _ {3}.} \end{array}
+\end{equation*}
+Here \(\det J(F)=1\), and the inverse is given by
+
+\begin{equation*}
+\begin{array}{r} X _ {1} = X _ {1} ^ {\prime} + 2 X _ {2} ^ {\prime} (X _ {1} ^ {\prime} X _ {3} ^ {\prime} + X _ {2} ^ {\prime 2}) - X _ {3} ^ {\prime} (X _ {1} ^ {\prime} X _ {3} ^ {\prime} + X _ {2} ^ {\prime 2})^2, \\ X _ {2} = X _ {2} ^ {\prime} - X _ {3} ^ {\prime} (X _ {1} ^ {\prime} X _ {3} ^ {\prime} + X _ {2} ^ {\prime 2}), \qquad X _ {3} = X _ {3} ^ {\prime}. \end{array}
+\end{equation*}
+A variety of approaches to the Jacobian problem draw on algebraic geometry and on methods of analysis. Combining them has led to partial results. Set \(\deg F = \max_{1 \leqslant i \leqslant n} \deg f_i\). The original edition reports an affirmative answer to \eqref{book:equation:0:0:star:1} when \(n=2\) and \(\deg F \leqslant 150\). It has also been shown that up to linear changes of coordinates in \(GL_n\), it suffices to consider polynomials of the form
+
+\begin{equation*}
+f _ {i} = X _ {i} + h _ {i} (X _ {1}, \dots , X _ {n}), \quad 1 \leqslant i \leqslant n,
+\end{equation*}
+where the components \(h_i\) are homogeneous cubic forms (\(\deg h_i=3\)), and the Jacobian matrix \(J(H)\) of \(H=(h_{1},\ldots,\allowbreak h_{n})\) is nilpotent, with \((J(H))^{n}=0\). This reduction may increase the number of variables \(n\).
+
+For a more detailed account of the results available at the time, see M. de Bondt and A. van den Essen, “Recent progress on the Jacobian conjecture,” \emph{Annales Polonici Mathematici} 87 (2005), pp. 1–11.
+
+\leavevmode\BookAnchor{open-note:1}\textbf{Translator’s note (checked 2 December 2026).} For the problem as stated over \(\mathbb C\), Alpöge announced a three-dimensional counterexample in 2026. Its Jacobian determinant is identically \(-2\), yet one fibre contains three distinct points. Tao gives a direct verification. Adjoining identity coordinates gives counterexamples for every \(n\geq 3\). No accepted resolution of the planar case was found. The sources checked did not support the book's planar degree bound of 150. Moh's published theorem excludes counterexamples with \(\deg F\leq 100\), and the preprint by Guccione et al. extends the exclusion to \(\deg F<108\). For the three-dimensional example, see Gao, arXiv:2608.00222, and Tao, “A Digestion of the Jacobian Conjecture Counterexample,” 21 July 2026. For the degree bounds, see Moh, \emph{Journal für die reine und angewandte Mathematik} 340 (1983), pp. 140–212, and Guccione et al., arXiv:2204.14178.
+
+For the separate generation question, Shestakov and Umirbaev proved that the three-variable Nagata automorphism is wild, so it cannot be expressed as a composition of the stated linear and triangular automorphisms. In two variables the Jung–van der Kulk theorem gives generation by the affine and triangular automorphisms. The Nagata map preserves \(X_1X_3+X_2^2\). Setting \(Q'=X_1'X_3'+(X_2')^2\) and substituting shows that the last term of the first inverse component is \(-X_3'(Q')^2\). The Russian edition omits the square and writes \(J(F)=1\) for \(\det J(F)=1\). See I. P. Shestakov and U. U. Umirbaev, \emph{Proceedings of the National Academy of Sciences} 100 (2003), pp. 12561–12563.
+
+\OriginalAnchor{261}
+\section*{\BookAnchor{open-problem:2}2. The discriminant problem \(^*\)}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{2. The discriminant problem \(^*\)}{2. The discriminant problem *}}
+(E. A. Gorin.) Let
+
+\begin{equation*}
+f (X) = X ^ {n} + a _ {2} X ^ {n - 2} + \dots + a _ {n}
+\end{equation*}
+be a monic polynomial whose coefficients \(a_{i}\), \(2 \leqslant i \leqslant n\), are rational functions on \(\mathbb{C}\), that is, elements of \(\mathbb{C}(z)\). Suppose the discriminant \(D(f)\) of \(f\) is identically 1. Can any of the coefficients \(a_{i}\) be nonconstant?
+
+The following cases are known.
+
+\BookHangingLabel{1}{(a)}Suppose the only possible poles of the \(a_{i}\) are at 0 and \(\infty\). In reduced form \(a_{i} = p/q\), the denominator is a constant times a power of the variable. The inequality \(\deg p > \deg q\) detects a pole at infinity. Then the coefficients \(a_{i}, 2 \leqslant i \leqslant n,\) are constant.
+
+\BookHangingLabel{1}{(b)}If \(n = 3\) or \(n = 4\), then every \(a_{i}\) is constant.
+
+For \(n = 3\), the problem reduces to finding rational solutions to \(u^{2} + v^{3} = 1\) (see Subsection \ref{book:subsection:6:2:4} in § \ref{book:section:6:2} of Chapter \ref{book:chapter:6}), which in turn reduces to Fermat's equation of degree 3. For \(f^{n} + g^{n} = h^{n}\) with \(f,g,h\in\mathbb C[z]\) and \(\gcd(f,g,h)=1\), it is known that if \(n>2\) then \(f,g,h\) are constant. When \(n = 4\), Ferrari's cubic resolvent is used. The case \(n = 5\) remained unanswered.
+
+\leavevmode\BookAnchor{open-note:2}\textbf{Translator’s note (checked 2 December 2026).} The hypotheses are \(a_i\in\mathbb C(z)\), monicity, a zero coefficient of \(X^{n-1}\), and discriminant identically \(1\). Constancy of the coefficients is known in degrees \(3\) and \(4\) and when the poles are confined to \(\{0,\infty\}\). Anikonov et al. record these cases for the same problem and leave degree \(5\) open. The literature checked yielded neither a resolution in degree \(5\) nor a general one under these exact hypotheses. In the pole condition, the reduced denominator \(q\) must be a nonzero constant times a power of \(z\). A pole at \(\infty\) occurs precisely when \(\deg p>\deg q\). See Yu. E. Anikonov et al., “Inversion of Mapping and Inverse Problems,” \emph{Siberian Electronic Mathematical Reports} 9 (2012), p. 387.
+
+\section*{\BookAnchor{open-problem:3}3. Two generators of a polynomial ring}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{3. Two generators of a polynomial ring}{3. Two generators of a polynomial ring}}
+The Abhyankar–Moh theorem states that if \(\mathbb{C}[f(z), g(z)] = \mathbb{C}[z]\), so that the nonconstant polynomials \(f,g\) generate the entire polynomial ring, then either \(\deg f\mid\deg g\) or \(\deg g\mid\deg f\).
+
+No simple proof was known. The problem is to find an elementary approach.
+
+The Lin–Zaidenberg theorem (\emph{Doklady Akademii Nauk SSSR} 271, no. 5, 1983) states that if a pair \(f, g \in \mathbb{C}[z]\) separates the points of \(\mathbb{C}\), that is, if \(z_1 \neq z_2 \Longrightarrow f(z_1) \neq f(z_2)\) or \(g(z_1) \neq g(z_2)\), then
+
+\begin{equation*}
+\mathbb {C} [ f (z), g (z) ] = \mathbb {C} [ (z - c) ^ {k}, (z - c) ^ {l} ],
+\end{equation*}
+where \(c \in \mathbb{C}\) and \(\gcd(k,l)=1\). In particular, the system \(f'(z) = 0\), \(g'(z) = 0\) has at most one solution. This statement is somewhat stronger than the Abhyankar–Moh theorem. Here too the problem is to find an elementary approach.
+
+The point-separation statement cannot be transferred by replacing \(\mathbb C\) with \(\mathbb R\). There seem to be no analogues of these theorems in which one replaces the pair \(f,g\) with a triple \(f,g,h\) or a longer tuple.
+
+\leavevmode\BookAnchor{open-note:3}\textbf{Translator’s note (checked 2 December 2026).} Both the Abhyankar–Moh divisibility theorem and the Lin–Zaidenberg plane-curve theorem are established. Palka gave new proofs using minimal models of quasi-projective surfaces. He also gives a separate proof of the Abhyankar–Moh–Suzuki theorem from basic properties of \(\mathbb Q\)-acyclic surfaces. See K. Palka, \emph{Journal of Algebra and Its Applications} 14 (2015), 1540012.
+
+Abhyankar–Moh degree divisibility also holds for two nonconstant real polynomials satisfying \(\mathbb R[f,g]=\mathbb R[z]\), by extending scalars to \(\mathbb C\). Separation of real points alone is insufficient for the Lin–Zaidenberg description. For example, \(z^2,z^3+z\) separate real points but have the same ordered pair of values at \(i\) and \(-i\), and their derivatives have no common zero. The same divisibility property fails for three generators. The polynomials \(z^2,z^3,z^5+z\) generate \(\mathbb C[z]\), but none of \(2,3,5\) divides another.
+
+\OriginalAnchor{262}
+\section*{\BookAnchor{open-problem:4}4. Critical points and critical values \(^*\)}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{4. Critical points and critical values \(^*\)}{4. Critical points and critical values *}}
+(B. Sendov, S. Smale, A. I. Kostrikin, E. B. Vinberg.) Let \(f(z)\) be a complex polynomial and let \(\Theta_{f} = \{\theta \in \mathbb{C} \mid f'(\theta) = 0\}\) be its set of critical points, the zeros of its derivative \(f'(x)\). The values \(f(\theta)\) corresponding to the critical points \(\theta \in \Theta_{f}\) are sometimes called critical values.
+
+\BookHangingLabel{1}{(a)}Prove that if all the zeros of a polynomial \(f(z) = \prod_{k=1}^{n}(z - c_k)\) of degree \(n \geqslant 2\) lie in the unit disk \(D_1 = \{z \in \mathbb{C} | |z| \leqslant 1\}\), then for every \(c_k\) the disk \(\{z \in \mathbb{C} | |z - c_k| \leqslant 1\}\) contains at least one critical point.
+
+For results in this direction, see M. J. Miller, \emph{Transactions of the American Mathematical Society} 321, no. 1 (1990), pp. 285–303.
+
+For a broader algebraic and geometric account of the role of critical points of polynomials, see M. Marden, \emph{Geometry of Polynomials}, American Mathematical Society, Providence, R.I., 1966.
+
+Sendov's problem refines a well-known result from Marden's book. Any disk \(D_{r}\) containing all the zeros of \(f(z)\) also contains all the zeros of its derivative. The case where every zero of \(f(z)\) is real becomes clear on revisiting the proof of Theorem \ref{book:statement:6:4:theorem:3} in § \ref{book:section:6:4} of Chapter \ref{book:chapter:6}.
+
+\BookHangingLabel{1}{(b)}Prove that if \(f\) is a complex polynomial of degree \(n\) with \(f(0)=0\) and \(f'(0)\neq 0\), then
+\begin{equation*}
+\min _ {\theta \in \Theta_ {f}} \left| \frac {f (\theta)}{\theta} \right| \frac {1}{| f ^ {\prime} (0) |} \leqslant \frac {n - 1}{n}.
+\end{equation*}
+Smale proved the existence of a critical point \(\theta\) such that
+
+\begin{equation*}
+\frac {| f (\theta) |}{| \theta f ^ {\prime} (0) |} \leqslant 4,
+\end{equation*}
+giving the desired type of estimate with a larger constant. The problem had been settled for polynomials of degree \(n \leqslant 4\). The constant \((n - 1)/n\) cannot be made smaller, as shown by \(f(z) = z^{n} - \frac{n - 1}{n}z\).
+
+\BookHangingLabel{1}{(c)}Let \(C_n\) denote the set of conservative polynomials \(f(z) = z^n + a_1 z^{n-1} + \ldots + a_{n-1}z\), defined by the condition \(f'(\theta) = 0 \Longrightarrow f(\theta) = \theta\). Thus a conservative polynomial, viewed as a map \(f: \mathbb{C} \to \mathbb{C}\), fixes the origin and every critical point.
+
+Tischler showed that \(|C_n| = \binom{2n - 2}{n - 1}\) (\emph{Journal of Complexity}, 1989). Therefore, for conservative polynomials of degree \(n\) whose derivative at the origin is nonzero, Smale's problem reduces to the inequality \(|f'(0)| \geqslant \frac{n}{n - 1}\) and can in principle be decided by a finite enumeration. This requires an explicit description of the polynomials in \(C_n\), which at the time was known only for \(n \leqslant 6\). Under the same nonvanishing assumption, the weaker inequality \(|f'(0)| > 1\) holds for all \(f \in C_n\).
+
+\OriginalParagraphAnchor{263}%
+It would be especially interesting to study the geometry of the zeros and fixed points of conservative polynomials.
+
+\BookHangingLabel{1}{(d)}Let \(f\) be a real polynomial of degree \(n\) all of whose critical points are real \((\Theta_f \subset \mathbb{R})\). Write \(\mathcal{P}_n\) for the set of these polynomials. To every \(f \in \mathcal{P}_n\) assign a vector \(\mathrm{cr}f \in \mathbb{R}^{n-1}\) as follows. Let \(\theta_1, \ldots, \theta_{n-1}\) be the critical points of \(f\), counted with multiplicity and put in nondecreasing order. Then \(\mathrm{cr}f = (f(\theta_1), \ldots, f(\theta_{n-1}))\) is the vector of critical values. A vector \((c_1, \ldots, c_{n-1}) \in \mathbb{R}^{n-1}\) can be realized as \(\mathrm{cr}f\) for some \(f \in \mathcal{P}_n\) only if \((-1)^k(c_k - c_{k+1}) \geqslant 0\) for every \(k\), or if \((-1)^k(c_k - c_{k+1}) \leqslant 0\) for every \(k\). In other words, the sequence \(c_1, \ldots, c_{n-1}\) forms a sawtooth pattern.
+
+A fairly involved argument shows that every sawtooth vector \(c = (c_{1}, \ldots, c_{n-1})\) is realized by a polynomial \(f \in\mathcal P_n\) with \(\operatorname{cr}f=c\). Once the sign of the leading coefficient is fixed, the polynomial is unique up to an affine change of variable \(x \mapsto ax + b\) with real coefficients \(a, b \in \mathbb{R}\) and positive \(a\).
+
+Is there an elementary proof of this fact?
+
+\leavevmode\BookAnchor{open-note:4}\textbf{Translator’s note (checked 2 December 2026).} \textbf{(a)} Sendov's conjecture has exactly the closed-unit-disc hypothesis of the book. Brown and Xiang completed the proof for \(n\leq 8\), and Tao proved the sufficiently large degree case. In 2026 Lech Mazur posted an all-degree computer-assisted proof, and Tao gave a separate exposition of the argument and a Lean formalization. The argument also gives a critical point at distance strictly less than \(1\) from each root in the open unit disc. See T. Tao, \emph{Acta Mathematica} 229 (2022), pp. 347–392, and Tao, “A Digestion of the Proof of Sendov’s Conjecture,” 12 August 2026.
+
+\BookHangingLabel{1}{(b)}\textbf{} In a 2026 preprint Adamczewski and Colbrook report a complex polynomial of degree \(29984\) normalized by \(f(0)=0\) and \(f'(0)=1\). Their interval-arithmetic certificate makes the minimum of \(|f(\theta)/\theta|\) over critical points strictly greater than \(1\). This would refute the book's bound \((n-1)/n\) as well. Besevic's November preprint reports a machine-certified example of degree \(1109\). A separate preprint by Goel reports that the best constant tends to \(4\) as the degree tends to infinity, with a Lean formalization. The three preprint identifiers are arXiv:2610.36158, Hexagon 2611.01296v1, and arXiv:2611.17373.
+
+\BookHangingLabel{1}{(c)}\textbf{} Applying (b) to \(C_n\) requires \(f'(0)\ne 0\). For example, the origin is a critical fixed point of \(z^n\) in \(C_n\). Under the added hypothesis the inequality is equivalent to \(|f'(0)|\geq n/(n-1)\), known as Kostrikin’s conjecture. Crane proves it for positive real multipliers. If all \(n-1\) finite critical points are distinct, then \(f'(0)=n/(n-1)\). The paper by Fan, Liao and Wang, published online in 2026, gives the weaker bound \(|f'(0)|>1\) for the entire class. The literature checked gives no resolution for general complex multipliers. See E. Crane, arXiv:math/0411604, Theorem 3. See also S. Fan, L. Liao, and Y. Wang, \emph{Journal of Complexity}, article 102094, Corollary 3.1.
+
+Tischler characterized affine conjugacy classes of conservative polynomials by bicoloured plane trees. Danielyan et al. describe how to obtain algebraic equations from the trees in every degree. See D. Tischler, \emph{Journal of Complexity} 5 (1989), pp. 438–456, and S. Danielyan et al., \emph{Linear Algebra and its Applications} 684 (2024), pp. 37–62, especially § 3.3.
+
+\BookHangingLabel{1}{(d)}\textbf{} Uniqueness requires the sign of the leading coefficient to be fixed in advance, with the corresponding direction of the sawtooth inequalities. For a constant critical-value vector \((v,\ldots,\allowbreak v)\), both \(x^n+v\) and \(-x^n+v\) realize the vector and cannot be identified by \(x\mapsto ax+b\) with \(a>0\). Milnor and Tresser's Theorem 3.2 includes repeated critical points, and their Appendix A gives a proof matching the question. It parametrizes by the gaps between consecutive critical points and proves that the map to the differences of critical values is invertible. See J. Milnor and C. Tresser, \emph{Communications in Mathematical Physics} 209 (2000), pp. 123–178.
+
+\section*{\BookAnchor{open-problem:5}5. Global convergence of Newton's method}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{5. Global convergence of Newton's method}{5. Global convergence of Newton's method}}
+(S. Smale, \emph{Bulletin of the American Mathematical Society} 13, no. 2, 1985.) The Riemann sphere \(S\) is the set \(\mathbb C\) of complex numbers with the symbol \(\infty\) adjoined. A rational endomorphism of \(S\) is a map \(z \mapsto P(z)/Q(z)\) for polynomials \(P\) and \(Q\).
+
+The Newton map \(N_{f}: S \rightarrow S\) associated with a complex polynomial \(f(z)\) of degree \(n\) is given by formula \eqref{book:equation:6:4:12:1} of Subsection \ref{book:subsection:6:4:7} in § \ref{book:section:6:4} of Chapter \ref{book:chapter:6}.
+
+\begin{equation*}
+N _ {f} (z) = z - \frac {f (z)}{f ^ {\prime} (z)}.
+\end{equation*}
+A number \(\zeta \in \mathbb{C} \subset S\) is a fixed point of \(N_{f}\), meaning that \(N_{f}(\zeta) = \zeta\), precisely when \(\zeta\) is a zero of \(f\). If the root \(\zeta\) has multiplicity \(m\), the derivative \(N_{f}'\) takes the value \(N_{f}'(\zeta) = (m-1)/m\). This value is zero at a simple root.
+
+Newton's method for finding a root of \(f\) can be viewed as iteration of \(N_{f}\), with \(N_{f}^{0}(\zeta_{0}) = \zeta_{0}\) and \(\zeta_{m} = N_{f}(\zeta_{m-1}) = N_{f}^{m}(\zeta_{0})\). The pair \((N_{f}, S)\) is a dynamical system and can be studied with the well-developed techniques of that field.
+
+As noted above, \(|N_{f}^{\prime}(\zeta)| < 1\). Thus there is a neighborhood \(U\) of \(\zeta\) with \(\lim_{m \to \infty} N_{f}^{m}(z) = \zeta\) for every \(z \in U\). The point \(\zeta\) is called a sink, or an attracting fixed point of \(N_{f}\), and the open set \(B = \bigcup_{m \geqslant 0} N_{f}^{-m}(U)\) is the basin of attraction of \(\zeta\). A point \(\alpha \in \mathbb{C}\) is called a sink of period \(k\) for
+\OriginalAnchor{264}
+\(N_{f}\) if \(N_{f}^{k}(\alpha) = \alpha\) and \(|(N_{f}^{k})'(\alpha)| < 1\), with \(k\) taken to be the least positive period. When \(k > 1\), the points \(\alpha, N_{f}(\alpha), \ldots, N_{f}^{k-1}(\alpha)\) are distinct. In a neighborhood \(U \ni \alpha\), the iterates \(N_{f}^{i}(z)\) of \(z \in U\) approach the cycle \(\alpha, N_{f}(\alpha), \ldots, N_{f}^{k-1}(\alpha)\) instead of converging to a fixed point. Thus if \(N_{f}\) has a sink of period \(k \geqslant 2\), global convergence of \(N_{f}\) for almost every \(z \in \mathbb{C}\) is impossible. It is easy to construct a polynomial \(f\) of any degree \(n \geqslant 3\) for which \(N_{f}\) has such a sink. For example, in degree \(n = 3\) one can take \(f_{0}(z) = \frac{1}{2}z^{3} - z + 1\). Polynomials sufficiently close to \(f_{0}\) have the same property.
+
+The situation is different when \(n = 2\). Let \(f(z) = z^{2} + az + b\) have two distinct roots \(\zeta, \eta\), and let \(L\) be the perpendicular bisector of the segment \([\zeta, \eta]\). A direct check, which makes a good exercise, shows that for every \(z \in \mathbb{C} \setminus L\), hence almost everywhere, the sequence \(\{N_{f}^{m}(z)\}\) converges to \(\zeta\) or \(\eta\). For example, take \(f(z) = z^{2} - d\) with \(d \in \mathbb{R}\), \(d > 0\). Then \(L = i\mathbb{R}\) is the imaginary axis through the midpoint of \([- \sqrt{d}, \sqrt{d}]\). We have \(N_{f}(t) \in \mathbb{R}\) for nonzero \(t \in \mathbb{R}\). For the same parameter, \(N_{f}(it) = it + \frac{t^{2} + d}{2it} = i\left(t - \frac{t^{2} + d}{2t}\right) \in i\mathbb{R}\). It follows that \(N_{f}^{m}(it) \in i\mathbb{R}\) whenever it is finite. Thus, starting from a purely imaginary number \(z = it\), the iterates remain on the extension of \(L\) to the sphere and Newton's method cannot approximate either \(\sqrt{d}\) or \(-\sqrt{d}\). In contrast, the single condition \(\operatorname{Re} z \neq 0\) guarantees convergence to one of these roots, though convergence may be slow.
+
+One more remark. The change of variable \(z \mapsto \alpha z\), with \(\alpha\) sufficiently large in modulus, takes a polynomial \(f_0\) of degree \(n\) to \(f_1(z) = b_0z^n + \ldots + b_n\) such that \(|b_0| \geqslant |b_k|\) for every \(k\). The polynomials \(f_1\) and \(\lambda f_1\) have the same zeros and critical points for \(\lambda \in \mathbb{C}^*\). Also, \(N_{\lambda f_1} = N_{f_1}\). Thus in discussing Newton's method we may take \(f\) from the set \(\mathcal{P}_n(1)\) of monic polynomials whose coefficients have modulus at most 1. By Lemma \ref{book:statement:6:3:lemma:3} in § \ref{book:section:6:3} of Chapter \ref{book:chapter:6}, every zero of an \(f \in \mathcal{P}_n(1)\) lies in the disk \(D_2 = \{z \in \mathbb{C} | |z| \leqslant 2\}\). Let
+
+\begin{equation*}
+B _ {f} = \{z \in \mathbb {C} | \lim _ {m \to \infty} N _ {f} ^ {m} (z) = \zeta (z), f (\zeta (z)) = 0 \}
+\end{equation*}
+be the union of the basins of the attracting fixed points of \(N_{f}\) that correspond to roots. In other words, \(B_{f}\) is the region of convergence of Newton's method applied to \(f\).
+
+For polynomials in \(\mathcal{P}_{n}(1)\) we may restrict attention to \(B_{f} \cap D_{2}\), whose area is denoted by \(v(B_{f} \cap D_{2})\). The ratio
+
+\begin{equation*}
+A _ {f} = \frac {v (B _ {f} \cap D _ {2})}{v (D _ {2})} = \frac {v (B _ {f} \cap D _ {2})}{4 \pi}
+\end{equation*}
+\OriginalAnchor{265}
+can then be interpreted as the probability that Newton's method converges if its starting point is chosen uniformly at random from \(D_{2}\). We can now state the main problem.
+
+Set
+
+\begin{equation*}
+A _ {n} = \inf _ {f \in \mathcal {P} _ {n} (1)} A _ {f}.
+\end{equation*}
+Of course, \(0 \leqslant A_{n} \leqslant 1\). The observations above give \(A_{2} = 1\), while \(A_{n} < 1\) for \(n \geqslant 3\).
+
+Prove that \(A_{n} > 0\) in every degree. It would also be desirable to estimate \(A_{n}\) as a function of \(n\).
+
+The original edition notes that even \(A_{3} > 0\) had not been proved.
+
+\leavevmode\BookAnchor{open-note:5}\textbf{Translator’s note (checked 2 December 2026).} Friedman’s Theorem 3.1 bounds discs in the basin of a convex-hull vertex root. Here the coefficient bounds give \(s^n\leq\sum_{j=0}^{n-1}s^j\) for a root of modulus \(s>1\), hence \(s\leq 2-2^{-n}\). At distance \(2^{-n-1}\) along Friedman’s invariant curve from the root, one obtains a basin disc inside \(D_2\). Thus \(A_n\geq 2^{-2n-4}n^{-C n^2\log n}>0\) for an absolute \(C>0\), with \(A_n\) defined by an infimum. If all roots coincide at \(r\), the extended Newton map \(r+(1-1/n)(z-r)\) converges throughout \(D_2\). See J. Friedman, \emph{Journal of Complexity} 5 (1989), pp. 12–33.
+
+At a root \(\zeta\) of multiplicity \(m\), the multiplier is \(N_f'(\zeta)=1-1/m\). For an attracting cycle, \(k\) is its least positive period. For \(f(z)=z^2-d\), the invariant axis on the sphere is \(i\mathbb R\cup\{\infty\}\), with \(N_f(0)=\infty\). The set \(B_f\) is the union of basins of the attracting roots. A cycle of period greater than one can prevent almost-everywhere convergence without affecting the uniform area bound.
+
+
+\BookClosingEpigraph{“I still have many things to say to you,\\
+but you cannot bear them now.”}{The Gospel according to John, 16:12}

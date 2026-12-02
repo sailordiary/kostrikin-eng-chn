@@ -1,0 +1,22 @@
+% Figure 20, source p. 172. Unit-circle inversion followed by reflection.
+\begin{tikzpicture}[book diagram,scale=1.06,>=stealth]
+  \coordinate (O) at (0,0);
+  \coordinate (Z) at ({0.45*cos(43)},{0.45*sin(43)});
+  \coordinate (I) at ({cos(43)/0.45},{sin(43)/0.45});
+  \coordinate (W) at ({cos(43)/0.45},{-sin(43)/0.45});
+  \coordinate (T) at ({cos(43+acos(0.45))},{sin(43+acos(0.45))});
+  \draw[->] (-1.12,0)--(2.3,0) node[below] {$x$};
+  \draw[->] (0,-1.65)--(0,1.77) node[left] {$iy$};
+  \draw (O) circle (1);
+  \draw (I)--(O)--(W) (I)--(W);
+  \draw[dashed] (Z)--(T) ($(T)!-.55!(I)$)--(I);
+  \draw (0.62,0) arc[start angle=0,end angle=43,radius=0.62];
+  \draw (0.62,0) arc[start angle=0,end angle=-43,radius=0.62];
+  \foreach \p in {O,Z,I,W,T} {\fill[white] (\p) circle (1.15pt); \draw (\p) circle (1.15pt);}
+  \node[below left] at (O) {$0$};
+  \node[above] at (Z) {$z$};
+  \node[above right] at (I) {$z'$};
+  \node[below right] at (W) {$z^{-1}$};
+  \node at (0.8,0.33) {$\varphi$};
+  \node at (0.8,-0.33) {$-\varphi$};
+\end{tikzpicture}

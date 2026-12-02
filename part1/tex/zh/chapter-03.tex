@@ -1,0 +1,1054 @@
+\setcounter{chapter}{2}
+\chapter[\BookHeading{行列式}{行列式}]{行列式}
+\label{book:chapter:3}
+\OriginalAnchor{102}
+第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节的式 \eqref{book:equation:1:4:3:1} 和 \eqref{book:equation:1:4:9:1} 分别给出了\(n=2,3\)时系数矩阵为方阵的线性方程组的求解公式。这使我们想到，对任意\(n\)是否也有类似的公式？
+
+要得到一般的公式，首先得弄清上面各式的分子和分母有什么共同的结构。我们将把它们视为某个「通用」函数\(\det\colon M_n(\mathbb{R}) \to \mathbb{R}\)的值，它把\(n\)阶方阵映到\(\mathbb{R}\)中。只要能有效地构造出函数 \(\det\)，也就是行列式，就能解答第 \ref{book:chapter:2} 章提出的许多其他矩阵问题。事实上，行列式理论在数学中的用途远不止这些。每一种应用都能启发一种构造方法。最自然的方法之一是几何方法，从行列式和高维图形体积之间的类比出发，借助外\(n\)形式。这种方法需要更多工具，因此我们将采用分析方法，只在开头借助几何直观。
+
+\setcounter{section}{0}
+\section[\BookHeading{行列式的构造与基本性质}{行列式的构造与基本性质}]{行列式的构造与基本性质}
+\BookSectionLabel{book:section:3:1}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:1:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}几何动机}{几何动机}}
+\textbf{\thesubsection\quad 几何动机}\quad 在引入一般的行列式概念之前，先来看一类最简单的几何图形怎样计算体积，也就是\Term{平行多面体}{parallelepiped}的体积。给定 \(n\) 阶方阵\(A = (a_{ij})\)，取与它对应的平行多面体
+\begin{equation*}
+\Pi (A) = \Pi (A ^ {(1)}, A ^ {(2)}, \dots , A ^ {(n)}),
+\end{equation*}
+它的棱由矩阵的各列\(A^{(1)}, A^{(2)}, \ldots, A^{(n)}\)给出。这些列向量（也可看作点）为\(A^{(j)} = [a_{1j}, a_{2j}, \ldots, a_{nj}] \in \mathbb{R}^n\)。这里\(\Pi(A)\)是\(\mathbb{R}^n\)的一个子集，由形如
+\begin{equation*}
+x _ {1} A ^ {(1)} + \dots + x _ {n} A ^ {(n)}, \quad 0 \leqslant x _ {i} \leqslant 1
+\end{equation*}
+的全体点组成。这里把列向量看成直角坐标系中从原点出发的向量的终点。当 \(n = 1\) 时，平行多面体是线段。当 \(n = 2\) 时，它是平行四边形。
+
+体积\(v(\Pi(A))\)按维数\(n\)递归定义。先求\(v(\Pi(A^{(1)},\ldots,\allowbreak A^{(n-1)}))\)，即\((n-1)\)维底面的体积。底面所在的超平面与\(\mathbb{R}^{n-1}\)等距同构。再把底面的体积乘以高\(h\)，即垂线段\(A^{(n)}P\)的长度。这里的\(A^{(n)}\)是垂线的起点，垂足在底面所在的超平面上。\footnote{译者注。若底面的棱向量 \(A^{(1)},\ldots,\allowbreak A^{(n-1)}\) 线性相关，则所有棱生成的空间维数小于 \(n\)，平行多面体的体积为零。}这里，\allowbreak
+\OriginalAnchor{103}%
+线段（\(n = 1\)）的体积自然就是它的长度，平行四边形（\(n = 2\)）的体积则是它的面积。这里暂且不讨论体积度量的一般理论。
+
+直接计算可知，下列等式至多相差一个符号。\BookMarginHint{21}
+\begin{equation}\label{book:equation:3:1:1:1}
+\begin{array}{c} n = 2: \quad v \big (\Pi (A ^ {(1)}, A ^ {(2)}) \big) = \left| \begin{array}{c c} a _ {1 1} & a _ {1 2} \\ a _ {2 1} & a _ {2 2} \end{array} \right|; \\ n = 3: \quad v \big (\Pi (A ^ {(1)}, A ^ {(2)}, A ^ {(3)}) \big) = \left| \begin{array}{c c c} a _ {1 1} & a _ {1 2} & a _ {1 3} \\ a _ {2 1} & a _ {2 2} & a _ {2 3} \\ a _ {3 1} & a _ {3 2} & a _ {3 3} \end{array} \right| \end{array}
+\end{equation}
+其中，2 阶和 3 阶矩阵的行列式分别由第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节的式 \eqref{book:equation:1:4:2:1} 和 \eqref{book:equation:1:4:8:1} 引入。
+
+我们希望，不论各点\(A^{(1)}\)、\(A^{(2)}\)、……位于何处，式 \eqref{book:equation:3:1:1:1} 都成立。为此，必须使用可以取负值的平行多面体的\Term{定向体积}{oriented volume}。例如，对线段
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookDiagram{diagram-103}
+\end{minipage}\end{figure}
+
+其定向长度为\(a < 0\)。对非退化的平行四边形\(\Pi(A^{(1)}, A^{(2)})\)，如果有序向量对\((A^{(1)}, A^{(2)})\)给出的平面\(\mathbb{R}^2\)的定向与基向量对\((\mathbf{e}_1, \mathbf{e}_2)\)给出的一致，面积取正号，否则取负号。退化的平行四边形的定向面积等于零。\footnote{译者注。两条边的向量线性相关时，它们不能确定平面的定向，所生成的平行四边形面积为零。} 这样就可以反过来利用式 \eqref{book:equation:3:1:1:1}。对任意\(n\)，行列式 \(\det A\)可定义为矩阵\(A\)对应的平行多面体的定向体积。
+\begin{equation*}
+\det A = v (\Pi (A)).
+\end{equation*}
+基向量\(\mathbf{e}_{j}\)对应于标准列向量\(E^{(j)} = [0, \ldots, 1, \ldots, 0]\)，因此
+\begin{equation*}
+A ^ {(j)} = \varphi_ {A} (E ^ {(j)})
+\end{equation*}
+是该单位向量在线性映射\(\varphi_{A}\colon X\mapsto AX\)下的像，见第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节。单位立方体\(\Pi(E)\)在映射\(\varphi_{A}\)下的像恰好是平行多面体\(\Pi(A)\)。由于\(v(\Pi(E)) = 1\)，行列式\(\det \varphi_{A} = \det A\)就是定向体积的缩放因子。事实上，应用\(\varphi_{A}\)后，任意图形的定向体积都乘上因子\(\det A\)，单位立方体只是其中一例。见 \mbox{[IA II]}。
+
+平行四边形的定向面积有下列容易验证的性质。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+\(v(\Pi(A^{(1)},A^{(2)})) = -v(\Pi(A^{(2)},A^{(1)}));\)
+
+\item 
+\(v\big(\Pi(A^{(1)} + \lambda A^{(2)},A^{(2)})\big) = v\big(\Pi(A^{(1)},A^{(2)})\big);\)
+
+\item 
+\OriginalParagraphAnchor{104}%
+\(v(\Pi (E)) = 1.\)
+
+\end{enumerate}
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{14}{}
+\end{minipage}\end{figure}
+
+上面已经说明了性质 1) 和 3)。图 \ref{book:figure:14} 说明了性质 2) 在\(n=2\)时为什么成立。把一个图形切分后重新拼合，就能得到另一个图形。当\(n>3\)时，平行多面体体积的性质 1)–3) 就没有这么直观了。无论采用哪种方法建立行列式理论，都应得到这三条性质。为了便于实际计算，还要导出其他性质。这样就能对任意给定的方阵 \(A\) 算出 \(\det A\)，从而算出体积\(v(\Pi(A))\)。
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:1:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}组合分析方法}{组合分析方法}}
+\textbf{\thesubsection\quad 组合分析方法}\quad 下面两种记号形式相近。
+\begin{equation}\label{book:equation:3:1:2:1}
+A = \begin{pmatrix} a_{11} & a_{12} & \dots & a_{1n} \\ a_{21} & a_{22} & \dots & a_{2n} \\ \multicolumn{4}{c}{\dotfill} \\ a_{n1} & a_{n2} & \dots & a_{nn} \end{pmatrix},
+\qquad \det A = \begin{vmatrix} a_{11} & a_{12} & \dots & a_{1n} \\ a_{21} & a_{22} & \dots & a_{2n} \\ \multicolumn{4}{c}{\dotfill} \\ a_{n1} & a_{n2} & \dots & a_{nn} \end{vmatrix},
+\end{equation}
+这些记号我们已经用过，今后也会经常用到，但二者的含义截然不同。\(A\) 是一张方形表，表中各项是系数，通常为数。\(n\) 阶行列式用同一张表加上两侧竖线表示，由下列完全展开公式给出，是矩阵 \(A\) 对应的一个数或表达式。
+\begin{equation}\label{book:equation:3:1:3:1}
+\det A = \sum_ {\sigma \in S _ {n}} \varepsilon_ {\sigma} a _ {1, \sigma 1} a _ {2, \sigma 2} \dots a _ {n, \sigma n}.
+\end{equation}
+换句话说，矩阵\(A = (a_{ij})\)的行列式 \(\det A\) 是按下述规则得到的各项乘积的代数和。构成一项乘积时，从矩阵的每行和每列各取一个系数\(a_{ij}\)。在每项乘积中，各因子按行的次序书写，列号依次是行号在置换下的像\(\sigma1, \sigma2, \ldots, \sigma n\)，这里的置换为\(\sigma \in S_{n}\)。式 \eqref{book:equation:3:1:3:1} 的求和号下共有\(n!\)项。偶置换对应的项取正号，奇置换对应的项取负号。当\(n\geqslant 2\)时，由第 \ref{book:chapter:1} 章第 \ref{book:section:1:8} 节的式 \eqref{book:equation:1:8:11:1} 可知，两类项各有\(n!/2\)项。\footnote{译者注。当\(n=1\)时，唯一的置换是偶置换，式 \eqref{book:equation:3:1:3:1} 给出的行列式是\(a_{11}\)。}
+
+容易验证，当 \(n = 2\) 和 \(n = 3\) 时，式 \eqref{book:equation:3:1:3:1} 给出我们已经熟悉的表达式。设 \(n = 4\)，并取\(\sigma = (1\ 2)(3\ 4)\)。于是\(\varepsilon_{\sigma} = 1\)，且\(a_{1,\sigma1}a_{2,\sigma2}a_{3,\sigma3}a_{4,\sigma4} = a_{12}a_{21}a_{34}a_{43}\)。
+
+\OriginalParagraphAnchor{105}%
+也就是说，四阶行列式展开式中的项\(a_{12}a_{21}a_{34}a_{43}\)带正号。如果已经熟练掌握第 \ref{book:chapter:1} 章第 \ref{book:section:1:8} 节的内容，不妨把这个行列式的全部 24 项写出来，仔细检查每一项的符号。这是个有益的练习。\BookMarginHint{22}不过，若换作 \(n = 5\)，把 120 项全写出来就没有什么意义了。现在我们希望循着第 \ref{book:subsection:3:1:1} 小节的思路，从原始公式 \eqref{book:equation:3:1:3:1} 导出任意阶行列式所需的全部性质。
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:1:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}行列式的基本性质}{行列式的基本性质}}
+\textbf{\thesubsection\quad 行列式的基本性质}\quad 基本性质为数不多。为了准确表述这些性质，尤其是为了理解它们，须先约定术语和记号。
+
+和第 \ref{book:chapter:2} 章一样，下文用记号
+\begin{equation*}
+\begin{array}{r l r} & A _ {(i)} = (a _ {i 1}, a _ {i 2}, \dots , a _ {i n}), & i = 1, 2, \dots , n, \\ & A ^ {(j)} = [ a _ {1 j}, a _ {2 j}, \dots , a _ {n j} ], & j = 1, 2, \dots , n, \end{array}
+\end{equation*}
+分别表示矩阵\(A = (a_{ij})\)的第 \(i\) 行和第 \(j\) 列。矩阵 \(A\) 可以写成以各个行向量为分量的列，
+\begin{equation*}
+A = \left( A _ {(1)}, A _ {(2)}, \dots , A _ {(n)} \right)
+\end{equation*}
+也可以写成以各个列向量为分量的行，
+\begin{equation*}
+A = (A ^ {(1)}, A ^ {(2)}, \dots , A ^ {(n)})
+\end{equation*}
+下文也把\(n \times n\)矩阵 \(A\) 的行和列称为 \(n\) 阶行列式\(|a_{ij}|\)的行和列。
+
+记号\(|\;| = \det\)中的 \(\det\) 取自英语 determinant。这个函数把每个方阵\(A\)映为一个数\(|A| = \det A\)。我们要考察矩阵\(A\)的行或列改变时，行列式怎样变化。这里把各行或各列看作线性空间\(\mathbb{R}^n\)中的向量。也可以把\(\det A\)看成函数\(\det (A_{(1)}, \ldots, A_{(n)})\)或\(\det(A^{(1)}, \ldots, A^{(n)})\)的简写，参见第 \ref{book:chapter:1} 章第 \ref{book:section:1:5} 节第 \ref{book:subsection:1:5:2} 小节。这些函数各有\(n\)个自变量，均为\(\mathbb{R}^n\)中的向量。
+
+若函数\(\mathcal{D}: (A_{(1)},\ldots,\allowbreak A_{(n)})\mapsto\mathcal{D}(A_{(1)},\ldots,\allowbreak A_{(n)})\)对每个自变量\(A_{(i)}\)都是线性的，就称它为\Term{多线性函数}{multilinear function}。也就是说，
+\begin{equation*}
+\begin{array}{c} \mathcal {D} (A _ {(1)}, \ldots , \alpha A _ {(i)} ^ {\prime} + \beta A _ {(i)} ^ {\prime \prime}, \ldots , A _ {(n)}) = \\ = \alpha \mathcal {D} (A _ {(1)}, \ldots , A _ {(i)} ^ {\prime}, \ldots , A _ {(n)}) + \beta \mathcal {D} (A _ {(1)}, \ldots , A _ {(i)} ^ {\prime \prime}, \ldots , A _ {(n)}) \end{array}
+\end{equation*}
+参见第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节第 \ref{book:subsection:2:3:1} 小节。如果这个函数\(\mathcal D\)满足\CJKglue
+\OriginalAnchor{106}%
+下式，则称为反对称函数，见第 \ref{book:chapter:1} 章第 \ref{book:section:1:8} 节第 \ref{book:subsection:1:8:4} 小节。
+\begin{equation}\label{book:equation:3:1:4:1}
+\begin{array}{c} \mathcal {D} (A _ {(1)}, \ldots , A _ {(i)}, A _ {(i + 1)}, \ldots , A _ {(n)}) = \\ \qquad = - \mathcal {D} (A _ {(1)}, \ldots , A _ {(i + 1)}, A _ {(i)}, \ldots , A _ {(n)}), \qquad 1 \leqslant i \leqslant n - 1. \end{array}
+\end{equation}
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:3:1:remark:1}\textbf{\BookStatementHead{neutral}{注 \BookStatementValue}。}根据线性函数的定义（第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节式 \eqref{book:equation:2:3:4:1}），函数\(\mathcal{D}\)是多线性的，当且仅当固定\(A_{(1)},\ldots,\allowbreak A_{(i-1)},A_{(i+1)},\ldots,\allowbreak A_{(n)}\)、令\(A_{(i)}=X=(x_{1},\ldots,\allowbreak x_{n})\)时，有
+\begin{equation*}
+\mathcal {D} (A _ {(1)}, \dots , A _ {(n)}) = \alpha_ {1} x _ {1} + \alpha_ {2} x _ {2} + \dots + \alpha_ {n} x _ {n},
+\end{equation*}
+其中\(\alpha_{1},\ldots ,\alpha_{n}\)是不依赖于\(x_{1},\ldots ,x_{n}\)的标量。
+
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:3:1:remark:2}\textbf{\BookStatementHead{neutral}{注 \BookStatementValue}。}多线性函数\(\mathcal D\)具有反对称性，当且仅当下列等式成立。
+\begin{equation*}\label{book:equation:3:1:4-prime:1}
+\mathcal {D} (A _ {(1)}, \dots , A _ {(i - 1)}, X, X, A _ {(i + 2)}, \dots , A _ {(n)}) = 0, \quad 1 \leqslant i \leqslant n - 1.\tag{\ensuremath{4^{\prime}}}
+\end{equation*}
+事实上，在式 \eqref{book:equation:3:1:4:1} 中令\(A_{(i)} = A_{(i+1)} = X\)，便得到\eqref{book:equation:3:1:4-prime:1}。反过来，在\(X = A_{(i)} + A_{(i+1)}\)时，由\eqref{book:equation:3:1:4-prime:1}及\(\mathcal{D}\)的多线性可得
+\begin{equation*}
+\begin{array}{c} \mathcal {D} (\ldots , A _ {(i)}, A _ {(i)}, \ldots) + \mathcal {D} (\ldots , A _ {(i + 1)}, A _ {(i + 1)}, \ldots) + \\ \qquad + \mathcal {D} (\ldots , A _ {(i)}, A _ {(i + 1)}, \ldots) + \mathcal {D} (\ldots , A _ {(i + 1)}, A _ {(i)}, \ldots) = \\ \qquad \qquad = \mathcal {D} (\ldots , A _ {(i)} + A _ {(i + 1)}, A _ {(i)} + A _ {(i + 1)}, \ldots) = 0. \end{array}
+\end{equation*}
+前两项为零，在\eqref{book:equation:3:1:4-prime:1}中分别代入\(X = A_{(i)}\)和\(X = A_{(i+1)}\)即可看出。因此，最后两项之和为零，移项即得式 \eqref{book:equation:3:1:4:1}。
+
+这些定义和说明也适用于以列向量为自变量的函数\(\mathcal{D}(A^{(1)},\ldots,\allowbreak A^{(n)})\)。此外，反对称条件 \eqref{book:equation:3:1:4:1} 适用于任意函数\(\mathcal D\colon M^{n}\to\mathbb R\)，其中\(M^{n}\)是集合\(M\)的笛卡尔幂。回想第 \ref{book:chapter:1} 章的引理 \ref{book:statement:1:8:lemma:2}，反对称函数的任意两个自变量互换时，函数值变号。
+
+乍看之下，矩阵 \(A\) 的行和列在式 \eqref{book:equation:3:1:3:1} 中的地位并不相同。把 \(A\) 的行和列互换，便得到转置矩阵\({}^{t}A\)，见第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节第 \ref{book:subsection:2:3:3} 小节。于是，只需比较 \(\det A\) 与 \(\det {}^{t}A\)。下面的定理给出了答案。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:1:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}任意方阵 \(A\) 及其转置矩阵\({}^{t}A\)的行列式相等。
+\begin{equation*}
+\det {}^{t}\!A = \det A.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设\(A = (a_{ij})\)、\(^t A = (a'_{ij})\)，其中\(a'_{ij} = a_{ji}\)。注意，等式\(k = \pi(\pi^{-1}k)\)对任意置换\(\pi \in S_n\)和\CJKglue
+\OriginalAnchor{107}%
+任意指标\(k \in \{1, 2, \ldots, n\}\)都成立。于是把乘积\(a'_{1,\pi1} \ldots a'_{n,\pi n}\)的各因子按置换\(\pi^{-1}\)重排，得到
+\begin{equation*}
+\begin{array}{r l} & a _ {1, \pi 1} ^ {\prime} \dots a _ {n, \pi n} ^ {\prime} = a _ {\pi^ {- 1} 1, \pi (\pi^ {- 1} 1)} ^ {\prime} \dots a _ {\pi^ {- 1} n, \pi (\pi^ {- 1} n)} ^ {\prime} = \\ & \qquad \qquad \qquad = a _ {\pi^ {- 1} 1, 1} ^ {\prime} \dots a _ {\pi^ {- 1} n, n} ^ {\prime} = a _ {1, \pi^ {- 1} 1} \dots a _ {n, \pi^ {- 1} n}. \end{array}
+\end{equation*}
+再注意到\(\varepsilon_{\pi} = \varepsilon_{\pi^{-1}}\)，这是因为\(\varepsilon_{\pi}\varepsilon_{\pi^{-1}} = \varepsilon_{\pi\pi^{-1}} = \varepsilon_{e} = 1\)。此外，\(\{\pi^{-1} \mid \pi \in S_n\} = \{\pi | \pi \in S_n\} = S_n\)，因为\(\pi \mapsto \pi^{-1}\)是从\(S_n\)到\(S_n\)的双射。由式 \eqref{book:equation:3:1:3:1} 可得\footnote{译者注。原版中间一行求和式多印了撇号。前面的计算已把乘积写成原矩阵\(A\)的元素之积。}
+\begin{equation*}
+\begin{aligned}
+\det {}^{t}\!A
+ &= \sum_{\pi\in S_n}\varepsilon_{\pi}a'_{1,\pi1}\dots a'_{n,\pi n} \\
+ &= \sum_{\pi\in S_n}\varepsilon_{\pi^{-1}}a_{1,\pi^{-1}1}\dots a_{n,\pi^{-1}n} \\
+ &= \sum_{\sigma\in S_n}\varepsilon_{\sigma}a_{1,\sigma1}\dots a_{n,\sigma n}=\det A.\hspace{.3em}\square
+\end{aligned}
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:3:1:remark:3}\textbf{\BookStatementHead{neutral}{注 \BookStatementValue}。}定理 \ref{book:statement:3:1:theorem:1} 的意思是，行列式关于行成立的性质也关于列成立，反之亦然。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:1:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}函数 \(\det\)，即\(A \mapsto \det A\)，在集合\(M_n(\mathbb{R})\)上具有下列性质。
+
+D1. \(\det A\) 是矩阵 \(A\) 各行的反对称函数。也就是说，交换任意两行，行列式就变号。
+
+D2. \(\det A\) 是矩阵 \(A\) 各行的多线性函数。也就是说，固定其余各行后，行列式是任一行\(A_{(k)}\)各元素的线性函数。
+
+D3. \(\det E = 1\)。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} D1. 设\(A'\)是由\(A\)交换两行\(A_{(s)}, A_{(t)}\)所得的矩阵，也就是说，\(A'_{(s)} = A_{(t)}, A'_{(t)} = A_{(s)}, A'_{(i)} = A_{(i)}\)，此处不变的行满足\(i \neq s, t\)。将任意置换\(\pi \in S_n\)写成\(\pi = \sigma\tau\)，其中\(\tau = (s, t)\)是一个对换。第 \ref{book:chapter:1} 章第 \ref{book:section:1:8} 节第 \ref{book:subsection:1:8:3} 小节的式\eqref{book:equation:1:8:10-prime:1}定义了置换\(R_\tau\)。于是有
+\begin{equation*}
+\begin{aligned}
+\det A'
+ &= \sum_{\pi\in S_n}\varepsilon_{\pi}a'_{1,\pi1}\dots a'_{n,\pi n} \\
+ &= \sum_{\sigma\in S_n}\varepsilon_{\sigma\tau}a'_{1,\sigma\tau1}\dots
+    a'_{s,\sigma\tau s}\dots a'_{t,\sigma\tau t}\dots a'_{n,\sigma\tau n} \\
+ &= \sum_{\sigma\in S_n}\varepsilon_{\sigma\tau}a'_{1,\sigma1}\dots
+    a'_{s,\sigma t}\dots a'_{t,\sigma s}\dots a'_{n,\sigma n}
+\end{aligned}
+\end{equation*}
+\begin{equation*}
+\OriginalDisplayAnchor{108}
+\begin{array}{r l} & = \sum_ {\sigma \in S _ {n}} \varepsilon_ {\sigma \tau} a _ {1, \sigma 1} \dots a _ {t, \sigma t} \dots a _ {s, \sigma s} \dots a _ {n, \sigma n} = \\ & \qquad \qquad \qquad = - \sum_ {\sigma \in S _ {n}} \varepsilon_ {\sigma} a _ {1, \sigma 1} \dots a _ {n, \sigma n} = - \det A. \end{array}
+\end{equation*}
+D2. 设\(A = (a_{ij})\)，并设\(A_{(k)} = \lambda' A_{(k)}' + \lambda'' A_{(k)}''\)，带撇号的两个行向量分别取自下列辅助矩阵。
+\begin{equation*}
+\begin{array}{l} A ^ {\prime} = ( A _ {(1)}, \dots , A _ {(k - 1)}, A _ {(k)} ^ {\prime}, A _ {(k + 1)}, \dots , A _ {(n)} ), \\ A ^ {\prime \prime} = ( A _ {(1)}, \dots , A _ {(k - 1)}, A _ {(k)} ^ {\prime \prime}, A _ {(k + 1)}, \dots , A _ {(n)} ). \end{array}
+\end{equation*}
+由假设可知
+\begin{equation*}
+a _ {k j} = \lambda^ {\prime} a _ {k j} ^ {\prime} + \lambda^ {\prime \prime} a _ {k j} ^ {\prime \prime}, \quad j = 1, 2, \dots , n.
+\end{equation*}
+根据注 \ref{book:statement:3:1:remark:1}，可按下述方法证明 \(\det A\) 对第 \(k\) 行\(A_{(k)}\)的各个元素是线性的。按定义，
+\begin{equation*}
+\begin{array}{c} \det \left( A _ {(1)}, \ldots , A _ {(k)}, \ldots , A _ {(n)} \right) = \det A = \\ = \sum_ {\sigma \in S _ {n}} \varepsilon_ {\sigma} a _ {1, \sigma 1} \ldots a _ {k, \sigma k} \ldots a _ {n, \sigma n} = \sum_ {\sigma \in S _ {n}} p _ {\sigma} a _ {k, \sigma k}, \end{array}
+\end{equation*}
+其中\(p_{\sigma}\)是系数，\(\sigma \in S_n\)，它们均与行\(A_{(k)}\)的元素无关。对每个 \(j\)，合并所有置换\(\sigma \in S_n\)满足\(\sigma k = j\)的项。令\(\alpha_j = \sum_{\sigma k=j} p_{\sigma}\)，便得到所需的线性关系。
+\begin{equation*}
+\det \left( \dots , A _ {(k)}, \dots \right) = \sum_ {j = 1} ^ {n} \alpha_ {j} a _ {k j},
+\end{equation*}
+\begin{equation*}
+\begin{array}{c} \det \left( \ldots , \lambda^ {\prime} A _ {(k)} ^ {\prime} + \lambda^ {\prime \prime} A _ {(k)} ^ {\prime \prime}, \ldots \right) = \\ = \sum_ {j = 1} ^ {n} \alpha_ {j} (\lambda^ {\prime} a _ {k j} + \lambda^ {\prime \prime} a _ {k j} ^ {\prime \prime}) = \lambda^ {\prime} \sum_ {j = 1} ^ {n} \alpha_ {j} a _ {k j} ^ {\prime} + \lambda^ {\prime \prime} \sum_ {j = 1} ^ {n} \alpha_ {j} a _ {k j} ^ {\prime \prime} = \\ = \lambda^ {\prime} \det \left( \ldots , A _ {(k)} ^ {\prime}, \ldots \right) + \lambda^ {\prime \prime} \det \left( \ldots , A _ {(k)} ^ {\prime \prime}, \ldots \right). \end{array}
+\end{equation*}
+简写为
+\begin{equation*}
+\det A = \lambda^ {\prime} \det A ^ {\prime} + \lambda^ {\prime \prime} \det A ^ {\prime \prime}.
+\end{equation*}
+D3. 显然，\(\det E = \sum_{\sigma \in S_{n}} \varepsilon_{\sigma} \delta_{1,\sigma1} \ldots \delta_{n,\sigma n} = \varepsilon_{e} \delta_{1,1} \ldots \delta_{n,n} = 1\)。 \BookProofEnd{}
+
+由定理 \ref{book:statement:3:1:theorem:2} 可以推出几条行列式的性质。下面直接对满足 D1 和 D2 的任意函数\(\mathcal{D}: M_{n}(\mathbb{R}) \to \mathbb{R}\)给出证明。
+
+\OriginalParagraphAnchor{109}%
+D4. 设 \(A \in M_{n}(\mathbb{R})\)，\(\lambda \in \mathbb{R}\)，则
+\begin{equation*}
+\det \lambda A = \lambda^ {n} \det A.
+\end{equation*}
+依次对第 1、2、……行应用性质 D2，得到
+\begin{equation*}
+\begin{aligned}
+\mathcal D(\lambda A)&=\mathcal D(\lambda A_{(1)},\lambda A_{(2)},\ldots,\lambda A_{(n)})\\
+&=\lambda\mathcal D(A_{(1)},\lambda A_{(2)},\ldots,\lambda A_{(n)})\\
+&=\lambda^2\mathcal D(A_{(1)},A_{(2)},\ldots,\lambda A_{(n)})=\cdots\\
+&=\lambda^n\mathcal D(A_{(1)},A_{(2)},\ldots,A_{(n)})=\lambda^n\mathcal D(A).\hspace{.3em}\square
+\end{aligned}
+\end{equation*}
+D5. 含有零行的行列式等于零。
+
+例如，设 \(A_{(k)} = (0, 0, \ldots, 0)\)，则 \(2A_{(k)} = (0, 0, \ldots, 0)\)。因此由性质 D2 可得
+\begin{equation*}
+\begin{aligned}
+\mathcal D(A)&=\mathcal D(A_{(1)},\ldots,A_{(k)},\ldots,A_{(n)})\\
+&=\mathcal D(A_{(1)},\ldots,2A_{(k)},\ldots,A_{(n)})\\
+&=2\mathcal D(A_{(1)},\ldots,A_{(k)},\ldots,A_{(n)})=2\mathcal D(A),
+\end{aligned}
+\end{equation*}
+从而 \(\mathcal{D}(A)=0\)。\BookProofEnd{}
+
+D6. 若方阵 \(A\) 有两行相同，则它的行列式等于零。
+
+仍然考虑任意一个满足性质 D1 和 D2 的函数 \(\mathcal{D}\)。把 \(A\) 的相同的两行 \(A_{(s)}\) 与 \(A_{(t)}\) 互换，所得矩阵仍是 \(A\)。然而，由性质 D1，\(\mathcal{D}(A)\) 变为原来的相反数。因此 \(\mathcal{D}(A) = -\mathcal{D}(A)\)，进而 \(2\mathcal{D}(A) = 0\)，所以 \(\mathcal{D}(A) = 0\)。\BookProofEnd{}
+
+D7. 对矩阵的行作第 (II) 类初等变换，行列式的值不变。
+
+只须考虑一次初等变换。设在第 \(s\) 行上加上矩阵 \(A\) 的第 \(t\) 行的 \(\lambda\) 倍，所得矩阵为 \(A'\)。由性质 D2 和 D6，对 \(\mathcal{D}\) 有\footnote{译者注。原书此处将 D2 写成 D1。先用 D2 的线性性质拆开两行的和，再用 D6 得出两行相同的行列式为零。}
+\begin{equation*}
+\begin{aligned}
+\mathcal D(A')&=\mathcal D(A_{(1)},\ldots,A_{(s)}+\lambda A_{(t)},\ldots,A_{(t)},\ldots)\\
+&=\mathcal D(A_{(1)},\ldots,A_{(s)},\ldots,A_{(t)},\ldots)\\
+&\quad+\lambda\mathcal D(A_{(1)},\ldots,A_{(t)},\ldots,A_{(t)},\ldots)\\
+&=\mathcal D(A_{(1)},\ldots,A_{(s)},\ldots,A_{(t)},\ldots)=\mathcal D(A).\hspace{.3em}\square
+\end{aligned}
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:3:1:remark:4}\textbf{\BookStatementHead{neutral}{注 \BookStatementValue}。}上述证明说明，任意满足性质 D1 和 D2 的函数 \(\mathcal{D}\colon M_{n}(\mathbb{R})\to\mathbb{R}\) 也具有性质 D4 至 D7，只需将这些性质中的 \(\det\) 换成 \(\mathcal{D}\)。
+
+\BookStatementStart\BookNumberedStatement{proposition}{book:statement:3:1:proposition:1}\textbf{\BookStatementHead{result}{命题 \BookStatementValue}。}设
+\begin{equation}\label{book:equation:3:1:5:1}
+\overline {{A}} = \left(\begin{array}{c c c c} \bar {a} _ {1 1} & \bar {a} _ {1 2} & \dots & \bar {a} _ {1 n} \\ 0 & \bar {a} _ {2 2} & \dots & \bar {a} _ {2 n} \\ \dots & \dots & \dots & \dots \\ 0 & 0 & \dots & \bar {a} _ {n n} \end{array}\right)
+\end{equation}
+\OriginalParagraphAnchor{110}%
+是 \(n\) 阶上三角矩阵，\(E\) 是单位矩阵，\(\mathcal{D}\colon M_{n}(\mathbb{R}) \to \mathbb{R}\) 是任意满足性质 D1 和 D2 的函数。那么
+\begin{equation*}
+\mathcal {D} (\overline {{A}}) = \mathcal {D} (E) \bar {a} _ {1 1} \bar {a} _ {2 2} \dots \bar {a} _ {n n}.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由注 \ref{book:statement:3:1:remark:4}，可用性质 D2 和 D7。先由性质 D2，把 \(\bar a_{nn}\) 提到 \(\mathcal{D}\) 的符号外。
+\begin{equation*}
+\mathcal{D}(\overline A) = \bar {a} _ {n n} \mathcal {D} \left(\left(\begin{array}{cccc} \bar {a} _ {1 1} & \dots & \bar {a} _ {1, n - 1} & \bar {a} _ {1 n} \\ \dots & \dots & \dots & \dots \\ 0 & \dots & \bar {a} _ {n - 1, n - 1} & \bar {a} _ {n - 1, n} \\ 0 & \dots & 0 & 1 \end{array}\right)\right).
+\end{equation*}
+接下来对右端 \(\mathcal{D}\) 中的矩阵作第 (II) 类初等变换，从第 \(i\) 行（\(i=1,\ldots,\allowbreak n-1\)）中减去末行的 \(\bar{a}_{in}\) 倍。这样，末列除了最后的 1，其余元素都变为零，其他列保持不变。\footnote{译者注。原书混用了原矩阵与右下角为 1 的矩阵的记号。由行列式对末行的线性性，\(\bar a_{nn}\) 可以提出，即使 \(\bar a_{nn}=0\)。} 对所得矩阵的倒数第二行也作同样处理，依此继续。每一步都先把相应的 \(\bar{a}_{ii}\) 提到 \(\mathcal{D}\) 的符号外，再消去该列中它上方的元素。如此进行 \(n\) 次，便有
+\begin{equation*}
+\mathcal {D} (\overline {{A}}) = \bar {a} _ {n n} \dots \bar {a} _ {1 1} \cdot \mathcal {D} \left(\left(\begin{array}{c c c} 1 & \dots & 0 \\ \dots & \dots & \dots \\ 0 & \dots & 1 \end{array}\right)\right),
+\end{equation*}
+这就是所求的公式。\BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:3:1:corollary:unnumbered}{推论}\textbf{\BookStatementHead{result}{推论}。}若 \(\overline{A}\) 是形如式 \eqref{book:equation:3:1:5:1} 的矩阵，则
+\begin{equation}\label{book:equation:3:1:6:1}
+\det \overline {{A}} = \bar {a} _ {1 1} \bar {a} _ {2 2} \dots \bar {a} _ {n n}.
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}注意到 \(\det E = 1\)（性质 D3），由命题 \ref{book:statement:3:1:proposition:1} 立即得证。\BookProofEnd{}
+
+式 \eqref{book:equation:3:1:6:1} 也可由一个更一般的结论推出，后面还会用到这个结论。先给出一个定义。
+
+\BookStatementStart\BookStatementLabel{book:statement:3:1:definition:unnumbered}{定义}\textbf{\BookStatementHead{definition}{定义}。}从矩阵 \(A = (a_{ij})\) 中删去第 \(i\) 行和第 \(j\) 列，所得矩阵的行列式记作 \(M_{ij}\)，称为矩阵 \(A\) 中元素 \(a_{ij}\) 对应的\Term{子式}{minor}。量 \(A_{ij} = (-1)^{i+j} M_{ij}\) 称为元素 \(a_{ij}\) 的\Term{代数余子式}{cofactor}。\footnote{译者注。对 \(1\) 阶矩阵，约定空矩阵的行列式为 \(1\)。有了这个约定，展开公式同样适用于 \(1\) 阶矩阵。}
+
+\BookStatementStart\BookNumberedStatement{proposition}{book:statement:3:1:proposition:2}\textbf{\BookStatementHead{result}{命题 \BookStatementValue}。}若
+\begin{equation*}
+A = \left(\begin{array}{c c c c} a _ {1 1} & a _ {1 2} & \ldots & a _ {1 n} \\ 0 & a _ {2 2} & \ldots & a _ {2 n} \\ \ldots & \ldots & \ldots & \ldots \\ 0 & a _ {n 2} & \ldots & a _ {n n} \end{array}\right),
+\end{equation*}
+\OriginalParagraphAnchor{111}%
+则
+\begin{equation*}
+\det A = a _ {1 1} M _ {1 1} = a _ {1 1} A _ {1 1}.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由定理 \ref{book:statement:3:1:theorem:1}，\(\det A = \det {}^{t}A\)。在第一列 \(A^{(1)}\) 中，只有 \(a_{11}\) 可能非零。因此 \(a_{\pi1,1} = 0\)，只要 \(\pi1 \neq 1\)。由此得到
+\begin{equation*}
+\begin{aligned}
+\det A&=\sum_{\pi\in S_n}\varepsilon_\pi a_{\pi 1,1}a_{\pi 2,2}\cdots a_{\pi n,n}\\
+&=\sum_{\substack{\pi\in S_n\\ \pi 1=1}}\varepsilon_\pi a_{1,1}a_{\pi 2,2}\cdots a_{\pi n,n}.
+\end{aligned}
+\end{equation*}
+把所有固定 1 的置换 \(\pi \in S_{n}\) 限制到其余元素上，所得置换恰构成 \(S_{n-1}\)，即集合 \(\{2, 3, \ldots, n\}\) 的所有置换。因此
+\begin{equation*}
+\begin{array}{c} \det A = a _ {1 1} \sum_ {\sigma \in S _ {n - 1}} \varepsilon_ {\sigma} a _ {\sigma 2, 2} \dots a _ {\sigma n, n} = \\ = a _ {1 1} \left| \begin{array}{c c c} a _ {2 2} & \ldots & a _ {2 n} \\ \ldots & \ldots & \ldots \\ a _ {n 2} & \ldots & a _ {n n} \end{array} \right| = a _ {1 1} M _ {1 1}.\hspace{.3em}\square \end{array}
+\end{equation*}
+对上三角矩阵 \(\overline{A}\) 应用命题 \ref{book:statement:3:1:proposition:2}，得到 \(\det \overline{A} = \bar{a}_{11}\overline{M}_{11}\)，其中
+\begin{equation*}
+\overline {{M}} _ {1 1} = \left| \begin{array}{c c c c} \bar {a} _ {2 2} & & & * \\ & \ddots & & \\ 0 & & \ddots & \\ & & & \bar {a} _ {n n} \end{array} \right|
+\end{equation*}
+也是一个上三角行列式，阶数比原式少一。对阶数作归纳，即得式 \eqref{book:equation:3:1:6:1}。
+
+利用上述性质，可以比较简便地计算 \(n\) 阶行列式。一种方法是先用初等变换把矩阵 \(A = (a_{ij})\) 化为上三角矩阵，见第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节。设所得矩阵 \(\overline{A}\) 如式 \eqref{book:equation:3:1:5:1} 所示，化简中共用了 \(q\) 次第 (I) 类变换以及若干次第 (II) 类变换。由性质 D7，第 (II) 类变换不改变行列式。每次第 (I) 类变换使行列式乘以 \(-1\)，所以 \(\det\overline{A} = (-1)^{q} \det A\)。由式 \eqref{book:equation:3:1:6:1} 可知
+\begin{equation*}
+\det \overline {{A}} = \bar {a} _ {1 1} \bar {a} _ {2 2} \dots \bar {a} _ {n n}.
+\end{equation*}
+于是
+\begin{equation}\label{book:equation:3:1:7:1}
+\det A = (- 1) ^ {q} \bar {a} _ {1 1} \bar {a} _ {2 2} \dots \bar {a} _ {n n}.
+\end{equation}
+这就是计算 \(\det A\) 的一个公式。
+
+接下来用式 \eqref{book:equation:3:1:7:1} 说明性质 D1 至 D3 在行列式理论中的作用。
+
+\BookStatementStart\OriginalAnchor{112}\BookNumberedStatement{theorem}{book:statement:3:1:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设 \(\mathcal{D}\colon M_{n}(\mathbb{R})\to\mathbb{R}\) 是具有下列性质的函数。
+
+\BookHangingLabel{0}{i)}在矩阵 \(A \in M_n(\mathbb{R})\) 中交换任意相邻两行时，\(\mathcal{D}(A)\) 变为原来的相反数。
+
+\BookHangingLabel{0}{ii)}\(\mathcal{D}(A)\) 对矩阵 \(A\) 的每一行都是线性的。也就是说，固定其余各行后，它是这一行各元素的线性函数。由 i) 和 ii) 可知，\(\mathcal{D}(A)\) 是矩阵各行的反对称多线性函数。
+
+那么
+\begin{equation*}
+\mathcal {D} (A) = \mathcal {D} (E) \cdot \det A.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}我们已经知道，性质 i) 等价于交换任意两行时 \(\mathcal{D}(A)\) 变号，也就是每次实施第 (I) 类初等变换时都变号。又由注 \ref{book:statement:3:1:remark:4}，\(\mathcal{D}(A)\) 还具有性质 D4 至 D7。特别是，\(\mathcal{D}(A)\) 在对矩阵 \(A\) 的行作第 (II) 类初等变换时保持不变。
+
+用初等变换把矩阵 \(A\) 化为式 \eqref{book:equation:3:1:5:1} 所示的上三角矩阵，其中某些 \(\bar a_{ii}\) 可以为零。由上述性质与式 \eqref{book:equation:3:1:7:1} 得
+\begin{equation*}
+\begin{array}{c} \det A = (- 1) ^ {q} \det \overline {{A}} = (- 1) ^ {q} \bar {a} _ {1 1} \bar {a} _ {2 2} \dots \bar {a} _ {n n}, \\ \mathcal {D} (A) = (- 1) ^ {q} \mathcal {D} (\overline {{A}}), \end{array}
+\end{equation*}
+其中 \(q\) 是由 \(A\) 化为 \(\overline{A}\) 时所用的第 (I) 类初等变换次数。再由命题 \ref{book:statement:3:1:proposition:1} 可直接得到所需的等式 \(\mathcal{D}(A)=\mathcal{D}(E)\det A\)。\BookProofEnd{}
+
+综上，性质 D1 至 D3 唯一确定函数 \(\det\)，因此我们称它们为行列式的基本性质。也可以一开始就把满足性质 D1 至 D3 的函数 \(\mathcal{D}\) 称为行列式，但那样还需要证明其存在。这里，我们用式 \eqref{book:equation:3:1:3:1} 构造了函数 \(\det\)，因而保证了它的存在。
+
+为了后面应用定理 \ref{book:statement:3:1:theorem:3}，我们在陈述中略去了归一化条件 \(\mathcal{D}(E)=1\)。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:3:1:exercise:1}设三元反对称函数 \(\Delta\): \(\mathbb{R}^3 \to \mathbb{R}\) 由下式给出。
+\begin{equation*}
+\Delta (x, y, z) = (y - x) (z - x) (z - y)
+\end{equation*}
+\BookExerciseContinue{}将它写成三阶行列式。
+
+\BookExerciseStart{2}{}{book:statement:3:1:exercise:2}设 \(A = (a_{ij})\)、\(A' = (a'_{ij})\) 是两个 \(n \times n\) 矩阵，\(\Delta\)、\(\Delta'\) 分别是它们的行列式。比较下列各情形中的 \(\Delta\) 与 \(\Delta'\)。
+
+\BookHangingLabel{3}{a)}\(a_{ij}^{\prime} = 2^{i - j}a_{ij}\)。
+
+\BookHangingLabel{3}{b)}\(a_{ij}^{\prime} = a_{n + 1 - i,j}\)。
+
+\BookHangingLabel{3}{c)}\(a_{ij}^{\prime} = a_{n + 1 - i,n + 1 - j}\)。
+
+\BookExerciseStart{3}{}{book:statement:3:1:exercise:3}\OriginalAnchor{113}证明
+\begin{equation*}
+\left| \begin{array}{c c c c c c} 1 & 1 & 1 & \dots & 1 & 1 \\ 1 & 2 & 1 & \dots & 1 & 1 \\ 1 & 1 & 3 & \dots & 1 & 1 \\ 1 & 1 & 1 & \dots & n & 1 \\ 1 & 1 & 1 & \dots & 1 & n + 1 \end{array} \right| = n!.
+\end{equation*}
+\setcounter{section}{1}
+\section[\BookHeading{行列式的进一步性质}{行列式的进一步性质}]{行列式的进一步性质}
+\BookSectionLabel{book:section:3:2}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:2:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}按列或行展开行列式}{按列或行展开行列式}}
+\textbf{\thesubsection\quad 按列或行展开行列式}\quad 将行列式化为低阶行列式，可以得到一种通用的计算方法。为此要用到子式 \(M_{ij}\) 和代数余子式 \(A_{ij}\)，定义见第 \ref{book:section:3:1} 节。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:2:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设 \(A = (a_{ij}) \in M_n(\mathbb{R})\)，则有如下公式。
+\begin{equation}\label{book:equation:3:2:1:1}
+\det A = \sum_ {i = 1} ^ {n} (- 1) ^ {i + j} a _ {i j} M _ {i j} = \sum_ {i = 1} ^ {n} a _ {i j} A _ {i j}
+\end{equation}
+这是按第 \(j\) 列展开的公式。
+\begin{equation}\label{book:equation:3:2:2:1}
+\det A = \sum_ {j = 1} ^ {n} (- 1) ^ {i + j} a _ {i j} M _ {i j} = \sum_ {j = 1} ^ {n} a _ {i j} A _ {i j}
+\end{equation}
+这是按第 \(i\) 行展开的公式。
+
+也就是说，矩阵 \(A\) 的行列式等于某一列或某一行的各元素与相应代数余子式的乘积之和。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}1) 先对列、再对行应用行列式的基本性质 D1 和 D2，得到以下一连串等式。
+\begin{equation*}
+\begin{aligned}
+\det A &= \left| \begin{array}{c c c c c} a _ {1 1} & \dots & a _ {1 j} & \dots & a _ {1 n} \\ a _ {2 1} & \dots & a _ {2 j} & \dots & a _ {2 n} \\ \dots & \dots & \dots & \dots & \dots \\ a _ {n 1} & \dots & a _ {n j} & \dots & a _ {n n} \end{array} \right|\\
+&= \left| \begin{array}{c c c c c} a _ {1 1} & \dots & a _ {1 j} & \dots & a _ {1 n} \\ a _ {2 1} & \dots & 0 & \dots & a _ {2 n} \\ \dots & \dots & \dots & \dots & \dots \\ a _ {n 1} & \dots & 0 & \dots & a _ {n n} \end{array} \right| + \left| \begin{array}{c c c c c} a _ {1 1} & \dots & 0 & \dots & a _ {1 n} \\ a _ {2 1} & \dots & a _ {2 j} & \dots & a _ {2 n} \\ \dots & \dots & \dots & \dots & \dots \\ a _ {n 1} & \dots & 0 & \dots & a _ {n n} \end{array} \right| + \dots
+\end{aligned}
+\end{equation*}
+\begingroup\allowdisplaybreaks[1]
+\begin{align*}
+\OriginalDisplayAnchor{114}
+&\ldots + \left| \begin{array}{ccccc} a _ {1 1} & \ldots & 0 & \ldots & a _ {1 n} \\ a _ {2 1} & \ldots & 0 & \ldots & a _ {2 n} \\ \ldots & \ldots & \ldots & \ldots & \ldots \\ a _ {n 1} & \ldots & a _ {n j} & \ldots & a _ {n n} \end{array} \right|\\
+&= \sum_ {i = 1} ^ {n} \left| \begin{array}{ccccccc} a _ {1 1} & \ldots & a _ {1, j - 1} & 0 & a _ {1, j + 1} & \ldots & a _ {1 n} \\ \ldots & \ldots & \ldots & \ldots & \ldots & \ldots & \ldots \\ a _ {i 1} & \ldots & a _ {i, j - 1} & a _ {i j} & a _ {i, j + 1} & \ldots & a _ {i n} \\ \ldots & \ldots & \ldots & \ldots & \ldots & \ldots & \ldots \\ a _ {n 1} & \ldots & a _ {n, j - 1} & 0 & a _ {n, j + 1} & \ldots & a _ {n n} \end{array} \right|\\
+&= \sum_ {i = 1} ^ {n} (- 1) ^ {j - 1} \left| \begin{array}{ccccccc} 0 & a _ {1 1} & \ldots & a _ {1, j - 1} & a _ {1, j + 1} & \ldots & a _ {1 n} \\ \ldots & \ldots & \ldots & \ldots & \ldots & \ldots & \ldots \\ a _ {i j} & a _ {i 1} & \ldots & a _ {i, j - 1} & a _ {i, j + 1} & \ldots & a _ {i n} \\ \ldots & \ldots & \ldots & \ldots & \ldots & \ldots & \ldots \\ 0 & a _ {n 1} & \ldots & a _ {n, j - 1} & a _ {n, j + 1} & \ldots & a _ {n n} \end{array} \right|\\
+&= \sum_ {i = 1} ^ {n} (- 1) ^ {(j - 1) + (i - 1)}\\
+&\quad \times \left| \begin{array}{ccccccc} a _ {i j} & a _ {i 1} & \ldots & a _ {i, j - 1} & a _ {i, j + 1} & \ldots & a _ {i n} \\ 0 & a _ {1 1} & \ldots & a _ {1, j - 1} & a _ {1, j + 1} & \ldots & a _ {1 n} \\ \ldots & \ldots & \ldots & \ldots & \ldots & \ldots & \ldots \\ 0 & a _ {i - 1, 1} & \ldots & a _ {i - 1, j - 1} & a _ {i - 1, j + 1} & \ldots & a _ {i - 1, n} \\ 0 & a _ {i + 1, 1} & \ldots & a _ {i + 1, j - 1} & a _ {i + 1, j + 1} & \ldots & a _ {i + 1, n} \\ \ldots & \ldots & \ldots & \ldots & \ldots & \ldots & \ldots \\ 0 & a _ {n 1} & \ldots & a _ {n, j - 1} & a _ {n, j + 1} & \ldots & a _ {n n} \end{array} \right|\\
+&= \sum_ {i = 1} ^ {n} (- 1) ^ {i + j} a _ {i j} M _ {i j}.
+\end{align*}
+\endgroup
+最后一个等号来自第 \ref{book:section:3:1} 节的命题 \ref{book:statement:3:1:proposition:2}，将该命题用于矩阵
+\begin{equation*}
+A ^ {\prime} = \left(\begin{array}{c c c c} a _ {1 1} ^ {\prime} & a _ {1 2} ^ {\prime} & \ldots & a _ {1 n} ^ {\prime} \\ 0 & a _ {2 2} ^ {\prime} & \ldots & a _ {2 n} ^ {\prime} \\ \ldots & \ldots & \ldots & \ldots \\ 0 & a _ {n 2} ^ {\prime} & \ldots & a _ {n n} ^ {\prime} \end{array}\right)
+\end{equation*}
+其中 \(a_{11}^{\prime}=a_{ij}\)，\(M_{11}^{\prime}=M_{ij}\)。第一行的首项之后，依次填入原矩阵第 \(i\) 行中除第 \(j\) 列元素外的各项，顺序不变。\footnote{译者注。原书列出了第一行第二个与最后一个元素的等式，需要 \(1<j<n\)。对最左列与最右列也采用同一规则，先放所选元素，余下各元素仍按原有顺序排列。} 根据定义，\(A_{ij}=(-1)^{i+j}M_{ij}\)，故式 \eqref{book:equation:3:2:1:1} 得证。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{1}
+\item 
+设 \(^{t}A = (a_{ji}')\)，其中 \(a_{ji}' = a_{ij}\)。取元素 \(a_{ji}'\) 在行列式 \(\det {}^{t}A\) 中对应的子式，得到 \(M_{ji}' = M_{ij}\)。由 1) 可得
+
+\end{enumerate}
+\begin{equation*}
+\begin{aligned}
+\det A&=\det {}^t A=\sum_{j=1}^{n}(-1)^{j+i}a_{ji}'M_{ji}'\\
+&=\sum_{j=1}^{n}(-1)^{i+j}a_{ij}M_{ij},
+\end{aligned}
+\end{equation*}
+\OriginalParagraphAnchor{115}%
+这就得到了式 \eqref{book:equation:3:2:2:1}。也可以直接引用第 \ref{book:section:3:1} 节的注 \ref{book:statement:3:1:remark:3}，使论证更简洁。\BookProofEnd{}
+
+下面两个例子说明如何运用刚刚得到的行列式性质。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:2:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}考虑行列式
+\begin{equation*}
+\Delta_ {n} = \left| \begin{array}{c c c c} 1 & 1 & \dots & 1 \\ x _ {1} & x _ {2} & \dots & x _ {n} \\ x _ {1} ^ {2} & x _ {2} ^ {2} & \dots & x _ {n} ^ {2} \\ \dots \dots \\ x _ {1} ^ {n - 1} & x _ {2} ^ {n - 1} & \dots & x _ {n} ^ {n - 1} \end{array} \right| = \Delta (x _ {1}, x _ {2}, \ldots , x _ {n}),
+\end{equation*}
+这个行列式称为\Term{范德蒙德行列式}{Vandermonde determinant}，可用下式计算。
+\begin{equation}\label{book:equation:3:2:3:1}
+\Delta_ {n} = \prod_ {1 \leqslant i <   j \leqslant n} (x _ {j} - x _ {i}),
+\end{equation}
+将乘积写开，即
+\begin{equation*}
+\begin{aligned}
+\Delta_n&=(x_2-x_1)(x_3-x_1)\cdots(x_n-x_1)\\
+&\quad\times(x_3-x_2)\cdots(x_n-x_2)\cdots(x_n-x_{n-1})
+\end{aligned}
+\end{equation*}
+这里不妨回头看看第 \ref{book:section:3:1} 节习题 \ref{book:statement:3:1:exercise:1}。特别地，当 \(x_{1},\ldots,\allowbreak x_{n}\) 两两不同时，范德蒙德行列式非零。这一性质经常用到。由第 \ref{book:section:3:1} 节的定理 \ref{book:statement:3:1:theorem:1}，同一行列式还可写成
+\begin{equation*}
+\Delta_ {n} = \left| \begin{array}{c c c c c} 1 & x _ {1} & x _ {1} ^ {2} & \dots & x _ {1} ^ {n - 1} \\ 1 & x _ {2} & x _ {2} ^ {2} & \dots & x _ {2} ^ {n - 1} \\ \dots \dots \\ 1 & x _ {n} & x _ {n} ^ {2} & \dots & x _ {n} ^ {n - 1} \end{array} \right|.
+\end{equation*}
+对 \(n\) 作归纳来证明式 \eqref{book:equation:3:2:3:1}。假设 \(\Delta_{m}, m < n\) 已可用式 \eqref{book:equation:3:2:3:1} 计算。回到本例最初的行列式。利用性质 D7，对第 \(i\) 行作变换，从这一行减去行列式 \(\Delta_{n}\) 的上一行的 \(x_{1}\) 倍，按 \(i=n,n-1,\ldots,\allowbreak 2\) 的次序逐行进行。\footnote{译者注。原书未指定变换的次序。由下往上做，可以保证每次用来作减法的上一行还未发生改变。}
+\begin{equation*}
+\Delta_ {n} = \left| \begin{array}{c c c c} 1 & 1 & \dots & 1 \\ 0 & x _ {2} - x _ {1} & \dots & x _ {n} - x _ {1} \\ 0 & x _ {2} ^ {2} - x _ {2} x _ {1} & \dots & x _ {n} ^ {2} - x _ {n} x _ {1} \\ \dots \dots \\ 0 & x _ {2} ^ {n - 1} - x _ {2} ^ {n - 2} x _ {1} & \dots & x _ {n} ^ {n - 1} - x _ {n} ^ {n - 2} x _ {1} \end{array} \right|.
+\end{equation*}
+接着将 \(\Delta_{n}\) 按第一列展开。在得到的 \(n-1\) 阶行列式中，由各列的线性性质 D2，从第 \(j\) 列（\(j=1,2,\ldots,\allowbreak n-1\)）提出公因子 \(x_{j+1}-x_{1}\)。\footnote{译者注。原书此处将 D2 写成 D1。提出列中的公因子用的是线性性质。} 于是
+\begin{equation*}
+\begin{aligned}
+\Delta_ {n} &= (x _ {n} - x _ {1}) (x _ {n - 1} - x _ {1}) \dots (x _ {2} - x _ {1})\\
+&\quad\times\left| \begin{array}{c c c c} 1 & 1 & \dots & 1 \\ x _ {2} & x _ {3} & \dots & x _ {n} \\ \dots \dots \\ x _ {2} ^ {n - 2} & x _ {3} ^ {n - 2} & \dots & x _ {n} ^ {n - 2} \end{array} \right|\\
+&=(x _ {n} - x _ {1}) (x _ {n - 1} - x _ {1}) \dots (x _ {2} - x _ {1}) \cdot \Delta (x _ {2}, x _ {3}, \dots , x _ {n}),
+\end{aligned}
+\end{equation*}
+根据归纳假设有下式，所以这与式 \eqref{book:equation:3:2:3:1} 一致。
+\begin{equation*}
+\Delta (x _ {2}, \dots , x _ {n}) = \prod_ {2 \leqslant i <   j \leqslant n} (x _ {j} - x _ {i}).
+\end{equation*}
+\BookStatementStart\OriginalAnchor{116}\BookNumberedStatement{example}{book:statement:3:2:example:2}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}设矩阵 \(A = (a_{ij})\) 具有如下形式。
+\begin{equation*}
+A = \left(\begin{array}{c c c c c} 0 & a _ {1 2} & a _ {1 3} & \dots & a _ {1 n} \\ - a _ {1 2} & 0 & a _ {2 3} & \dots & a _ {2 n} \\ - a _ {1 3} & - a _ {2 3} & 0 & \dots & a _ {3 n} \\ \dots \dots \\ - a _ {1 n} & - a _ {2 n} & - a _ {3 n} & \dots & 0 \end{array}\right)
+\end{equation*}
+这样的矩阵称为\Term{反对称矩阵}{skew-symmetric matrix}，它的行列式也称为反对称行列式。换句话说，\({}^{t}A = -A\)。由第 \ref{book:section:3:1} 节定理 \ref{book:statement:3:1:theorem:1}，得到
+\begin{equation*}
+\det A = \det({}^{t}A) = \det (- A) = (- 1) ^ {n} \det A,
+\end{equation*}
+由此可得 \([1 + (-1)^{n-1}] \det A = 0\)。若 \(n\) 为奇数，则 \(\det A = 0\)。因此，任意奇数阶反对称矩阵的行列式都等于零。
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:2:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}特殊矩阵的行列式}{特殊矩阵的行列式}}
+\textbf{\thesubsection\quad 特殊矩阵的行列式}\quad 矩阵 \(A\) 中的零元素越多、位置越合适，行列式 \(\det A\) 就越容易计算。某些情形下，可以把这一直观想法写成精确的公式。例如，由第 \ref{book:section:3:1} 节的式 \eqref{book:equation:3:1:6:1} 可知，上三角矩阵和下三角矩阵的行列式都等于主对角线元素的乘积。下面的定理给出另一个重要的特例。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:2:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设 \(D\) 是 \(n + m\) 阶行列式，且最后 \(m\) 行的前 \(n\) 个元素全为零。则
+\begin{equation*}
+\begin{array}{c} \left| \begin{array}{cccccc} a _ {1 1} & \dots & a _ {1 n} & a _ {1, n + 1} & \dots & a _ {1, n + m} \\ \dots & \dots & \dots & \dots & \dots & \dots \\ a _ {n 1} & \dots & a _ {n n} & a _ {n, n + 1} & \dots & a _ {n, n + m} \\ 0 & \dots & 0 & b _ {1 1} & \dots & b _ {1 m} \\ \dots & \dots & \dots & \dots & \dots & \dots \\ 0 & \dots & 0 & b _ {m 1} & \dots & b _ {m m} \\ \end{array} \right| \\[2pt] = \left| \begin{array}{ccc} a _ {1 1} & \dots & a _ {1 n} \\ \dots & \dots & \dots \\ a _ {n 1} & \dots & a _ {n n} \\ \end{array} \right| \cdot \left| \begin{array}{ccc} b _ {1 1} & \dots & b _ {1 m} \\ \dots & \dots & \dots \\ b _ {m 1} & \dots & b _ {m m} \\ \end{array} \right| \end{array}
+\end{equation*}
+上式左端的行列式称为准三角行列式，也称零角行列式。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}固定 \(n(n+m)\) 个元素 \(a_{ij}\)，将 \(D\) 看成元素 \(b_{kl}\) 的函数。这些元素构成 \(m\) 阶方阵 \(B\)，因而也可以把 \(D\) 看成 \(B\) 的函数，记作 \(D = \mathcal{D}(B)\)。
+
+由 \(D\) 对最后 \(m\) 行的多线性与反对称性可知，\(\mathcal{D}(B)\) 对矩阵 \(B\) 的各行也是多线性、反对称的。因此，可以对 \(\mathcal{D}(B)\) 应用第 \ref{book:section:3:1} 节定理 \ref{book:statement:3:1:theorem:3}，得到 \(\mathcal{D}(B)=\mathcal{D}(E)\det B\)。按\CJKglue
+\OriginalAnchor{117}%
+函数 \(\mathcal{D}\) 的定义，有
+\begin{equation*}
+\mathcal {D} (E) = \left| \begin{array}{c c c c c c} a _ {1 1} & \dots & a _ {1 n} & a _ {1, n + 1} & \dots & a _ {1, n + m} \\ \dots & \dots & \dots & \dots & \dots & \dots \\ a _ {n 1} & \dots & a _ {n n} & a _ {n, n + 1} & \dots & a _ {n, n + m} \\ 0 & \dots & 0 & 1 & \dots & 0 \\ \dots & \dots & \dots & \dots & \dots & \dots \\ 0 & \dots & 0 & 0 & \dots & 1 \end{array} \right|.
+\end{equation*}
+先按式 \eqref{book:equation:3:2:2:1} 沿最后一行展开 \(\mathcal{D}(E)\)，再沿倒数第二行展开，依次进行。将这一操作重复 \(m\) 次，得到 \(\mathcal{D}(E)=\det A\)，其中
+\begin{equation*}
+A = \left(\begin{array}{c c c} a _ {1 1} & \dots & a _ {1 n} \\ \dots \dots \\ a _ {n 1} & \dots & a _ {n n} \end{array}\right).
+\end{equation*}
+最终得到 \(D = \mathcal{D}(B) = \det A \cdot \det B.\) \BookProofEnd{}
+
+用分块记号，定理 \ref{book:statement:3:2:theorem:2} 的公式可简写为
+\begin{equation}\label{book:equation:3:2:4:1}
+\det \left(\begin{array}{c c} A & C \\ 0 & B \end{array}\right) = \det A \cdot \det B.
+\end{equation}
+这里 \(A\) 和 \(B\) 是方阵，零矩阵 0 和矩阵 \(C\) 都是矩形矩阵。由第 \ref{book:section:3:1} 节定理 \ref{book:statement:3:1:theorem:1} 和本节定理 \ref{book:statement:3:2:theorem:2}，或沿用定理 \ref{book:statement:3:2:theorem:2} 的证明方法，很容易得到
+\begin{equation*}
+\det \left(\begin{array}{cc} A & 0 \\ C & B \end{array}\right) = \det A \cdot \det B.\hspace{.3em}\square
+\end{equation*}
+若要对 \(\det \left(\begin{matrix}C&A\\ B&0\end{matrix}\right)\) 照搬上面的公式， \(\left|\begin{matrix}0&1\\ 1&0\end{matrix}\right|= -1\) 就是一个反例。区别在于符号。可以通过交换行或列，把矩阵 \(\left(\begin{matrix}C&A\\ B&0\end{matrix}\right)\) 化为 \(\left(\begin{matrix}B&0\\ C&A\end{matrix}\right)\) 或 \(\left(\begin{matrix}A&C\\ 0&B\end{matrix}\right)\)，从而算出正确的结果。
+
+还有一种更简单的方法，仍然用到第 \ref{book:section:3:1} 节定理 \ref{book:statement:3:1:theorem:3}。事实上，
+\begin{equation*}
+\det \left(\begin{array}{c c} C & A \\ B & 0 \end{array}\right) = \det \left(\begin{array}{c c} C & A \\ E & 0 \end{array}\right) \cdot \det B.
+\end{equation*}
+\OriginalParagraphAnchor{118}%
+然后应用式 \eqref{book:equation:3:2:2:1} 共 \(m\) 次，得到
+\begin{equation*}
+\begin{array}{c} \det \left(\begin{array}{c c} C & A \\ E _ {m} & 0 \end{array}\right) = \left| \begin{array}{c c c c c c} & & & a _ {1 1} & \ldots & a _ {1 n} \\ & * & & \dots \dots \\ & & & a _ {n 1} & \ldots & a _ {n n} \\ 1 & \ldots & 0 & 0 & \ldots & 0 \\ \dots \dots \\ 0 & \ldots & 1 & 0 & \ldots & 0 \end{array} \right| \\[2pt] = (- 1) ^ {(n + 2) + (n + 4) + \ldots + (n + 2 m)} \det A = (- 1) ^ {n m} \det A. \end{array}
+\end{equation*}
+因此，若 \(A\) 和 \(B\) 分别是 \(n\) 阶与 \(m\) 阶方阵，则
+\begin{equation}\label{book:equation:3:2:5:1}
+\det \left(\begin{array}{c c} C & A \\ B & 0 \end{array}\right) = (- 1) ^ {n m} \det A \cdot \det B.
+\end{equation}
+式 \eqref{book:equation:3:2:4:1} 和 \eqref{book:equation:3:2:5:1} 都是一般的\Term{拉普拉斯展开公式}{Laplace expansion formula}的特例。一般形式用得较少，这里从略，可参见下一节末尾的习题。
+
+下面是行列式理论中的一个重要结论。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:2:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设 \(A\) 和 \(B\) 都是 \(n\) 阶方阵，则
+\begin{equation*}
+\det A B = \det A \cdot \det B.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节的式 \eqref{book:equation:2:3:7:1} 和 \eqref{book:equation:2:3:9:1} 给出乘积矩阵各元素 \(c_{ij}\) 的表达式。把乘积记为 \((c_{ij}) = AB = (a_{ij})(b_{ij})\)，就可以用矩阵 \(A\) 和 \(B\) 的元素表示第 \(i\) 行 \((AB)_{(i)}\)。具体来说，
+\begin{equation*}
+\begin{array}{c} (A B) _ {(i)} = (A _ {(i)} B ^ {(1)}, A _ {(i)} B ^ {(2)}, \ldots , A _ {(i)} B ^ {(n)}), \\ A _ {(i)} B ^ {(j)} = \sum_ {k = 1} ^ {n} a _ {i k} b _ {k j}. \end{array}
+\end{equation*}
+固定 \(B\)，对任意矩阵 \(A\)，令
+\begin{equation*}
+\mathcal {D} _ {B} (A) = \det A B.
+\end{equation*}
+下面证明函数 \(\mathcal{D} = \mathcal{D}_B\) 满足第 \ref{book:section:3:1} 节定理 \ref{book:statement:3:1:theorem:3} 的条件 i) 和 ii)。先将 \(A_{(s)}\) 和 \(A_{(t)}\) 互换。矩阵的第 \(s\) 行和第 \(t\) 行在乘积 \(AB\) 中分别为
+\begin{equation*}
+(A _ {(s)} B ^ {(1)}, \ldots , A _ {(s)} B ^ {(n)}), (A _ {(t)} B ^ {(1)}, \ldots , A _ {(t)} B ^ {(n)}),
+\end{equation*}
+\OriginalParagraphAnchor{119}%
+所以这两行也随之互换。由第 \ref{book:section:3:1} 节的性质 D1，得到
+\begin{equation*}
+\begin{array}{c} \mathcal {D} (\ldots , A _ {(s)}, \ldots , A _ {(t)}, \ldots) = \mathcal {D} (A) = \\ \qquad = \det A B = \det [ \ldots , (A B) _ {(s)}, \ldots , (A B) _ {(t)}, \ldots ] = \\ \qquad = - \det [ \ldots , (A B) _ {(t)}, \ldots , (A B) _ {(s)}, \ldots ] = - \mathcal {D} (\ldots , A _ {(t)}, \ldots , A _ {(s)}, \ldots). \end{array}
+\end{equation*}
+行列式 \(\det AB\) 是矩阵 \(AB\) 的第 \(i\) 行 \((AB)_{(i)}\) 各元素的线性函数，因而
+\begin{equation*}
+\det A B = \lambda_ {1} A _ {(i)} B ^ {(1)} + \lambda_ {2} A _ {(i)} B ^ {(2)} + \dots + \lambda_ {n} A _ {(i)} B ^ {(n)}.
+\end{equation*}
+所以
+\begin{equation*}
+\mathcal {D} (A) = \sum_ {j = 1} ^ {n} \lambda_ {j} \sum_ {k = 1} ^ {n} a _ {i k} b _ {k j} = \sum_ {k = 1} ^ {n} a _ {i k} \sum_ {j = 1} ^ {n} \lambda_ {j} b _ {k j} = \sum_ {k = 1} ^ {n} \mu_ {k} a _ {i k},
+\end{equation*}
+其中 \(\mu_{k}=\sum_{j=1}^{n}\lambda_{j}b_{kj}\) 是一个标量。改变第 \(i\) 行 \(A_{(i)}\) 时，只要固定矩阵 \(A\) 的其余各行，这个系数就保持不变。
+
+可见，\(D\) 对 \(A\) 的第 \(i\) 行各元素是线性的。
+
+第 \ref{book:section:3:1} 节定理 \ref{book:statement:3:1:theorem:3} 的两个条件都已满足，因而 \(\mathcal{D}(A) = \mathcal{D}(E) \cdot \det A\)。按定义，\(\mathcal{D}(E) = \det EB = \det B\)。这就证明了所求的公式。\BookProofEnd{}
+
+当 \(n = 2\) 时，直接验证定理 \ref{book:statement:3:2:theorem:3} 相对容易，但 \(n = 3\) 时计算就已相当繁琐。对一般的 \(n\)，有一种更简便的证法，只需用到性质 D1、D2 以及定理 \ref{book:statement:3:2:theorem:1} 和 \ref{book:statement:3:2:theorem:2}，见习题 \ref{book:statement:3:2:exercise:3}。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:3:2:exercise:1}整数 1798、2139、3255、4867 都能被 31 整除。不计算下面四阶行列式的值，证明它
+\begin{equation*}
+\left| \begin{array}{c c c c} 1 & 7 & 9 & 8 \\ 2 & 1 & 3 & 9 \\ 3 & 2 & 5 & 5 \\ 4 & 8 & 6 & 7 \end{array} \right|
+\end{equation*}
+\BookExerciseContinue{}也能被 31 整除。
+
+\BookExerciseStart{2}{}{book:statement:3:2:exercise:2}证明：若四阶反对称行列式 \(|a_{ij}|\) 的元素满足 \(a_{ij} \in \mathbb{Z}\)，则它是某个整数的平方。
+
+\BookExerciseContinue{}\BookStatementLabel{book:statement:3:2:remark:unnumbered}{注}\textbf{\BookStatementHead{neutral}{注}。}这一结论对任意阶的整系数反对称行列式都成立。
+
+\BookExerciseStart{3}{}{book:statement:3:2:exercise:3}证明定理 \ref{book:statement:3:2:theorem:3} 的等式 \(\det AB = \det A \cdot \det B\)。对辅助矩阵 \(C = \left(\begin{array}{cc} E & B \\ -A & 0 \end{array}\right)\) 作第 (II) 类初等行变换，将这个 \(2n \times 2n\) 矩阵化为 \(C' = \left(\begin{array}{cc} E & B \\ 0 & AB \end{array}\right)\)。
+
+\BookExerciseContinue{}提示。利用等式 \(\det C = \det C'\) 和式 \eqref{book:equation:3:2:4:1}、\eqref{book:equation:3:2:5:1}。
+
+\BookExerciseContinue{}\OriginalAnchor{120}再用另一种方法证明。可利用第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节的习题 \ref{book:statement:2:3:exercise:17} 和 \ref{book:statement:2:3:exercise:18}，以及 \(\left(\begin{matrix}E & A \\ 0 & E\end{matrix}\right)\) 是上单位三角矩阵这一事实。
+
+\BookExerciseStart{4}{}{book:statement:3:2:exercise:4}（扎哈罗夫，\BookOriginalScript{В. И. Захаров}，图拉，1984 年）\footnote{\label{trnote:zakharov-vandermonde-source}译者注。柯斯特利金 1994 年版第 140 页已有「扎哈罗夫，图拉，1984 年」的署记，尚未查到对应的论文或报告。题中的合流范德蒙德行列式见 L. Schendel，\textquotedblleft{}Mathematische Miscellen\textquotedblright{}，第 III 节，\emph{Zeitschrift für Mathematik und Physik} 38（1893），第 84–87 页。此类矩阵在时间序列中的应用可参见 A. Klein 与 P. Spreij，\textquotedblleft{}Some Results on Vandermonde Matrices with an Application to Time Series Analysis\textquotedblright{}，\emph{SIAM Journal on Matrix Analysis and Applications} 25（2003），第 213–223 页，其中用它计算自回归滑动平均过程的费舍尔信息矩阵（Fisher information matrix）。}在给平稳随机过程建模时，会遇到形如
+\begin{equation*}
+\Delta_ {n} (k _ {1}, x _ {1}; \dots ; k _ {m}, x _ {m}) = \left| \begin{array}{c} M _ {k _ {1}} ^ {n} (x _ {1}) \\ M _ {k _ {2}} ^ {n} (x _ {2}) \\ \dots\dots\\ M _ {k _ {m}} ^ {n} (x _ {m}) \end{array} \right|,
+\end{equation*}
+\BookExerciseContinue{}的行列式，其中 \(x_{1},\ldots,\allowbreak x_{m}\) 是任意变量，\(k_{1},\ldots,\allowbreak k_{m}\) 是满足 \(k_{1}+k_{2}+\ldots+k_{m}=n\) 的正整数，而 \(M_{k}^{n}(x)\) 是如下的 \(k\times n\) 矩阵。
+\begin{equation*}
+M _ {k} ^ {n} (x) = \left(\begin{array}{c c c c c} 1 & x & x ^ {2} & \dots & x ^ {n - 1} \\ 0 & 1 & \binom {2} {1} x & \dots & \binom {n - 1} {1} x ^ {n - 2} \\ 0 & 0 & 1 & \dots & \binom {n - 1} {2} x ^ {n - 3} \\ \dots \dots \\ 0 & 0 & 0 & \dots & \binom {n - 1} {k - 1} x ^ {n - k} \end{array}\right).
+\end{equation*}
+\BookExerciseContinue{}证明
+\begin{equation*}
+\Delta_ {n} (k _ {1}, x _ {1}; \dots ; k _ {m}, x _ {m}) = \prod_ {1 \leqslant j <   i \leqslant m} (x _ {i} - x _ {j}) ^ {k _ {i} k _ {j}}.
+\end{equation*}
+\BookExerciseContinue{}提示。当 \(k_{1} = \ldots = k_{m} = 1\)，也就是 \(m = n\) 时，所得的是范德蒙德行列式。
+
+\BookExerciseStart{5}{}{book:statement:3:2:exercise:5}设 \(s\ge t\ge 0\) 为整数，证明\footnote{译者注。原书未说明 \(s,t\) 的范围。这里采用通常的约定 \(\binom{u}{v}=0\)，其中 \(v>u\geq 0\)。当 \(t=0\) 时，分子和分母都是空积，行列式等于 1。从末行开始，依次用每一行减去其上一行，再沿第一列展开，即可把计算化为一个低一阶的同型行列式。}
+\begin{equation*}
+\begin{aligned}
+B_n(s,t)
+&=\begin{vmatrix}
+\binom{s}{t} & \binom{s}{t+1} & \cdots & \binom{s}{t+n-1}\\
+\binom{s+1}{t} & \binom{s+1}{t+1} & \cdots & \binom{s+1}{t+n-1}\\
+\cdots & \cdots & \cdots & \cdots\\
+\binom{s+n-1}{t} & \binom{s+n-1}{t+1}
+ & \cdots & \binom{s+n-1}{t+n-1}
+\end{vmatrix}\\
+&=\frac{\binom{n+s-1}{n}\binom{n+s-2}{n}\cdots\binom{n+s-t}{n}}
+{\binom{n+t-1}{n}\binom{n+t-2}{n}\cdots\binom{n}{n}}.
+\end{aligned}
+\end{equation*}
+\BookExerciseContinue{}提示。先把因子 \(s + k - 1\) 从第 \(k\) 行提出，依次取 \(k = 1, 2, \ldots, n\)。再把因子 \(1/(t + l - 1)\) 从第 \(l\) 列提出，依次取 \(l = 1, 2, \ldots, n\)。重复这一过程，直到第一列的元素全为 1。
+
+\BookExerciseStart{6}{}{book:statement:3:2:exercise:6}设
+\begin{equation*}
+C _ {n} (\lambda_ {1}, \dots , \lambda_ {n}) = \left(\begin{array}{c c c c c c c} \lambda_ {1} & 1 & 0 & \dots & 0 & 0 & 0 \\ - 1 & \lambda_ {2} & 1 & \dots & 0 & 0 & 0 \\ \dots & \dots & \dots & \dots & \dots & \dots & \dots \\ 0 & 0 & 0 & \dots & \lambda_ {n - 2} & 1 & 0 \\ 0 & 0 & 0 & \dots & - 1 & \lambda_ {n - 1} & 1 \\ 0 & 0 & 0 & \dots & 0 & - 1 & \lambda_ {n} \end{array}\right).
+\end{equation*}
+\BookExerciseContinue{}\OriginalAnchor{121}证明当 \(n\ge 2\) 时，有 \(\det C_{n} = \lambda_{n} \det C_{n-1} + \det C_{n-2}\)。\footnote{译者注。当 \(n=2\) 时，约定 \(\det C_0=1\)。当 \(n=1\) 时，初值为 \(\det C_1=\lambda_1\)。} 当 \(\lambda_{1} = \lambda_{2} = \ldots = \lambda_{n} = 1\) 时，求 \(\det C_{n}\) 的值。
+
+\BookExerciseContinue{}提示。参见第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节第 \ref{book:subsection:2:3:5} 小节的例 \ref{book:statement:2:3:example:3}。
+
+\BookExerciseContinue{}还要注意等式 \(\det C_{n}(1,\ldots,\allowbreak 1)=(-1)^{n}\det C_{n}(-1,\ldots,\allowbreak -1)\)。
+
+\BookExerciseStart{7}{}{book:statement:3:2:exercise:7}证明 \(n \times n\) 矩阵
+\begin{equation*}
+A _ {n} = \left(\begin{array}{c c c c c c c c} 2 & - 1 & 0 & 0 & \dots & 0 & 0 & 0 \\ - 1 & 2 & - 1 & 0 & \dots & 0 & 0 & 0 \\ 0 & - 1 & 2 & - 1 & \dots & 0 & 0 & 0 \\ \dots \dots \\ 0 & 0 & 0 & 0 & \dots & - 1 & 2 & - 1 \\ 0 & 0 & 0 & 0 & \dots & 0 & - 1 & 2 \end{array}\right)
+\end{equation*}
+\BookExerciseContinue{}的行列式等于 \(n + 1\)。
+
+\BookExerciseStart{8}{}{book:statement:3:2:exercise:8}设 \(A\) 和 \(B\) 是任意两个 \(n\) 阶方阵。证明
+\begin{equation*}
+\det \left(\begin{array}{c c} A & B \\ B & A \end{array}\right) = \det (A + B) \cdot \det (A - B).
+\end{equation*}
+\BookExerciseStart{9}{}{book:statement:3:2:exercise:9}设 \(X\) 是 \(n \times k\) 矩阵，\(Y\) 是 \(k \times n\) 矩阵。证明
+\begin{equation*}
+\det (E _ {n} + X Y) = \det (E _ {k} + Y X).
+\end{equation*}
+\BookExerciseContinue{}提示。利用等式
+\begin{equation*}
+\left(\begin{array}{cc}E_{k} + YX & 0\\ X & E_{n} \end{array}\right)\left(\begin{array}{cc}E_{k} & Y\\ 0 & E_{n} \end{array}\right) = \left(\begin{array}{cc}E_{k} & Y\\ 0 & E_{n} \end{array}\right)\left(\begin{array}{cc}E_{k} & 0\\ X & E_{n} + XY \end{array}\right) .
+\end{equation*}
+\setcounter{section}{2}
+\section[\BookHeading{行列式的应用}{行列式的应用}]{行列式的应用}
+\BookSectionLabel{book:section:3:3}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:3:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}非奇异矩阵的判别准则}{非奇异矩阵的判别准则}}
+\textbf{\thesubsection\quad 非奇异矩阵的判别准则}\quad 由第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节定理 \ref{book:statement:2:3:theorem:5}，矩阵 \(A \in M_n(\mathbb{R})\) 可逆，当且仅当它非奇异（即 \(\operatorname{rank} A = n\)）。对等式 \(AA^{-1} = A^{-1}A = E\) 应用第 \ref{book:section:3:2} 节定理 \ref{book:statement:3:2:theorem:3}，得到
+\begin{equation*}
+\det A \cdot \det (A ^ {- 1}) = 1.
+\end{equation*}
+因此，非奇异矩阵的行列式不为零，并且
+\begin{equation*}
+\det (A ^ {- 1}) = (\det A) ^ {- 1}.
+\end{equation*}
+对矩阵 \(A\)，考虑它的\Term{伴随矩阵}{adjugate matrix}，也称互矩阵。
+\begin{equation*}
+A ^ {\vee} = \left(\begin{array}{c c c} A _ {1 1} & \dots & A _ {n 1} \\ \dots \dots \\ A _ {1 n} & \dots & A _ {n n} \end{array}\right).
+\end{equation*}
+要得到 \(A^{\vee}\)，先把矩阵 \(A\) 中各元素 \(a_{ij}\) 换成对应的代数余子式 \(A_{ij}\)，这里 \(i,j=1,\ldots,\allowbreak n\)，再将所得矩阵转置。
+
+\BookStatementStart\OriginalAnchor{122}\BookNumberedStatement{theorem}{book:statement:3:3:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}矩阵 \(A \in M_n(\mathbb{R})\) 非奇异，即可逆，当且仅当 \(\det A \neq 0\)。若 \(\det A \neq 0\)，则
+\begin{equation*}
+A ^ {- 1} = (\det A) ^ {- 1} A ^ {\vee},
+\end{equation*}
+写成元素的形式就是
+\begin{equation*}
+\left(\begin{array}{ccc} a _ {1 1} & \dots & a _ {1 n} \\ \dots & \dots & \dots \\ a _ {n 1} & \dots & a _ {n n} \end{array}\right) ^ {- 1} = \left(\begin{array}{ccc} \frac {A _ {1 1}}{\det A} & \dots & \frac {A _ {n 1}}{\det A} \\ \dots & \dots & \dots \\ \frac {A _ {1 n}}{\det A} & \dots & \frac {A _ {n n}}{\det A} \end{array}\right).
+\end{equation*}
+为证明定理，先证一个引理。
+
+\BookStatementStart\BookStatementLabel{book:statement:3:3:lemma:unnumbered}{引理}\textbf{\BookStatementHead{result}{引理}。}设 \(A \in M_n(\mathbb{R})\)。则
+\begin{equation}\label{book:equation:3:3:1:1}
+a _ {i 1} A _ {j 1} + a _ {i 2} A _ {j 2} + \dots + a _ {i n} A _ {j n} = \delta_ {i j} \det A,
+\end{equation}
+\begin{equation}\label{book:equation:3:3:2:1}
+a _ {1 i} A _ {1 j} + a _ {2 i} A _ {2 j} + \dots + a _ {n i} A _ {n j} = \delta_ {i j} \det A,
+\end{equation}
+其中 \(\delta_{ij}\) 是克罗内克 \BookOriginalScript{δ} 符号。当 \(i \neq j\) 时，上面两式分别称为行列式 \(\det A\) 的异行展开与异列展开。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}当 \(i = j\) 时，引理就是第 \ref{book:section:3:2} 节定理 \ref{book:statement:3:2:theorem:1}。只需考虑 \(i \neq j\) 的情形，此时 \(\delta_{ij} = 0\)。为此，构造矩阵
+\begin{equation*}
+A ^ {\prime} = ( A _ {(1)}, \dots , A _ {(i)}, \dots , A _ {(i)}, \dots , A _ {(n)} ) = \left(\begin{array}{c c c c} a _ {1 1} & a _ {1 2} & \dots & a _ {1 n} \\ \dots & \dots & \dots & \dots \\ a _ {i 1} & a _ {i 2} & \dots & a _ {i n} \\ \dots & \dots & \dots & \dots \\ a _ {i 1} & a _ {i 2} & \dots & a _ {i n} \\ \dots & \dots & \dots & \dots \\ a _ {n 1} & a _ {n 2} & \dots & a _ {n n} \end{array}\right),
+\end{equation*}
+从 \(A = (\ldots, A_{(i)}, \ldots, A_{(j)}, \ldots)\) 出发，将第 \(j\) 行替换为第 \(i\) 行，第 \(i\) 行本身保持原样。因为矩阵中有两行相同，所以 \(\det A' = 0\)。另一方面，求代数余子式 \(A'_{jk}\)（\(k = 1, \ldots, n\)）时，要删去第 \(j\) 行 \(A'_{(j)} = A_{(i)}\) 和第 \(k\) 列，因此 \(A'_{jk} = A_{jk}\)。将矩阵 \(A' = (a'_{st})\) 的行列式沿第 \(j\) 行展开，得到
+\begin{equation*}
+0 = \det A ^ {\prime} = \sum_ {k = 1} ^ {n} a _ {j k} ^ {\prime} A _ {j k} ^ {\prime} = \sum_ {k = 1} ^ {n} a _ {i k} A _ {j k},
+\end{equation*}
+这就是引理中的式 \eqref{book:equation:3:3:1:1}。对列作同样的推理，即得第二个等式。\BookProofEnd{}
+
+\OriginalParagraphAnchor{123}%
+回到定理的证明。式 \eqref{book:equation:3:3:1:1} 的左端是 \(c_{ij}\)，也就是矩阵 \(C = AA^{\vee}\) 中第 \(i\) 行与第 \(j\) 列交点上的元素。
+\begin{equation*}
+\left(\begin{array}{ccc}c_{11} & \ldots & c_{1n}\\ \ldots & \ldots & \ldots \\ c_{n1} & \ldots & c_{nn} \end{array}\right) = \left(\begin{array}{ccc}a_{11} & \ldots & a_{1n}\\ \ldots & \ldots & \ldots \\ a_{n1} & \ldots & a_{nn} \end{array}\right) \cdot \left(\begin{array}{ccc}A_{11} & \ldots & A_{n1}\\ \ldots & \ldots & \ldots \\ A_{1n} & \ldots & A_{nn} \end{array}\right) .
+\end{equation*}
+由式 \eqref{book:equation:3:3:1:1} 得 \((c_{ij}) = (\delta_{ij} \det A) = (\det A)E\)。因此
+\begin{equation*}
+A A ^ {\vee} = (\det A) E,
+\end{equation*}
+在 \(\det A \neq 0\) 时，由此得到
+\begin{equation*}
+(\det A) ^ {- 1} (A A ^ {\vee}) = A (\det A) ^ {- 1} A ^ {\vee} = E.
+\end{equation*}
+式 \eqref{book:equation:3:3:2:1} 的左端给出 \(c_{ji}^{\prime}\)，即矩阵 \(C^{\prime}=A^{\vee}A\) 的第 \(j\) 行第 \(i\) 列元素。由于式 \eqref{book:equation:3:3:1:1} 与式 \eqref{book:equation:3:3:2:1} 的右端相同，当 \(\det A\neq0\) 时，就有
+\begin{equation*}
+A (\det A) ^ {- 1} A ^ {\vee} = (\det A) ^ {- 1} A ^ {\vee} A = E,
+\end{equation*}
+这就给出 \(A^{-1} = (\det A)^{-1}A^{\vee}\)。\BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:3:3:corollary:unnumbered:p123}{推论}\textbf{\BookStatementHead{result}{推论}。}行列式为零，当且仅当矩阵的行线性相关，等价地，当且仅当它的列线性相关。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}矩阵 \(A \in M_{n}(\mathbb{R})\) 的行线性相关，等价于 \(\operatorname{rank} A < n\)，也就是 \(A\) 为奇异矩阵。列的情形同理。由定理 \ref{book:statement:3:3:theorem:1}，这又等价于 \(\det A = 0\)。\BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:3:3:remark:unnumbered}{注}\textbf{\BookStatementHead{neutral}{注}。}命题 \(\operatorname{rank} A < n \implies \det A = 0\) 也可直接由行列式的基本性质得出，见第 \ref{book:section:3:1} 节的 D2 和 D6。
+
+定理 \ref{book:statement:3:3:theorem:1} 主要有理论意义。实际求 \(A^{-1}\) 时，尤其是矩阵阶数较大时，用第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节第 \ref{book:subsection:2:3:7} 小节的 \((P, Q)\) 化简法更方便。
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:3:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}克拉默法则}{克拉默法则}}
+\textbf{\thesubsection\quad 克拉默法则}\quad 下面推导\Term{克拉默法则}{Cramer's rule}，用来求解有 \(n\) 个线性方程和 \(n\) 个未知量的方程组。行列式理论最初发展起来，就是为了得到这组公式。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:3:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}（克拉默）。}若线性方程组
+\begin{equation*}
+\begin{aligned}
+a_{11}x_1+\cdots+a_{1n}x_n &= b_1,\\
+&\ \vdots\\
+a_{n1}x_1+\cdots+a_{nn}x_n &= b_n
+\end{aligned}
+\end{equation*}
+的系数行列式非零，即 \(\det(a_{ij}) \neq 0\)，则它的\CJKglue
+\OriginalAnchor{124}%
+唯一解由下式给出
+\begin{equation*}
+x _ {k} ^ {0} = \frac {\left| \begin{array}{c c c c c} a _ {1 1} & \ldots & b _ {1} & \ldots & a _ {1 n} \\ \cdots & \cdots & \cdots & \cdots & \cdots \\ a _ {n 1} & \ldots & b _ {n} & \ldots & a _ {n n} \end{array} \right|}{\left| \begin{array}{c c c c c} a _ {1 1} & \ldots & a _ {1 k} & \ldots & a _ {1 n} \\ \cdots & \cdots & \cdots & \cdots & \cdots \\ a _ {n 1} & \ldots & a _ {n k} & \ldots & a _ {n n} \end{array} \right|}, \qquad k = 1, 2, \dots , n
+\end{equation*}
+其中分子 \(D_{k}\) 是把 \(D = \det(a_{ij})\) 的第 \(k\) 列换成由各方程常数项组成的列所得到的行列式。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由定理 \ref{book:statement:3:3:theorem:1}，矩阵 \(A = (a_{ij})\) 可逆。将方程组写成 \(AX = B\)，像第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节第 \ref{book:subsection:2:3:8} 小节那样解出未知向量，得到
+\begin{equation*}
+\left(\begin{array}{c} x _ {1} ^ {0} \\ \vdots \\ x _ {k} ^ {0} \\ \vdots \\ x _ {n} ^ {0} \end{array}\right) = A ^ {- 1} B = \frac {1}{\det A} \left(\begin{array}{c c c c} A _ {1 1} & A _ {2 1} & \ldots & A _ {n 1} \\ A _ {1 2} & A _ {2 2} & \ldots & A _ {n 2} \\ \ldots & \ldots & \ldots & \ldots \\ A _ {1 n} & A _ {2 n} & \ldots & A _ {n n} \end{array}\right) \left(\begin{array}{c} b _ {1} \\ b _ {2} \\ \vdots \\ b _ {n} \end{array}\right),
+\end{equation*}
+于是
+\begin{equation*}
+\begin{array}{c} x _ {k} ^ {0} = \frac {1}{\det A} \sum_ {i = 1} ^ {n} A _ {i k} b _ {i} = \\ \qquad = \frac {1}{\det A} (b _ {1} A _ {1 k} + b _ {2} A _ {2 k} + \dots + b _ {n} A _ {n k}), \qquad k = 1, 2, \dots , n. \end{array}
+\end{equation*}
+把行列式 \(D_{k}\) 按第 \(k\) 列展开，按式 \eqref{book:equation:3:3:2:1} 中两指标相等的情形，恰好得到分子中的表达式。
+
+将上述各步倒过来，可知 \((D_{1}/\det A,\ldots,\allowbreak D_{n}/\det A)\) 确为原方程组的解。\BookProofEnd{}
+
+第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节的式 \eqref{book:equation:1:4:3:1} 和 \eqref{book:equation:1:4:9:1} 正是克拉默法则在 \(n = 2\) 和 \(n = 3\) 时给出的公式。\(n\) 较小时，这些公式用起来方便，在一般情形下则主要用于理论推导。例如，对第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节第 \ref{book:subsection:1:3:5} 小节例 \ref{book:statement:1:3:example:2} 的线性方程组应用克拉默法则，注意到 \(\det A = 1\)，便得到斐波那契数的表达式
+\begin{equation*}
+f _ {n} = \left| \begin{array}{c c c c c c c} 1 & 0 & 0 & \dots & 0 & 0 & 1 \\ 0 & 1 & 0 & \dots & 0 & 0 & 1 \\ - 1 & - 1 & 1 & \dots & 0 & 0 & 0 \\ \dots \dots \\ 0 & 0 & 0 & \dots & - 1 & 1 & 0 \\ 0 & 0 & 0 & \dots & - 1 & - 1 & 0 \end{array} \right|.
+\end{equation*}
+\OriginalParagraphAnchor{125}%
+这个结果与第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节第 \ref{book:subsection:2:3:5} 小节求出的 \(f_{n}\) 的显式表达式形式很不相同。
+
+应用克拉默法则的条件 \(\det A \neq 0\) 对系数的微小变化很敏感。若实系数方阵的元素只知道近似值，更高的计算精度有时会改变我们对行列式是否为零的判断。例如，若
+\begin{equation*}
+A _ {\varepsilon} = \left(\begin{array}{c c c c c c} - 1 & 10 & 0 & \ldots & 0 & 0 \\ 0 & - 1 & 10 & \ldots & 0 & 0 \\ \dots \dots \\ 0 & 0 & 0 & \ldots & - 1 & 10 \\ \varepsilon & 0 & 0 & \ldots & 0 & - 1 \end{array}\right) \in M _ {10} (\mathbb {R}),
+\end{equation*}
+沿第一列展开行列式，可得 \(\det A_{\varepsilon}=1-\varepsilon\cdot10^{9}\)。当 \(\varepsilon=10^{-9}\) 时，\(\det A_{\varepsilon}=0\)。如果系数只算到百万分之一，就可能忽略 \(\varepsilon\)，取 \(\varepsilon=0\)，从而算得 \(\det A_{0}=1\)。可见，方程组系数稍有变化，便可能影响克拉默法则是否适用。
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:3:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}加边子式法}{加边子式法}}
+\textbf{\thesubsection\quad 加边子式法}\quad 第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节已经说明如何描述系数矩阵为长方形的线性方程组的全部解。这里起关键作用的是矩阵的秩。现在用行列式来刻画秩，便可得到另一种求秩的方法，也可以方便地表述线性空间 \(\mathbb{R}^{m}\) 中一组向量的线性无关性。
+
+设
+\begin{equation*}
+A = \left(\begin{array}{ccccc} a _ {1 1} & \dots & a _ {1 r} & \dots & a _ {1 n} \\ \dots & \dots & \dots & \dots & \dots \\ a _ {r 1} & \dots & a _ {r r} & \dots & a _ {r n} \\ \dots & \dots & \dots & \dots & \dots \\ a _ {m 1} & \dots & a _ {m r} & \dots & a _ {m n} \end{array}\right)
+\end{equation*}
+是任意 \(m \times n\) 矩阵，系数满足 \(a_{ij} \in \mathbb{R}\)。
+
+\BookStatementStart\BookStatementLabel{book:statement:3:3:definition:unnumbered}{定义}\textbf{\BookStatementHead{definition}{定义}。}在 \(m \times n\) 矩阵 \(A\) 中选定 \(k\) 行和 \(k\) 列，其中 \(k \leqslant \min(m, n)\)。这些行与列交点上的元素构成一个方阵，其行列式称为 \(A\) 的一个 \(k\) 阶子式。有时把子式记作
+\begin{equation*}
+M \left( \begin{array}{c c c} i _ {1} & \dots & i _ {k} \\ j _ {1} & \dots & j _ {k} \end{array} \right),
+\end{equation*}
+其中 \(i_{1},\ldots,\allowbreak i_{k}\) 和 \(j_{1},\ldots,\allowbreak j_{k}\) 分别是所选各行和各列的下标。
+
+\OriginalParagraphAnchor{126}%
+\(k = n - 1\) 时，若 \(M_{ij}\) 是前面定义的由 \(n \times n\) 矩阵 \(A\) 删去一行一列得到的余子式，那么它就是这里的一种子式。
+
+子式 \(\widetilde{M}\) 称为 \(M\) 的\Term{加边子式}{bordering minor}，如果 \(M\) 可以从 \(\widetilde{M}\) 对应的方阵中删去一行一列得到。\footnote{译者注。如证明所示，可将添入的行和列移到边缘。若选中的行或列已经在子式 \(M\) 中，则新行列式有重复的行或列，因而等于零。}
+
+\BookStatementStart\BookStatementLabel{book:statement:3:3:theorem:unnumbered:p126}{定理}\textbf{\BookStatementHead{result}{定理}（加边子式法）。}计算矩阵 \(A\) 的秩时，可以从低阶子式逐步考察到高阶子式。若已经找到 \(r\) 阶子式 \(M \neq 0\)，只须考察 \(r + 1\) 阶且由 \(M\) 加边得到的子式。若它们全为零，则 \(\operatorname{rank} A = r\)。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}先用一个简单的事实。若 \(A\) 的 \(k\) 阶子式全为零，则它的所有更高阶子式也都为零。由第 \ref{book:section:3:2} 节定理 \ref{book:statement:3:2:theorem:1}，按任意一列展开 \(k + 1\) 阶子式，它就等于若干个零项之和。若是加边得到的子式，可按第一列或最后一列展开。再用同样方法考察 \(k + 2\) 阶子式，依此类推。
+
+按定理所述的方法，设已经找到一个 \(r\) 阶子式 \(M \neq 0\)。可以不失一般性地设 \(M\) 对应于矩阵左上角的方块。
+\begin{equation*}
+A=\left(\begin{array}{ccc@{\quad}cccc}
+a_{11}&\cdots&\multicolumn{1}{c|}{a_{1r}}&\cdots&a_{1j}&\cdots&a_{1n}\\
+& M & \multicolumn{1}{c|}{}&\cdots&\cdots&\cdots&\cdots\\
+a_{r1}&\cdots&\multicolumn{1}{c|}{a_{rr}}&\cdots&a_{rj}&\cdots&a_{rn}\\
+\cline{1-3}
+\cdots&\cdots&\cdots&\cdots&\cdots&\cdots&\cdots\\
+a_{i1}&\cdots&a_{ir}&\cdots&a_{ij}&\cdots&a_{in}\\
+\cdots&\cdots&\cdots&\cdots&\cdots&\cdots&\cdots\\
+a_{m1}&\cdots&a_{mr}&\cdots&a_{mj}&\cdots&a_{mn}
+\end{array}\right).
+\end{equation*}
+只要适当交换行和列，便可做到这一点。由前文可知，这些操作保持矩阵 \(A\) 的秩。
+
+在 \(A\) 中任取一行 \(A_{(i)}\) 和一列 \(A^{(j)}\)，允许 \(i \leqslant r\) 或 \(j \leqslant r\)。将 \(A_{(i)}\) 和 \(A^{(j)}\) 的相应元素加到边上，得到行列式 \(\widetilde{M}\)，其阶数为 \(r + 1\)。若选中的行、列都未在原子式中出现，这就是 \(M\) 的加边子式。
+\begin{equation*}
+\widetilde {M} = \left| \begin{array}{c c c c} a _ {1 1} & \dots & a _ {1 r} & a _ {1 j} \\ \dots & \dots & \dots & \dots \\ a _ {r 1} & \dots & a _ {r r} & a _ {r j} \\ a _ {i 1} & \dots & a _ {i r} & a _ {i j} \end{array} \right|.
+\end{equation*}
+若 \(\widetilde{M} \neq 0\)，就接着考察 \(\widetilde{M}\) 的加边子式。当 \(M\) 的所有加边子式都为零时，便可停止。
+
+\OriginalParagraphAnchor{127}%
+现设无论怎样选 \(i\) 和 \(j\)，都有 \(\widetilde{M}=0\)。沿 \(\widetilde{M}\) 的最后一行展开，得到
+\begin{equation*}
+a _ {i 1} M _ {1} + a _ {i 2} M _ {2} + \dots + a _ {i r} M _ {r} + a _ {i j} M = 0
+\end{equation*}
+其中系数
+\begin{equation*}
+M _ {s} = (- 1) ^ {r + s + 1} \left| \begin{array}{c c c c c c c} a _ {1 1} & \dots & a _ {1, s - 1} & a _ {1, s + 1} & \dots & a _ {1 r} & a _ {1 j} \\ \dots & \dots & \dots & \dots & \dots & \dots & \dots \\ a _ {r 1} & \dots & a _ {r, s - 1} & a _ {r, s + 1} & \dots & a _ {r r} & a _ {r j} \end{array} \right|,
+\end{equation*}
+均与 \(i\) 无关。因为 \(M \neq 0\)，所以
+\begin{equation*}
+a _ {i j} = \lambda_ {1} a _ {i 1} + \lambda_ {2} a _ {i 2} + \dots + \lambda_ {r} a _ {i r}
+\end{equation*}
+对 \(i = 1, 2, \ldots, m\) 均成立，且系数均为 \(\lambda_{s} = -M_{s}/M\)，\(1 \leqslant s \leqslant r\)。由此可得
+\begin{equation*}
+A ^ {(j)} = \lambda_ {1} A ^ {(1)} + \lambda_ {2} A ^ {(2)} + \dots + \lambda_ {r} A ^ {(r)},
+\end{equation*}
+这就是说，每一列 \(A^{(j)}\) 都是前 \(r\) 列的线性组合，所以 \(\operatorname{rank} A \leqslant r\)。另一方面，\(M \neq 0\) 表明构成 \(M\) 的各列线性无关，因此 \(A\) 中对应的各个完整列也线性无关。因此 \(\operatorname{rank} A = r\)。\BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:3:3:corollary:unnumbered:p127}{推论}\textbf{\BookStatementHead{result}{推论}。}约定空子式等于 1，则任一矩阵的秩等于其非零子式的最高阶数。
+
+这个推论还有一个简短的独立证明。设 \(A\) 的秩为 \(r\)。由第 \ref{book:chapter:2} 章第 \ref{book:section:2:2} 节定理 \ref{book:statement:2:2:theorem:1}，\(A\) 中能选出的线性无关行和线性无关列，最多各有 \(r\)。再由第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节定理 \ref{book:statement:2:3:theorem:6}，得到
+\begin{equation*}
+A = B \left(\begin{array}{c c} E _ {r} & 0 \\ 0 & 0 \end{array}\right) C,
+\end{equation*}
+其中 \(B\) 和 \(C\) 分别是 \(m\) 阶和 \(n\) 阶非奇异矩阵，都可写成初等矩阵的乘积。矩阵 \(\left(\begin{array}{cc}E_{r}&0\\ 0&0\end{array}\right)\) 有一个非零的 \(r\) 阶子式 \(M = |E_{r}| = 1\)，而更高阶的子式全为零。初等行变换和初等列变换都保持这一性质，所求结论随之成立。\BookMarginHint{23}\BookProofEnd{}
+
+加边子式法颇为实用。它既能给出秩，又能指出 \(A\) 中哪些行、列可组成向量个数最多的线性无关组。初等变换会丢失关于原矩阵这些行或列的信息。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\OriginalAnchor{128}
+\BookExerciseStart{1}{}{book:statement:3:3:exercise:1}证明下列关系。
+\begin{equation*}
+\begin{array}{c} (A B) ^ {\vee} = B ^ {\vee} A ^ {\vee}; \qquad (^ {t} A) ^ {\vee} = ^ {t} (A ^ {\vee}); \qquad (\lambda A) ^ {\vee} = \lambda^ {n - 1} A ^ {\vee}; \\ (A ^ {\vee}) ^ {\vee} = (\det A) ^ {n - 2} A. \end{array}
+\end{equation*}
+\BookExerciseContinue{}最后一个公式假定 \(n\ge 2\)。\footnote{译者注。最后一个公式对奇异矩阵需要假定 \(n\ge 2\)。若 \(n=1\) 且 \(\det A=0\)，则右端没有定义。}
+
+\BookExerciseStart{2}{}{book:statement:3:3:exercise:2}用 \(A\) 的秩表示 \(A^{\vee}\) 的秩。
+
+\BookExerciseStart{3}{}{book:statement:3:3:exercise:3}证明方程数和未知量个数相同的齐次线性方程组有非零解，当且仅当它的系数行列式为零。
+
+\BookExerciseStart{4}{}{book:statement:3:3:exercise:4}结合第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节第 \ref{book:subsection:2:3:8} 小节的结果与本节定理 \ref{book:statement:3:3:theorem:2}，证明下述结论。齐次方程组
+\begin{equation*}
+a _ {1 1} x _ {1} + \dots + a _ {1 n} x _ {n} = 0,
+\end{equation*}
+\begin{equation*}
+\cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot
+\end{equation*}
+\begin{equation*}
+a _ {n - 1, 1} x _ {1} + \dots + a _ {n - 1, n} x _ {n} = 0
+\end{equation*}
+\BookExerciseContinue{}若秩为 \(r = n - 1\)，则它的基础解系仅由一个列向量组成，即
+\begin{equation*}
+X ^ {0} = \left[ D _ {1}, - D _ {2}, D _ {3}, \dots , (- 1) ^ {n - 1} D _ {n} \right],
+\end{equation*}
+\BookExerciseContinue{}其中 \(D_{i}\) 是从 \(A = (a_{ij})\) 中删去第 \(i\) 列所得方阵的行列式。方程组的任意解均为 \(X = \lambda X^{0}\) 的形式。
+
+\BookExerciseStart{5}{}{book:statement:3:3:exercise:5}设 \(n\ge 2\)，\(A = (a_{ij}) \in M_n(\mathbb{R})\)，且 \((n-1)|a_{ij}| < |a_{ii}|\) 对所有 \(i \neq j\) 均成立。证明 \(\det A \neq 0\)。\footnote{译者注。当 \(n=1\) 时，没有满足 \(i\ne j\) 的下标对，因此所给条件未对矩阵施加限制。此时，矩阵非奇异当且仅当 \(a_{11}\ne 0\)。}
+
+\BookExerciseContinue{}提示。反设结论不成立，使用习题 \ref{book:statement:3:3:exercise:3} 的判别法。设 \([x_{1}^{0},\ldots,\allowbreak x_{n}^{0}]\) 是线性方程组 \(AX = 0\) 的一个非零解，\(x_{k}^{0}\) 是其中绝对值最大的分量。由第 \(k\) 个方程
+\begin{equation*}
+a _ {k k} x _ {k} ^ {0} + \sum_ {j \neq k} a _ {k j} x _ {j} ^ {0} = 0
+\end{equation*}
+\BookExerciseContinue{}得到不等式
+\begin{equation*}
+(n - 1) | a _ {k k} | | x _ {k} ^ {0} | = (n - 1) \Big | \sum_ {j \neq k} a _ {k j} x _ {j} ^ {0} \Big | <   (n - 1) | a _ {k k} | | x _ {k} ^ {0} |,
+\end{equation*}
+\BookExerciseContinue{}这就导出了矛盾。
+
+\BookExerciseStart{6}{}{book:statement:3:3:exercise:6}证明\Term{柯西–比内公式}{Cauchy–Binet formula}。设 \(A = (a_{ij})\) 和 \(B = (b_{kl})\) 分别是 \(n \times m\) 矩阵和 \(m \times n\) 矩阵，并设 \(C = AB\)。那么\footnote{译者注。原版把定理中第二个行列式的若干元素以及提示中该行列式的最后一个元素都排成了 \(A\) 的元素。第二个行列式的元素均取自 \(B\)。}
+\begin{equation*}
+\det C = \sum_ {1 \leqslant j _ {1} <   \dots <   j _ {n} \leqslant m} \left| \begin{array}{c c c c} a _ {1 j _ {1}} & a _ {2 j _ {1}} & \ldots & a _ {n j _ {1}} \\ a _ {1 j _ {2}} & a _ {2 j _ {2}} & \ldots & a _ {n j _ {2}} \\ \dots\dots\\ a _ {1 j _ {n}} & a _ {2 j _ {n}} & \ldots & a _ {n j _ {n}} \end{array} \right| \times \left| \begin{array}{c c c c} b _ {j _ {1} 1} & b _ {j _ {1} 2} & \ldots & b _ {j _ {1} n} \\ b _ {j _ {2} 1} & b _ {j _ {2} 2} & \ldots & b _ {j _ {2} n} \\ \dots\dots\\ b _ {j _ {n} 1} & b _ {j _ {n} 2} & \ldots & b _ {j _ {n} n} \end{array} \right|.
+\end{equation*}
+\BookExerciseContinue{}右端的和取遍所有 \(\binom{m}{n}\) 种 \(n\) 元组合 \(\{j_{1}, j_{2}, \ldots, j_{n}\}\)，每组元素都取自 \(1, 2, \ldots, m\)。特别地，当 \(m = n\) 时，\(\det C = \det A \cdot \det B\)。当 \(n > m\) 时，\(\det C = 0\)。
+
+\BookExerciseContinue{}提示。由于
+\begin{equation*}
+C = (c _ {i j}), \qquad c _ {i j} = \sum_ {k = 1} ^ {m} a _ {i k} b _ {k j},
+\end{equation*}
+\BookExerciseContinue{}\OriginalAnchor{129}反复使用行列式的性质 D2，即第 \ref{book:section:3:1} 节定理 \ref{book:statement:3:1:theorem:2}，便有
+\begin{equation*}
+\det C = \sum_ {k _ {1}, \ldots , k _ {n} = 1} ^ {m} \left| \begin{array}{c c c c} a _ {1 k _ {1}} & a _ {1 k _ {2}} & \ldots & a _ {1 k _ {n}} \\ a _ {2 k _ {1}} & a _ {2 k _ {2}} & \ldots & a _ {2 k _ {n}} \\ \ldots & \ldots & \ldots & \ldots \\ a _ {n k _ {1}} & a _ {n k _ {2}} & \ldots & a _ {n k _ {n}} \end{array} \right| b _ {k _ {1} 1} b _ {k _ {2} 2} \ldots b _ {k _ {n} n},
+\end{equation*}
+\BookExerciseContinue{}其中对所有两两不同的下标 \(k_{1},\ldots,\allowbreak k_{n}\) 求和。若 \(m<n\)，则不存在这样的下标，因而 \(\det C=0\)。若 \(m\geqslant n\)，则 \(k_{1},\ldots,\allowbreak k_{n}\) 是某个组合 \(\{j_{1},\ldots,\allowbreak j_{n}\}\) 中各元素的一个排列，这些元素都选自 \(1,2,\ldots,\allowbreak m\)。将对应于固定组合 \(\{j_{1},\ldots,\allowbreak j_{n}\}\) 的各项合在一起，再用第 \ref{book:section:3:1} 节的式 \eqref{book:equation:3:1:3:1}，即可得到所求表达式。
+\begin{equation*}
+\begin{array}{c} \sum \left| \begin{array}{c c c} a _ {1 k _ {1}} & \dots & a _ {n k _ {1}} \\ \dots \dots \\ a _ {1 k _ {n}} & \dots & a _ {n k _ {n}} \end{array} \right| b _ {k _ {1} 1} \dots b _ {k _ {n} n} = \left| \begin{array}{c c c} a _ {1 j _ {1}} & \dots & a _ {n j _ {1}} \\ \dots \dots \\ a _ {1 j _ {n}} & \dots & a _ {n j _ {n}} \end{array} \right| \cdot \sum \varepsilon_ {\pi} b _ {k _ {1} 1} \dots b _ {k _ {n} n} \\[3pt] = \left| \begin{array}{c c c} a _ {1 j _ {1}} & \dots & a _ {n j _ {1}} \\ \dots \dots \\ a _ {1 j _ {n}} & \dots & a _ {n j _ {n}} \end{array} \right| \left| \begin{array}{c c c} b _ {j _ {1} 1} & \dots & b _ {j _ {1} n} \\ \dots \dots \\ b _ {j _ {n} 1} & \dots & b _ {j _ {n} n} \end{array} \right|, \end{array}
+\end{equation*}
+\BookExerciseContinue{}其中 \(\pi = \left( \begin{array}{cccc} j_{1} & \cdots & j_{n}\\ k_{1} & \cdots & k_{n} \end{array} \right).\)
+
+\BookExerciseStart{7}{}{book:statement:3:3:exercise:7}利用上一题证明下列结论。若 \(A\) 是一个 \(m\times n\) 矩阵，系数在 \(\mathbb R\) 中，且 \(m\ge n\)，则
+\begin{equation*}
+\det({}^{t}A\,A) = \sum_ {M} M ^ {2},
+\end{equation*}
+\BookExerciseContinue{}其中 \(M\) 取遍 \(A\) 的全部 \(\binom{m}{n}\) 个 \(n\) 阶子式。
+
+\BookExerciseStart{8}{}{book:statement:3:3:exercise:8}给定一个子式
+\begin{equation*}
+M \left( \begin{array}{c c c} i _ {1} & \dots & i _ {k} \\ j _ {1} & \dots & j _ {k} \end{array} \right)
+\end{equation*}
+\BookExerciseContinue{}它是 \(n \times n\) 矩阵 \(A = (a_{ij})\) 的一个 \(k\) 阶子式，见第 \ref{book:subsection:3:3:3} 小节的定义。相应的 \(n - k\) 阶互补子式为 \(\overline{M}\left(\begin{array}{ccc}i_{1}&\ldots&i_{k}\\ j_{1}&\ldots&j_{k}\end{array}\right)\)。从 \(A\) 中删去下标为 \(i_{1},\ldots,\allowbreak i_{k}\) 的行和下标为 \(j_{1},\ldots,\allowbreak j_{k}\) 的列，所得矩阵的行列式就是这个互补子式。表达式
+\begin{equation*}
+\begin{array}{c} A \left( \begin{array}{c c c} i _ {1} & \dots & i _ {k} \\ j _ {1} & \dots & j _ {k} \end{array} \right) = (- 1) ^ {s (M)} \overline {{M}} \left( \begin{array}{c c c} i _ {1} & \dots & i _ {k} \\ j _ {1} & \dots & j _ {k} \end{array} \right), \\ s (M) = (i _ {1} + \ldots + i _ {k}) + (j _ {1} + \ldots + j _ {k}), \end{array}
+\end{equation*}
+\BookExerciseContinue{}称为 \(M\left(\begin{array}{ccc}i_{1}&\cdots&i_{k}\\ j_{1}&\cdots&j_{k}\end{array}\right)\) 的代数余子式。当 \(k=1\) 时，这就回到通常的定义。\footnote{译者注。原版写的是 \(k=n-1\)。通常的代数余子式对应矩阵的一个元素，即 \(k=1\) 的情形，代数余子式本身为 \(n-1\) 阶。} 依次沿下标为 \(i_{1},\ldots,\allowbreak i_{k}\) 的各行展开行列式，证明下述定理。
+
+\BookExerciseContinue{}\BookStatementLabel{book:statement:3:3:theorem:unnumbered:p129}{定理}\textbf{\BookStatementHead{result}{定理}（拉普拉斯）。}在矩阵 \(A = (a_{ij}) \in M_n(\mathbb{R})\) 中选定 \(k\) 行，行下标为 \(i_1<\cdots<i_k\)。则有拉普拉斯展开公式
+\begin{equation*}
+\det A = \sum_ {1 \leqslant j _ {1} <   \dots <   j _ {k} \leqslant n} M \left( \begin{array}{c c c} i _ {1} & \dots & i _ {k} \\ j _ {1} & \dots & j _ {k} \end{array} \right) \cdot A \left( \begin{array}{c c c} i _ {1} & \dots & i _ {k} \\ j _ {1} & \dots & j _ {k} \end{array} \right).
+\end{equation*}
+\BookExerciseContinue{}\OriginalAnchor{130}对于任意阶数 \(n\)，前面已证明拉普拉斯定理的两种特殊情形。一是 \(k = 1\)，二是选取 \(A\) 的前 \(k\) 行，且 \(A\) 的左下角是大小为 \((n - k) \times k\) 的零块，此时就是前面的分块三角公式。证明一般情形若一时无从下手，不妨先验证 \(n = 4\)、\(i_{1} = 1\)、\(i_{2} = 2\) 时的结论。
+\begin{equation*}
+\begin{aligned}
+\det A &= \left| \begin{array}{c c} a _ {1 1} & a _ {1 2} \\ a _ {2 1} & a _ {2 2} \end{array} \right| \cdot \left| \begin{array}{c c} a _ {3 3} & a _ {3 4} \\ a _ {4 3} & a _ {4 4} \end{array} \right| - \left| \begin{array}{c c} a _ {1 1} & a _ {1 3} \\ a _ {2 1} & a _ {2 3} \end{array} \right| \cdot \left| \begin{array}{c c} a _ {3 2} & a _ {3 4} \\ a _ {4 2} & a _ {4 4} \end{array} \right|\\
+&\quad + \left| \begin{array}{c c} a _ {1 1} & a _ {1 4} \\ a _ {2 1} & a _ {2 4} \end{array} \right| \cdot \left| \begin{array}{c c} a _ {3 2} & a _ {3 3} \\ a _ {4 2} & a _ {4 3} \end{array} \right| + \left| \begin{array}{c c} a _ {1 2} & a _ {1 3} \\ a _ {2 2} & a _ {2 3} \end{array} \right| \cdot \left| \begin{array}{c c} a _ {3 1} & a _ {3 4} \\ a _ {4 1} & a _ {4 4} \end{array} \right|\\
+&\quad - \left| \begin{array}{c c} a _ {1 2} & a _ {1 4} \\ a _ {2 2} & a _ {2 4} \end{array} \right| \cdot \left| \begin{array}{c c} a _ {3 1} & a _ {3 3} \\ a _ {4 1} & a _ {4 3} \end{array} \right| + \left| \begin{array}{c c} a _ {1 3} & a _ {1 4} \\ a _ {2 3} & a _ {2 4} \end{array} \right| \cdot \left| \begin{array}{c c} a _ {3 1} & a _ {3 2} \\ a _ {4 1} & a _ {4 2} \end{array} \right|.
+\end{aligned}
+\end{equation*}
+\BookExerciseStart{9}{}{book:statement:3:3:exercise:9}设 \(A \in M_n(\mathbb{R}), B \in M_m(\mathbb{R})\) 是非奇异矩阵，\(C\) 是任意 \(n \times m\) 矩阵。利用矩阵的分块乘法，见第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节习题 \ref{book:statement:2:3:exercise:17}，证明
+\begin{equation*}
+\left(\begin{array}{c c} A & C \\ 0 & B \end{array}\right) ^ {- 1} = \left(\begin{array}{c c} A ^ {- 1} & - A ^ {- 1} C B ^ {- 1} \\ 0 & B ^ {- 1} \end{array}\right).
+\end{equation*}
+\BookExerciseStart{10}{}{book:statement:3:3:exercise:10}证明当 \(A, B, C, D \in M_n(\mathbb{R})\) 且 \(\det A \neq 0\) 时，有
+\begin{equation*}
+\det \left(\begin{array}{c c} A & B \\ C & D \end{array}\right) = \det (A D - A C A ^ {- 1} B) = (\det A) \cdot \det (D - C A ^ {- 1} B).
+\end{equation*}
+\BookExerciseContinue{}再验证
+\begin{equation*}
+\det \left(\begin{array}{c c} A & B \\ C & D \end{array}\right) = \left\{ \begin{array}{l l} \det (A D - C B), & \IfLabel\; \quad A C = C A, \\ \det (D A - C B), & \IfLabel\; \quad A B = B A. \end{array} \right.
+\end{equation*}
+\setcounter{section}{3}
+\section[\BookHeading{行列式理论的构造}{行列式理论的构造}]{行列式理论的构造}
+\BookSectionLabel{book:section:3:4}
+起初我们用显式公式定义函数 \(\det\)。第 \ref{book:section:3:1} 节的定理 \ref{book:statement:3:1:theorem:2} 和定理 \ref{book:statement:3:1:theorem:3} 已经给出了它的公理刻画。下面再介绍几种建立行列式理论的方法，分别略述论证思路，供读者练习补全。
+
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:4:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}第一种公理化构造}{第一种公理化构造}}
+\textbf{\thesubsection\quad 第一种公理化构造}\quad 将满足以下三个条件的函数 \(\mathcal{D}: M_{n}(\mathbb{R}) \to \mathbb{R}\) 称为行列式。
+
+1.1) \(\mathcal{D}(A)\) 是矩阵 \(A\) 各行的反对称函数。
+
+1.2) \(\mathcal{D}(A)\) 是矩阵 \(A\) 各行的多线性函数。
+
+1.3) \(\mathcal{D}(E) = 1\)。
+
+我们已经看到，条件 1.1)–1.3) 唯一确定了函数 \(D\)，它就是第 \ref{book:section:3:1} 节的完全展开公式 \eqref{book:equation:3:1:3:1} 所定义的函数 \(\det\)。现在只需给出 \(\mathcal{D}({}^{t}A)=\mathcal{D}(A)\) 的独立证明。若有兴趣，第 \ref{book:section:3:1} 节的公式 \eqref{book:equation:3:1:3:1} 本身也可以从这些条件推出。\BookMarginHint{24}
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:4:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}第二种公理化构造}{第二种公理化构造}}
+\OriginalParagraphAnchor{131}%
+\textbf{\thesubsection\quad 第二种公理化构造}\quad 将满足以下三个条件的函数 \(\mathcal{D}\colon M_{n}(\mathbb{R})\to\mathbb{R}\) 称为行列式。
+
+2.1) \(\mathcal{D}(\ldots,\lambda A_{(i)},\ldots)=\lambda\mathcal{D}(\ldots,A_{(i)},\ldots)\)，即把矩阵 \(A\) 的某一行 \(A_{(i)}\) 乘以 \(\lambda\)，\(\mathcal{D}(A)\) 也乘以 \(\lambda\)。
+
+2.2) \(\mathcal{D}(\dots, A_{(i)}, \dots, A_{(j)}, \dots) = \mathcal{D}(\dots, A_{(i)} + A_{(j)}, \dots, A_{(j)}, \dots)\)，其中 \(i\ne j;\)
+
+2.3) \(\mathcal{D}(E) = 1\)。
+
+依次验证以下结论。\BookMarginHint{25}
+
+\BookHangingLabel{0}{a)}对矩阵 \(A\) 的行施行第 (II) 类初等变换，\(\mathcal{D}(A)\) 的值保持不变。
+
+\BookHangingLabel{0}{b)}\(\mathcal{D}(A)\) 是矩阵 \(A\) 各行的多线性函数。
+
+\BookHangingLabel{0}{c)}若矩阵 \(A\) 有两行相同，则 \(\mathcal{D}(A)=0\)，因而 \(\mathcal{D}(A)\) 是各行的反对称函数。
+
+这样就回到了第一种公理化构造。归一化条件 \(\mathcal{D}(E)=1\) 对两种构造都是必要的。
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:4:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}用数学归纳法构造}{用数学归纳法构造}}
+\textbf{\thesubsection\quad 用数学归纳法构造}\quad 将一阶矩阵 \((a_{11})\) 的行列式定义为 \(a_{11}\)。二阶和三阶矩阵的行列式分别按第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节的公式 \eqref{book:equation:1:4:2:1} 与 \eqref{book:equation:1:4:8:1} 定义。设一阶到 \(n - 1\) 阶的行列式已经定义。用下式定义 \(n\) 阶矩阵 \(A = (a_{ij})\) 的行列式。
+\begin{equation*}
+\mathcal {D} (A) = a _ {1 1} M _ {1 1} - a _ {2 1} M _ {2 1} + \dots + (- 1) ^ {n - 1} a _ {n 1} M _ {n 1},
+\end{equation*}
+这里 \(M_{ij}\) 是矩阵 \(A\) 中元素 \(a_{ij}\) 对应的子式，即行列式 \(\mathcal{D}(\bar{A})\)，其中矩阵 \(\overline{A}\) 的阶数为 \(n-1\)，由 \(A\) 删去第 \(i\) 行和第 \(j\) 列而得。这样就以沿第一列展开的公式作为出发点，该公式是第 \ref{book:section:3:2} 节定理 \ref{book:statement:3:2:theorem:1} 的特例。
+
+对 \(n\) 作归纳。由低阶行列式 \(M_{ij}\) 满足性质 1.1)–1.3)，证明函数 \(D\) 对 \(n\) 阶矩阵也满足这些性质。这个论证并不复杂，可以借此练习正确使用归纳法。\BookMarginHint{26}详情可参阅 1977 年出版的教材《代数学引论》。
+
+\setcounter{subsection}{3}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:4:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}用乘法性质刻画行列式}{用乘法性质刻画行列式}}
+\textbf{\thesubsection\quad 用乘法性质刻画行列式}\quad 设函数 \(\mathcal{D}: M_{n}(\mathbb{R}) \to \mathbb{R}\) 满足以下条件。
+
+\BookHangingLabel{0}{i)}\(\mathcal{D}(AB) = \mathcal{D}(A)\mathcal{D}(B)\) 对任意矩阵 \(A, B \in M_n(\mathbb{R})\) 成立。
+
+\BookHangingLabel{0}{ii)}\(\mathcal{D}(F_{s,t}) = -1\) 对每个初等矩阵 \(F_{s,t}\) 成立，参见第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节第 \ref{book:subsection:2:3:6} 小节。
+
+\BookHangingLabel{0}{iii)}\OriginalAnchor{132}对如下形式的上三角矩阵，有 \(\mathcal{D}(A)=\lambda\)。
+\begin{equation*}
+A = \left(\begin{array}{c c c c} \lambda & & & * \\ & 1 & & \\ 0 & & \ddots & \\ & & & 1 \end{array}\right), \qquad \lambda \in \mathbb {R}.
+\end{equation*}
+特别地，\(\mathcal{D}(F_{1}(\lambda))=\lambda\)。
+
+我们断言 \(\mathcal{D} = \det\)。事实上，当 \(s\ne 1\) 时，将性质 i) 和 ii) 用于矩阵
+\begin{equation*}
+F _ {s} (\lambda) = F _ {1, s} \cdot F _ {1} (\lambda) \cdot F _ {1, s},
+\end{equation*}
+便有
+\begin{equation*}
+\mathcal {D} \left(F _ {s} (\lambda)\right) = (- 1) \cdot \lambda \cdot (- 1) = \lambda ,
+\end{equation*}
+当 \(s=1\) 时，这个结论直接由 iii) 得到。等式对任意 \(\lambda\in\mathbb{R}\) 都成立，而只有在 \(\lambda\neq0\) 时，矩阵 \(F_{s}(\lambda)\) 才是初等矩阵。由此，对于
+\begin{equation*}
+\left(\begin{array}{c c} E _ {r} & 0 \\ 0 & 0 \end{array}\right) = F _ {r + 1} (0) \dots F _ {n} (0)
+\end{equation*}
+有
+\begin{equation*}
+\mathcal {D} \left(\left(\begin{array}{c c} E _ {r} & 0 \\ 0 & 0 \end{array}\right)\right) = \left\{ \begin{array}{l l} 0, & \IfLabel\; \quad r <   n, \\ 1, & \IfLabel\; \quad r = n. \end{array} \right.
+\end{equation*}
+由 iii)，等式 \(\mathcal{D}(F_{s,t}(\lambda)) = 1\) 对 \(s < t\) 的初等矩阵 \(F_{s,t}(\lambda)\) 成立。又因为
+\begin{equation*}
+F _ {s, t} F _ {s, t} (\lambda) F _ {s, t} = F _ {t, s} (\lambda),
+\end{equation*}
+所以 \(\mathcal{D}(F_{t,s}(\lambda))=1\)，从而
+\begin{equation*}
+\mathcal {D} (F _ {s, t} (\lambda)) = 1
+\end{equation*}
+对任意 \(s \neq t\) 成立。
+
+综上，
+\begin{equation*}
+\begin{array}{c} \mathcal {D} (F _ {s, t}) = - 1 = \det F _ {s, t}, \qquad \mathcal {D} (F _ {s, t} (\lambda)) = 1 = \det F _ {s, t} (\lambda), \\ \mathcal {D} (F _ {s} (\lambda)) = \lambda = \det F _ {s} (\lambda). \end{array}
+\end{equation*}
+任意矩阵 \(A \in M_{n}(\mathbb{R})\) 都能写成
+\begin{equation*}
+A = P \left(\begin{array}{c c} E _ {r} & 0 \\ 0 & 0 \end{array}\right) Q, \qquad r \leqslant n,
+\end{equation*}
+其中 \(P\) 和 \(Q\) 均为初等矩阵的乘积，见第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节定理 \ref{book:statement:2:3:theorem:6} 之前的论证。中间的对角矩阵也符合此前讨论的形式。由性质 i) 可得 \(\mathcal{D}(A) = \det A\)。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\OriginalAnchor{133}
+\BookExerciseStart{1}{}{book:statement:3:4:exercise:1}（J. Browkin，波兰）\footnote{\label{trnote:browkin-determinant-source}译者注。 J. Browkin 是波兰数学家 Jerzy Browkin。柯斯特利金 1994 年版第 154 页已将本题署于他名下。本题把行列式在对角矩阵上的取值推广为任意函数。相关讨论见 J. Browkin，\textquotedblleft{}O wprowadzeniu pojęcia wyznacznika na wykładzie algebry liniowej\textquotedblright{}，\emph{Wiadomości Matematyczne} 22（1979），第 115–123 页。尚未核实本题是否曾以同样的形式单独发表。}设 \(f: \mathbb{R} \to \mathbb{R}\) 是满足 \(f(0) = 0\) 的任意函数。
+
+\BookExerciseContinue{}证明存在唯一的函数 \(\mathcal{D}: M_{n}(\mathbb{R}) \to \mathbb{R}\)，具有以下性质。
+
+\BookHangingLabel{3}{i)}若 \(A\) 有一列全为零，则 \(\mathcal{D}(A)=0;\)
+
+\BookHangingLabel{3}{ii)}若 \(A'\) 由 \(A\) 经一次第 (II) 类初等列变换得到，则 \(\mathcal{D}(A') = \mathcal{D}(A)\)。
+
+\BookHangingLabel{3}{iii)}若 \(A = \operatorname{diag}(\lambda, 1, 1, \dots, 1)\) 是对角矩阵，则 \(\mathcal{D}(A) = f(\lambda)\)。
+
+\BookExerciseContinue{}取 \(f(\lambda) = \lambda\) 就得到 \(\mathcal{D}=\det\)。允许自由选取 \(f\)，在其他应用中也很有用。
+
+\BookExerciseStart{2}{}{book:statement:3:4:exercise:2}请给出函数 \(\det\) 的其他公理化刻画，并证明这些刻画成立。

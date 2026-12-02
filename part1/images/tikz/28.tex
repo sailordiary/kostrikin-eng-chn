@@ -1,0 +1,48 @@
+% Figure 28, source p. 254. False position and Newton iteration.
+\begin{tikzpicture}[book diagram,x=0.91cm,y=0.91cm,>=stealth]
+  \def\curveLeft{2.10}
+  \def\curveRight{7.62}
+  \def\curveRoot{3.90}
+  % In the coordinate u, the polynomial has positive coefficients.
+  % As u decreases from 1 to 0, the graph decreases and remains convex.
+  \tikzset{declare function={
+    u(\x)=(\curveRight-\x)/(\curveRight-\curveLeft);
+    g(\t)=0.94*\t+2.96*\t^2+1.39*\t^25;
+    f(\x)=g(u(\x))-g(u(\curveRoot));
+    df(\x)=-(0.94+5.92*u(\x)+34.75*u(\x)^24)/(\curveRight-\curveLeft);
+  }}
+  \pgfmathsetmacro{\newtonOne}{\curveLeft-f(\curveLeft)/df(\curveLeft)}
+  \pgfmathsetmacro{\newtonTwo}{\newtonOne-f(\newtonOne)/df(\newtonOne)}
+  \pgfmathsetmacro{\secantOne}{\curveLeft+(\curveRight-\curveLeft)*f(\curveLeft)/(f(\curveLeft)-f(\curveRight))}
+  \coordinate (A) at (\curveLeft,{f(\curveLeft)});
+  \coordinate (B) at (\curveRight,{f(\curveRight)});
+  \coordinate (C0) at (\curveLeft,0);
+  \coordinate (C1) at (\newtonOne,0);
+  \coordinate (C2) at (\newtonTwo,0);
+  \coordinate (C) at (\curveRoot,0);
+  \coordinate (D1) at (\secantOne,0);
+  \coordinate (P) at (\secantOne,{f(\secantOne)});
+  \coordinate (D2) at (intersection of A--P and C0--D1);
+  \coordinate (K) at (\newtonOne,{f(\newtonOne)});
+  \draw[->] (-0.93,0)--(8.56,0) node[below] {$x$};
+  \draw[->] (0,-2.18)--(0,3.85) node[above right] {$y$};
+  \node[below left] at (0,0) {$0$};
+  \draw plot[domain=\curveLeft:\curveRight,samples=161,smooth] (\x,{f(\x)});
+  \draw (A)--(C0) (\curveRight,0)--(B);
+  \draw[dashed] (A)--(B) (A)--(P) (P)--(D1)
+    (A)--($(A)!1.39!(C1)$) (K)--($(K)!1.69!(C2)$) (C1)--(K);
+  \foreach \p in {C0,C1,C2,D2,D1} {\fill[white] (\p) circle (1.35pt); \draw (\p) circle (1.35pt);}
+  \fill[white] (\curveRight,0) circle (1.35pt);
+  \draw (\curveRight,0) circle (1.35pt);
+  \node[above left] at (A) {$A$};
+  \node[right] at (B) {$B$};
+  \node[left] at (\curveLeft,1.69) {$f(a)$};
+  \node[right] at (\curveRight,-1.07) {$f(b)$};
+  \node[above left] at (C0) {$c_0=a$};
+  \node[below right] at (C1) {$c_1$};
+  \node[below right] at (C2) {$c_2$};
+  \node[above right] at (C) {$c$};
+  \node[above right] at (D2) {$c_{(2)}$};
+  \node[above right] at (D1) {$c_{(1)}$};
+  \node[above left] at (\curveRight,0) {$b$};
+\end{tikzpicture}

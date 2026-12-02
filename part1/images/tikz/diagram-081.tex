@@ -1,0 +1,9 @@
+% Original page 81. Composition of the maps induced by matrices B and A.
+\begin{tikzpicture}[book diagram]
+  \node (domain) at (0,0) {$\mathbb R^n$};
+  \node (middle) at (2.13,-1.66) {$\mathbb R^s$};
+  \node (codomain) at (4.26,0) {$\mathbb R^m$};
+  \draw[book arrow] (domain)--(codomain) node[midway,above] {$\varphi_C$};
+  \draw[book arrow] (domain)--(middle) node[midway,below left] {$\varphi_B$};
+  \draw[book arrow] (middle)--(codomain) node[midway,below right] {$\varphi_A$};
+\end{tikzpicture}

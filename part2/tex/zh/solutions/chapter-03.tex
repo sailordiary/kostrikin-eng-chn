@@ -1,0 +1,324 @@
+\BookSolutionSection{3}{1}{欧几里得向量空间}
+
+\BookSolution{3.1.1}
+\textbf{a)} 写 \(f(t)=a+bt+ct^2\)。由奇函数在对称区间上的积分为零，
+\[
+(f\mid 1)=2a+\frac23c,\qquad (f\mid t)=\frac23b.
+\]
+令两式为零，得 \(b=0\)、\(a=-c/3\)，所以 \(\langle 1,t\rangle^\perp=\langle 3t^2-1\rangle\)。
+
+\textbf{b)} \(1,t,3t^2-1\) 两两正交，范数平方依次为 \(2,2/3,8/5\)。因此一组标准正交基为
+\[
+\frac{1}{\sqrt2},\qquad \sqrt{\frac32}\,t,\qquad \sqrt{\frac58}\,(3t^2-1).
+\]
+
+\BookSolution{3.1.2}
+把题给二次型配方为
+\[
+x_1^2+(x_2-x_1)^2+(x_3-x_1+x_2)^2.
+\]
+三个平方同时为零当且仅当 \(\mathbf x=0\)，所以该型正定。它在题给坐标下的内积矩阵为
+\[
+G=\begin{pmatrix}3&-2&-1\\-2&2&1\\-1&1&1\end{pmatrix}.
+\]
+
+\textbf{a)} 把向量写成列，有 \(G\mathbf x=(0,1,1)^t\) 及 \(G\mathbf y=(1,1,1)^t\)。因此 \((\mathbf x\mid\mathbf y)=3\)、\(\|\mathbf x\|^2=2\)、\(\|\mathbf y\|^2=5\)，所求角为 \(\arccos(3/\sqrt{10})\)。
+
+\textbf{b)} 对 \(\mathbf z=(z_1,z_2,z_3)^t\)，有 \((\mathbf z\mid\mathbf x)=z_2+z_3\)。所求向量为 \((s,t,-t)^t\)，其中 \(s,t\in\mathbb R\)。
+
+\BookSolution{3.1.3}
+记 \(A\) 的列向量为 \(\mathbf a_1,\ldots,\mathbf a_n\)。按此顺序作格拉姆–施密特正交化，得到标准正交基 \((\mathbf b_i)_{i=1}^n\)，其中对每个 \(j\)，前 \(j\) 个 \(\mathbf b_i\) 与前 \(j\) 个 \(\mathbf a_i\) 张成同一空间。因此
+\[
+\mathbf a_j=\sum_{i=1}^j c_{ij}\mathbf b_i,\qquad
+c_{ij}=(\mathbf a_j\mid\mathbf b_i)\quad(i\leqslant j).
+\]
+以 \(\mathbf b_i\) 为列组成 \(B\)，并令 \(c_{ij}=0\)（\(i>j\)），便得 \(A=BC\)。矩阵 \(B\) 正交，\(C\) 上三角，故 \(\det C=(\det B)^{-1}\det A=\pm\det A\)。
+
+\BookSolution{3.1.4}
+先证式 \eqref{book:equation:3:1:19:1}。设 \(A^t=A^{-1}\) 且 \(E+A\) 可逆。令 \(K=(E+A)^{-1}(E-A)\)。这里 \(E\pm A\) 与 \((E+A)^{-1}\) 两两可交换，所以
+\[
+K^t=(E-A^{-1})(E+A^{-1})^{-1}
+   =(A-E)(A+E)^{-1}=-K.
+\]
+反过来，设 \(K^t=-K\)。由 \(\mathbf z^tK\mathbf z=0\)，若 \((E\pm K)\mathbf z=0\)，则 \(\mathbf z^t\mathbf z=0\)，故 \(E\pm K\) 都可逆。记 \(P=E+K\)、\(Q=E-K\)，则 \(PQ=QP\)、\(P^t=Q\)、\(Q^t=P\)。于是 \(A=P^{-1}Q\) 满足
+\[
+A^t=PQ^{-1}=A^{-1},\qquad E+A=2P^{-1}.
+\]
+求解 \((E+A)K=E-A\) 得 \(A=(E+K)^{-1}(E-K)\)，故这两个公式互逆，且 \(A\) 没有特征值 \(-1\)。
+
+把上述对应中的 \(A\) 换成 \(-A\)，即得式 \eqref{book:equation:3:1:18:1}。其正向公式是 \(K=(E-A)^{-1}(E+A)\)，逆向公式是 \(A=-(E+K)^{-1}(E-K)\)。对应的 \(A\) 没有特征值 \(1\)，因为对逆向公式有 \(E-A=2(E+K)^{-1}\)。
+
+式 \eqref{book:equation:3:1:19:1} 给出单位矩阵附近的坐标：任意反对称矩阵由严格上三角的 \(n(n-1)/2\) 个元素唯一确定，且变换及其逆在所给开集上光滑。把这一邻域左乘任意 \(A_0\in O(n)\)，所得邻域含 \(A_0\)，故 \(O(n)\) 在每一点都具有题述维数。
+
+\BookSolution{3.1.5}
+实反对称矩阵 \(K\) 满足
+\(\det(E-K)=\det((E+K)^t)=\det(E+K)\)。第 3.1.4 题已经证明 \(E+K\) 可逆。因此第二个变换所得矩阵的行列式为
+\[
+\det\bigl((E+K)^{-1}(E-K)\bigr)
+=\frac{\det(E-K)}{\det(E+K)}=1.
+\]
+第一个变换的矩阵多了整体因子 \(-1\)，故其行列式为 \((-1)^n\)。第二个变换的像正是 \(SO(n)\) 中没有特征值 \(-1\) 的那些矩阵。
+
+\BookSolution{3.1.6}
+取 \(\chi_A(t)=\det(tE-A)\)。由 \(A^{-1}=A^t\) 得 \(\chi_{A^{-1}}=\chi_A\)。因此对 \(t\ne0\) 有
+\[
+t^n\chi_A(1/t)=\det(E-tA)
+ =(-1)^n\det A\,\chi_{A^{-1}}(t)
+ =(-1)^n\det A\,\chi_A(t).
+\]
+两端是多项式，故恒等式对所有 \(t\) 成立。由于 \(\det A=\pm1\)，这就给出了所求符号。
+
+\BookSolution{3.1.7}
+\(AA^t\) 的第 \(i,j\) 项是 \(A\) 的第 \(i,j\) 行的标准内积。各行两两正交，所以 \(AA^t\) 为对角矩阵，且第 \(i\) 个对角元为 \(\|A_{(i)}\|^2\)。于是
+\[
+(\det A)^2=\det(AA^t)=\prod_{i=1}^n\|A_{(i)}\|^2.
+\]
+两边取非负平方根即得结论。这个证明也包括有零行的情形。
+
+\BookSolution{3.1.8}
+若各行线性相关，则 \(\det X=0\)，不等式成立。若各行线性无关，按次序作格拉姆–施密特正交化，不作归一化，得到两两正交的行向量 \(\mathbf y_i\)。这相当于逐行减去此前各行的线性组合，因此以 \(\mathbf y_i\) 为行的矩阵 \(Y\) 满足 \(\det Y=\det X\)。又因为 \(\mathbf y_i\) 是 \(\mathbf x_i=X_{(i)}\) 在此前各行所张成空间的正交补上的投影，所以 \(\|\mathbf y_i\|\leqslant\|\mathbf x_i\|\)。第 3.1.7 题给出
+\[
+|\det X|=|\det Y|=\prod_{i=1}^n\|\mathbf y_i\|
+ \leqslant\prod_{i=1}^n\|X_{(i)}\|.
+\]
+
+\BookSolutionSection{3}{2}{厄米向量空间}
+
+\BookSolution{3.2.1}
+当 \(n\geqslant2\) 时，两种包含关系都不成立。取
+\[
+C=\begin{pmatrix}\sqrt2&i\\-i&\sqrt2\end{pmatrix}.
+\]
+直接相乘得 \(C^tC=E_2\)，且 \(\det C=2-1=1\)。但 \(C\) 第一列的厄米范数平方为 \(3\)，所以 \(C\notin U(2)\)。当 \(n>2\) 时使用 \(\operatorname{diag}(C,E_{n-2})\)，仍得到行列式为 \(1\) 的反例。当 \(n=1\) 时，复正交群只含 \(1,-1\)，两个包含关系都成立。
+
+\BookSolution{3.2.2}
+内积诱导的范数满足平行四边形恒等式
+\[
+\|x+y\|^2+\|x-y\|^2=2\|x\|^2+2\|y\|^2.
+\]
+若度量由内积诱导，其范数必须等于 \(x\mapsto d(x,0)\)。取 \(x=e_1,y=e_2\)。对 \(d_1\) 的最大值范数，恒等式左、右两边分别为 \(2,4\)。对 \(d_2\) 的分量绝对值之和范数，两边分别为 \(8,4\)。因此两者均不由内积诱导。同一组向量也适用于 \(\mathbb C^n\)，因为厄米内积的范数同样满足该恒等式。
+
+\BookSolution{3.2.3}
+有限向量情形可把求和看作对有限集的积分，连续函数情形用 \([0,1]\) 上的积分。两者的非负性和齐次性都直接来自绝对值。范数为零时，每个分量均为零，或连续函数在整个区间上恒为零。对 \(p=1\) 逐点应用绝对值的三角不等式即可。
+
+当 \(1<p<\infty\) 时，取 \(q=p/(p-1)\)。将
+\[
+|u+v|^p\leqslant (|u|+|v|)\,|u+v|^{p-1}
+\]
+积分并分别应用赫尔德不等式，得
+\[
+\|u+v\|_p^p\leqslant (\|u\|_p+\|v\|_p)\|u+v\|_p^{p-1}.
+\]
+若 \(\|u+v\|_p>0\)，约去公因子即得三角不等式。若它等于零，结论自动成立。对最大值范数，逐点应用绝对值的三角不等式，再取最大值。
+
+令 \(M=\max_i|x_i|\)，则 \(M\leqslant\|x\|_p\leqslant n^{1/p}M\)。因为 \(n^{1/p}\to1\)，夹逼给出所求极限。在 \([0,1]\) 上，类似地有 \(\|f\|_p\leqslant\|f\|_\infty\)。若 \(M=\|f\|_\infty>0\)，对 \(0<\varepsilon<M\)，连续性保证集合 \(\{|f|>M-\varepsilon\}\) 长度 \(a_\varepsilon>0\)，故 \(\|f\|_p\geqslant a_\varepsilon^{1/p}(M-\varepsilon)\)。依次令 \(p\to\infty\) 与 \(\varepsilon\to0\) 也得到 \(\|f\|_p\to M\)。
+
+\BookSolutionSection{3}{3}{内积空间上的线性算子}
+
+\BookSolution{3.3.1}
+任意乘法交换子的行列式为 \(1\)。反过来，由酉算子的谱定理，可先取 \(A=\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\)，其中 \(|\lambda_j|=1\) 且 \(\prod_j\lambda_j=1\)。令 \(Y e_j=e_{j+1}\)，下标按模 \(n\) 计算。取
+\[
+X=\operatorname{diag}(x_1,\ldots,x_n),\qquad
+x_j=\lambda_1\cdots\lambda_j,\quad x_0=x_n=1.
+\]
+这两个矩阵均为酉矩阵，且 \(XYX^{-1}Y^{-1}e_j=(x_j/x_{j-1})e_j=\lambda_j e_j\)。对一般 \(A\)，把这两个因子用同一个酉矩阵共轭回去即可。若要求两因子本身也在 \(SU(n)\) 中，可各乘一个模为 \(1\) 的标量，使行列式变为 \(1\)。这些标量在交换子中相消。
+
+\BookSolution{3.3.2}
+令 \(D=\operatorname{diag}(d_1,\ldots,d_n)\)，其中 \(d_1=1\)，且 \(d_{i+1}=d_i\sqrt{c_i/b_i}>0\)。因为 \(b_ic_i>0\)，根式有意义。矩阵 \(D^{-1}JD\) 的相邻两非对角元分别为 \(-b_id_{i+1}/d_i\)、\(-c_id_i/d_{i+1}\)，二者相等且非零。故 \(D^{-1}JD\) 是实对称矩阵，特征值均为实数。
+
+对其任一特征值 \(\lambda\)，特征向量方程的第一行由 \(x_1\) 决定 \(x_2\)，接着第 \(i\) 行由 \(x_{i-1},x_i\) 决定 \(x_{i+1}\)。每一步都能解出下一项，因为相邻的非对角元非零。若 \(x_1=0\)，所有分量都为零。因此每个特征空间只有一维。实对称矩阵可对角化，所以各特征值的代数重数也都是 \(1\)。当 \(n=1\) 时结论由唯一的对角元直接得到。
+
+\BookSolution{3.3.3}
+成立。若厄米算子 \(A\) 与酉算子 \(B\) 可交换，则 \(A\) 的各特征子空间 \(V_\lambda\) 在 \(B\) 下不变，因为 \(A(Bx)=B(Ax)=\lambda Bx\)。\(B\) 在每个 \(V_\lambda\) 上仍保持内积，且因有限维而满射，所以其限制为酉算子。按酉算子的谱定理，在各个 \(V_\lambda\) 内选择 \(B\) 的标准正交特征基。拼合这些基，得到所求的同时对角化。反向由对角矩阵两两可交换立即得到。
+
+\BookSolution{3.3.4}
+用 \(A\) 的特征子空间分解 \(V=\bigoplus_\lambda V_\lambda\)。由于 \(AB=BA\)，每个 \(V_\lambda\) 在 \(B\) 下不变。为证 \(B|_{V_\lambda}\) 可对角化，设 \(B\) 的不同特征值为 \(\mu_1,\ldots,\mu_s\)，考虑投影
+\[
+P_j=\prod_{k\ne j}\frac{B-\mu_k E}{\mu_j-\mu_k}.
+\]
+在 \(B\) 的特征基上，\(P_j\) 在 \(\mu_j\) 的特征子空间上为恒等映射，在其他特征子空间上为零。又因为 \(P_j\) 是 \(B\) 的多项式，它保持 \(V_\lambda\)。因此 \(V_\lambda\) 是各 \(V_\lambda\cap\ker(B-\mu_j E)\) 的直和。对每个交空间取基再拼合，即得到共同特征基。这一证明在题给标量域上成立。
+
+\BookSolution{3.3.5}
+由于 \(AB=BA\)，\(B\) 保持 \(A\) 的每个特征子空间。\(B\) 在各子空间上的限制仍然自伴，故可分别取它的标准正交特征基，并合成共同的标准正交特征基。设 \(A,B\) 对应的对角元分别为 \(\lambda_i>0\)、\(\mu_i>0\)。则 \(AB\) 在这组基下为实对角矩阵，其对角元是 \(\lambda_i\mu_i>0\)，故 \(AB\) 为正定算子。
+
+\BookSolution{3.3.6}
+由 \(A^t=-A\) 得 \((A^2)^t=(A^t)^2=A^2\)。对任意实列向量 \(x\)，
+\[
+x^tA^2x=-(Ax)^t(Ax)\leqslant0,
+\]
+所以 \(A^2\) 半负定。考虑 \(A\) 的复化。由于 \(A\) 的元素为实数，\(A^*=-A\)，从而 \((iA)^*=iA\)。若 \(\lambda\) 是 \(A\) 的特征值，\(i\lambda\) 就是厄米矩阵 \(iA\) 的实特征值。这说明 \(A\) 的非零特征值均为纯虚数。
+
+\BookSolution{3.3.7}
+令 \(R=A^{1/2}\) 为 \(A\) 的正定平方根，由谱定理可取 \(R=R^*\) 且 \(R\) 可逆。有
+\[
+R^{-1}(AB)R=RBR,\qquad (RBR)^*=RBR.
+\]
+因此 \(AB\) 与厄米算子 \(RBR\) 相似，二者的特征值相同，均为实数。实内积空间中的证明相同，用转置代替共轭转置。
+
+\BookSolution{3.3.8}
+在单位向量 \(x\) 处，单位球面的切空间为 \(x^\perp\)。对任意 \(u\in x^\perp\)，曲线 \(\gamma(s)=(x+su)/\|x+su\|\) 在 \(s=0\) 的切向量为 \(u\)。利用 \(F\) 的对称性，算得
+\[
+\left.\frac{d}{ds}q(\gamma(s))\right|_{s=0}=2(Fx\mid u).
+\]
+所有切向导数为零等价于 \(Fx\perp x^\perp\)，也就是 \(Fx=\lambda x\)。因此驻点恰为单位特征向量。
+
+取 \(F\) 的一组标准正交特征基，令 \(x=\sum_i c_i e_i\) 且 \(\sum_i c_i^2=1\)。此时 \(q(x)=\sum_i\lambda_i c_i^2\)，是特征值的凸组合。最大值为 \(\max_i\lambda_i\)，恰在对应特征子空间的单位向量上取得。最小值为 \(\min_i\lambda_i\)，恰在对应特征子空间的单位向量上取得。
+
+\BookSolution{3.3.9}
+设 \(V\ne0\)。在所有对算子族同时不变的非零子空间中，取维数最小的 \(W\)。任取族中的算子 \(A\)，由于标量域为 \(\mathbb C\)，限制 \(A|_W\) 有一个非零特征子空间 \(W_\lambda\)。对族中的任意 \(B\)，由交换关系得到 \(A(Bw)=\lambda Bw\) 且 \(Bw\in W\)，故 \(W_\lambda\) 也对全族不变。由 \(W\) 的最小性，\(W_\lambda=W\)。这说明每个算子在 \(W\) 上都为标量，任一 \(0\ne w\in W\) 都是共同特征向量。这一论证允许算子族无限。
+
+\BookSolution{3.3.10}
+对 \(n\) 归纳，\(n=1\) 时显然。由第 3.3.9 题，给定矩阵族有共同特征向量 \(v\ne0\)，故直线 \(L=\mathbb C v\) 对全族不变。各算子在商空间 \(\mathbb C^n/L\) 上诱导的算子也两两可交换。依归纳假设，可在商空间选取一组基，使所有诱导算子呈上三角形。逐一选取这些基向量的代表 \(v_2,\ldots,v_n\)。
+
+于是 \((v,v_2,\ldots,v_n)\) 是原空间的一组基。对每个给定算子，前 \(k\) 个基向量的线性生成空间都不变，因为它在商空间中的像不变，且它包含 \(L\)。故该算子在新基下为上三角矩阵。以新基向量为列所得 \(C\) 可逆，且同时给出所求的共轭。
+
+\BookSolution{3.3.11}
+令 \(k=\lfloor n/2\rfloor\)。题设中的矩阵单位位于右上 \(k\times(n-k)\) 矩形块中，故有 \(k(n-k)=\lfloor n^2/4\rfloor\) 个。它们占据各不相同的非对角位置，因而与单位矩阵 \(E\) 一起线性无关。又有 \(E_{ij}E_{rs}=\delta_{jr}E_{is}\)，而 \(j>k\)、\(r\leqslant k\)，故任意两个这样的矩阵单位的乘积为零，交换次序后也为零。它们均为上三角矩阵且都与 \(E\) 可交换，所以所求基数为 \(\lfloor n^2/4\rfloor+1\)。
+
+\BookSolution{3.3.12}
+下界由第 3.3.11 题给出：\(E\) 与该矩阵单位族的线性生成空间对乘法封闭。证明上界时，可给交换子代数加入单位矩阵。也可把标量域扩张到其代数闭包 \(\mathbb K\)：把一组基矩阵展成列向量后，其线性无关性由一个非零子式保证，在扩域后仍成立。故以下设 \(\mathbb K\) 代数闭，且交换子代数 \(\mathfrak A\) 含 \(E\)。
+
+对 \(n\) 归纳，\(n=1\) 时上界确为 \(1\)。若 \(\mathfrak A\) 中某个算子有至少两个特征值，则它的广义特征空间给出直和分解。因为 \(\mathfrak A\) 中的算子均与它可交换，所有这些空间都对 \(\mathfrak A\) 不变。把其中一个空间记为 \(V_1\)，其余空间的直和记为 \(V_2\)。令 \(a=\dim V_1,b=\dim V_2\)，则 \(a,b\geqslant1\) 且 \(a+b=n\)。将算子限制到两直和项，得到 \(\mathfrak A\) 到两个较低维交换子代数的直和中的单射。归纳假设给出
+\[
+\dim\mathfrak A\leqslant 2+\lfloor a^2/4\rfloor+\lfloor b^2/4\rfloor
+   \leqslant 1+\lfloor n^2/4\rfloor.
+\]
+最后一步在 \(a=b=1\) 时直接成立，其余情形由 \(ab/2\geqslant1\) 及 \((a+b)^2/4=a^2/4+b^2/4+ab/2\) 得出。
+
+现在设 \(\mathfrak A\) 的每个算子都只有一个特征值。第 3.3.9 题及第 3.3.10 题的论证在代数闭域上同样有效，故可将全体算子同时上三角化。在这组基下，每个算子的对角元都等于它的唯一特征值。于是
+\(\mathfrak A=\mathbb K E\oplus\mathfrak N\)，其中 \(\mathfrak N\) 由严格上三角的算子构成。取 \(v\ne0\)，使 \(r=\dim(\mathfrak N v)\) 尽可能大，并令 \(U=\mathfrak N v\)。由于任意 \(N\in\mathfrak N\) 都幂零，\(v=Nv\) 将推出 \(v=0\)。因此 \(W=\mathbb K v\oplus U\) 的维数为 \(r+1\)。
+
+记 \(\mathfrak I=\{N\in\mathfrak N:Nv=0\}\)。由交换性，若 \(N\in\mathfrak I\)，则 \(N(Mv)=M(Nv)=0\) 对一切 \(M\in\mathfrak N\) 成立，所以 \(N\) 消去 \(W\)。再证明 \(NV\subset U\)。取 \(N_1,\ldots,N_r\in\mathfrak N\)，使 \(N_1v,\ldots,N_rv\) 成为 \(U\) 的一组基。如果存在 \(w\) 使 \(Nw\notin U\)，则关于 \(t\) 的多项式
+\[
+N_1(v+tw)\wedge\cdots\wedge N_r(v+tw)\wedge N(v+tw)
+\]
+的一次项系数为 \(N_1v\wedge\cdots\wedge N_rv\wedge Nw\ne0\)。取一个相应坐标，得到不恒为零的标量多项式。由于 \(\mathbb K\) 无限，某个 \(t\) 使上式非零。这意味着 \(\dim(\mathfrak N(v+tw))\geqslant r+1\)，与 \(r\) 的选取矛盾。故 \(NV\subset U\)。
+
+于是 \(\mathfrak I\) 可嵌入 \(\operatorname{Hom}(V/W,U)\)，从而 \(\dim\mathfrak I\leqslant r(n-r-1)\)。映射 \(\mathfrak N\to U,\ N\mapsto Nv\) 满射，核为 \(\mathfrak I\)，最后得到
+\[
+\dim\mathfrak A=1+r+\dim\mathfrak I
+\leqslant 1+r(n-r)\leqslant 1+\lfloor n^2/4\rfloor.
+\]
+任意两两可交换的矩阵所生成的代数也是交换的，因此同一上界也限制这类矩阵中线性无关者的个数。
+
+\BookSolution{3.3.13}
+当 \(m=0\) 时，取两个零子空间及恒等算子即可。设 \(m>0\)。先构造一组基 \(e_1,\ldots,e_m,g_1,\ldots,g_m\)，使 \(f(e_i,e_j)=f(g_i,g_j)=0\) 且 \(f(e_i,g_j)=\delta_{ij}\)。取 \(e_1\ne0\)，由非退化性选取 \(g_1\) 使 \(f(e_1,g_1)=1\)。在 \(L=\langle e_1,g_1\rangle\) 上，\(f\) 的矩阵可逆。对任意 \(x\in V\)，存在唯一 \(x_L\in L\) 使 \(f(x-x_L,L)=0\)。因此 \(V\) 是 \(L\) 与其关于 \(f\) 的正交补 \(L^{\perp_f}\) 的直和。由于 \(f\) 在 \(V\) 上非退化，在 \(L^{\perp_f}\) 上也非退化。迭代即得所需基。
+
+取 \(V_1=\langle e_1,\ldots,e_m\rangle\)、\(V_2=\langle g_1,\ldots,g_m\rangle\)。在上述基下定义对称双线性型
+\[
+\varphi(x,y)=\sum_{j=1}^{m}(x_{1j}y_{2j}+x_{2j}y_{1j}),
+\]
+其中 \(x_i,y_i\) 的坐标分别记为 \(x_{ij},y_{ij}\)。该型非退化，因为分别让 \(y\) 取遍两组基向量就能检测 \(x\) 的所有坐标。由内积的非退化性，存在唯一算子 \(A\) 满足 \((x\mid Ay)=\varphi(x,y)\) 对所有 \(x,y\) 成立。对称性使 \(A\) 对称，非退化性使 \(A\) 可逆。再用 \(f(e_i,g_j)=\delta_{ij}\) 及反对称性，即得
+\[
+f(x,y)=\varphi(x_1,y_2)-\varphi(x_2,y_1)
+  =(x_1\mid Ay_2)-(x_2\mid Ay_1).
+\]
+
+\BookSolutionSection{3}{4}{复化与实化}
+
+\BookSolution{3.4.1}
+由实正交算子的典范形，\(V\) 是若干两两正交的不变平面 \(V_j\) 的直和。由于没有实特征向量，典范形中没有一维分块。在每个 \(V_j\) 内选标准正交基 \(e_j,f_j\)，使 \(A|_{V_j}\) 是角度为 \(\theta_j\) 的旋转。定义实线性同构
+\[
+\sum_j(x_j e_j+y_j f_j)\longmapsto (x_j+iy_j)_{j=1}^m\in\mathbb C^m.
+\]
+实内积在这个对应下成为标准厄米内积的实部，而 \(A|_{V_j}\) 成为乘以 \(e^{i\theta_j}\)。因此取 \(U=\mathbb C^m\)，\(B=\operatorname{diag}(e^{i\theta_1},\ldots,e^{i\theta_m})\)，便有 \(B\) 酉，且 \(A\) 与 \(B\) 的实化在上述等距同构下对应。
+
+\BookSolution{3.4.2}
+在题给的复基下，写 \(\lambda_j=\alpha_j+i\beta_j\)。对实化空间取实基
+\((e_1,ie_1,\ldots,e_n,ie_n)\)。因为
+\(A e_j=\lambda_j e_j+\sum_{i<j}a_{ij}e_i\) 且 \(A(ie_j)=iA e_j\)，实化的矩阵为分块上三角矩阵，第 \(j\) 个对角块为
+\[
+\begin{pmatrix}\alpha_j&-\beta_j\\ \beta_j&\alpha_j\end{pmatrix}.
+\]
+取行列式得
+\(\det A_{\mathbb R}=\prod_j(\alpha_j^2+\beta_j^2)=\left|\prod_j\lambda_j\right|^2=|\det A|^2\)。
+
+\BookSolution{3.4.3}
+先把 \(U\) 视为实向量空间 \(U_{\mathbb R}\)，再按本节定义复化。所得空间典范地同构于 \(U\oplus\overline U\)，其中 \(\overline U\) 的复数数乘为 \(\lambda\cdot_{\overline U} y=\overline\lambda y\)。在复化中以二元组 \((x,y)\) 表示向量，复结构为 \(i_{\mathrm{new}}(x,y)=(-y,x)\)。定义
+\[
+F(x,y)=\bigl(x+iy,\ x-iy\bigr)\in U\oplus\overline U,
+\]
+右边的 \(i\) 表示 \(U\) 中原有的数乘。直接计算
+\(F(-y,x)=(i(x+iy),-i(x-iy))\)，这正是 \(i\) 在两个目标直和项上的作用，所以 \(F\) 复线性。由 \(F(x,y)=(u,v)\) 可唯一解得 \(x=(u+v)/2,\ y=(u-v)/(2i)\)，故 \(F\) 是同构。
+
+\BookSolution{3.4.4}
+在实化空间 \(V\oplus iV\) 上，\(\mathcal A\) 是实线性算子，分别在 \(V\) 和 \(iV\) 上作用为 \(E\) 和 \(-E\)。两项关于实内积正交，因为复化内积在一个实向量和一个纯虚向量上取纯虚值。因此 \(\mathcal A\) 是对称的，也是正交的。它满足 \(\mathcal A^2=E\)，所以 \(\mathcal A\) 幂等当且仅当 \(\mathcal A=E\)，也就是 \(V=0\)。
+
+\BookSolutionSection{3}{5}{正交多项式}
+
+\BookSolution{3.5.1}
+当 \(t\in2\pi\mathbb Z\) 时，每项为零。其他情形可用等比数列公式
+\[
+\left|\sum_{k=1}^{N}e^{ikt}\right|\leqslant \frac{2}{|1-e^{it}|}
+\]
+给 \(\sin kt\) 的部分和一致有界的估计。又因 \(1/\sqrt k\) 单调趋于零，狄利克雷判别法给出逐点收敛。
+
+在 \([-\pi,\pi]\) 上，\(\varphi_k(t)=\sin(kt)/\sqrt\pi\) 组成标准正交组。若所给级数是某个 \(f\in C_2(-\pi,\pi)\) 的傅里叶级数，则 \((f\mid\varphi_k)=\sqrt{\pi/k}\)。贝塞尔不等式要求
+\(\sum_{k\geqslant1}|(f\mid\varphi_k)|^2\leqslant\|f\|^2<\infty\)，而左边等于发散的 \(\pi\sum_{k\geqslant1}1/k\)。因此不存在这样的 \(f\)。
+
+\BookSolution{3.5.2}
+\textbf{a)} 从罗德里格斯公式可见，\(P_n\) 与 \(n\) 有相同奇偶性，其首项系数为 \(L_n=2^{-n}\binom{2n}{n}\)，且 \(P_n(1)=1\)。后一等式可把 \((t^2-1)^n\) 写成 \((t-1)^n(t+1)^n\)，在 \(t=1\) 处求 \(n\) 阶导数得到。对 \(j\leqslant n-2\)，由 \((tP_n\mid P_j)=(P_n\mid tP_j)=0\)，以及 \(tP_n\) 与 \(P_n\) 奇偶相反，得 \(tP_n=aP_{n+1}+bP_{n-1}\)。比较首项得 \(a=L_n/L_{n+1}=(n+1)/(2n+1)\)，取 \(t=1\) 得 \(b=1-a=n/(2n+1)\)。解出 \(P_{n+1}\) 即得所求。初始项为 \(P_0=1,P_1=t\)。
+
+\textbf{b)} 令 \(t=\cos\theta\)。由
+\[
+\cos((n+1)\theta)+\cos((n-1)\theta)
+=2\cos\theta\,\cos(n\theta)
+\]
+可得 \(T_{n+1}(t)=2tT_n(t)-T_{n-1}(t)\)。两端均为多项式，所以从 \([-1,1]\) 上成立可知恒等成立。
+
+\textbf{c)} 令 \(g(t)=e^{-t^2}\)，有 \(g'=-2tg\)。对该等式求 \(n\) 阶导数，得到
+\(g^{(n+1)}=-2t g^{(n)}-2n g^{(n-1)}\)（\(n\geqslant1\)）。两端乘以 \((-1)^{n+1}e^{t^2}\)，便得 \(H_{n+1}=2tH_n-2nH_{n-1}\)。初始项由定义给出 \(H_0=1,H_1=2t\)。
+
+\BookSolution{3.5.3}
+算子为 \(\mathcal S f=((t^2-1)f')'\)。对 \(f,g\in C^2([-1,1])\)，分部积分得
+\[
+\begin{aligned}
+(\mathcal S f\mid g)
+&=\bigl[(t^2-1)f'\overline g\bigr]_{-1}^{1}
+  -\int_{-1}^{1}(t^2-1)f'\overline{g'}\,dt\\
+&=-\int_{-1}^{1}(t^2-1)f'\overline{g'}\,dt
+  =(f\mid\mathcal S g).
+\end{aligned}
+\]
+最后一步把导数从 \(f\) 移到 \((t^2-1)\overline{g'}\)。两次分部积分的边界项都因 \(t=\pm1\) 时 \(t^2-1=0\) 而消失。因此 \(\mathcal S\) 在所给定义域上是对称的。
+
+\BookSolution{3.5.4}
+把 \(F(x,t)=(1-2tx+x^2)^{-1/2}\) 在 \(x=0\) 处展开为 \(\sum_{n=0}^{\infty}a_n(t)x^n\)。直接求导得到
+\[
+(1-2tx+x^2)\partial_x F=(t-x)F.
+\]
+由 \(F(0,t)=1\) 得 \(a_0=1\)，比较常数项得 \(a_1=t\)。对 \(n\geqslant1\)，比较 \(x^n\) 的系数，有
+\[
+(n+1)a_{n+1}=(2n+1)t a_n-n a_{n-1}.
+\]
+这与第 3.5.2 题的勒让德多项式递推式及初值相同，归纳即得 \(a_n(t)=P_n(t)\)。
+
+\BookSolution{3.5.5}
+任取 \(t\in[-1,1]\)，写 \(t=\cos\theta\)，则 \(|T_n(t)|=|\cos(n\theta)|\leqslant1\)。在 \(t=1\) 时取等号，因此乘上 \(2^{1-n}\) 就得到所求的最大值。
+
+\BookSolution{3.5.6}
+令 \(t=\cos\theta\) 且 \(0<\theta<\pi\)。对 \(T_{n+1}(\cos\theta)=\cos((n+1)\theta)\) 求导，得到
+\[
+U_n(\cos\theta)=\frac{\sin((n+1)\theta)}{\sin\theta}.
+\]
+另一方面，取 \((t+i\sqrt{1-t^2})^{n+1}\) 的虚部，再除以 \(\sqrt{1-t^2}\)。二项式展开中只有奇次幂 \(2j+1\) 有贡献，因此
+\[
+U_n(t)=\sum_{j=0}^{\lfloor n/2\rfloor}
+ \binom{n+1}{2j+1}t^{n-2j}(t^2-1)^j.
+\]
+这在 \(-1<t<1\) 上推出，故也是多项式恒等式。
+
+在所求积分中代入 \(t=\cos\theta\)，有 \(\sqrt{1-t^2}\,|dt|=\sin^2\theta\,d\theta\)，分母恰好消掉。于是
+\[
+\int_{-1}^{1}\sqrt{1-t^2}\,U_m(t)U_n(t)\,dt
+=\int_0^\pi\sin((m+1)\theta)\sin((n+1)\theta)\,d\theta.
+\]
+用积化和差公式可得，\(m\ne n\) 时两项非零整数频率的余弦积分均为零，\(m=n\) 时积分为 \(\pi/2\)。
+
+\BookSolution{3.5.7}
+当 \(n\geqslant1\)，\(T_n(\cos\theta)=0\) 在 \(0<\theta<\pi\) 上恰有 \(n\) 个解 \(\theta=(2j-1)\pi/(2n)\)，其中 \(j=1,\ldots,n\)。因 \(\sin\theta>0\)，由第 3.5.6 题得 \(U_n(\cos\theta)=0\) 在同一区间上恰有 \(n\) 个解 \(\theta=j\pi/(n+1)\)。因此两组零点分别为
+\[
+\cos\frac{(2j-1)\pi}{2n},\qquad
+\cos\frac{j\pi}{n+1}\qquad(1\leqslant j\leqslant n).
+\]
+余弦在 \((0,\pi)\) 上严格递减，所以每组给出 \(n\) 个互异且位于 \((-1,1)\) 的根。两个多项式分别为 \(n\) 次，这就穷尽了各自所有零点。当 \(n=0\) 时二者均为常数 \(1\)，没有零点。

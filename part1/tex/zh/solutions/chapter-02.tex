@@ -1,0 +1,261 @@
+\BookSolutionSection{2}{1}{行向量空间与列向量空间}
+
+\BookSolution{2.1.1}
+若 \(Y\in V_1\cap V_2\)，则零向量有两种分解 \(0=0+0=Y+(-Y)\)，其中 \(Y\in V_1\)，\(-Y\in V_2\)。由分解的唯一性，\(Y=0\)，故 \(V_1\cap V_2=\{0\}\)，和为直和。
+
+对 \(V=V_1+\cdots+V_k\)，每个向量都有分解，所以只需检验零向量只有全零分解。若同一个向量有两种分解，逐项相减便得到零向量的分解。也可依次检查
+\[
+V_i\cap(V_1+\cdots+V_{i-1})=\{0\},\qquad 2\leqslant i\leqslant k.
+\]
+这些条件成立时，若 \(X_1+\cdots+X_k=0\)，则 \(X_k=-\sum_{i<k}X_i\) 属于最后一个交，故 \(X_k=0\)。依次倒推可知各项全为零。反过来，若某个交含非零向量，把它写成前面各子空间中向量之和，就得到一个非平凡的零向量分解。
+
+\BookSolution{2.1.2}
+一般情形下，取 \(V_1=\mathbb R(1,0)\)、\(V_2=\mathbb R(0,1)\)、\(V=\mathbb R(1,1)\)。此时 \(V\subset V_1+V_2=\mathbb R^2\)，但 \(V\) 与两条坐标轴的交都是零空间，等式右端为 \(\{0\}\)。
+
+当 \(V_1\subset V\) 时等式成立。任取 \(X\in V\)，由 \(V\subset V_1+V_2\) 可写 \(X=X_1+X_2\)，其中 \(X_i\in V_i\)。此时 \(X_1\in V\)，故 \(X_2=X-X_1\in V\)，从而 \(X_i\in V\cap V_i\)。等式右端包含于 \(V\)，因为 \(V\) 对加法封闭。
+
+\BookSolution{2.1.3}
+补空间可以有多个。例如在 \(\mathbb R^2\) 中，\(U=\mathbb R(1,0)\) 的补空间既可以取 \(\mathbb R(0,1)\)，也可以取 \(\mathbb R(1,1)\)。两条直线分别与 \(U\) 相交于零，且各自与 \(U\) 张成 \(\mathbb R^2\)。
+
+给定 \(V=U\oplus W\)，每个 \(X\in V\) 有唯一分解 \(X=u+w\)。点 \(X\) 在集合论补集 \(V\setminus U\) 中，当且仅当 \(w\ne0\)。因此 \(W\setminus\{0\}\subset V\setminus U\)，而 \(V\setminus U\) 是各平移 \(U+w\)（\(w\in W\setminus\{0\}\)）的不交并。补空间 \(W\) 含零向量，集合论补集不含零向量。
+
+\BookSolution{2.1.4}
+若 \(sX_1+tX_2=0\)，比较第二坐标得 \(s+t=0\)，再比较第一坐标得 \(s+3t=0\)，所以 \(s=t=0\)。因此 \(X_1,X_2\) 线性无关。对 \(sX_1+tX_2=X\)，同样比较第二、第一坐标，得到 \(s+t=1\)、\(s+3t=-5\)，解得 \(s=4,t=-3\)。第三坐标也满足 \(3s+t=9\)。所以 \(X\in V\)，在指定基下的坐标为 \((4,-3)\)。
+
+两个基向量都满足 \(x-2y+z=0\)，而 \((1,0,0)\) 不满足。加入 \((1,0,0)\) 得到三个线性无关向量，构成 \(\mathbb R^3\) 的一组基。故 \(\mathbb R(1,0,0)\) 是 \(V\) 的一个补空间。
+
+\BookSolution{2.1.5}
+若这 \(n\) 个向量线性无关，其线性生成空间的维数为 \(n\)，因此等于 \(\mathbb R^n\)。反之，若这组向量线性相关，则可删去其中一个向量而保持线性生成空间不变，剩下至多 \(n-1\) 个向量，不能生成 \(n\) 维空间。
+
+\BookSolution{2.1.6}
+若已选向量尚未生成 \(V\)，就在 \(V\) 内选一个不属于它们的线性生成空间的向量。加入它所得向量组仍线性无关。每做一步便增加一个向量，而 \(\mathbb R^n\) 中线性无关向量的个数至多为 \(n\)。因此过程终止时，所得向量组既线性无关又生成 \(V\)，就是所求的基。
+
+\BookSolution{2.1.7}
+分别取 \(U\) 与 \(V\) 的一组基。合并两组基所得的向量组生成 \(U+V\)。任一线性关系可写成 \(u+v=0\)，其中 \(u\) 与 \(v\) 分别是两组基向量的线性组合。由 \(u=-v\in U\cap V=\{0\}\)，可知 \(u=v=0\)，故两个线性组合的系数都为零。合并所得向量组是 \(U+V\) 的一组基，其长度为 \(\dim U+\dim V\)。
+
+\BookSolution{2.1.8}
+设三个向量以 \(\alpha,\beta,\gamma\) 为系数的线性组合为零。三个坐标给出
+\[
+\beta+\gamma=0,\qquad \alpha+\gamma=0,\qquad \alpha+\beta=0.
+\]
+前两式得 \(\alpha=\beta=-\gamma\)，代入第三式得 \(2\gamma=0\)。在实数域上只能有 \(\alpha=\beta=\gamma=0\)，所以三个向量线性无关，秩为 \(3\)。
+
+\BookSolutionSection{2}{2}{矩阵的秩}
+
+\BookSolution{2.2.1}
+设 \(A\) 的行秩为 \(r\)，取 \(r\) 个基行组成 \(\widetilde A\)。把列向量限制到这 \(r\) 个行指标，得到从 \(A\) 的列空间到 \(\widetilde A\) 的列空间的线性映射。由于它把 \(A\) 的各列送到 \(\widetilde A\) 的各列，所以满射。
+
+它也是单射。若 \(AX\) 在这 \(r\) 个坐标都为零，那么每个基行与列向量 \(X\) 的乘积为零。原矩阵的每一行都是这些基行的线性组合，故 \(AX\) 的所有坐标为零。因此 \(A\) 的列秩等于 \(\widetilde A\) 的列秩，至多为 \(r\)。对 \({}^t\!A\) 应用同一个论证，得到 \(A\) 的行秩至多为其列秩，所以两者相等。
+
+\BookSolution{2.2.2}
+对 \({}^t\!A\) 作初等行变换化为行阶梯形，再转置，便得到 \(A\) 的一个列阶梯形。它的零列都在右侧，每个非零列的首个非零元所在的行号，从左到右严格递增。
+
+要把式 \eqref{book:equation:2:2:5:1} 的行阶梯矩阵 \(\bar A\) 化为题设的对角形，记其实际主元列为 \(j_1<\cdots<j_r\)。只交换列，依次把第 \(j_1,\ldots,j_r\) 列移到最前面。前 \(r\) 行与前 \(r\) 列构成上三角矩阵，第 \(i\) 个对角元为 \(d_i=\bar a_{i,j_i}\ne0\)，而末 \(m-r\) 行已经全零。
+
+按 \(i=r,r-1,\ldots,1\) 的次序处理各行。设当前第 \(i\) 行第 \(j\) 列的元素为 \(b_{ij}\)。对每个 \(j\ne i\)，从第 \(j\) 列减去第 \(i\) 列的 \(b_{ij}/d_i\) 倍，便把第 \(i\) 行的非对角元清零。主元列在第 \(i\) 行之下全为零，所以已处理的各行不受影响。处理第 \(i\) 行以前，前 \(i\) 列也未改变，因为它们在那些已经处理的行上原本就是零。最后得到仅在前 \(r\) 个对角位置有非零元 \(d_1,\ldots,d_r\) 的矩形对角矩阵。若 \(r=0\)，原矩阵已经全零。
+
+\BookSolution{2.2.3}
+前 \(n-1\) 列依次为标准基列向量 \(e_2,\ldots,e_n\)，它们线性无关，且张成第一坐标为零的子空间。最后一列的第一坐标是 \(a_0\ne0\)，所以它不在该子空间中。全部 \(n\) 列线性无关，矩阵的秩为 \(n\)。同一论证也包括 \(n=1\)。
+
+\BookSolution{2.2.4}
+把第 \(i\) 条直线写成 \(\alpha_i x+\beta_i y=\gamma_i\)，其中 \((\alpha_i,\beta_i)\ne(0,0)\)。矩阵 \({}^t\!A\) 是这些方程的系数矩阵，\({}^t\!B\) 是其增广矩阵。由转置不改变秩和克罗内克–卡佩利判据，\(\operatorname{rank}A=\operatorname{rank}B\) 当且仅当这个方程组相容。因此几何条件是这 \(n\) 条直线有公共点，允许直线重合。若系数矩阵的秩为 \(2\)，公共点唯一。若秩为 \(1\)，相容时所有直线重合。
+
+\BookSolutionSection{2}{3}{线性映射与矩阵运算}
+
+\BookSolution{2.3.1}
+\BookHangingLabel{1}{a)}
+线性。重排坐标与向量相加、数乘相容，其矩阵在反对角线上为 \(1\)，其余元素为 \(0\)。
+
+\BookHangingLabel{1}{b)}
+若 \(n\geqslant2\)，取第二个标准基列向量 \(e_2\)，此映射 \(\varphi\) 满足 \(\varphi(2e_2)=4e_2\ne2\varphi(e_2)\)，所以不线性。若 \(n=1\)，它就是恒等映射，因而线性。
+
+\BookHangingLabel{1}{c)}
+线性。第 \(i\) 个输出坐标 \(x_1+\cdots+x_i\) 是输入坐标的线性组合。矩阵的 \((i,j)\) 元在 \(j\leqslant i\) 时为 \(1\)，其余为 \(0\)。
+
+\BookSolution{2.3.2}
+设底数矩阵为 \(T=E+N\)，其中
+\[
+N=\begin{pmatrix}0&a&c\\0&0&b\\0&0&0\end{pmatrix},
+\qquad
+N^2=\begin{pmatrix}0&0&ab\\0&0&0\\0&0&0\end{pmatrix},
+\qquad N^3=0.
+\]
+因为 \(E\) 与 \(N\) 交换，二项式公式给出
+\[
+T^m=E+mN+\binom m2 N^2
+\qquad (m\geqslant 0).
+\]
+代入 \(N,N^2\) 即得所需的矩阵。又有 \((E+N)(E-N+N^2)=E+N^3=E\)，两因子交换，因此
+\[
+T^{-1}=E-N+N^2
+=\begin{pmatrix}1&-a&ab-c\\0&1&-b\\0&0&1\end{pmatrix}.
+\]
+若 \(m=-k<0\)，对 \(T^{-1}=E+(-N+N^2)\) 使用二项式公式，得到
+\[
+T^{-k}=E-kN+\frac{k(k+1)}{2}N^2.
+\]
+所以同一公式也适用于负整数 \(m\)，其中 \(\binom m2=m(m-1)/2\)。
+
+\BookSolution{2.3.3}
+记题给矩阵为 \(M\)。直接相乘得
+\[
+M^2=\begin{pmatrix}-1&1\\-1&0\end{pmatrix},
+\qquad
+M^3=M^2M=\begin{pmatrix}1&0\\0&1\end{pmatrix}=E.
+\]
+
+\BookSolution{2.3.4}
+\BookHangingLabel{1}{a)}
+若 \(P\) 的各元素非负且各列之和为 \(1\)，对任一概率列向量 \(X\)，每个 \((PX)_i=\sum_j p_{ij}x_j\) 都非负，并且
+\[
+\sum_i(PX)_i=\sum_j\Bigl(\sum_i p_{ij}\Bigr)x_j
+=\sum_jx_j=1.
+\]
+反过来，取 \(X=e_j\)，则 \(PX\) 是 \(P\) 的第 \(j\) 列。若每个 \(PX\) 都是概率向量，\(P\) 的每一列就必有非负元素且和为 \(1\)。
+
+原书的逐行求和条件适用于右乘 \(P\) 的概率行向量。若仍用题中的 \(PX\)，取两行都为 \((1,0)\) 的矩阵，便有 \(Pe_1=[1,1]\)，所得列向量的分量之和为 \(2\)。
+
+\BookHangingLabel{1}{b)}
+因为 \(X\) 的分量之和为 \(1\)，至少有一个 \(x_j>0\)。对每个 \(i\)，项 \(p_{ij}x_j>0\)，且和 \(\sum_jp_{ij}x_j\) 的其余各项非负，所以 \((PX)_i>0\)。由 a)，分量之和仍为 \(1\)。
+
+\BookHangingLabel{1}{c)}
+若 \(X\) 是概率向量，则 \(QX\) 是概率向量，进而 \(P(QX)\) 也是。由 a)，\(PQ\) 是马尔可夫矩阵。单位矩阵是马尔可夫矩阵，故归纳得每个 \(P^k\)（\(k\geqslant0\)）都是马尔可夫矩阵。这三条论证适用于任意 \(n\geqslant1\)。
+
+\BookSolution{2.3.5}
+乘积 \({}^t\!H H\) 的 \((i,j)\) 元是 \(H\) 的第 \(i,j\) 列的内积。每列有四个元素，且皆为 \(\pm1\)，所以自身的内积为 \(4\)。任意两不同列有两个对应分量同号、两个异号，因此内积为 \(0\)。于是 \({}^t\!H H=4E_4\)。
+
+\BookSolution{2.3.6}
+设 \(e_1,\ldots,e_n\) 为标准基列向量。由矩阵 \(P\) 的各列可读出
+\[
+Pe_j=e_{j+1}\quad (1\leqslant j<n),\qquad Pe_n=e_1.
+\]
+连续作用 \(n\) 次后，每个基向量都回到自身，所以 \(P^n=E_n\)。当 \(n=1\) 时，唯一的置换矩阵就是 \(E_1\)。
+
+\BookSolution{2.3.7}
+对任意列向量 \(X\)，\((A+B)X=AX+BX\)，因此 \(A+B\) 的像包含于 \(\operatorname{Im}\varphi_A+\operatorname{Im}\varphi_B\)。后者由 \(A,B\) 各自的像空间的一组基合并生成，故维数至多为 \(\operatorname{rank}A+\operatorname{rank}B\)。取维数便得所给不等式。
+
+\BookSolution{2.3.8}
+令 \(U=\operatorname{Im}\varphi_B\subseteq\mathbb R^s\)，\(K=\operatorname{Ker}\varphi_A\)。将 \(\varphi_A\) 限制在 \(U\) 上，所得映射的像是 \(\operatorname{Im}\varphi_{AB}\)，核是 \(U\cap K\)。由定理 \ref{book:statement:2:3:theorem:7} 给出的维数关系，
+\[
+\begin{aligned}
+\operatorname{rank}(AB)
+  &=\dim U-\dim(U\cap K)\\
+  &\geqslant\operatorname{rank}B-\dim K\\
+  &=\operatorname{rank}A+\operatorname{rank}B-s.
+\end{aligned}
+\]
+
+\BookSolution{2.3.9}
+用题 \hyperref[book:solution:2.3.8]{2.3.8} 的结论先估计 \((AB)C\) 的秩，再估计 \(AB\) 的秩，得到
+\[
+\begin{aligned}
+0=\operatorname{rank}((AB)C)
+  &\geqslant \operatorname{rank}(AB)+\operatorname{rank}C-n\\
+  &\geqslant \operatorname{rank}A+\operatorname{rank}B
+       +\operatorname{rank}C-2n.
+\end{aligned}
+\]
+移项即得结论。
+
+\BookSolution{2.3.10}
+设列向量 \(X=[x_1,\ldots,x_n]\)，行向量 \(Y=(y_1,\ldots,y_n)\)。乘积 \(XY\) 的 \((i,j)\) 元为 \(x_i y_j\)，故 \(A=XY\)，其第 \(j\) 列为 \(y_jX\)。若 \(X=0\) 或 \(Y=0\)，则 \(A=0\)，秩为 \(0\)。否则至少有一个 \(y_j\ne0\)，故列空间恰为 \(\mathbb RX\)，秩为 \(1\)。
+
+\BookSolution{2.3.11}
+转置 \(AA^{-1}=A^{-1}A=E\)，可知 \({}^t\!(A^{-1})\) 是 \({}^t\!A\) 的双侧逆。由 \({}^t\!A=A\) 和逆矩阵唯一性，得到
+\[
+{}^t\!(A^{-1})=({}^t\!A)^{-1}=A^{-1},
+\]
+所以 \(A^{-1}\) 对称。
+
+\BookSolution{2.3.12}
+矩阵 \(A\) 的元素为 \(a_{ij}=\min(i,j)(6-\max(i,j))\)。固定 \(j\)，补记 \(a_{0j}=a_{6j}=0\)。由于 \(a_{ij}\) 随 \(i\) 在 \(i\leqslant j\) 与 \(i\geqslant j\) 两段上分别线性变化，
+\[
+2a_{ij}-a_{i-1,j}-a_{i+1,j}
+=\begin{cases}6,&i=j,\\0,&i\ne j.\end{cases}
+\]
+因此把 \(A\) 的每行乘以 \(2\)，再减去它上下相邻的原行，相当于左乘对角元为 \(2\)、两侧次对角元为 \(-1\) 的三对角矩阵，结果为 \(6E_5\)。所以
+\[
+A^{-1}=\frac16
+\begin{pmatrix}
+2&-1&0&0&0\\
+-1&2&-1&0&0\\
+0&-1&2&-1&0\\
+0&0&-1&2&-1\\
+0&0&0&-1&2
+\end{pmatrix}.
+\]
+
+对于 \(F\)，设 \(FX=Y\)，其中 \(X=[x_1,x_2,x_3,x_4]\)，\(Y=[y_1,y_2,y_3,y_4]\)。将第一式的两倍减去第二式，得到 \(x_1=2y_1-y_2\)。同样，对第二至第四个未知量分别取下列线性组合，得到
+\[
+\begin{aligned}
+x_2 &= -y_1+2y_2-y_3,\\
+x_3 &= -2y_2+2y_3-y_4,\\
+x_4 &= -y_3+2y_4.
+\end{aligned}
+\]
+这些等式右端的系数组成矩阵 \(F^{-1}\)。它左乘 \(F\) 得 \(E_4\)，因而确为 \(F\) 的逆矩阵。
+\[
+F^{-1}=
+\begin{pmatrix}
+2&-1&0&0\\
+-1&2&-1&0\\
+0&-2&2&-1\\
+0&0&-1&2
+\end{pmatrix}.
+\]
+
+\BookSolution{2.3.13}
+令 \(D=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\)。直接相乘得 \(AD=DA=(ad-bc)E\)，故当 \(ad-bc\ne0\) 时，\(A^{-1}=(ad-bc)^{-1}D\)，在 \(ad-bc=1\) 时即为 \(D\)。
+
+若 \(ad-bc=0\) 且第一行非零，则非零列向量 \([b,-a]\) 属于 \(A\) 的核，因为两行与它相乘分别得 \(0\) 和 \(bc-ad=0\)。若第一行是零而第二行非零，则取核中的非零列向量 \([d,-c]\)。零矩阵也不可逆。因此当 \(ad-bc=0\) 时，逆矩阵不存在。
+
+\BookSolution{2.3.14}
+矩阵乘法给出
+\[
+A^2=
+\begin{pmatrix}a^2+bc&b(a+d)\\c(a+d)&d^2+bc\end{pmatrix}.
+\]
+把 \((a+d)A\) 的两个对角元各减去 \(ad-bc\)，便得到上述矩阵，故 \(A^2=(a+d)A-(ad-bc)E\)。换言之，将 \(A\) 代入题给二次多项式，并将常数项理解为 \((ad-bc)E\)，所得是零矩阵。
+
+\BookSolution{2.3.15}
+将式 \eqref{book:equation:2:3:23:1} 改写为
+\[
+A\bigl((a+d)E-A\bigr)=(ad-bc)E.
+\]
+因为 \((a+d)E-A\) 与 \(A\) 交换，且 \(ad-bc\ne0\)，所以
+\[
+A^{-1}=\frac{(a+d)E-A}{ad-bc}
+       =\frac{1}{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.
+\]
+
+\BookSolution{2.3.16}
+设 \(A^m=0\)，其中 \(m\geqslant1\)。若 \(m=1\) 或 \(A=0\)，结论立即成立。因为可逆矩阵的幂仍可逆，这里 \(A\) 不可逆。由题 \hyperref[book:solution:2.3.13]{2.3.13} 得 \(ad-bc=0\)，式 \eqref{book:equation:2:3:23:1} 化为 \(A^2=(a+d)A\)。归纳得 \(A^m=(a+d)^{m-1}A\)。此处 \(A\ne0\) 且 \(m\geqslant2\)，故 \(a+d=0\)，于是 \(A^2=0\)。
+
+\BookSolution{2.3.17}
+记中间指标 \(1,\ldots,s\) 的第 \(\nu\) 段为 \(J_\nu\)，其长度为 \(s_\nu\)。固定 \(Z\) 的第 \(i\) 个分块行中的一个行指标 \(p\) 和第 \(j\) 个分块列中的一个列指标 \(q\)。相应的元素为
+\[
+z_{pq}=\sum_{u=1}^{s}x_{pu}y_{uq}
+      =\sum_{\nu=1}^{k}\ \sum_{u\in J_\nu}x_{pu}y_{uq}.
+\]
+内层和就是 \(X_{i\nu}Y_{\nu j}\) 中对应于 \(p,q\) 的元素。每个这样的乘积的大小都是 \(m_i\times n_j\)，因此可以相加，并得到 \(Z_{ij}=\sum_{\nu=1}^{k}X_{i\nu}Y_{\nu j}\)。代入题给的例子，
+\[
+\begin{pmatrix}E&A\\0&E\end{pmatrix}
+\begin{pmatrix}A&0\\-E&B\end{pmatrix}
+=
+\begin{pmatrix}EA-AE&E0+AB\\0A-E^2&0+EB\end{pmatrix}
+=
+\begin{pmatrix}0&AB\\-E&B\end{pmatrix}.
+\]
+
+\BookSolution{2.3.18}
+矩阵乘法的定义给出
+\[
+(TX)_{(i)}=\sum_{j=1}^{n}t_{ij}X_{(j)},
+\qquad
+(XT)^{(j)}=\sum_{i=1}^{n}t_{ij}X^{(i)}.
+\]
+前者是 \(X\) 的行的线性组合，后者是 \(X\) 的列的线性组合。若 \(T\) 是上单位三角矩阵，则
+\[
+(TX)_{(i)}=X_{(i)}+\sum_{j>i}t_{ij}X_{(j)}.
+\]
+按 \(i=1,2,\ldots,n-1\) 的次序处理各行。处理第 \(i\) 行时，逐一将第 \(j\) 行（\(j>i\)）的 \(t_{ij}\) 倍加到第 \(i\) 行。每一步都是第 (II) 类变换。此时较低各行仍为原来的行，因而第 \(i\) 行恰变成所需组合，后来也不再改变。第 \(n\) 行保持原状，最终得到 \(TX\)。

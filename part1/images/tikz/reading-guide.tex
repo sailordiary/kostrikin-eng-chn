@@ -1,0 +1,37 @@
+% Reading-guide title vignette, original page 10.
+% The letters below follow the original route from the left to the right vertex.
+\begin{tikzpicture}[book diagram, baseline=(heading-word.base),
+  heading text/.style={font=\Large\bfseries,inner sep=1.5pt}]
+  \coordinate (left) at (0,1.42);
+  \coordinate (bottom) at (1.93,0);
+  \coordinate (right) at (3.35,1.87);
+  \coordinate (top) at (1.51,3.37);
+  \coordinate (front) at (1.29,2.12);
+  \coordinate (back) at (1.98,1.30);
+  \draw (left)--(top)--(right)--(bottom)--cycle;
+  \draw (left)--(front)--(right) (top)--(front)--(bottom);
+  \draw[book hidden] (left)--(back)--(right) (top)--(back)--(bottom);
+  \foreach \a/\b/\t in {left/bottom/.53,bottom/front/.52,front/top/.43,top/back/.49,back/right/.53}{
+    \draw[-{Latex[open,length=1.55mm,width=1.25mm]}]
+      ($(\a)!\t-0.055!(\b)$)--($(\a)!\t!(\b)$);
+  }
+  \ifdefined\ChineseEdition
+    \node[heading text,left] (first-letter) at (left) {J};
+    \node[heading text,below] at (bottom) {I};
+    \node[heading text,above left] at (front) {A};
+    \node[heading text,above] at (top) {N};
+    \node[heading text,below right] at (back) {Y};
+    \node[heading text,right] at (right) {I};
+    \node[heading text,anchor=base east,xshift=-.45em]
+      (heading-word) at (first-letter.base west) {\heiti 给读者的};
+  \else
+    \node[heading text,left] at (left) {A};
+    \node[heading text,below] at (bottom) {D};
+    \node[heading text,above left] at (front) {V};
+    \node[heading text,above] at (top) {I};
+    \node[heading text,below right] at (back) {C};
+    \node[heading text,right] (last-letter) at (right) {E};
+    \node[heading text,anchor=base west,xshift=.45em]
+      (heading-word) at (last-letter.base east) {to the Reader};
+  \fi
+\end{tikzpicture}

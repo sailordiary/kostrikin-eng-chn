@@ -1,0 +1,9 @@
+% Figure 27, source p. 251. Roots of a stable polynomial.
+\begin{tikzpicture}[book diagram,x=1.07cm,y=1.07cm,>=stealth]
+  \draw[->] (-3.24,0)--(2.25,0) node[below] {$x$};
+  \draw[->] (0,-1.18)--(0,1.63) node[above left] {$y$};
+  \foreach \x/\y in {-2.68/0.92,-2.68/-0.92,-1.48/0.61,-1.48/-0.61,-1.13/0,-0.45/0} {
+    \fill[white] (\x,\y) circle (1.17pt);
+    \draw (\x,\y) circle (1.17pt);
+  }
+\end{tikzpicture}

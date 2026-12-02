@@ -1,7 +1,7 @@
 \chapter[\BookHeading{Spaces and Forms}{Spaces and Forms}]{Spaces and Forms}
 \label{book:chapter:1}
 \OriginalAnchor{011}
-There is hardly any need to explain how a wild forest differs from a well-kept park or a woodland planted in orderly rows. For all their differences, they have so much in common that a visitor from another planet who had never tasted mushrooms or appreciated the charm of a neatly trimmed lawn might see only unbroken expanses of green, filled with objects of different heights and shapes that we call trees. Something similar happens when we compare this chapter with Chapter 2 of [ВА I], which is devoted to coordinate spaces. We introduce the abstract linear space by means of axioms. Its elements are called vectors, so we will more often call it a vector space. The system of axioms, worked out in essence by Giuseppe Peano as early as 1888, is well suited to the theory of linear maps, particularly linear operators, which is central to linear algebra. The notion of a matrix now seems to recede into the background. What matters most are the invariant properties of the objects under study, those that are independent of the choice of basis.
+There is hardly any need to explain how a wild forest differs from a well-kept park or a woodland planted in orderly rows. For all their differences, they have so much in common that a visitor from another planet who had never tasted mushrooms or appreciated the charm of a neatly trimmed lawn might see only unbroken expanses of green, filled with objects of different heights and shapes that we call trees. Something similar happens when we compare this chapter with Chapter 2 of [IA~I], which is devoted to coordinate spaces. We introduce the abstract linear space by means of axioms. Its elements are called vectors, so we will more often call it a vector space. The system of axioms, worked out in essence by Giuseppe Peano as early as 1888, is well suited to the theory of linear maps, particularly linear operators, which is central to linear algebra. The notion of a matrix now seems to recede into the background. What matters most are the invariant properties of the objects under study, those that are independent of the choice of basis.
 
 Before venturing into the abstract forest, however, the reader might do well to take another walk through the well-kept park, the concrete space of row vectors of length \(n\). We have deliberately repeated some familiar material to ease the transition to the abstract setting.
 
@@ -9,7 +9,7 @@ Before venturing into the abstract forest, however, the reader might do well to 
 \BookSectionLabel{book:section:1:1}
 \subsection[\BookHeading{Motivation and Axiomatization}{Motivation and Axiomatization}]{Motivation and Axiomatization}
 \label{book:subsection:1:1:1}
-In [ВА I, Ch. 2] we studied the \(n\)-dimensional vector space \(\mathbb{R}^n=\{(x_1,\ldots,\allowbreak x_n)\mid x_i\in\mathbb{R}\}\) of rows of length \(n\), together with the linear maps \(\mathbb{R}^n\to\mathbb{R}^m\), which are in one-to-one correspondence with \(m\times n\) matrices. When \(m=n\), a bijective linear map \(\varphi_A:\mathbb{R}^n\to\mathbb{R}^n\) is characterized by the determinant condition \(\det A\ne0\). This condition allows us to apply Cramer's rule to solve the system of linear equations associated with \(\varphi_A\) and a fixed vector from \(\mathbb{R}^n\). If \(\det A=0\), the solutions of the homogeneous linear system form a vector subspace of \(\mathbb{R}^n\). As we noted at the time, however, this vector subspace (more precisely, this linear span) is an object of a different nature. Although \(\mathbb{R}^n\) has a basis \((1,0,\ldots,\allowbreak 0),\ldots,\allowbreak (0,\ldots,\allowbreak 0,1)\), a linear span \(U\subset\mathbb{R}^n\) generally has no basis of this form. This inconvenience stems from the overly concrete nature of \(\mathbb{R}^n\).
+In [IA~I, Ch. 2] we studied the \(n\)-dimensional vector space \(\mathbb{R}^n=\{(x_1,\ldots,\allowbreak x_n)\mid x_i\in\mathbb{R}\}\) of rows of length \(n\), together with the linear maps \(\mathbb{R}^n\to\mathbb{R}^m\), which are in one-to-one correspondence with \(m\times n\) matrices. When \(m=n\), a bijective linear map \(\varphi_A:\mathbb{R}^n\to\mathbb{R}^n\) is characterized by the determinant condition \(\det A\ne0\). This condition allows us to apply Cramer's rule to solve the system of linear equations associated with \(\varphi_A\) and a fixed vector from \(\mathbb{R}^n\). If \(\det A=0\), the solutions of the homogeneous linear system form a vector subspace of \(\mathbb{R}^n\). As we noted at the time, however, this vector subspace (more precisely, this linear span) is an object of a different nature. Although \(\mathbb{R}^n\) has a basis \((1,0,\ldots,\allowbreak 0),\ldots,\allowbreak (0,\ldots,\allowbreak 0,1)\), a linear span \(U\subset\mathbb{R}^n\) generally has no basis of this form. This inconvenience stems from the overly concrete nature of \(\mathbb{R}^n\).
 
 \OriginalAnchor{012}
 Indeed, the properties VS\textsubscript{1}–VS\textsubscript{8} that we have been using in practice and will state below are shared by spaces other than \(\mathbb{R}^n\). Consider, for example, the familiar differential equation \(d^2x/dt^2+x=0\). Its general solution is known to have the form \(x(t)=\alpha\sin t+\beta\cos t\). If \(\alpha_0,\beta_0\) are such that \(\alpha_0\sin t+\beta_0\cos t=0\) for every \(t\), then setting \(t_1=\pi/2\) and \(t_2=0\) in turn gives \(\alpha_0=0=\beta_0\). We can therefore speak of the linear independence of the particular solutions \(\sin t\) and \(\cos t\), and of the two-dimensional vector space of solutions of the equation \(d^2x/dt^2+x=0\), in the sense of the following definition.
@@ -82,7 +82,7 @@ We call \(\langle M\rangle\) the linear span of the set \(M\subset V\).
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:1:1:definition:2}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Let \(V\) be a vector space over a field \(\mathfrak{K}\), and let \(U\subset V\) be a subset that is an additive subgroup of \(V\) and is closed under scalar multiplication. Upon restriction to \(U\), the operations defined on \(V\) give \(U\) the structure of a vector space. We call it a vector subspace (or linear subspace) of \(V\).
 
-The intersection of any number of vector subspaces is again a vector subspace (see the beginning of Subsection \ref{book:subsection:1:2:4} in § \ref{book:section:1:2}. This is an easy exercise, and the analogous result for groups is discussed in [ВА I]). We see that the linear span \(\langle M\rangle\) of a family of vectors \(M\subset V\) is a vector subspace of \(V\). Clearly \(\langle M\rangle\) is the smallest vector subspace of \(V\) containing \(M\). We also say that \(\langle M\rangle\) is the vector subspace \emph{spanned} by the vectors \(\mathbf{x}\in M\) or \emph{generated} by the vectors \(\mathbf{x}\in M\). If \(M\) is already a vector subspace, then \(\langle M\rangle=M\).
+The intersection of any number of vector subspaces is again a vector subspace (see the beginning of Subsection \ref{book:subsection:1:2:4} in § \ref{book:section:1:2}. This is an easy exercise, and the analogous result for groups is discussed in [IA~I]). We see that the linear span \(\langle M\rangle\) of a family of vectors \(M\subset V\) is a vector subspace of \(V\). Clearly \(\langle M\rangle\) is the smallest vector subspace of \(V\) containing \(M\). We also say that \(\langle M\rangle\) is the vector subspace \emph{spanned} by the vectors \(\mathbf{x}\in M\) or \emph{generated} by the vectors \(\mathbf{x}\in M\). If \(M\) is already a vector subspace, then \(\langle M\rangle=M\).
 
 We give a few examples of vector spaces that will occur later.
 
@@ -93,9 +93,9 @@ We give a few examples of vector spaces that will occur later.
 More generally, if the field \(\mathfrak{K}\) is an extension of its subfield \(\mathfrak{P}\), then \(\mathfrak{K}\) can be viewed as a vector space over \(\mathfrak{P}\). For example, the field of complex numbers \(\mathbb{C}\) is a vector space over the field of real numbers \(\mathbb{R}\), and \(\mathbb{R}\) is a vector space over the field of rational numbers \(\mathbb{Q}\).
 
 \OriginalAnchor{015}
-\BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:3}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}} (\emph{the \(n\)-dimensional coordinate space \(\mathfrak{K}^n\)}; see [ВА I, Chapter 2], where the field \(\mathbb{R}\) may be replaced by an arbitrary field \(\mathfrak{K}\)). Setting \(n=1\) gives the preceding example. We will soon see (see § \ref{book:section:1:3}) that every vector subspace \(U\subset\mathfrak{K}^n\) is the solution space of some homogeneous linear system.
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:3}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}} (\emph{the \(n\)-dimensional coordinate space \(\mathfrak{K}^n\)}; see [IA~I, Chapter 2], where the field \(\mathbb{R}\) may be replaced by an arbitrary field \(\mathfrak{K}\)). Setting \(n=1\) gives the preceding example. We will soon see (see § \ref{book:section:1:3}) that every vector subspace \(U\subset\mathfrak{K}^n\) is the solution space of some homogeneous linear system.
 
-\BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:4}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}} (\emph{a space of functions}). In [ВА I, Chapter 1, § 4, Subsection 1] we introduced the ring of functions \(K^X\). It is also a vector space over \(K\) if we take \(K\) to be a field. Thus let \(X\) be an arbitrary set and \(\mathfrak{K}\) a field. Then \(\mathfrak{K}^X\) is the set of all maps (functions) \(f:X\to\mathfrak{K}\) equipped with pointwise addition and scalar multiplication:
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:4}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}} (\emph{a space of functions}). In [IA~I, Chapter 1, § 4, Subsection 1] we introduced the ring of functions \(K^X\). It is also a vector space over \(K\) if we take \(K\) to be a field. Thus let \(X\) be an arbitrary set and \(\mathfrak{K}\) a field. Then \(\mathfrak{K}^X\) is the set of all maps (functions) \(f:X\to\mathfrak{K}\) equipped with pointwise addition and scalar multiplication:
 
 \begin{equation*}
 \begin{array}{ll}
@@ -121,7 +121,7 @@ In analysis we most often consider real-valued functions defined on the entire r
 
 \BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:6}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let \(g(t)\) be a fixed continuous real-valued function on the closed interval \([0,1]\) that is nowhere zero on some interval \(J\subset[0,1]\). Let \(V_n(g)\) be the set of functions of the form \(f(t)g(t)\), where \(f(t)\) is a polynomial of degree \(\leqslant n-1\). Then \(V_n(g)\) is a vector space contained in \(\mathbb{R}_{\mathrm{cont}}^J\).
 
-\BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:7}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}} (\emph{a space of matrices}). Under the rules of matrix arithmetic (see [ВА I, Chapter 2]), any rectangular matrix of size \(m\times n\) may be multiplied by an element of the field \(\mathfrak{K}\) and any two such matrices may be added, in each case yielding a matrix of the same size. All the axioms hold, so the \(m\times n\) matrices form a vector space. When \(m=n\), the ring of square matrices \(M_n(\mathfrak{K})\), which is also a vector space over \(\mathfrak{K}\), is called an \emph{algebra}. We will give the general definition in Chapter \ref{book:chapter:2}, § \ref{book:section:2:2}. It also applies to the objects in Examples \ref{book:statement:1:1:example:2} and \ref{book:statement:1:1:example:4}.
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:7}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}} (\emph{a space of matrices}). Under the rules of matrix arithmetic (see [IA~I, Chapter 2]), any rectangular matrix of size \(m\times n\) may be multiplied by an element of the field \(\mathfrak{K}\) and any two such matrices may be added, in each case yielding a matrix of the same size. All the axioms hold, so the \(m\times n\) matrices form a vector space. When \(m=n\), the ring of square matrices \(M_n(\mathfrak{K})\), which is also a vector space over \(\mathfrak{K}\), is called an \emph{algebra}. We will give the general definition in Chapter \ref{book:chapter:2}, § \ref{book:section:2:2}. It also applies to the objects in Examples \ref{book:statement:1:1:example:2} and \ref{book:statement:1:1:example:4}.
 
 \OriginalAnchor{016}
 \BookStatementStart\BookNumberedStatement{example}{book:statement:1:1:example:8}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}} [A. van den Essen, Amer. Math. Monthly 97 (1990), no. 1, pp. 60–62]. A matrix \(A\in M_n(\mathbb{Q})\) is called \emph{semimagic} (or a \emph{semimagic square}) if the sums of the entries in every row and every column of the matrix are equal:
@@ -159,7 +159,7 @@ We can also see how strongly a vector space \(V\) reflects the properties of its
 \end{minipage}\end{figure}
 
 
-The subspace \(\Pi_{n}\) consists of points \((\varepsilon_{1},\varepsilon_{2},\ldots,\allowbreak \varepsilon_{n})\) satisfying \(\varepsilon_{1}+\varepsilon_{2}+\ldots+\varepsilon_{n}=0\) (recall that \(1+0=0+1=1\) and \(0+0=0=1+1\)). It gives the simplest code for detecting a single error (see [ВА I, Chapter 4, § 4, item 7]). Suppose we agree that only points \((\varepsilon_{1},\varepsilon_{2},\ldots,\allowbreak \varepsilon_{n})\in\Pi_{n}\) correspond to encoded signals. If we receive a signal \((\varepsilon_{1}',\varepsilon_{2}',\ldots,\allowbreak \varepsilon_{n}')\) with \(\varepsilon_{1}'+\varepsilon_{2}'+\ldots+\varepsilon_{n}'=1\), we may safely conclude that external interference corrupted the message during transmission. Our parity-check code will of course fail to detect two errors, since in that case \((\varepsilon_{1}',\varepsilon_{2}',\ldots,\allowbreak \varepsilon_{n}')\in\Pi_{n}\).\footnote{Translator’s note. The original calls this a single-error-correcting code. A parity check detects any odd number of flipped bits, because each flip changes the sum modulo \(2\). It cannot correct even one arbitrary flip for \(n\geqslant2\). The received word \(10\cdots0\), for example, is one flip from both \(00\cdots0\) and \(11\cdots0\).}
+The subspace \(\Pi_{n}\) consists of points \((\varepsilon_{1},\varepsilon_{2},\ldots,\allowbreak \varepsilon_{n})\) satisfying \(\varepsilon_{1}+\varepsilon_{2}+\ldots+\varepsilon_{n}=0\) (recall that \(1+0=0+1=1\) and \(0+0=0=1+1\)). It gives the simplest code for detecting a single error (see [IA~I, Chapter 4, § 4, item 7]). Suppose we agree that only points \((\varepsilon_{1},\varepsilon_{2},\ldots,\allowbreak \varepsilon_{n})\in\Pi_{n}\) correspond to encoded signals. If we receive a signal \((\varepsilon_{1}',\varepsilon_{2}',\ldots,\allowbreak \varepsilon_{n}')\) with \(\varepsilon_{1}'+\varepsilon_{2}'+\ldots+\varepsilon_{n}'=1\), we may safely conclude that external interference corrupted the message during transmission. Our parity-check code will of course fail to detect two errors, since in that case \((\varepsilon_{1}',\varepsilon_{2}',\ldots,\allowbreak \varepsilon_{n}')\in\Pi_{n}\).\footnote{Translator’s note. The original calls this a single-error-correcting code. A parity check detects any odd number of flipped bits, because each flip changes the sum modulo \(2\). It cannot correct even one arbitrary flip for \(n\geqslant2\). The received word \(10\cdots0\), for example, is one flip from both \(00\cdots0\) and \(11\cdots0\).}
 
 \OriginalAnchor{018}
 \subsubsection*{Exercises}
@@ -180,7 +180,7 @@ The subspace \(\Pi_{n}\) consists of points \((\varepsilon_{1},\varepsilon_{2},\
 \BookSectionLabel{book:section:1:2}
 \subsection[\BookHeading{Linear Dependence}{Linear Dependence}]{Linear Dependence}
 \label{book:subsection:1:2:1}
-Following the approach of [ВА I, Ch. 2], we introduce the following definition.
+Following the approach of [IA~I, Ch. 2], we introduce the following definition.
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:1:2:definition:1}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The vectors \(\mathbf{v}_1,\ldots,\allowbreak \mathbf{v}_n\) in a space \(V\) are called \emph{linearly dependent} if some nontrivial linear combination of them is zero. In other words, there are scalars \(\alpha_1,\ldots,\allowbreak \alpha_n\), not all zero, such that
 
@@ -193,7 +193,7 @@ When one of the vectors \(\mathbf{v}_1,\ldots,\allowbreak \mathbf{v}_n\) is the 
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:2:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The vectors} \(\mathbf{v}_1,\ldots,\allowbreak \mathbf{v}_n\), \(n\geqslant 2\), \emph{are linearly dependent if and only if one of them is a linear combination of the others. The family of vectors} \(\mathbf{v}_1,\ldots,\allowbreak \mathbf{v}_n\) \emph{is linearly dependent whenever some subfamily is linearly dependent. In other words, if a family of vectors is linearly independent, then each of its subfamilies is linearly independent as well.}
 
-We have deliberately omitted the proof, as it is straightforward and repeats the proof of the corresponding theorem in [ВА I, Ch. 2, § 1]. In fact, the following theorem is proved there as well.
+We have deliberately omitted the proof, as it is straightforward and repeats the proof of the corresponding theorem in [IA~I, Ch. 2, § 1]. In fact, the following theorem is proved there as well.
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:2:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{If, in a space} \(V\), \emph{each vector of a linearly independent family} \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_s\) \emph{is a linear combination of vectors in a family} \(\mathbf{f}_1,\ldots,\allowbreak \mathbf{f}_t\), \emph{then} \(s\leqslant t\).
 
@@ -225,7 +225,7 @@ and consider the system of \(t\) linear equations in \(s\) unknowns
 \alpha_{t1}x_1+\alpha_{t2}x_2+\ldots+\alpha_{ts}x_s &= 0.
 \end{aligned}
 \end{equation*}
-Since we assumed \(s>t\), our homogeneous system has a nonzero solution \((\beta_1,\ldots,\allowbreak \beta_s)\) (see [ВА I, Ch. 1, § 3, Corollary 2] and [ВА I, Ch. 4, § 3], which makes an observation crucial here about linear systems with coefficients in an arbitrary field of scalars). Thus \(\beta_1\mathbf{e}_1+\ldots+\beta_s\mathbf{e}_s=\mathbf{0}\) gives a nontrivial linear dependence, contradicting the hypothesis of the theorem. Hence \(s\leqslant t\). \BookProofEnd{}
+Since we assumed \(s>t\), our homogeneous system has a nonzero solution \((\beta_1,\ldots,\allowbreak \beta_s)\) (see [IA~I, Ch. 1, § 3, Corollary 2] and [IA~I, Ch. 4, § 3], which makes an observation crucial here about linear systems with coefficients in an arbitrary field of scalars). Thus \(\beta_1\mathbf{e}_1+\ldots+\beta_s\mathbf{e}_s=\mathbf{0}\) gives a nontrivial linear dependence, contradicting the hypothesis of the theorem. Hence \(s\leqslant t\). \BookProofEnd{}
 
 \BookStatementStart\BookStatementLabel{book:statement:1:2:corollary:unnumbered:p19}{Corollary}\textbf{\BookStatementHead{result}{Corollary}.} \emph{Any two equivalent linearly independent families of vectors in} \(V\) \emph{contain the same number of vectors, possibly infinitely many.}
 
@@ -249,7 +249,7 @@ This definition agrees with the familiar dimensions of a line (a one-dimensional
 \begin{enumerate}
 \renewcommand{\labelenumi}{\theenumi)}
 \item 
-The coordinate space \(\mathfrak{K}^n\) has dimension \(n\) (cf. [ВА I, Ch. 2]). Were this otherwise, we would have to regard our definition of dimension as inadequate.
+The coordinate space \(\mathfrak{K}^n\) has dimension \(n\) (cf. [IA~I, Ch. 2]). Were this otherwise, we would have to regard our definition of dimension as inadequate.
 
 \item 
 The space of matrices of size \(m\times n\) has dimension \(mn\). To see this, arrange the matrix entries in a single row of length \(mn\) and identify the space of \(m\times n\) matrices with the coordinate space \(\mathfrak{K}^{mn}\).
@@ -385,12 +385,12 @@ Now consider the general case. Let \(V\) be an \(n\)-dimensional vector space ov
 The coefficients \(a_{ij}\in\mathfrak{K}\) determine the matrix
 
 \begin{equation*}
-A=(a_{ij})=\begin{Vmatrix}
+A=(a_{ij})=\begin{pmatrix}
 a_{11}&a_{12}&\ldots&a_{1n}\\
 a_{21}&a_{22}&\ldots&a_{2n}\\
 \cdots&\cdots&\cdots&\cdots\\
 a_{n1}&a_{n2}&\ldots&a_{nn}
-\end{Vmatrix},
+\end{pmatrix},
 \end{equation*}
 called the \emph{change-of-basis matrix} from the basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) to \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\). The coordinates of the vector \(\mathbf{e}'_j\) with respect to the basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) are precisely the entries in column \(j\) of the matrix \(A\).
 
@@ -418,7 +418,7 @@ whence
 \lambda_n&=a_{n1}\lambda'_1+a_{n2}\lambda'_2+\ldots+a_{nn}\lambda'_n,
 \end{aligned}
 \end{equation}
-or, as we wrote in [ВА I, Chapter 2],
+or, as we wrote in [IA~I, Chapter 2],
 
 \begin{equation*}\label{book:equation:1:2:4-prime:1}
 X=AX',\tag{$4'$}
@@ -771,12 +771,12 @@ Let \(\mathbf{v}+L\) be any element of \(V/L\). By hypothesis \(\mathbf{v}=\math
 \BookExerciseStart{10}{}{book:statement:1:2:exercise:10}Using the terminology of Example \ref{book:statement:1:1:example:8} in § \ref{book:section:1:1}, consider the trivial semimagic matrices
 
 \begin{equation*}
-0,\qquad E=\begin{Vmatrix}1&&&\\&1&&\\&&\ddots&\\&&&1\end{Vmatrix},\qquad D=\begin{Vmatrix}&&&1\\&&1&\\&\reflectbox{\(\ddots\)}&&\\1&&&\end{Vmatrix},\qquad S=\begin{Vmatrix}1&1&\ldots&1\\1&1&\ldots&1\\\multicolumn{4}{c}{\ldots\ldots\ldots}\\1&1&\ldots&1\end{Vmatrix}.
+0,\qquad E=\begin{pmatrix}1&&&\\&1&&\\&&\ddots&\\&&&1\end{pmatrix},\qquad D=\begin{pmatrix}&&&1\\&&1&\\&\reflectbox{\(\ddots\)}&&\\1&&&\end{pmatrix},\qquad S=\begin{pmatrix}1&1&\ldots&1\\1&1&\ldots&1\\\multicolumn{4}{c}{\ldots\ldots\ldots}\\1&1&\ldots&1\end{pmatrix}.
 \end{equation*}
 \BookExerciseContinue{}Find \(\dim\operatorname{SMag}_n(\mathbb{Q})\) and \(\dim\operatorname{Mag}_n(\mathbb{Q})\)? Clearly, \(\operatorname{SMag}_2(\mathbb{Q})=\langle E,D\rangle_{\mathbb{Q}}\). In this case \(S=E+D\) is the only magic matrix, up to a rational factor. For \(n=3\) we can give a less obvious magic matrix,
 
 \begin{equation*}
-A=\begin{Vmatrix}1&2&0\\0&1&2\\2&0&1\end{Vmatrix}.
+A=\begin{pmatrix}1&2&0\\0&1&2\\2&0&1\end{pmatrix}.
 \end{equation*}
 \BookExerciseContinue{}Compute the dimensions above for \(n=3\) and \(n=4\).
 
@@ -978,12 +978,12 @@ The concept of the dual space \(V^*\) makes it easy to formulate various criteri
 \BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By Lemma \ref{book:statement:1:3:lemma:1}, if the vectors \(\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_n\) are linearly dependent, the determinant is zero. Now suppose they are linearly independent, so \(V=\langle\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_n\rangle\). Write \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) for the basis of \(V\) dual to \((f_1,\ldots,\allowbreak f_n)\) and \(\alpha_{1j},\ldots,\allowbreak \alpha_{nj}\) for the coordinates of the vector \(\mathbf{a}_j\) in this basis. Then
 
 \begin{equation*}
-\begin{Vmatrix}
+\begin{pmatrix}
 \alpha_{11}&\alpha_{12}&\cdots&\alpha_{1n}\\
 \alpha_{21}&\alpha_{22}&\cdots&\alpha_{2n}\\
 \multicolumn{4}{c}{\dotfill}\\
 \alpha_{n1}&\alpha_{n2}&\cdots&\alpha_{nn}
-\end{Vmatrix}
+\end{pmatrix}
 \end{equation*}
 is the change-of-basis matrix from \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) to \((\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_n)\). By
 \OriginalAnchor{038}
@@ -1017,7 +1017,7 @@ i=i_1,\ldots,i_r;\quad j=j_1,\ldots,j_r.
 \end{equation*}
 It remains only to note that \(\overline{f_i}(\mathbf{a}_j)=f_i(\mathbf{a}_j)\). \BookProofEnd{}
 
-We have again come close to the notion of the rank of a matrix (see [ВА I, Ch. 2, § 2]), but there is no need to discuss its properties again.
+We have again come close to the notion of the rank of a matrix (see [IA~I, Ch. 2, § 2]), but there is no need to discuss its properties again.
 
 \subsection[\BookHeading{Geometric Interpretation of Solutions of Homogeneous Linear Systems}{Geometric Interpretation of Solutions of Homogeneous Linear Systems}]{Geometric Interpretation of Solutions of Homogeneous Linear Systems}
 \label{book:subsection:1:3:5}
@@ -1034,7 +1034,7 @@ where \(\mathbf{x}\) is a vector in an \(n\)-dimensional space \(V\) and \(f_1,\
 
 \BookHangingLabel{0}{ii)}\emph{Every subspace \(U\subset V\) is the solution space of some system of the form \eqref{book:equation:1:3:7:1}.}
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Assertion i) was proved in [ВА I, Ch. 2, § 3], but the argument will now seem more natural. Without loss of generality, assume that the vectors \(f_1,\ldots,\allowbreak f_r\) are linearly independent. The remaining \(f_i\) are then linear combinations of them, and (7) is equivalent to the system
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Assertion i) was proved in [IA~I, Ch. 2, § 3], but the argument will now seem more natural. Without loss of generality, assume that the vectors \(f_1,\ldots,\allowbreak f_r\) are linearly independent. The remaining \(f_i\) are then linear combinations of them, and (7) is equivalent to the system
 
 \begin{equation*}\label{book:equation:1:3:7-prime:1}
 f_1(\mathbf{x})=0,\ldots,f_r(\mathbf{x})=0.\tag{7'}
@@ -1210,7 +1210,7 @@ F'={}^tA\cdot F\cdot A,
 
 \BookStatementStart\BookStatementLabel{book:statement:1:4:corollary:unnumbered:p43}{Corollary}\textbf{\BookStatementHead{result}{Corollary}.} \emph{The rank \(\operatorname{rank} f\) of a bilinear form \(f\) is an invariant, independent of the choice of basis.}
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Apply Corollary 1 of Theorem 5 of [ВА I, Chapter 3, § 3] to the congruent matrices in \eqref{book:equation:1:4:5:1}. \BookProofEnd{}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Apply Corollary \ref{book:statement:1:4:corollary:1} of Theorem \ref{book:statement:1:4:theorem:5} of [IA~I, Chapter 3, § 3] to the congruent matrices in \eqref{book:equation:1:4:5:1}. \BookProofEnd{}
 
 Here is another proof of the assertion about the rank of a bilinear form. Write \(L_f\) for the set of all \(\mathbf{x}\in V\) for which \(f(\mathbf{x},\mathbf{y})=0\) for every \(\mathbf{y}\in V\). In short, \(f(\mathbf{x},V)=0\). A direct check shows that \(L_f\) is a subspace of \(V\). It is called the \emph{left radical} or \emph{kernel} of the form \(f\). Clearly, \(\dim L_f\) depends only on \(f\). Let \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) be a basis of \(V\). The condition \(\mathbf{x}\in L_f\) is equivalent to
 
@@ -1221,7 +1221,7 @@ This system of equations is defined by the linear functionals \(\mathbf{x}\mapst
 
 The coordinates of the functionals \(f_j\) are the scalars \(f_j(\mathbf{e}_i)\), that is, the coefficients \(f(\mathbf{e}_i,\mathbf{e}_j)=f_{ij}\) which for fixed \(j\) form column \(j\) of the matrix \(F\).\footnote{Translator’s note. The original referred to row \(i\). The coordinates for fixed \(j\) form column \(j\).}
 
-Hence the rank of the family of linear forms \(f_1,\ldots,\allowbreak f_n\in V^*\) is the same as that of the matrix \(F=(f_{ij})\). If that rank is \(r\), then Theorem 7 of [ВА I, Chapter 2, § 3] gives \(\dim L_f=n-r\). In other words,
+Hence the rank of the family of linear forms \(f_1,\ldots,\allowbreak f_n\in V^*\) is the same as that of the matrix \(F=(f_{ij})\). If that rank is \(r\), then Theorem \ref{book:statement:1:4:theorem:7} of [IA~I, Chapter 2, § 3] gives \(\dim L_f=n-r\). In other words,
 
 \begin{equation*}
 r=\dim V-\dim L_f
@@ -1230,7 +1230,7 @@ is independent of the choice of basis.
 
 \subsection[\BookHeading{Symmetric and Skew-Symmetric Forms}{Symmetric and Skew-Symmetric Forms}]{Symmetric and Skew-Symmetric Forms}
 \label{book:subsection:1:4:4}
-In accordance with subsection \ref{book:subsection:1:4:1}, a bilinear form \(f:V\times V\to\mathfrak{K}\) is called \emph{symmetric} when \(f(\mathbf{x},\mathbf{y})=f(\mathbf{y},\mathbf{x})\) for all \(\mathbf{x},\mathbf{y}\in V\), and \emph{skew-symmetric} when \(f(\mathbf{x},\mathbf{y})=-f(\mathbf{y},\mathbf{x})\). This terminology agrees with that for symmetric and skew-symmetric polynomials (see [ВА I]) and for matrices: a matrix \(A=(a_{ij})\) is symmetric when
+In accordance with subsection \ref{book:subsection:1:4:1}, a bilinear form \(f:V\times V\to\mathfrak{K}\) is called \emph{symmetric} when \(f(\mathbf{x},\mathbf{y})=f(\mathbf{y},\mathbf{x})\) for all \(\mathbf{x},\mathbf{y}\in V\), and \emph{skew-symmetric} when \(f(\mathbf{x},\mathbf{y})=-f(\mathbf{y},\mathbf{x})\). This terminology agrees with that for symmetric and skew-symmetric polynomials (see [IA~I]) and for matrices: a matrix \(A=(a_{ij})\) is symmetric when
 \OriginalAnchor{044}
 \({}^tA=A\) and skew-symmetric when \({}^tA=-A\). Since \(f(\mathbf{y},\mathbf{x})={}^tf(\mathbf{y},\mathbf{x})\) (the transpose of a \(1\times1\) matrix, that is, a scalar), it follows from \(f(\mathbf{x},\mathbf{y})=\varepsilon f(\mathbf{y},\mathbf{x})\), \(\varepsilon=\pm1\), and (4) that
 
@@ -1731,7 +1731,7 @@ where \(F=(f_{ij})\) is a skew-symmetric matrix, so \({}^t F+F=0\). Hence
 \begin{equation}\label{book:equation:1:4:15:1}
 f(\mathbf{x},\mathbf{y})=\sum_{1\leqslant i<j\leqslant n} f_{ij}(x_iy_j-x_jy_i).
 \end{equation}
-We know from [ВА I, Chapter 3, § 2] that the determinant of a skew-symmetric matrix \(F\) of order \(n\) satisfies \(\{1+(-1)^{n-1}\}\det F=0\). Thus the inequality \(\det F\ne0\), which is the condition for the form \(f\) to be nondegenerate, is possible only for even \(n\). We will obtain this result by a different method that also puts the form \(f\) in canonical form.
+We know from [IA~I, Chapter 3, § 2] that the determinant of a skew-symmetric matrix \(F\) of order \(n\) satisfies \(\{1+(-1)^{n-1}\}\det F=0\). Thus the inequality \(\det F\ne0\), which is the condition for the form \(f\) to be nondegenerate, is possible only for even \(n\). We will obtain this result by a different method that also puts the form \(f\) in canonical form.
 
 For this purpose, we introduce the notion of a \emph{hyperbolic} (or \emph{symplectic}) plane \(W\) in \(V\). By \(W\) we mean any two-dimensional subspace such that \(f|_W\ne0\). Such a subspace exists because for every vector \(\mathbf{e}'_1\ne0\) there is a vector \(\mathbf{e}'_2\) with \(f(\mathbf{e}'_1,\mathbf{e}'_2)\ne0\). By multiplying \(\mathbf{e}'_2\) by a suitable scalar, we may assume \(f(\mathbf{e}'_1,\mathbf{e}'_2)=1\). Of course, \(f(\mathbf{e}'_1,\mathbf{e}'_1)=0=f(\mathbf{e}'_2,\mathbf{e}'_2)\).
 
@@ -1779,13 +1779,13 @@ f(\mathbf{e}''_{2i-1},\mathbf{e}''_{2i})=1.\quad\square
 \BookStatementStart\BookStatementLabel{book:statement:1:4:corollary:unnumbered:p56}{Corollary}\textbf{\BookStatementHead{result}{Corollary}.} \emph{Every nonsingular skew-symmetric matrix \(F\) of size \(2m\times2m\) is congruent to the matrix}
 
 \begin{equation*}
-J=\left\|\begin{array}{ccccc}
+J=\left(\begin{array}{ccccc}
 0&-1&\ldots&0&0\\
 1&0&\ldots&0&0\\
 \multicolumn{5}{c}{\cdots\quad\cdots\quad\cdots}\\
 0&0&\ldots&0&-1\\
 0&0&\ldots&1&0
-\end{array}\right\|,
+\end{array}\right),
 \end{equation*}
 \emph{that is, there is a nonsingular matrix \(A\) such that \({}^t AFA=J\).}
 
@@ -1794,10 +1794,10 @@ This follows immediately from Theorem \ref{book:statement:1:4:theorem:9} by reca
 \BookStatementStart\BookStatementLabel{book:statement:1:4:remark:unnumbered}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} The theorem and its corollary hold over any field of characteristic \(\ne2\). A common choice for the standard skew-symmetric matrix is
 
 \begin{equation*}
-J_0=\left\|\begin{array}{cc}
+J_0=\left(\begin{array}{cc}
 0&-E_m\\
 E_m&0
-\end{array}\right\|.
+\end{array}\right).
 \end{equation*}
 Reordering the basis vectors changes \(J\) into \(J_0\).
 
@@ -1837,10 +1837,10 @@ f(\mathbf{x},\mathbf{y})=(x'_1y'_2-x'_2y'_1)+\ldots+(x'_{2m-1}y'_{2m}-x'_{2m}y'_
 By the \hyperref[book:statement:1:4:corollary:unnumbered:p56]{corollary} to Theorem \ref{book:statement:1:4:theorem:9}, for any nonsingular skew-symmetric matrix \(F\) there is a matrix \(A\) such that
 
 \begin{equation*}
-{}^t AFA=\left\|\begin{array}{cc}
+{}^t AFA=\left(\begin{array}{cc}
 0&-E_m\\
 E_m&0
-\end{array}\right\|=J_0.
+\end{array}\right)=J_0.
 \end{equation*}
 It follows that \((\det A)^2\det F=1\), so \(\det F\) is a square in the base field \(\mathfrak{K}\). This suggests considering the quotient field (field of fractions)
 
@@ -1852,7 +1852,7 @@ of the polynomial ring
 \begin{equation*}
 \mathbb{Z}[t]=\mathbb{Z}[t_{12},t_{13},\ldots,t_{n-1,n}]
 \end{equation*}
-in \(n(n-1)/2\) independent variables, and the skew-symmetric matrix \(T=(t_{ij})\), with \(t_{ji}=-t_{ij}\) for \(i<j\). We know that \(\det T\) is a square in the field \(\mathbb{Q}(t)\). On the other hand, \(\det T\) is a polynomial in \(\mathbb{Z}[t]\). It follows (we implicitly use unique factorization in \(\mathbb{Z}[t]\), as discussed in [ВА I] and [ВА III]) that \(\det T\) is the square of a polynomial in \(\mathbb{Z}[t]\):
+in \(n(n-1)/2\) independent variables, and the skew-symmetric matrix \(T=(t_{ij})\), with \(t_{ji}=-t_{ij}\) for \(i<j\). We know that \(\det T\) is a square in the field \(\mathbb{Q}(t)\). On the other hand, \(\det T\) is a polynomial in \(\mathbb{Z}[t]\). It follows (we implicitly use unique factorization in \(\mathbb{Z}[t]\), as discussed in [IA~I] and [IA~III]) that \(\det T\) is the square of a polynomial in \(\mathbb{Z}[t]\):
 
 \begin{equation*}
 \det T=P_n(t)^2.
@@ -1865,16 +1865,16 @@ Normalize \(P_n(t)=P_n(t_{12},t_{13},\ldots)\) so that \(P_n(t^0_{12},t^0_{13},\
 as is easily seen by computing the determinants of the matrices
 
 \begin{equation*}
-\left\|\begin{array}{cc}
+\left(\begin{array}{cc}
 0&t\\
 -t&0
-\end{array}\right\|,\qquad
-\left\|\begin{array}{cccc}
+\end{array}\right),\qquad
+\left(\begin{array}{cccc}
 0&t_{12}&t_{13}&t_{14}\\
 -t_{12}&0&t_{23}&t_{24}\\
 -t_{13}&-t_{23}&0&t_{34}\\
 -t_{14}&-t_{24}&-t_{34}&0
-\end{array}\right\|.
+\end{array}\right).
 \end{equation*}
 \OriginalAnchor{058}
 By \(\operatorname{Pf}(F)\) we mean the result of substituting into \(\operatorname{Pf}_n(f_{ij})\) the coefficients \(f_{ij}\) of the skew-symmetric matrix \(F\) in place of \(t_{ij}\). The polynomial identities below have integer coefficients and therefore can be evaluated over any field. In characteristic two the matrix must also have zero diagonal. We have the following theorem.
@@ -1918,16 +1918,16 @@ It remains to note that the Pfaffian \(\operatorname{Pf}(T)\) for a matrix \(T=(
 \BookExerciseStart{3}{}{book:statement:1:4:exercise:3}Find \(\lambda,\mu\in\mathbb{R}\) for which the matrices
 
 \begin{equation*}
-\left\|\begin{array}{ccc}
+\left(\begin{array}{ccc}
 1&\lambda&\lambda\\
 \lambda&1&\lambda\\
 \lambda&\lambda&1
-\end{array}\right\|,\qquad
-\left\|\begin{array}{ccc}
+\end{array}\right),\qquad
+\left(\begin{array}{ccc}
 1&1&\mu\\
 1&\mu&1\\
 \mu&1&1
-\end{array}\right\|
+\end{array}\right)
 \end{equation*}
 \BookExerciseContinue{}are positive definite.
 

@@ -1,0 +1,1187 @@
+\setcounter{chapter}{2}
+\chapter[\BookHeading{Determinants}{Determinants}]{Determinants}
+\label{book:chapter:3}
+\OriginalAnchor{102}
+Formulas \eqref{book:equation:1:4:3:1} and \eqref{book:equation:1:4:9:1} in § \ref{book:section:1:4} of Chapter \ref{book:chapter:1} give the solutions of square linear systems of orders \(n=2,3\). They suggest that similar formulas might exist for every \(n\).
+
+The question is how to interpret the numerator and denominator in each of these formulas. We will treat them as values of a single ‘universal’ function \(\det\colon M_n(\mathbb{R}) \to \mathbb{R}\) from square matrices of order \(n\) to \(\mathbb{R}\). An effective construction of this function, the determinant, will also answer many of the questions about matrices raised in Chapter \ref{book:chapter:2}. The theory of determinants plays a far wider role in mathematics, and each of its applications suggests a different way to develop it. One of the most natural is geometric. It draws on the analogy between determinants of matrices and volumes of higher-dimensional figures and uses exterior \(n\)-forms. Since this approach requires a little more machinery, we will take an analytic route and rely on geometric intuition only at the outset.
+
+\setcounter{section}{0}
+\section[\BookHeading{Determinants: Construction and Basic Properties}{Determinants: Construction and Basic Properties}]{Determinants: Construction and Basic Properties}
+\BookSectionLabel{book:section:3:1}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:1:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Geometric Motivation}{Geometric Motivation}}
+\textbf{\thesubsection. Geometric Motivation.} We could introduce the general notion of a determinant at once. Let us set that task aside for a moment and look at how to compute the volumes of some of the simplest geometric figures, namely parallelepipeds. To a square matrix \(A = (a_{ij})\) of order \(n\), associate the parallelepiped
+
+\begin{equation*}
+\Pi (A) = \Pi (A ^ {(1)}, A ^ {(2)}, \dots , A ^ {(n)}),
+\end{equation*}
+whose edges are determined by the columns \(A^{(1)}, A^{(2)}, \ldots, A^{(n)}\) of the matrix, that is, by the vectors or points \(A^{(j)} = [a_{1j}, a_{2j}, \ldots, a_{nj}] \in \mathbb{R}^n\). By \(\Pi(A)\) we mean the subset of \(\mathbb{R}^n\) consisting of all points of the form
+
+\begin{equation*}
+x _ {1} A ^ {(1)} + \dots + x _ {n} A ^ {(n)}, \quad 0 \leqslant x _ {i} \leqslant 1
+\end{equation*}
+(Here we have identified column vectors with their endpoints in a rectangular coordinate system.) For \(n = 1\) the parallelepiped is a line segment, and for \(n = 2\) it is a parallelogram.
+
+The volume \(v(\Pi(A))\) of an \(n\)-dimensional parallelepiped is defined inductively. It is the product of the volume \(v(\Pi(A^{(1)},\ldots,\allowbreak A^{(n-1)}))\) of its \((n-1)\)-dimensional base, measured in its hyperplane, which is isometric to \(\mathbb{R}^{n-1}\), and the length \(h\) of the perpendicular \(A^{(n)}P\) from the point \(A^{(n)}\) to the hyperplane containing the base.\footnote{Translator’s note. If the base edges \(A^{(1)},\ldots,\allowbreak A^{(n-1)}\) are linearly dependent, all the edges span a space of dimension less than \(n\), so the parallelepiped has volume zero.} The volume of a
+\OriginalAnchor{103}
+line segment (\(n = 1\)) is of course its length, and that of a parallelogram (\(n = 2\)) is its area. We leave aside the general theory of measuring volumes.
+
+Direct calculation gives the following identities up to sign.
+
+\begin{equation}\label{book:equation:3:1:1:1}
+\begin{array}{c} n = 2: \quad v \big (\Pi (A ^ {(1)}, A ^ {(2)}) \big) = \left| \begin{array}{c c} a _ {1 1} & a _ {1 2} \\ a _ {2 1} & a _ {2 2} \end{array} \right|; \\ n = 3: \quad v \big (\Pi (A ^ {(1)}, A ^ {(2)}, A ^ {(3)}) \big) = \left| \begin{array}{c c c} a _ {1 1} & a _ {1 2} & a _ {1 3} \\ a _ {2 1} & a _ {2 2} & a _ {2 3} \\ a _ {3 1} & a _ {3 2} & a _ {3 3} \end{array} \right| \end{array}
+\end{equation}
+Formulas \eqref{book:equation:1:4:2:1} and \eqref{book:equation:1:4:8:1} in § \ref{book:section:1:4} of Chapter \ref{book:chapter:1} introduce the determinants of matrices of orders 2 and 3, respectively.
+
+It would be tempting to keep formulas like (1) for every configuration of the points \(A^{(1)}\), \(A^{(2)}\), and so on, without making any qualification. To do so, we must use the oriented volume of a parallelepiped, which can be negative. For instance, the segment
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookDiagram{diagram-103}
+\end{minipage}\end{figure}
+
+has oriented length \(a < 0\). For a nondegenerate parallelogram \(\Pi(A^{(1)}, A^{(2)})\), we take the positive area if the ordered pair of vectors \((A^{(1)}, A^{(2)})\) gives the plane \(\mathbb{R}^2\) the same orientation as the basis \((\mathbf{e}_1, \mathbf{e}_2)\), and the negative area otherwise. A degenerate parallelogram has oriented area zero.\footnote{Translator’s note. Linearly dependent sides do not determine an orientation of the plane. Their parallelogram has area zero.} With this convention, we can reverse formula \eqref{book:equation:3:1:1:1} and define for every \(n\) the determinant \(\det A\) of the matrix \(A\) as the oriented volume of the corresponding parallelepiped. We retain the same notation for volume.
+
+\begin{equation*}
+\det A = v (\Pi (A)).
+\end{equation*}
+The basis vector \(\mathbf{e}_{j}\) corresponds to the standard column \(E^{(j)} = [0, \ldots, 1, \ldots, 0]\), so
+
+\begin{equation*}
+A ^ {(j)} = \varphi_ {A} (E ^ {(j)})
+\end{equation*}
+is the image of the unit vector under the linear map \(\varphi_{A}\colon X\mapsto AX\) (see § \ref{book:section:2:3} of Chapter \ref{book:chapter:2}). The image of the unit cube \(\Pi(E)\) under \(\varphi_{A}\) is exactly the parallelepiped \(\Pi(A)\). Since \(v(\Pi(E)) = 1\), the determinant \(\det \varphi_{A} = \det A\) is the factor by which oriented volume is scaled. In fact, applying \(\varphi_{A}\) scales the oriented volume of every figure by \(\det A\), as it does for the unit cube (see \mbox{[IA II]}).
+
+Here are three readily verified properties of the oriented area of a parallelogram.
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+\(v(\Pi(A^{(1)},A^{(2)})) = -v(\Pi(A^{(2)},A^{(1)}));\)
+
+\item 
+\(v\big(\Pi(A^{(1)} + \lambda A^{(2)},A^{(2)})\big) = v\big(\Pi(A^{(1)},A^{(2)})\big);\)
+
+\item 
+\OriginalParagraphAnchor{104}%
+\(v(\Pi (E)) = 1.\)
+
+\end{enumerate}
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{14}{}
+\end{minipage}\end{figure}
+
+We have already discussed properties 1) and 3). Figure \ref{book:figure:14} illustrates property 2) for \(n=2\) using the idea of cutting up one figure and rearranging the pieces to obtain the other. For \(n>3\), properties 1)–3) of the volume of a parallelepiped are harder to visualize, but any theory of determinants must satisfy all three. We will also need further properties of determinants to give a practical algorithm for computing \(\det A\) for any fixed square matrix \(A\), and hence for computing its volume \(v(\Pi(A))\).
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:1:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}The Combinatorial and Analytic Approach}{The Combinatorial and Analytic Approach}}
+\textbf{\thesubsection. The Combinatorial and Analytic Approach.} The familiar notations
+
+\begin{equation}\label{book:equation:3:1:2:1}
+A = \begin{pmatrix} a_{11} & a_{12} & \dots & a_{1n} \\ a_{21} & a_{22} & \dots & a_{2n} \\ \multicolumn{4}{c}{\dotfill} \\ a_{n1} & a_{n2} & \dots & a_{nn} \end{pmatrix},
+\qquad \det A = \begin{vmatrix} a_{11} & a_{12} & \dots & a_{1n} \\ a_{21} & a_{22} & \dots & a_{2n} \\ \multicolumn{4}{c}{\dotfill} \\ a_{n1} & a_{n2} & \dots & a_{nn} \end{vmatrix},
+\end{equation}
+look similar and will recur throughout the book, but they have quite different meanings. The matrix \(A\) is a square array of coefficients, usually numbers. The determinant of order \(n\), written as the same array enclosed in single vertical bars, is a number or expression assigned to \(A\) by the full expansion formula
+
+\begin{equation}\label{book:equation:3:1:3:1}
+\det A = \sum_ {\sigma \in S _ {n}} \varepsilon_ {\sigma} a _ {1, \sigma 1} a _ {2, \sigma 2} \dots a _ {n, \sigma n}.
+\end{equation}
+In other words, the determinant \(\det A\) of a matrix \(A = (a_{ij})\) is the signed sum of all products that take one entry \(a_{ij}\) from each row and each column. In each product the factors appear in row order. The column numbers are the images \(\sigma1, \sigma2, \ldots, \sigma n\) of the row numbers under a permutation \(\sigma \in S_{n}\). The sum in \eqref{book:equation:3:1:3:1} has \(n!\) terms. A term corresponding to an even permutation has positive sign, and a term corresponding to an odd permutation has negative sign. For \(n\geqslant 2\) there are exactly \(n!/2\) terms of each kind, by relation \eqref{book:equation:1:8:11:1} in § \ref{book:section:1:8} of Chapter \ref{book:chapter:1}.\footnote{Translator’s note. For \(n=1\), the only permutation is even, and (3) gives the determinant \(a_{11}\).}
+
+It is easy to check that \eqref{book:equation:3:1:3:1} gives the expressions we already know for \(n = 2\) or 3. Take \(n = 4\) and let \(\sigma = (1\ 2)(3\ 4)\). Then \(\varepsilon_{\sigma} = 1\) and \(a_{1,\sigma1}a_{2,\sigma2}a_{3,\sigma3}a_{4,\sigma4} = a_{12}a_{21}a_{34}a_{43}\).
+
+\OriginalParagraphAnchor{105}%
+Thus the term \(a_{12}a_{21}a_{34}a_{43}\) appears with a plus sign in the determinant of order four. If you know the material in § \ref{book:section:1:8} of Chapter \ref{book:chapter:1} well, a worthwhile exercise is to write out all 24 terms and check the signs carefully. Already at \(n = 5\), however, writing out 120 terms would serve little purpose. Following the ideas in Subsection \ref{book:subsection:3:1:1}, we instead want to deduce directly from \eqref{book:equation:3:1:3:1} all the properties we need for determinants of any order.
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:1:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Basic Properties of Determinants}{Basic Properties of Determinants}}
+\textbf{\thesubsection. Basic Properties of Determinants.} The properties are few. To state them and understand what they mean, we first settle some terminology and notation.
+
+As in Chapter \ref{book:chapter:2}, we use
+
+\begin{equation*}
+\begin{array}{r l r} & A _ {(i)} = (a _ {i 1}, a _ {i 2}, \dots , a _ {i n}), & i = 1, 2, \dots , n, \\ & A ^ {(j)} = [ a _ {1 j}, a _ {2 j}, \dots , a _ {n j} ], & j = 1, 2, \dots , n, \end{array}
+\end{equation*}
+for the \(i\)th row and \(j\)th column, respectively, of the matrix \(A = (a_{ij})\). We can assemble \(A\) from its rows as
+
+\begin{equation*}
+A = \left( A _ {(1)}, A _ {(2)}, \dots , A _ {(n)} \right)
+\end{equation*}
+a column of rows, or from its columns as
+
+\begin{equation*}
+A = (A ^ {(1)}, A ^ {(2)}, \dots , A ^ {(n)})
+\end{equation*}
+a row of columns. We will also call the rows and columns of the \(n \times n\) matrix \(A\) the \emph{rows} and \emph{columns} of the determinant \(|a_{ij}|\) of order \(n\).
+
+By definition, the function \(|\;| = \det\) (short for \emph{determinant}) assigns to a square matrix \(A\) the number \(|A| = \det A\). We want to see how it behaves as the rows or columns of \(A\) vary, treating them as elements of the vector space \(\mathbb{R}^n\). In the spirit of Subsection \ref{book:subsection:1:5:2} of § \ref{book:section:1:5} of Chapter \ref{book:chapter:1}, we can regard \(\det A\) as shorthand for \(\det (A_{(1)}, \ldots, A_{(n)})\) or \(\det(A^{(1)}, \ldots, A^{(n)})\), a function of \(n\) variables, each a vector in \(\mathbb{R}^n\).
+
+We call a function \(\mathcal{D}: (A_{(1)},\ldots,\allowbreak A_{(n)})\mapsto\mathcal{D}(A_{(1)},\ldots,\allowbreak A_{(n)})\) a multilinear function if it is linear in each argument \(A_{(i)}\), that is, if
+
+\begin{equation*}
+\begin{array}{c} \mathcal {D} (A _ {(1)}, \ldots , \alpha A _ {(i)} ^ {\prime} + \beta A _ {(i)} ^ {\prime \prime}, \ldots , A _ {(n)}) = \\ = \alpha \mathcal {D} (A _ {(1)}, \ldots , A _ {(i)} ^ {\prime}, \ldots , A _ {(n)}) + \beta \mathcal {D} (A _ {(1)}, \ldots , A _ {(i)} ^ {\prime \prime}, \ldots , A _ {(n)}) \end{array}
+\end{equation*}
+as in Subsection \ref{book:subsection:2:3:1} of § \ref{book:section:2:3} of Chapter \ref{book:chapter:2}. We call the function \(\mathcal D\)
+\OriginalAnchor{106}
+skew-symmetric if the following holds (see Subsection \ref{book:subsection:1:8:4} of § \ref{book:section:1:8} of Chapter \ref{book:chapter:1}).
+
+\begin{equation}\label{book:equation:3:1:4:1}
+\begin{array}{c} \mathcal {D} (A _ {(1)}, \ldots , A _ {(i)}, A _ {(i + 1)}, \ldots , A _ {(n)}) = \\ \qquad = - \mathcal {D} (A _ {(1)}, \ldots , A _ {(i + 1)}, A _ {(i)}, \ldots , A _ {(n)}), \qquad 1 \leqslant i \leqslant n - 1. \end{array}
+\end{equation}
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:3:1:remark:1}\textbf{\BookStatementHead{neutral}{Remark \BookStatementValue}.} It follows from the definition of a linear function in \eqref{book:equation:2:3:4:1} of § \ref{book:section:2:3} of Chapter \ref{book:chapter:2} that \(\mathcal{D}\) is multilinear precisely when, with \(A_{(1)},\ldots,\allowbreak A_{(i-1)},A_{(i+1)},\ldots,\allowbreak A_{(n)}\) held fixed and \(A_{(i)}=X=(x_{1},\ldots,\allowbreak x_{n})\), we have
+
+\begin{equation*}
+\mathcal {D} (A _ {(1)}, \dots , A _ {(n)}) = \alpha_ {1} x _ {1} + \alpha_ {2} x _ {2} + \dots + \alpha_ {n} x _ {n},
+\end{equation*}
+where the scalars \(\alpha_{1},\ldots ,\alpha_{n}\) are independent of \(x_{1},\ldots ,x_{n}\).
+
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:3:1:remark:2}\textbf{\BookStatementHead{neutral}{Remark \BookStatementValue}.} A multilinear function \(\mathcal D\) is skew-symmetric if and only if
+
+\begin{equation*}\label{book:equation:3:1:4-prime:1}
+\mathcal {D} (A _ {(1)}, \dots , A _ {(i - 1)}, X, X, A _ {(i + 2)}, \dots , A _ {(n)}) = 0, \quad 1 \leqslant i \leqslant n - 1.\tag{\ensuremath{4^{\prime}}}
+\end{equation*}
+Indeed, setting \(A_{(i)} = A_{(i+1)} = X\) in \eqref{book:equation:3:1:4:1} gives \eqref{book:equation:3:1:4-prime:1}. Conversely, take \(X = A_{(i)} + A_{(i+1)}\). Applying \eqref{book:equation:3:1:4-prime:1} and then using the multilinearity of \(\mathcal{D}\) yields
+
+\begin{equation*}
+\begin{array}{c} \mathcal {D} (\ldots , A _ {(i)}, A _ {(i)}, \ldots) + \mathcal {D} (\ldots , A _ {(i + 1)}, A _ {(i + 1)}, \ldots) + \\ \qquad + \mathcal {D} (\ldots , A _ {(i)}, A _ {(i + 1)}, \ldots) + \mathcal {D} (\ldots , A _ {(i + 1)}, A _ {(i)}, \ldots) = \\ \qquad \qquad = \mathcal {D} (\ldots , A _ {(i)} + A _ {(i + 1)}, A _ {(i)} + A _ {(i + 1)}, \ldots) = 0. \end{array}
+\end{equation*}
+The first two terms are zero by \eqref{book:equation:3:1:4-prime:1}, on substituting \(X = A_{(i)}\) and \(X = A_{(i+1)}\), respectively. Thus the last two sum to zero, which is equation \eqref{book:equation:3:1:4:1} written in a different form.
+
+The same definitions and remarks apply to the function \(\mathcal{D}(A^{(1)},\ldots,\allowbreak A^{(n)})\) of column vectors. Moreover, the skew-symmetry condition \eqref{book:equation:3:1:4:1} makes sense for any function \(\mathcal D\colon M^{n}\to\mathbb R\), where \(M^{n}\) is the Cartesian power of a set \(M\). Recall from Lemma \ref{book:statement:1:8:lemma:2} of Chapter \ref{book:chapter:1} that interchanging any two arguments of a skew-symmetric function reverses its sign.
+
+At first sight, formula \eqref{book:equation:3:1:3:1} seems to treat the rows and columns of \(A\) differently. Exchanging the rows and columns of \(A\) gives the transpose \({}^{t}A\) (see Subsection \ref{book:subsection:2:3:3} of § \ref{book:section:2:3} of Chapter \ref{book:chapter:2}). So the issue is whether \(\det A\) and \(\det {}^{t}A\) coincide.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:1:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} The determinant of a square matrix \(A\) equals the determinant of its transpose \({}^{t}A\).
+
+\begin{equation*}
+\det {}^{t}\!A = \det A.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Write \(A = (a_{ij})\) and \(^t A = (a'_{ij})\), where \(a'_{ij} = a_{ji}\). Since \(k = \pi(\pi^{-1}k)\) for every permutation \(\pi \in S_n\) and every index
+\OriginalAnchor{107}
+\(k \in \{1, 2, \ldots, n\}\), reordering the factors in \(a'_{1,\pi1} \ldots a'_{n,\pi n}\) by \(\pi^{-1}\) gives
+
+\begin{equation*}
+\begin{array}{r l} & a _ {1, \pi 1} ^ {\prime} \dots a _ {n, \pi n} ^ {\prime} = a _ {\pi^ {- 1} 1, \pi (\pi^ {- 1} 1)} ^ {\prime} \dots a _ {\pi^ {- 1} n, \pi (\pi^ {- 1} n)} ^ {\prime} = \\ & \qquad \qquad \qquad = a _ {\pi^ {- 1} 1, 1} ^ {\prime} \dots a _ {\pi^ {- 1} n, n} ^ {\prime} = a _ {1, \pi^ {- 1} 1} \dots a _ {n, \pi^ {- 1} n}. \end{array}
+\end{equation*}
+We also have \(\varepsilon_{\pi} = \varepsilon_{\pi^{-1}}\), since \(\varepsilon_{\pi}\varepsilon_{\pi^{-1}} = \varepsilon_{\pi\pi^{-1}} = \varepsilon_{e} = 1\), and \(\{\pi^{-1} \mid \pi \in S_n\} = \{\pi | \pi \in S_n\} = S_n\), since \(\pi \mapsto \pi^{-1}\) is a bijection from \(S_n\) to \(S_n\). Therefore, by \eqref{book:equation:3:1:3:1}, we obtain\footnote{Translator’s note. The intermediate sum in the original retains the primes. The preceding calculation already expresses the product in terms of the entries of the original matrix \(A\).}
+
+\begin{equation*}
+\begin{aligned}
+\det {}^{t}\!A
+ &= \sum_{\pi\in S_n}\varepsilon_{\pi}a'_{1,\pi1}\dots a'_{n,\pi n} \\
+ &= \sum_{\pi\in S_n}\varepsilon_{\pi^{-1}}a_{1,\pi^{-1}1}\dots a_{n,\pi^{-1}n} \\
+ &= \sum_{\sigma\in S_n}\varepsilon_{\sigma}a_{1,\sigma1}\dots a_{n,\sigma n}=\det A.\hspace{.3em}\square
+\end{aligned}
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:3:1:remark:3}\textbf{\BookStatementHead{neutral}{Remark \BookStatementValue}.} By Theorem \ref{book:statement:3:1:theorem:1}, any property of determinants stated in terms of rows also holds for columns, and any property stated in terms of columns also holds for rows.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:1:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} The determinant function \(A \mapsto \det A\) on \(M_n(\mathbb{R})\) has the following properties.
+
+D1. The determinant is a skew-symmetric function of the rows of \(A\). Interchanging any two rows reverses its sign.
+
+D2. The determinant is a multilinear function of the rows of \(A\). It is linear in the entries of any fixed row \(A_{(k)}\) as those entries vary.
+
+D3. \(\det E = 1\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} D1. Let \(A'\) be obtained from \(A\) by interchanging rows \(A_{(s)}, A_{(t)}\). Thus \(A'_{(s)} = A_{(t)}, A'_{(t)} = A_{(s)}, A'_{(i)} = A_{(i)}\) for \(i \neq s, t\). We can write every permutation \(\pi \in S_n\) as \(\pi = \sigma\tau\), where \(\tau = (s, t)\) is a transposition. See expression \eqref{book:equation:1:8:10-prime:1} in Subsection \ref{book:subsection:1:8:3} of § \ref{book:section:1:8} of Chapter \ref{book:chapter:1} for the definition of \(R_\tau\). We obtain
+
+\begin{equation*}
+\begin{aligned}
+\det A'
+ &= \sum_{\pi\in S_n}\varepsilon_{\pi}a'_{1,\pi1}\dots a'_{n,\pi n} \\
+ &= \sum_{\sigma\in S_n}\varepsilon_{\sigma\tau}a'_{1,\sigma\tau1}\dots
+    a'_{s,\sigma\tau s}\dots a'_{t,\sigma\tau t}\dots a'_{n,\sigma\tau n} \\
+ &= \sum_{\sigma\in S_n}\varepsilon_{\sigma\tau}a'_{1,\sigma1}\dots
+    a'_{s,\sigma t}\dots a'_{t,\sigma s}\dots a'_{n,\sigma n}
+\end{aligned}
+\end{equation*}
+\begin{equation*}
+\OriginalDisplayAnchor{108}
+\begin{array}{r l} & = \sum_ {\sigma \in S _ {n}} \varepsilon_ {\sigma \tau} a _ {1, \sigma 1} \dots a _ {t, \sigma t} \dots a _ {s, \sigma s} \dots a _ {n, \sigma n} = \\ & \qquad \qquad \qquad = - \sum_ {\sigma \in S _ {n}} \varepsilon_ {\sigma} a _ {1, \sigma 1} \dots a _ {n, \sigma n} = - \det A. \end{array}
+\end{equation*}
+D2. Let \(A = (a_{ij})\) and suppose \(A_{(k)} = \lambda' A_{(k)}' + \lambda'' A_{(k)}''\), where the primes refer to the auxiliary matrices
+
+\begin{equation*}
+\begin{array}{l} A ^ {\prime} = ( A _ {(1)}, \dots , A _ {(k - 1)}, A _ {(k)} ^ {\prime}, A _ {(k + 1)}, \dots , A _ {(n)} ), \\ A ^ {\prime \prime} = ( A _ {(1)}, \dots , A _ {(k - 1)}, A _ {(k)} ^ {\prime \prime}, A _ {(k + 1)}, \dots , A _ {(n)} ). \end{array}
+\end{equation*}
+By hypothesis,
+
+\begin{equation*}
+a _ {k j} = \lambda^ {\prime} a _ {k j} ^ {\prime} + \lambda^ {\prime \prime} a _ {k j} ^ {\prime \prime}, \quad j = 1, 2, \dots , n.
+\end{equation*}
+By Remark \ref{book:statement:3:1:remark:1}, we can prove that \(\det A\) is linear in the entries of row \(A_{(k)}\) as follows. The definition gives
+
+\begin{equation*}
+\begin{array}{c} \det \left( A _ {(1)}, \ldots , A _ {(k)}, \ldots , A _ {(n)} \right) = \det A = \\ = \sum_ {\sigma \in S _ {n}} \varepsilon_ {\sigma} a _ {1, \sigma 1} \ldots a _ {k, \sigma k} \ldots a _ {n, \sigma n} = \sum_ {\sigma \in S _ {n}} p _ {\sigma} a _ {k, \sigma k}, \end{array}
+\end{equation*}
+where \(p_{\sigma}\) for \(\sigma \in S_n\) are coefficients independent of the entries of \(A_{(k)}\). Collect the terms for those \(\sigma \in S_n\) satisfying \(\sigma k = j\) and put \(\alpha_j = \sum_{\sigma k=j} p_{\sigma}\). The resulting expression is linear in the entries of the row.
+
+\begin{equation*}
+\det \left( \dots , A _ {(k)}, \dots \right) = \sum_ {j = 1} ^ {n} \alpha_ {j} a _ {k j},
+\end{equation*}
+\begin{equation*}
+\begin{array}{c} \det \left( \ldots , \lambda^ {\prime} A _ {(k)} ^ {\prime} + \lambda^ {\prime \prime} A _ {(k)} ^ {\prime \prime}, \ldots \right) = \\ = \sum_ {j = 1} ^ {n} \alpha_ {j} (\lambda^ {\prime} a _ {k j} + \lambda^ {\prime \prime} a _ {k j} ^ {\prime \prime}) = \lambda^ {\prime} \sum_ {j = 1} ^ {n} \alpha_ {j} a _ {k j} ^ {\prime} + \lambda^ {\prime \prime} \sum_ {j = 1} ^ {n} \alpha_ {j} a _ {k j} ^ {\prime \prime} = \\ = \lambda^ {\prime} \det \left( \ldots , A _ {(k)} ^ {\prime}, \ldots \right) + \lambda^ {\prime \prime} \det \left( \ldots , A _ {(k)} ^ {\prime \prime}, \ldots \right). \end{array}
+\end{equation*}
+In short,
+
+\begin{equation*}
+\det A = \lambda^ {\prime} \det A ^ {\prime} + \lambda^ {\prime \prime} \det A ^ {\prime \prime}.
+\end{equation*}
+D3. Clearly, \(\det E = \sum_{\sigma \in S_{n}} \varepsilon_{\sigma} \delta_{1,\sigma1} \ldots \delta_{n,\sigma n} = \varepsilon_{e} \delta_{1,1} \ldots \delta_{n,n} = 1\). \BookProofEnd{}
+
+Several simple consequences of Theorem \ref{book:statement:3:1:theorem:2} will be stated as properties of determinants. We will prove them in the more general setting of any function \(\mathcal{D}: M_{n}(\mathbb{R}) \to \mathbb{R}\) satisfying D1–D2.
+
+\OriginalParagraphAnchor{109}%
+D4. Let \(A \in M_{n}(\mathbb{R})\) and \(\lambda \in \mathbb{R}\). Then
+
+\begin{equation*}
+\det \lambda A = \lambda^ {n} \det A.
+\end{equation*}
+Indeed, successive applications of D2 to rows 1, 2, … give
+
+\begin{equation*}
+\begin{aligned}
+\mathcal D(\lambda A)&=\mathcal D(\lambda A_{(1)},\lambda A_{(2)},\ldots,\lambda A_{(n)})\\
+&=\lambda\mathcal D(A_{(1)},\lambda A_{(2)},\ldots,\lambda A_{(n)})\\
+&=\lambda^2\mathcal D(A_{(1)},A_{(2)},\ldots,\lambda A_{(n)})=\cdots\\
+&=\lambda^n\mathcal D(A_{(1)},A_{(2)},\ldots,A_{(n)})=\lambda^n\mathcal D(A).\hspace{.3em}\square
+\end{aligned}
+\end{equation*}
+D5. A determinant with a zero row equals zero.
+
+Suppose, for example, that \(A_{(k)} = (0, 0, \ldots, 0)\). Then \(2A_{(k)} = (0, 0, \ldots, 0)\) as well, so D2 gives
+
+\begin{equation*}
+\begin{aligned}
+\mathcal D(A)&=\mathcal D(A_{(1)},\ldots,A_{(k)},\ldots,A_{(n)})\\
+&=\mathcal D(A_{(1)},\ldots,2A_{(k)},\ldots,A_{(n)})\\
+&=2\mathcal D(A_{(1)},\ldots,A_{(k)},\ldots,A_{(n)})=2\mathcal D(A),
+\end{aligned}
+\end{equation*}
+which yields \(\mathcal{D}(A)=0\). \BookProofEnd{}
+
+D6. If two rows of a square matrix \(A\) are identical, its determinant is zero.
+
+Again, take any function \(\mathcal{D}\) satisfying D1 and D2. Swapping two identical rows \(A_{(s)}\) and \(A_{(t)}\) of \(A\) leaves the matrix unchanged. By D1 the swap changes the sign of \(\mathcal{D}(A)\), so \(\mathcal{D}(A) = -\mathcal{D}(A)\). Hence \(2\mathcal{D}(A) = 0\) and \(\mathcal{D}(A) = 0\). \BookProofEnd{}
+
+D7. Elementary row operations of type (II) leave the determinant unchanged.
+
+It suffices to consider a single elementary operation. Add to row \(s\) of \(A\) the product of row \(t\) and \(\lambda\), and call the resulting matrix \(A'\). By D2 and D6, the function \(\mathcal{D}\) satisfies\footnote{Translator’s note. The original cites D1 here. Linearity in D2 splits the row sum, and D6 then gives zero for the determinant with two identical rows.}
+
+\begin{equation*}
+\begin{aligned}
+\mathcal D(A')&=\mathcal D(A_{(1)},\ldots,A_{(s)}+\lambda A_{(t)},\ldots,A_{(t)},\ldots)\\
+&=\mathcal D(A_{(1)},\ldots,A_{(s)},\ldots,A_{(t)},\ldots)\\
+&\quad+\lambda\mathcal D(A_{(1)},\ldots,A_{(t)},\ldots,A_{(t)},\ldots)\\
+&=\mathcal D(A_{(1)},\ldots,A_{(s)},\ldots,A_{(t)},\ldots)=\mathcal D(A).\hspace{.3em}\square
+\end{aligned}
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:3:1:remark:4}\textbf{\BookStatementHead{neutral}{Remark \BookStatementValue}.} The preceding proofs show that any function \(\mathcal{D}\colon M_{n}(\mathbb{R})\to\mathbb{R}\) satisfying D1 and D2 also satisfies D4–D7, with \(\mathcal{D}\) in place of \(\det\).
+
+\BookStatementStart\BookNumberedStatement{proposition}{book:statement:3:1:proposition:1}\textbf{\BookStatementHead{result}{Proposition \BookStatementValue.}} Let
+
+\begin{equation}\label{book:equation:3:1:5:1}
+\overline {{A}} = \left(\begin{array}{c c c c} \bar {a} _ {1 1} & \bar {a} _ {1 2} & \dots & \bar {a} _ {1 n} \\ 0 & \bar {a} _ {2 2} & \dots & \bar {a} _ {2 n} \\ \dots & \dots & \dots & \dots \\ 0 & 0 & \dots & \bar {a} _ {n n} \end{array}\right)
+\end{equation}
+\OriginalParagraphAnchor{110}%
+be an upper triangular matrix of order \(n\), let \(E\) be the identity matrix, and let \(\mathcal{D}\colon M_{n}(\mathbb{R}) \to \mathbb{R}\) be any function satisfying D1 and D2. Then
+
+\begin{equation*}
+\mathcal {D} (\overline {{A}}) = \mathcal {D} (E) \bar {a} _ {1 1} \bar {a} _ {2 2} \dots \bar {a} _ {n n}.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By Remark \ref{book:statement:3:1:remark:4}, properties D2 and D7 apply. Using D2, factor \(\bar a_{nn}\) out of \(\mathcal{D}\) to obtain
+
+\begin{equation*}
+\mathcal{D}(\overline A) = \bar {a} _ {n n} \mathcal {D} \left(\left(\begin{array}{cccc} \bar {a} _ {1 1} & \dots & \bar {a} _ {1, n - 1} & \bar {a} _ {1 n} \\ \dots & \dots & \dots & \dots \\ 0 & \dots & \bar {a} _ {n - 1, n - 1} & \bar {a} _ {n - 1, n} \\ 0 & \dots & 0 & 1 \end{array}\right)\right).
+\end{equation*}
+Now perform elementary operations of type (II) on the matrix inside \(\mathcal{D}\) on the right. From row \(i\), for \(i=1,\ldots,\allowbreak n-1\), subtract the last row multiplied by \(\bar{a}_{in}\). The bottom entry in the last column remains 1, the other entries in that column become zero, and all other columns stay the same.\footnote{Translator’s note. The original conflates the starting matrix with the matrix having 1 in the bottom-right entry. Linearity in the last row allows us to factor out \(\bar a_{nn}\) even when \(\bar a_{nn}=0\).} Repeat the argument with the next-to-last row of the resulting matrix and continue upward, factoring \(\bar{a}_{ii}\) out of \(\mathcal{D}\) at each step. After \(n\) steps we obtain
+
+\begin{equation*}
+\mathcal {D} (\overline {{A}}) = \bar {a} _ {n n} \dots \bar {a} _ {1 1} \cdot \mathcal {D} \left(\left(\begin{array}{c c c} 1 & \dots & 0 \\ \dots & \dots & \dots \\ 0 & \dots & 1 \end{array}\right)\right),
+\end{equation*}
+which is the required formula. \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:3:1:corollary:unnumbered}{Corollary}\textbf{\BookStatementHead{result}{Corollary.}} If \(\overline{A}\) is a matrix of the form \eqref{book:equation:3:1:5:1}, then
+
+\begin{equation}\label{book:equation:3:1:6:1}
+\det \overline {{A}} = \bar {a} _ {1 1} \bar {a} _ {2 2} \dots \bar {a} _ {n n}.
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The conclusion follows from Proposition \ref{book:statement:3:1:proposition:1} and \(\det E = 1\) by D3. \BookProofEnd{}
+
+It is useful to give another derivation of \eqref{book:equation:3:1:6:1} based on a more general result that we will use later. We first introduce the following definition.
+
+\BookStatementStart\BookStatementLabel{book:statement:3:1:definition:unnumbered}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} The determinant of the matrix obtained from \(A = (a_{ij})\) by deleting row \(i\) and column \(j\) is denoted by \(M_{ij}\) and called the minor of \(A\) corresponding to \(a_{ij}\). The quantity \(A_{ij} = (-1)^{i+j} M_{ij}\) is called the cofactor of \(a_{ij}\).\footnote{Translator’s note. For a matrix of order \(1\), take the determinant of the empty matrix to be \(1\). With this convention the expansion formulas also hold for matrices of order \(1\).}
+
+\BookStatementStart\BookNumberedStatement{proposition}{book:statement:3:1:proposition:2}\textbf{\BookStatementHead{result}{Proposition \BookStatementValue.}} If
+
+\begin{equation*}
+A = \left(\begin{array}{c c c c} a _ {1 1} & a _ {1 2} & \ldots & a _ {1 n} \\ 0 & a _ {2 2} & \ldots & a _ {2 n} \\ \ldots & \ldots & \ldots & \ldots \\ 0 & a _ {n 2} & \ldots & a _ {n n} \end{array}\right),
+\end{equation*}
+\OriginalParagraphAnchor{111}%
+then
+
+\begin{equation*}
+\det A = a _ {1 1} M _ {1 1} = a _ {1 1} A _ {1 1}.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By Theorem \ref{book:statement:3:1:theorem:1}, \(\det A = \det {}^{t}A\). All entries in the first column \(A^{(1)}\) vanish except possibly \(a_{11}\), so \(a_{\pi1,1} = 0\) when \(\pi1 \neq 1\), and
+
+\begin{equation*}
+\begin{aligned}
+\det A&=\sum_{\pi\in S_n}\varepsilon_\pi a_{\pi 1,1}a_{\pi 2,2}\cdots a_{\pi n,n}\\
+&=\sum_{\substack{\pi\in S_n\\ \pi 1=1}}\varepsilon_\pi a_{1,1}a_{\pi 2,2}\cdots a_{\pi n,n}.
+\end{aligned}
+\end{equation*}
+The permutations \(\pi \in S_{n}\) that fix 1 can be identified with the set \(S_{n-1}\) of permutations of \(\{2, 3, \ldots, n\}\). Thus
+
+\begin{equation*}
+\begin{array}{c} \det A = a _ {1 1} \sum_ {\sigma \in S _ {n - 1}} \varepsilon_ {\sigma} a _ {\sigma 2, 2} \dots a _ {\sigma n, n} = \\ = a _ {1 1} \left| \begin{array}{c c c} a _ {2 2} & \ldots & a _ {2 n} \\ \ldots & \ldots & \ldots \\ a _ {n 2} & \ldots & a _ {n n} \end{array} \right| = a _ {1 1} M _ {1 1}.\hspace{.3em}\square \end{array}
+\end{equation*}
+Applying Proposition \ref{book:statement:3:1:proposition:2} to the upper triangular matrix \(\overline{A}\) gives \(\det \overline{A} = \bar{a}_{11}\overline{M}_{11}\), where
+
+\begin{equation*}
+\overline {{M}} _ {1 1} = \left| \begin{array}{c c c c} \bar {a} _ {2 2} & & & * \\ & \ddots & & \\ 0 & & \ddots & \\ & & & \bar {a} _ {n n} \end{array} \right|
+\end{equation*}
+is a determinant of the same form and of order one less. Induction now gives \eqref{book:equation:3:1:6:1}.
+
+These properties make it relatively easy to compute determinants of order \(n\). One method is to reduce the matrix \(A = (a_{ij})\) to triangular form using elementary row operations, as in § \ref{book:section:1:3} of Chapter \ref{book:chapter:1}. Suppose this produces the matrix \(\overline{A}\) of the form \eqref{book:equation:3:1:5:1}. Let \(q\) be the number of operations of type (I) used, with any number of operations of type (II). The latter leave the determinant unchanged by D7, and each operation of type (I) multiplies it by \(-1\). Thus \(\det\overline{A} = (-1)^{q} \det A\). By \eqref{book:equation:3:1:6:1},
+
+\begin{equation*}
+\det \overline {{A}} = \bar {a} _ {1 1} \bar {a} _ {2 2} \dots \bar {a} _ {n n}.
+\end{equation*}
+Consequently,
+
+\begin{equation}\label{book:equation:3:1:7:1}
+\det A = (- 1) ^ {q} \bar {a} _ {1 1} \bar {a} _ {2 2} \dots \bar {a} _ {n n}.
+\end{equation}
+This gives a formula for computing \(\det A\).
+
+We now use \eqref{book:equation:3:1:7:1} to establish an important fact about the role of D1–D3.
+
+\BookStatementStart\OriginalAnchor{112}\BookNumberedStatement{theorem}{book:statement:3:1:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Let \(\mathcal{D}\colon M_{n}(\mathbb{R})\to\mathbb{R}\) satisfy the following conditions.
+
+\BookHangingLabel{0}{i)}Interchanging any two adjacent rows of \(A \in M_n(\mathbb{R})\) changes the sign of \(\mathcal{D}(A)\).
+
+\BookHangingLabel{0}{ii)}\(\mathcal{D}(A)\) is a linear function of the entries in each row of \(A\). Taken together, these conditions say that \(\mathcal{D}(A)\) is a skew-symmetric multilinear function of the rows of the matrix.
+
+Then
+
+\begin{equation*}
+\mathcal {D} (A) = \mathcal {D} (E) \cdot \det A.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} As we know, condition i) is equivalent to \(\mathcal{D}(A)\) changing sign when any two rows are interchanged, that is, under any elementary operation of type (I). By Remark \ref{book:statement:3:1:remark:4}, \(\mathcal{D}(A)\) also satisfies D4–D7. In particular, \(\mathcal{D}(A)\) is unchanged when an elementary operation of type (II) is applied to the rows of \(A\).
+
+Use elementary row operations to reduce \(A\) to the triangular form \eqref{book:equation:3:1:5:1}, in which some of the \(\bar a_{ii}\) may be zero. By the preceding argument and (7), we have
+
+\begin{equation*}
+\begin{array}{c} \det A = (- 1) ^ {q} \det \overline {{A}} = (- 1) ^ {q} \bar {a} _ {1 1} \bar {a} _ {2 2} \dots \bar {a} _ {n n}, \\ \mathcal {D} (A) = (- 1) ^ {q} \mathcal {D} (\overline {{A}}), \end{array}
+\end{equation*}
+where \(q\) is the number of type (I) operations used in passing from \(A\) to \(\overline{A}\). The required identity \(\mathcal{D}(A)=\mathcal{D}(E)\det A\) follows immediately from Proposition \ref{book:statement:3:1:proposition:1}. \BookProofEnd{}
+
+Thus D1–D3 characterize \(\det\) uniquely, which is why we called them the basic properties of the determinant. We could have defined the determinant from the start as a function \(\mathcal{D}\) satisfying D1–D3. We would then have had to prove that such a function exists. Here its existence follows from the explicit construction (3).
+
+We omitted the normalization condition \(\mathcal{D}(E)=1\) from Theorem \ref{book:statement:3:1:theorem:3} with later applications in mind.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:3:1:exercise:1}Express the skew-symmetric function \(\Delta\): \(\mathbb{R}^3 \to \mathbb{R}\) of three variables given by
+
+\begin{equation*}
+\Delta (x, y, z) = (y - x) (z - x) (z - y)
+\end{equation*}
+\BookExerciseContinue{}as a determinant of order three.
+
+\BookExerciseStart{2}{}{book:statement:3:1:exercise:2}Let \(A = (a_{ij})\) and \(A' = (a'_{ij})\) be two \(n \times n\) matrices with determinants \(\Delta\) and \(\Delta'\). Compare \(\Delta\) and \(\Delta'\) in the following cases.
+
+\BookHangingLabel{2}{a)}\(a_{ij}^{\prime} = 2^{i - j}a_{ij}\);
+
+\BookHangingLabel{2}{b)}\(a_{ij}^{\prime} = a_{n + 1 - i,j}\);
+
+\BookHangingLabel{2}{c)}\(a_{ij}^{\prime} = a_{n + 1 - i,n + 1 - j}\).
+
+\BookExerciseStart{3}{}{book:statement:3:1:exercise:3}\OriginalAnchor{113}Show that
+
+\begin{equation*}
+\left| \begin{array}{c c c c c c} 1 & 1 & 1 & \dots & 1 & 1 \\ 1 & 2 & 1 & \dots & 1 & 1 \\ 1 & 1 & 3 & \dots & 1 & 1 \\ 1 & 1 & 1 & \dots & n & 1 \\ 1 & 1 & 1 & \dots & 1 & n + 1 \end{array} \right| = n!.
+\end{equation*}
+\setcounter{section}{1}
+\section[\BookHeading{Further Properties of Determinants}{Further Properties of Determinants}]{Further Properties of Determinants}
+\BookSectionLabel{book:section:3:2}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:2:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Expansion of a Determinant Along a Column or Row}{Expansion of a Determinant Along a Column or Row}}
+\textbf{\thesubsection. Expansion of a Determinant Along a Column or Row.} There is a systematic method for evaluating a determinant by reducing it to determinants of smaller order. The method uses the minor \(M_{ij}\) and the cofactor \(A_{ij}\) defined in § \ref{book:section:3:1}.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:2:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Let \(A = (a_{ij}) \in M_n(\mathbb{R})\). The following formulas hold.
+
+\begin{equation}\label{book:equation:3:2:1:1}
+\det A = \sum_ {i = 1} ^ {n} (- 1) ^ {i + j} a _ {i j} M _ {i j} = \sum_ {i = 1} ^ {n} a _ {i j} A _ {i j}
+\end{equation}
+(expansion of the determinant along column \(j\));
+
+\begin{equation}\label{book:equation:3:2:2:1}
+\det A = \sum_ {j = 1} ^ {n} (- 1) ^ {i + j} a _ {i j} M _ {i j} = \sum_ {j = 1} ^ {n} a _ {i j} A _ {i j}
+\end{equation}
+(expansion of the determinant along row \(i\)).
+
+In other words, the determinant of a matrix \(A\) equals the sum of the products of the entries of any one column or row with their respective cofactors.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} 1) Apply D1 and D2 first to columns and then to rows to obtain the following chain of equalities.
+
+\begin{equation*}
+\begin{aligned}
+\det A &= \left| \begin{array}{c c c c c} a _ {1 1} & \dots & a _ {1 j} & \dots & a _ {1 n} \\ a _ {2 1} & \dots & a _ {2 j} & \dots & a _ {2 n} \\ \dots & \dots & \dots & \dots & \dots \\ a _ {n 1} & \dots & a _ {n j} & \dots & a _ {n n} \end{array} \right|\\
+&= \left| \begin{array}{c c c c c} a _ {1 1} & \dots & a _ {1 j} & \dots & a _ {1 n} \\ a _ {2 1} & \dots & 0 & \dots & a _ {2 n} \\ \dots & \dots & \dots & \dots & \dots \\ a _ {n 1} & \dots & 0 & \dots & a _ {n n} \end{array} \right| + \left| \begin{array}{c c c c c} a _ {1 1} & \dots & 0 & \dots & a _ {1 n} \\ a _ {2 1} & \dots & a _ {2 j} & \dots & a _ {2 n} \\ \dots & \dots & \dots & \dots & \dots \\ a _ {n 1} & \dots & 0 & \dots & a _ {n n} \end{array} \right| + \dots
+\end{aligned}
+\end{equation*}
+\begingroup\allowdisplaybreaks[1]
+\begin{align*}
+\OriginalDisplayAnchor{114}
+&\ldots + \left| \begin{array}{ccccc} a _ {1 1} & \ldots & 0 & \ldots & a _ {1 n} \\ a _ {2 1} & \ldots & 0 & \ldots & a _ {2 n} \\ \ldots & \ldots & \ldots & \ldots & \ldots \\ a _ {n 1} & \ldots & a _ {n j} & \ldots & a _ {n n} \end{array} \right|\\
+&= \sum_ {i = 1} ^ {n} \left| \begin{array}{ccccccc} a _ {1 1} & \ldots & a _ {1, j - 1} & 0 & a _ {1, j + 1} & \ldots & a _ {1 n} \\ \ldots & \ldots & \ldots & \ldots & \ldots & \ldots & \ldots \\ a _ {i 1} & \ldots & a _ {i, j - 1} & a _ {i j} & a _ {i, j + 1} & \ldots & a _ {i n} \\ \ldots & \ldots & \ldots & \ldots & \ldots & \ldots & \ldots \\ a _ {n 1} & \ldots & a _ {n, j - 1} & 0 & a _ {n, j + 1} & \ldots & a _ {n n} \end{array} \right|\\
+&= \sum_ {i = 1} ^ {n} (- 1) ^ {j - 1} \left| \begin{array}{ccccccc} 0 & a _ {1 1} & \ldots & a _ {1, j - 1} & a _ {1, j + 1} & \ldots & a _ {1 n} \\ \ldots & \ldots & \ldots & \ldots & \ldots & \ldots & \ldots \\ a _ {i j} & a _ {i 1} & \ldots & a _ {i, j - 1} & a _ {i, j + 1} & \ldots & a _ {i n} \\ \ldots & \ldots & \ldots & \ldots & \ldots & \ldots & \ldots \\ 0 & a _ {n 1} & \ldots & a _ {n, j - 1} & a _ {n, j + 1} & \ldots & a _ {n n} \end{array} \right|\\
+&= \sum_ {i = 1} ^ {n} (- 1) ^ {(j - 1) + (i - 1)}\\
+&\quad \times \left| \begin{array}{ccccccc} a _ {i j} & a _ {i 1} & \ldots & a _ {i, j - 1} & a _ {i, j + 1} & \ldots & a _ {i n} \\ 0 & a _ {1 1} & \ldots & a _ {1, j - 1} & a _ {1, j + 1} & \ldots & a _ {1 n} \\ \ldots & \ldots & \ldots & \ldots & \ldots & \ldots & \ldots \\ 0 & a _ {i - 1, 1} & \ldots & a _ {i - 1, j - 1} & a _ {i - 1, j + 1} & \ldots & a _ {i - 1, n} \\ 0 & a _ {i + 1, 1} & \ldots & a _ {i + 1, j - 1} & a _ {i + 1, j + 1} & \ldots & a _ {i + 1, n} \\ \ldots & \ldots & \ldots & \ldots & \ldots & \ldots & \ldots \\ 0 & a _ {n 1} & \ldots & a _ {n, j - 1} & a _ {n, j + 1} & \ldots & a _ {n n} \end{array} \right|\\
+&= \sum_ {i = 1} ^ {n} (- 1) ^ {i + j} a _ {i j} M _ {i j}.
+\end{align*}
+\endgroup
+The last equality follows from Proposition \ref{book:statement:3:1:proposition:2} of § \ref{book:section:3:1} applied to the matrix
+
+\begin{equation*}
+A ^ {\prime} = \left(\begin{array}{c c c c} a _ {1 1} ^ {\prime} & a _ {1 2} ^ {\prime} & \ldots & a _ {1 n} ^ {\prime} \\ 0 & a _ {2 2} ^ {\prime} & \ldots & a _ {2 n} ^ {\prime} \\ \ldots & \ldots & \ldots & \ldots \\ 0 & a _ {n 2} ^ {\prime} & \ldots & a _ {n n} ^ {\prime} \end{array}\right)
+\end{equation*}
+with \(a_{11}^{\prime}=a_{ij}\) and \(M_{11}^{\prime}=M_{ij}\). The first row starts with the selected entry, followed in order by the entries of row \(i\) of the original matrix with the entry in column \(j\) omitted.\footnote{Translator’s note. The original gives identities for the second and last entries of the first row that require \(1<j<n\). The same rule applies to the first and last columns. Put the selected entry first and leave the remaining entries in their original order.} By definition, \(A_{ij}=(-1)^{i+j}M_{ij}\), which proves \eqref{book:equation:3:2:1:1}.
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{1}
+\item 
+Put \(^{t}A = (a_{ji}')\), with \(a_{ji}' = a_{ij}\). The minor corresponding to \(a_{ji}'\) in \(\det {}^{t}A\) is \(M_{ji}' = M_{ij}\). By part 1),
+
+\end{enumerate}
+\begin{equation*}
+\begin{aligned}
+\det A&=\det {}^t A=\sum_{j=1}^{n}(-1)^{j+i}a_{ji}'M_{ji}'\\
+&=\sum_{j=1}^{n}(-1)^{i+j}a_{ij}M_{ij},
+\end{aligned}
+\end{equation*}
+\OriginalParagraphAnchor{115}%
+which gives \eqref{book:equation:3:2:2:1}. A shorter argument would be to invoke Remark \ref{book:statement:3:1:remark:3} of § \ref{book:section:3:1} directly. \BookProofEnd{}
+
+The next two examples illustrate the determinant properties we have obtained.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:2:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The determinant
+
+\begin{equation*}
+\Delta_ {n} = \left| \begin{array}{c c c c} 1 & 1 & \dots & 1 \\ x _ {1} & x _ {2} & \dots & x _ {n} \\ x _ {1} ^ {2} & x _ {2} ^ {2} & \dots & x _ {n} ^ {2} \\ \dots \dots \\ x _ {1} ^ {n - 1} & x _ {2} ^ {n - 1} & \dots & x _ {n} ^ {n - 1} \end{array} \right| = \Delta (x _ {1}, x _ {2}, \ldots , x _ {n}),
+\end{equation*}
+known as the Vandermonde determinant, is given by the formula
+
+\begin{equation}\label{book:equation:3:2:3:1}
+\Delta_ {n} = \prod_ {1 \leqslant i <   j \leqslant n} (x _ {j} - x _ {i}),
+\end{equation}
+or, written out more explicitly,
+
+\begin{equation*}
+\begin{aligned}
+\Delta_n&=(x_2-x_1)(x_3-x_1)\cdots(x_n-x_1)\\
+&\quad\times(x_3-x_2)\cdots(x_n-x_2)\cdots(x_n-x_{n-1})
+\end{aligned}
+\end{equation*}
+(see also Exercise \ref{book:statement:3:1:exercise:1} of § \ref{book:section:3:1}). In particular, if \(x_{1},\ldots,\allowbreak x_{n}\) are pairwise distinct, the Vandermonde determinant is nonzero. This property is used frequently. By Theorem \ref{book:statement:3:1:theorem:1} of § \ref{book:section:3:1} we also have
+
+\begin{equation*}
+\Delta_ {n} = \left| \begin{array}{c c c c c} 1 & x _ {1} & x _ {1} ^ {2} & \dots & x _ {1} ^ {n - 1} \\ 1 & x _ {2} & x _ {2} ^ {2} & \dots & x _ {2} ^ {n - 1} \\ \dots \dots \\ 1 & x _ {n} & x _ {n} ^ {2} & \dots & x _ {n} ^ {n - 1} \end{array} \right|.
+\end{equation*}
+We prove \eqref{book:equation:3:2:3:1} by induction on \(n\). Assume \eqref{book:equation:3:2:3:1} holds for \(\Delta_{m}, m < n\). Return to the first displayed form of the determinant in this example. By D7, from row \(i\) of \(\Delta_{n}\) subtract the preceding row multiplied by \(x_{1}\), processing the rows in the order \(i=n,n-1,\ldots,\allowbreak 2\).\footnote{Translator’s note. The original leaves the order of operations implicit. Working from bottom to top ensures that the row being subtracted has not yet changed.} This gives
+
+\begin{equation*}
+\Delta_ {n} = \left| \begin{array}{c c c c} 1 & 1 & \dots & 1 \\ 0 & x _ {2} - x _ {1} & \dots & x _ {n} - x _ {1} \\ 0 & x _ {2} ^ {2} - x _ {2} x _ {1} & \dots & x _ {n} ^ {2} - x _ {n} x _ {1} \\ \dots \dots \\ 0 & x _ {2} ^ {n - 1} - x _ {2} ^ {n - 2} x _ {1} & \dots & x _ {n} ^ {n - 1} - x _ {n} ^ {n - 2} x _ {1} \end{array} \right|.
+\end{equation*}
+Now expand \(\Delta_{n}\) down the first column. The resulting minor has order \(n-1\). From its column \(j\) (where \(j=1,2,\ldots,\allowbreak n-1\)), factor out \(x_{j+1}-x_{1}\) by D2 for columns.\footnote{Translator’s note. The original cites D1 here. Factoring a common scalar out of one column uses linearity.} We obtain
+
+\begin{equation*}
+\begin{aligned}
+\Delta_ {n} &= (x _ {n} - x _ {1}) (x _ {n - 1} - x _ {1}) \dots (x _ {2} - x _ {1})\\
+&\quad\times\left| \begin{array}{c c c c} 1 & 1 & \dots & 1 \\ x _ {2} & x _ {3} & \dots & x _ {n} \\ \dots \dots \\ x _ {2} ^ {n - 2} & x _ {3} ^ {n - 2} & \dots & x _ {n} ^ {n - 2} \end{array} \right|\\
+&=(x _ {n} - x _ {1}) (x _ {n - 1} - x _ {1}) \dots (x _ {2} - x _ {1}) \cdot \Delta (x _ {2}, x _ {3}, \dots , x _ {n}),
+\end{aligned}
+\end{equation*}
+which agrees with \eqref{book:equation:3:2:3:1}, since the induction hypothesis gives
+
+\begin{equation*}
+\Delta (x _ {2}, \dots , x _ {n}) = \prod_ {2 \leqslant i <   j \leqslant n} (x _ {j} - x _ {i}).
+\end{equation*}
+\BookStatementStart\OriginalAnchor{116}\BookNumberedStatement{example}{book:statement:3:2:example:2}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The matrix \(A = (a_{ij})\) of the form
+
+\begin{equation*}
+A = \left(\begin{array}{c c c c c} 0 & a _ {1 2} & a _ {1 3} & \dots & a _ {1 n} \\ - a _ {1 2} & 0 & a _ {2 3} & \dots & a _ {2 n} \\ - a _ {1 3} & - a _ {2 3} & 0 & \dots & a _ {3 n} \\ \dots \dots \\ - a _ {1 n} & - a _ {2 n} & - a _ {3 n} & \dots & 0 \end{array}\right)
+\end{equation*}
+is called a skew-symmetric matrix. Its determinant is also called skew-symmetric. In other words, \({}^{t}A = -A\). By Theorem \ref{book:statement:3:1:theorem:1} of § \ref{book:section:3:1},
+
+\begin{equation*}
+\det A = \det({}^{t}A) = \det (- A) = (- 1) ^ {n} \det A,
+\end{equation*}
+so \([1 + (-1)^{n-1}] \det A = 0\). If \(n\) is odd, then \(\det A = 0\). Thus the determinant of every skew-symmetric matrix of odd order is zero.
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:2:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Determinants of Special Matrices}{Determinants of Special Matrices}}
+\textbf{\thesubsection. Determinants of Special Matrices.} The more zeros the matrix \(A\) has and the more conveniently they are placed, the easier it is to compute \(\det A\). In some cases this intuition leads to an exact formula. For example, by formula \eqref{book:equation:3:1:6:1} of § \ref{book:section:3:1}, the determinant of an upper or lower triangular matrix is the product of its main diagonal entries. Here is another important special case.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:2:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Let \(D\) be a determinant of order \(n + m\) with zeros at the intersection of the first \(n\) columns and the last \(m\) rows. Then
+
+\begin{equation*}
+\begin{array}{c} \left| \begin{array}{cccccc} a _ {1 1} & \dots & a _ {1 n} & a _ {1, n + 1} & \dots & a _ {1, n + m} \\ \dots & \dots & \dots & \dots & \dots & \dots \\ a _ {n 1} & \dots & a _ {n n} & a _ {n, n + 1} & \dots & a _ {n, n + m} \\ 0 & \dots & 0 & b _ {1 1} & \dots & b _ {1 m} \\ \dots & \dots & \dots & \dots & \dots & \dots \\ 0 & \dots & 0 & b _ {m 1} & \dots & b _ {m m} \\ \end{array} \right| \\[2pt] = \left| \begin{array}{ccc} a _ {1 1} & \dots & a _ {1 n} \\ \dots & \dots & \dots \\ a _ {n 1} & \dots & a _ {n n} \\ \end{array} \right| \cdot \left| \begin{array}{ccc} b _ {1 1} & \dots & b _ {1 m} \\ \dots & \dots & \dots \\ b _ {m 1} & \dots & b _ {m m} \\ \end{array} \right| \end{array}
+\end{equation*}
+(the determinant on the left is called a quasi-triangular determinant, or a determinant with a corner of zeros).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Fix the \(n(n+m)\) entries \(a_{ij}\) and regard \(D\) as a function of the entries \(b_{kl}\) of the square matrix \(B\) of order \(m\). In this way we obtain a function of \(B\), namely \(D = \mathcal{D}(B)\).
+
+Multilinearity and skew-symmetry of \(D\) in the last \(m\) rows give the corresponding properties of \(\mathcal{D}(B)\) in the rows of \(B\). We may therefore apply Theorem \ref{book:statement:3:1:theorem:3} of § \ref{book:section:3:1} to \(\mathcal{D}(B)\) and obtain \(\mathcal{D}(B)=\mathcal{D}(E)\det B\). By
+\OriginalAnchor{117}
+the definition of \(\mathcal{D}\) we have
+
+\begin{equation*}
+\mathcal {D} (E) = \left| \begin{array}{c c c c c c} a _ {1 1} & \dots & a _ {1 n} & a _ {1, n + 1} & \dots & a _ {1, n + m} \\ \dots & \dots & \dots & \dots & \dots & \dots \\ a _ {n 1} & \dots & a _ {n n} & a _ {n, n + 1} & \dots & a _ {n, n + m} \\ 0 & \dots & 0 & 1 & \dots & 0 \\ \dots & \dots & \dots & \dots & \dots & \dots \\ 0 & \dots & 0 & 0 & \dots & 1 \end{array} \right|.
+\end{equation*}
+Expand \(\mathcal{D}(E)\) along the last row by formula \eqref{book:equation:3:2:2:1}, then along the next-to-last row, and so on. Repeating this operation \(m\) times gives \(\mathcal{D}(E)=\det A\), where
+
+\begin{equation*}
+A = \left(\begin{array}{c c c} a _ {1 1} & \dots & a _ {1 n} \\ \dots \dots \\ a _ {n 1} & \dots & a _ {n n} \end{array}\right).
+\end{equation*}
+It follows that \(D = \mathcal{D}(B) = \det A \cdot \det B.\) \BookProofEnd{}
+
+In block notation the formula in Theorem \ref{book:statement:3:2:theorem:2} takes the more compact form
+
+\begin{equation}\label{book:equation:3:2:4:1}
+\det \left(\begin{array}{c c} A & C \\ 0 & B \end{array}\right) = \det A \cdot \det B.
+\end{equation}
+Here \(A\) and \(B\) are square, while the zero matrix and \(C\) are rectangular. Using Theorem \ref{book:statement:3:1:theorem:1} of § \ref{book:section:3:1} together with Theorem \ref{book:statement:3:2:theorem:2}, or repeating the proof of Theorem \ref{book:statement:3:2:theorem:2}, we readily obtain
+
+\begin{equation*}
+\det \left(\begin{array}{cc} A & 0 \\ C & B \end{array}\right) = \det A \cdot \det B.\hspace{.3em}\square
+\end{equation*}
+One might try to use the same formula for \(\det \left(\begin{matrix}C&A\\ B&0\end{matrix}\right)\), but \(\left|\begin{matrix}0&1\\ 1&0\end{matrix}\right|= -1\) is an immediate counterexample. The difficulty is the sign. The correct formula follows by permuting rows or columns to bring \(\left(\begin{matrix}C&A\\ B&0\end{matrix}\right)\) to the form \(\left(\begin{matrix}B&0\\ C&A\end{matrix}\right)\) or \(\left(\begin{matrix}A&C\\ 0&B\end{matrix}\right)\).
+
+A simpler argument uses Theorem \ref{book:statement:3:1:theorem:3} of § \ref{book:section:3:1}, as before. Indeed,
+
+\begin{equation*}
+\det \left(\begin{array}{c c} C & A \\ B & 0 \end{array}\right) = \det \left(\begin{array}{c c} C & A \\ E & 0 \end{array}\right) \cdot \det B.
+\end{equation*}
+\OriginalParagraphAnchor{118}%
+Applying formula \eqref{book:equation:3:2:2:1} \(m\) times gives
+
+\begin{equation*}
+\begin{array}{c} \det \left(\begin{array}{c c} C & A \\ E _ {m} & 0 \end{array}\right) = \left| \begin{array}{c c c c c c} & & & a _ {1 1} & \ldots & a _ {1 n} \\ & * & & \dots \dots \\ & & & a _ {n 1} & \ldots & a _ {n n} \\ 1 & \ldots & 0 & 0 & \ldots & 0 \\ \dots \dots \\ 0 & \ldots & 1 & 0 & \ldots & 0 \end{array} \right| \\[2pt] = (- 1) ^ {(n + 2) + (n + 4) + \ldots + (n + 2 m)} \det A = (- 1) ^ {n m} \det A. \end{array}
+\end{equation*}
+We conclude that if \(A\) and \(B\) are square matrices of orders \(n\) and \(m\), respectively, then
+
+\begin{equation}\label{book:equation:3:2:5:1}
+\det \left(\begin{array}{c c} C & A \\ B & 0 \end{array}\right) = (- 1) ^ {n m} \det A \cdot \det B.
+\end{equation}
+Formulas \eqref{book:equation:3:2:4:1} and \eqref{book:equation:3:2:5:1} are special cases of Laplace’s general theorem on determinant expansion. We use that theorem relatively seldom and refer interested readers to the exercises at the end of the next section.
+
+The next theorem is particularly important for the theory of determinants.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:2:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Let \(A\) and \(B\) be square matrices of order \(n\). Then
+
+\begin{equation*}
+\det A B = \det A \cdot \det B.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Formulas \eqref{book:equation:2:3:7:1} and \eqref{book:equation:2:3:9:1} of § \ref{book:section:2:3} in Chapter \ref{book:chapter:2} express the entries \(c_{ij}\) of \((c_{ij}) = AB = (a_{ij})(b_{ij})\) in terms of the entries of \(A\) and \(B\). Thus row \(i\) of \((AB)_{(i)}\) can be written as
+
+\begin{equation*}
+\begin{array}{c} (A B) _ {(i)} = (A _ {(i)} B ^ {(1)}, A _ {(i)} B ^ {(2)}, \ldots , A _ {(i)} B ^ {(n)}), \\ A _ {(i)} B ^ {(j)} = \sum_ {k = 1} ^ {n} a _ {i k} b _ {k j}. \end{array}
+\end{equation*}
+Fix \(B\) and, for each matrix \(A\), put
+
+\begin{equation*}
+\mathcal {D} _ {B} (A) = \det A B.
+\end{equation*}
+We show that \(\mathcal{D} = \mathcal{D}_B\) satisfies conditions i) and ii) of Theorem \ref{book:statement:3:1:theorem:3} in § \ref{book:section:3:1}. Interchange \(A_{(s)}\) and \(A_{(t)}\). Since rows \(s\) and \(t\) of \(AB\) are
+
+\begin{equation*}
+(A _ {(s)} B ^ {(1)}, \ldots , A _ {(s)} B ^ {(n)}), (A _ {(t)} B ^ {(1)}, \ldots , A _ {(t)} B ^ {(n)}),
+\end{equation*}
+\OriginalParagraphAnchor{119}%
+these rows of the product are also interchanged. By property D1 of § \ref{book:section:3:1},
+
+\begin{equation*}
+\begin{array}{c} \mathcal {D} (\ldots , A _ {(s)}, \ldots , A _ {(t)}, \ldots) = \mathcal {D} (A) = \\ \qquad = \det A B = \det [ \ldots , (A B) _ {(s)}, \ldots , (A B) _ {(t)}, \ldots ] = \\ \qquad = - \det [ \ldots , (A B) _ {(t)}, \ldots , (A B) _ {(s)}, \ldots ] = - \mathcal {D} (\ldots , A _ {(t)}, \ldots , A _ {(s)}, \ldots). \end{array}
+\end{equation*}
+Now \(\det AB\) is a linear function of the entries of row \(i\), namely \((AB)_{(i)}\):
+
+\begin{equation*}
+\det A B = \lambda_ {1} A _ {(i)} B ^ {(1)} + \lambda_ {2} A _ {(i)} B ^ {(2)} + \dots + \lambda_ {n} A _ {(i)} B ^ {(n)}.
+\end{equation*}
+Therefore
+
+\begin{equation*}
+\mathcal {D} (A) = \sum_ {j = 1} ^ {n} \lambda_ {j} \sum_ {k = 1} ^ {n} a _ {i k} b _ {k j} = \sum_ {k = 1} ^ {n} a _ {i k} \sum_ {j = 1} ^ {n} \lambda_ {j} b _ {k j} = \sum_ {k = 1} ^ {n} \mu_ {k} a _ {i k},
+\end{equation*}
+where \(\mu_{k}=\sum_{j=1}^{n}\lambda_{j}b_{kj}\) is a scalar independent of the entries in the \(i\)th row \(A_{(i)}\) of \(A\).
+
+Thus \(D\) is linear in the entries of row \(i\) of \(A\).
+
+This establishes both conditions of Theorem \ref{book:statement:3:1:theorem:3} in § \ref{book:section:3:1}, so \(\mathcal{D}(A) = \mathcal{D}(E) \cdot \det A\). By definition, \(\mathcal{D}(E) = \det EB = \det B\), which proves the formula. \BookProofEnd{}
+
+Theorem \ref{book:statement:3:2:theorem:3} is fairly easy to verify directly for \(n = 2\), but already rather laborious for \(n = 3\). A shorter argument valid in general uses properties D1–D2 and Theorems \ref{book:statement:3:2:theorem:1} and \ref{book:statement:3:2:theorem:2}. See Exercise \ref{book:statement:3:2:exercise:3}.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:3:2:exercise:1}The integers 1798, 2139, 3255, and 4867 are divisible by 31. Without calculating the determinant, show that the fourth-order determinant
+
+\begin{equation*}
+\left| \begin{array}{c c c c} 1 & 7 & 9 & 8 \\ 2 & 1 & 3 & 9 \\ 3 & 2 & 5 & 5 \\ 4 & 8 & 6 & 7 \end{array} \right|
+\end{equation*}
+\BookExerciseContinue{}is also divisible by 31.
+
+\BookExerciseStart{2}{}{book:statement:3:2:exercise:2}Show that every skew-symmetric determinant \(|a_{ij}|\) of order four with \(a_{ij} \in \mathbb{Z}\) is the square of an integer.
+
+\BookExerciseContinue{}\BookStatementLabel{book:statement:3:2:remark:unnumbered}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} This holds for skew-symmetric determinants of any order.
+
+\BookExerciseStart{3}{}{book:statement:3:2:exercise:3}Prove \(\det AB = \det A \cdot \det B\) (Theorem \ref{book:statement:3:2:theorem:3}) by applying elementary row operations of type (II) to the auxiliary matrix \(C = \left(\begin{array}{cc} E & B \\ -A & 0 \end{array}\right)\) of size \(2n \times 2n\) to obtain \(C' = \left(\begin{array}{cc} E & B \\ 0 & AB \end{array}\right)\).
+
+\BookExerciseContinue{}Hint. Use \(\det C = \det C'\) together with formulas \eqref{book:equation:3:2:4:1} and \eqref{book:equation:3:2:5:1}.
+
+\BookExerciseContinue{}\OriginalAnchor{120}Give the same proof using Exercises \ref{book:statement:2:3:exercise:17} and \ref{book:statement:2:3:exercise:18} of § \ref{book:section:2:3} in Chapter \ref{book:chapter:2} and the observation that \(\left(\begin{matrix}E & A \\ 0 & E\end{matrix}\right)\) is upper unitriangular.
+
+\BookExerciseStart{4}{}{book:statement:3:2:exercise:4}(V. I. Zakharov, Tula, 1984).\footnote{\label{trnote:zakharov-vandermonde-source}Translator’s note. The credit to Zakharov in Tula in 1984 already appears on p. 140 of Kostrikin’s 1994 edition. No corresponding paper or report has been identified. The confluent Vandermonde determinant in the exercise appears in L. Schendel, “Mathematische Miscellen,” § III, \emph{Zeitschrift für Mathematik und Physik} 38 (1893), pp. 84–87. For its use in computing the Fisher information matrix of an autoregressive moving-average process, see A. Klein and P. Spreij, “Some Results on Vandermonde Matrices with an Application to Time Series Analysis,” \emph{SIAM Journal on Matrix Analysis and Applications} 25 (2003), pp. 213–223.} Problems involving models of stationary stochastic processes lead to determinants of the form
+
+\begin{equation*}
+\Delta_ {n} (k _ {1}, x _ {1}; \dots ; k _ {m}, x _ {m}) = \left| \begin{array}{c} M _ {k _ {1}} ^ {n} (x _ {1}) \\ M _ {k _ {2}} ^ {n} (x _ {2}) \\ \dots\dots\\ M _ {k _ {m}} ^ {n} (x _ {m}) \end{array} \right|,
+\end{equation*}
+\BookExerciseContinue{}where \(x_{1},\ldots,\allowbreak x_{m}\) are arbitrary variables and \(k_{1},\ldots,\allowbreak k_{m}\) are positive integers satisfying \(k_{1}+k_{2}+\ldots+k_{m}=n\). Here \(M_{k}^{n}(x)\) is the \(k\times n\) matrix
+
+\begin{equation*}
+M _ {k} ^ {n} (x) = \left(\begin{array}{c c c c c} 1 & x & x ^ {2} & \dots & x ^ {n - 1} \\ 0 & 1 & \binom {2} {1} x & \dots & \binom {n - 1} {1} x ^ {n - 2} \\ 0 & 0 & 1 & \dots & \binom {n - 1} {2} x ^ {n - 3} \\ \dots \dots \\ 0 & 0 & 0 & \dots & \binom {n - 1} {k - 1} x ^ {n - k} \end{array}\right).
+\end{equation*}
+\BookExerciseContinue{}Prove that
+
+\begin{equation*}
+\Delta_ {n} (k _ {1}, x _ {1}; \dots ; k _ {m}, x _ {m}) = \prod_ {1 \leqslant j <   i \leqslant m} (x _ {i} - x _ {j}) ^ {k _ {i} k _ {j}}.
+\end{equation*}
+\BookExerciseContinue{}Hint. When \(k_{1} = \ldots = k_{m} = 1\), so that \(m = n\), this is the Vandermonde determinant.
+
+\BookExerciseStart{5}{}{book:statement:3:2:exercise:5}For integers \(s\ge t\ge 0\), show that\footnote{Translator’s note. The original leaves the range of \(s,t\) unspecified. We use the usual convention \(\binom{u}{v}=0\) for \(v>u\geq 0\). When \(t=0\), the products are empty and the determinant is one. Working from the bottom up, subtract the previous row from each row and expand along the first column to reduce to a determinant of the same form and one lower order.}
+
+\begin{equation*}
+\begin{aligned}
+B_n(s,t)
+&=\begin{vmatrix}
+\binom{s}{t} & \binom{s}{t+1} & \cdots & \binom{s}{t+n-1}\\
+\binom{s+1}{t} & \binom{s+1}{t+1} & \cdots & \binom{s+1}{t+n-1}\\
+\cdots & \cdots & \cdots & \cdots\\
+\binom{s+n-1}{t} & \binom{s+n-1}{t+1}
+ & \cdots & \binom{s+n-1}{t+n-1}
+\end{vmatrix}\\
+&=\frac{\binom{n+s-1}{n}\binom{n+s-2}{n}\cdots\binom{n+s-t}{n}}
+{\binom{n+t-1}{n}\binom{n+t-2}{n}\cdots\binom{n}{n}}.
+\end{aligned}
+\end{equation*}
+\BookExerciseContinue{}Hint. In succession, factor \(s + k - 1\) out of row \(k\) for \(k = 1, 2, \ldots, n\), then factor \(1/(t + l - 1)\) out of column \(l\) for \(l = 1, 2, \ldots, n\). Continue until the first column consists entirely of ones.
+
+\BookExerciseStart{6}{}{book:statement:3:2:exercise:6}Let
+
+\begin{equation*}
+C _ {n} (\lambda_ {1}, \dots , \lambda_ {n}) = \left(\begin{array}{c c c c c c c} \lambda_ {1} & 1 & 0 & \dots & 0 & 0 & 0 \\ - 1 & \lambda_ {2} & 1 & \dots & 0 & 0 & 0 \\ \dots & \dots & \dots & \dots & \dots & \dots & \dots \\ 0 & 0 & 0 & \dots & \lambda_ {n - 2} & 1 & 0 \\ 0 & 0 & 0 & \dots & - 1 & \lambda_ {n - 1} & 1 \\ 0 & 0 & 0 & \dots & 0 & - 1 & \lambda_ {n} \end{array}\right).
+\end{equation*}
+\BookExerciseContinue{}\OriginalAnchor{121}Show that for \(n\ge 2\) we have \(\det C_{n} = \lambda_{n} \det C_{n-1} + \det C_{n-2}\).\footnote{Translator’s note. For \(n=2\) use the convention \(\det C_0=1\). The initial value for \(n=1\) is \(\det C_1=\lambda_1\).} For \(\lambda_{1} = \lambda_{2} = \ldots = \lambda_{n} = 1\), find the numerical value of \(\det C_{n}\).
+
+\BookExerciseContinue{}Hint. Recall Example \ref{book:statement:2:3:example:3} of Subsection \ref{book:subsection:2:3:5} in § \ref{book:section:2:3} of Chapter \ref{book:chapter:2} and observe that \(\det C_{n}(1,\ldots,\allowbreak 1)=(-1)^{n}\det C_{n}(-1,\ldots,\allowbreak -1)\).
+
+\BookExerciseStart{7}{}{book:statement:3:2:exercise:7}Show that the determinant of the \(n \times n\) matrix
+
+\begin{equation*}
+A _ {n} = \left(\begin{array}{c c c c c c c c} 2 & - 1 & 0 & 0 & \dots & 0 & 0 & 0 \\ - 1 & 2 & - 1 & 0 & \dots & 0 & 0 & 0 \\ 0 & - 1 & 2 & - 1 & \dots & 0 & 0 & 0 \\ \dots \dots \\ 0 & 0 & 0 & 0 & \dots & - 1 & 2 & - 1 \\ 0 & 0 & 0 & 0 & \dots & 0 & - 1 & 2 \end{array}\right)
+\end{equation*}
+\BookExerciseContinue{}is \(n + 1\).
+
+\BookExerciseStart{8}{}{book:statement:3:2:exercise:8}Let \(A\) and \(B\) be arbitrary square matrices of order \(n\). Show that
+
+\begin{equation*}
+\det \left(\begin{array}{c c} A & B \\ B & A \end{array}\right) = \det (A + B) \cdot \det (A - B).
+\end{equation*}
+\BookExerciseStart{9}{}{book:statement:3:2:exercise:9}Let \(X\) and \(Y\) have sizes \(n \times k\) and \(k \times n\), respectively. Prove that
+
+\begin{equation*}
+\det (E _ {n} + X Y) = \det (E _ {k} + Y X).
+\end{equation*}
+\BookExerciseContinue{}Hint. Use the identity
+
+\begin{equation*}
+\left(\begin{array}{cc}E_{k} + YX & 0\\ X & E_{n} \end{array}\right)\left(\begin{array}{cc}E_{k} & Y\\ 0 & E_{n} \end{array}\right) = \left(\begin{array}{cc}E_{k} & Y\\ 0 & E_{n} \end{array}\right)\left(\begin{array}{cc}E_{k} & 0\\ X & E_{n} + XY \end{array}\right) .
+\end{equation*}
+\setcounter{section}{2}
+\section[\BookHeading{Applications of Determinants}{Applications of Determinants}]{Applications of Determinants}
+\BookSectionLabel{book:section:3:3}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:3:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}A Criterion for Nonsingularity}{A Criterion for Nonsingularity}}
+\textbf{\thesubsection. A Criterion for Nonsingularity.} By Theorem \ref{book:statement:2:3:theorem:5} of § \ref{book:section:2:3} in Chapter \ref{book:chapter:2}, the matrix \(A \in M_n(\mathbb{R})\) is nonsingular (\(\operatorname{rank} A = n\)) precisely when it is invertible. Applying Theorem \ref{book:statement:3:2:theorem:3} of § \ref{book:section:3:2} to the relation \(AA^{-1} = A^{-1}A = E\) gives
+
+\begin{equation*}
+\det A \cdot \det (A ^ {- 1}) = 1.
+\end{equation*}
+It follows that the determinant of a nonsingular matrix is nonzero and that
+
+\begin{equation*}
+\det (A ^ {- 1}) = (\det A) ^ {- 1}.
+\end{equation*}
+Consider the adjugate matrix, or reciprocal matrix, of \(A\),
+
+\begin{equation*}
+A ^ {\vee} = \left(\begin{array}{c c c} A _ {1 1} & \dots & A _ {n 1} \\ \dots \dots \\ A _ {1 n} & \dots & A _ {n n} \end{array}\right).
+\end{equation*}
+To obtain \(A^{\vee}\), replace each entry \(a_{ij}\) of \(A\) by its cofactor \(A_{ij}\) for \(i,j=1,\ldots,\allowbreak n\), then transpose the resulting matrix.
+
+\BookStatementStart\OriginalAnchor{122}\BookNumberedStatement{theorem}{book:statement:3:3:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} The matrix \(A \in M_n(\mathbb{R})\) is nonsingular (invertible) if and only if \(\det A \neq 0\). If \(\det A \neq 0\), then
+
+\begin{equation*}
+A ^ {- 1} = (\det A) ^ {- 1} A ^ {\vee},
+\end{equation*}
+or, with the entries written out,
+
+\begin{equation*}
+\left(\begin{array}{ccc} a _ {1 1} & \dots & a _ {1 n} \\ \dots & \dots & \dots \\ a _ {n 1} & \dots & a _ {n n} \end{array}\right) ^ {- 1} = \left(\begin{array}{ccc} \frac {A _ {1 1}}{\det A} & \dots & \frac {A _ {n 1}}{\det A} \\ \dots & \dots & \dots \\ \frac {A _ {1 n}}{\det A} & \dots & \frac {A _ {n n}}{\det A} \end{array}\right).
+\end{equation*}
+We first establish a lemma.
+
+\BookStatementStart\BookStatementLabel{book:statement:3:3:lemma:unnumbered}{Lemma}\textbf{\BookStatementHead{result}{Lemma.}} Let \(A \in M_n(\mathbb{R})\). Then
+
+\begin{equation}\label{book:equation:3:3:1:1}
+a _ {i 1} A _ {j 1} + a _ {i 2} A _ {j 2} + \dots + a _ {i n} A _ {j n} = \delta_ {i j} \det A,
+\end{equation}
+\begin{equation}\label{book:equation:3:3:2:1}
+a _ {1 i} A _ {1 j} + a _ {2 i} A _ {2 j} + \dots + a _ {n i} A _ {n j} = \delta_ {i j} \det A,
+\end{equation}
+where \(\delta_{ij}\) is the Kronecker delta. For \(i \neq j\), these are called expansions of the determinant \(\det A\) using cofactors from a different row or column, respectively.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} When \(i = j\), the lemma is Theorem \ref{book:statement:3:2:theorem:1} of § \ref{book:section:3:2}. It remains to consider \(i \neq j\), when \(\delta_{ij} = 0\). For this purpose introduce the matrix
+
+\begin{equation*}
+A ^ {\prime} = ( A _ {(1)}, \dots , A _ {(i)}, \dots , A _ {(i)}, \dots , A _ {(n)} ) = \left(\begin{array}{c c c c} a _ {1 1} & a _ {1 2} & \dots & a _ {1 n} \\ \dots & \dots & \dots & \dots \\ a _ {i 1} & a _ {i 2} & \dots & a _ {i n} \\ \dots & \dots & \dots & \dots \\ a _ {i 1} & a _ {i 2} & \dots & a _ {i n} \\ \dots & \dots & \dots & \dots \\ a _ {n 1} & a _ {n 2} & \dots & a _ {n n} \end{array}\right),
+\end{equation*}
+obtained from \(A = (\ldots, A_{(i)}, \ldots, A_{(j)}, \ldots)\) by replacing row \(j\) by row \(i\), with row \(i\) itself unchanged. As with any square matrix having two equal rows, we have \(\det A' = 0\). On the other hand, the cofactor \(A'_{jk}\) for \(k = 1, \ldots, n\) is obtained by deleting row \(A'_{(j)} = A_{(i)}\) and column \(k\) of the determinant, so \(A'_{jk} = A_{jk}\). Expanding the determinant of \(A' = (a'_{st})\) formally along row \(j\) gives
+
+\begin{equation*}
+0 = \det A ^ {\prime} = \sum_ {k = 1} ^ {n} a _ {j k} ^ {\prime} A _ {j k} ^ {\prime} = \sum_ {k = 1} ^ {n} a _ {i k} A _ {j k},
+\end{equation*}
+which is identity \eqref{book:equation:3:3:1:1} in the lemma. The second identity follows by the same argument applied to columns. \BookProofEnd{}
+
+\OriginalParagraphAnchor{123}%
+Returning to the proof of the theorem, observe that the left-hand side of identity \eqref{book:equation:3:3:1:1} is the entry \(c_{ij}\) of the matrix \(C = AA^{\vee}\).
+
+\begin{equation*}
+\left(\begin{array}{ccc}c_{11} & \ldots & c_{1n}\\ \ldots & \ldots & \ldots \\ c_{n1} & \ldots & c_{nn} \end{array}\right) = \left(\begin{array}{ccc}a_{11} & \ldots & a_{1n}\\ \ldots & \ldots & \ldots \\ a_{n1} & \ldots & a_{nn} \end{array}\right) \cdot \left(\begin{array}{ccc}A_{11} & \ldots & A_{n1}\\ \ldots & \ldots & \ldots \\ A_{1n} & \ldots & A_{nn} \end{array}\right) .
+\end{equation*}
+By identity \eqref{book:equation:3:3:1:1}, \((c_{ij}) = (\delta_{ij} \det A) = (\det A)E\). Thus
+
+\begin{equation*}
+A A ^ {\vee} = (\det A) E,
+\end{equation*}
+and for \(\det A \neq 0\) this gives
+
+\begin{equation*}
+(\det A) ^ {- 1} (A A ^ {\vee}) = A (\det A) ^ {- 1} A ^ {\vee} = E.
+\end{equation*}
+The left-hand side of identity \eqref{book:equation:3:3:2:1} is the entry \(c_{ji}^{\prime}\) of the matrix \(C^{\prime}=A^{\vee}A\). The right-hand sides of identities \eqref{book:equation:3:3:1:1} and \eqref{book:equation:3:3:2:1} agree, so for \(\det A\neq0\) we obtain
+
+\begin{equation*}
+A (\det A) ^ {- 1} A ^ {\vee} = (\det A) ^ {- 1} A ^ {\vee} A = E,
+\end{equation*}
+which means that \(A^{-1} = (\det A)^{-1}A^{\vee}\). \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:3:3:corollary:unnumbered:p123}{Corollary}\textbf{\BookStatementHead{result}{Corollary.}} A determinant is zero if and only if its rows (and hence its columns) are linearly dependent.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Linear dependence of the rows (or columns) of a matrix \(A \in M_{n}(\mathbb{R})\) is equivalent to \(\operatorname{rank} A < n\), which means that \(A\) is singular. By Theorem \ref{book:statement:3:3:theorem:1} this is equivalent to \(\det A = 0\). \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:3:3:remark:unnumbered}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} The implication \(\operatorname{rank} A < n \implies \det A = 0\) follows directly from the basic properties of determinants, D2 and D6 in § \ref{book:section:3:1}.
+
+Theorem \ref{book:statement:3:3:theorem:1} is chiefly of theoretical interest. For computing \(A^{-1}\), especially for large matrices, it is more convenient to use the method of \((P, Q)\)-reduction described in Subsection \ref{book:subsection:2:3:7} of § \ref{book:section:2:3} of Chapter \ref{book:chapter:2}.
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:3:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Cramer’s Rule}{Cramer’s Rule}}
+\textbf{\thesubsection. Cramer’s Rule.} We now derive formulas for solving a system of \(n\) linear equations in \(n\) unknowns. The theory of determinants was originally developed in part to obtain such formulas.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:3:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue} (Cramer).} If the linear system
+
+\begin{equation*}
+\begin{aligned}
+a_{11}x_1+\cdots+a_{1n}x_n &= b_1,\\
+&\ \vdots\\
+a_{n1}x_1+\cdots+a_{nn}x_n &= b_n
+\end{aligned}
+\end{equation*}
+has nonzero determinant, that is, \(\det(a_{ij}) \neq 0\), then its
+\OriginalAnchor{124}
+unique solution is given by the following formulas.
+
+\begin{equation*}
+x _ {k} ^ {0} = \frac {\left| \begin{array}{c c c c c} a _ {1 1} & \ldots & b _ {1} & \ldots & a _ {1 n} \\ \cdots & \cdots & \cdots & \cdots & \cdots \\ a _ {n 1} & \ldots & b _ {n} & \ldots & a _ {n n} \end{array} \right|}{\left| \begin{array}{c c c c c} a _ {1 1} & \ldots & a _ {1 k} & \ldots & a _ {1 n} \\ \cdots & \cdots & \cdots & \cdots & \cdots \\ a _ {n 1} & \ldots & a _ {n k} & \ldots & a _ {n n} \end{array} \right|}, \qquad k = 1, 2, \dots , n
+\end{equation*}
+In the numerator \(D_{k}\), column \(k\) of \(D = \det(a_{ij})\) is replaced by the column of constant terms.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By Theorem \ref{book:statement:3:3:theorem:1} the matrix \(A = (a_{ij})\) is invertible. Writing the system as \(AX = B\), we obtain the following, as in Subsection \ref{book:subsection:2:3:8} of § \ref{book:section:2:3} of Chapter \ref{book:chapter:2}.
+
+\begin{equation*}
+\left(\begin{array}{c} x _ {1} ^ {0} \\ \vdots \\ x _ {k} ^ {0} \\ \vdots \\ x _ {n} ^ {0} \end{array}\right) = A ^ {- 1} B = \frac {1}{\det A} \left(\begin{array}{c c c c} A _ {1 1} & A _ {2 1} & \ldots & A _ {n 1} \\ A _ {1 2} & A _ {2 2} & \ldots & A _ {n 2} \\ \ldots & \ldots & \ldots & \ldots \\ A _ {1 n} & A _ {2 n} & \ldots & A _ {n n} \end{array}\right) \left(\begin{array}{c} b _ {1} \\ b _ {2} \\ \vdots \\ b _ {n} \end{array}\right),
+\end{equation*}
+Consequently,
+
+\begin{equation*}
+\begin{array}{c} x _ {k} ^ {0} = \frac {1}{\det A} \sum_ {i = 1} ^ {n} A _ {i k} b _ {i} = \\ \qquad = \frac {1}{\det A} (b _ {1} A _ {1 k} + b _ {2} A _ {2 k} + \dots + b _ {n} A _ {n k}), \qquad k = 1, 2, \dots , n. \end{array}
+\end{equation*}
+This is exactly the numerator we obtain by expanding the determinant \(D_{k}\) along column \(k\). See formula \eqref{book:equation:3:3:2:1} with equal indices.
+
+Reversing the calculation shows that \((D_{1}/\det A,\ldots,\allowbreak D_{n}/\det A)\) does indeed solve our system. \BookProofEnd{}
+
+Formulas \eqref{book:equation:1:4:3:1} and \eqref{book:equation:1:4:9:1} in § \ref{book:section:1:4} of Chapter \ref{book:chapter:1} are precisely Cramer's rule for \(n = 2\) and \(n = 3\), respectively. Cramer’s rule is convenient for small \(n\) and generally of theoretical interest. For example, applying it to the linear system in Example \ref{book:statement:1:3:example:2} of Subsection \ref{book:subsection:1:3:5} in § \ref{book:section:1:3} of Chapter \ref{book:chapter:1}, with \(\det A = 1\), gives the following expression for the Fibonacci numbers.
+
+\begin{equation*}
+f _ {n} = \left| \begin{array}{c c c c c c c} 1 & 0 & 0 & \dots & 0 & 0 & 1 \\ 0 & 1 & 0 & \dots & 0 & 0 & 1 \\ - 1 & - 1 & 1 & \dots & 0 & 0 & 0 \\ \dots \dots \\ 0 & 0 & 0 & \dots & - 1 & 1 & 0 \\ 0 & 0 & 0 & \dots & - 1 & - 1 & 0 \end{array} \right|.
+\end{equation*}
+\OriginalParagraphAnchor{125}%
+This expression is quite different from the explicit formula for \(f_{n}\) obtained in Subsection \ref{book:subsection:2:3:5} of § \ref{book:section:2:3} in Chapter \ref{book:chapter:2}.
+
+Cramer’s rule requires \(\det A \neq 0\). This condition is sensitive to perturbations. For real square linear systems whose coefficients are known approximately, working to greater precision can radically change the situation. For example, if
+
+\begin{equation*}
+A _ {\varepsilon} = \left(\begin{array}{c c c c c c} - 1 & 10 & 0 & \ldots & 0 & 0 \\ 0 & - 1 & 10 & \ldots & 0 & 0 \\ \dots \dots \\ 0 & 0 & 0 & \ldots & - 1 & 10 \\ \varepsilon & 0 & 0 & \ldots & 0 & - 1 \end{array}\right) \in M _ {10} (\mathbb {R}),
+\end{equation*}
+then \(\det A_{\varepsilon}=1-\varepsilon\cdot10^{9}\), by expansion along the first column. When \(\varepsilon=10^{-9}\), we have \(\det A_{\varepsilon}=0\). But if we work out the entries of the matrix only to the nearest millionth, we could miss \(\varepsilon\) and take \(\varepsilon=0\), giving \(\det A_{0}=1\). Thus a small change in the coefficients can determine whether Cramer’s rule applies.
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:3:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}The Method of Bordering Minors}{The Method of Bordering Minors}}
+\textbf{\thesubsection. The Method of Bordering Minors.} In § \ref{book:section:2:3} of Chapter \ref{book:chapter:2} we described how to find the solution set of a rectangular linear system. The rank of the coefficient matrix plays a central role. Expressing rank in terms of determinants gives us another way to compute it and a convenient criterion for linear independence of vectors in \(\mathbb{R}^{m}\).
+
+Let
+
+\begin{equation*}
+A = \left(\begin{array}{ccccc} a _ {1 1} & \dots & a _ {1 r} & \dots & a _ {1 n} \\ \dots & \dots & \dots & \dots & \dots \\ a _ {r 1} & \dots & a _ {r r} & \dots & a _ {r n} \\ \dots & \dots & \dots & \dots & \dots \\ a _ {m 1} & \dots & a _ {m r} & \dots & a _ {m n} \end{array}\right)
+\end{equation*}
+be an arbitrary rectangular matrix of size \(m \times n\) with entries \(a_{ij} \in \mathbb{R}\).
+
+\BookStatementStart\BookStatementLabel{book:statement:3:3:definition:unnumbered}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} Select \(k\) rows and \(k\) columns of the \(m \times n\) matrix \(A\), where \(k \leqslant \min(m, n)\). The entries at their intersections form a square matrix. Its determinant is called a minor of order \(k\) of \(A\). We sometimes denote it by
+
+\begin{equation*}
+M \left( \begin{array}{c c c} i _ {1} & \dots & i _ {k} \\ j _ {1} & \dots & j _ {k} \end{array} \right),
+\end{equation*}
+where \(i_{1},\ldots,\allowbreak i_{k}\) and \(j_{1},\ldots,\allowbreak j_{k}\) are the indices of the selected rows and columns.
+
+\OriginalParagraphAnchor{126}%
+When \(k = n - 1\), this gives the minor \(M_{ij}\) of an \(n \times n\) matrix \(A\) defined earlier.
+
+The minor \(\widetilde{M}\) is called a bordering minor of \(M\) if \(M\) is obtained from \(\widetilde{M}\) by deleting one row and one column.\footnote{Translator’s note. The added row and column can be moved to the edge of the submatrix, as in the proof. If the chosen row or column already occurs in the minor \(M\), the resulting determinant vanishes because it has a repeated row or column.}
+
+\BookStatementStart\BookStatementLabel{book:statement:3:3:theorem:unnumbered:p126}{Theorem}\textbf{\BookStatementHead{result}{Theorem} (the method of bordering minors).} To compute the rank of a matrix \(A\), proceed from minors of smaller order to minors of larger order. Once a minor \(M \neq 0\) of order \(r\) has been found, it suffices to compute the minors of order \(r + 1\) that border \(M\). If they all vanish, then \(\operatorname{rank} A = r\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} If all minors of order \(k\) of \(A\) vanish, then so do all minors of higher order. Indeed, by Theorem \ref{book:statement:3:2:theorem:1} of § \ref{book:section:3:2}, expand any minor of order \(k + 1\) along a column. If considering only bordering minors, one may use the first or last column. Repeat the argument for minors of order \(k + 2\), and so on.
+
+Following the procedure in the theorem, we reach a minor \(M \neq 0\) of some order \(r\). Without loss of generality, suppose its matrix occupies the upper left corner of \(A\).
+
+\begin{equation*}
+A=\left(\begin{array}{ccc@{\quad}cccc}
+a_{11}&\cdots&\multicolumn{1}{c|}{a_{1r}}&\cdots&a_{1j}&\cdots&a_{1n}\\
+& M & \multicolumn{1}{c|}{}&\cdots&\cdots&\cdots&\cdots\\
+a_{r1}&\cdots&\multicolumn{1}{c|}{a_{rr}}&\cdots&a_{rj}&\cdots&a_{rn}\\
+\cline{1-3}
+\cdots&\cdots&\cdots&\cdots&\cdots&\cdots&\cdots\\
+a_{i1}&\cdots&a_{ir}&\cdots&a_{ij}&\cdots&a_{in}\\
+\cdots&\cdots&\cdots&\cdots&\cdots&\cdots&\cdots\\
+a_{m1}&\cdots&a_{mr}&\cdots&a_{mj}&\cdots&a_{mn}
+\end{array}\right).
+\end{equation*}
+Row and column permutations always allow us to arrange this, and they preserve the rank of \(A\).
+
+Now choose a row \(A_{(i)}\) and a column \(A^{(j)}\) of \(A\) with arbitrary indices \(i\) and \(j\). We allow \(i \leqslant r\) or \(j \leqslant r\). Use the entries of \(A_{(i)}\) and \(A^{(j)}\) to form the determinant \(\widetilde{M}\) of order \(r + 1\) by appending a row and a column to the matrix of \(M\).
+
+\begin{equation*}
+\widetilde {M} = \left| \begin{array}{c c c c} a _ {1 1} & \dots & a _ {1 r} & a _ {1 j} \\ \dots & \dots & \dots & \dots \\ a _ {r 1} & \dots & a _ {r r} & a _ {r j} \\ a _ {i 1} & \dots & a _ {i r} & a _ {i j} \end{array} \right|.
+\end{equation*}
+If \(\widetilde{M} \neq 0\), proceed to the minors that border \(\widetilde{M}\). The process stops when all the minors bordering \(M\) are zero.
+
+\OriginalParagraphAnchor{127}%
+Suppose, then, that \(\widetilde{M}=0\) for every choice of \(i\) and \(j\). Expanding \(\widetilde{M}\) along its last row gives
+
+\begin{equation*}
+a _ {i 1} M _ {1} + a _ {i 2} M _ {2} + \dots + a _ {i r} M _ {r} + a _ {i j} M = 0
+\end{equation*}
+with coefficients
+
+\begin{equation*}
+M _ {s} = (- 1) ^ {r + s + 1} \left| \begin{array}{c c c c c c c} a _ {1 1} & \dots & a _ {1, s - 1} & a _ {1, s + 1} & \dots & a _ {1 r} & a _ {1 j} \\ \dots & \dots & \dots & \dots & \dots & \dots & \dots \\ a _ {r 1} & \dots & a _ {r, s - 1} & a _ {r, s + 1} & \dots & a _ {r r} & a _ {r j} \end{array} \right|,
+\end{equation*}
+independent of \(i\). Since \(M \neq 0\), we obtain
+
+\begin{equation*}
+a _ {i j} = \lambda_ {1} a _ {i 1} + \lambda_ {2} a _ {i 2} + \dots + \lambda_ {r} a _ {i r}
+\end{equation*}
+for \(i = 1, 2, \ldots, m\) with the same coefficients \(\lambda_{s} = -M_{s}/M\), \(1 \leqslant s \leqslant r\). Hence
+
+\begin{equation*}
+A ^ {(j)} = \lambda_ {1} A ^ {(1)} + \lambda_ {2} A ^ {(2)} + \dots + \lambda_ {r} A ^ {(r)},
+\end{equation*}
+so every column \(A^{(j)}\) is a linear combination of the first \(r\) columns. Thus \(\operatorname{rank} A \leqslant r\). Since \(M \neq 0\), the columns of the submatrix defining \(M\) are linearly independent, and so are the corresponding columns of \(A\). Therefore \(\operatorname{rank} A = r\). \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:3:3:corollary:unnumbered:p127}{Corollary}\textbf{\BookStatementHead{result}{Corollary.}} The rank of any matrix equals the largest order of a nonzero minor, with the empty minor taken to be one.
+
+There is also a short independent proof of the corollary. Let the rank of \(A\) be \(r\). By Theorem \ref{book:statement:2:2:theorem:1} of § \ref{book:section:2:2} of Chapter \ref{book:chapter:2}, \(r\) is both the maximum number of linearly independent rows and the maximum number of linearly independent columns. By Theorem \ref{book:statement:2:3:theorem:6} of § \ref{book:section:2:3} of Chapter \ref{book:chapter:2},
+
+\begin{equation*}
+A = B \left(\begin{array}{c c} E _ {r} & 0 \\ 0 & 0 \end{array}\right) C,
+\end{equation*}
+where \(B\) and \(C\) are nonsingular matrices of orders \(m\) and \(n\), respectively, each expressible as a product of elementary matrices. The matrix \(\left(\begin{array}{cc}E_{r}&0\\ 0&0\end{array}\right)\) has the nonzero minor \(M = |E_{r}| = 1\) of order \(r\), and all its minors of larger order vanish. Elementary row and column operations preserve this property, which gives the result. \BookProofEnd{}
+
+The method of bordering minors is practical when we want to find the rank together with a maximal linearly independent set of columns or rows of \(A\). Elementary operations can obscure which rows or columns of the original matrix form such a set.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\OriginalAnchor{128}
+\BookExerciseStart{1}{}{book:statement:3:3:exercise:1}Show that the following identities hold.
+
+\begin{equation*}
+\begin{array}{c} (A B) ^ {\vee} = B ^ {\vee} A ^ {\vee}; \qquad (^ {t} A) ^ {\vee} = ^ {t} (A ^ {\vee}); \qquad (\lambda A) ^ {\vee} = \lambda^ {n - 1} A ^ {\vee}; \\ (A ^ {\vee}) ^ {\vee} = (\det A) ^ {n - 2} A. \end{array}
+\end{equation*}
+\BookExerciseContinue{}The last identity assumes \(n\ge 2\).\footnote{Translator’s note. The last formula requires \(n\ge 2\) for singular matrices. When \(n=1\) and \(\det A=0\), its right-hand side is undefined.}
+
+\BookExerciseStart{2}{}{book:statement:3:3:exercise:2}Express \(\operatorname{rank} A^{\vee}\) in terms of \(\operatorname{rank} A\).
+
+\BookExerciseStart{3}{}{book:statement:3:3:exercise:3}Prove that a square homogeneous linear system has nontrivial solutions if and only if its determinant vanishes.
+
+\BookExerciseStart{4}{}{book:statement:3:3:exercise:4}Using Subsection \ref{book:subsection:2:3:8} of § \ref{book:section:2:3} of Chapter \ref{book:chapter:2} and Theorem \ref{book:statement:3:3:theorem:2}, show that a fundamental system of solutions of the homogeneous system
+
+\begin{equation*}
+a _ {1 1} x _ {1} + \dots + a _ {1 n} x _ {n} = 0,
+\end{equation*}
+\begin{equation*}
+\cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot \quad \cdot
+\end{equation*}
+\begin{equation*}
+a _ {n - 1, 1} x _ {1} + \dots + a _ {n - 1, n} x _ {n} = 0
+\end{equation*}
+\BookExerciseContinue{}of rank \(r = n - 1\) consists of the single column vector
+
+\begin{equation*}
+X ^ {0} = \left[ D _ {1}, - D _ {2}, D _ {3}, \dots , (- 1) ^ {n - 1} D _ {n} \right],
+\end{equation*}
+\BookExerciseContinue{}where \(D_{i}\) is the determinant of the matrix obtained from \(A = (a_{ij})\) by deleting column \(i\). Every solution has the form \(X = \lambda X^{0}\).
+
+\BookExerciseStart{5}{}{book:statement:3:3:exercise:5}Let \(n\ge 2\) and \(A = (a_{ij}) \in M_n(\mathbb{R})\), and suppose \((n-1)|a_{ij}| < |a_{ii}|\) for every \(i \neq j\). Prove that \(\det A \neq 0\).\footnote{Translator’s note. For \(n=1\) the hypothesis on \(i\ne j\) is vacuous. In that case the necessary and sufficient condition is \(a_{11}\ne 0\).}
+
+\BookExerciseContinue{}Hint. Assume the contrary and use the criterion from Exercise \ref{book:statement:3:3:exercise:3}. If \([x_{1}^{0},\ldots,\allowbreak x_{n}^{0}]\) is a nontrivial solution of \(AX = 0\) and \(x_{k}^{0}\) is a component of maximum absolute value, then equation \(k\)
+
+\begin{equation*}
+a _ {k k} x _ {k} ^ {0} + \sum_ {j \neq k} a _ {k j} x _ {j} ^ {0} = 0
+\end{equation*}
+\BookExerciseContinue{}gives the estimate
+
+\begin{equation*}
+(n - 1) | a _ {k k} | | x _ {k} ^ {0} | = (n - 1) \Big | \sum_ {j \neq k} a _ {k j} x _ {j} ^ {0} \Big | <   (n - 1) | a _ {k k} | | x _ {k} ^ {0} |,
+\end{equation*}
+\BookExerciseContinue{}which is a contradiction.
+
+\BookExerciseStart{6}{}{book:statement:3:3:exercise:6}Prove the Cauchy–Binet formula. Let \(A = (a_{ij})\) and \(B = (b_{kl})\) be matrices of sizes \(n \times m\) and \(m \times n\), respectively, and let \(C = AB\). Then\footnote{Translator’s note. The original labels some entries of the second determinant in the statement and its last entry in the hint as entries of \(A\). That determinant consists entirely of entries of \(B\).}
+
+\begin{equation*}
+\det C = \sum_ {1 \leqslant j _ {1} <   \dots <   j _ {n} \leqslant m} \left| \begin{array}{c c c c} a _ {1 j _ {1}} & a _ {2 j _ {1}} & \ldots & a _ {n j _ {1}} \\ a _ {1 j _ {2}} & a _ {2 j _ {2}} & \ldots & a _ {n j _ {2}} \\ \dots\dots\\ a _ {1 j _ {n}} & a _ {2 j _ {n}} & \ldots & a _ {n j _ {n}} \end{array} \right| \times \left| \begin{array}{c c c c} b _ {j _ {1} 1} & b _ {j _ {1} 2} & \ldots & b _ {j _ {1} n} \\ b _ {j _ {2} 1} & b _ {j _ {2} 2} & \ldots & b _ {j _ {2} n} \\ \dots\dots\\ b _ {j _ {n} 1} & b _ {j _ {n} 2} & \ldots & b _ {j _ {n} n} \end{array} \right|.
+\end{equation*}
+\BookExerciseContinue{}The sum on the right runs over all \(\binom{m}{n}\) subsets \(\{j_{1}, j_{2}, \ldots, j_{n}\}\) of size \(n\) drawn from \(1, 2, \ldots, m\). In particular, \(\det C = \det A \cdot \det B\) if \(m = n\), and \(\det C = 0\) if \(n > m\).
+
+\BookExerciseContinue{}Hint. Since
+
+\begin{equation*}
+C = (c _ {i j}), \qquad c _ {i j} = \sum_ {k = 1} ^ {m} a _ {i k} b _ {k j},
+\end{equation*}
+\BookExerciseContinue{}\OriginalAnchor{129}repeated application of property D2 of determinants, from Theorem \ref{book:statement:3:1:theorem:2} of § \ref{book:section:3:1}, gives
+
+\begin{equation*}
+\det C = \sum_ {k _ {1}, \ldots , k _ {n} = 1} ^ {m} \left| \begin{array}{c c c c} a _ {1 k _ {1}} & a _ {1 k _ {2}} & \ldots & a _ {1 k _ {n}} \\ a _ {2 k _ {1}} & a _ {2 k _ {2}} & \ldots & a _ {2 k _ {n}} \\ \ldots & \ldots & \ldots & \ldots \\ a _ {n k _ {1}} & a _ {n k _ {2}} & \ldots & a _ {n k _ {n}} \end{array} \right| b _ {k _ {1} 1} b _ {k _ {2} 2} \ldots b _ {k _ {n} n},
+\end{equation*}
+\BookExerciseContinue{}where the sum runs over all pairwise distinct \(k_{1},\ldots,\allowbreak k_{n}\). If \(m<n\), there are no such indices and hence \(\det C=0\). If \(m\geqslant n\), then \(k_{1},\ldots,\allowbreak k_{n}\) is an ordering of some subset \(\{j_{1},\ldots,\allowbreak j_{n}\}\) of \(1,2,\ldots,\allowbreak m\). Collect the terms corresponding to a fixed subset \(\{j_{1},\ldots,\allowbreak j_{n}\}\) and apply formula \eqref{book:equation:3:1:3:1} of § \ref{book:section:3:1} to obtain
+
+\begin{equation*}
+\begin{array}{c} \sum \left| \begin{array}{c c c} a _ {1 k _ {1}} & \dots & a _ {n k _ {1}} \\ \dots \dots \\ a _ {1 k _ {n}} & \dots & a _ {n k _ {n}} \end{array} \right| b _ {k _ {1} 1} \dots b _ {k _ {n} n} = \left| \begin{array}{c c c} a _ {1 j _ {1}} & \dots & a _ {n j _ {1}} \\ \dots \dots \\ a _ {1 j _ {n}} & \dots & a _ {n j _ {n}} \end{array} \right| \cdot \sum \varepsilon_ {\pi} b _ {k _ {1} 1} \dots b _ {k _ {n} n} \\[3pt] = \left| \begin{array}{c c c} a _ {1 j _ {1}} & \dots & a _ {n j _ {1}} \\ \dots \dots \\ a _ {1 j _ {n}} & \dots & a _ {n j _ {n}} \end{array} \right| \left| \begin{array}{c c c} b _ {j _ {1} 1} & \dots & b _ {j _ {1} n} \\ \dots \dots \\ b _ {j _ {n} 1} & \dots & b _ {j _ {n} n} \end{array} \right|, \end{array}
+\end{equation*}
+\BookExerciseContinue{}where \(\pi = \left( \begin{array}{cccc} j_{1} & \cdots & j_{n}\\ k_{1} & \cdots & k_{n} \end{array} \right).\)
+
+\BookExerciseStart{7}{}{book:statement:3:3:exercise:7}Using the preceding exercise, show that if \(A\) is an \(m\times n\) matrix over \(\mathbb R\), with \(m\ge n\), then
+
+\begin{equation*}
+\det({}^{t}A\,A) = \sum_ {M} M ^ {2},
+\end{equation*}
+\BookExerciseContinue{}where \(M\) ranges over all \(\binom{m}{n}\) minors of order \(n\) of \(A\).
+
+\BookExerciseStart{8}{}{book:statement:3:3:exercise:8}For a minor
+
+\begin{equation*}
+M \left( \begin{array}{c c c} i _ {1} & \dots & i _ {k} \\ j _ {1} & \dots & j _ {k} \end{array} \right)
+\end{equation*}
+\BookExerciseContinue{}of order \(k\) of the \(n \times n\) matrix \(A = (a_{ij})\), defined in Subsection \ref{book:subsection:3:3:3}, the corresponding complementary minor \(\overline{M}\left(\begin{array}{ccc}i_{1}&\ldots&i_{k}\\ j_{1}&\ldots&j_{k}\end{array}\right)\) has order \(n - k\). Its matrix is obtained from \(A\) by deleting rows \(i_{1},\ldots,\allowbreak i_{k}\) and columns \(j_{1},\ldots,\allowbreak j_{k}\). The following expression
+
+\begin{equation*}
+\begin{array}{c} A \left( \begin{array}{c c c} i _ {1} & \dots & i _ {k} \\ j _ {1} & \dots & j _ {k} \end{array} \right) = (- 1) ^ {s (M)} \overline {{M}} \left( \begin{array}{c c c} i _ {1} & \dots & i _ {k} \\ j _ {1} & \dots & j _ {k} \end{array} \right), \\ s (M) = (i _ {1} + \ldots + i _ {k}) + (j _ {1} + \ldots + j _ {k}), \end{array}
+\end{equation*}
+\BookExerciseContinue{}is called the cofactor of \(M\left(\begin{array}{ccc}i_{1}&\cdots&i_{k}\\ j_{1}&\cdots&j_{k}\end{array}\right)\). When \(k=1\), this reduces to the usual definition.\footnote{Translator’s note. The original gives \(k=n-1\). The usual cofactor belongs to a single entry, a minor of order \(k=1\). Its complementary minor has order \(n-1\).} Successively expand the determinant along rows \(i_{1},\ldots,\allowbreak i_{k}\) to prove the following theorem.
+
+\BookExerciseContinue{}\BookStatementLabel{book:statement:3:3:theorem:unnumbered:p129}{Theorem}\textbf{\BookStatementHead{result}{Theorem} (Laplace).} In the matrix \(A = (a_{ij}) \in M_n(\mathbb{R})\) select \(k\) rows numbered \(i_1<\cdots<i_k\). Then
+
+\begin{equation*}
+\det A = \sum_ {1 \leqslant j _ {1} <   \dots <   j _ {k} \leqslant n} M \left( \begin{array}{c c c} i _ {1} & \dots & i _ {k} \\ j _ {1} & \dots & j _ {k} \end{array} \right) \cdot A \left( \begin{array}{c c c} i _ {1} & \dots & i _ {k} \\ j _ {1} & \dots & j _ {k} \end{array} \right).
+\end{equation*}
+\BookExerciseContinue{}\OriginalAnchor{130}For a matrix of arbitrary order \(n\), we already know two special cases of Laplace’s theorem. The first is \(k = 1\). In the second, the selected rows are the first \(k\) rows and \(A\) has a lower-left zero block of size \((n - k) \times k\). If you have difficulty proving the theorem, try checking the Laplace expansion formula for \(n = 4\), \(i_{1} = 1\), and \(i_{2} = 2\).
+
+\begin{equation*}
+\begin{aligned}
+\det A &= \left| \begin{array}{c c} a _ {1 1} & a _ {1 2} \\ a _ {2 1} & a _ {2 2} \end{array} \right| \cdot \left| \begin{array}{c c} a _ {3 3} & a _ {3 4} \\ a _ {4 3} & a _ {4 4} \end{array} \right| - \left| \begin{array}{c c} a _ {1 1} & a _ {1 3} \\ a _ {2 1} & a _ {2 3} \end{array} \right| \cdot \left| \begin{array}{c c} a _ {3 2} & a _ {3 4} \\ a _ {4 2} & a _ {4 4} \end{array} \right|\\
+&\quad + \left| \begin{array}{c c} a _ {1 1} & a _ {1 4} \\ a _ {2 1} & a _ {2 4} \end{array} \right| \cdot \left| \begin{array}{c c} a _ {3 2} & a _ {3 3} \\ a _ {4 2} & a _ {4 3} \end{array} \right| + \left| \begin{array}{c c} a _ {1 2} & a _ {1 3} \\ a _ {2 2} & a _ {2 3} \end{array} \right| \cdot \left| \begin{array}{c c} a _ {3 1} & a _ {3 4} \\ a _ {4 1} & a _ {4 4} \end{array} \right|\\
+&\quad - \left| \begin{array}{c c} a _ {1 2} & a _ {1 4} \\ a _ {2 2} & a _ {2 4} \end{array} \right| \cdot \left| \begin{array}{c c} a _ {3 1} & a _ {3 3} \\ a _ {4 1} & a _ {4 3} \end{array} \right| + \left| \begin{array}{c c} a _ {1 3} & a _ {1 4} \\ a _ {2 3} & a _ {2 4} \end{array} \right| \cdot \left| \begin{array}{c c} a _ {3 1} & a _ {3 2} \\ a _ {4 1} & a _ {4 2} \end{array} \right|.
+\end{aligned}
+\end{equation*}
+\BookExerciseStart{9}{}{book:statement:3:3:exercise:9}Suppose \(A \in M_n(\mathbb{R}), B \in M_m(\mathbb{R})\) are nonsingular and \(C\) is an arbitrary \(n \times m\) matrix. Use block matrix multiplication, as in Exercise \ref{book:statement:2:3:exercise:17} of § \ref{book:section:2:3} in Chapter \ref{book:chapter:2}, to show that
+
+\begin{equation*}
+\left(\begin{array}{c c} A & C \\ 0 & B \end{array}\right) ^ {- 1} = \left(\begin{array}{c c} A ^ {- 1} & - A ^ {- 1} C B ^ {- 1} \\ 0 & B ^ {- 1} \end{array}\right).
+\end{equation*}
+\BookExerciseStart{10}{}{book:statement:3:3:exercise:10}Show that if \(A, B, C, D \in M_n(\mathbb{R})\) and \(\det A \neq 0\), then
+
+\begin{equation*}
+\det \left(\begin{array}{c c} A & B \\ C & D \end{array}\right) = \det (A D - A C A ^ {- 1} B) = (\det A) \cdot \det (D - C A ^ {- 1} B).
+\end{equation*}
+\BookExerciseContinue{}Also verify that
+
+\begin{equation*}
+\det \left(\begin{array}{c c} A & B \\ C & D \end{array}\right) = \left\{ \begin{array}{l l} \det (A D - C B), & \IfLabel\; \quad A C = C A, \\ \det (D A - C B), & \IfLabel\; \quad A B = B A. \end{array} \right.
+\end{equation*}
+\setcounter{section}{3}
+\section[\BookHeading{Approaches to the Theory of Determinants}{Approaches to the Theory of Determinants}]{Approaches to the Theory of Determinants}
+\BookSectionLabel{book:section:3:4}
+Theorems \ref{book:statement:3:1:theorem:2} and \ref{book:statement:3:1:theorem:3} of § \ref{book:section:3:1} give what amounts to an axiomatic description of the determinant, even though we started from an explicit formula. Here are a few other ways to develop the theory of determinants. Each argument is given in outline. Working out the details is a good exercise.
+
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:4:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}A First Axiomatic Construction}{A First Axiomatic Construction}}
+\textbf{\thesubsection. A First Axiomatic Construction.} Take the determinant to be any function \(\mathcal{D}: M_{n}(\mathbb{R}) \to \mathbb{R}\) with the following three properties.
+
+1.1) \(\mathcal{D}(A)\) is a skew-symmetric function of the rows of \(A\).
+
+1.2) \(\mathcal{D}(A)\) is a multilinear function of the rows of \(A\).
+
+1.3) \(\mathcal{D}(E) = 1\).
+
+We have seen that properties 1.1)–1.3) uniquely characterize the function \(D\) and that it coincides with the determinant given by the full expansion formula \eqref{book:equation:3:1:3:1} of § \ref{book:section:3:1}. This approach still calls for an independent proof that \(\mathcal{D}({}^{t}A)=\mathcal{D}(A)\). One can also derive formula \eqref{book:equation:3:1:3:1} of § \ref{book:section:3:1} from the axioms.
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:4:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}A Second Axiomatic Construction}{A Second Axiomatic Construction}}
+\OriginalParagraphAnchor{131}%
+\textbf{\thesubsection. A Second Axiomatic Construction.} Take the determinant to be any function \(\mathcal{D}\colon M_{n}(\mathbb{R})\to\mathbb{R}\) with the following three properties.
+
+2.1) \(\mathcal{D}(\ldots,\lambda A_{(i)},\ldots)=\lambda\mathcal{D}(\ldots,A_{(i)},\ldots)\). In other words, multiplying a row \(A_{(i)}\) of \(A\) by \(\lambda\) multiplies \(\mathcal{D}(A)\) by \(\lambda\).
+
+2.2) \(\mathcal{D}(\dots, A_{(i)}, \dots, A_{(j)}, \dots) = \mathcal{D}(\dots, A_{(i)} + A_{(j)}, \dots, A_{(j)}, \dots)\) for \(i\ne j;\)
+
+2.3) \(\mathcal{D}(E) = 1\).
+
+Verify the following in order.
+
+\BookHangingLabel{0}{a)}Elementary row operations of type (II) leave \(\mathcal{D}(A)\) unchanged.
+
+\BookHangingLabel{0}{b)}\(\mathcal{D}(A)\) is a multilinear function of the rows of \(A\).
+
+\BookHangingLabel{0}{c)}\(\mathcal{D}(A)=0\) when two rows of \(A\) coincide. It follows that \(\mathcal{D}(A)\) is a skew-symmetric function of the rows.
+
+This brings us back to the first axiomatic construction. Both constructions require the normalization \(\mathcal{D}(E)=1\).
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:4:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Construction by Induction}{Construction by Induction}}
+\textbf{\thesubsection. Construction by Induction.} Define the determinant of the matrix \((a_{11})\) of order one to be \(a_{11}\). The determinants of orders two and three are given by formulas \eqref{book:equation:1:4:2:1} and \eqref{book:equation:1:4:8:1} of § \ref{book:section:1:4} in Chapter \ref{book:chapter:1}, respectively. Suppose determinants of orders 1, 2, …, \(n - 1\) have been defined. Define the determinant of a matrix \(A = (a_{ij})\) of order \(n\) to be
+
+\begin{equation*}
+\mathcal {D} (A) = a _ {1 1} M _ {1 1} - a _ {2 1} M _ {2 1} + \dots + (- 1) ^ {n - 1} a _ {n 1} M _ {n 1},
+\end{equation*}
+where \(M_{ij}\) is the minor of \(A\) corresponding to \(a_{ij}\). It is the determinant \(\mathcal{D}(\bar{A})\) of the matrix \(\overline{A}\) of order \(n-1\) obtained from \(A\) by deleting row \(i\) and column \(j\). Thus the definition starts with expansion of the determinant along the first column, a special case of Theorem \ref{book:statement:3:2:theorem:1} of § \ref{book:section:3:2}.
+
+Use induction on \(n\) to prove that \(D\) has properties 1.1)–1.3) for matrices of order \(n\), using the fact that these properties already hold for \(M_{ij}\). This gives a straightforward exercise in applying induction with care. Further details are given in the textbook \emph{Introduction to Algebra} (1977).
+
+\setcounter{subsection}{3}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:3:4:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Characterization by Multiplicative Properties}{Characterization by Multiplicative Properties}}
+\textbf{\thesubsection. Characterization by Multiplicative Properties.} Suppose \(\mathcal{D}: M_{n}(\mathbb{R}) \to \mathbb{R}\) has the following properties.
+
+\BookHangingLabel{0}{i)}\(\mathcal{D}(AB) = \mathcal{D}(A)\mathcal{D}(B)\) for all matrices \(A, B \in M_n(\mathbb{R})\).
+
+\BookHangingLabel{0}{ii)}\(\mathcal{D}(F_{s,t}) = -1\) for every elementary matrix \(F_{s,t}\) of the row-swap type. See Subsection \ref{book:subsection:2:3:6} of § \ref{book:section:2:3} in Chapter \ref{book:chapter:2}.
+
+\BookHangingLabel{0}{iii)}\OriginalAnchor{132}\(\mathcal{D}(A)=\lambda\) for upper triangular matrices of the form
+\begin{equation*}
+A = \left(\begin{array}{c c c c} \lambda & & & * \\ & 1 & & \\ 0 & & \ddots & \\ & & & 1 \end{array}\right), \qquad \lambda \in \mathbb {R}.
+\end{equation*}
+In particular, \(\mathcal{D}(F_{1}(\lambda))=\lambda\).
+
+We claim that \(\mathcal{D} = \det\). For \(s\ne 1\), apply properties i) and ii) to the identity
+
+\begin{equation*}
+F _ {s} (\lambda) = F _ {1, s} \cdot F _ {1} (\lambda) \cdot F _ {1, s},
+\end{equation*}
+to obtain
+
+\begin{equation*}
+\mathcal {D} \left(F _ {s} (\lambda)\right) = (- 1) \cdot \lambda \cdot (- 1) = \lambda ,
+\end{equation*}
+while for \(s=1\) this follows directly from iii). The equality holds for every \(\lambda\in\mathbb{R}\), including zero. When \(\lambda\neq0\), the matrix \(F_{s}(\lambda)\) is elementary. Thus for
+
+\begin{equation*}
+\left(\begin{array}{c c} E _ {r} & 0 \\ 0 & 0 \end{array}\right) = F _ {r + 1} (0) \dots F _ {n} (0)
+\end{equation*}
+Therefore
+
+\begin{equation*}
+\mathcal {D} \left(\left(\begin{array}{c c} E _ {r} & 0 \\ 0 & 0 \end{array}\right)\right) = \left\{ \begin{array}{l l} 0, & \IfLabel\; \quad r <   n, \\ 1, & \IfLabel\; \quad r = n. \end{array} \right.
+\end{equation*}
+By property iii), \(\mathcal{D}(F_{s,t}(\lambda)) = 1\) for the elementary matrix \(F_{s,t}(\lambda)\) when \(s < t\). Since
+
+\begin{equation*}
+F _ {s, t} F _ {s, t} (\lambda) F _ {s, t} = F _ {t, s} (\lambda),
+\end{equation*}
+we also have \(\mathcal{D}(F_{t,s}(\lambda))=1\). Thus
+
+\begin{equation*}
+\mathcal {D} (F _ {s, t} (\lambda)) = 1
+\end{equation*}
+for any \(s \neq t\).
+
+To summarize,
+
+\begin{equation*}
+\begin{array}{c} \mathcal {D} (F _ {s, t}) = - 1 = \det F _ {s, t}, \qquad \mathcal {D} (F _ {s, t} (\lambda)) = 1 = \det F _ {s, t} (\lambda), \\ \mathcal {D} (F _ {s} (\lambda)) = \lambda = \det F _ {s} (\lambda). \end{array}
+\end{equation*}
+Every matrix \(A \in M_{n}(\mathbb{R})\) can be written in the form
+
+\begin{equation*}
+A = P \left(\begin{array}{c c} E _ {r} & 0 \\ 0 & 0 \end{array}\right) Q, \qquad r \leqslant n,
+\end{equation*}
+where \(P\) and \(Q\) are products of elementary matrices. See the discussion preceding Theorem \ref{book:statement:2:3:theorem:6} of § \ref{book:section:2:3} in Chapter \ref{book:chapter:2}. Property i) therefore gives \(\mathcal{D}(A) = \det A\).
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\OriginalAnchor{133}
+\BookExerciseStart{1}{}{book:statement:3:4:exercise:1}(J. Browkin, Poland).\footnote{\label{trnote:browkin-determinant-source}Translator’s note. J. Browkin is the Polish mathematician Jerzy Browkin. Kostrikin already credits him with this exercise on p. 154 of the 1994 edition. The exercise generalizes the usual normalization of the determinant on diagonal matrices by allowing an arbitrary function. For a related discussion, see J. Browkin, “O wprowadzeniu pojęcia wyznacznika na wykładzie algebry liniowej,” \emph{Wiadomości Matematyczne} 22 (1979), pp. 115–123. A separate publication of this exact formulation has not been verified.} Let \(f: \mathbb{R} \to \mathbb{R}\) be any function with \(f(0) = 0\).
+
+\BookExerciseContinue{}Prove that there is a unique function \(\mathcal{D}: M_{n}(\mathbb{R}) \to \mathbb{R}\) with the following properties.
+
+\BookHangingLabel{2}{i)}If \(A\) has a zero column, then \(\mathcal{D}(A)=0;\)
+
+\BookHangingLabel{2}{ii)}If \(A'\) is obtained from \(A\) by an elementary column operation of type (II), then \(\mathcal{D}(A') = \mathcal{D}(A)\).
+
+\BookHangingLabel{2}{iii)}If \(A = \operatorname{diag}(\lambda, 1, 1, \dots, 1)\) is a diagonal matrix, then \(\mathcal{D}(A) = f(\lambda)\).
+
+\BookExerciseContinue{}Taking \(f(\lambda) = \lambda\) gives \(\mathcal{D}=\det\), but allowing other choices of \(f\) is useful in other applications.
+
+\BookExerciseStart{2}{}{book:statement:3:4:exercise:2}Propose and justify your own axiomatic descriptions of the determinant.

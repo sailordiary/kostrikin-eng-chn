@@ -7,7 +7,7 @@ The study of vector spaces usually focuses on the linear maps between them. Exam
 \BookSectionLabel{book:section:2:1}
 \subsection[\BookHeading{The Language of Linear Maps}{The Language of Linear Maps}]{The Language of Linear Maps}
 \label{book:subsection:2:1:1}
-As we know (see [ВА I, Ch. 2, § 3]), every \(m\times n\) matrix \(A\) gives rise to a linear map \(\varphi_A\colon\mathbb{R}^n\to\mathbb{R}^m\). Taking its properties as axioms leads to the following general definition.
+As we know (see [IA~I, Ch. 2, § 3]), every \(m\times n\) matrix \(A\) gives rise to a linear map \(\varphi_A\colon\mathbb{R}^n\to\mathbb{R}^m\). Taking its properties as axioms leads to the following general definition.
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:2:1:definition:1}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Let \(V,W\) be vector spaces of dimensions \(n,m\) over the same field \(\mathfrak{K}\). The map \(f\colon V\to W\) is called \emph{linear} if
 
@@ -16,7 +16,7 @@ f(\mathbf{x}+\mathbf{y})=f(\mathbf{x})+f(\mathbf{y}),\qquad f(\lambda\mathbf{x})
 \end{equation*}
 In other words, \(f(\alpha\mathbf{x}+\beta\mathbf{y})=\alpha f(\mathbf{x})+\beta f(\mathbf{y})\). A special case of a linear map is the linear functional \(f\colon V\to\mathfrak{K}\), which we studied in detail in Chapter \ref{book:chapter:1}.
 
-The set of all linear maps \(V\to W\), denoted by \(\mathcal{L}(V,W)\) (or \(\operatorname{Hom}(V,W)\)), is a vector space under the natural operations of addition and scalar multiplication. Given \(f,g\in\mathcal{L}(V,W)\) and \(\nu,\mu\in F\), we define
+The set of all linear maps \(V\to W\), denoted by \(\mathcal{L}(V,W)\) (or \(\operatorname{Hom}(V,W)\)), is a vector space under the natural operations of addition and scalar multiplication. Given \(f,g\in\mathcal{L}(V,W)\) and \(\nu,\mu\in \mathfrak{K}\), we define
 
 \begin{equation*}
 (\nu f+\mu g)(\mathbf{x})=\nu f(\mathbf{x})+\mu g(\mathbf{x}).
@@ -33,7 +33,7 @@ and the other is its \emph{image}
 \begin{equation*}
 \operatorname{Im}f=\{\mathbf{w}\in W\mid \mathbf{w}=f(\mathbf{v})\ \ForSome\ \mathbf{v}\in V\}.
 \end{equation*}
-We have already met kernels and images. It is important here that they are vector subspaces of \(V\) and \(W\), respectively. This is immediate for \(\operatorname{Ker}f\), and we give the short argument for \(\operatorname{Im}f\) below. For any subspace \(U\subset V\), write \(f(U)=\{f(\mathbf{u})\mid\mathbf{u}\in U\}\). If \(\mathbf{u}_1,\mathbf{u}_2\in U;\ \nu_1,\nu_2\in F\), then
+We have already met kernels and images. It is important here that they are vector subspaces of \(V\) and \(W\), respectively. This is immediate for \(\operatorname{Ker}f\), and we give the short argument for \(\operatorname{Im}f\) below. For any subspace \(U\subset V\), write \(f(U)=\{f(\mathbf{u})\mid\mathbf{u}\in U\}\). If \(\mathbf{u}_1,\mathbf{u}_2\in U;\ \nu_1,\nu_2\in \mathfrak{K}\), then
 
 \begin{equation*}
 \nu_1 f(\mathbf{u}_1)+\nu_2 f(\mathbf{u}_2)=f(\nu_1\mathbf{u}_1+\nu_2\mathbf{u}_2)\in f(U),
@@ -74,12 +74,12 @@ f(\nu\mathbf{v}+\nu'\mathbf{v}')&=f((\nu\alpha_1+\nu'\alpha'_1)\mathbf{v}_1+\ldo
 The matrix
 
 \begin{equation}\label{book:equation:2:1:2:1}
-M_f=\begin{Vmatrix}
+M_f=\begin{pmatrix}
 a_{11}&a_{12}&\ldots&a_{1n}\\
 a_{21}&a_{22}&\ldots&a_{2n}\\
 \ldots&\ldots&\ldots&\ldots\\
 a_{m1}&a_{m2}&\ldots&a_{mn}
-\end{Vmatrix}
+\end{pmatrix}
 \end{equation}
 is called \emph{the matrix of the linear map} \(f\colon V\to W\) \emph{with respect to the bases} \((\mathbf{v}_1,\ldots,\allowbreak \mathbf{v}_n)\) and \((\mathbf{w}_1,\ldots,\allowbreak \mathbf{w}_m)\) (or the matrix in the bases \((\mathbf{v}_j)\) and \((\mathbf{w}_i)\)) of \(V\) and \(W\). Distinct matrices correspond to distinct linear maps.
 
@@ -101,7 +101,7 @@ As we know, all \(m\times n\) matrices with entries in the field \(\mathfrak{K}\
 \begin{equation*}
 \dim\mathcal{L}(V,W)=(\dim V)(\dim W).
 \end{equation*}
-The correspondence between matrices and linear maps gives another proof of the familiar result on the rank of a product of matrices (see [ВА I, Ch. 2, § 3]). In terms of maps, the result takes the following form.
+The correspondence between matrices and linear maps gives another proof of the familiar result on the rank of a product of matrices (see [IA~I, Ch. 2, § 3]). In terms of maps, the result takes the following form.
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:1:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \(f\circ g\) be the composition of the linear maps}
 
@@ -132,7 +132,7 @@ Y=M_f\cdot X,
 \end{equation}
 where \(X=[x_1,\ldots,\allowbreak x_n]\) and \(Y=[y_1,\ldots,\allowbreak y_m]\) are the coordinate columns of the vectors \(\mathbf{x}\in V\) and \(\mathbf{y}=f(\mathbf{x})\in W\). We regard (3) as the linear transformation of coordinates, in the familiar sense, corresponding to the map \(f\).
 
-Let \(f,g\) be linear maps from \(V\) to \(W\). Fixing bases \((\mathbf{v}_j)\) and \((\mathbf{w}_i)\) of these spaces amounts to considering the linear maps \(f\colon X\mapsto M_f X\) and \(g\colon X\mapsto M_g X\) from \(\mathfrak{K}^n\) to \(\mathfrak{K}^m\). By what we already know [ВА I, Ch. 2, § 3], the linear map \(\nu f+\mu g\) (see Subsection \ref{book:subsection:2:1:1}) corresponds to the matrix
+Let \(f,g\) be linear maps from \(V\) to \(W\). Fixing bases \((\mathbf{v}_j)\) and \((\mathbf{w}_i)\) of these spaces amounts to considering the linear maps \(f\colon X\mapsto M_f X\) and \(g\colon X\mapsto M_g X\) from \(\mathfrak{K}^n\) to \(\mathfrak{K}^m\). By what we already know [IA~I, Ch. 2, § 3], the linear map \(\nu f+\mu g\) (see Subsection \ref{book:subsection:2:1:1}) corresponds to the matrix
 
 \begin{equation*}
 M_{\nu f+\mu g}=\nu M_f+\mu M_g.
@@ -153,7 +153,7 @@ The following theorem holds.
 \begin{equation*}
 \dim\operatorname{Ker}f+\dim\operatorname{Im}f=\dim V.
 \end{equation*}
-\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}} (compare the proof of the analogous theorem in [ВА I, Ch. 2, § 3]). Since \(\operatorname{Ker}f\subset V\), we have \(\dim\operatorname{Ker}f\leqslant\dim V<\infty\). Choose a basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_k)\) of \(\operatorname{Ker}f\) and use Theorem \ref{book:statement:1:2:theorem:3} of Ch. \ref{book:chapter:1}, § \ref{book:section:1:2}, to extend it to a basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_k,\mathbf{e}_{k+1},\ldots,\allowbreak \mathbf{e}_n)\) of \(V\). Every vector in \(\operatorname{Im}f\) has the form
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}} (compare the proof of the analogous theorem in [IA~I, Ch. 2, § 3]). Since \(\operatorname{Ker}f\subset V\), we have \(\dim\operatorname{Ker}f\leqslant\dim V<\infty\). Choose a basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_k)\) of \(\operatorname{Ker}f\) and use Theorem \ref{book:statement:1:2:theorem:3} of Ch. \ref{book:chapter:1}, § \ref{book:section:1:2}, to extend it to a basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_k,\mathbf{e}_{k+1},\ldots,\allowbreak \mathbf{e}_n)\) of \(V\). Every vector in \(\operatorname{Im}f\) has the form
 
 \begin{equation*}
 f\biggl(\sum_{i=1}^n\alpha_i\mathbf{e}_i\biggr)=\sum_{i=k+1}^n\alpha_i f(\mathbf{e}_i),\qquad \alpha_i\in\mathfrak{K},
@@ -209,7 +209,7 @@ For now, take the base field \(\mathfrak{K}\) to be arbitrary. When \(W=V\), we 
 \OriginalAnchor{065}
 the coordinates of vectors than with the vector space itself), we will prefer the former term. From now on we will denote linear operators by capital script Latin letters \(\mathcal{A}\), \(\mathcal{B}\), \(\mathcal{C}\), \(\mathcal{D}\), …, and the corresponding matrices in a basis \((\mathbf{e}_i)\) of the space \(V\) by capital print letters \(A\), \(B\), \(C\), \(D\), … In another (primed) basis \((\mathbf{e}'_i)\), the same operators \(\mathcal{A}\), \(\mathcal{B}\), … correspond to the matrices \(A'\), \(B'\), … The linear operator \(\mathcal{E}=\mathrm{Id}\), with matrix \(E=(\delta_{ij})\), always denotes the \emph{identity} (\emph{unit}) map \(\mathbf{x}\mapsto\mathbf{x}\). As a rule, the result of applying an operator \(\mathcal{A}\) to a vector \(\mathbf{x}\) is written by juxtaposing the symbols, as \(\mathcal{A}\mathbf{x}\) (less often as \(\mathcal{A}(\mathbf{x})\)).
 
-A linear operator \(\mathcal{B}\) is called the \emph{inverse of} \(\mathcal{A}\) if \(\mathcal{AB}=\mathcal{BA}=\mathcal{E}\). By the familiar general results (see [ВА I, Ch. 1, § 5]), the inverse of \(\mathcal{A}\), if it exists, is unique and is denoted by \(\mathcal{A}^{-1}\). By the \hyperref[book:statement:2:1:corollary:unnumbered]{corollary} to Theorem \ref{book:statement:2:1:theorem:4} of § \ref{book:section:2:1}, the existence of \(\mathcal{A}^{-1}\) is equivalent to the condition \(\operatorname{Ker}\mathcal{A}=0\), or equivalently \(\dim V=\dim\operatorname{Im}\mathcal{A}\). In general, the dimension of the kernel \(\dim\operatorname{Ker}\mathcal{A}\) is called the \emph{nullity} of the operator \(\mathcal{A}\). Thus an operator is invertible if and only if its nullity is zero. For example, if the equation \(\mathcal{A}\mathbf{x}=\mathbf{b}\) has a solution for every \(\mathbf{b}\), then the operator \(\mathcal{A}\) has an inverse. Recall also that \(\operatorname{rank}\mathcal{A}=\dim\operatorname{Im}\mathcal{A}=\dim V-\dim\operatorname{Ker}\mathcal{A}\) is the rank of the operator \(\mathcal{A}\). We are familiar with all these concepts and conditions in the language of matrices, but the concept of a linear operator is more fundamental because it is independent of any choice of basis.
+A linear operator \(\mathcal{B}\) is called the \emph{inverse of} \(\mathcal{A}\) if \(\mathcal{AB}=\mathcal{BA}=\mathcal{E}\). By the familiar general results (see [IA~I, Ch. 1, § 5]), the inverse of \(\mathcal{A}\), if it exists, is unique and is denoted by \(\mathcal{A}^{-1}\). In finite dimension, the \hyperref[book:statement:2:1:corollary:unnumbered]{corollary} to Theorem \ref{book:statement:2:1:theorem:4} of § \ref{book:section:2:1} shows that the existence of \(\mathcal{A}^{-1}\) is equivalent to the condition \(\operatorname{Ker}\mathcal{A}=0\), or equivalently \(\dim V=\dim\operatorname{Im}\mathcal{A}\). In general, the dimension of the kernel \(\dim\operatorname{Ker}\mathcal{A}\) is called the \emph{nullity} of the operator \(\mathcal{A}\). Thus an operator on a finite-dimensional space is invertible if and only if its nullity is zero. In this finite-dimensional case, if the equation \(\mathcal{A}\mathbf{x}=\mathbf{b}\) has a solution for every \(\mathbf{b}\), then the operator \(\mathcal{A}\) has an inverse. Recall that in finite dimension \(\operatorname{rank}\mathcal{A}=\dim\operatorname{Im}\mathcal{A}=\dim V-\dim\operatorname{Ker}\mathcal{A}\) is the rank of the operator \(\mathcal{A}\). We are familiar with all these concepts and conditions in the language of matrices, but the concept of a linear operator is more fundamental because it is independent of any choice of basis.
 
 Here are several examples of linear operators.
 
@@ -247,7 +247,7 @@ We already know that the set \(\mathcal{L}(V)\) of all linear operators on a vec
 \begin{equation}\label{book:equation:2:2:2:1}
 \dim\mathcal{L}(V)=(\dim V)^2.
 \end{equation}
-A linear operator \(\mathcal{A}\) on \(V\) is completely determined by its action on the elements \(\mathbf{x}\in V\). Recalling the principles of composition of maps set out in [ВА I, Ch. 1, 2], we define
+A linear operator \(\mathcal{A}\) on \(V\) is completely determined by its action on the elements \(\mathbf{x}\in V\). Recalling the principles of composition of maps set out in [IA~I, Ch. 1, 2], we define
 
 \begin{equation*}
 (\mathcal{A}+\mathcal{B})\mathbf{x}=\mathcal{A}\mathbf{x}+\mathcal{B}\mathbf{x},\qquad
@@ -278,7 +278,7 @@ We see that the set of linear operators \(\mathcal{L}(V)\) is both a vector spac
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:2:2:definition:1}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A ring \(K\) that is also a vector space over a field \(\mathfrak{K}\) and satisfies \(\lambda(ab)=(\lambda a)b=a(\lambda b)\) for all \(\lambda\in\mathfrak{K}\) and \(a,b\in K\) is called an \emph{algebra} over \(\mathfrak{K}\). The dimension of \(K\) as a vector space is called the \emph{dimension of the algebra} \(K\) over \(\mathfrak{K}\). Any vector subspace \(L\subset K\) that is closed under multiplication in \(K\) (\(L\cdot L\subseteq L\)) is called a \emph{subalgebra} of \(K\).
 
-When we speak of algebras, we mainly have in mind associative algebras, satisfying \((ab)c=a(bc)\), with an identity \(1\), so that \(1\cdot x=x\) for \(x\in K\). The algebra \(\mathcal{L}(V)\) of linear operators on \(V\) is of this kind. We encountered the matrix version \(M_n(\mathfrak{K})\) of the algebra \(\mathcal{L}(V)\) in [ВА I, Ch. 2, § 3],
+When we speak of algebras, we mainly have in mind associative algebras, satisfying \((ab)c=a(bc)\), with an identity \(1\), so that \(1\cdot x=x\) for \(x\in K\). The algebra \(\mathcal{L}(V)\) of linear operators on \(V\) is of this kind. We encountered the matrix version \(M_n(\mathfrak{K})\) of the algebra \(\mathcal{L}(V)\) in [IA~I, Ch. 2, § 3],
 \OriginalAnchor{067}
 where the analogues of \eqref{book:equation:2:2:3-prime:1}–\eqref{book:equation:2:2:3-prime-prime-prime:1} for matrices were given. We have already discussed the correspondence between linear maps and matrices several times, including in § \ref{book:section:2:1}, but let us recall one simple and important fact: \emph{if}
 
@@ -430,11 +430,11 @@ We have thus established the following theorem in two ways.
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:2:2:definition:4}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A matrix \(A'\) is said to be \emph{similar} to a matrix \(A\), written \(A'\sim A\), if there exists a nonsingular matrix \(B\) relating \(A\) and \(A'\) by \eqref{book:equation:2:2:11:1}. All the matrices are assumed to be square, of the same order, with entries in the same field \(\mathfrak{K}\).
 
-Clearly, \(A\sim A\) always holds (take \(B=E\)). Rewriting \eqref{book:equation:2:2:11:1} as \(A=B_1^{-1}A'B_1\) with \(B_1=B^{-1}\) shows that similarity is symmetric, so \(A'\sim A\Longrightarrow A\sim A'\). It is also transitive. If \(A'=B^{-1}AB\) and \(A''=C^{-1}A'C\), then \(A''=(BC)^{-1}A(BC)\), so \(A''\sim A'\) and \(A'\sim A\Longrightarrow A''\sim A\). Thus similarity is an equivalence relation, and all square matrices of order \(n\) fall into disjoint classes of similar matrices (compare the equivalence classes of matrices in [ВА I, Ch. 2, § 3, Subsection 6]). By Theorem \ref{book:statement:2:2:theorem:3}, exactly one similarity class corresponds to each linear operator, and similar matrices represent the same linear operator in different bases.
+Clearly, \(A\sim A\) always holds (take \(B=E\)). Rewriting \eqref{book:equation:2:2:11:1} as \(A=B_1^{-1}A'B_1\) with \(B_1=B^{-1}\) shows that similarity is symmetric, so \(A'\sim A\Longrightarrow A\sim A'\). It is also transitive. If \(A'=B^{-1}AB\) and \(A''=C^{-1}A'C\), then \(A''=(BC)^{-1}A(BC)\), so \(A''\sim A'\) and \(A'\sim A\Longrightarrow A''\sim A\). Thus similarity is an equivalence relation, and all square matrices of order \(n\) fall into disjoint classes of similar matrices (compare the equivalence classes of matrices in [IA~I, Ch. 2, § 3, Subsection 6]). By Theorem \ref{book:statement:2:2:theorem:3}, exactly one similarity class corresponds to each linear operator, and similar matrices represent the same linear operator in different bases.
 
 The language of linear operators is convenient for theoretical work, but concrete calculations are most often carried out in matrix form. Classifying matrices up to similarity is therefore of considerable practical importance. If, say, we need to compute the power \(A^k\) of a matrix \(A\) of order
 \OriginalAnchor{071}
-\(n>1\) (or even \(n>100\)) for a large exponent \(k\geqslant1000\) (such problems do arise in practice), the natural approach is to look for a matrix \(A'\sim A\) whose power \((A')^k\) is easy to compute. The simplest choice is \(A'=\operatorname{diag}(\lambda_1,\ldots,\allowbreak \lambda_n)\), provided such a matrix exists in the similarity class represented by \(A\). Then \(A=BA'B^{-1}\) and \(A^k=B\operatorname{diag}(\lambda_1^k,\ldots,\allowbreak \lambda_n^k)B^{-1}\). A fairly typical example in this respect is the matrix \(A=\begin{pmatrix}0&1\\1&1\end{pmatrix}\), which is directly related to the Fibonacci numbers and is the chief “protagonist” in [ВА I, Ch. 2, § 3, Subsection 5, Example 3]. Moreover, the ability to compute powers \(A^k\) lets us find the value
+\(n>1\) (or even \(n>100\)) for a large exponent \(k\geqslant1000\) (such problems do arise in practice), the natural approach is to look for a matrix \(A'\sim A\) whose power \((A')^k\) is easy to compute. The simplest choice is \(A'=\operatorname{diag}(\lambda_1,\ldots,\allowbreak \lambda_n)\), provided such a matrix exists in the similarity class represented by \(A\). Then \(A=BA'B^{-1}\) and \(A^k=B\operatorname{diag}(\lambda_1^k,\ldots,\allowbreak \lambda_n^k)B^{-1}\). A fairly typical example in this respect is the matrix \(A=\begin{pmatrix}0&1\\1&1\end{pmatrix}\), which is directly related to the Fibonacci numbers and is the chief “protagonist” in [IA~I, Ch. 2, § 3, Subsection 5, Example \ref{book:statement:2:2:example:3}]. Moreover, the ability to compute powers \(A^k\) lets us find the value
 
 \begin{equation*}
 f(A)=a_0 A^m+a_1 A^{m-1}+\ldots+a_{m-1}A+a_m E
@@ -465,7 +465,7 @@ The trace of an operator is therefore well defined and independent of the choice
 \begin{equation*}\label{book:equation:2:2:12-prime:1}
 \operatorname{tr}\mathcal{AB}=\operatorname{tr}\mathcal{BA}.\tag{12\ensuremath{^\prime}}
 \end{equation*}
-The two functions just introduced, \(\det\) and \(\operatorname{tr}\colon\mathcal{L}(V)\to\mathfrak{K}\), play important roles. The function \(\det\) is multiplicative (\(\det\mathcal{AB}=(\det\mathcal{A})(\det\mathcal{B})\)), and it identifies the group \(\operatorname{Aut}V\) of automorphisms of the space \(V\), or equivalently, the group of all nonsingular linear operators on \(V\). It is easy to see that choosing any basis of \(V\) identifies the group \(\operatorname{Aut}V\) with the general linear group \(GL_n(\mathfrak{K})\) of matrices of order \(n=\dim_{\mathfrak{K}}V\) familiar from [ВА I]. More precisely, there is a group isomorphism \(\operatorname{Aut}V\cong GL_n(\mathfrak{K})\).
+The two functions just introduced, \(\det\) and \(\operatorname{tr}\colon\mathcal{L}(V)\to\mathfrak{K}\), play important roles. The function \(\det\) is multiplicative (\(\det\mathcal{AB}=(\det\mathcal{A})(\det\mathcal{B})\)), and it identifies the group \(\operatorname{Aut}V\) of automorphisms of the space \(V\), or equivalently, the group of all nonsingular linear operators on \(V\). It is easy to see that choosing any basis of \(V\) identifies the group \(\operatorname{Aut}V\) with the general linear group \(GL_n(\mathfrak{K})\) of matrices of order \(n=\dim_{\mathfrak{K}}V\) familiar from [IA~I]. More precisely, there is a group isomorphism \(\operatorname{Aut}V\cong GL_n(\mathfrak{K})\).
 
 \OriginalAnchor{072}
 The function \(\operatorname{tr}\) is linear:
@@ -473,7 +473,7 @@ The function \(\operatorname{tr}\) is linear:
 \begin{equation*}
 \operatorname{tr}(\alpha\mathcal{A}+\beta\mathcal{B})=\alpha\operatorname{tr}\mathcal{A}+\beta\operatorname{tr}\mathcal{B}
 \end{equation*}
-This is easy to verify and is widely used in mathematics. For instance, the rich theory of group characters (see [ВА III]) is based entirely on the notion of trace. Let us consider some more “modest” applications.
+This is easy to verify and is widely used in mathematics. For instance, the rich theory of group characters (see [IA~III]) is based entirely on the notion of trace. Let us consider some more “modest” applications.
 
 \BookStatementStart\BookNumberedStatement{example}{book:statement:2:2:example:6}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}} (Lie algebras). Algebras, like rings, need not be associative. A very important example of a nonassociative algebra is the \emph{Lie algebra} \(L\) (also called a \emph{lieva algebra} in Russian), named after Sophus Lie, who lived from 1842 to 1899. Its multiplication \((\mathbf{x},\mathbf{y})\mapsto\mathbf{x}*\mathbf{y}\) satisfies two axioms:
 
@@ -515,21 +515,21 @@ Can a relation \([\mathcal{A},\mathcal{B}]=\mathcal{E}\) of type (14) hold in a 
 When \(p\mid n\), however, with \(p=\operatorname{char}\mathfrak{K}\), this contradiction disappears, as shown by the operators with matrices of order \(p\) over \(\mathfrak{K}\):
 
 \begin{equation}\label{book:equation:2:2:15:1}
-J_p=\left\|\begin{array}{cccccc}
+J_p=\left(\begin{array}{cccccc}
 0&1&0&\ldots&0&0\\
 0&0&1&\ldots&0&0\\
 \multicolumn{6}{c}{\dotfill}\\
 0&0&0&\ldots&1&0\\
 0&0&0&\ldots&0&1\\
 0&0&0&\ldots&0&0
-\end{array}\right\|,\qquad
-N_p=\left\|\begin{array}{ccccc}
+\end{array}\right),\qquad
+N_p=\left(\begin{array}{ccccc}
 0&0&\ldots&0&0\\
 1&0&\ldots&0&0\\
 0&2&\ldots&0&0\\
 \multicolumn{5}{c}{\dotfill}\\
 0&0&\ldots&p-1&0
-\end{array}\right\|.
+\end{array}\right).
 \end{equation}
 The previous argument using \(\operatorname{tr}\) no longer works, and in fact \([J_p,N_p]=E_p\).
 
@@ -650,7 +650,7 @@ Thus the sum \(V=\sum W_i\) is direct, and \(\mathcal{P}_i\) is the operator pro
 Suppose \(\mathcal{P}^2=\mathcal{P}\) and \(V=U\oplus W\) is the direct-sum decomposition associated with this projection, with \(U=\operatorname{Im}\mathcal{P}=\langle\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_r\rangle\) and \(W=\operatorname{Ker}\mathcal{P}=\langle\mathbf{e}_{r+1},\ldots,\allowbreak \mathbf{e}_n\rangle\). In the chosen basis, the operator \(\mathcal{P}\) is represented by the matrix
 
 \begin{equation}\label{book:equation:2:3:2:1}
-P=\left\|\begin{array}{cc}E_r&0\\0&0\end{array}\right\|,\qquad r=\operatorname{rank}\mathcal{P}.
+P=\left(\begin{array}{cc}E_r&0\\0&0\end{array}\right),\qquad r=\operatorname{rank}\mathcal{P}.
 \end{equation}
 In particular, any \(n\times n\) matrix \(A\) of rank \(r\) satisfying \(A^2=A\) is similar to \(P\). We have \(B^{-1}AB=P\) and \(\operatorname{tr}A=r\cdot1_{\mathfrak{K}}\).\footnote{Translator’s note. The original printed \(\operatorname{rank}A=\operatorname{tr}A\). Here the trace is the image of the integer rank in the base field. For example, over \(\mathbb F_p\) the identity of size \(p\) has rank \(p\) and trace zero.}
 
@@ -689,7 +689,7 @@ A similar phenomenon occurs over the field \(\mathbb{R}\). The operator \(\mathc
 A proper invariant subspace \(\{\mathbf{0}\}\subset U\subset V\) allows us to simplify the matrix \(A\) of the operator \(\mathcal{A}\) by choosing a suitable basis of \(V\). Extend the basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)\) of \(U\) to a basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m,\mathbf{e}_{m+1},\ldots,\allowbreak \mathbf{e}_n)\) of \(V\). Since \(\mathcal{A}\mathbf{e}_i\in U\) for \(1\leqslant i\leqslant m\), the matrix of \(\mathcal{A}\) in this basis is
 
 \begin{equation}\label{book:equation:2:3:4:1}
-A=\left\|\begin{array}{cc}A_1&A_0\\0&A_2\end{array}\right\|,
+A=\left(\begin{array}{cc}A_1&A_0\\0&A_2\end{array}\right),
 \end{equation}
 where \(A_1\) is an \(m\times m\) matrix, \(A_2\) is an \((n-m)\times(n-m)\) matrix, and \(A_0\) is an \(m\times(n-m)\) matrix. We can regard \(A_1\) as the matrix of the linear operator \(\mathcal{A}_U\), the restriction of \(\mathcal{A}\) to \(U\) (so it is convenient to set \(A_1=A_U\)).
 
@@ -701,7 +701,7 @@ Suppose for a moment that \(A_0\) is the zero matrix. Then \(W=\langle\mathbf{e}
 corresponding to the decomposition \(V=U\oplus W\) into a direct sum of invariant subspaces. The matrix of the direct sum of operators has \emph{block diagonal form}
 
 \begin{equation*}\label{book:equation:2:3:5-prime:1}
-A=\left\|\begin{array}{cc}A_U&0\\0&A_W\end{array}\right\|=A_U\dotplus A_W.\tag{5'}
+A=\left(\begin{array}{cc}A_U&0\\0&A_W\end{array}\right)=A_U\dotplus A_W.\tag{5'}
 \end{equation*}
 We have thus proved the following theorem.
 
@@ -799,9 +799,9 @@ a_{21}x_1+(a_{22}-\lambda)x_2+\ldots+a_{2n}x_n=0,\\
 a_{n1}x_1+a_{n2}x_2+\ldots+(a_{nn}-\lambda)x_n=0.
 \end{array}
 \end{equation*}
-The resulting homogeneous linear system has determinant \eqref{book:equation:2:3:9-prime:1} equal to zero, so it has nontrivial solutions. As we know from [ВА I], the vector space of all solutions of this system is the eigenspace \(V^\lambda\) of \(\mathcal{A}\). The dimension \(\dim V^\lambda\) (or the geometric multiplicity of \(\lambda\)) equals \(n-r\), where \(r\) is the rank of the matrix \(A-\lambda E\).
+The resulting homogeneous linear system has determinant \eqref{book:equation:2:3:9-prime:1} equal to zero, so it has nontrivial solutions. As we know from [IA~I], the vector space of all solutions of this system is the eigenspace \(V^\lambda\) of \(\mathcal{A}\). The dimension \(\dim V^\lambda\) (or the geometric multiplicity of \(\lambda\)) equals \(n-r\), where \(r\) is the rank of the matrix \(A-\lambda E\).
 
-Expanding the determinant \(\det(tE-A)=(-1)^n\det(A-tE)\) using formula (3) in [ВА I, Chapter 3, § 1],
+Expanding the determinant \(\det(tE-A)=(-1)^n\det(A-tE)\) using formula \eqref{book:equation:2:3:3:1} in [IA~I, Chapter 3, § 1],
 
 \begin{equation*}
 \det(tE-A)=\sum_{\pi\in S_n}\varepsilon_\pi
@@ -830,7 +830,7 @@ We therefore set
 \begin{equation*}
 \chi_{\mathcal{A}}(t):=\chi_A(t).
 \end{equation*}
-The defining equality \eqref{book:equation:2:3:10:1} shows that a scalar \(\lambda\in\mathfrak{K}\) is an eigenvalue of the operator \(\mathcal{A}\) if and only if \(\chi_{\mathcal{A}}(\lambda)=\mathbf{0}\), that is, if \(\lambda\) is a root of the characteristic polynomial. If the polynomial \(\chi_{\mathcal{A}}(t)\) has no roots in \(\mathfrak{K}\), the operator \(\mathcal{A}\) has no eigenvectors. \emph{Every linear operator on a complex vector space has eigenvectors.}
+The defining equality \eqref{book:equation:2:3:10:1} shows that a scalar \(\lambda\in\mathfrak{K}\) is an eigenvalue of the operator \(\mathcal{A}\) if and only if \(\chi_{\mathcal{A}}(\lambda)=0\), that is, if \(\lambda\) is a root of the characteristic polynomial. If the polynomial \(\chi_{\mathcal{A}}(t)\) has no roots in \(\mathfrak{K}\), the operator \(\mathcal{A}\) has no eigenvectors. \emph{Every linear operator on a nonzero finite-dimensional complex vector space has eigenvectors.}
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:2:3:definition:5}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The multiplicity of \(\lambda\) as a root of the characteristic polynomial \(\chi_{\mathcal{A}}(t)\) is called the \emph{algebraic multiplicity} of the eigenvalue \(\lambda\) of \(\mathcal{A}\).
 
@@ -879,21 +879,21 @@ By definition, any nonzero vector \(\mathbf{e}_i\in V^{\lambda_i}\) is an eigenv
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:2:3:definition:7}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A linear operator \(\mathcal{A}\) on an \(n\)-dimensional space \(V\) is called \emph{diagonalizable} if there is a basis \((\mathbf{e}_i)\) in which the operator has a matrix of the diagonal form
 
 \begin{equation*}
-A=\left\|\begin{array}{cccc}
+A=\left(\begin{array}{cccc}
 \lambda_1&0&\ldots&0\\
 0&\lambda_2&\ldots&0\\
 \multicolumn{4}{c}{.\;\;.\;\;.\;\;.\;\;.\;\;.\;\;.\;\;.}\\
 0&0&\ldots&\lambda_n
-\end{array}\right\|.
+\end{array}\right).
 \end{equation*}
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:5}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{A linear operator \(A\) is diagonalizable if its characteristic polynomial splits over the base field into distinct linear factors.}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:5}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{A linear operator \(\mathcal{A}\) is diagonalizable if its characteristic polynomial splits over the base field into distinct linear factors.}
 
 \OriginalAnchor{081}
 \BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By hypothesis, the polynomial \(\chi_{\mathcal{A}}(t)\) has, in the base field \(\mathfrak{K}\), \(n=\dim V\) distinct roots \(\lambda_1,\ldots,\allowbreak \lambda_n\), with corresponding eigenvectors \(\mathbf{e}_i\), \(i=1,\ldots,\allowbreak n\). By Lemma \ref{book:statement:2:3:lemma:1}, these vectors are linearly independent. Hence \(V=\langle\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\rangle\), and since \(\mathcal{A}\mathbf{e}_i=\lambda_i\mathbf{e}_i\), the matrix of \(\mathcal{A}\) in this basis is \(\operatorname{diag}(\lambda_1,\ldots,\allowbreak \lambda_n)\). \BookProofEnd{}
 
 A characteristic polynomial that splits into distinct linear factors is a sufficient condition for diagonalizability. For example, an idempotent operator is diagonalizable by equation \eqref{book:equation:2:3:2:1}, although its spectrum is not simple when \(n>2\). The following theorem partly explains why.\footnote{Translator’s note. The original summarized Theorem \ref{book:statement:2:3:theorem:5} as a condition on the simple spectrum alone. The characteristic polynomial must also split over the base field. A real rotation through \(\pi/2\) has empty real spectrum and no real eigenbasis.}
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:6}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \(A\) be a linear operator on a finite-dimensional vector space \(V\) over a field \(\mathfrak{K}\). For \(\mathcal{A}\) to be diagonalizable, it is necessary and sufficient that the following two conditions hold.}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:6}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \(\mathcal{A}\) be a linear operator on a finite-dimensional vector space \(V\) over a field \(\mathfrak{K}\). For \(\mathcal{A}\) to be diagonalizable, it is necessary and sufficient that the following two conditions hold.}
 
 \BookHangingLabel{0}{i)}\emph{All the roots of the characteristic polynomial \(\chi_{\mathcal{A}}(t)\) lie in \(\mathfrak{K}\).}
 \BookHangingLabel{0}{ii)}\emph{The geometric multiplicity of each eigenvalue \(\lambda\) equals its algebraic multiplicity.}
@@ -932,7 +932,7 @@ shows that all roots of the polynomial \(\chi_{\mathcal{A}}(t)\) belong to \(\ma
 \label{book:subsection:2:3:5}
 In principle, all the arguments concerning invariant subspaces, eigenvalues, and eigenvectors of an operator work over an arbitrary field. Whether the objects under consideration exist, however, depends directly on the base field, as we can see from the examples of the two most important fields, \(\mathbb{R}\) and \(\mathbb{C}\).
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:7}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Every complex (respectively, real) linear operator \(\mathcal{A}\) has a one-dimensional (respectively, one- or two-dimensional) invariant subspace.}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:7}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{On a nonzero finite-dimensional complex (respectively, real) vector space, every linear operator \(\mathcal{A}\) has a one-dimensional (respectively, one- or two-dimensional) invariant subspace.}
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Since the characteristic polynomial \(\chi_{\mathcal{A}}(t)\) has at least one root in \(\mathbb{C}\), the usual method for finding eigenvectors is guaranteed to give a one-dimensional invariant subspace of the original space \(V\).
 
@@ -950,7 +950,7 @@ We have \(g(\mathcal{A})\ne\mathcal{O}\) by the minimality of \(\mu_{\mathcal{A}
 \end{equation*}
 so \(\mathcal{A}\mathbf{v}=\alpha\mathbf{v}\), that is, \(\mathbf{v}\) is an eigenvector.
 
-Now suppose \(\mathcal{A}\) has no eigenvectors. What we have just proved shows that \(\mu_{\mathcal{A}}(t)\) then has no real roots. By the theorem on polynomials with real coefficients [ВА I, Chapter 6, § 4, Theorem 1], we may write
+Now suppose \(\mathcal{A}\) has no eigenvectors. What we have just proved shows that \(\mu_{\mathcal{A}}(t)\) then has no real roots. By the theorem on polynomials with real coefficients [IA~I, Chapter 6, § 4, Theorem \ref{book:statement:2:3:theorem:1}], we may write
 
 \begin{equation*}
 \mu_{\mathcal{A}}(t)=(t^2-\alpha t-\beta)h(t),\qquad \alpha,\beta\in\mathbb{R},\quad h(t)\in\mathbb{R}[t].
@@ -1043,7 +1043,7 @@ which gives relation \eqref{book:equation:2:3:16:1}. This shows that the map \(\
 
 Considering the pairs \((V,\mathcal{A})\) and \((V^*,\mathcal{A}^*)\) together often yields practical results. The proof of the following assertion is one example.
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:9}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Every complex linear operator \(\mathcal{A}\) on \(V\) has an invariant hyperplane.}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:9}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Every complex linear operator \(\mathcal{A}\) on a nonzero finite-dimensional space \(V\) has an invariant hyperplane.}
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Let \(\dim V=n\). As we know, \(\dim\operatorname{Ker}f=n-1\) for every linear functional \(f\ne0\) on \(V\). Now take as \(f\) an eigenvector of the linear operator \(\mathcal{A}^*\) on \(V^*\). It exists by Theorem \ref{book:statement:2:3:theorem:7}. If \(\lambda\) is the corresponding eigenvalue, then the defining equality \eqref{book:equation:2:3:14:1} gives \(\mathbf{x}\in\operatorname{Ker}f\implies 0=\lambda(f,\mathbf{x})=(\lambda f,\mathbf{x})=(\mathcal{A}^*f,\mathbf{x})=(f,\mathcal{A}\mathbf{x})\implies\mathcal{A}\mathbf{x}\in\operatorname{Ker}f\). Thus \(\operatorname{Ker}f\) is the desired hyperplane. \BookProofEnd{}
 
@@ -1072,9 +1072,9 @@ f\cdot\mathcal{A}_M=\overline{\mathcal{A}}\cdot f.
 \OriginalAnchor{085}
 Thus the action of \(\overline{\mathcal{A}}\) on \(\overline{V}\) coincides with the action of \(\mathcal{A}_M\) on \(M\). We say that equation \eqref{book:equation:2:3:17:1} establishes an \emph{equivalence} (\emph{similarity}) between \(\overline{\mathcal{A}}\) and \(\mathcal{A}_M\).
 
-\BookStatementStart\BookStatementLabel{book:statement:2:3:example:unnumbered}{Example}\textbf{\BookStatementHead{neutral}{Example}.} As we know, a linear operator \(\mathcal{B}\) acting on a two-dimensional vector space \(V=\langle\mathbf{e}_1,\mathbf{e}_2\rangle\) with eigenvector \(\mathbf{e}_1\) has a triangular matrix \(\left\|\begin{array}{cc}\lambda&\sigma\\0&\mu\end{array}\right\|\). On \(\overline{V}=V/\langle\mathbf{e}_1\rangle=\langle\overline{\mathbf{e}_2}\rangle\) we have \(\overline{\mathcal{B}}\overline{\mathbf{e}_2}=\mu\overline{\mathbf{e}_2}\).\footnote{Translator’s note. The original wrote \(\overline{\mathcal A}\) in place of \(\overline{\mathcal B}\) in this example.}
+\BookStatementStart\BookStatementLabel{book:statement:2:3:example:unnumbered}{Example}\textbf{\BookStatementHead{neutral}{Example}.} As we know, a linear operator \(\mathcal{B}\) acting on a two-dimensional vector space \(V=\langle\mathbf{e}_1,\mathbf{e}_2\rangle\) with eigenvector \(\mathbf{e}_1\) has a triangular matrix \(\left(\begin{array}{cc}\lambda&\sigma\\0&\mu\end{array}\right)\). On \(\overline{V}=V/\langle\mathbf{e}_1\rangle=\langle\overline{\mathbf{e}_2}\rangle\) we have \(\overline{\mathcal{B}}\overline{\mathbf{e}_2}=\mu\overline{\mathbf{e}_2}\).\footnote{Translator’s note. The original wrote \(\overline{\mathcal A}\) in place of \(\overline{\mathcal B}\) in this example.}
 
-Now suppose \(V=\langle\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3\rangle\) is a three-dimensional vector space over \(\mathbb{C}\) and \(\mathcal{A}\colon V\to V\) is a linear operator with eigenvector \(\mathbf{e}_1\) (\(\mathcal{A}\mathbf{e}_1=\alpha\mathbf{e}_1\), \(\alpha\in\mathbb{C}\)). On the two-dimensional space \(\overline{V}=V/\langle\mathbf{e}_1\rangle=\langle\overline{\mathbf{e}_2},\overline{\mathbf{e}_3}\rangle\) we have the quotient operator \(\overline{\mathcal{A}}\), which by the preceding argument has a triangular matrix \(\left\|\begin{array}{cc}\beta&\delta\\0&\gamma\end{array}\right\|\) in a suitable basis. For simplicity, take that basis to be \((\overline{\mathbf{e}_2},\overline{\mathbf{e}_3})\). Then
+Now suppose \(V=\langle\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3\rangle\) is a three-dimensional vector space over \(\mathbb{C}\) and \(\mathcal{A}\colon V\to V\) is a linear operator with eigenvector \(\mathbf{e}_1\) (\(\mathcal{A}\mathbf{e}_1=\alpha\mathbf{e}_1\), \(\alpha\in\mathbb{C}\)). On the two-dimensional space \(\overline{V}=V/\langle\mathbf{e}_1\rangle=\langle\overline{\mathbf{e}_2},\overline{\mathbf{e}_3}\rangle\) we have the quotient operator \(\overline{\mathcal{A}}\), which by the preceding argument has a triangular matrix \(\left(\begin{array}{cc}\beta&\delta\\0&\gamma\end{array}\right)\) in a suitable basis. For simplicity, take that basis to be \((\overline{\mathbf{e}_2},\overline{\mathbf{e}_3})\). Then
 
 \begin{equation*}
 \overline{\mathcal{A}}\overline{\mathbf{e}_2}=\beta\overline{\mathbf{e}_2}\Longleftrightarrow\mathcal{A}\mathbf{e}_2=\beta\mathbf{e}_2+\nu\mathbf{e}_1,
@@ -1085,11 +1085,11 @@ Now suppose \(V=\langle\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3\rangle\) is a thre
 Thus
 
 \begin{equation*}
-A=\left\|\begin{array}{ccc}
+A=\left(\begin{array}{ccc}
 \alpha&\nu&\mu\\
 0&\beta&\delta\\
 0&0&\gamma
-\end{array}\right\|.
+\end{array}\right).
 \end{equation*}
 The same reasoning applies in the general case.
 
@@ -1121,20 +1121,20 @@ V=\langle\mathbf{v},\mathcal{A}\mathbf{v},\mathcal{A}^2\mathbf{v},\ldots,\mathca
 \BookExerciseStart{7}{}{book:statement:2:3:exercise:7}Find the characteristic roots of the “cyclic” matrix
 
 \begin{equation*}
-A=\left\|\begin{array}{ccc}
+A=\left(\begin{array}{ccc}
 a_0&a_1&a_2\\
 a_2&a_0&a_1\\
 a_1&a_2&a_0
-\end{array}\right\|,
+\end{array}\right),
 \end{equation*}
 \BookExerciseContinue{}using the easily verified relation
 
 \begin{equation*}
-A=a_0E+a_1B+a_2B^2,\qquad B=\left\|\begin{array}{ccc}
+A=a_0E+a_1B+a_2B^2,\qquad B=\left(\begin{array}{ccc}
 0&1&0\\
 0&0&1\\
 1&0&0
-\end{array}\right\|.
+\end{array}\right).
 \end{equation*}
 \BookExerciseStart{8}{}{book:statement:2:3:exercise:8}Prove that the space \(\operatorname{SMag}_n(\mathbb{Q})\) of semimagic squares (see Example \ref{book:statement:1:1:example:8} in Chapter \ref{book:chapter:1}, § \ref{book:section:1:1}) is a \(\mathbb{Q}\)-subalgebra of \(M_n(\mathbb{Q})\).
 
@@ -1162,12 +1162,12 @@ The following elementary result is useful.
 the action of \(\mathcal{A}\) is represented by a matrix of the required form
 
 \begin{equation}\label{book:equation:2:4:1:1}
-A=\left\|\begin{array}{cccc}
+A=\left(\begin{array}{cccc}
 \lambda_1&&&\\
 &\lambda_2&&*\\
 &&\ddots&\\
 0&&&\lambda_n
-\end{array}\right\|.\quad\square
+\end{array}\right).\quad\square
 \end{equation}
 The following fundamental result is now easy to prove.
 
@@ -1242,21 +1242,21 @@ For example, suppose \(V=\langle 1,t,\ldots,\allowbreak t^{n-1}\rangle\) is the 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:2:4:definition:1}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} a) We call\footnote{Named after the French mathematician Camille Jordan (1838–1922).} the following matrix the (\emph{upper}) \emph{Jordan block} of size \(m\times m\) (or order \(m\)) associated with the eigenvalue \(\lambda\).
 
 \begin{equation*}
-J_m(\lambda)=\left\|\begin{array}{cccccc}
+J_m(\lambda)=\left(\begin{array}{cccccc}
 \lambda&1&0&\ldots&0&0\\
 0&\lambda&1&\ldots&0&0\\
 \multicolumn{6}{c}{\dotfill}\\
 0&0&0&\ldots&\lambda&1\\
 0&0&0&\ldots&0&\lambda
-\end{array}\right\|.
+\end{array}\right).
 \end{equation*}
 \BookHangingLabel{0}{b)}A \emph{Jordan matrix} is a matrix with blocks \(J_{m_i}(\lambda_i)\) on the diagonal and zeros off those blocks.
 \begin{equation}\label{book:equation:2:4:2:1}
-J=\left\|\begin{array}{ccc}
+J=\left(\begin{array}{ccc}
 J_{m_1}(\lambda_1)&\ldots&0\\
 \multicolumn{3}{c}{\dotfill}\\
 0&\ldots&J_{m_s}(\lambda_s)
-\end{array}\right\|.
+\end{array}\right).
 \end{equation}
 \BookHangingLabel{0}{c)}A \emph{Jordan basis} for a linear operator \(\mathcal{A}\colon V\to V\) is a basis of \(V\) in which the matrix of \(\mathcal{A}\) is a Jordan matrix, or, as we say, is in \emph{Jordan canonical form} (JCF) \(J(\mathcal{A})\).
 
@@ -1282,12 +1282,12 @@ This example illustrates the special role of Jordan matrices in the theory of li
 \BookStatementStart\BookNumberedStatement{example}{book:statement:2:4:example:3}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} If \(f(t)\) is an arbitrary polynomial, then
 
 \begin{equation*}
-f(J_m(\lambda))=\left\|\begin{array}{ccccc}
+f(J_m(\lambda))=\left(\begin{array}{ccccc}
 f(\lambda)&f'(\lambda)/1!&f''(\lambda)/2!&\ldots&f^{(m-1)}(\lambda)/(m-1)!\\
 0&f(\lambda)&f'(\lambda)/1!&\ldots&f^{(m-2)}(\lambda)/(m-2)!\\
 \multicolumn{5}{c}{\dotfill}\\
 0&0&0&\ldots&f(\lambda)
-\end{array}\right\|,
+\end{array}\right),
 \end{equation*}
 so computations with \(J_{m,\lambda}\) are much easier than with arbitrary matrices.\footnote{Translator’s note. The derivative formula applies over \(\mathbb C\). Over a field of arbitrary characteristic, put \(N=J_m(\lambda)-\lambda I\) and take the coefficient \(c_j\) of \(u^j\) in \(f(\lambda+u)\). Then \(f(J_m(\lambda))=\sum_{j=0}^{m-1}c_jN^j\). This gives the same formula without division by factorials.}
 
@@ -1429,11 +1429,11 @@ where \(\chi_i(t)\), \(f_i(t)\) are the polynomials in identity \eqref{book:equa
 The minimal polynomial of \(\mathcal{A}\) on \(V(\lambda_i)\) is a divisor of \((t-\lambda_i)^{n_i}\). First, it follows that \(\lambda_i\) is the only eigenvalue of the operator \(\mathcal{A}|_{V(\lambda_i)}\). Furthermore, in the basis formed by taking the union of the bases of the spaces \(V(\lambda_i)\), the operator \(\mathcal{A}\) has matrix
 
 \begin{equation*}
-A=\left\|\begin{array}{ccc}
+A=\left(\begin{array}{ccc}
 A_1&\ldots&0\\
 \multicolumn{3}{c}{\cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot}\\
 0&\ldots&A_p
-\end{array}\right\|,
+\end{array}\right),
 \end{equation*}
 where \(A_i\) is a matrix of order \(n_i'=\dim V(\lambda_i)\) with the single eigenvalue \(\lambda_i\) and characteristic polynomial
 
@@ -1454,7 +1454,7 @@ Theorem \ref{book:statement:2:4:theorem:3} reduces the problem of choosing the s
 \begin{equation*}
 \mathfrak{K}[\mathcal{B}]\mathbf{v}=\left\langle\mathbf{v},\mathcal{B}\mathbf{v},\ldots,\mathcal{B}^{m'-1}\mathbf{v}\right\rangle
 \end{equation*}
-is called the \emph{cyclic subspace} associated with the operator \(\mathcal{B}\) of nilpotency index \(m\) and the vector \(\mathbf{v}\). Here \(m'\leqslant m\) is assumed to be the least positive integer for which \(\mathcal{B}^{m'}\mathbf{v}=\mathbf{0}\).
+is called the \emph{cyclic subspace} associated with the operator \(\mathcal{B}\) of nilpotency index \(m\) and the nonzero vector \(\mathbf{v}\). Here \(m'\leqslant m\) is assumed to be the least positive integer for which \(\mathcal{B}^{m'}\mathbf{v}=\mathbf{0}\).
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:4:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The Jordan canonical form \(J(B)\) of a nilpotent matrix \(B\) exists (the base field \(\mathfrak{K}\) is arbitrary).}
 
@@ -1621,45 +1621,45 @@ Then \(C=\alpha_1C_1+\ldots+\alpha_rC_r\) is the matrix we seek. Of course, \(C\
 \BookStatementStart\BookNumberedStatement{example}{book:statement:2:4:example:4}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The minimal polynomial of the \(n\times n\) matrix
 
 \begin{equation*}
-S=\sum_{i,j}E_{ij}=\left\|\begin{array}{ccc}
+S=\sum_{i,j}E_{ij}=\left(\begin{array}{ccc}
 1&\ldots&1\\
 \multicolumn{3}{c}{\cdot\ \cdot\ \cdot\ \cdot\ \cdot}\\
 1&\ldots&1
-\end{array}\right\|,
+\end{array}\right),
 \end{equation*}
 which satisfies \(S^2=nS\), is clearly \(\mu_S(t)=t^2-nt\). Thus \(\lambda_1=n\) and \(\lambda_2=0\) are the eigenvalues of \(S\), with multiplicities 1 and \(n-1\), respectively. Furthermore, \(\operatorname{rank}S=1\), and the minimal polynomial of \(S\) rules out nilpotency, so there is only one possible Jordan canonical form, namely \(J(S)=\operatorname{diag}(n,0,\ldots,\allowbreak 0)\). This is natural, since \(P=\frac{1}{n}S\) is the matrix of a projection operator. One solution of the matrix equation\footnote{Translator’s note. For \(n\geqslant2\) the minimal polynomial is \(t(t-n)\) over any field. Indeed, \(S^2=nS\) and \(S\) is not a scalar matrix. The displayed diagonal form and the projection \(S/n\) require \(n\ne0\) in the field. If \(n=0\) in the field, then \(S^2=0\) and \(\operatorname{rank}S=1\), so the Jordan form consists of one \(J_2(0)\) and \(n-2\) copies of \(J_1(0)\). For \(n=1\) the minimal polynomial is \(t-1\).}
 
 \begin{equation*}
-\left\|\begin{array}{ccc}
+\left(\begin{array}{ccc}
 x_{11}&\ldots&x_{1n}\\
 \multicolumn{3}{c}{\cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot}\\
 x_{n1}&\ldots&x_{nn}
-\end{array}\right\|
-\cdot\left\|\begin{array}{ccc}
+\end{array}\right)
+\cdot\left(\begin{array}{ccc}
 n&\ldots&0\\
 \multicolumn{3}{c}{\cdot\ \cdot\ \cdot\ \cdot\ \cdot}\\
 0&\ldots&0
-\end{array}\right\|
-=\left\|\begin{array}{ccc}
+\end{array}\right)
+=\left(\begin{array}{ccc}
 1&\ldots&1\\
 \multicolumn{3}{c}{\cdot\ \cdot\ \cdot\ \cdot\ \cdot}\\
 1&\ldots&1
-\end{array}\right\|
-\cdot\left\|\begin{array}{ccc}
+\end{array}\right)
+\cdot\left(\begin{array}{ccc}
 x_{11}&\ldots&x_{1n}\\
 \multicolumn{3}{c}{\cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot\ \cdot}\\
 x_{n1}&\ldots&x_{nn}
-\end{array}\right\|
+\end{array}\right)
 \end{equation*}
 is given by
 
 \begin{equation*}
-C=\left\|\begin{array}{cccc}
+C=\left(\begin{array}{cccc}
 1/n&-1&\ldots&-1\\
 1/n&n-1&\ldots&-1\\
 \multicolumn{4}{c}{\dotfill}\\
 1/n&-1&\ldots&n-1
-\end{array}\right\|.
+\end{array}\right).
 \end{equation*}
 \refstepcounter{subsection}\label{book:subsection:2:4:6}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Other approaches to the JCF.}{6. Other approaches to the JCF.}}
@@ -1794,13 +1794,13 @@ Since \((\mathbf{e}_i)\) is a basis of the space \(V\), we have
 with uniquely determined coefficients \(\alpha_i\in\mathfrak{K}\). Thus, in this basis, the operator \(\mathcal{A}\) is represented by a matrix called a \emph{cyclic block}, of the form
 
 \begin{equation}\label{book:equation:2:4:12:1}
-A=\left\|\begin{array}{cccccc}
+A=\left(\begin{array}{cccccc}
 \alpha_{n-1}&1&0&\ldots&0&0\\
 \alpha_{n-2}&0&1&\ldots&0&0\\
 \multicolumn{6}{c}{\dotfill}\\
 \alpha_1&0&0&\ldots&0&1\\
 \alpha_0&0&0&\ldots&0&0
-\end{array}\right\|.
+\end{array}\right).
 \end{equation}
 Conversely, if the matrix of the operator \(\mathcal{A}\) in the basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) is a cyclic block, then the vector \(\mathbf{v}=\mathbf{e}_n\) is cyclic, with \(\mathbf{e}_i=\mathcal{A}^{n-i}\mathbf{e}_n\) (by downward induction on \(i\)).
 
@@ -1829,12 +1829,12 @@ The proof proceeds along the same lines as the proof of the Jordan canonical for
 \BookExerciseStart{1}{}{book:statement:2:4:exercise:1}Using the matrix \(S\) from Example \ref{book:statement:2:4:example:4} and the expression for \(J(S)\), compute the determinant of the matrix
 
 \begin{equation*}
-A=\left\|\begin{array}{cccc}
+A=\left(\begin{array}{cccc}
 m&-1&\ldots&-1\\
 -1&m&\ldots&-1\\
 \multicolumn{4}{c}{.\;\;.\;\;.\;\;.\;\;.\;\;.\;\;.\;\;.\;\;.\;\;.}\\
 -1&-1&\ldots&m
-\end{array}\right\|,
+\end{array}\right),
 \end{equation*}
 \BookExerciseContinue{}by writing it in the form \(\det A=\chi_S(m+1)\).
 
@@ -1850,30 +1850,30 @@ A_3=J_3(0)\dotplus J_1(0),& A_4=J_4(0).
 \BookExerciseContinue{}The matrices
 
 \begin{equation*}
-\left\|\begin{array}{cccc}
+\left(\begin{array}{cccc}
 0&0&0&0\\
 1&0&0&1\\
 0&0&0&0\\
 0&0&0&0
-\end{array}\right\|,\quad
-\left\|\begin{array}{cccc}
+\end{array}\right),\enspace
+\left(\begin{array}{cccc}
 0&0&1&0\\
 0&0&1&1\\
 0&0&0&0\\
 0&0&0&0
-\end{array}\right\|,\quad
-\left\|\begin{array}{cccc}
+\end{array}\right),\enspace
+\left(\begin{array}{cccc}
 0&0&0&0\\
 1&0&0&0\\
 1&-1&0&0\\
 1&1&1&0
-\end{array}\right\|,\quad
-\left\|\begin{array}{cccc}
+\end{array}\right),\enspace
+\left(\begin{array}{cccc}
 0&0&0&1\\
 0&0&0&0\\
 1&-1&0&0\\
 0&0&0&0
-\end{array}\right\|,
+\end{array}\right),
 \end{equation*}
 \BookExerciseContinue{}are clearly nilpotent. Which of the matrices \(A_i\) is each similar to?
 
@@ -1884,16 +1884,16 @@ A_3=J_3(0)\dotplus J_1(0),& A_4=J_4(0).
 \BookExerciseStart{4}{(a)}{book:statement:2:4:exercise:4}Show that the matrices
 
 \begin{equation*}
-A=\left\|\begin{array}{rrr}
+A=\left(\begin{array}{rrr}
 6&2&-2\\
 -2&2&2\\
 2&2&2
-\end{array}\right\|,\qquad
-B=\left\|\begin{array}{rrr}
+\end{array}\right),\qquad
+B=\left(\begin{array}{rrr}
 6&2&2\\
 -2&2&0\\
 0&0&2
-\end{array}\right\|
+\end{array}\right)
 \end{equation*}
 \BookExerciseContinue{(a)}have the same characteristic polynomial.
 
@@ -1910,11 +1910,11 @@ B=\left\|\begin{array}{rrr}
 \BookExerciseStart{8}{}{book:statement:2:4:exercise:8}One can check directly that \(A^2\notin\mathrm{Mag}_3(\mathbb{Q})\) for the matrix
 
 \begin{equation*}
-A=\left\|\begin{array}{ccc}
+A=\left(\begin{array}{ccc}
 1&2&0\\
 0&1&2\\
 2&0&1
-\end{array}\right\|\in\mathrm{Mag}_3(\mathbb{Q}),
+\end{array}\right)\in\mathrm{Mag}_3(\mathbb{Q}),
 \end{equation*}
 \BookExerciseContinue{}so magic squares fail to form a ring, unlike semimagic squares (see Exercise \ref{book:statement:2:3:exercise:8} in § \ref{book:section:2:3}). This makes the following assertion all the more surprising.\footnote{Translator’s note. The original referred to Exercise \ref{book:statement:2:2:exercise:9} in § \ref{book:section:2:2}.}
 
@@ -1925,33 +1925,33 @@ A=\left\|\begin{array}{ccc}
 \BookExerciseStart{9}{}{book:statement:2:4:exercise:9}Verify that for every \(m\geqslant2\) the matrix \(A^m\), where
 
 \begin{equation*}
-A=\left\|\begin{array}{cccc}
+A=\left(\begin{array}{cccc}
 2&0&0&0\\
 0&0&1&1\\
 0&1&0&1\\
 0&1&1&0
-\end{array}\right\|\in\mathrm{Mag}_4(\mathbb{Q}),
+\end{array}\right)\in\mathrm{Mag}_4(\mathbb{Q}),
 \end{equation*}
 \BookExerciseContinue{}is not a magic square. Using the matrix \(A\), show that for every \(n\geqslant4\) there is an \(n\times n\) magic square whose \(m\)th power is never a magic square (\(m\geqslant2\)).
 
 \BookExerciseStart{10}{}{book:statement:2:4:exercise:10}Write the matrix \(A=J_1(\lambda)\dotplus J_2(\mu)\), with \(\lambda\neq\mu\), as \(A=S+N\), where \(S=\operatorname{diag}(\lambda,\mu,\mu)\). In full,
 
 \begin{equation*}
-A=\left\|\begin{array}{ccc}
+A=\left(\begin{array}{ccc}
 \lambda&0&0\\
 0&\mu&1\\
 0&0&\mu
-\end{array}\right\|,\quad
-S=\left\|\begin{array}{ccc}
+\end{array}\right),\quad
+S=\left(\begin{array}{ccc}
 \lambda&0&0\\
 0&\mu&0\\
 0&0&\mu
-\end{array}\right\|,\quad
-N=\left\|\begin{array}{ccc}
+\end{array}\right),\quad
+N=\left(\begin{array}{ccc}
 0&0&0\\
 0&0&1\\
 0&0&0
-\end{array}\right\|.
+\end{array}\right).
 \end{equation*}
 \BookExerciseContinue{}Express \(S\) and \(N\) as polynomials \(s(A)\) and \(n(A)\) in \(A\) (by the Cayley–Hamilton theorem, one may assume that \(\deg s(t)\leqslant2\) and \(\deg n(t)\leqslant2\). As usual, \(A^0=E\)).
 

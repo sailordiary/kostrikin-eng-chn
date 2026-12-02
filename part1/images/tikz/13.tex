@@ -1,0 +1,26 @@
+% Original page 52. Cycles (1 2 3 4) and (1 4)(2 3).
+\begin{tikzpicture}[book diagram]
+  \node[left] at (-1.30,0) {$\sigma=$};
+  \foreach \start/\end in {2/85,92/175,182/265,272/355}{
+    \draw[book arrow] (\start:1) arc[start angle=\start,end angle=\end,radius=1];
+  }
+  \foreach \angle/\number in {0/1,90/2,180/3}{
+    \draw[fill=white] (\angle:1) circle[radius=1.15pt];
+    \node at (\angle:.72) {$\number$};
+  }
+  \draw[fill=white] (270:1) circle[radius=1.15pt];
+  \node[below] at (270:1) {$4$};
+  \begin{scope}[xshift=5.1cm]
+    \node[left] at (-1.30,0) {$\tau=$};
+    \foreach \shift/\left/\right in {0/4/1,2.27/3/2}{
+      \begin{scope}[xshift=\shift cm]
+        \foreach \start/\end in {2/175,182/355}{
+          \draw[book arrow] (\start:1) arc[start angle=\start,end angle=\end,radius=1];
+        }
+        \draw[fill=white] (-1,0) circle[radius=1.15pt] (1,0) circle[radius=1.15pt];
+        \node at (-.72,0) {$\left$};
+        \node at (.72,0) {$\right$};
+      \end{scope}
+    }
+  \end{scope}
+\end{tikzpicture}

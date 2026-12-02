@@ -1,0 +1,1810 @@
+\setcounter{chapter}{5}
+\chapter[\BookHeading{Roots of Polynomials}{Roots of Polynomials}]{Roots of Polynomials}
+\label{book:chapter:6}
+\OriginalAnchor{208}
+We now turn to the subject for which algebra was once studied, the roots of polynomials. Although this subject no longer dominates algebra, its importance remains undisputed. Many mathematical problems ultimately reduce to computing particular roots of given polynomials or describing their roots qualitatively. We will touch only on the simplest properties of roots. These are enough to appreciate fully the special place of the field \(\mathbb{C}\) of complex numbers.
+
+\setcounter{section}{0}
+\section[\BookHeading{General Properties of Roots}{General Properties of Roots}]{General Properties of Roots}
+\BookSectionLabel{book:section:6:1}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:6:1:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Roots and Linear Factors}{Roots and Linear Factors}}
+\textbf{\thesubsection. Roots and Linear Factors.} Let \(A\) be a commutative ring with identity contained in an integral domain \(K\) with the same identity.
+
+\BookStatementStart\BookStatementLabel{book:statement:6:1:definition:unnumbered:p208}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} An element \(c \in K\) is a \emph{root}, or a \emph{zero}, of a polynomial \(f \in A[X]\) if \(f(c) = 0\). We also say that \(c\) is a root of the equation \(f(x) = 0\).
+
+The need to consider rings properly containing \(A\) becomes clear when we recall that the polynomial \(f(X) = X^{2} + 1\) over \(\mathbb{R}\) has no real roots, while \(f(i) = 0\) for \(i \in \mathbb{C} = \mathbb{R}[i]\). We begin, however, with the case \(K = A\).
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:1:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue} (Bézout’s factor theorem).} An element \(c \in A\) is a root of a polynomial \(f \in A[X]\) if and only if \(X - c\) divides \(f\) in the ring \(A[X]\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} This theorem is part of a more general result that we could have proved earlier. The division algorithm, Theorem \ref{book:statement:5:2:theorem:5} of § \ref{book:section:5:2} in Chapter \ref{book:chapter:5}, gives \(f(X) = (X - c)q(X) + r(X)\) with \(\deg r(X) < \deg(X - c) = 1\). Thus \(r(X)\) is constant. Substituting \(c\) for \(X\), which means applying the map \(\Pi_c\) in Theorem \ref{book:statement:5:2:theorem:2} of § \ref{book:section:5:2} in Chapter \ref{book:chapter:5}, gives \(f(c) = r\). We therefore always have
+
+\begin{equation}\label{book:equation:6:1:1:1}
+f (X) = (X - c) q (X) + f (c).
+\end{equation}
+In particular, \(f(c) = 0 \Longleftrightarrow f(X) = (X - c)q(X)\). \BookProofEnd{}
+
+To divide a polynomial \(f(X)\) over an integral domain \(A\) by a linear polynomial \(X - c\), it is convenient to use \emph{Horner’s scheme}, which is simpler than the general division algorithm. The quotient of a constant polynomial is zero. Now let \(n\ge1\) and write
+
+\begin{equation*}
+f(X)=\sum_{i=0}^{n} a_i X^{n-i},\qquad a_i\in A.
+\end{equation*}
+According to formula \eqref{book:equation:6:1:1:1},
+
+\begin{equation*}
+q(X)=\sum_{j=0}^{n-1} b_j X^{n-1-j},\qquad b_j\in A.
+\end{equation*}
+\OriginalParagraphAnchor{209}%
+Substitute these expressions for \(f(X)\) and \(q(X)\) in \eqref{book:equation:6:1:1:1} and compare coefficients of equal powers of \(X\), starting with the highest powers. Rearranging gives
+
+\begin{equation}\label{book:equation:6:1:2:1}
+\begin{aligned} b_0&=a_0, \\ b_k&=b_{k-1}c+a_k,\quad 1\leqslant k\leqslant n-1, \\ f(c)&=b_{n-1}c+a_n. \end{aligned}
+\end{equation}
+so the value of \(f\) at \(X = c\) is computed in the process. Recurrence (2) is Horner’s scheme and is convenient in numerical calculations.
+
+In view of Theorem \ref{book:statement:6:1:theorem:1}, we make the following more general definition.
+
+\BookStatementStart\BookStatementLabel{book:statement:6:1:definition:unnumbered:p209}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} An element \(c \in A\) is a \emph{root of multiplicity \(k\)}, or a \emph{\(k\)-fold root}, of a polynomial \(f \in A[X]\) if \(f\) is divisible by \((X - c)^{k}\) but not by \((X - c)^{k+1}\). A root of multiplicity 1 is called a simple root. For \(k = 2\) and \(k = 3\) we speak of double and triple roots, respectively.
+
+Thus \(c \in A\) is a root of multiplicity \(k\) of a polynomial \(f \in A[X]\) if and only if \(f(X) = (X - c)^{k} g(X)\) with \(\gcd(X-c,g(X)) = 1\). By formula \eqref{book:equation:6:1:1:1}, the latter condition can also be written as \(g(c) \neq 0\). Theorem \ref{book:statement:5:2:theorem:1} of § \ref{book:section:5:2} in Chapter \ref{book:chapter:5} then gives \(\deg f = k + \deg g\), and hence \(k \leqslant \deg f\).
+
+The following theorem is important.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:1:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Let \(A\) be an integral domain, let \(f \neq 0\) be a polynomial in \(A[X]\), and let \(c_{1}, \ldots, c_{r}\) be distinct roots of \(f\) in \(A\) with respective multiplicities \(k_{1}, \ldots, k_{r}\).
+
+Then
+
+\begin{equation*}
+\begin{gathered} f(X)=(X-c_1)^{k_1}\cdots(X-c_r)^{k_r}g(X), \\ g(X)\in A[X],\qquad g(c_i)\ne0,\quad 1\leqslant i\leqslant r. \end{gathered}
+\end{equation*}
+In particular, the number of roots of a polynomial \(f \in A[X]\), counted with multiplicity, is at most its degree.
+
+\begin{equation}\label{book:equation:6:1:3:1}
+k _ {1} + k _ {2} + \dots + k _ {r} \leqslant \deg f.
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} When necessary, we can pass to the field of fractions \(Q(A)\) of \(A\) and use unique factorization, here into \(X - c_1, \ldots, X - c_r\), in the ring \(Q(A)[X]\). See §§ \ref{book:section:5:3} and \ref{book:section:5:4} of Chapter \ref{book:chapter:5}. The divisor has leading coefficient \(1\), so division with remainder can be carried out over \(A\), where the remainder agrees with the zero remainder over \(Q(A)\). A direct argument is also available.
+
+Since \(\deg f = (k_{1} + \ldots + k_{r}) + \deg g\), inequality \eqref{book:equation:6:1:3:1} follows once we prove that \(f\) is divisible by \((X - c_{1})^{k_{1}} \ldots (X - c_{r})^{k_{r}}\). We prove this by induction on \(r\). For \(r=0\) the claim is vacuous, and for \(r=1\) it is the definition of multiplicity. Suppose we already know that
+
+\begin{equation*}
+f (X) = (X - c _ {1}) ^ {k _ {1}} \dots (X - c _ {r - 1}) ^ {k _ {r - 1}} h (X).
+\end{equation*}
+\OriginalParagraphAnchor{210}%
+Since \(c_{r}-c_{1}\neq0,\ldots,\allowbreak c_{r}-c_{r-1}\neq0\) and \(A\) is an integral domain, \(c_{r}\) is not a root of \((X-c_{1})^{k_{1}}\ldots(X-c_{r-1})^{k_{r-1}}\). But \(c_{r}\) is a \(k_{r}\)-fold root of \(f\), so \(f(X)=(X-c_{r})^{k_{r}}\times u(X)\). Therefore \(h(c_{r})=0\). Write \(h(X)=(X-c_{r})^{s}v(X)\) with \(s\leqslant k_{r}\), taking \(s\) to be the multiplicity of this root. Then
+
+\begin{equation*}
+(X - c _ {r}) ^ {k _ {r}} u (X) = f (X) = (X - c _ {1}) ^ {k _ {1}} \dots (X - c _ {r - 1}) ^ {k _ {r - 1}} (X - c _ {r}) ^ {s} v (X).
+\end{equation*}
+By the cancellation law in the integral domain \(A[X]\), we have \(s=k_r\). Otherwise, after cancelling \((X-c_r)^s\), the left side would vanish at \(X=c_r\) and the right side would remain nonzero. Finally, \(g(c_i)\ne0\) for every \(i\), because otherwise the multiplicity of \(c_i\) would exceed \(k_i\). \BookProofEnd{}
+
+Theorem \ref{book:statement:6:1:theorem:2} can fail without the assumption that \(A\) is an integral domain. For example, take \(f(X) = X^{3}\) over \(\mathbb{Z}_{8}: f(0) = f(2) = f(4) = f(6) = 0\). The factorization of \(f\) into irreducibles in \(\mathbb{Z}_{8}[X]\) is also nonunique. Indeed, \(f = X^{3} = X(X - 4)^{2} = (X - 2)(X^{2} + 2X + 4) = (X - 6)(X^{2} - 2X + 4)\).
+
+Theorem \ref{book:statement:6:1:theorem:2} gives the following.
+
+\BookStatementStart\BookStatementLabel{book:statement:6:1:corollary:unnumbered}{Corollary}\textbf{\BookStatementHead{result}{Corollary.}} If two polynomials \(f, g \in A[X]\) of degree \(\leqslant n\) agree at \(n + 1\) distinct elements of an integral domain \(A\), then \(f = g\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Put \(h = f - g\), so that \(\deg h \leqslant n\). By hypothesis \(h(c_1) = \ldots = h(c_{n+1}) = 0\) for distinct elements \(c_1, \ldots, c_{n+1} \in A\). Thus \(h\) has degree \(\leqslant n\) and at least \(n + 1\) roots. This contradicts inequality \eqref{book:equation:6:1:3:1} unless \(h = 0\). \BookProofEnd{}
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:6:1:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Polynomial Functions}{Polynomial Functions}}
+\textbf{\thesubsection. Polynomial Functions.} The \hyperref[book:statement:6:1:corollary:unnumbered]{corollary} to Theorem \ref{book:statement:6:1:theorem:2} answers a question raised in Subsection \ref{book:subsection:5:2:1} of § \ref{book:section:5:2} in Chapter \ref{book:chapter:5} about the relationship between the functional and algebraic views of polynomials. We associate to each polynomial \(f \in A[X]\) the function
+
+\begin{equation*}
+\tilde {f} \colon A \to A, \quad a \mapsto f (a).
+\end{equation*}
+The set of all such functions forms the ring \(A_{pol}\) of \emph{polynomial functions}, also called \emph{entire rational functions}. It is a subring of the ring of functions \(A^{A} = \{A \rightarrow A\}\) under pointwise addition and multiplication. See Example \ref{book:statement:4:3:example:3} in Subsection \ref{book:subsection:4:3:1} of § \ref{book:section:4:3} in Chapter \ref{book:chapter:4} and Theorem \ref{book:statement:5:2:theorem:2} of § \ref{book:section:5:2} in Chapter \ref{book:chapter:5}. Polynomial functions of several independent variables are defined in exactly the same way.
+
+As we saw earlier, the nonzero polynomial \(X^{2} + X \in F_{2}[X]\) gives the zero function. More generally, over a finite field of \(p\) elements, a polynomial \(f(X) = (X^{p} - X)g(X)\) gives the zero function, since \(x^{p} - x = x(x^{p-1} - 1) = 0\) for every \(x \in F_{p}\). Under the restriction \(\deg f \leqslant p - 1\), the polynomial \(f \in F_{p}[X]\) is determined by its function \(\widetilde{f}\). We can replace any polynomial \(f \in F_{p}[X]\) with a uniquely determined \emph{reduced polynomial} \(f^{*}\) of degree \(\leqslant p - 1\). Take \(f^{*}\) to be the remainder of \(f\) on division by \(X^{p} - X\). Then \(\widetilde{f} = \widetilde{f}^{*}\).
+
+For infinite fields and infinite integral domains the situation is simpler.
+
+\BookStatementStart\OriginalAnchor{211}\BookNumberedStatement{theorem}{book:statement:6:1:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} If \(A\) is an infinite integral domain, then the map from the polynomial ring \(A[X]\) onto the ring of polynomial functions \(A_{pol}\) defined by \(f \mapsto \widetilde{f}\) is an isomorphism.
+
+This is a reformulation of the \hyperref[book:statement:6:1:corollary:unnumbered]{corollary} to Theorem \ref{book:statement:6:1:theorem:2}. We only need to show that a polynomial \(f \neq 0\) gives a nonzero function \(\widetilde{f}\), so \(f(a) \neq 0\) for at least one \(a \in A\). In fact, \(f\) has at most \(n\) zeros in \(A\) if \(\deg f = n\). \BookProofEnd{}
+
+By Theorem \ref{book:statement:6:1:theorem:3}, we identify the ring of polynomials over an infinite field \(P\) with the ring of polynomial functions, written \(f(x)\). The remaining question is how to reconstruct the polynomial explicitly from \(\widetilde{f}\), in fact from just a few values of \(f\).
+
+We can state the \emph{interpolation} problem precisely. Let \(b_{0}, b_{1}, \ldots, b_{n}\) be arbitrary elements and let \(c_{0}, c_{1}, \ldots, c_{n}\) be distinct elements, all in the field \(P\). Find a polynomial \(f \in P[X]\) of degree \(\leqslant n\) such that \(f(c_{i}) = b_{i}, i = 0, 1, \ldots, n\). By the \hyperref[book:statement:6:1:corollary:unnumbered]{corollary} to Theorem \ref{book:statement:6:1:theorem:2}, a solution, if it exists, is unique. A polynomial \(f\) with the required properties always exists, as shown by \emph{Lagrange’s interpolation formula}.
+
+\begin{equation}\label{book:equation:6:1:4:1}
+f(X)=\sum_{i=0}^n b_i\prod_{\substack{0\leqslant j\leqslant n\\j\ne i}}\frac{X-c_j}{c_i-c_j}.
+\end{equation}
+Existence and uniqueness are also immediate from the linear system
+
+\begin{equation*}
+\begin{array}{c} a _ {0} c _ {0} ^ {n} + a _ {1} c _ {0} ^ {n - 1} + \ldots + a _ {n} = b _ {0}, \\ \vdots \\ a _ {0} c _ {n} ^ {n} + a _ {1} c _ {n} ^ {n - 1} + \ldots + a _ {n} = b _ {n} \end{array}
+\end{equation*}
+for the coefficients \(a_{0}, \ldots, a_{n}\) of the desired polynomial \(f\). The determinant of this system is a Vandermonde determinant and is nonzero, so \(a_{i}\) can be found by Cramer’s rule. Formula \eqref{book:equation:6:1:4:1} has the advantage of being simple and easy to remember. In some situations \emph{Newton’s interpolation formula} offers advantages.
+
+\begin{equation}\label{book:equation:6:1:5:1}
+f (X) = u _ {0} + u _ {1} \left(X - c _ {0}\right) + \dots + u _ {n} \left(X - c _ {0}\right) \left(X - c _ {1}\right) \dots \left(X - c _ {n - 1}\right),
+\end{equation}
+The coefficients \(u_{0}, u_{1}, \ldots, u_{n}\) are found by substituting \(X = c_{0}, X = c_{1}, \ldots, X = c_{n}\) in succession. Interpolation formulas \eqref{book:equation:6:1:4:1} and \eqref{book:equation:6:1:5:1} are used in practice to compute and graph a function \(\varphi: \mathbb{R} \rightarrow \mathbb{R}\) given by a table or obtained experimentally. If there is indirect evidence that \(\varphi\) behaves sufficiently well on an interval \(I\) of the real line \(\mathbb{R}\), we try to
+\OriginalAnchor{212}
+approximate \(\varphi\) on \(I\) by a smooth function such as a polynomial function (Figure \ref{book:figure:24}). The points \(c_{0}, c_{1}, \ldots, c_{n}\) inside \(I\), where the values \(\varphi(c_{i}) = b_{i}\) are known, are the \emph{interpolation nodes}. These values are known only at the nodes.
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{24}{}
+\end{minipage}\end{figure}
+
+Entire areas of mathematics study the delicate choice of interpolation nodes and the development of general methods for approximating functions. Interpolation also played an important role in the development of transcendental number theory. See § \ref{book:section:5:2} of Chapter \ref{book:chapter:5} for the definitions of algebraic and transcendental numbers. This is a meeting point for function theory, number theory, and algebra.
+
+Finally, given a reduced rational fraction \(f/g \in P(X)\) as in § \ref{book:section:5:4} of Chapter \ref{book:chapter:5} and an infinite field extension \(F \supset P\), we associate to the fraction the rational function \(\widetilde{f/g}: F_{(f/g)} \to F\). Its domain \(F_{(f/g)}\) is obtained from \(F\) by removing finitely many elements, the zeros of the polynomial \(g\) in \(F\). Under these assumptions, the correspondence \(f/g \mapsto \widetilde{f/g}\) gives a bijection between formal rational fractions and the rational functions they define. We will not need this result, though it is intuitively clear. The two objects should nevertheless be kept distinct. For the rational function \(x \mapsto 1/x\), the point \(x = 0\) lies outside the domain. The formal rational fraction \(1/X\) is an element of a field, so its definition involves no domain of input values.
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:6:1:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Derivations of a Polynomial Ring}{Derivations of a Polynomial Ring}}
+\textbf{\thesubsection. Derivations of a Polynomial Ring.} Viewing polynomials as functions suggests the following definition. Let
+
+\begin{equation*}
+f (X) = a _ {0} X ^ {n} + a _ {1} X ^ {n - 1} + \dots + a _ {n - 1} X + a _ {n}
+\end{equation*}
+be a polynomial of degree \(n\ge1\) over a field \(P\). Its \emph{derivative} is the polynomial
+
+\begin{equation}\label{book:equation:6:1:6:1}
+f ^ {\prime} (X) = n a _ {0} X ^ {n - 1} + (n - 1) a _ {1} X ^ {n - 2} + \dots + a _ {n - 1}.
+\end{equation}
+The derivative of a constant polynomial is defined to be zero.
+
+\OriginalParagraphAnchor{213}%
+If \(P = \mathbb{R}\) is the real field and \(\tilde{f}\) is the polynomial function associated with \(f\), definition \eqref{book:equation:6:1:6:1} agrees with the usual definition of a derivative as the limit
+
+\begin{equation*}
+\lim _ {\Delta x \to 0} \frac {\widetilde {f} (x + \Delta x) - \widetilde {f} (x)}{\Delta x}.
+\end{equation*}
+An arbitrary field \(P\) need not have a specified notion of limit for defining a derivative. What would a convergent sequence in \(\mathbb{Z}_{p}\) mean? We must therefore start from the formal definition \eqref{book:equation:6:1:6:1}.
+
+The familiar rules from analysis still hold.
+
+\begin{equation}\label{book:equation:6:1:7:1}
+(\alpha f + \beta g) ^ {\prime} = \alpha f ^ {\prime} + \beta g ^ {\prime}, \quad \alpha , \beta \in P,
+\end{equation}
+\begin{equation}\label{book:equation:6:1:8:1}
+(f g) ^ {\prime} = f ^ {\prime} g + f g ^ {\prime}.
+\end{equation}
+Formula \eqref{book:equation:6:1:7:1} follows directly from \eqref{book:equation:6:1:6:1} and the definition of polynomial addition. By \eqref{book:equation:6:1:7:1} and the definition of polynomial multiplication, we may reduce the verification of \eqref{book:equation:6:1:8:1} to the case \(f=X^k\), \(g=X^l\). If either exponent is zero, the equality follows from the derivative of a constant. For \(k,l\ge1\),
+
+\begin{equation*}
+\begin{aligned} (X^{k+l})^{\prime}&=(k+l)X^{k+l-1}\\ &=(kX^{k-1})X^l+X^k(lX^{l-1})\\ &=(X^k)^{\prime}X^l+X^k(X^l)^{\prime}. \end{aligned}
+\end{equation*}
+Formula \eqref{book:equation:6:1:8:1} generalizes to the following identity, proved easily by induction on \(k\).
+
+\begin{equation*}
+(f _ {1} f _ {2} \dots f _ {k}) ^ {\prime} = \sum_ {i = 1} ^ {k} f _ {1} \dots f _ {i - 1} f _ {i} ^ {\prime} f _ {i + 1} \dots f _ {k}.
+\end{equation*}
+In particular,
+
+\begin{equation}\label{book:equation:6:1:9:1}
+(f ^ {k}) ^ {\prime} = k f ^ {k - 1} f ^ {\prime}.
+\end{equation}
+Writing (7) and (8) in terms of the map \(\frac{d}{dX}: f \mapsto f'\), where \(\frac{d}{dX}\) is called the \emph{differentiation operator}, suggests considering maps \(D: K \to K\) on arbitrary rings \(K\) with the properties
+
+\begin{equation*}\label{book:equation:6:1:7-prime:1}
+\mathcal {D} (u + v) = \mathcal {D} u + \mathcal {D} v,\tag{7'}
+\end{equation*}
+\begin{equation*}\label{book:equation:6:1:8-prime:1}
+\mathcal {D} (u v) = (\mathcal {D} u) v + u (\mathcal {D} v).\tag{8'}
+\end{equation*}
+Maps from \(K\) to itself with these properties are called \emph{derivations}. They are useful in studying \(K\), and the set \(\mathrm{Der}(K)\) of all such maps leads into a broad area of mathematics involving Lie groups and Lie algebras.
+
+A generalization of formula \eqref{book:equation:6:1:8-prime:1} is \emph{Leibniz’s formula}.
+
+\begin{equation*}\label{book:equation:6:1:8-prime-prime:1}
+\mathcal {D} ^ {m} (u v) = \sum_ {k = 0} ^ {m} \binom {m} {k} \mathcal {D} ^ {k} u \mathcal {D} ^ {m - k} v,\tag{8''}
+\end{equation*}
+\OriginalAnchor{214}
+It follows by induction on \(m \geqslant 1\). Apply \(\mathcal D\) to \eqref{book:equation:6:1:8-prime-prime:1}, then use \eqref{book:equation:6:1:8-prime:1} and \(\binom{m}{k-1} + \binom{m}{k} = \binom{m+1}{k}\) to obtain \eqref{book:equation:6:1:8-prime-prime:1} for \(m+1\).
+
+When \(K = P[X]\), supplementing \((7')\) and \((8')\) with the rule
+
+\begin{equation*}
+\mathcal {D} (\lambda f) = \lambda \mathcal {D} f, \quad \lambda \in P,
+\end{equation*}
+immediately gives
+
+\begin{equation*}
+\mathcal {D} f (X) = f ^ {\prime} (X) \mathcal {D} X.
+\end{equation*}
+Thus any \(P\)-linear derivation of the polynomial ring \(P[X]\) is determined by the single polynomial \(\mathcal{D}X\).\footnote{Translator’s note. This formula assumes linearity over \(P\), so the derivation vanishes on constant polynomials. Without this hypothesis its action on the coefficients may be nontrivial.} Setting \(\mathcal{D}X = 1\) gives the usual differentiation operator \(\frac{d}{dX}\).
+
+\setcounter{subsection}{3}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:6:1:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Repeated Factors}{Repeated Factors}}
+\textbf{\thesubsection. Repeated Factors.} The result of applying \(\frac{d}{dX}\) to \(f(X)\) a total of \(m\) times is usually denoted by \(f^{(m)}(X)\). Clearly,
+
+\begin{equation*}
+f (X) = a _ {0} X ^ {n} + a _ {1} X ^ {n - 1} + \dots + a _ {n} \Longrightarrow f ^ {(n)} (X) = n! a _ {0}, \quad f ^ {(n + 1)} (X) = 0.
+\end{equation*}
+If \(P\) has characteristic zero and \(f\) is nonconstant, then
+
+\begin{equation*}
+\deg f ^ {\prime} = \deg f - 1.
+\end{equation*}
+This can fail over fields of positive characteristic \(p\), since
+
+\begin{equation*}
+(X ^ {k p}) ^ {\prime} = k p X ^ {k p - 1} = 0.
+\end{equation*}
+Even in the general case we can make use of the derivative. Divide any polynomial \(f \in P[X]\) by \((X - c)^{2}\) with \(c \in F\) and \(F \supset P\), then express the remainder of degree at most one as \((X - c)s + r\), with \(s, r \in F\). This gives \(f = (X - c)^{2}t + (X - c)s + r\) and \(f' = (X - c)[2t + (X - c)t'] + s\). Substituting \(X = c\) gives \(r = f(c)\) and \(s = f'(c)\). Thus
+
+\begin{equation*}
+f (X) = (X - c) ^ {2} t (X) + (X - c) f ^ {\prime} (c) + f (c).
+\end{equation*}
+It follows that we have the following criterion.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:1:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Let \(P\) be any field and \(F\) an extension field. A nonzero polynomial \(f\in P[X]\) has a multiple root \(c \in F\) if and only if \(f(c) = f'(c) = 0\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:6:1:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Over any field of characteristic \(p>0\), the polynomial \(X^{n}-1\) has only simple roots if \(n\) is not divisible by \(p\). Indeed, no root of its derivative \(nX^{n-1}\) can be a root of \(X^{n}-1\).
+
+From now on assume that \(P\) has characteristic zero. For instance, we may take \(\mathbb{Q}\), \(\mathbb{R}\), or \(\mathbb{C}\). A monic irreducible polynomial \(p_{i}(X)\) in the factorization
+
+\begin{equation}\label{book:equation:6:1:10:1}
+f (X) = \lambda p _ {1} (X) ^ {k _ {1}} \dots p _ {i} (X) ^ {k _ {i}} \dots p _ {r} (X) ^ {k _ {r}}, \quad \lambda \in P^*,
+\end{equation}
+\OriginalAnchor{215}
+of a polynomial \(f(X) \in P[X]\) is called a factor of multiplicity \(k_{i}\) of \(f\), by analogy with the definition of the multiplicity of a root. As noted earlier, it is often difficult to obtain factorization (10) in practice. We briefly describe a method using the derivative to determine whether \(f(X)\) has repeated factors over the given field \(P\) or over an extension of it.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:1:theorem:5}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Let \(P\) be a field of characteristic zero and let \(p(X)\) be an irreducible factor of multiplicity \(k\) of the polynomial \(f \in P[X]\), where \(k \geqslant 1\) and \(\deg p(X) \geqslant 1\).
+
+Then \(p(X)\) has multiplicity \((k - 1)\) in the derivative \(f'(X)\). In particular, when \(k = 1\), \(f'\) is not divisible by \(p(X)\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By hypothesis, \(f(X) = p(X)^{k}g(X)\) with \(\gcd(p(X), g(X)) = 1\), so that \(g(X)\) is not divisible by \(p(X)\). Applying rules \eqref{book:equation:6:1:8:1} and \eqref{book:equation:6:1:9:1} gives
+
+\begin{equation*}
+f ^ {\prime} (X) = p (X) ^ {k - 1} \left[ k p ^ {\prime} (X) g (X) + p (X) g ^ {\prime} (X) \right].
+\end{equation*}
+It suffices to show that the polynomial in square brackets is not divisible by \(p(X)\). Otherwise \(p(X)\) would divide \(kp'(X)g(X)\), which is impossible by the corollaries to Theorems \ref{book:statement:5:3:theorem:3} and \ref{book:statement:5:3:theorem:4} of § \ref{book:section:5:3} in Chapter \ref{book:chapter:5}. Indeed, \(g(X)\) is not divisible by \(p(X)\), and \(kp'(X)\ne0\) with \(\deg kp'(X)<\deg p(X)\). \BookProofEnd{}
+
+The proof uses both the irreducibility of \(p(X)\) and the hypothesis \(\operatorname{char} P = 0\).
+
+\BookStatementStart\BookNumberedStatement{corollary}{book:statement:6:1:corollary:1}\textbf{\BookStatementHead{result}{Corollary \BookStatementValue.}} For a polynomial \(f(X)\) with coefficients in a field \(P\) of characteristic zero, the following conditions are equivalent.
+
+\BookHangingLabel{0}{i)}\(c\) is a root of \(f\) of multiplicity \(k\geqslant1\) in an extension \(F\supset P\).
+
+\BookHangingLabel{0}{ii)}\(f^{(j)}(c) = 0, 0 \leqslant j \leqslant k - 1\), and \(f^{(k)}(c)\ne0\).
+
+Apply Theorem \ref{book:statement:6:1:theorem:5} \(k\) times to the linear factor \(p(X) = X - c\), replacing \(P\) from the start, if necessary, by the extension \(F\) containing \(c\). \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{corollary}{book:statement:6:1:corollary:2}\textbf{\BookStatementHead{result}{Corollary \BookStatementValue.}} If a polynomial \(f \in P[X]\) of positive degree over a field of characteristic zero has factorization (10), then the greatest common divisor of \(f\) and its derivative \(f'\) has the following factorization.
+
+\begin{equation}\label{book:equation:6:1:11:1}
+\gcd (f, f ^ {\prime}) = p _ {1} (X) ^ {k _ {1} - 1} p _ {2} (X) ^ {k _ {2} - 1} \dots p _ {r} (X) ^ {k _ {r} - 1}
+\end{equation}
+We may always take the greatest common divisor to be monic.
+
+Indeed, by Theorem \ref{book:statement:6:1:theorem:5} each irreducible divisor \(p_{i}(X)\) of the polynomial \(f(X)\) with canonical factorization (10) occurs in the factorization of \(f'(X)\) with exponent \(k_{i}-1\). In other words,
+
+\begin{equation*}
+f ^ {\prime} (X) = p _ {1} (X) ^ {k _ {1} - 1} p _ {2} (X) ^ {k _ {2} - 1} \dots p _ {r} (X) ^ {k _ {r} - 1} \cdot u (X),
+\end{equation*}
+where \(\gcd(u,p_{i})=1,1\leqslant i\leqslant r\), with the convention \(p_{i}(X)^{0}=1\). By the divisibility criterion in Subsection \ref{book:subsection:5:3:2} of § \ref{book:section:5:3} in Chapter \ref{book:chapter:5}, \(\gcd(f,f^{\prime})\) is therefore given by formula \eqref{book:equation:6:1:11:1}. \BookProofEnd{}
+
+\OriginalParagraphAnchor{216}%
+Formula \eqref{book:equation:6:1:11:1} for \(\gcd(f, f')\) gives a way to remove repeated factors from \(f(X)\). The polynomial
+
+\begin{equation*}
+g (X) = \frac {f (X)}{\gcd \left(f , f ^ {\prime}\right)} = \lambda p_1(X)p_2(X)\cdots p_r(X)
+\end{equation*}
+has the same irreducible divisors as \(f(X)\).\footnote{Translator’s note. The original omits the leading coefficient \(\lambda\) in the quotient. With a monic greatest common divisor, the leading coefficient of the quotient equals that of \(f\).} Each occurs with multiplicity one. The important point is that \(g(X)\) can be found by the Euclidean algorithm, without factoring \(f\) and \(f'\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:6:1:example:2}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The polynomial \(f(X)=X^{5}-3X^{4}+2X^{3}+2X^{2}-3X+1\) and its derivative \(f'(X)=5X^{4}-12X^{3}+6X^{2}+4X-3\) have monic greatest common divisor \(X^{3}-3X^{2}+3X-1=(X-1)^{3}\). The \emph{square-free} polynomial \(g(X)=f(X)/(X-1)^{3}=X^{2}-1=(X-1)(X+1)\) has two roots, \(\pm1\). Thus \(f(X)=(X-1)^{4}(X+1)\) has a root \(+1\) of multiplicity 4 and a simple root \(-1\).
+
+\setcounter{subsection}{4}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:6:1:5}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Viète’s Formulas}{Viète’s Formulas}}
+\textbf{\thesubsection. Viète’s Formulas.} In discussing systems of linear equations, we had occasion to mention how good notation helped the theory develop and led, in particular, to determinants. This was the achievement of mathematicians in the eighteenth and early nineteenth centuries. Much earlier, when algebra was still identified with the analysis of equations, François Viète and René Descartes introduced a decisive improvement in notation for polynomials and algebraic equations. They made a bold move from special types of equations with numerical coefficients, which concealed general patterns, to equations with letters for coefficients. A new way of writing often leads to new results. For Descartes it culminated in the revolutionary application of algebra to geometry. We will look at a more modest achievement of his predecessor Viète.
+
+Suppose that a monic polynomial \(f \in P[X]\) of degree \(n\) has \(n\) roots \(c_{1}, c_{2}, \ldots, c_{n}\) in \(P\) or in an extension of it, with repetitions allowed. Then by Theorem \ref{book:statement:6:1:theorem:2} we have the factorization
+
+\begin{equation*}
+f (X) = (X - c _ {1}) (X - c _ {2}) \dots (X - c _ {n}).
+\end{equation*}
+To write \(f(X)\) in the usual form in powers of \(X\),
+
+\begin{equation*}
+f (X) = X ^ {n} + a _ {1} X ^ {n - 1} + \dots + a _ {k} X ^ {n - k} + \dots + a _ {n},
+\end{equation*}
+we multiply the binomials \(X - c_{i}\) and collect like terms. This expresses the coefficients \(a_{1}, \ldots, a_{n}\) in terms of
+\OriginalAnchor{217}
+the roots \(c_{1},\ldots,\allowbreak c_{n}\).
+
+\begin{equation}\label{book:equation:6:1:12:1}
+\begin{array}{c} a _ {1} = - (c _ {1} + c _ {2} + \dots + c _ {n}), \\ \cdot \cdot \cdot \\ a _ {k} = (- 1) ^ {k} \sum_ {i _ {1} <   i _ {2} <   \dots <   i _ {k}} c _ {i _ {1}} c _ {i _ {2}} \dots c _ {i _ {k}}, \\ \cdot \cdot \cdot \\ a _ {n} = (- 1) ^ {n} c _ {1} c _ {2} \dots c _ {n}. \end{array}
+\end{equation}
+Equations \eqref{book:equation:6:1:12:1} are called \emph{Viète’s formulas}.
+
+If \(f\) is not monic and its leading coefficient is \(a_{0} \neq 1\), the formulas analogous to \eqref{book:equation:6:1:12:1} give the ratios \(a_{i}/a_{0}\).
+
+Viète’s formulas explicitly relate the roots and coefficients of an arbitrary polynomial. Their right-hand sides are unchanged by any permutation of the roots \(c_{1}, \ldots, c_{n}\). This suggests the notion of a symmetric function, just as the study of determinants suggested looking at general skew-symmetric functions. According to the definition in Subsection \ref{book:subsection:1:8:4} of § \ref{book:section:1:8} in Chapter \ref{book:chapter:1}, an element \(\pi\) of the symmetric group \(S_{n}\) acts on a function \(\widetilde{f}(x_{1}, \ldots, x_{n})\) of \(n\) arguments by the rule
+
+\begin{equation*}
+\widetilde {(\pi \circ f)} (x _ {1}, \dots , x _ {n}) = \widetilde {f} (x _ {\pi (1)}, \dots , x _ {\pi (n)}).
+\end{equation*}
+The function \(f\) is called \emph{symmetric} if \(\widetilde{(\pi\circ f)}=\widetilde f\) for all \(\pi \in S_n\). Examples are the \emph{elementary symmetric functions} \(\mathbf{s}_k\).
+
+\begin{equation}\label{book:equation:6:1:13:1}
+\mathbf {s} _ {k} (x _ {1}, \dots , x _ {n}) = \sum_ {1 \leqslant i _ {1} <   i _ {2} <   \dots <   i _ {k} \leqslant n} x _ {i _ {1}} x _ {i _ {2}} \dots x _ {i _ {k}}.
+\end{equation}
+They allow us to rewrite \eqref{book:equation:6:1:12:1} as
+
+\begin{equation*}\label{book:equation:6:1:12-prime:1}
+a _ {k} = (- 1) ^ {k} \mathbf {s} _ {k} (c _ {1}, \dots , c _ {n}), \quad k = 1, 2, \dots , n,\tag{\ensuremath{12^{\prime}}}
+\end{equation*}
+so up to a sign, the coefficient \(a_{k}\) of \(f\) is the value of \(s_{k}\) on the roots of \(f\). By definition, \(a_{k} \in P\), although the roots \(c_{1}, \ldots, c_{n}\) generally lie in an extension \(F \supset P\). We leave the existence of \(F\) aside for now. Sometimes factorization into linear factors follows directly from the properties of \(P\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:6:1:example:3}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Consider \(X^{p-1}-1\) over the finite field \(\mathbb{F}_{p}\). See Subsection \ref{book:subsection:4:3:5} of § \ref{book:section:4:3} in Chapter \ref{book:chapter:4}. We know that \(x^{p-1}=1\) for all \(x\in\mathbb{F}_{p}^{*}\). Thus all nonzero elements are roots of \(X^{p-1}-1\), giving the factorization
+
+\begin{equation}\label{book:equation:6:1:14:1}
+X ^ {p - 1} - 1 = (X - 1) (X - 2) \dots (X - (p - 1)).
+\end{equation}
+\OriginalParagraphAnchor{218}%
+We assume enough familiarity with the field \(F_{p}\) to distinguish the two roles played by \(1,2,\ldots,\allowbreak p-1\), as ordinary integers in \(\mathbb{Z}\) and as elements of \(F_{p} \cong \mathbb{Z}/pZ\) represented by the residue classes \(\{i\}_{p}\). For \(p > 2\), formulas \eqref{book:equation:6:1:12-prime:1} and \eqref{book:equation:6:1:14:1} give
+
+\begin{equation*}
+\begin{array}{c} \mathbf {s} _ {k} (1, 2, \ldots , p - 1) \equiv 0 (\bmod p), \qquad k = 1, 2, \ldots , p - 2, \\ \mathbf {s} _ {p - 1} (1, 2, \ldots , p - 1) \equiv - 1 (\bmod p). \end{array}
+\end{equation*}
+The last congruence can be rewritten as
+
+\begin{equation}\label{book:equation:6:1:15:1}
+(p - 1)! + 1 \equiv 0 (\mathrm{mod} p)
+\end{equation}
+and is known as \emph{Wilson’s theorem}. It gives a necessary and sufficient condition for an integer \(p\) greater than 1 to be prime. We have just proved (15) for primes \(p>2\), and for \(p=2\) it can be checked directly. For composite \(p\), a proper divisor greater than 1 occurs among the factors of the factorial, so \(p = p_1 p_2 \Longrightarrow (p - 1)! = p_1 t \Longrightarrow (p - 1)! + 1 \not\equiv 0 (\bmod p_1) \Longrightarrow (p - 1)! + 1 \not\equiv 0 (\bmod p)\).
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:6:1:exercise:1}Is the ring of polynomial functions over a field with \(p\) elements an integral domain?
+
+\BookExerciseStart{2}{}{book:statement:6:1:exercise:2}Let \(P\) be an infinite field and let \(f\) be a nonzero polynomial in \(P[X_1, \ldots, X_n]\). Use Theorem \ref{book:statement:6:1:theorem:3} and induction on \(n\) to prove that there exist \(a_1, \ldots, a_n \in P\) with \(f(a_1, \ldots, a_n) \neq 0\). This gives an isomorphism from \(P[X_1, \ldots, X_n]\) to the ring of polynomial functions of \(n\) variables over \(P\).
+
+\BookExerciseStart{3}{}{book:statement:6:1:exercise:3}A nonzero polynomial \(f \in \mathbb{Z}_p[X_1, \ldots, X_n]\) of degree \(< p\) in each variable has the property in Exercise \ref{book:statement:6:1:exercise:2}, namely \(f(a_1, \ldots, a_n) \neq 0\) for some \(a_1, \ldots, a_n \in \mathbb{Z}_p\). Show that every polynomial \(f \in \mathbb{Z}_p[X_1, \ldots, X_n]\) can be written as
+
+\begin{equation*}
+f (X _ {1}, \dots , X _ {n}) = \sum_ {i = 1} ^ {n} g _ {i} (X _ {1}, \dots , X _ {n}) (X _ {i} ^ {p} - X _ {i}) + f ^ {*} (X _ {1}, \dots , X _ {n}),
+\end{equation*}
+\BookExerciseContinue{}where \(f^{*}\) is a reduced polynomial \((\deg_{X_{i}} f^{*} \leqslant p - 1, i = 1, 2, \ldots, n)\) with \(\deg f^{*} \leqslant \deg f\). Justify the conclusion that the map \(f \mapsto \widetilde{f} = \widetilde{f}^{*}\) is an epimorphism from the ring \(\mathbb{Z}_{p}[X_{1}, \ldots, X_{n}]\) onto the ring of polynomial functions of \(n\) variables over \(\mathbb{Z}_{p}\), with kernel \(L = \sum_{i=1}^{n}(X_{i}^{p} - X_{i})\mathbb{Z}_{p}[X_{1}, \ldots, X_{n}]\).
+
+\BookExerciseStart{4}{}{book:statement:6:1:exercise:4}\textbf{\BookStatementHead{result}{Theorem} (Chevalley).} Let \(f(X_1, \ldots, X_n)\) be a homogeneous polynomial, or form, over \(\mathbb{Z}_p\) of degree \(1\leqslant r<n\).\footnote{Translator’s note. The positive degree assumption guarantees that the zero vector is a solution. Allowing a nonzero constant polynomial, such as \(f=1\), makes the conclusion false.} Then the equation \(f(x_1, \ldots, x_n) = 0\) has at least one nontrivial solution.
+
+\BookExerciseContinue{}Hint. Because \(f\) is a form of positive degree, \(f(0,\ldots,\allowbreak 0)=0\). Suppose for contradiction that \((a_{1},\ldots,\allowbreak a_{n})\neq(0,\ldots,\allowbreak 0)\Longrightarrow f(a_{1},\ldots,\allowbreak a_{n})\neq0\). Use Exercise \ref{book:statement:6:1:exercise:3} and Fermat’s little theorem to derive that the reduced polynomial for \(g(X_{1},\ldots,\allowbreak X_{n})=1-f(X_{1},\ldots,\allowbreak X_{n})^{p-1}\) is \(g^{*}(X_{1},\ldots,\allowbreak X_{n})=(1-X_{1}^{p-1})\ldots(1-X_{n}^{p-1})\). But
+
+\begin{equation*}
+\deg g = (p - 1) \deg f = (p - 1) r <   (p - 1) n = \deg g ^ {*}
+\end{equation*}
+\BookExerciseContinue{}This contradiction proves the theorem.
+
+\BookExerciseContinue{}Modify the argument slightly, evaluating the sum \(\sum_{x_{1},\ldots,\allowbreak x_{n}\in\mathbb{Z}_{p}}g(x_{1},\ldots,\allowbreak x_{n})\) in two ways, to prove that the total number of solutions is always divisible by \(p\).
+
+\BookExerciseStart{5}{}{book:statement:6:1:exercise:5}Let \(f(x_{1},\ldots,\allowbreak x_{n})\) be a quadratic form over the integers. Chevalley’s theorem, Exercise \ref{book:statement:6:1:exercise:4}, says in terms of congruences that for \(n \geqslant 3\), the congruence
+
+\begin{equation*}
+f (x _ {1}, \dots , x _ {n}) \equiv 0 (\mathrm{mod} p)
+\end{equation*}
+\OriginalAnchor{219}
+\BookExerciseContinue{}has a solution that is nonzero modulo \(p\). Check that all solutions of \(x^{2} - 2y^{2} \equiv 0 (\bmod 5)\) are trivial, so the condition \(r < n\) is essential.
+
+\BookExerciseStart{6}{}{book:statement:6:1:exercise:6}Show that \(\gcd(f',f)=1\) if \(\operatorname{char}P=0\), \(f\) is irreducible over \(P\), and \(f'\) is its derivative.
+
+\BookExerciseStart{7}{}{book:statement:6:1:exercise:7}Prove that \(f' = 0 \implies f = const\) for a polynomial \(f(X)\) over a field of characteristic zero, and that \(f' = 0 \implies f(X) = g(X^{p})\) for a polynomial \(f(X)\) over a field of characteristic \(p > 0\), where \(g\) is another polynomial.
+
+\BookExerciseStart{8}{}{book:statement:6:1:exercise:8}By Subsection \ref{book:subsection:6:1:3}, every \(P\)-linear derivation of the polynomial ring \(P[X]\) has the form
+
+\begin{equation*}
+T _ {u} \colon f \mapsto u f ^ {\prime}, \quad u \in P [ X ].
+\end{equation*}
+\BookExerciseContinue{}Establish the following assertions.
+
+\BookHangingLabel{2}{i)}The constants, meaning the elements sent to zero by derivations, form a subring of \(P[X]\).
+
+\BookHangingLabel{2}{ii)}The product \(T_{u}T_{v}\) need not be a derivation, but if \(\operatorname{char} P = p > 0\), then the power \((T_{u})^{p}\) is a derivation.
+
+\BookHangingLabel{2}{iii)}The commutator \([T_{u}, T_{v}] = T_{u} T_{v} - T_{v} T_{u}\) is always a derivation of the form \(T_{w}\), where \(w = uv' - u'v\).
+
+\BookExerciseStart{9}{}{book:statement:6:1:exercise:9}For the polynomial ring \(P[X_{1},\ldots,\allowbreak X_{n}]\) in \(n\) variables, it is natural to introduce partial differentiation with respect to the \(k\)th variable.
+
+\begin{equation*}
+\frac {\partial}{\partial X _ {k}}: X _ {1} ^ {i _ {1}} \dots X _ {k} ^ {i _ {k}} \dots X _ {n} ^ {i _ {n}} \mapsto i _ {k} X _ {1} ^ {i _ {1}} \dots X _ {k} ^ {i _ {k} - 1} \dots X _ {n} ^ {i _ {n}}.
+\end{equation*}
+\BookHangingLabel{2}{i)}Show that the constants for \(\frac{\partial}{\partial X_{k}}\) form the polynomial ring \(P[X_{1},\ldots,\allowbreak \hat{X}_{k},\ldots,\allowbreak X_{n}]\) in \(n - 1\) variables when \(\operatorname{char} P = 0\).
+
+\BookHangingLabel{2}{ii)}Let \(f(X_{1},\ldots,\allowbreak X_{n})\) be a form, or homogeneous polynomial, of degree \(m\). Verify Euler’s identity.
+\begin{equation*}
+\sum_ {k = 1} ^ {n} X _ {k} \frac {\partial f}{\partial X _ {k}} = m \cdot f (X _ {1}, \ldots , X _ {n}).
+\end{equation*}
+\BookExerciseContinue{ii)}Conversely, when \(\operatorname{char} P = 0\), the only polynomials satisfying Euler’s identity are the homogeneous polynomials of degree \(m=0,1,2,\ldots\) and the zero polynomial.
+
+\BookExerciseStart{10}{}{book:statement:6:1:exercise:10}Show that the polynomial
+
+\begin{equation*}
+X ^ {n} + a _ {1} X ^ {n - 1} + \dots + a _ {n} \in \mathbb {Z} _ {2} [ X ]
+\end{equation*}
+\BookExerciseContinue{}has no linear factors exactly when
+
+\begin{equation*}
+a _ {n} (1 + \sum a _ {i}) \neq 0.
+\end{equation*}
+\BookExerciseContinue{}For degrees \(n \leqslant 3\), the complete list of irreducible polynomials over \(\mathbb{Z}_{2}\) is
+
+\begin{equation*}
+X, \quad X + 1, \quad X ^ {2} + X + 1, \quad X ^ {3} + X + 1, \quad X ^ {3} + X ^ {2} + 1.
+\end{equation*}
+\BookExerciseContinue{}List the irreducible polynomials over \(\mathbb{Z}_{2}\) for \(n = 4\) and \(n = 5\). There are 3 and 6, respectively.
+
+\BookExerciseStart{11}{}{book:statement:6:1:exercise:11}Starting from the congruence
+
+\begin{equation*}
+X ^ {5} - X - 1 \equiv (X ^ {3} + X ^ {2} + 1) (X ^ {2} + X + 1) (\mathrm{mod} 2),
+\end{equation*}
+\BookExerciseContinue{}prove that \(X^{5}-X-1\) is irreducible over \(\mathbb{Q}\).
+
+\BookExerciseContinue{}Hint. Apply the \hyperref[book:statement:5:3:corollary:unnumbered:p199]{corollary to Gauss’s lemma} in § \ref{book:section:5:3} of Chapter \ref{book:chapter:5} and the preceding exercise, using unique factorization in \(\mathbb{Z}_{2}[X]\).
+
+\BookExerciseContinue{}Similarly, prove that \(X^{5}-X-1\) is irreducible over \(\mathbb{Q}\) by reducing modulo 3. This is much easier.
+
+\setcounter{section}{1}
+\section[\BookHeading{Symmetric Polynomials}{Symmetric Polynomials}]{Symmetric Polynomials}
+\BookSectionLabel{book:section:6:2}
+\OriginalAnchor{220}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:6:2:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}The Ring of Symmetric Polynomials}{The Ring of Symmetric Polynomials}}
+\textbf{\thesubsection. The Ring of Symmetric Polynomials.} Following the definition of symmetric functions\footnote{In \mbox{[IA II]}, the Russian adjective \emph{\BookOriginalScript{симметрическая}} still describes the group \(S_{n}\). The adjectives \emph{\BookOriginalScript{симметричный}} and \emph{\BookOriginalScript{кососимметричный}} describe polynomials and functions that are fixed by \(S_{n}\) or acquire a factor of \(-1\) under odd permutations, respectively. This terminology better reflects the distinction, but tradition is stronger, so we leave the choice to the reader.} at the end of the previous section, we introduce the analogous notion in the polynomial ring \(A[X_{1},\ldots,\allowbreak X_{n}]\) over an integral domain \(A\). Theorem \ref{book:statement:6:1:theorem:3} of § \ref{book:section:6:1}, extended to polynomials and functions of several variables, might seem to make this unnecessary. That theorem, however, assumes that the coefficient domain \(A\) is infinite, and here we want a general construction.
+
+We set
+
+\begin{equation*}
+(\pi \circ f) (X _ {1}, \dots , X _ {n}) = f (X _ {\pi (1)}, \dots , X _ {\pi (n)}).
+\end{equation*}
+A polynomial \(f\) is called \emph{symmetric} if \(\pi \circ f = f\) for every \(\pi \in S_{n}\). As for functions, we define the \emph{elementary symmetric polynomials} \(\mathbf{s}_{k}\).
+
+\begin{equation}\label{book:equation:6:2:1:1}
+\mathbf{s}_k(X_1,\ldots,X_n)=\sum_{1\leqslant i_1<\cdots<i_k\leqslant n}X_{i_1}\cdots X_{i_k},\qquad k=1,2,\ldots,n.
+\end{equation}
+Strictly speaking, we should consider the polynomial
+
+\begin{equation}\label{book:equation:6:2:2:1}
+\begin{array}{r l} & f (Y) = (Y - X _ {1}) (Y - X _ {2}) \dots (Y - X _ {n}) = \\ & \qquad = Y ^ {n} - \mathbf {s} _ {1} Y ^ {n - 1} + \mathbf {s} _ {2} Y ^ {n - 2} + \dots + (- 1) ^ {n} \mathbf {s} _ {n} \end{array}
+\end{equation}
+over \(A[X_{1},\ldots,\allowbreak X_{n}]\) in a new variable \(Y\). The coefficient \(s_{k}\) is symmetric because the left-hand side of identity \eqref{book:equation:6:2:2:1} is unchanged by permuting the linear factors \(Y-X_{1},\ldots,\allowbreak Y-X_{n}\).
+
+Substituting zero for \(X_{n}\) on both sides of \eqref{book:equation:6:2:2:1} gives
+
+\begin{equation*}
+(Y - X _ {1}) \dots (Y - X _ {n - 1}) Y = Y ^ {n} - (\mathbf {s} _ {1}) _ {0} Y ^ {n - 1} + \dots + (- 1) ^ {n - 1} (\mathbf {s} _ {n - 1}) _ {0} Y,
+\end{equation*}
+where \((\mathbf{s}_{k})_{0}\) is the result of substituting \(X_{n} = 0\) into \(s_{k}\). By Theorem \ref{book:statement:4:3:theorem:1} of § \ref{book:section:4:3} in Chapter \ref{book:chapter:4} applied to \(A[X_{1}, \ldots, X_{n}, Y]\), we can cancel \(Y\) on both sides to obtain
+
+\begin{equation}\label{book:equation:6:2:3:1}
+\begin{array}{r l} & {(Y - X _ {1}) (Y - X _ {2}) \dots (Y - X _ {n - 1}) =} \\ & {\qquad = Y ^ {n - 1} - (\mathbf {s} _ {1}) _ {0} Y ^ {n - 2} + \dots + (- 1) ^ {n - 1} (\mathbf {s} _ {n - 1}) _ {0}.} \end{array}
+\end{equation}
+\OriginalParagraphAnchor{221}%
+Comparing \eqref{book:equation:6:2:2:1} and \eqref{book:equation:6:2:3:1} shows that \((\mathbf{s}_{1})_{0}, \ldots, (\mathbf{s}_{n-1})_{0}\) are the elementary symmetric polynomials in the \(n - 1\) variables \(X_{1}, \ldots, X_{n-1}\).
+
+Furthermore, \(\widetilde{\pi}: f \mapsto \pi \circ f\) is an automorphism of \(A[X_{1}, \ldots, X_{n}]\). Hence linear combinations of symmetric polynomials and their products are again symmetric. Thus the symmetric polynomials form a subring of \(A[X_{1}, \ldots, X_{n}]\). We now examine the structure of this subring.
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:6:2:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}The Fundamental Theorem of Symmetric Polynomials}{The Fundamental Theorem of Symmetric Polynomials}}
+\textbf{\thesubsection. The \hyperref[book:statement:6:2:theorem:1]{Fundamental Theorem of Symmetric Polynomials}.} The most general way to produce a symmetric polynomial is to start with an arbitrary polynomial \(g \in A[Y_{1}, \ldots, Y_{n}]\) and replace \(Y_{1}, \ldots, Y_{n}\) by \(s_{1}, \ldots, s_{n}\), respectively. The resulting polynomial is symmetric.
+
+A monomial \(Y_{1}^{i_{1}}\ldots Y_{n}^{i_{n}}\) in \(g\) becomes, under the substitution \(Y_{k} = \mathbf{s}_{k}(X_{1},\ldots,\allowbreak X_{n})\), a homogeneous polynomial in \(X_{1},\ldots,\allowbreak X_{n}\) of degree \(i_{1}+2i_{2}+\ldots+ni_{n}\), since \(\deg\mathbf{s}_{k}=k\). The sum \(i_{1}+2i_{2}+\ldots+ni_{n}\) is called the \emph{weight} of the monomial \(Y_{1}^{i_{1}}\ldots Y_{n}^{i_{n}}\). The weight of a polynomial \(g(Y_{1},\ldots,\allowbreak Y_{n})\) is the maximum weight of the monomials occurring in \(g\). Set the weight of the zero polynomial to \(-\infty\).
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:2:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Let \(f \in A[X_1, \ldots, X_n]\) be a symmetric polynomial of total degree \(m\) over an integral domain \(A\).
+
+Then there is a unique polynomial \(g \in A[Y_1, \ldots, Y_n]\) of weight \(m\) such that
+
+\begin{equation*}
+f (X _ {1}, \dots , X _ {n}) = g (\mathbf {s} _ {1}, \dots , \mathbf {s} _ {n}).
+\end{equation*}
+The coefficients of \(g\) are integer linear combinations of the coefficients of \(f\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} As noted in § \ref{book:section:5:2} of Chapter \ref{book:chapter:5}, every polynomial \(f = f(X_1, \ldots, X_n)\) can be written as a sum of homogeneous forms \(f_m\) of distinct degrees, \(f = f_0 + f_1 + \ldots + f_k\). This expression is unique. If \(f\) is symmetric, then so are the forms \(f_m\), because \(\pi \circ f = \sum \pi \circ f_m\) and \(\widetilde{\pi} \colon f_m \mapsto \pi \circ f_m\) leaves the degree \(m\) of each form \(f_m\) unchanged. It suffices to represent each nonzero homogeneous component. Their representing polynomials are homogeneous in weight and have distinct weights, so their sum retains the highest weight. Zero is represented by zero. We may therefore assume that the symmetric polynomial \(f\) is nonzero and homogeneous. We divide the proof into several parts.
+
+\begin{enumerate}
+\item 
+Order the monomials of \(f\) lexicographically, as in a dictionary. In other words, the monomial \(u = aX_{1}^{i_{1}}X_{2}^{i_{2}}\ldots X_{n}^{i_{n}}\) precedes \(v = bX_{1}^{j_{1}}X_{2}^{j_{2}}\ldots X_{n}^{j_{n}}\), or is greater than \(v: u > v\), precisely when the sequence \(i_{1} - j_{1}, i_{2} - j_{2}, \ldots, i_{n} - j_{n}\) has the form \(0, \ldots, 0, t, \ldots\) with \(t > 0\).
+
+\end{enumerate}
+\OriginalParagraphAnchor{222}%
+The differences \(i_{l}-j_{l}\) to the right of \(t\) may be negative. The term of \(f\) that comes first in lexicographic order is called the \emph{leading term} of \(f\). We denote it by \(\operatorname{LT}(f)\).
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:6:2:lemma:1}\textbf{\BookStatementHead{result}{Lemma \BookStatementValue.}} The leading term of a product of nonzero polynomials \(h = h_1h_2\ldots h_r\) is the product of the leading terms of the factors \(h_1, h_2, \ldots, h_r\).
+
+For \(n = 1\) the assertion holds. If
+
+\begin{equation*}
+h = h \left(X _ {1}, X _ {2}, \dots , X _ {n}\right) = g _ {0} \left(X _ {2}, \dots , X _ {n}\right) X _ {1} ^ {s} + g _ {1} \left(X _ {2}, \dots , X _ {n}\right) X _ {1} ^ {s - 1} + \dots ,
+\end{equation*}
+then \(\operatorname{LT}(h) = X_1^s \cdot \operatorname{LT}(g_0)\). Expand each factor in powers of \(X_1\) and observe how the factors \(h_i\) contribute to the coefficient \(g_0(X_2, \ldots, X_n)\). Induction on \(n\) gives the desired expression \(\operatorname{LT}(h) = \prod_{i=1}^{r} \operatorname{LT}(h_i)\). \BookProofEnd{}
+
+\begin{enumerate}
+\setcounter{enumi}{1}
+\item 
+We call a monomial \(u = aX_{1}^{i_{1}}X_{2}^{i_{2}} \ldots X_{n}^{i_{n}}\) \emph{monotone} if \(i_{1} \geqslant i_{2} \geqslant \ldots \geqslant i_{n}\).
+
+\end{enumerate}
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:6:2:lemma:2}\textbf{\BookStatementHead{result}{Lemma \BookStatementValue.}} The leading term of a symmetric polynomial is always monotone.
+
+Indeed, let \(\operatorname{LT}(f) = u = aX_{1}^{i_{1}}X_{2}^{i_{2}}\ldots X_{n}^{i_{n}}\). Suppose \(i_{k} < i_{k+1}\) for some \(k \leqslant n-1\). In \(u = aX_{1}^{i_{1}}\ldots X_{k}^{i_{k}} \times X_{k+1}^{i_{k+1}}\ldots X_{n}^{i_{n}}\), exchange the variables \(X_k\) and \(X_{k+1}\). This gives the monomial \(u' = aX_{1}^{i_{1}}\ldots X_{k}^{i_{k+1}}X_{k+1}^{i_{k}}\ldots X_{n}^{i_{n}}\), which also occurs in \(f\) by symmetry of \(f\). But \(u' > u\), since the exponents of \(X_{1},\ldots,\allowbreak X_{k-1}\) agree in \(u\) and \(u'\), and the exponent of \(X_{k}\) in \(u'\) exceeds the exponent of \(X_{k}\) in \(u\). This contradiction proves the lemma. \BookProofEnd{}
+
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item 
+Existence of \(g(Y_{1},\ldots,\allowbreak Y_{n})\). Again let \(u=aX_{1}^{i_{1}}X_{2}^{i_{2}}\ldots X_{n}^{i_{n}}=\operatorname{LT}(f)\). By Lemma \ref{book:statement:6:2:lemma:2}, \(i_{k}\geqslant i_{k+1}, 1\leqslant k\leqslant n-1\). We can therefore form the symmetric polynomial
+
+\end{enumerate}
+\begin{equation*}
+f _ {(1)} (X _ {1}, \dots , X _ {n}) = f (X _ {1}, \dots , X _ {n}) - a \mathbf {s} _ {1} ^ {i _ {1} - i _ {2}} \mathbf {s} _ {2} ^ {i _ {2} - i _ {3}} \dots \mathbf {s} _ {n} ^ {i _ {n}},
+\end{equation*}
+whose subtracted term corresponds to the monomial \(aY_{1}^{i_{1}-i_{2}}Y_{2}^{i_{2}-i_{3}}\ldots Y_{n}^{i_{n}}\) of weight \((i_{1}-i_{2})+2(i_{2}-i_{3})+\ldots(n-1)(i_{n-1}-i_{n})+ni_{n}=i_{1}+i_{2}+\ldots+i_{n}=\deg f\). The leading terms of the elementary symmetric polynomials \(s_{1},s_{2},\ldots,\allowbreak s_{n}\) are \(X_{1},X_{1}X_{2},\ldots,\allowbreak X_{1}X_{2}\ldots X_{n}\). Hence by Lemma \ref{book:statement:6:2:lemma:1}, the leading term of \(as_{1}^{i_{1}-i_{2}}s_{2}^{i_{2}-i_{3}}\ldots s_{n}^{i_{n}}\) is
+
+\begin{equation*}
+\begin{array}{r l} & a X _ {1} ^ {i _ {1} - i _ {2}} (X _ {1} X _ {2}) ^ {i _ {2} - i _ {3}} \dots (X _ {1} X _ {2} \dots X _ {n - 1}) ^ {i _ {n - 1} - i _ {n}} (X _ {1} X _ {2} \dots X _ {n}) ^ {i _ {n}} = \\ & \qquad \qquad \qquad = a X _ {1} ^ {i _ {1}} X _ {2} ^ {i _ {2}} \dots X _ {n} ^ {i _ {n}}, \end{array}
+\end{equation*}
+which is exactly \(u = \operatorname{LT}(f)\). This term therefore cancels and does not occur in \(f_{(1)}\). If the remainder is nonzero, \(\operatorname{LT}(f) > \operatorname{LT}(f_{(1)})\). Also note that the coefficients of the polynomial
+\OriginalAnchor{223}
+\(f_{(1)}\) have the form \(c - qa\), where \(c, a\) are coefficients of \(f\) and \(q \in \mathbb{Z}\).
+
+Suppose \(v = bX_{1}^{j_{1}}X_{2}^{j_{2}}\ldots X_{n}^{j_{n}} = \operatorname{LT}(f_{(1)})\), with \(b \in A\). Again Lemma \ref{book:statement:6:2:lemma:2} gives \(j_{1} \geqslant j_{2} \geqslant \ldots \geqslant j_{n}\). By the same argument, for the symmetric polynomial
+
+\begin{equation*}
+f _ {(2)} (X _ {1}, \ldots , X _ {n}) = f _ {(1)} (X _ {1}, \ldots , X _ {n}) - b \mathbf {s} _ {1} ^ {j _ {1} - j _ {2}} \mathbf {s} _ {2} ^ {j _ {2} - j _ {3}} \ldots \mathbf {s} _ {n} ^ {j _ {n}}
+\end{equation*}
+we have \(\operatorname{LT}(f_{(1)})>\operatorname{LT}(f_{(2)})\) if the remainder is nonzero. Moreover, the coefficients of \(f_{(2)}\) have the form \(c_1 - q_1b\), where \(q_1 \in \mathbb{Z}\) and \(c_1, b\) are coefficients of \(f_{(1)}\).
+
+By continuing this process we obtain a sequence of homogeneous symmetric polynomials
+
+\begin{equation*}
+f _ {(k)} = f - a \mathbf {s} _ {1} ^ {i _ {1} - i _ {2}} \dots \mathbf {s} _ {n} ^ {i _ {n}} - b \mathbf {s} _ {1} ^ {j _ {1} - j _ {2}} \dots \mathbf {s} _ {n} ^ {j _ {n}} - \dots
+\end{equation*}
+of degree \(\deg f_{(k)} = \deg f\) so long as they are nonzero. Their leading terms form the chain
+
+\begin{equation}\label{book:equation:6:2:4:1}
+\operatorname{LT} (f) > \operatorname{LT} (f _ {(1)}) > \operatorname{LT} (f _ {(2)}) > \dots > \operatorname{LT} (f _ {(k)}) > \dots ,
+\end{equation}
+and the coefficients of \(f_{(k)}\) are \(\mathbb{Z}\)-linear combinations of the coefficients of \(f\). There are only finitely many monomials of a fixed degree, so there are only finitely many monotone ones. Chain \eqref{book:equation:6:2:4:1} therefore terminates, with \(f_{(k)} = 0\) for some \(k\). This gives the required expression \(f(X_1, \ldots, X_n) = g(\mathbf{s}_1, \ldots, \mathbf{s}_n)\), where \(g(Y_1, \ldots, Y_n) = aY_1^{i_1 - i_2}Y_2^{i_2 - i_3} \ldots Y_n^{i_n} + bY_1^{j_1 - j_2}Y_2^{j_2 - j_3} \ldots Y_n^{j_n} + \ldots\).
+
+\begin{enumerate}
+\setcounter{enumi}{3}
+\item 
+Uniqueness. Suppose there are two different representations \(f = g_1(\mathbf{s}_1, \ldots, \mathbf{s}_n) = g_2(\mathbf{s}_1, \ldots, \mathbf{s}_n)\). Then the nonzero polynomial \(g(Y_1, \ldots, Y_n) = g_1(Y_1, \ldots, Y_n) - g_2(Y_1, \ldots, Y_n)\) has weight at most \(\deg f\) and satisfies \(g(\mathbf{s}_1, \ldots, \mathbf{s}_n) = 0\). If \(aY_1^{k_1}Y_2^{k_2} \ldots Y_n^{k_n}\) is a monomial of \(g\), we have seen that \(\operatorname{LT}(a\mathbf{s}_1^{k_1} \ldots \mathbf{s}_n^{k_n}) = aX_1^{k_1}(X_1X_2)^{k_2} \ldots (X_1 \ldots X_n)^{k_n} = aX_1^{k_1 + k_2 + \ldots + k_n}X_2^{k_2 + \ldots + k_n} \ldots X_n^{k_n}\). Distinct monomials occurring in \(g\) thus give distinct leading terms. The greatest of these cannot cancel, so \(\operatorname{LT}(g(\mathbf{s}_1, \ldots, \mathbf{s}_n)) \neq 0\), contradicting our assumption. \BookProofEnd{}
+
+\end{enumerate}
+Equivalently, uniqueness says that \(s_{1},\ldots,\allowbreak s_{n}\) are algebraically independent over \(A\) and that the rings \(A[s_{1},\ldots,\allowbreak s_{n}]\) and \(A[X_{1},\ldots,\allowbreak X_{n}]\) are isomorphic. For \(A[s_{1}(X_{1},\ldots,\allowbreak X_{n}),\ldots,\allowbreak s_{n}(X_{1},\ldots,\allowbreak X_{n})]\), the condition \(n\ge2\) ensures that it is a proper subring of \(A[X_{1},\ldots,\allowbreak X_{n}]\). When \(A = \mathbb{Z}\), the coefficients of \(f\) and \(g\) are integers. Theorem \ref{book:statement:6:2:theorem:1} also gives the following useful corollary.
+
+\BookStatementStart\BookStatementLabel{book:statement:6:2:corollary:unnumbered}{Corollary}\textbf{\BookStatementHead{result}{Corollary.}} Let \(f(X) = X^{n} + a_{1}X^{n-1} + \ldots +a_{n-1}X + a_{n}\) be a monic polynomial of degree \(n\) in one variable \(X\) over a field \(P\), with \(n\) roots \(c_{1},\ldots,\allowbreak c_{n}\) counted with multiplicity in an extension \(F \supset P\). Let \(h(X_{1},\ldots,\allowbreak X_{n})\) be any symmetric polynomial in \(P[X_{1},\ldots,\allowbreak X_{n}]\).
+\OriginalAnchor{224}
+Then its value \(h(c_{1},\ldots,\allowbreak c_{n})\), obtained by substituting \(c_{i}\) for \(X_{i}, i=1,\ldots,\allowbreak n,\) belongs to \(P\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By the \hyperref[book:statement:6:2:theorem:1]{fundamental theorem of symmetric polynomials}, there is a polynomial \(g(Y_{1},\ldots,\allowbreak Y_{n})\in P[Y_{1},\ldots,\allowbreak Y_{n}]\) such that
+
+\begin{equation*}
+h (X _ {1}, \dots , X _ {n}) = g (\mathbf {s} _ {1} (X _ {1}, \dots , X _ {n}), \dots , \mathbf {s} _ {n} (X _ {1}, \dots , X _ {n})).
+\end{equation*}
+Hence \(h(c_{1},\ldots,\allowbreak c_{n})=g(\mathbf{s}_{1}(c_{1},\ldots,\allowbreak c_{n}),\ldots,\allowbreak \mathbf{s}_{n}(c_{1},\ldots,\allowbreak c_{n}))\). By Viète’s formulas \eqref{book:equation:6:1:12:1} of § \ref{book:section:6:1}, \(\mathbf{s}_{k}(c_{1},\ldots,\allowbreak c_{n})=(-1)^{k}a_{k}\in P\), so \(g(-a_{1},\ldots,\allowbreak (-1)^{n}a_{n})\in P\). \BookProofEnd{}
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:6:2:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}The Method of Undetermined Coefficients}{The Method of Undetermined Coefficients}}
+\textbf{\thesubsection. The Method of Undetermined Coefficients.} There are several proofs of the \hyperref[book:statement:6:2:theorem:1]{fundamental theorem of symmetric polynomials}, and accordingly several methods for expressing a given \(f\) in terms of elementary symmetric polynomials. To describe a commonly used method, we introduce another type of symmetric polynomial. For definiteness, take \(A\) to be the ring \(\mathbb{Z}\) or the field \(\mathbb{R}\). Let \(v = X_1^{i_1}X_2^{i_2}\ldots X_n^{i_n}\) be a monomial. Write \(S(v)\) for the sum of all distinct monomials obtained from \(v\) by permuting the independent variables. For example,
+
+\begin{equation*}
+\mathbf {s} _ {k} (X _ {1}, \dots , X _ {n}) = S (X _ {1} \dots X _ {k})
+\end{equation*}
+is the \(k\)th elementary symmetric polynomial. Similarly,
+
+\begin{equation}\label{book:equation:6:2:5:1}
+\mathbf {p} _ {k} (X _ {1}, \dots , X _ {n}) = X _ {1} ^ {k} + X _ {2} ^ {k} + \dots + X _ {n} ^ {k}, \quad k \geqslant 0,
+\end{equation}
+is called the \(k\)th \emph{power sum}. For \(k\ge1\) it equals \(S(X_1^k)\), and \(\mathbf p_0=n\).\footnote{Translator’s note. The identification in \eqref{book:equation:6:2:5:1} with the sum of distinct permuted monomials holds for \(k>0\). For \(k=0\), all permutations of the monomial \(1\) agree, so \(S(1)=1\), while \(\mathbf p_0=n\).} Clearly \(S(v)\) is a homogeneous symmetric polynomial of the same total degree as \(v\), called a monomial symmetric polynomial. The book also calls such polynomials monogenic. Since \(S(v) = S(\sigma \circ v)\) for every \(\sigma \in S_{n}\), it suffices to consider the \(S(v)\) corresponding to monotone monomials \(v\). By construction, every symmetric polynomial \(f\) over \(A\) is a linear combination over \(A\) of polynomials \(S(v)\).
+
+\begin{equation*}
+f = \sum a _ {v} S (v).
+\end{equation*}
+This expression can usually be read off by inspection. The problem therefore reduces to expressing \(S(v)\) in terms of elementary symmetric polynomials.
+
+To each monotone monomial \(v = X_{1}^{i_{1}} X_{2}^{i_{2}} \ldots X_{n}^{i_{n}}\) we associate the symmetric polynomial
+
+\begin{equation}\label{book:equation:6:2:6:1}
+g _ {v} = g _ {v} (X _ {1}, \dots , X _ {n}) = \mathbf {s} _ {1} ^ {i _ {1} - i _ {2}} \mathbf {s} _ {2} ^ {i _ {2} - i _ {3}} \dots \mathbf {s} _ {n} ^ {i _ {n}},
+\end{equation}
+whose leading term is exactly \(v\). The proof of Theorem \ref{book:statement:6:2:theorem:1} suggests the following method for expressing \(S(v)\) in terms of elementary symmetric polynomials.
+
+\OriginalParagraphAnchor{225}%
+Let \(\deg v = m\). Take all monotone partitions of the integer \(m\)
+
+\begin{equation*}
+m = j _ {1} + j _ {2} + \dots + j _ {n}, \quad j _ {1} \geqslant j _ {2} \geqslant \dots \geqslant j _ {n} \geqslant 0,
+\end{equation*}
+for which \(w = X_{1}^{j_{1}} X_{2}^{j_{2}} \ldots X_{n}^{j_{n}} < v\). Let \(M_{v}\) be the set of all such monomials \(w\). For every \(w \in M_{v}\) form the polynomial \(g_{w}\) in \eqref{book:equation:6:2:6:1}. We already know that
+
+\begin{equation}\label{book:equation:6:2:7:1}
+S(v) = g _ {v} + \sum_ {w \in M _ {v}} n _ {w} g _ {w},
+\end{equation}
+for some integers \(n_w\). To find the undetermined coefficients \(n_w\), substitute integer values for \(X_1, \ldots, X_n\) in \eqref{book:equation:6:2:7:1}, choosing the values to obtain enough independent equations.\footnote{Translator’s note. The original suggests usually substituting zeros and ones. They suffice in the example below, but other values are needed in general. Over \(\mathbb Q\), the polynomials \(g_w\) are linearly independent, and no nonzero polynomial vanishes on every integer tuple. This guarantees enough independent equations.} This gives the \emph{method of undetermined coefficients}. At the chosen points the values of \(g_v,g_w\) and \(S(v)\) are known, and we obtain a consistent system of linear equations for \(n_w\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:6:2:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Take \(v = X_1^3\), so \(S(v) = p_3(X_1, \ldots, X_n)\), with \(n \geqslant 3\) and \(g_v = \mathbf{s}_1^3\). Then
+
+\begin{equation*}
+\begin{array}{c|cc} M _ {v} & X _ {1} ^ {2} X _ {2} & X _ {1} X _ {2} X _ {3} \\ \hline g _ {w} & \mathbf {s} _ {1} \mathbf {s} _ {2} & \mathbf {s} _ {3} \end{array} .
+\end{equation*}
+Equation \eqref{book:equation:6:2:7:1} in this case becomes
+
+\begin{equation*}
+\mathbf {p} _ {3} = \mathbf {s} _ {1} ^ {3} + a \mathbf {s} _ {1} \mathbf {s} _ {2} + b \mathbf {s} _ {3}.
+\end{equation*}
+If \(X_{1}=X_{2}=1\) and \(X_{i}=0\) for \(i > 2\), then \(p_{3}=2\), \(s_{1}=2\), \(s_{2}=1\), and \(s_{3}=0\). If \(X_{1}=X_{2}=X_{3}=1\) and \(X_{i}=0\) for \(i > 3\), then \(p_{3}=3\), \(s_{1}=3\), \(s_{2}=3\), and \(s_{3}=1\). From the resulting system
+
+\begin{equation*}
+\begin{array}{c} 2 = 2 ^ {3} + a \cdot 2 \cdot 1 + b \cdot 0, \\ 3 = 3 ^ {3} + a \cdot 3 \cdot 3 + b \cdot 1 \end{array}
+\end{equation*}
+we find \(a = -3, b = 3\), so \(\mathbf{p}_{3} = \mathbf{s}_{1}^{3} - 3\mathbf{s}_{1}\mathbf{s}_{2} + 3\mathbf{s}_{3}\).
+
+The power sums \(\mathbf{p}_{k}(X_{1},\ldots,\allowbreak X_{n})\) can be expressed as polynomials in \(s_{1},s_{2},\ldots,\allowbreak s_{n}\) by recurrence relations called Newton's identities.
+
+\begin{equation}\label{book:equation:6:2:8:1}
+\mathbf {p} _ {k} - \mathbf {p} _ {k - 1} \mathbf {s} _ {1} + \ldots + (- 1) ^ {k - 1} \mathbf {p} _ {1} \mathbf {s} _ {k - 1} + (- 1) ^ {k} k \mathbf {s} _ {k} = 0
+\end{equation}
+for \(1 \leqslant k \leqslant n;\)
+
+\begin{equation}\label{book:equation:6:2:9:1}
+\mathbf {p} _ {k} - \mathbf {p} _ {k - 1} \mathbf {s} _ {1} + \dots + (- 1) ^ {n - 1} \mathbf {p} _ {k - n + 1} \mathbf {s} _ {n - 1} + (- 1) ^ {n} \mathbf {p} _ {k - n} \mathbf {s} _ {n} = 0
+\end{equation}
+for \(k > n\).
+
+For the proof, use the identities
+
+\begin{equation*}
+X _ {i} ^ {n} - \mathbf {s} _ {1} X _ {i} ^ {n - 1} + \ldots + (- 1) ^ {n - 1} \mathbf {s} _ {n - 1} X _ {i} + (- 1) ^ {n} \mathbf {s} _ {n} = 0,
+\end{equation*}
+which follow by substituting \(Y = X_{i}\) into \eqref{book:equation:6:2:2:1}. Multiply each identity by \(X_{i}^{k-n}\) for \(k \geqslant n\) to obtain
+
+\begin{equation*}
+X _ {i} ^ {k} - \mathbf {s} _ {1} X _ {i} ^ {k - 1} + \ldots + (- 1) ^ {n - 1} \mathbf {s} _ {n - 1} X _ {i} ^ {k - n + 1} + (- 1) ^ {n} \mathbf {s} _ {n} X _ {i} ^ {k - n} = 0,
+\end{equation*}
+\OriginalAnchor{226}
+then sum over \(i\) from 1 to \(n\). This gives \eqref{book:equation:6:2:9:1} and also (8) at \(k = n\), since \(\mathbf{p}_0 = X_1^0 + \ldots + X_n^0 = n\). Now consider the homogeneous symmetric polynomial \(f_{k,n}\) of degree \(k \leqslant n\), or \(-\infty\) if \(f_{k,n} = 0\).
+
+\begin{equation*}
+f _ {k, n} (X _ {1}, \dots , X _ {n}) = \mathbf {p} _ {k} - \mathbf {p} _ {k - 1} \mathbf {s} _ {1} + \dots + (- 1) ^ {k - 1} \mathbf {p} _ {1} \mathbf {s} _ {k - 1} + (- 1) ^ {k} k \mathbf {s} _ {k}.
+\end{equation*}
+By induction on \(r = n - k\), we prove that \(f_{k,n}\) is identically zero. We just established this for \(r = 0\). Set \(X_n = 0\). The resulting symmetric polynomials \((\mathbf{s}_i)_0\), \((\mathbf{p}_i)_0\) agree with \(\mathbf{s}_i\) and \(\mathbf{p}_i\) for \(i\ge1\) in the \(n - 1\) variables \(X_1, \ldots, X_{n-1}\), by \eqref{book:equation:6:2:3:1} and \eqref{book:equation:6:2:5:1}. Thus
+
+\begin{equation*}
+\begin{array}{c} f _ {k, n} (X _ {1}, \ldots , X _ {n - 1}, 0) = \\ = (\mathbf {p} _ {k}) _ {0} - (\mathbf {p} _ {k - 1}) _ {0} (\mathbf {s} _ {1}) _ {0} + \ldots + (- 1) ^ {k - 1} (\mathbf {p} _ {1}) _ {0} (\mathbf {s} _ {k - 1}) _ {0} + (- 1) ^ {k} k (\mathbf {s} _ {k}) _ {0} = \\ = f _ {k, n - 1} (X _ {1}, \ldots , X _ {n - 1}) = 0, \end{array}
+\end{equation*}
+because \(n - 1 - k = r - 1 < r\) and the induction hypothesis applies.
+
+The relation \(f_{k,n}(X_1,\ldots,\allowbreak X_{n-1},0)=0\) shows that \(f_{k,n}\) is divisible by \(X_n\), so \(f_{k,n}=X_n f_1\). By symmetry, \(f_{k,n}\) has the factors \(X_1, X_2, \ldots, X_n\), and hence also their product \(\mathbf{s}_n = X_1 X_2 \ldots X_n\). In other words,
+
+\begin{equation}\label{book:equation:6:2:10:1}
+f _ {k, n} (X _ {1}, \dots , X _ {n}) = \mathbf {s} _ {n} (X _ {1}, \dots , X _ {n}) \cdot h (X _ {1}, \dots , X _ {n}).
+\end{equation}
+Factorization (10) is possible only if \(h = 0\), since \(\deg \mathbf{s}_n = n\) and a nonzero left-hand side would have \(\deg f_{k,n} = k < n\). Therefore \(f_{k,n} = 0\), completing the proof of \eqref{book:equation:6:2:8:1}. \BookProofEnd{}
+
+\setcounter{subsection}{3}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:6:2:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}The Discriminant of a Polynomial}{The Discriminant of a Polynomial}}
+\textbf{\thesubsection. The Discriminant of a Polynomial.} In the ring \(P[X_{1},\ldots,\allowbreak X_{n}]\), consider the polynomial
+
+\begin{equation*}
+\Delta_ {n} = \prod_ {1 \leqslant j <   i \leqslant n} (X _ {i} - X _ {j}),
+\end{equation*}
+which can be written as the Vandermonde determinant
+
+\begin{equation}\label{book:equation:6:2:11:1}
+\Delta_ {n} = \left| \begin{array}{c c c c} 1 & 1 & \dots & 1 \\ X _ {1} & X _ {2} & \dots & X _ {n} \\ \dots\dots\\ X _ {1} ^ {n - 1} & X _ {2} ^ {n - 1} & \dots & X _ {n} ^ {n - 1} \end{array} \right|.
+\end{equation}
+Since the determinant is skew-symmetric in its columns, \(\pi\circ\Delta_n=\varepsilon_\pi\Delta_n\), where \(\varepsilon_\pi\) is the sign of the permutation \(\pi\in S_n\). Thus \(\Delta_{n}^{2}\) is symmetric, and by the fundamental theorem
+\OriginalAnchor{227}
+we can express it as a polynomial in the elementary symmetric polynomials.
+
+\begin{equation*}
+\Delta_ {n} ^ {2} = \prod_{1\leqslant j<i\leqslant n}(X_i-X_j)^2 = \mathrm{Dis} (\mathbf {s} _ {1}, \dots , \mathbf {s} _ {n}).
+\end{equation*}
+The polynomial \(\operatorname{Dis}\) in \(\mathbf{s}_{1}(X_{1},\ldots,\allowbreak X_{n}),\ldots,\allowbreak \mathbf{s}_{n}(X_{1},\ldots,\allowbreak X_{n})\) is called the discriminant of the family \(X_{1},\ldots,\allowbreak X_{n}\). We can first carry out the expansion over \(\mathbb Z\), so the universal polynomial has integer coefficients. By substituting \(x_{i}\in F\) for \(X_{i}, i=1,2,\ldots,\allowbreak n\), where \(F\) is an extension of \(P\), we can speak of the discriminant of any family of \(n\) elements of \(F\). If \(x_{1},\ldots,\allowbreak x_{n}\in F\) are not all distinct, their discriminant vanishes because at least one factor \(x_{i}-x_{j}\) is zero. The term discriminant refers to its ability to distinguish this case.
+
+A convenient way to find the discriminant uses \(\Delta_n^2=\det(VV^{\mathsf T})\), where \(V\) is the matrix in \eqref{book:equation:6:2:11:1}. Recall that \(\det{}^{t}A = \det A\) for any square matrix \(A\). Matrix multiplication gives
+
+\begin{equation}\label{book:equation:6:2:12:1}
+\mathrm{Dis} (\mathbf {s} _ {1}, \dots , \mathbf {s} _ {n}) = \left| \begin{array}{c c c c c} n & \mathbf {p} _ {1} & \mathbf {p} _ {2} & \dots & \mathbf {p} _ {n - 1} \\ \mathbf {p} _ {1} & \mathbf {p} _ {2} & \mathbf {p} _ {3} & \dots & \mathbf {p} _ {n} \\ \mathbf {p} _ {2} & \mathbf {p} _ {3} & \mathbf {p} _ {4} & \dots & \mathbf {p} _ {n + 1} \\ \dots \dots \\ \mathbf {p} _ {n - 1} & \mathbf {p} _ {n} & \mathbf {p} _ {n + 1} & \dots & \mathbf {p} _ {2 n - 2} \end{array} \right|,
+\end{equation}
+where \(p_{k}\) are the power sums from \eqref{book:equation:6:2:5:1}. Computing \(p_{k}\) by the recurrences (8) and (9) gives an explicit expression for \(\mathrm{Dis}(\mathbf{s}_{1},\ldots,\allowbreak \mathbf{s}_{n})\). In particular, \(p_{1}=s_{1}\) and \(p_{2}=s_{1}^{2}-2s_{2}\), so
+
+\begin{equation}\label{book:equation:6:2:13:1}
+\mathrm{Dis} (\mathbf {s} _ {1}, \mathbf {s} _ {2}) = \left| \begin{array}{c c} 2 & \mathbf {s} _ {1} \\ \mathbf {s} _ {1} & \mathbf {s} _ {1} ^ {2} - 2 \mathbf {s} _ {2} \end{array} \right| = \mathbf {s} _ {1} ^ {2} - 4 \mathbf {s} _ {2}.
+\end{equation}
+Now suppose we are given a monic polynomial
+
+\begin{equation*}
+f (X) = X ^ {n} + a _ {1} X ^ {n - 1} + \dots + a _ {n - 1} X + a _ {n} \in P [ X ],
+\end{equation*}
+with \(n\) roots \(c_{1}, \ldots, c_{n}\) in \(P\) or in an extension \(F\), counted with multiplicity. We know from Viète’s formulas that \(a_{k} = (-1)^{k} \mathbf{s}_{k}(c_{1}, \ldots, c_{n})\).
+
+\BookStatementStart\BookStatementLabel{book:statement:6:2:definition:unnumbered:p227}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} The discriminant of the family of roots \(c_{1},\ldots,\allowbreak c_{n}\) of \(f\), or equivalently the value of \(\mathrm{Dis}(\mathbf{s}_{1},\ldots,\allowbreak \mathbf{s}_{n})\) obtained by substituting \((-1)^{k}a_{k}\) for \(s_{k}\), is called the \emph{discriminant of the polynomial} \(f\) and is denoted by \(D(f)\). It is also called the discriminant of the algebraic equation
+
+\begin{equation}\label{book:equation:6:2:14:1}
+f (x) = x ^ {n} + a _ {1} x ^ {n - 1} + \dots + a _ {n - 1} x + a _ {n} = 0.
+\end{equation}
+Clearly \(D(f) \in P\), by the \hyperref[book:statement:6:2:corollary:unnumbered]{corollary} to Theorem \ref{book:statement:6:2:theorem:1}.
+
+\OriginalParagraphAnchor{228}%
+The definition also gives the following proposition.
+
+\BookStatementStart\BookStatementLabel{book:statement:6:2:proposition:unnumbered}{Proposition}\textbf{\BookStatementHead{result}{Proposition.}} \(D(f) = 0\) if and only if equation \eqref{book:equation:6:2:14:1} has a multiple root in its splitting field, that is, at least one root of multiplicity \(k > 1\).
+
+In characteristic zero, Corollary \ref{book:statement:6:1:corollary:2} to Theorem \ref{book:statement:6:1:theorem:5} of § \ref{book:section:6:1} gives a derivative criterion. We thus have two ways to decide, by calculations in the base field \(P\), whether \(f \in P[X]\) has multiple roots. The discriminant has other uses as well. For example, applying \eqref{book:equation:6:2:13:1} to the quadratic polynomial \(f(X) = X^{2} + aX + b\) with real coefficients \(a, b\) gives \(D(f) = a^{2} - 4b\), the familiar expression from elementary algebra. In particular, the sign of \(D(f)\) determines whether the roots of \(x^{2} + ax + b = 0\) are real or form a nonreal conjugate pair.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:6:2:example:2}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Calculate the discriminant of the \emph{depressed cubic equation}
+
+\begin{equation}\label{book:equation:6:2:15:1}
+f (x) = x ^ {3} + a x + b = 0.
+\end{equation}
+Here \(s_{4}=0\), and the recurrences for \(p_{k}\) give \(p_{1}=s_{1}=0\), \(p_{2}=s_{1}^{2}-2s_{2}=-2a\), \(p_{3}=s_{1}^{3}-3s_{1}s_{2}+3s_{3}=-3b\), and \(p_{4}=s_{1}^{4}-4s_{1}^{2}s_{2}+4s_{1}s_{3}+2s_{2}^{2}=2a^{2}\). Hence (12) gives
+
+\begin{equation}\label{book:equation:6:2:16:1}
+D (f) = \left| \begin{array}{c c c} 3 & 0 & - 2 a \\ 0 & - 2 a & - 3 b \\ - 2 a & - 3 b & 2 a ^ {2} \end{array} \right| = - 4 a ^ {3} - 27 b ^ {2}.
+\end{equation}
+For the general cubic \(D(f)\) has a more complicated expression than (16). A general change of variables reduces the equation \(x^{3} + a_{1}x^{2} + a_{2}x + a_{3} = 0\) to the depressed case.
+
+If \(n\ne0\) in the coefficient field, pass from the variable \(x\) to \(y=x+a_1/n\).\footnote{Translator’s note. This change of variable requires division by \(n\). If the characteristic divides \(n\), a translation leaves the coefficient of \(x^{n-1}\) unchanged.} Substitute \(x = y - a_1 / n\) into \eqref{book:equation:6:2:14:1} and apply the binomial formula to obtain
+
+\begin{equation}\label{book:equation:6:2:17:1}
+g (y) = f \left(y - \frac {a _ {1}}{n}\right) = y ^ {n} + a y ^ {n - 2} + \dots = 0,
+\end{equation}
+so the coefficient of \(y^{n-1}\) in the new equation is zero. From a root \(y_{0}\) of \eqref{book:equation:6:2:17:1}, we readily recover a root \(x_{0}=y_{0}-a_{1}/n\) of \eqref{book:equation:6:2:14:1}. Thus we may assume \(a_{1}=0\).
+
+The discriminant (16) appears naturally when we seek a general formula for the roots of \eqref{book:equation:6:2:15:1}, a problem solved by Scipione del Ferro, Cardano, and others in the Renaissance. See formulas \eqref{book:equation:1:2:2:1} in § \ref{book:section:1:2} of Chapter \ref{book:chapter:1}.
+
+\setcounter{subsection}{4}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:6:2:5}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}The Resultant}{The Resultant}}
+\textbf{\thesubsection. The Resultant.} The property of \(D(f)\) stated in the preceding proposition can also be read as a criterion for the polynomial \(f\) and its derivative \(f'\) to have a root or a factor in common. The criterion is ultimately based on the Euclidean algorithm. This suggests an analogous criterion, using only the coefficients, to decide whether any two polynomials \(f, g \in P[X]\) have a common factor.
+
+\OriginalParagraphAnchor{229}%
+Let
+
+\begin{equation*}
+\begin{array}{r} f (X) = a _ {0} X ^ {n} + a _ {1} X ^ {n - 1} + \ldots + a _ {n - 1} X + a _ {n}, \\ g (X) = b _ {0} X ^ {m} + b _ {1} X ^ {m - 1} + \ldots + b _ {m - 1} X + b _ {m} \end{array}
+\end{equation*}
+be two polynomials with coefficients in a field \(P\). Here \(n > 0\) and \(m > 0\), and we allow \(a_{0} = 0\) or \(b_{0} = 0\).
+
+\BookStatementStart\BookStatementLabel{book:statement:6:2:definition:unnumbered:p229}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} The \emph{resultant} \(\operatorname{Res}(f,g)\) of \(f\) and \(g\) is the following homogeneous polynomial, or homogeneous polynomial function, of their coefficients. Its degree in \(a_{0},\ldots,\allowbreak a_{n}\) is \(m\) and its degree in \(b_{0},\ldots,\allowbreak b_{m}\) is \(n\).
+
+\begin{equation*}
+\operatorname{Res} (f, g) = \left| \begin{array}{c c c c c c c} a _ {0} & a _ {1} & \dots & \dots & a _ {n} & & \\ & a _ {0} & a _ {1} & \dots & \dots & a _ {n} & \\ \dots & \dots & \dots & \dots & \dots & \dots & \dots \\ & & & a _ {0} & a _ {1} & \dots & a _ {n} \\ b _ {0} & b _ {1} & \dots & \dots & b _ {m} & & \\ & b _ {0} & b _ {1} & \dots & \dots & b _ {m} & \\ \dots & \dots & \dots & \dots & \dots & \dots & \dots \\ & & & b _ {0} & b _ {1} & \dots & b _ {m} \end{array} \right|
+\end{equation*}
+The first \(m\) rows are the shifted rows of coefficients of \(f\), and the next \(n\) rows are the shifted rows of coefficients of \(g\). All other entries are zero.
+
+The degree assertions follow from the properties of determinants. If in the first \(m\) rows we replace \(a_{i}\) by \(ta_{i}\), then \(\operatorname{Res}(tf,g)=t^{m}\operatorname{Res}(f,g)\). Now apply Exercise \ref{book:statement:5:2:exercise:3} of § \ref{book:section:5:2} in Chapter \ref{book:chapter:5}. The degree in the other set of coefficients follows in the same way.
+
+We derive the main properties of the resultant.
+
+R1. \(\operatorname{Res}(f,g) = 0\) if and only if \(a_0 = 0 = b_0\) or \(f\) and \(g\) have a common factor of positive degree in \(P[X]\).
+
+First we show that the condition “\(a_{0}=0=b_{0}\) or \(f\) and \(g\) have a common factor of positive degree in \(P[X]\)” is equivalent to the existence of polynomials \(f_{1}, g_{1}\) that are not both zero and satisfy
+
+\begin{equation}\label{book:equation:6:2:18:1}
+f g _ {1} + f _ {1} g = 0, \quad \deg f _ {1} < n, \quad \deg g _ {1} <   m.
+\end{equation}
+If one polynomial is zero, the determinant vanishes. Then either the other polynomial is nonconstant and is itself a common factor, or both leading coefficients at the specified degree bounds are zero. Now assume that \(f\) and \(g\) are nonzero. Suppose \(h = \gcd(f,g)\) with \(\deg h > 0\). Write \(f = hf_1\) and \(g = -hg_1\), so \(fg_1 + gf_1 = 0\). Since \(\deg f_1 < n\) and \(\deg g_1 < m\), condition \eqref{book:equation:6:2:18:1} holds. If \(a_0 = 0 = b_0\), we can take \(f_1 = f\) and \(g_1 = -g\).
+
+Conversely, suppose (18) holds and \(\gcd(f,g)=1\). By unique factorization in \(P[X]\), established in § \ref{book:section:5:3} of Chapter \ref{book:chapter:5}, we have \(fg_{1}=-gf_{1}\Longrightarrow f|f_{1}, g|g_{1}\). Both polynomials \(f_1,g_1\) are nonzero. Hence \(\deg f<n\) and \(\deg g<m\), so \(a_{0}=0=b_{0}\).
+
+It remains to show that condition \eqref{book:equation:6:2:18:1} is equivalent to \(\operatorname{Res}(f, g) = 0\).
+
+\OriginalParagraphAnchor{230}%
+Set
+
+\begin{equation*}
+\begin{array}{c} {f _ {1} = c _ {0} X ^ {n - 1} + c _ {1} X ^ {n - 2} + \ldots + c _ {n - 1},} \\ {g _ {1} = d _ {0} X ^ {m - 1} + d _ {1} X ^ {m - 2} + \ldots + d _ {m - 1}} \end{array}
+\end{equation*}
+and compute the coefficients of the polynomial \(fg_{1}+f_{1}g\), whose degree is \(\leqslant n+m-1\). We can write condition \eqref{book:equation:6:2:18:1} as a square homogeneous system of linear equations in the \(n+m\) unknowns \(d_{0}, d_{1}, \ldots, d_{m-1}, c_{0}, c_{1}, \ldots, c_{n-1}\).
+
+\begin{equation}\label{book:equation:6:2:19:1}
+\sum_{i+j=k}a_i d_j+\sum_{i+j=k}b_i c_j=0,\quad k=0,1,\ldots,n+m-1.
+\end{equation}
+Each sum includes only indices for which its coefficients are defined. The determinant of the coefficient matrix of \eqref{book:equation:6:2:19:1}, or equivalently of its transpose, is exactly \(\operatorname{Res}(f,g)\). Thus \eqref{book:equation:6:2:19:1} has a nonzero solution if and only if \(\operatorname{Res}(f,g) = 0\). Every nonzero solution gives a pair of polynomials \(f_1\), \(g_1\) satisfying \eqref{book:equation:6:2:18:1}. \BookProofEnd{}
+
+R2. Suppose that \(f\) and \(g\) split completely into linear factors in \(P[X]\).
+
+\begin{equation*}
+\begin{array}{l} f (X) = a _ {0} (X - \alpha_ {1}) \dots (X - \alpha_ {n}), \\ g (X) = b _ {0} (X - \beta_ {1}) \dots (X - \beta_ {m}). \end{array}
+\end{equation*}
+Then
+
+\begin{equation*}
+\begin{aligned} \operatorname{Res}(f,g)&=a_0^m\prod_{i=1}^n g(\alpha_i)\\ &=(-1)^{mn}b_0^n\prod_{j=1}^m f(\beta_j)\\ &=a_0^m b_0^n\prod_{i,j}(\alpha_i-\beta_j). \end{aligned}
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} To prove the first equality, first treat the leading coefficient and roots of \(f\), together with all the coefficients of \(g\), as independent variables over \(\mathbb Q\). In the resulting field of rational functions, the values \(g(\alpha_{1}), \ldots, g(\alpha_{n})\) are pairwise distinct. Both sides of the identities to be proved are polynomials with integer coefficients in the independent variables, so the identity can be specialized to any field.\footnote{Translator’s note. The first equality is an identity with integer coefficients in the roots and leading coefficient of \(f\) and all the coefficients of \(g\). It therefore remains valid for repeated roots and after reduction to positive characteristic.}
+
+By the definition, \(\operatorname{Res}(g,f)=(-1)^{mn}\operatorname{Res}(f,g)\). It therefore suffices to prove \(\operatorname{Res}(f,g)=a_{0}^{m}\prod g(\alpha_{i})\). Introduce an indeterminate \(Y\). Over the field of rational functions \(P(Y)\) consider the polynomials \(f(X),g(X)-Y\). In the defining determinant of the resultant we replace \(b_{m}\) by \(b_{m}-Y\). This gives
+
+\begin{equation*}
+\operatorname{Res} (f, g - Y) = (- 1) ^ {n} a _ {0} ^ {m} Y ^ {n} + \dots + \operatorname{Res} (f, g)
+\end{equation*}
+as a polynomial of degree \(n\) in \(Y\) with leading coefficient \((-1)^{n}a_{0}^{m}\) and constant term \(\operatorname{Res}(f,g)\). The polynomials \(f(X)\) and \(g(X)-g(\alpha_{i})\) have a common root \(\alpha_{i}\) and hence are both divisible by \(X-\alpha_{i}\). Property R1 gives \(\operatorname{Res}(f,g-g(\alpha_{i}))=0\).
+
+\OriginalParagraphAnchor{231}%
+By \hyperref[book:statement:6:1:theorem:1]{Bézout’s factor theorem}, the polynomial \(\operatorname{Res}(f,g-Y)\) is divisible by \(g(\alpha_{i})-Y\) for \(1\leqslant i\leqslant n\). Since the \(g(\alpha_{i})\) are distinct, \(\operatorname{Res}(f,g-Y)=a_{0}^{m}\prod_{i=1}^{n}(g(\alpha_{i})-Y)\). Setting \(Y = 0\) gives the desired formula. \BookProofEnd{}
+
+We extend the definition of the discriminant in Subsection \ref{book:subsection:6:2:4} to polynomials that are not necessarily monic by setting
+
+\begin{equation*}
+D (f) = a _ {0} ^ {2 n - 2} \prod_ {1 \leqslant j <   i \leqslant n} (\alpha_ {i} - \alpha_ {j}) ^ {2} = \left[ a _ {0} ^ {n - 1} \prod_ {j <   i} (\alpha_ {i} - \alpha_ {j}) \right] ^ {2}, \qquad a _ {0} \neq 0.
+\end{equation*}
+R3. The following formula holds, where in the resultant \(f'\) is taken with degree bound \(n-1\).\footnote{Translator’s note. If the characteristic of the field divides \(n\), the degree of the derivative may be less than \(n-1\). In formula \eqref{book:equation:6:2:20:1}, pad its coefficients with leading zeros to the bound \(n-1\) in the Sylvester matrix. If \(n=1\), the resultant with the constant derivative is equal to that constant.}
+
+\begin{equation}\label{book:equation:6:2:20:1}
+D (f) = (- 1) ^ {n (n - 1) / 2} a _ {0} ^ {- 1} \operatorname{Res} (f, f ^ {\prime}).
+\end{equation}
+Indeed, the first formula in R2 continues to hold when we specialize the coefficients of the second polynomial with the degree bound fixed. It gives
+
+\begin{equation*}
+\operatorname{Res} (f, f ^ {\prime}) = a _ {0} ^ {n - 1} \prod_ {i = 1} ^ {n} f ^ {\prime} (\alpha_ {i}).
+\end{equation*}
+But
+
+\begin{equation*}
+f ^ {\prime} (\alpha_ {i}) = a _ {0} \prod_ {j \neq i} (\alpha_ {i} - \alpha_ {j}),
+\end{equation*}
+which follows by substituting \(X = \alpha_{i}\) into the expression
+
+\begin{equation*}
+f ^ {\prime} (X) = a _ {0} \sum_ {i = 1} ^ {n} \prod_ {j \neq i} (X - \alpha_ {j}),
+\end{equation*}
+obtained by differentiating \(f(X) = a_{0} \prod_{j=1}^{n}(X - \alpha_{j})\). Hence
+
+\begin{equation*}
+\begin{array}{c} \operatorname{Res} (f, f ^ {\prime}) = a _ {0} ^ {2 n - 1} \prod_ {i = 1} ^ {n} \prod_ {j \neq i} (\alpha_ {i} - \alpha_ {j}) = \\ = a _ {0} (- 1) ^ {n (n - 1) / 2} a _ {0} ^ {2 n - 2} \prod_ {j <   i} (\alpha_ {i} - \alpha_ {j}) ^ {2} = a _ {0} (- 1) ^ {n (n - 1) / 2} D (f). \end{array}
+\end{equation*}
+Formula \eqref{book:equation:6:2:20:1} gives an explicit expression for the discriminant.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:6:2:exercise:1}Let \(p\) be a prime. Use Newton’s identities \eqref{book:equation:6:2:8:1} and \eqref{book:equation:6:2:9:1} to show that
+
+\begin{equation*}
+\sum_ {i = 1} ^ {p - 1} i ^ {m} = \left\{ \begin{array}{c l} - 1 (\mathrm{mod} p), & \IfLabel\; m \equiv 0\pmod{p-1}, \\ 0 (\mathrm{mod} p), & \IfLabel\; m \not\equiv 0\pmod{p-1}. \end{array} \right.
+\end{equation*}
+\BookExerciseStart{2}{}{book:statement:6:2:exercise:2}\OriginalAnchor{232}Use Newton’s identities and Cramer’s rule over a field of characteristic zero to obtain the following explicit expressions for \(p_{k}\) in terms of the \(s_{k}\) and for \(s_{k}\) in terms of the \(p_{k}\).\footnote{Translator’s note. The superdiagonal of the second determinant should run from \(1\) to \(k-1\). In the original, every entry on that superdiagonal is printed as \(1\).}
+
+\begin{equation*}
+\begin{array}{c} \mathbf {p} _ {k} = \left| \begin{array}{c c c c c c c} \mathbf {s} _ {1} & 1 & 0 & 0 & \ldots & 0 \\ 2 \mathbf {s} _ {2} & \mathbf {s} _ {1} & 1 & 0 & \ldots & 0 \\ 3 \mathbf {s} _ {3} & \mathbf {s} _ {2} & \mathbf {s} _ {1} & 1 & \ldots & 0 \\ \hdashline (k - 1) \mathbf {s} _ {k - 1} & \mathbf {s} _ {k - 2} & \mathbf {s} _ {k - 3} & \mathbf {s} _ {k - 4} & \ldots & 1 \\ k \mathbf {s} _ {k} & \mathbf {s} _ {k - 1} & \mathbf {s} _ {k - 2} & \mathbf {s} _ {k - 3} & \ldots & \mathbf {s} _ {1} \end{array} \right|, \\ \mathbf {s} _ {k} = \frac {1}{k !} \left| \begin{array}{c c c c c c c} \mathbf {p} _ {1} & 1 & 0 & 0 & \ldots & 0 \\ \mathbf {p} _ {2} & \mathbf {p} _ {1} & 2 & 0 & \ldots & 0 \\ \mathbf {p} _ {3} & \mathbf {p} _ {2} & \mathbf {p} _ {1} & 3 & \ldots & 0 \\ \hdashline \mathbf {p} _ {k - 1} & \mathbf {p} _ {k - 2} & \mathbf {p} _ {k - 3} & \mathbf {p} _ {k - 4} & \ldots & k-1 \\ \mathbf {p} _ {k} & \mathbf {p} _ {k - 1} & \mathbf {p} _ {k - 2} & \mathbf {p} _ {k - 3} & \ldots & \mathbf {p} _ {1} \end{array} \right|. \end{array}
+\end{equation*}
+\BookExerciseStart{3}{}{book:statement:6:2:exercise:3}Let \(c_{1}, c_{2}, c_{3}\) be the complex roots of \(X^{3} - X + 1\). What can be said about the extension \(\mathbb{Q}(c_{1}^{99} + c_{2}^{99} + c_{3}^{99})\)?
+
+\BookExerciseStart{4}{}{book:statement:6:2:exercise:4}A polynomial \(f(X_{1},\ldots,\allowbreak X_{n})\) over a field \(P\) of characteristic \(\neq 2\) is called \emph{skew-symmetric}, or \emph{alternating}, if \((\pi\circ f)(X_1,\ldots,\allowbreak X_n)=\varepsilon_\pi f(X_1,\ldots,\allowbreak X_n)\) for all \(\pi\in S_n\), where \(\varepsilon_{\pi}\) is the sign of the permutation as usual. An example is \(\Delta_{n}=\prod_{j<i}(X_{i}-X_{j})\). Show that every skew-symmetric polynomial \(f\in P[X_{1},\ldots,\allowbreak X_{n}]\) has the form \(f=\Delta_{n}\cdot g\), with \(g\) symmetric.
+
+\BookExerciseContinue{}Hint. Regard \(f\) as a polynomial in \(X_{n}\) with coefficients in \(P[X_{1},\ldots,\allowbreak X_{n-1}]\). Skew-symmetry gives \(f = 0\) when \(X_{n}=X_{n-1}\). Hence \(f\) is divisible by \(X_{n}-X_{n-1}\).
+
+\BookExerciseStart{5}{}{book:statement:6:2:exercise:5}Use property R2 and the existence of a splitting field of a polynomial (see § \ref{book:section:6:3}) to show that
+
+\begin{equation*}
+\operatorname{Res} (f g, h) = \operatorname{Res} (f, h) \cdot \operatorname{Res} (g, h).
+\end{equation*}
+\BookExerciseStart{6}{}{book:statement:6:2:exercise:6}Deduce from Exercise \ref{book:statement:6:2:exercise:5} and R3 that
+
+\begin{equation*}
+D (f g) = D (f) D (g) [ \operatorname{Res} (f, g) ] ^ {2}.
+\end{equation*}
+\BookExerciseStart{7}{}{book:statement:6:2:exercise:7}What is the resultant \(\operatorname{Res}(f(X), X-a)\)?
+
+\BookExerciseStart{8}{}{book:statement:6:2:exercise:8}Show that \(D(X^n + a) = (-1)^{n(n-1)/2} n^n a^{n-1}\).
+
+\BookExerciseStart{9}{}{book:statement:6:2:exercise:9}Let \(f(X) = X^{n-1} + X^{n-2} + \ldots + 1\). Use \(X^n - 1 = (X-1)f(X)\) and the preceding exercises to show that \(D(f) = (-1)^{(n-1)(n-2)/2} \times n^{n-2}\).
+
+\setcounter{section}{2}
+\section[\BookHeading{Algebraic Closedness of the Complex Field}{Algebraic Closedness of the Complex Field}]{Algebraic Closedness of the Complex Field}
+\BookSectionLabel{book:section:6:3}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:6:3:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Statement of the Fundamental Theorem}{Statement of the Fundamental Theorem}}
+\textbf{\thesubsection. Statement of the Fundamental Theorem.} Let \(P\) be a field and \(f\) any polynomial over \(P\). As noted in Subsection \ref{book:subsection:6:1:2} of § \ref{book:section:6:1}, the behavior of the polynomial function \(\widetilde{f}: P \to P\) associated with \(f\) depends substantially on the field \(P\). In particular, if \(P\) satisfies the following definition, then \(\operatorname{Im}\widetilde f=P\) for every \(f\) of positive degree, because \(f-y\) has a root for every \(y\in P\).\footnote{Translator’s note. The assertion about the image of a polynomial function assumes algebraic closedness. For example, over \(\mathbb R\), the polynomial \(X^2\) has no negative values. The definition concerns polynomials of positive degree.}
+
+\BookStatementStart\BookStatementLabel{book:statement:6:3:definition:unnumbered}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} A field \(P\) is called \emph{algebraically closed} if every polynomial of positive degree in \(P[X]\) splits into linear factors.
+
+\OriginalParagraphAnchor{233}%
+Equivalently, \(P\) is algebraically closed if its only irreducible polynomials are the polynomials of degree one, namely the linear polynomials.
+
+If every polynomial \(f\in P[X]\) of positive degree has at least one root in \(P\), then \(P\) is algebraically closed. Indeed, \(f(X) = (X - a)h(X)\) with \(a \in P\) and \(h \in P[X]\). If \(h\) is nonconstant, it too has at least one root in \(P\) by hypothesis, so \(h(X) = (X - b)r(X)\) with \(b \in P\) and \(r \in P[X]\). Continuing in this way eventually gives a full factorization of \(f\) into linear factors. Since \(f\) was arbitrary, \(P\) satisfies the definition of algebraic closedness.
+
+Steinitz’s theorem says that every field \(P\) has an extension \(\widetilde{P} \supset P\) that is algebraically closed. At first, both the construction and the idea of such an extension can be hard to grasp. We already have a striking and important example of an algebraically closed field, as stated by the \emph{fundamental theorem of algebra}.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:3:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} The field \(\mathbb{C}\) of complex numbers is algebraically closed.
+
+In terms of roots, the theorem can be stated as follows.
+
+Every polynomial \(f(X)\) of degree \(n \geqslant 1\) with complex or real coefficients has exactly \(n\) complex roots, counted with multiplicity.
+
+Theorem \ref{book:statement:6:3:theorem:1} acquired its grand title in the days when solving algebraic equations was a central occupation of algebraists. Today it is a standard result, though an important one.
+
+Gauss put forward a proof of the fundamental theorem in 1799. Since then, many proofs have appeared, varying in how algebraic they are. All rely in one form or another on the continuity properties, or topology, of \(\mathbb{R}\) and \(\mathbb{C}\). There is even a very short, entirely nonalgebraic proof based on the rather deep concept of an analytic function of a complex variable. The proof below uses elementary facts from analysis and goes back to ideas of d’Alembert, Euler, Gauss, Cauchy, and Argand. The clearest presentation is due to Argand in 1814, and nearly all algebra textbooks have followed it since.
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:6:3:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Proof of the Fundamental Theorem}{Proof of the Fundamental Theorem}}
+\OriginalParagraphAnchor{234}%
+\textbf{\thesubsection. Proof of the Fundamental Theorem.} The proof begins with two facts from elementary analysis.
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+Every complex polynomial
+
+\end{enumerate}
+\begin{equation}\label{book:equation:6:3:1:1}
+f (z) = a _ {0} z ^ {n} + a _ {1} z ^ {n - 1} + \dots + a _ {n - 1} z + a _ {n}, \quad n \geqslant 1,
+\end{equation}
+is continuous at every point of the plane \(\mathbb{C}\). A function \(f:\mathbb{C}\to\mathbb{C}\) is continuous at \(z_{0}\in\mathbb{C}\) if \(\lim_{z\to z_{0}}f(z)=f(z_{0})\). In other words, for every neighborhood \(V(f(z_{0}))\) there is a neighborhood \(U(z_{0})\) such that every \(z\in U(z_{0})\) satisfies \(f(z)\in V(f(z_{0}))\).
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{1}
+\item 
+Every continuous function \(f: K \to \mathbb{R}\) on a nonempty compact set \(K \subset \mathbb{R}^{2}\) attains its minimum in \(K\). In this setting a set is compact if it is closed and bounded.
+
+\end{enumerate}
+Strictly speaking, we are discussing the continuity of the polynomial function \(\widetilde{f}: \mathbb{C} \to \mathbb{C}\). We follow the simpler usage customary in analysis. Our compact set will be a disk \(|z| \leqslant r\) of sufficiently large radius \(r\), chosen below. If the constant term of the polynomial \(f\) is \(a_{n} = 0\), then \(f\) already has the root \(z_{0} = 0\), so we may set that case aside.
+
+To see the geometric idea of the proof, imagine the surface in \(\mathbb{R}^{3}\) given by \(w = |f(z)|\). The values of \(z\) lie in the horizontal plane \(\mathbb{R}^{2}\), and the values \(|f(z)|\) are plotted upwards along the \(w\)-axis perpendicular to \(\mathbb{R}^{2}\). Continuity of \(f(z)\) implies continuity of \(|f(z)|\) throughout \(\mathbb{C}\). We want to show that the surface touches the horizontal plane \(\mathbb{R}^{2}\) at some point, where \(w = 0\).
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:6:3:lemma:1}\textbf{\BookStatementHead{result}{Lemma \BookStatementValue.}} There is a positive number \(r \in \mathbb{R}\) such that \(|f(z)| > |f(0)|\) for all \(z \in \mathbb{C}\) with \(|z| > r\).
+
+Indeed, with \(a_0\ne0\), for \(z\ne0\) we have \(|f(z)| = |z|^{n}|a_{0} + g(z^{-1})|\), where \(g(u) = a_{1}u + a_{2}u^{2} + \ldots + a_{n}u^{n} \in \mathbb{C}[u]\). By continuity of \(g\) at zero, there is a real \(\delta > 0\) such that \(|g(u)| \leqslant |a_{0}|/2\) whenever \(|u| < \delta\). Thus
+
+\begin{equation*}
+| f (z) | \geqslant | z | ^ {n} (| a _ {0} | - | g (z ^ {- 1}) |) \geqslant \frac {1}{2} | a _ {0} | | z | ^ {n}
+\end{equation*}
+when \(|z| > \delta^{-1}\). It remains to choose a real number \(r > \delta^{-1}\) for which \(|a_{0}|r^{n} > 2|a_{n}|\). \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:6:3:corollary:unnumbered:p234}{Corollary}\textbf{\BookStatementHead{result}{Corollary} (Cauchy’s minimum lemma).} For every polynomial \(f \in \mathbb{C}[z]\) there is a point \(z_0 \in \mathbb{C}\) such that \(|f(z_0)| = \inf_{z \in \mathbb{C}} |f(z)|\).
+
+The assertion is immediate for a constant polynomial. Otherwise, by fact 2), the continuous function \(|f(z)|\) attains its minimum in the disk \(D_r = \{z \in \mathbb{C} | |z| \leqslant r\}\). Thus there exists \(z_0 \in D_r\) such that \(|f(z_0)| = \inf_{z \in D_r} |f(z)|\). But
+\OriginalAnchor{235}
+\(|f(z_{0})|\leqslant |f(0)|\), while Lemma \ref{book:statement:6:3:lemma:1} gives \(|f(0)|\leqslant \inf_{z\in\mathbb{C}\setminus D_{r}}|f(z)|\). It follows that \(|f(z_{0})|=\inf_{z\in\mathbb{C}}|f(z)|\). \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:6:3:lemma:2}\textbf{\BookStatementHead{result}{Lemma \BookStatementValue.}} Let \(k \geqslant 1\) be an integer, and let \(h \in \mathbb{C}[z]\) be a polynomial with \(h(0) \neq 0\).
+
+Then for every \(a \in \mathbb{C}^{*}\) there is a \(b \in \mathbb{C}\) such that
+
+\begin{equation*}
+| a + b ^ {k} h (b) | <   | a |.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By continuity of \(h\), there is a \(\delta > 0\) such that for \(|z| < \delta\) we have \(|h(z) - h(0)| < |h(0)|/2\). This allows us to bound \(a + z^{k}h(z) = a + h(0)z^{k} + z^{k}(h(z) - h(0))\) as follows.
+
+\begin{equation*}\label{book:equation:6:3:star:1}
+| a + z ^ {k} h (z) | \leqslant | a + h (0) z ^ {k} | + \frac {1}{2} | h (0) | \cdot | z | ^ {k}\tag{*}
+\end{equation*}
+for points in the disk \(|z| < \delta\).
+
+Choose a complex number \(b \in \mathbb{C}\) satisfying
+
+\begin{equation*}
+h (0) b ^ {k} = - t a, \quad 0 <   t <   1
+\end{equation*}
+with an additional restriction on the real number \(t\) to be specified below. By Theorem \ref{book:statement:5:1:theorem:3} of § \ref{book:section:5:1} in Chapter \ref{book:chapter:5}, we can take \(b\) to be any \(k\)th root of \(-tah(0)^{-1} \neq 0\). Then \(|a + h(0)b^{k}| = (1 - t)|a|\) and \(|h(0)| \cdot |b|^{k}/2 = t|a|/2\). Together with \eqref{book:equation:6:3:star:1} these give the desired inequality provided \(|b| < \delta\). To ensure this condition, impose on \(t = -h(0)a^{-1}b^{k}\) the bound \(t < |h(0)a^{-1}|\delta^{k}\). Substituting \(z = b\) with \(|b| < \delta\) into \eqref{book:equation:6:3:star:1} gives
+
+\begin{equation*}
+| a + b ^ {k} h (b) | \leqslant (1 - t) | a | + \frac {1}{2} t | a | = \left(1 - \frac {1}{2} t\right) | a | <   | a |.\hspace{.3em}\square
+\end{equation*}
+\BookStatementStart\BookStatementLabel{book:statement:6:3:corollary:unnumbered:p235}{Corollary}\textbf{\BookStatementHead{result}{Corollary} (d’Alembert–Argand lemma).} Let \(f(z)\) be a polynomial of positive degree over \(\mathbb{C}\).
+
+Then for every \(c \in \mathbb{C}\) with \(f(c) \neq 0\) there is a \(c' \in \mathbb{C}\) such that
+
+\begin{equation*}
+| f (c ^ {\prime}) | <   | f (c) |.
+\end{equation*}
+To prove this, expand \(f(z + c)\), which is nonconstant since \(f(z)\) is, in powers of \(z\).
+
+\begin{equation*}
+f (z + c) = f (c) + b _ {k} z ^ {k} + b _ {k + 1} z ^ {k + 1} + \dots + b _ {n} z ^ {n}, \quad b _ {k} \neq 0.
+\end{equation*}
+In other words,
+
+\begin{equation*}
+f (z + c) = f (c) + z ^ {k} h (z),
+\end{equation*}
+where
+
+\begin{equation*}
+h (z) = b _ {k} + b _ {k + 1} z + \dots + b _ {n} z ^ {n - k}, \quad h (0) \neq 0.
+\end{equation*}
+\OriginalParagraphAnchor{236}%
+Apply Lemma \ref{book:statement:6:3:lemma:2} with \(a = f(c) \neq 0\). There is a \(b \in \mathbb{C}\) such that with \(c' = b + c\) we have the required inequality.
+
+\begin{equation*}
+| f (c ^ {\prime}) | = | f (b + c) | = | f (c) + b ^ {k} h (b) | < |f(c)|.\hspace{.3em}\square
+\end{equation*}
+Geometrically, whenever a point on the surface \(w=|f(z)|\) lies strictly above the plane \(w = 0\), another point on the surface lies lower.
+
+Completion of the proof of the fundamental theorem (Theorem \ref{book:statement:6:3:theorem:1}). By the \hyperref[book:statement:6:3:corollary:unnumbered:p234]{corollary} to Lemma \ref{book:statement:6:3:lemma:1}, there is a point \(z_0 \in \mathbb{C}\) such that \(|f(z_0)| \leqslant |f(z)|\) for every \(z \in \mathbb{C}\). If \(f(z_0) \neq 0\), the \hyperref[book:statement:6:3:corollary:unnumbered:p235]{corollary} to Lemma \ref{book:statement:6:3:lemma:2} gives a point \(z'_0 \in \mathbb{C}\) such that \(|f(z'_0)| < |f(z_0)|\), a contradiction. \BookProofEnd{}
+
+The following is a direct analogue of Lemma \ref{book:statement:6:3:lemma:1}.
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:6:3:lemma:3}\textbf{\BookStatementHead{result}{Lemma \BookStatementValue} (modulus of the leading term).} Let \(f(z)\) be a polynomial of the form \eqref{book:equation:6:3:1:1}, with arbitrary complex coefficients \(a_0,a_1,\ldots,\allowbreak a_n\), where \(a_0\ne0\) and \(n\geqslant1\). Set \(A = \max(|a_{1}|, \ldots, |a_{n}|)\) and \(r = \frac{A}{|a_{0}|} + 1\).
+
+Then for \(|z| > r\) we have
+
+\begin{equation*}
+\left| a _ {0} z ^ {n} \right| > \left| a _ {1} z ^ {n - 1} + \dots + a _ {n - 1} z + a _ {n} \right|.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The case \(A=0\) is immediate. If \(A>0\) and \(|z|>r\), then \(|a_0| > \frac{A}{|z|-1}\). The rules for the modulus of a complex number in § \ref{book:section:5:1} of Chapter \ref{book:chapter:5} give
+
+\begin{equation*}
+\begin{aligned} |a_0z^n|&=|a_0||z|^n>\frac{A|z|^n}{|z|-1}>\frac{A(|z|^n-1)}{|z|-1}\\ &=A(|z|^{n-1}+\cdots+|z|+1)\\ &\geqslant|a_1||z|^{n-1}+\cdots+|a_{n-1}||z|+|a_n|\\ &\geqslant|a_1z^{n-1}+\cdots+a_{n-1}z+a_n|.\hspace{.3em}\square\end{aligned}
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{corollary}{book:statement:6:3:corollary:1}\textbf{\BookStatementHead{result}{Corollary \BookStatementValue.}} Suppose polynomial \eqref{book:equation:6:3:1:1} has degree \(n\geqslant1\) and real coefficients.
+
+Then for all \(x \in \mathbb{R}\) of sufficiently large absolute value, the sign of \(f(x)\) is the sign of its leading term \(a_{0}x^{n}\).
+
+\BookStatementStart\BookNumberedStatement{corollary}{book:statement:6:3:corollary:2}\textbf{\BookStatementHead{result}{Corollary \BookStatementValue.}} A polynomial of odd degree with real coefficients has at least one real root.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Since \(n\) is odd, the leading term \(a_{0}x^{n}\) of the polynomial function \(\widetilde{f}: \mathbb{R} \rightarrow \mathbb{R}\) has different signs for positive and negative \(x \in \mathbb{R}\). If we take these
+\OriginalAnchor{237}
+values of \(x\) large enough in absolute value, Corollary \ref{book:statement:6:3:corollary:1} ensures that \(f(x)\) also has different signs. For example, if \(a_{0} > 0\), then \(f(-r) < 0\) and \(f(r) > 0\), with \(r\) positive and large enough to meet the condition of Lemma \ref{book:statement:6:3:lemma:3}. By the Bolzano–Cauchy intermediate value theorem, the continuous function \(f\) on \([-r, r]\), having opposite signs at the two endpoints, must vanish at some point of the interval. Thus \(\exists c \in [-r, r]\) with \(f(c) = 0\). In fact, \(f(x)\) takes every value between \(f(-r)\) and \(f(r)\). The same argument applies if \(a_{0} < 0\). \BookProofEnd{}
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:6:3:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Another Proof of the Fundamental Theorem}{Another Proof of the Fundamental Theorem}}
+\textbf{\thesubsection. Another Proof of the Fundamental Theorem.} Subsection \ref{book:subsection:6:3:2} gave a geometrically intuitive proof of Theorem \ref{book:statement:6:3:theorem:1}. Readers with a preference for algebra may still find it unsatisfying, as did nineteenth-century mathematicians. Gauss returned to the fundamental theorem repeatedly and gave four proofs of it. It is natural to try to use as little analysis as possible and to make the arguments as algebraic as we can. Such a proof, going back to Euler, Lagrange, Gauss, and Laplace, eventually took a standard form in agreement with general Galois theory. We leave Galois theory aside and illustrate some techniques we already know. The proof has two parts.
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+Every polynomial \(f \in P[z]\) of degree \(n \geqslant 1\) has a splitting field, an extension \(F\) of \(P\) generated by the roots of \(f\) and over which \(f\) splits completely, with multiplicities counted. We can write \(F = P(u_{1}, \ldots, u_{n})\) and \(f(z) = a_{0}(z - u_{1})(z - u_{2}) \ldots (z - u_{n})\).
+
+\end{enumerate}
+For convenience, we henceforth take \(f\) to be monic, so \(a_0 = 1\). For each polynomial with the stated degree bound, the existence of a splitting field \(F \supset P\) of \(f \in P[z]\), unique up to isomorphism over \(P\), follows from a general algebraic construction discussed in \mbox{[IA III]}. The construction resembles that of the residue class ring \(\mathbb{Z}_m\) in Subsection \ref{book:subsection:4:3:2} of § \ref{book:section:4:3} in Chapter \ref{book:chapter:4} and does not depend on any special properties of the base field \(P\). We will not need uniqueness. For example, the splitting field of \(z^2 + 1\) over \(\mathbb{R}\) is \(\mathbb{C}\).
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{1}
+\item 
+We took part 1) on trust to keep the exposition brief. We give part 2) in detail because it illustrates two general principles we have already learned, mathematical induction and the use of symmetric functions.
+
+\end{enumerate}
+As noted just after the definition of an algebraically closed field, we must establish that polynomial \eqref{book:equation:6:3:1:1} has at least one complex root.
+
+\OriginalParagraphAnchor{238}%
+First suppose all its coefficients are real. We may assume \(a_{0} = 1\) and \(a_{n} \neq 0\). Let
+
+\begin{equation*}
+\deg f = 2 ^ {m} n _ {0},
+\end{equation*}
+where \(n_{0}\) is an odd integer. If \(m=0\), polynomial \(f\) has a real root by Corollary \ref{book:statement:6:3:corollary:2} to Lemma \ref{book:statement:6:3:lemma:3}. Proceeding by induction on \(m\), assume the theorem is proved for all polynomials with real coefficients of degree \(2^{m'} n_{0}'\) with \(m' \leqslant m - 1\), for any odd factor \(n_{0}'\). The base case is the only nonalgebraic step.
+
+Consider the splitting field \(F\) of \((z^{2}+1)f(z)\) over \(\mathbb R\). Its existence follows from part 1). Choose a root of \(z^2+1\) and identify the extension of \(\mathbb R\) generated by that root with \(\mathbb C\). Let \(u_{1}, u_{2}, \ldots, u_{n}\) be the roots of \(f\) in \(F\). Consider the elements of \(F\) given by
+
+\begin{equation}\label{book:equation:6:3:2:1}
+v _ {i j} = u _ {i} u _ {j} + a (u _ {i} + u _ {j}), \quad 1 \leqslant i <   j \leqslant n,
+\end{equation}
+where \(a\) is a fixed real number. The notation \(v_{ij}(a)\) would indicate the dependence on the parameter, but we omit it for simplicity. The number \(n'\) of index pairs in \eqref{book:equation:6:3:2:1}, including those that give equal values, is
+
+\begin{equation}\label{book:equation:6:3:3:1}
+n ^ {\prime} = \binom{n}{2} = \frac {n (n - 1)}{2} = \frac {2 ^ {m} n _ {0} (2 ^ {m} n _ {0} - 1)}{2} = 2 ^ {m - 1} n _ {0} ^ {\prime},
+\end{equation}
+where \(n_{0}^{\prime}\) is odd.
+
+The polynomial
+
+\begin{equation*}
+f _ {a} (z) = \prod_ {1 \leqslant i <   j \leqslant n} \left(z - v _ {i j}\right) = z ^ {n ^ {\prime}} + b _ {1} z ^ {n ^ {\prime} - 1} + \dots + b _ {n ^ {\prime}}
+\end{equation*}
+in \(F[z]\) has degree \(n'\), and its roots are by definition the elements in \eqref{book:equation:6:3:2:1}. By Viète’s formulas \eqref{book:equation:6:1:12:1} of § \ref{book:section:6:1}, its coefficients \(b_{1}, \ldots, b_{n'}\) in \(f_{a}(z)\) agree up to sign with the elementary symmetric functions \(\mathbf{s}_{k}\) of the \(v_{ij}\). Substitute into \(\mathbf{s}_{k}(v_{12}, v_{13}, \ldots, v_{n-1,n})\) the expressions for \(v_{ij}\) in terms of \(u_{1}, \ldots, u_{n}\) to obtain the function
+
+\begin{equation*}
+\begin{array}{c} h _ {k} (u _ {1}, \ldots , u _ {n}) = \mathbf {s} _ {k} (\ldots , u _ {i} u _ {j} + a (u _ {i} + u _ {j}), \ldots), \\ k = 1, \ldots , n ^ {\prime}, \end{array}
+\end{equation*}
+which is also symmetric. Indeed, for any permutation \(\pi \in S_{n}\), where \(S_{n}\) is the symmetric group of degree \(n\), we have
+
+\begin{equation*}
+\hat {\pi} \circ v _ {i j} = u _ {\pi (i)} u _ {\pi (j)} + a \left(u _ {\pi (i)} + u _ {\pi (j)}\right) = v _ {\pi (i), \pi (j)}
+\end{equation*}
+or \(v_{\pi(j),\pi(i)}\) if \(\pi(i) > \pi(j)\). Thus \(\pi\) induces a permutation \(\hat{\pi}\) of the index pairs from \eqref{book:equation:6:3:2:1}. By symmetry,
+\OriginalAnchor{239}
+\(\mathbf{s}_{k}(v_{12}, v_{13}, \ldots, v_{n-1,n})\) is unchanged by a permutation of its arguments, so
+
+\begin{equation*}
+\begin{aligned} (\pi\circ h_k)(u_1,\ldots,u_n)&=\mathbf s_k(\hat\pi\circ v_{12},\ldots,\hat\pi\circ v_{n-1,n})\\ &=\mathbf s_k(v_{12},\ldots,v_{n-1,n})\\ &=h_k(u_1,\ldots,u_n).\end{aligned}
+\end{equation*}
+Note that \(h_{k}(u_{1},\ldots,\allowbreak u_{n})\) is the value at \(X_{i}=u_{i}, i=1,\ldots,\allowbreak n\) of the symmetric polynomial \(h_{k}(X_{1},\ldots,\allowbreak X_{n})\) with real coefficients depending only on \(a\in \mathbb{R}\).
+
+By the \hyperref[book:statement:6:2:theorem:1]{fundamental theorem of symmetric polynomials}, Theorem \ref{book:statement:6:2:theorem:1} of § \ref{book:section:6:2}, there is a polynomial \(g_{k}(Y_{1},\ldots,\allowbreak Y_{n})\) with real coefficients such that \(h_{k}(X_{1},\ldots,\allowbreak X_{n})=g_{k}(\mathbf{s}_{1}(X_{1},\ldots,\allowbreak X_{n}),\ldots,\allowbreak \mathbf{s}_{n}(X_{1},\ldots,\allowbreak X_{n}))\). Hence
+
+\begin{equation*}
+\begin{aligned}(-1)^kb_k&=h_k(u_1,\ldots,u_n)\\ &=g_k(\mathbf s_1(u_1,\ldots,u_n),\ldots,\mathbf s_n(u_1,\ldots,u_n))\\ &=g_k(-a_1,\ldots,(-1)^na_n)\in\mathbb R.\end{aligned}
+\end{equation*}
+Here the \(a_{i}\) are the coefficients of our monic polynomial \(f \in \mathbb{R}[z]\).
+
+Thus the coefficients \(b_{k}\) of \(f_{a}(z)\) are real for every \(a \in \mathbb{R}\). Since \(\deg f_{a} = n' = 2^{m-1}n_{0}'\) by \eqref{book:equation:6:3:3:1}, the induction hypothesis gives at least one complex root of \(f_{a}\), which must be one of the \(v_{ij}\). Varying the parameter \(a \in \mathbb{R}\) gives other polynomials \(f_{a}(z)\) with real coefficients. For each there is a pair of indices \(i < j\), depending on \(a\), such that \(v_{ij} = u_{i}u_{j} + a(u_{i} + u_{j}) \in F\) belongs to the subfield \(\mathbb{C}\) of \(F\). There are only finitely many pairs \(i < j\), namely \(\binom n2\), and infinitely many real numbers \(a \in \mathbb{R}\). Thus there are distinct real numbers \(a, a'\) with the same corresponding pair, say \(i = 1, j = 2\) after relabeling the roots \(u_{1}, \ldots, u_{n}\). The values given by
+
+\begin{equation*}
+\begin{array}{c} u _ {1} u _ {2} + a (u _ {1} + u _ {2}) = c, \\ u _ {1} u _ {2} + a ^ {\prime} (u _ {1} + u _ {2}) = c ^ {\prime}, \quad a \neq a ^ {\prime}, \end{array}
+\end{equation*}
+are therefore complex. It follows from this system of equations that both
+
+\begin{equation*}
+u _ {1} + u _ {2} = \frac {c - c ^ {\prime}}{a - a ^ {\prime}}, \qquad u _ {1} u _ {2} = c - a \frac {c - c ^ {\prime}}{a - a ^ {\prime}}
+\end{equation*}
+belong to \(\mathbb{C}\). The elements \(u_{1}, u_{2}\) are roots of the quadratic polynomial
+
+\begin{equation*}
+(z - u _ {1}) (z - u _ {2}) = z ^ {2} - (u _ {1} + u _ {2}) z + u _ {1} u _ {2}
+\end{equation*}
+\OriginalAnchor{240}
+with complex coefficients. Complex square roots exist by Theorem \ref{book:statement:5:1:theorem:3} of § \ref{book:section:5:1} in Chapter \ref{book:chapter:5}. The usual formulas then give
+
+\begin{equation*}
+u _ {1}, u _ {2} = \frac {u _ {1} + u _ {2}}{2} \pm \sqrt {\left(\frac {u _ {1} + u _ {2}}{2}\right) ^ {2} - u _ {1} u _ {2}},
+\end{equation*}
+so \(u_{1}, u_{2}\) are also complex numbers. We have thus found two complex roots, counted with multiplicity, of the polynomial \(f(z)\) with real coefficients.
+
+Now let \(f(z)\) be a polynomial of the form \eqref{book:equation:6:3:1:1} with arbitrary complex coefficients. We could assume \(a_{0}=1\), but this is immaterial. Replacing each \(a_{i}\) by its complex conjugate gives the polynomial
+
+\begin{equation*}
+\bar {f} (z) = \bar {a} _ {0} z ^ {n} + \bar {a} _ {1} z ^ {n - 1} + \dots + \bar {a} _ {n - 1} z + \bar {a} _ {n}.
+\end{equation*}
+Introduce the polynomial
+
+\begin{equation*}
+e (z) = f (z) \bar {f} (z) = e _ {0} z ^ {2 n} + e _ {1} z ^ {2 n - 1} + \dots + e _ {2 n}
+\end{equation*}
+of degree \(2n\), with coefficients
+
+\begin{equation*}
+e _ {k} = \sum_ {i + j = k} a _ {i} \bar {a} _ {j}, \quad k = 0, 1, \dots , 2 n.
+\end{equation*}
+Complex conjugation \(z \mapsto \bar{z}\) is an automorphism of order 2 of the field \(\mathbb{C}\), by Theorem \ref{book:statement:5:1:theorem:1} of § \ref{book:section:5:1} in Chapter \ref{book:chapter:5}. Therefore \(\bar{e}_k = \sum_{i+j=k} \bar{a}_i a_j = e_k\), meaning that \(e_k \in \mathbb{R}\). By the case already proved, the real-coefficient polynomial \(e(z)\) has at least one complex root \(c\).
+
+\begin{equation*}
+f (c) \cdot \bar {f} (c) = e (c) = 0.
+\end{equation*}
+Hence either \(f(c) = 0\), and we are done, or \(\bar{f}(c) = 0\), which means \(\bar{a}_{0}c^{n} + \bar{a}_{1}c^{n-1} + \ldots + \bar{a}_{n-1}c + \bar{a}_{n} = 0\). Apply complex conjugation to both sides to obtain \(a_{0}\bar{c}^{n} + a_{1}\bar{c}^{n-1} + \ldots + a_{n-1}\bar{c} + a_{n} = 0\), that is, \(f(\bar{c}) = 0\). \BookProofEnd{}
+
+Algebraic closedness of \(\mathbb{C}\), as well as the existence of splitting fields, is useful in many problems.
+
+\BookStatementStart\BookStatementLabel{book:statement:6:3:example:unnumbered}{Example}\textbf{\BookStatementHead{neutral}{Example}.} Let \(S_{0}(f)\) be the set of distinct roots of a polynomial \(f \in \mathbb{C}[X]\), and let \(S_{1}(f)\) be its set of preimages of 1, so \(d \in S_{1}(f) \Longleftrightarrow f(d) = 1\). Suppose \(f,g\) are nonconstant polynomials in \(\mathbb C[X]\).\footnote{Translator’s note. The original claim needs the nonconstancy hypothesis. For distinct constants other than \(0\) and \(1\), the preimages of both values are empty. In the proof we choose \(f\) to have degree at least that of \(g\).} We want to show that
+
+\begin{equation*}
+S _ {0} (f) = S _ {0} (g), S _ {1} (f) = S _ {1} (g) \Longrightarrow f (X) = g (X).
+\end{equation*}
+Interchanging \(f\) and \(g\) if necessary, assume that \(\deg f\geqslant\deg g\). Since \(S_0(f)\cap S_1(f)=\varnothing\), the results of § \ref{book:section:6:1} show that it suffices to prove \(|S_{0}(f) \cup S_{1}(f)| \geqslant n + 1\), where \(n = \deg f\). By Theorem \ref{book:statement:6:3:theorem:1},
+
+\begin{equation*}
+f (X) = a _ {0} \prod_{i=1}^{\nu}(X-c_i) ^ {s _ {i}}, \quad f (X) - 1 = a _ {0} \prod_ {j = 1} ^ {\mu} \left(X - d _ {j}\right) ^ {t _ {j}}, \qquad c _ {i}, d _ {j} \in \mathbb {C},
+\end{equation*}
+where
+
+\begin{equation*}
+\sum s _ {i} = n = \sum t _ {j}, \nu + \mu = | S _ {0} (f) \cup S _ {1} (f) |.
+\end{equation*}
+\OriginalParagraphAnchor{241}%
+By Theorem \ref{book:statement:6:1:theorem:5} of § \ref{book:section:6:1} we have
+
+\begin{equation*}
+f (X) ^ {\prime} = (f (X) - 1) ^ {\prime} = \prod_ {i = 1} ^ {\nu} (X - c _ {i}) ^ {s _ {i} - 1} \cdot \prod_ {j = 1} ^ {\mu} (X - d _ {j}) ^ {t _ {j} - 1} \cdot h (X),
+\end{equation*}
+so \((n-\nu)+(n-\mu)=\sum(s_{i}-1)+\sum(t_{j}-1)\leqslant\deg f(X)^{\prime}=n-1\). Hence \(\nu+\mu\geqslant n+1\). At all these points \(f\) and \(g\) agree. Both polynomials have degree at most \(n\), so \(f=g\). \BookProofEnd{}
+
+New proofs of the fundamental theorem of algebra appear from time to time, illustrating current developments in mathematics. Among them are topological proofs that use homotopy, degree of a map, winding number, critical points, and related ideas. The following introductory books explain these concepts.
+
+\begin{enumerate}
+\item 
+N. Steenrod and W. Chinn, \emph{First Concepts of Topology}. Moscow, Mir, 1967. Moscow, LKI, 2008.
+
+\item 
+J. Milnor and A. Wallace, \emph{Differential Topology}. Moscow, Mir, 1972.
+
+\item 
+J. Thorpe, \emph{Elementary Topics in Differential Geometry}. Moscow, Mir, 1982.
+
+\end{enumerate}
+\setcounter{section}{3}
+\section[\BookHeading{Polynomials with Real Coefficients}{Polynomials with Real Coefficients}]{Polynomials with Real Coefficients}
+\BookSectionLabel{book:section:6:4}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:6:4:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Factorization into Irreducibles in \(\mathbb{R}[X]\)}{Factorization into Irreducibles in ℝ[X]}}
+\textbf{\thesubsection. Factorization into Irreducibles in \(\mathbb{R}[X]\).} By Theorem \ref{book:statement:6:3:theorem:1} of § \ref{book:section:6:3}, every polynomial \(f\) of degree \(n\) in \(\mathbb{C}[X]\) can be written uniquely, up to the order of the factors, as
+
+\begin{equation*}
+f (X) = a \left(X - c _ {1}\right) \left(X - c _ {2}\right) \dots \left(X - c _ {n}\right),
+\end{equation*}
+where \(a \neq 0\) and \(c_{1}, \ldots, c_{n}\) are complex numbers. Now let \(f(X) = X^{n} + a_{1}X^{n-1} + \ldots + a_{n-1}X + a_{n}\) be a monic polynomial with real coefficients \(a_{1}, \ldots, a_{n}\). Let \(c\) be one of its nonreal roots, so \(c = u + iv\) with \(v \neq 0\). Apply complex conjugation to \(f(c) = 0\), as in the second proof of Theorem \ref{book:statement:6:3:theorem:1} of § \ref{book:section:6:3}. We obtain \(f(\bar{c}) = 0\) because \(\bar{a}_{i} = a_{i}\). Thus \(f(X)\) is divisible by the quadratic polynomial
+
+\begin{equation*}
+g (X) = (X - c) (X - \bar {c}) = X ^ {2} - (c + \bar {c}) X + c \bar {c} = X ^ {2} - 2 u X + \left(u ^ {2} + v ^ {2}\right)
+\end{equation*}
+with negative discriminant \(D(g) = 4u^{2} - 4(u^{2} + v^{2}) = -4v^{2} < 0\). The condition \(D(g) < 0\) is necessary and sufficient for irreducibility over \(\mathbb{R}\) of a quadratic polynomial \(g \in \mathbb{R}[X]\).
+
+Further, let \(k\) be the multiplicity of the root \(c\) of \(f(X)\), and let \(l \leqslant k\) be the multiplicity of \(\bar{c}\). Then \(f(X)\) is divisible by the \(l\)th power of \(g(X)\).
+
+\begin{equation*}
+f (X) = g (X) ^ {l} q (X).
+\end{equation*}
+\OriginalParagraphAnchor{242}%
+The quotient \(q(X)\) of the two polynomials in \(\mathbb{R}[X]\) was obtained by exact division over the complex field. Division by the same monic divisor over the real field gives the same quotient, so it lies in \(\mathbb{R}[X]\). If \(k > l\), then \(c \in \mathbb{C}\) is a root of it of multiplicity \(k - l\), while \(\bar{c}\) is not a root. We have seen that this is impossible. Thus \(k = l\), as the case \(l \geqslant k\) is handled in the same way. In other words, the nonreal roots of a nonzero polynomial in \(\mathbb R[X]\) occur in conjugate pairs with equal multiplicities. We conclude that the following holds in the unique factorization domain \(\mathbb{R}[X]\).
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:4:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Every monic polynomial \(f \in \mathbb{R}[X]\) of degree \(n\) factors uniquely, up to order, into \(m \leqslant n\) linear factors \(X - c_i\) corresponding to its real roots \(c_1, \ldots, c_m\) and \((n - m)/2\) monic quadratic factors irreducible over \(\mathbb{R}\) and corresponding to pairs of complex conjugate roots.
+
+\BookStatementStart\BookStatementLabel{book:statement:6:4:remark:unnumbered}{Remarks}\textbf{\BookStatementHead{neutral}{Remarks}.}
+
+\BookHangingLabel{0}{1)}Every irreducible polynomial in \(\mathbb{R}[X]\) is either linear or quadratic with negative discriminant.
+
+\BookHangingLabel{0}{2)}With the notation of Theorem \ref{book:statement:6:4:theorem:1}, we have
+\begin{equation*}
+D (f) = (- 1) ^ {(n - m) / 2} | D (f) |,
+\end{equation*}
+so when the discriminant is nonzero, its sign is determined by the number of pairs of nonreal conjugate roots. This follows either directly from the definition of the discriminant or by using the formula in Exercise \ref{book:statement:6:2:exercise:6} of § \ref{book:section:6:2}.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:6:4:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Take \(g(X) = X^{2n} + 1\). The polynomial \(g(X)\) has no real roots, and all its complex roots \(c_k = \cos \frac{(2k - 1)\pi}{2n} + i \sin \frac{(2k - 1)\pi}{2n}\), \(1 \leqslant k \leqslant 2n\), given by formula \eqref{book:equation:5:1:16:1} of § \ref{book:section:5:1} in Chapter \ref{book:chapter:5}, are simple. Thus each real irreducible factor occurs in \(g(X)\) to the first power. We have \(\bar{c}_k = c_{2n+1-k}\) for \(k = 1, 2, \ldots, n\) and \((X - c_k)(X - \bar{c}_k) = X^2 - \left(2 \cos \frac{(2k - 1)\pi}{2n}\right) X + 1\), so
+
+\begin{equation}\label{book:equation:6:4:1:1}
+X ^ {2 n} + 1 = \prod_ {k = 1} ^ {n} \left[ X ^ {2} - \left(2 \cos \frac {(2 k - 1) \pi}{2 n}\right) X + 1 \right].
+\end{equation}
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:6:4:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Partial Fractions over \(\mathbb{C}\) and \(\mathbb{R}\)}{Partial Fractions over ℂ and ℝ}}
+\textbf{\thesubsection. Partial Fractions over \(\mathbb{C}\) and \(\mathbb{R}\).} Now that we know the irreducible polynomials over \(\mathbb{C}\) and \(\mathbb{R}\), we return to partial fractions from Subsection \ref{book:subsection:5:4:3} of § \ref{book:section:5:4} in Chapter \ref{book:chapter:5}. These cases are important in integration theory. The monic irreducible polynomials are of the form \(X - c\) over \(\mathbb{C}\) and of the form \(X^2+aX+b\) with negative discriminant or \(X - c\) over \(\mathbb{R}\). Thus the partial fractions over \(\mathbb{C}\) are \(\gamma/(X - c)^{m}\) with \(\gamma \in \mathbb{C}\). Over \(\mathbb{R}\), we also have fractions of the form \((\alpha X + \beta)/(X^{2} + aX + b)^{m}\). Given the canonical factorization of the denominator \(g(X)\), a practical way to decompose a proper fraction \(f/g\) into partial fractions over \(\mathbb{C}\) or \(\mathbb{R}\) is the method of undetermined coefficients. We illustrate it with two examples.
+
+\BookStatementStart\OriginalAnchor{243}\BookNumberedStatement{example}{book:statement:6:4:example:2}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Suppose \(g(X) = (X + 1)^{2}(X^{2} + 1)\) is the canonical factorization over \(\mathbb{R}\). For the fraction \(1 / g(X)\) we have
+
+\begin{equation*}
+\frac {1}{(X + 1) ^ {2} (X ^ {2} + 1)} = \frac {\alpha}{(X + 1) ^ {2}} + \frac {\beta}{X + 1} + \frac {\gamma X + \delta}{X ^ {2} + 1}
+\end{equation*}
+with coefficients \(\alpha, \beta, \gamma, \delta \in \mathbb{R}\) still to be determined. Multiply both sides by \(g(X)\) to obtain
+
+\begin{equation*}\label{book:equation:6:4:star:1}
+1 = \alpha (X ^ {2} + 1) + \beta (X + 1) (X ^ {2} + 1) + (\gamma X + \delta) (X + 1) ^ {2}.\tag{*}
+\end{equation*}
+Comparing coefficients of 1, \(X\), \(X^{2}\), and \(X^{3}\) gives a nonhomogeneous linear system of four equations in four unknowns.
+
+\begin{equation*}
+\begin{array}{r l r} \alpha + \beta + & \delta = 1, \\ \beta + \gamma + & 2 \delta = 0, \\ \alpha + \beta + 2 \gamma + & \delta = 0, \\ \beta + \gamma & = 0, \end{array}
+\end{equation*}
+The system has a unique solution by Theorem \ref{book:statement:5:4:theorem:3} of § \ref{book:section:5:4} in Chapter \ref{book:chapter:5}. Solving it gives
+
+\begin{equation*}
+\frac {1}{(X + 1) ^ {2} (X ^ {2} + 1)} = \frac {1}{2 (X + 1) ^ {2}} + \frac {1}{2 (X + 1)} - \frac {X}{2 (X ^ {2} + 1)}.
+\end{equation*}
+A quicker method is to substitute \(-1\) and \(i\), roots of the irreducible factors, for \(X\) in \eqref{book:equation:6:4:star:1}. This immediately gives \(\alpha = 1/2\) and \((i\gamma + \delta)2i = 1\), hence \(\gamma = -1/2\) and \(\delta = 0\). Setting \(X = 0\) gives an equation for \(\beta\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:6:4:example:3}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let \(\deg f(X) < n, g(X) = (X - c_{1})(X - c_{2}) \ldots (X - c_{n})\), with distinct elements \(c_{1}, c_{2}, \ldots, c_{n}\) of \(\mathbb{C}\) or \(\mathbb{R}\). Then
+
+\begin{equation*}
+\frac {f (X)}{(X - c _ {1}) (X - c _ {2}) \dots (X - c _ {n})} = \frac {\alpha_ {1}}{X - c _ {1}} + \frac {\alpha_ {2}}{X - c _ {2}} + \dots + \frac {\alpha_ {n}}{X - c _ {n}},
+\end{equation*}
+so
+
+\begin{equation*}
+f (X) = \sum_ {k = 1} ^ {n} \alpha_ {k} (X - c _ {1}) \dots (X - c _ {k - 1}) (X - c _ {k + 1}) \dots (X - c _ {n}).
+\end{equation*}
+Putting \(X = c_{k}, 1 \leqslant k \leqslant n,\) gives
+
+\begin{equation*}
+f (c _ {k}) = \alpha_ {k} (c _ {k} - c _ {1}) \dots (c _ {k} - c _ {k - 1}) (c _ {k} - c _ {k + 1}) \dots (c _ {k} - c _ {n}),
+\end{equation*}
+and since
+
+\begin{equation*}
+g ^ {\prime} (X) = \sum_ {k = 1} ^ {n} (X - c _ {1}) \dots (X - c _ {k - 1}) (X - c _ {k + 1}) \dots (X - c _ {n}),
+\end{equation*}
+we obtain
+
+\begin{equation*}
+\alpha_ {k} = \frac {f (c _ {k})}{g ^ {\prime} (c _ {k})}, \qquad 1 \leqslant k \leqslant n.
+\end{equation*}
+The resulting Lagrange formula
+
+\begin{equation}\label{book:equation:6:4:2:1}
+\frac {f (X)}{g (X)} = \sum_ {k = 1} ^ {n} \frac {f (c _ {k})}{g ^ {\prime} (c _ {k}) (X - c _ {k})}
+\end{equation}
+is directly related to Lagrange’s interpolation formula \eqref{book:equation:6:1:4:1} of § \ref{book:section:6:1}. Indeed, multiply both sides of \eqref{book:equation:6:4:2:1} by \(g(X)\) and set \(f(c_k) = b_k\) to recover formula \eqref{book:equation:6:1:4:1} of § \ref{book:section:6:1}.
+
+\OriginalParagraphAnchor{244}%
+Apply the argument of Example \ref{book:statement:6:4:example:1} and formula \eqref{book:equation:6:4:2:1} to the fraction \(1/g(X)\) with \(g(X)=X^{2n}+1\). This gives
+
+\begin{equation*}
+\frac {1}{X ^ {2 n} + 1} = - \frac {1}{2 n} \sum_ {k = 1} ^ {2 n} \frac {c _ {k}}{X - c _ {k}}
+\end{equation*}
+as a decomposition into partial fractions over \(\mathbb{C}\), since \(g'(X) = 2nX^{2n-1}\) and \(g'(c_k) = 2nc_k^{-1}c_k^{2n} = -2nc_k^{-1}\). Combining terms with complex conjugate coefficients gives the partial fraction decomposition over \(\mathbb{R}\).
+
+\begin{equation*}
+\begin{aligned}\frac{1}{X^{2n}+1}&=-\frac1{2n}\sum_{k=1}^n\left(\frac{c_k}{X-c_k}+\frac{\bar c_k}{X-\bar c_k}\right)\\ &=\frac1n\sum_{k=1}^n\frac{1-\left(\cos\frac{(2k-1)\pi}{2n}\right)X}{X^2-\left(2\cos\frac{(2k-1)\pi}{2n}\right)X+1}.\end{aligned}
+\end{equation*}
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:6:4:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Isolating the Roots of a Polynomial}{Isolating the Roots of a Polynomial}}
+\textbf{\thesubsection. Isolating the Roots of a Polynomial.} View a polynomial \(f \in \mathbb{R}[X]\) as a real-valued function \(x \mapsto f(x)\) of a real variable \(x\), and plot its graph in the plane with Cartesian coordinates \(xOy\). The real roots of \(f(X)\), or zeros of the function \(f(x)\), are the horizontal coordinates where the graph meets the \(x\)-axis (Figure \ref{book:figure:25}).
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{25}{}
+\end{minipage}\end{figure}
+
+Between any two distinct real roots of \(f(x)=0\) there is at least one root of the lower-degree equation \(f'(x)=0\). A multiple root of \(f\) is itself a root of the derivative. Real roots can also lie outside the outermost critical points.\footnote{Translator’s note. The original assumes that the roots lie between extrema or at them. For example, \(x^3+3x-1\) has a real root and has no local extrema. The relevant relationship between roots and the derivative comes from Rolle’s theorem.}
+
+The first practical question is how to bound the real roots, that is, how to find an interval \(a < x < b\) containing all real roots of a given polynomial \(f\). Lemma \ref{book:statement:6:3:lemma:3} of § \ref{book:section:6:3} already tells us that for \(|x| > A/|a_0| + 1\), with leading coefficient \(a_0\) and \(A = \max \{|a_1|, \ldots, |a_n|\}\), the function \(f(x)\) does not vanish even in the complex plane. Exercises \ref{book:statement:6:4:exercise:1}–\ref{book:statement:6:4:exercise:4} give sharper bounds.
+
+In general, isolating the roots of a polynomial means giving an interval for each real root that contains only that root, and determining how many real roots lie in any given interval.
+
+\OriginalParagraphAnchor{245}%
+Sturm gave the first satisfactory solution of this problem in 1829, although it was somewhat cumbersome.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:6:4:definition:1}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Let \(S = \{c_{1}, c_{2}, \ldots, c_{m}\}\) be a finite sequence of nonzero real numbers. Let \(V(S)\) be the number of indices \(i\), with \(1 \leqslant i \leqslant m - 1\), for which \(c_{i}c_{i+1} < 0\). Then \(V(S)\) is the number of sign changes in \(S\). If \(S\) contains zeros, define \(V(S)\) to be the number of sign changes in the shorter sequence \(S'\) obtained from \(S\) by deleting the zeros.
+
+For example, \(V(\{1, 0, 2, 0, -3, 4, 0, 0, -2\}) = 3\). From now on we may assume that the real-coefficient polynomial \(f(x)\) in question has no multiple roots. We know from the end of Subsection \ref{book:subsection:6:1:4} of § \ref{book:section:6:1} that we can always reduce to this case.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:6:4:definition:2}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A finite ordered sequence of nonzero polynomials with real coefficients
+
+\begin{equation}\label{book:equation:6:4:3:1}
+f _ {0} (x) = f (x), f _ {1} (x), \dots , f _ {s} (x)
+\end{equation}
+is a Sturm sequence, also called a Sturm system, for \(f(x)\) on the interval \([a, b]\), with \(a \leqslant x \leqslant b\), if the following conditions hold.
+
+\BookHangingLabel{0}{i)}The last polynomial \(f_{s}(x)\) has no roots in \([a, b]\).
+
+\BookHangingLabel{0}{ii)}\(f_{0}(a)f_{0}(b)\neq0;\)
+
+\BookHangingLabel{0}{iii)}If \(f_k(c) = 0\) for \(c \in [a, b]\) and \(1 \leqslant k \leqslant s - 1\), then \(f_{k-1}(c)f_{k+1}(c) < 0\).
+
+\BookHangingLabel{0}{iv)}If \(f(c)=0\) for \(c\in[a,b]\), the product \(f_{0}(x)f_{1}(x)\) changes from negative to positive as \(x\) increases through \(c\). In other words, there is a \(\delta>0\) such that \(f_{0}(x)f_{1}(x)<0\) for \(x\in(c-\delta,c)\) and \(f_{0}(x)f_{1}(x)>0\) for \(x\in(c,c+\delta)\).
+
+Consecutive polynomials of \eqref{book:equation:6:4:3:1} have no common root in \([a, b]\). Indeed, if \(f_{k-1}(c)=f_k(c)=0\), then \(k<s\) by i), and \(f_{k-1}(c)f_{k+1}(c) = 0\), contrary to iii).
+
+For brevity, write
+
+\begin{equation*}
+V _ {c} = V _ {c} (f) = V (\{f _ {0} (c), f _ {1} (c), \dots , f _ {s} (c) \}), \quad c \in [ a, b ].
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:4:theorem:2:p245}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue} (Sturm).} The number of distinct real roots of a polynomial \(f(x)\) of degree \(n \geqslant 1\) in the interval \((a, b)\) is \(V_a - V_b\), where \(V_a, V_b\) are computed for any fixed Sturm sequence \eqref{book:equation:6:4:3:1}.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The distinct real roots of all polynomials in the Sturm sequence \eqref{book:equation:6:4:3:1} on \([a, b]\) partition \([a, b]\) into open intervals \((a_{j}, a_{j+1})\) with \(a = a_{0} < a_{1} < \ldots < a_{m} = b\). None of the polynomials \(f_{i}, 0 \leqslant i \leqslant s\), has a root in these intervals. We compare \(V_{c}\) for points \(c \in (a_{j}, a_{j+1})\).
+
+\OriginalParagraphAnchor{246}%
+First take \(c \in (a_0, a_1)\), so \(f_0, \ldots, f_s\) have no roots in \((a_0, c)\). The Bolzano–Cauchy intermediate value theorem gives \(f_i(a_0)f_i(c) \geqslant 0\) for \(0 \leqslant i \leqslant s\). If \(f_i(a_0) \neq 0\) for every \(i\), then \(f_i(a_0)f_i(c) > 0\), hence \(V_{a_0} = V_c\). If \(f_k(a_0) = 0\) for some \(k\), then \(k \neq 0, s\) by conditions i) and ii). By iii), \(f_{k-1}(a_0)f_{k+1}(a_0) < 0\). Also, \(f_{k-1}(x)\) and \(f_{k+1}(x)\) have no roots in \((a_0, c)\). The intermediate value theorem gives \(f_{k-1}(a_0)f_{k-1}(c) > 0\) and \(f_{k+1}(a_0)f_{k+1}(c) > 0\), so \(f_{k-1}(c)f_{k+1}(c) < 0\). In counting \(V_{a_0}\) and \(V_c\), the subsequences \(f_{k-1}(a_0), 0, f_{k+1}(a_0)\) and \(f_{k-1}(c), f_k(c), f_{k+1}(c)\) therefore contribute one sign change each, whatever the value of \(f_k(c)\). This holds for all \(k\) with \(f_k(a_0) = 0\), so \(V_{a_0} = V_c\). The same argument applies at the other end, \(c \in (a_{m-1}, a_m) \implies V_c = V_{a_m}\).
+
+Now let \(c \in (a_{j-1}, a_j), c' \in (a_j, a_{j+1})\) lie in adjacent intervals, with \(1\leqslant j\leqslant m-1\) (Figure \ref{book:figure:26}). The same reasoning shows that \(V_c = V_{c'}\) whenever \(f(a_j) \neq 0\).
+
+\begin{equation*}
+V_c = V_{a_j} = V_{c'}.
+\end{equation*}
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{26}{}
+\end{minipage}\end{figure}
+
+When \(f_{0}(a_{j}) = f(a_{j}) = 0\), the count changes. Condition iv) gives \(f_{0}(c)f_{1}(c) < 0\) and \(f_{0}(c')f_{1}(c') > 0\). Thus \(f_{0}(c), f_{1}(c)\) has one sign change and \(f_{0}(c'), f_{1}(c')\) has none. As before, each other vanishing entry, with \(k > 1\), contributes equally through the subsequences \(f_{k-1}(c), f_{k}(c), f_{k+1}(c)\) and \(f_{k-1}(c'), f_k(c'), f_{k+1}(c')\). Thus if \(f(a_{j}) = 0\), then \(V_{c} - V_{c'} = 1\).
+
+Fix points \(c_{k} \in (a_{k-1}, a_{k})\) with \(1 \leqslant k \leqslant m\). Then
+
+\begin{equation*}
+V _ {a} - V _ {b} = (V _ {a} - V _ {c _ {1}}) + \sum_ {k = 1} ^ {m - 1} (V _ {c _ {k}} - V _ {c _ {k + 1}}) + (V _ {c _ {m}} - V _ {b}).
+\end{equation*}
+The first and last terms vanish, while
+
+\begin{equation*}
+V _ {c _ {k}} - V _ {c _ {k + 1}} = \left\{ \begin{array}{l l} 0, & \IfLabel\; \quad f (a _ {k}) \neq 0, \\ 1, & \IfLabel\; \quad f (a _ {k}) = 0. \end{array} \right.
+\end{equation*}
+In \([a, b]\) the polynomial \(f(x)\) has no other roots, since by construction all the roots of the polynomials in the Sturm sequence occur among \(a_0, a_1, a_2, \ldots, a_m\). Summing shows that \(V_a - V_b\) equals the number of roots of \(f(x)\) in \((a,b)\). \BookProofEnd{}\footnote{\label{trnote:sturm-endpoints}Translator’s note. The original uses \(f_i(c)\) in place of \(f_i(a_0)\) in the endpoint comparison and writes \(f(a_0)\) in place of \(f_k(a_0)\) in the summary. The adjacent-interval argument applies to all internal endpoints, including \(j=1\) and \(j=m-1\).}
+
+\OriginalParagraphAnchor{247}%
+To apply the theorem, we need to construct a Sturm sequence for a given real polynomial \(f(x)\). The most common choice is the \emph{standard Sturm sequence}, obtained by a slight modification of the Euclidean algorithm from Chapter \ref{book:chapter:5}. Start the sequence \eqref{book:equation:5:3:5:1} of § \ref{book:section:5:3} in Chapter \ref{book:chapter:5} with \(f_{0}(x)=f(x)\) and \(f_{1}(x)=f'(x)\), the derivative of the polynomial. Use the negative of each remainder as the next polynomial. More precisely, put
+
+\begin{equation}\label{book:equation:6:4:4:1}
+\begin{array}{c} f _ {0} (x) = f (x), f _ {1} (x) = f ^ {\prime} (x); \\ f _ {0} (x) = q _ {1} (x) f _ {1} (x) - f _ {2} (x), \quad \deg f _ {2} <   \deg f _ {1}; \end{array}
+\end{equation}
+\begin{equation*}
+f _ {k - 1} (x) = q _ {k} (x) f _ {k} (x) - f _ {k + 1} (x), \quad \deg f _ {k + 1} <   \deg f _ {k};
+\end{equation*}
+\begin{equation*}
+f _ {s - 1} (x) = q _ {s} (x) f _ {s} (x).
+\end{equation*}
+Stop at the first zero remainder. The last nonzero polynomial \(f_s(x)\) is an associate of \(\gcd(f,f^{\prime})\) and hence a nonzero constant when there are no multiple roots. Remark \ref{book:statement:6:4:remark:2} deals with multiple roots.
+
+\BookStatementStart\setcounter{booktheorem}{1}\BookNumberedStatement{theorem}{book:statement:6:4:theorem:2:p247}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Suppose \(f\) has no multiple roots and is nonzero at both endpoints. The sequence just constructed
+
+\begin{equation}\label{book:equation:6:4:5:1}
+f _ {0} (x) = f (x), \quad f _ {1} (x) = f ^ {\prime} (x), \quad f _ {2} (x), \quad \dots , \quad f _ {s} (x)
+\end{equation}
+is a Sturm sequence.
+
+Indeed, condition ii) holds by hypothesis, and condition i) holds since \(f_{s}(x) = \text{const} \neq 0\). If \(f_{k}(c) = 0\), then (4) gives \(f_{k-1}(c)f_{k+1}(c) \leqslant 0\), with \(f_{k-1}(c) = 0\) exactly when \(f_{k+1}(c) = 0\). In that case \(0 = f_{k-1}(c) = f_{k}(c) = f_{k+1}(c) = f_{k+2}(c) = \ldots\), contrary to \(f_{s}(c) \neq 0\). Thus \(f_{k-1}(c)f_{k+1}(c) < 0\), which is iii). Finally, suppose \(f_{0}(c) = 0\) at some point \(c \in [a, b]\). Then \(f_{0}(x) = (x - c)q(x)\) with \(q(c) \neq 0\), and \(f_{0}(x)f_{1}(x) = (x - c)[q^{2}(x) + (x - c)q(x)q'(x)] = (x - c)g(x)\), where \(g(x) = q^{2}(x) + (x - c)q(x)q'(x)\). Since \(g(c) = q^{2}(c) > 0\), the function \(g(x)\) is positive in a sufficiently small neighborhood \((c - \delta, c + \delta)\) of \(c\). The factor \(x - c\) therefore makes the product \(f_{0}(x)f_{1}(x)\) change from negative to positive as \(x\) increases through \(c\). Hence (5) has property iv). \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:6:4:remark:1}\textbf{\BookStatementHead{neutral}{Remark \BookStatementValue}.} The sequence
+
+\begin{equation*}\label{book:equation:6:4:5-prime:1}
+\lambda_ {0} f _ {0} (x), \lambda_ {1} f _ {1} (x), \dots , \lambda_ {s} f _ {s} (x),\tag{5'}
+\end{equation*}
+obtained from \eqref{book:equation:6:4:5:1} by multiplying its terms by positive constants \(\lambda_{0}, \lambda_{1}, \ldots, \lambda_{s}\), is also a Sturm sequence for the scaled first polynomial, with the same root set and sign variations. We will
+\OriginalAnchor{248}
+call it a \emph{nearly standard Sturm sequence}. This is useful in calculations.
+
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:6:4:remark:2}\textbf{\BookStatementHead{neutral}{Remark \BookStatementValue}.} We can also count distinct real roots when \(f(x)\) has multiple roots. Replace \(f\) by its square-free part \(f/\gcd(f,f^{\prime})\), which has the same distinct real roots, and construct the standard Sturm sequence for it. Alternatively, divide each member of the constructed sequence by \(f_s\). Where \(f_s\) is nonzero, this common factor does not affect the number of sign changes.\footnote{Translator’s note. Dividing by the last nonzero member preserves the number of sign changes at points where that member is nonzero. In particular, this applies at the endpoints of the interval if they are not roots of the original polynomial.}
+
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:6:4:remark:3}\textbf{\BookStatementHead{neutral}{Remark \BookStatementValue}.} By Lemma \ref{book:statement:6:3:lemma:3} of § \ref{book:section:6:3}, for each polynomial \(f_{i}(x)\) in the Sturm sequence there is a number \(r_{i}\) such that all real roots of that polynomial lie between \(-r_{i}\) and \(r_{i}\). Let \(M\) be sufficiently large, say \(M>\max_{0\leqslant i\leqslant s}r_i\). Then all real roots of the polynomials \(f_{i}(x) = a_{(i)} x^{k_{i}} + \ldots\) lie between \(-M\) and \(M\). Moreover, at \(x = M\) the sign of \(f_{i}(M)\) agrees with that of its leading term \(a_{(i)} M^{k_{i}}\). The precise value of \(M\) is immaterial. When finding the total number of distinct real roots of \(f(x)\), we therefore take \(x = -M\) and \(x = M\) symbolically.
+
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:6:4:remark:4}\textbf{\BookStatementHead{neutral}{Remark \BookStatementValue}.} According to tradition, Sturm was so proud of this remarkable result that he would tell his students after presenting the proof, “This is the theorem whose name I bear.”
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:6:4:example:4}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let \(f(x) = x^{3} + 3x - 1\). We find \(f_{1}(x) = f'(x) = 3x^{2} + 3\). Next, \(f(x) = (3x^{2} + 3)\cdot \frac{1}{3} x + 2x - 1\), so \(f_{2}(x) = -2x + 1\). Since \(3x^{2} + 3 = (-2x + 1)\left(-\frac{3}{2} x - \frac{3}{4}\right) + \frac{15}{4}\), we have \(f_{3}(x) = -\frac{15}{4}\). By Remark \ref{book:statement:6:4:remark:1}, we may take the Sturm sequence \(x^{3} + 3x - 1\), \(x^{2} + 1\), \(-2x + 1\), \(-1\). The signs of the leading terms are as follows.
+\begingroup\widowpenalty=10000\par\endgroup
+\begingroup\setlength{\tabcolsep}{3pt}\small\renewcommand{\arraystretch}{1.13}
+\par\nopagebreak[4]\smallskip\noindent\makebox[\linewidth][c]{%
+\begin{tabular}{r|cccc|c}
+ & \(x^{3}\) & \(3x^{2}\) & \(-2x\) & \(-1\) & \(V\)\\
+\hline
+\(x=-M\) & \(-\) & \(+\) & \(+\) & \(-\) & \(2\)\\
+\(x=M\) & \(+\) & \(+\) & \(-\) & \(-\) & \(1\)\\
+\end{tabular}}\par\smallskip\endgroup
+We get \(V_{-M}-V_M=1\), so \(x^{3} + 3x - 1\) has one real root.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:6:4:example:5}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let \(f(x) = x^{3} + 3x^{2} - 1\). A nearly standard Sturm sequence for \(f(x)\) is \(x^{3} + 3x^{2} - 1\), \(3x^{2} + 6x\), \(2x + 1\), 1. The last constant is \(9/4\) before positive rescaling. The signs of the leading terms are
+\begingroup\widowpenalty=10000\par\endgroup
+\begingroup\setlength{\tabcolsep}{3pt}\small\renewcommand{\arraystretch}{1.13}
+\par\nopagebreak[4]\smallskip\noindent\makebox[\linewidth][c]{%
+\begin{tabular}{r|cccc|c}
+ & \(x^{3}\) & \(3x^{2}\) & \(2x\) & \(1\) & \(V\)\\
+\hline
+\(x = -M\) & \(-\) & \(+\) & \(-\) & \(+\) & \(3\)\\
+\(x = M\) & \(+\) & \(+\) & \(+\) & \(+\) & \(0\)\\
+\end{tabular}}\par\smallskip\endgroup
+Thus \(f(x)\) has three real roots, since \(V_{-M} - V_{M} = 3\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:6:4:example:6}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let \(f(x) = 1 + x + \frac{x^{2}}{2!} + \ldots + \frac{x^{n}}{n!}\), the truncated exponential series. Its real roots, if any, lie in \((-M, -\delta)\), where \(\delta > 0\) is sufficiently small and \(M\) is a large positive number. As a nonstandard Sturm sequence on \([-M,-\delta]\), take the three polynomials \(f_{0}(x) = f(x)\), \(f_{1}(x) = f'(x) = 1 + x + \frac{x^{2}}{2!} + \ldots + \frac{x^{n-1}}{(n-1)!}\), and \(-\frac{x^{n}}{n!} = -f(x) + f'(x)\). Verify that all four conditions i)–iv) are
+\OriginalAnchor{249}
+satisfied. The sign table is
+\begingroup\widowpenalty=10000\par\endgroup
+\begingroup\setlength{\tabcolsep}{3pt}\small\renewcommand{\arraystretch}{1.13}
+\par\nopagebreak[4]\smallskip\noindent\makebox[\linewidth][c]{%
+\begin{tabular}{r|ccc|c}
+ & \(f_0\) & \(f_1\) & \(f_2\) & \(V\)\\
+\hline
+\(-M\) & \((-1)^n\) & \((-1)^{n-1}\) & \((-1)^{n-1}\) & \(1\)\\
+\(-\delta\) & \(+\) & \(+\) & \((-1)^{n-1}\) & \((1 + (-1)^n)/2\)\\
+\end{tabular}}\par\smallskip\endgroup
+This shows that \(f(x)\) has no real roots when \(n\) is even and one negative root when \(n\) is odd. The root tends to \(-\infty\) as \(n=2m+1\) increases, since the partial sums converge to \(e^x\) uniformly on each compact interval.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:6:4:example:7}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let \(f(x) = x^{3} + px + q\). For \(p\ne0\) and \(D(f)\ne0\), a nearly standard Sturm sequence for \(f(x)\) on any interval \([a, b]\) can be taken to be \(f_{0} = f, f_{1} = 3x^{2} + p, f_{2} = -2px - 3q, f_{3} = -4p^{3} - 27q^{2}\), provided \(f(a)f(b) \neq 0\). See Remark \ref{book:statement:6:4:remark:1}. Note that \(f_{3} = D(f)\) is the discriminant of \(f\). See formula \eqref{book:equation:6:2:16:1} of § \ref{book:section:6:2}, replacing \(a\) and \(b\) with the more usual coefficients \(p\) and \(q\). If \(D(f)\ne0\), then \(f(x)\) has either one or three real roots. There are three possible sign pairs (\(\operatorname{sgn} p\), \(\operatorname{sgn} D(f)\)), since \(p \geqslant 0 \Longrightarrow D(f) \leqslant 0\). The sign table
+\begingroup\widowpenalty=10000\par\endgroup
+\begingroup\setlength{\tabcolsep}{3pt}\small\renewcommand{\arraystretch}{1.13}
+\par\nopagebreak[4]\smallskip\noindent\makebox[\linewidth][c]{%
+\begin{tabular}{r|cccc}
+ & \(x^{3}\) & \(x^{2}\) & \(-2px\) & \(D(f)\)\\
+\hline
+\(-M\) & \(-\) & \(+\) & \(\operatorname{sgn}p\) & \(\operatorname{sgn}D(f)\)\\
+\(M\) & \(+\) & \(+\) & \(-\operatorname{sgn}p\) & \(\operatorname{sgn}D(f)\)\\
+\end{tabular}}\par\smallskip\endgroup
+shows that there is one real root if \(D(f)<0\) and three if \(D(f)>0\). For \(p=0\) and \(D(f)\ne0\), this also follows from strict monotonicity. If \(D(f)=0\), there is a multiple root.\footnote{Translator’s note. If \(p=0\) and \(q\ne0\), the Euclidean algorithm already stops at the nonzero constant \(f_2\). When \(D(f)=0\), the polynomial has a triple root if \(p=q=0\), and otherwise has two distinct real roots, one of which is double.}
+
+\setcounter{subsection}{3}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:6:4:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Real Polynomials with Real Roots}{Real Polynomials with Real Roots}}
+\textbf{\thesubsection. Real Polynomials with Real Roots.} Consider the practically important case in which all roots of the polynomial \(f(x) = \sum_{k=0}^{n} a_k x^{n-k} \in \mathbb{R}[x]\) are known to be real. We use the following notation.
+
+\(m(f)\) is the number of positive roots of \(f\), counted with multiplicity.
+
+\(W(f) = V(\{a_{0}, a_{1}, \ldots, a_{n}\})\) is the number of sign changes in the ordered sequence of coefficients of \(f\).
+
+We always have \(0 \leqslant W(f) \leqslant n = \deg f\) and \(W(-f) = W(f)\). Also, \(W(f) = W(aX^{k} + a_{i_{1}}X^{n-i_{1}} + \ldots)\), where the exponent \(k\) is subject only to \(k > n - i_{1}\), the coefficients \(a_{1}, \ldots, a_{i_{1}-1}\) are zero, and \(aa_{0} > 0\). If \(W(f) = 0\), then \(f\) has no positive roots. Without the assumption that all roots are real, there may be no positive roots even when \(W(f) = \deg f\). An example is \(f(X) = X^{2} - X + 1\). Nevertheless, \(W(f)\) is closely related to the number of positive roots of \(f\). For example, Descartes' rule of signs gives \(W(f) \geqslant m(f)\) and \(m(f) = W(f) \pmod{2}\). We turn to the case of interest here.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:4:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} If all roots of a polynomial \(f \in \mathbb{R}[X]\) are real, then \(m(f) = W(f)\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The theorem is immediate for \(n=0\) and \(n=1\). For higher degrees, use Rolle’s theorem, a special case of the mean value theorem: between distinct roots \(a'\) and \(b'\) of the polynomial \(f(X)\) there is a number \(c \in \mathbb{R}\), with \(a' < c < b'\), such that \(f'(c) = 0\). It follows that
+\OriginalAnchor{250}
+all the roots of the derivative \(f'(X)\) are real and that either \(m(f') = m(f)\) or \(m(f') = m(f) - 1\).
+
+Indeed, let \(c_{1}<c_{2}<\ldots<c_{r}\) be the roots of \(f\) with multiplicities \(n_{1},n_{2},\ldots,\allowbreak n_{r}\), so that \(n_{1}+n_{2}+\ldots+n_{r}=\deg f=n\). By Theorem \ref{book:statement:6:1:theorem:5} of § \ref{book:section:6:1}, the derivative \(f'\) has roots \(c_{1},c_{2},\ldots,\allowbreak c_{r}\) of multiplicities \(n_{1}-1,n_{2}-1,\ldots,\allowbreak n_{r}-1\), with a point omitted when its multiplicity is zero. By Rolle’s theorem there is at least one additional root in each intervening interval, giving \(c_{1}',c_{2}',\ldots,\allowbreak c_{r-1}'\). This accounts for \((n_{1}-1)+\ldots+(n_{r}-1)+r-1=n-1\) real roots, counted with multiplicity. Since \(\deg f'=n-1\), the derivative \(f'\) has no others.
+
+If \(f\) has no positive roots, neither does \(f'\). Otherwise let \(c_l,\ldots,\allowbreak c_r\) be all the positive roots of \(f\), with multiplicities \(n_l,\ldots,\allowbreak n_r\), so that \(n_l+\ldots+n_r=m(f)\). The positive roots of \(f'\) include \(c_l,\ldots,\allowbreak c_r\) with multiplicities \(n_l-1,\ldots,\allowbreak n_r-1\) and the roots \(c_l',\ldots,\allowbreak c_{r-1}'\). If \(l>1\), the root \(c_{l-1}'\) in the interval \((c_{l-1},c_l)\), where \(c_{l-1}\leqslant0<c_l\), may also be positive. Hence either \(m(f')=m(f)-1\) or \(m(f')=m(f)\). This can be expressed by the nearly tautological formula
+
+\begin{equation}\label{book:equation:6:4:6:1}
+m (f) = m (f ^ {\prime}) + \varepsilon , \qquad \varepsilon = \frac {1}{2} (1 - (- 1) ^ {m (f) + m (f ^ {\prime})}).
+\end{equation}
+Replacing \(f\) by \(-f\) if necessary, assume \(a_0>0\). Now write
+
+\begin{equation}\label{book:equation:6:4:7:1}
+f (X) = a _ {0} X ^ {n} + \dots + a _ {n - \nu} X ^ {\nu},
+\end{equation}
+where \(a_{n-\nu}\) is the last nonzero coefficient. Then
+
+\begin{equation*}
+f (X) = (X - c _ {l}) ^ {n _ {l}} \dots (X - c _ {r}) ^ {n _ {r}} g (X).
+\end{equation*}
+After the factor \(X^\nu\) is removed, the remaining roots of \(g\) are negative. The coefficient of \(X^\nu\) is therefore positive.
+
+\begin{equation*}
+g (X) = a _ {0} X ^ {n - m} + \dots + b X ^ {\nu}, \quad a _ {0} > 0, b > 0 (\nu \geqslant 0).
+\end{equation*}
+Thus \(a_{n-\nu} = (-1)^{m}c_{l}^{n_{l}}\ldots c_{r}^{n_{r}}b\) with \(c_{l}^{n_{l}}\ldots c_{r}^{n_{r}}b > 0\). In other words,
+
+\begin{equation}\label{book:equation:6:4:8:1}
+(- 1) ^ {m (f)} a _ {n - \nu} > 0.
+\end{equation}
+Proceed by induction on \(n = \deg f\) and assume it is true for all polynomials of degree less than \(n\). If \(\nu > 0\) in \eqref{book:equation:6:4:7:1}, so \(a_{n} = 0\), then \(f(X) = X \cdot f_{1}(X)\) and \(m(f) = m(f_{1}) = W(f)\), since \(m(f_{1}) = W(f_{1})\) by induction. It remains to consider \(a_{n} \neq 0\). Write
+
+\begin{equation*}
+f ^ {\prime} (X) = n a _ {0} X ^ {n - 1} + \dots + \mu a _ {n - \mu} X ^ {\mu - 1}, \quad a _ {n - \mu} \neq 0.
+\end{equation*}
+Then
+
+\begin{equation*}
+W (f) = W (f ^ {\prime}) + \delta , \quad \delta = \frac {1}{2} \left(1 - \frac {a _ {n} a _ {n - \mu}}{| a _ {n} a _ {n - \mu} |}\right) = 0 \;\OrLabel\; \delta = 1.
+\end{equation*}
+By \eqref{book:equation:6:4:8:1}, \((-1)^{m(f)}a_{n}>0\) and \((-1)^{m(f')}a_{n-\mu}>0\). Hence \(\delta=(1-(-1)^{m(f)+m(f')})/2\) and so \(\delta=\varepsilon\). The induction hypothesis gives \(W(f')=m(f')\). We obtain \(W(f)=m(f')+\varepsilon\), and comparison with \eqref{book:equation:6:4:6:1} gives \(m(f)=W(f)\). \BookProofEnd{}
+
+\BookStatementStart\OriginalAnchor{251}\BookStatementLabel{book:statement:6:4:corollary:unnumbered:p251}{Corollary}\textbf{\BookStatementHead{result}{Corollary} (special case of the Budan–Fourier theorem).} Suppose all roots of the polynomial \(f\) are real.
+
+The number of roots in the half-open interval \((a,b]\), counted with multiplicity, is \(W(f_a)-W(f_b)\),\footnote{Translator’s note. The original gives an open interval. The quantity \(m(f_a)\) counts roots strictly greater than \(a\), while \(m(f_b)\) counts roots strictly greater than \(b\). Thus the difference includes any roots equal to \(b\), with their multiplicities.} where
+
+\begin{equation*}
+f _ {a} (X) = f (X + a) = \sum_ {0 \leqslant k \leqslant n} \frac {f ^ {(k)} (a)}{k !} X ^ {k},
+\end{equation*}
+\begin{equation*}
+f _ {b} (X) = f (X + b) = \sum_ {0 \leqslant k \leqslant n} \frac {f ^ {(k)} (b)}{k !} X ^ {k}
+\end{equation*}
+are the Taylor expansions. See Exercise \ref{book:statement:6:4:exercise:3}.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By definition, the number \(m(f_{a})\) of positive roots of \(f_{a}\) equals the number of roots of \(f\) greater than \(a\). The same observation applies to \(f_{b}\). Thus the number of roots of \(f\) in \((a,b]\) for \(a<b\), counted with multiplicity, is \(m(f_{a}) - m(f_{b})\), which Theorem \ref{book:statement:6:4:theorem:3} expresses as \(W(f_{a}) - W(f_{b})\). \BookProofEnd{}
+
+\setcounter{subsection}{4}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:6:4:5}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Stable Polynomials}{Stable Polynomials}}
+\textbf{\thesubsection. Stable Polynomials.} A monic polynomial
+
+\begin{equation*}
+f (X) = X ^ {n} + a _ {1} X ^ {n - 1} + \dots + a _ {n - 1} X + a _ {n}
+\end{equation*}
+with real coefficients is called \emph{stable} if all its roots lie in the left half-plane (Figure \ref{book:figure:27}).
+
+\begin{equation*}
+f (\lambda) = 0, \lambda = \alpha + i \beta \Longrightarrow \alpha <   0.
+\end{equation*}
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{27}{}
+\end{minipage}\end{figure}
+
+This terminology comes from the theory of differential equations. The criteria for asymptotically stable behavior near equilibrium in physical systems, and more broadly in mechanical, engineering, or economic systems, require that
+
+\begin{equation}\label{book:equation:6:4:9:1}
+\lim _ {t \to + \infty} e ^ {\lambda t} = 0,
+\end{equation}
+where \(\lambda\) is an arbitrary root of the characteristic polynomial \(f\) associated with a differential equation of order \(n\) with constant coefficients. Euler’s formula \eqref{book:equation:5:1:15:1} of § \ref{book:section:5:1} in Chapter \ref{book:chapter:5} gives \(e^{\lambda t} = e^{\alpha t} e^{i\beta t} = e^{\alpha t} (\cos \beta t + i \sin \beta t)\). The factor \(e^{\alpha t}\) thus controls the magnitude, and condition \eqref{book:equation:6:4:9:1} is equivalent to \(\alpha < 0\).
+
+This leads to a root location problem, known as the \emph{Routh–Hurwitz problem}.\footnote{The problem was posed much earlier, in 1868, by the British physicist J. C. Maxwell. It was solved for small degrees in 1876 by the Russian engineer I. A. Vyshnegradsky in his work on the stability of governors.} The aim is to decide directly from the coefficients
+\OriginalAnchor{252}
+whether \(f\) is stable. This algebraic problem was solved in 1895. The \emph{Routh–Hurwitz criterion} reads as follows.
+
+The polynomial \(f\) is stable if and only if
+
+\begin{equation}\label{book:equation:6:4:10:1}
+\Gamma_ {1} > 0, \quad \Gamma_ {2} > 0, \quad \dots , \quad \Gamma_ {n} > 0,
+\end{equation}
+where
+
+\begin{equation*}
+\Gamma_ {k} = \left| \begin{array}{c c c c c c c c} a _ {1} & 1 & 0 & 0 & 0 & 0 & \dots & 0 \\ a _ {3} & a _ {2} & a _ {1} & 1 & 0 & 0 & \dots & 0 \\ a _ {5} & a _ {4} & a _ {3} & a _ {2} & a _ {1} & 1 & \dots & 0 \\ a _ {7} & a _ {6} & a _ {5} & a _ {4} & a _ {3} & a _ {2} & \dots & 0 \\ \hdashline a _ {2 k - 1} & a _ {2 k - 2} & a _ {2 k - 3} & a _ {2 k - 4} & a _ {2 k - 5} & a _ {2 k - 6} & \dots & a _ {k} \end{array} \right|
+\end{equation*}
+with \(a_0=1\) and \(a_s=0\) for \(s<0\) or \(s>n\). The entry in row \(i\) and column \(j\) is \(a_{2i-j}\), where \(1\leqslant i,j\leqslant k\).
+
+The proof of the Routh–Hurwitz theorem belongs in another course. Its formulation owes its elegance to determinant theory.
+
+By Theorem \ref{book:statement:6:4:theorem:1}, under conditions \eqref{book:equation:6:4:10:1} the polynomial \(f(X)\) factors into terms of the forms \(X + u\) and \(X^{2} + vX + w\), with \(u > 0\), \(v > 0\), and \(w > 0\). Thus all coefficients of a stable polynomial \(f(X)\) are positive.
+
+\begin{equation}\label{book:equation:6:4:11:1}
+a _ {1} > 0, \quad a _ {2} > 0, \quad \dots , \quad a _ {n} > 0.
+\end{equation}
+Conditions \eqref{book:equation:6:4:11:1} are therefore necessary for stability of \(f(X)\). Though insufficient in general, they allow the number of determinant inequalities \eqref{book:equation:6:4:10:1} to be reduced by roughly half. This helps because computing determinants is laborious.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:6:4:example:8}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} For \(n = 2\), the inequalities \(\Gamma_{1} > 0\) and \(\Gamma_{2} > 0\) are equivalent to the simpler conditions \(a_{1} > 0\) and \(a_{2} > 0\), as can also be seen from the quadratic formula.
+
+For \(n = 3\) the conditions reduce to \(a_{1} > 0\), \(a_{2} > 0\), \(a_{3} > 0\), and \(a_{1}a_{2} > a_{3}\), since \(\Gamma_{3} = a_{3}(a_{1}a_{2} - a_{3})\).
+
+In practice, the coefficients of polynomials and differential equations often depend on a parameter. Expressing stability conditions in terms of that parameter is a separate problem.
+
+\setcounter{subsection}{5}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:6:4:6}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Dependence of the Roots of a Polynomial on Its Coefficients}{Dependence of the Roots of a Polynomial on Its Coefficients}}
+\textbf{\thesubsection. Dependence of the Roots of a Polynomial on Its Coefficients.} The coefficients of a polynomial of fixed degree determine the multiset of its roots. This multiset depends on the coefficients
+\OriginalAnchor{253}
+continuously. After a sufficiently small change of coefficients, the roots of the two polynomials can be paired so that the paired roots are as close as desired. Multiple roots can split, and the resulting motion of the roots can be complicated. Compare the polynomials \(z^{n}\) and \(z^{n} + \varepsilon\) as \(\varepsilon \rightarrow 0\). The following theorem gives qualitative and quantitative information about such changes.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:4:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue} (Rouché).} Let \(D\subset\mathbb{C}\) be a bounded domain with a simple closed piecewise smooth boundary. Suppose the polynomials \(f_0(z)\) and \(f_1(z)\) satisfy
+
+\begin{equation*}
+| f _ {1} (z) | <   | f _ {0} (z) |
+\end{equation*}
+for all \(z\) on the boundary of \(D\). Then in \(D\) the polynomials \(f_0(z)+f_1(z)\) and \(f_0(z)\) have the same number of roots, counted with multiplicity.\footnote{Translator’s note. For the stated version of the theorem, the boundary can be taken to be a simple closed piecewise smooth curve. Zeros are counted with multiplicity. The disks used below are of this kind.}
+
+The theorem can be proved in a more general setting by elementary methods from complex analysis. We omit the proof. \BookProofEnd{}
+
+Now let \(z_{0}\) be a root of multiplicity \(k\) of \(f_{0}(z)=a_{0}z^{n}+a_{1}z^{n-1}+\ldots+a_{n}\). Consider the polynomial
+
+\begin{equation*}
+f (z) = (a _ {0} + \delta_ {0}) z ^ {n} + (a _ {1} + \delta_ {1}) z ^ {n - 1} + \dots + (a _ {n} + \delta_ {n}) = f _ {0} (z) + f _ {1} (z)
+\end{equation*}
+with \(|\delta_i| < \delta\), where \(\delta > 0\) is an arbitrarily small real number. Consider the disk \(D = \{z \in \mathbb{C} : |z - z_0| < \varepsilon\}\) centered at \(z_0\). Choose the radius \(\varepsilon > 0\) so small that \(z_0\) is the only root of \(f_0(z)\) in the closed disk \(\overline{D}\). The function \(|f_0(z)|\) is continuous and nonzero on the circle \(|z - z_0| = \varepsilon\), the boundary of \(D\), so \(\mu = \inf_{|z - z_0| = \varepsilon} |f_0(z)| > 0\). Take \(\delta\) small enough that for \(|z - z_0| = \varepsilon\) we have \(|f_1(z)| < \mu\). Rouché's theorem now applies, and \(f(z)\) and \(f_0(z)\) each have, inside \(D\), exactly \(k\) roots, counted with multiplicity. In particular, a simple root (\(k = 1\)) remains simple under a small change of the coefficients, and moves only slightly.
+
+To locate all the roots of \(f(z)\) at once, choose pairwise disjoint disks around the distinct roots of \(f_0(z)\) with radii less than the prescribed \(\varepsilon\). Each disk retains its number of roots counted with multiplicity as long as the coefficient perturbation is smaller than the least of the positive bounds \(\delta\) found for the disks.
+
+The result can also be stated as follows.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:4:theorem:5}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Let \(f_{0}(z)=z^{n}+a_{1}z^{n-1}+\ldots+a_{n}\) be a monic complex polynomial and let \(c_{1},\ldots,\allowbreak c_{n}\) be its roots. For every \(\varepsilon\in\mathbb{R},\;\varepsilon>0\), there is a \(\delta\in\mathbb{R},\;\delta>0\), such that every monic polynomial \(f(z)=z^{n}+a_{1}^{\prime}z^{n-1}+\ldots+a_{n}^{\prime}\) satisfying \(|a_{j}^{\prime}-a_{j}|<\delta,1\leqslant j\leqslant n\), admits the factorization \(f(z)=\prod_{j=1}^{n}(z-c_{j}^{\prime})\), where \(|c_{j}^{\prime}-c_{j}|<\varepsilon,1\leqslant j\leqslant n\).
+
+There is also a proof independent of \hyperref[book:statement:6:4:theorem:4]{Rouché’s theorem}. See, for example, \emph{American Mathematical Monthly}, vol. 96, no. 4, 1989.
+
+\setcounter{subsection}{6}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:6:4:7}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Computing the Roots of a Polynomial}{Computing the Roots of a Polynomial}}
+\OriginalParagraphAnchor{254}%
+\textbf{\thesubsection. Computing the Roots of a Polynomial.} A complete solution of the root location problem can be costly, especially if it includes complex roots, which must be confined to regions of the plane \(\mathbb{C}\). We briefly consider methods for computing an already isolated root to a specified accuracy.
+
+Suppose we know a sufficiently narrow interval \((a,b)\) containing exactly one real root \(c\) of the polynomial \(f(x)\), and that this root is simple. Suppose neither endpoint is a root. Then \(f(a)f(b)<0\). Divide the interval into ten equal parts. If an interior division point is a root, we have found \(c\). Otherwise exactly one subinterval \((a_1,b_1)\) satisfies \(f(a_1)f(b_1)<0\), so \(c\in(a_1,b_1)\). Repeat, stopping whenever we find the root and otherwise choosing the part with opposite signs at its endpoints. After \(k\) steps, the endpoints of the remaining interval approximate the root with error less than \((b-a)10^{-k}\). This trial method, using decimal subdivision into ten parts or binary subdivision by bisection, is convenient when high precision is unnecessary and only elementary computing tools are available.\footnote{Translator’s note. If the root is an interior division point, no subinterval has endpoints with opposite signs. The calculation has already finished in this case. The absolute error bound depends on the length of the original interval.}
+
+Lobachevsky’s method is general but laborious. It approximates all roots simultaneously, including the complex roots, without first isolating them. The root-squaring steps mainly estimate the moduli. Distinguishing roots of equal modulus requires supplementary steps.
+
+The method of linear interpolation, or \emph{false position}, is widely used. It approximates the root by the number \(c_{(1)}\) that divides the interval \((a, b)\) into parts proportional to \(|f(a)|\) and \(|f(b)|\). In other words,
+
+\begin{equation*}
+\frac {c _ {(1)} - a}{b - c _ {(1)}} = - \frac {f (a)}{f (b)}, \qquad c _ {(1)} = \frac {b f (a) - a f (b)}{f (a) - f (b)}.
+\end{equation*}
+The corresponding arc of the curve \(y = f(x)\) is replaced by a chord (Figure \ref{book:figure:28}).
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{28}{}
+\end{minipage}\end{figure}
+
+\OriginalParagraphAnchor{255}%
+We can repeat the process to obtain a new approximation \(c_{(2)}\), and so on.
+
+In a sufficiently small neighborhood \((a, b)\) of the root \(c\), we can instead approximate the curve by a tangent segment at one point. Let \(c_{0}\) be an approximation to the root, with \(c_{0} = a\) in Figure \ref{book:figure:28}. We replace the function \(f\) near \(c_0\) by its linear approximation
+
+\begin{equation*}
+L(x)=f(c_0)+f^{\prime}(c_0)(x-c_0).
+\end{equation*}
+The next approximation is found by solving \(L(c_1)=0\). When \(f'(c_0)\ne 0\), this gives \(c_{1} = c_{0} - f(c_{0})/f'(c_{0})\). Define
+
+\begin{equation}\label{book:equation:6:4:12:1}
+c _ {k + 1} = c _ {k} - \frac {f (c _ {k})}{f ^ {\prime} (c _ {k})}, \quad k = 0, 1, 2, \dots
+\end{equation}
+Suppose all terms of \eqref{book:equation:6:4:12:1} are defined and \(c_k\to\bar c\) as \(k\to\infty\). Rewrite \eqref{book:equation:6:4:12:1} as \((c_k-c_{k+1})f'(c_k)=f(c_k)\) and pass to the limit. By continuity, \(f(\bar c)=0\). With a suitable initial point \(c_0\), all iterates stay in a closed neighborhood of \(c\) contained in \((a,b)\), and \(\bar c=c\). Figure \ref{book:figure:28} shows one of the four possible configurations according to the behavior of the first two derivatives \(f'(x)\), \(f''(x)\) on \((a,b)\). The remaining cases are left to the reader.
+
+Newton's method is commonly used and converges rapidly under suitable conditions. Elementary analysis shows that if
+
+\begin{equation*}
+| f^{\prime} (x) | \geqslant M _ {1} > 0, \quad | f ^ {\prime \prime} (x) | \leqslant M _ {2} \quad \ForLabel \quad x \in [ a, b ]
+\end{equation*}
+then \(|c_1-c|\leqslant\frac{M_2}{2M_1}|c_0-c|^2\) for \(c_0\in[a,b]\).\footnote{\label{trnote:newton-linearization}Translator’s note. The original writes the tangent-line approximation as an equality for the function values and omits the first derivative in the lower bound. Taylor’s formula gives \(f(c)=L(c)+f''(\xi)(c-c_0)^2/2=0\). Using \(L(c_1)=0\) and dividing by \(f'(c_0)\) yields the displayed error bound.} Choose \(\rho>0\) so that \([c-\rho,c+\rho]\subset(a,b)\) and \(\frac{M_2}{2M_1}\rho\leqslant q<1\). Take \(c_0\) in this closed neighborhood. Then
+
+\begin{equation*}
+|c_1-c|\leqslant \frac{M_2}{2M_1}|c_0-c|^2\leqslant q|c_0-c|\leqslant\rho.
+\end{equation*}
+By induction, all iterates stay in this neighborhood and \(|c_k-c|\leqslant q^k|c_0-c|\). Repeated use of the quadratic estimate gives \(\frac{M_2}{2M_1}|c_k-c|\leqslant q^{2^k}\). This is called \emph{quadratic}, or superexponential, convergence of the approximations to the root \(c\). The same iteration (12) can be used to compute complex roots of polynomials in \(\mathbb{C}[z]\).
+
+These outlines establish the methods. Their implementation and the choice of efficient numerical procedures are topics in numerical analysis.
+
+\setcounter{subsection}{7}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:6:4:8}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Rational Roots of Integer Polynomials}{Rational Roots of Integer Polynomials}}
+\OriginalParagraphAnchor{256}%
+\textbf{\thesubsection. Rational Roots of Integer Polynomials.} In Subsection \ref{book:subsection:5:3:4} of § \ref{book:section:5:3} in Chapter \ref{book:chapter:5} we discussed polynomials over \(\mathbb{Q}\) and \(\mathbb{Z}\) and the problem of factoring a polynomial over \(\mathbb{Q}\) into irreducible factors. We now consider the simpler problem of finding the rational linear factors of a polynomial \(f \in \mathbb{Q}[X]\), or equivalently its rational roots. Multiplying \(f\) by a common denominator of its coefficients gives a polynomial in \(\mathbb{Z}[X]\), so we can restrict attention to integer polynomials.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:4:theorem:6}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Suppose the reduced fraction \(p/q\) is a root of the polynomial \(f(X)=a_{0}X^{n}+a_{1}X^{n-1}+\ldots+a_{n}\in\mathbb{Z}[X], a_{0}a_{n}\neq0\).
+
+Then \(p\mid a_n\) and \(q\mid a_0\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By hypothesis,
+
+\begin{equation*}
+a _ {0} \left(\frac {p}{q}\right) ^ {n} + a _ {1} \left(\frac {p}{q}\right) ^ {n - 1} + \dots + a _ {n - 1} \frac {p}{q} + a _ {n} = 0.
+\end{equation*}
+Multiplying both sides by \(q^n\) gives
+
+\begin{equation*}
+a _ {0} p ^ {n} + a _ {1} p ^ {n - 1} q + \dots + a _ {n - 1} p q ^ {n - 1} + a _ {n} q ^ {n} = 0,
+\end{equation*}
+\begin{equation*}
+a _ {0} p ^ {n} = q (- a _ {1} p ^ {n - 1} - \dots - a _ {n - 1} p q ^ {n - 2} - a _ {n} q ^ {n - 1}).
+\end{equation*}
+Thus \(q|a_{0}p^{n}\). Since \(q\) and \(p\) are relatively prime, \(q|a_{0}\). Similarly, the equality
+
+\begin{equation*}
+a_n q^n = p(-a_0p^{n-1}-a_1p^{n-2}q-\cdots-a_{n-1}q^{n-1})
+\end{equation*}
+implies \(p|a_{n}\).\footnote{\label{trnote:rational-root-test}Translator’s note. In the original, the first coefficient in parentheses is printed as \(a_1\), and the constant coefficient \(a_n\) is left inside the parentheses. Once \(a_nq^n\) is isolated, the coefficients on the right run from \(a_0\) to \(a_{n-1}\), giving the divisibility statement for the numerator.}
+
+\BookStatementStart\BookStatementLabel{book:statement:6:4:corollary:unnumbered:p256}{Corollary}\textbf{\BookStatementHead{result}{Corollary.}} Every rational root of a monic polynomial with integer coefficients is an integer.
+
+If the constant term is zero, first remove the zero root with its multiplicity by factoring out the highest power of \(X\). To check for nonzero rational roots of a polynomial with rational coefficients, list the divisors of the constant term and leading coefficient, form the reduced fractions allowed by the theorem, and test each fraction by substitution. Horner’s scheme can be used for this last step. If all tests fail, the polynomial has no nonzero rational roots.
+
+It is helpful to start the search with \(\pm 1\). Computing \(f(1)\) and \(f(-1)\) is straightforward. Now, if an integer \(c\ne\pm1\) is a root of \(f(X)\), then \(f(X) = (X - c)q(X)\) where \(q(X) = b_{0}X^{n-1} + b_{1}X^{n-2} + \ldots + b_{n-1}\). Horner’s scheme shows that \(b_{i} \in \mathbb{Z}\) for \(0 \leqslant i \leqslant n - 1\). Consequently, the quotients
+
+\begin{equation*}
+\frac {f (1)}{c - 1} = - q (1), \quad \frac {f (- 1)}{c + 1} = - q (- 1)
+\end{equation*}
+\OriginalAnchor{257}
+must also be integers. Suppose \(d\in\mathbb Z\), \(d\ne\pm1\), and \(d\mid a_n\). If either \(f(1)/(d-1)\) or \(f(-1)/(d+1)\) fails to be an integer, then \(f(d) \neq 0\). Both \(f(1)/(d-1)\) and \(f(-1)/(d+1)\) may be integers even when \(f(d) = 0\) fails.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:6:4:example:9}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let \(f(X) = X^{5} + 2X^{4} - 15X^{3} - 2X + 6\). We have \(f(1) = -8\) and \(f(-1) = 24\). The divisors \(d = \pm 6\) can be excluded at once because \(d + 1\) does not divide 24. On the other hand, for \(d = 2\) we have \(f(1)/(2 - 1) \in \mathbb{Z}\) and \(f(-1)/(2 + 1) \in \mathbb{Z}\), yet \(f(2) \neq 0\). The same goes for \(d = -3\). The divisor \(d = 3\) is an integer root.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:6:4:exercise:1}Let \(f(X) = a_{0}X^{n} + a_{1}X^{n-1} + \ldots + a_{n}\) be a real polynomial of degree \(n\). Show how upper bounds for the positive roots of \(f(X)\), \(X^{n}f(1/X)\), \(f(-X)\), and \(X^{n}f(-1/X)\) give lower and upper bounds on both the positive and the negative roots of \(f(X)\).
+
+\BookExerciseStart{2}{}{book:statement:6:4:exercise:2}In the notation of Exercise \ref{book:statement:6:4:exercise:1}, let \(a_{0} > 0\), let \(m\) be the least index with \(a_{m} < 0\), and let \(B\) be the maximum absolute value among the negative coefficients. Show that
+
+\begin{equation*}
+c \leqslant 1 + \sqrt [ m ]{B / a _ {0}}
+\end{equation*}
+\BookExerciseContinue{}for every positive real root of \(f(X)\).
+
+\BookExerciseContinue{}Hint. For \(x > 1\), begin with the estimate
+
+\begin{equation*}
+f(x) \geqslant a_{0}x^{n} - B\frac{x^{n-m+1}-1}{x-1} >\frac{x^{n-m+1}}{x-1}[a_{0}x^{m-1}(x-1)-B].
+\end{equation*}
+\BookExerciseStart{3}{}{book:statement:6:4:exercise:3}Let \(P\) be a field of characteristic zero and let \(a \in P\). Every polynomial \(f \in P[X]\) of degree \(n\) satisfies the following formula, called \emph{Taylor’s formula}.
+
+\begin{equation*}
+f (X) = f (a) + \frac {f ^ {\prime} (a)}{1 !} (X - a) + \frac {f ^ {\prime \prime} (a)}{2 !} (X - a) ^ {2} + \dots + \frac {f ^ {(n)} (a)}{n !} (X - a) ^ {n}.
+\end{equation*}
+\BookExerciseContinue{}Hint. Differentiate the formal expression \(f(X) = \sum b_{i}(X - a)^{i}\) a total of \(k\) times and set \(X = a\).
+
+\BookExerciseStart{4}{}{book:statement:6:4:exercise:4}Show that if \(f(a) > 0\) and \(f'(a) > 0, \ldots, f^{(n)}(a) > 0\) for a real polynomial \(f(X)\) of degree \(n\) with positive leading coefficient \(a_{0}\), then \(f(c) = 0\) and \(c > 0 \implies c < a\).
+
+\BookExerciseContinue{}Hint. Apply Exercise \ref{book:statement:6:4:exercise:3}.
+
+\BookExerciseStart{5}{}{book:statement:6:4:exercise:5}Use Descartes’ rule of signs to find the signs of the discriminants of \(X^{5}-X^{2}+1\) and \(X^{3}-6X-9\). See the remark at the end of Subsection \ref{book:subsection:6:4:1}.
+
+\BookExerciseStart{6}{}{book:statement:6:4:exercise:6}Can the polynomials \(X^{5} - X - 1\), \(X^{3} + aX + b \in \mathbb{Q}[X]\) have a common complex root? Recall from Exercise \ref{book:statement:6:1:exercise:11} of § \ref{book:section:6:1} that \(X^{5} - X - 1\) is irreducible over \(\mathbb{Q}\).
+
+\BookExerciseStart{7}{}{book:statement:6:4:exercise:7}Show that the roots of \(f(X) = X^{5} + uX^{4} + vX^{3} + w \in \mathbb{R}[X]\), with constant term \(w \neq 0\), cannot all be real.
+
+\BookExerciseContinue{}Hint. Pass to the reciprocal polynomial \(X^{5}f(1/X)\) and use formulas \eqref{book:equation:6:1:12:1} of § \ref{book:section:6:1} and \eqref{book:equation:6:2:8:1} of § \ref{book:section:6:2}.
+
+\BookExerciseStart{8}{}{book:statement:6:4:exercise:8}Every polynomial \(f(X)\) satisfying \(f(x) \geqslant 0\) for all \(x \in \mathbb{R}\) can be expressed as
+
+\begin{equation*}
+f (X) = g (X) ^ {2} + h (X) ^ {2},
+\end{equation*}
+\BookExerciseContinue{}with \(g,h\in\mathbb R[X]\).
+
+\BookExerciseContinue{}\OriginalAnchor{258}Hint. Treat the zero polynomial separately. For nonzero \(f(X)\), apply Theorem \ref{book:statement:6:4:theorem:1}. The leading coefficient is positive and every real root has even multiplicity. The constant factor and the product of the linear factors thus form a square. Each remaining quadratic factor is of the form \((X+a)^2+b^2\). Use the formal identity
+
+\begin{equation*}
+(p ^ {2} + q ^ {2}) (r ^ {2} + s ^ {2}) = (p r + q s) ^ {2} + (p s - q r) ^ {2},
+\end{equation*}
+\BookExerciseContinue{}which follows from the identity \(|p + iq|^{2}|r - is|^{2} = |(p + iq)(r - is)|^{2}\).
+
+\BookExerciseStart{9}{}{book:statement:6:4:exercise:9}Derive the stability criteria for polynomials of degrees 3 and 4. For \(n = 4\), write the criterion as
+
+\begin{equation*}
+a _ {1} > 0, \quad a _ {4} > 0, \quad a _ {1} a _ {2} > 0, \quad a _ {3} (a _ {1} a _ {2} - a _ {3}) > a _ {1} ^ {2} a _ {4}.
+\end{equation*}
+\BookExerciseContinue{}Hint. Write \(f(X) = X^{3} + aX^{2} + bX + c = (X^{2} + \alpha X + \beta)(X + \theta)\), where \(a = \alpha + \theta\), \(b = \beta + \alpha\theta\), \(c = \beta\theta\), and \(\alpha, \beta, \theta \in \mathbb{R}\). Stability of \(f(X)\) is equivalent to stability of the two polynomials \(X^{2} + \alpha X + \beta\) and \(X + \theta\), that is, to \(\alpha > 0\), \(\beta > 0\), and \(\theta > 0\). Verify that this is equivalent to \(a > 0\), \(b > 0\), \(c > 0\), and \(ab - c > 0\). Apply analogous reasoning to a real polynomial of degree 4.
+
+\BookExerciseStart{10}{}{book:statement:6:4:exercise:10}Does the numerator \(f(X)\) of the reduced rational fraction
+
+\begin{equation*}
+\frac {f (X)}{g (X)} = \frac {3}{X + 2} + \frac {1}{(X - 1) ^ {2}} - \frac {2}{X - 1} + \frac {X - 3}{X ^ {2} + 1},
+\end{equation*}
+\BookExerciseContinue{}have any real roots?
+
+\BookExerciseStart{11}{}{book:statement:6:4:exercise:11}Consider the polynomial irreducible over \(\mathbb{Q}\) given by \(f(z)=z^{3}-7z-7\). Show that all three of its roots are real and lie in the interval \((-2,4)\). Compute the positive root by Newton’s method to three decimal places.
+
+\BookExerciseStart{12}{}{book:statement:6:4:exercise:12}Use \hyperref[book:statement:6:4:theorem:4]{Rouché’s theorem} (Theorem \ref{book:statement:6:4:theorem:4}) to show that \(f(z) = z^{5} + 5z^{2} - 3\) has two roots in the unit disk and three in the annulus between the circles \(|z| = 1\) and \(|z| = 2\).
+
+\BookExerciseStart{13}{}{book:statement:6:4:exercise:13}How many real roots does the polynomial \(z^{4} + 12z^{2} + 5z - 9\) have?
+
+\BookExerciseStart{14}{}{book:statement:6:4:exercise:14}The Legendre polynomials \(P_{0}(X)=1\), \(P_{1}(X)=X,\ldots,\allowbreak P_{n}(X),\ldots\) are defined for \(m\geqslant2\) by the recurrence
+
+\begin{equation*}
+m P _ {m} (X) - (2 m - 1) X P _ {m - 1} (X) + (m - 1) P _ {m - 2} (X) = 0.
+\end{equation*}
+\BookExerciseContinue{}Show the following.
+
+\BookLabelledDisplay{2}{a)}{%
+P _ {n} (1) = 1, P _ {n} (- 1) = (- 1) ^ {n};
+}
+\BookHangingLabel{2}{b)}\(\{P_n, P_{n-1}, \ldots, P_0\}\) is a Sturm sequence for \(P_n(X)\) on \([-1, 1]\).
+
+\BookHangingLabel{2}{c)}\(P_{n}(X)\) has \(n\) distinct roots in the interval \((-1, 1)\).

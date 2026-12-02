@@ -1,0 +1,14 @@
+% Copyright 2026 Yuan-Hang Zhang. All rights reserved.
+% Adapted from the exercise solution layout in Part II of this translation.
+\makeatletter
+\def\BookAnswerLabel book:statement:#1:#2:exercise:#3\@nil{book:solution:#1.#2.#3}
+\def\BookQuestionLabel #1.#2.#3\@nil{book:statement:#1:#2:exercise:#3}
+\renewcommand{\BookExerciseNumber}[2]{\hyperref[\BookAnswerLabel #2\@nil]{#1}}
+\newcommand{\BookSolutionSection}[3]{%
+  \par\addvspace{.8\baselineskip}\noindent
+  {\heiti\bfseries \S~#2\quad #3}\par\nobreak\smallskip}
+\newcommand{\BookSolution}[1]{%
+  \par\addvspace{.65\baselineskip}\noindent
+  \BookStatementLabel{book:solution:#1}{#1}%
+  \textbf{\hyperref[\BookQuestionLabel #1\@nil]{#1}}\quad\ignorespaces}
+\makeatother

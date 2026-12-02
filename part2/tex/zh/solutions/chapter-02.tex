@@ -1,0 +1,305 @@
+\BookSolutionSection{2}{1}{向量空间的线性映射}
+
+\BookSolution{2.1.1}
+按题给顺序，把矩阵的第一、第二行依次写入坐标列。左乘 \(A\) 时，矩阵各列分别被 \(A\) 变换，结果对应坐标列
+\[
+\begin{pmatrix}
+a_1x_1+a_2x_3\\
+a_1x_2+a_2x_4\\
+a_3x_1+a_4x_3\\
+a_3x_2+a_4x_4
+\end{pmatrix}.
+\]
+右乘 \(A\) 时，矩阵各行分别右乘 \(A\)，结果对应坐标列
+\[
+\begin{pmatrix}
+a_1x_1+a_3x_2\\
+a_2x_1+a_4x_2\\
+a_1x_3+a_3x_4\\
+a_2x_3+a_4x_4
+\end{pmatrix}.
+\]
+在两个坐标列的每一行依次读出 \(x_1,x_2,x_3,x_4\) 的系数，即分别得到题给的 \(M_{f_L}\)、\(M_{f_R}\)。两列都是线性表达式，也直接说明了两映射的线性性。
+
+\BookSolution{2.1.2}
+\BookHangingLabel{1}{a)}
+商空间的加法和数乘定义给出
+\[
+f(\alpha x+\beta y)=(\alpha x+\beta y)+L
+=\alpha(x+L)+\beta(y+L).
+\]
+其核为 \(L\)，像为 \(V/L\)，秩为 \(\dim(V/L)\)。
+
+\BookHangingLabel{1}{b)}
+形式求导、乘以 \(t\) 和取差都是线性运算，且 \(tu'-u\) 的次数不超过 \(u\) 的次数。对单项式 \(t^j\) 有 \(f(t^j)=(j-1)t^j\)。故核由所有满足 \(0\leqslant j<n\) 且 \(j-1=0\) 在基域中成立的 \(t^j\) 张成，秩为 \(n\) 减去这些指标的个数。
+
+特征为零且 \(n\geqslant2\) 时，核为 \(\mathfrak K t\)，秩为 \(n-1\)。特征为 \(p>0\) 且 \(n\geqslant2\) 时，这些指标为 \(1,1+p,\ldots,1+p\lfloor(n-2)/p\rfloor\)，秩为 \(n-1-\lfloor(n-2)/p\rfloor\)。当 \(n=1\) 时，映射在常数上为负恒等，核为零，秩为 \(1\)。
+
+\BookSolution{2.1.3}
+矩阵乘法对每个变量分别线性，故
+\(C^{-1}(\alpha X+\beta Y)C=\alpha C^{-1}XC+\beta C^{-1}YC\)。
+又由结合律，
+\[
+f_C(X)f_C(Y)=C^{-1}X(CC^{-1})YC=C^{-1}(XY)C=f_C(XY).
+\]
+其逆映射为 \(f_{C^{-1}}\)，因此 \(f_C\) 也是矩阵代数的自同构。
+
+\BookSolutionSection{2}{2}{线性算子代数}
+
+\BookSolution{2.2.1}
+在标准基中，\(J_pe_j=e_{j-1}\)（\(2\leqslant j\leqslant p\)），且 \(J_pe_1=0\)。\(N_pe_j=je_{j+1}\)（\(1\leqslant j<p\)），且 \(N_pe_p=0\)。反复施加 \(J_p\) 会降低指标，施加 \(N_p\) 则升高指标。经过 \(p\) 次，两种操作在每个基向量上都得到零，故 \(J_p^p=N_p^p=0\)。
+
+\BookSolution{2.2.2}
+按题给尺寸，乘积 \(ABC,BCA,CAB\) 分别为 \(n,p,q\) 阶方阵。展开对角元得
+\[
+\operatorname{tr}(ABC)=\sum_{i=1}^n\sum_{j=1}^p\sum_{k=1}^q a_{ij}b_{jk}c_{ki}.
+\]
+另两个迹分别把被加项写成 \(b_{jk}c_{ki}a_{ij}\) 和 \(c_{ki}a_{ij}b_{jk}\)，求和遍历同一指标组。由于标量乘法可交换，三者相等。
+
+\BookSolution{2.2.3}
+固定一组基后，一个自同构由这组基的像唯一确定，而该像可以是任意一组有序基。已经选定 \(i\) 个线性无关的基向量的像后，下一向量必须在它们的 \(p^i\) 个线性组合之外。因此
+\[
+|GL_n(\mathbb F_p)|=\prod_{i=0}^{n-1}(p^n-p^i).
+\]
+
+\BookSolution{2.2.4}
+在任意特征下，\(\operatorname{tr}\) 都是非零线性泛函，因为矩阵单位 \(E_{11}\) 的迹为 \(1\)。故当 \(n\geqslant1\) 时，其核为余维数 \(1\) 的向量子空间。又由迹的循环性，
+\(\operatorname{tr}[A,B]=\operatorname{tr}(AB)-\operatorname{tr}(BA)=0\)。
+因此两个迹零算子的李括号仍为迹零算子，所求空间是李子代数。
+
+\BookSolution{2.2.5}
+考虑 \(\mathcal B\) 在 \(\operatorname{Im}\mathcal A\) 上的限制。此限制的像为 \(\operatorname{Im}(\mathcal B\mathcal A)\)，核为 \(\operatorname{Im}\mathcal A\cap\ker\mathcal B\)。对这个限制使用秩与核维数公式即得
+\[
+\operatorname{rank}\mathcal A
+=\operatorname{rank}(\mathcal B\mathcal A)
++\dim(\operatorname{Im}\mathcal A\cap\ker\mathcal B).
+\]
+
+\BookSolution{2.2.6}
+由于 \(\operatorname{Im}(\mathcal A\mathcal C)\subseteq\operatorname{Im}\mathcal A\)，和 \(\ker\mathcal B\) 相交后仍有同样的包含关系。由上一题，
+\[
+\begin{aligned}
+\operatorname{rank}(\mathcal A\mathcal C)-\operatorname{rank}(\mathcal B\mathcal A\mathcal C)
+&=\dim\bigl(\operatorname{Im}(\mathcal A\mathcal C)\cap\ker\mathcal B\bigr)\\
+&\leqslant \dim(\operatorname{Im}\mathcal A\cap\ker\mathcal B)\\
+&=\operatorname{rank}\mathcal A-\operatorname{rank}(\mathcal B\mathcal A).
+\end{aligned}
+\]
+移项即得所要求的不等式。
+
+\BookSolution{2.2.7}
+将 \(\mathcal A^{i-1}\) 限制在 \(\ker\mathcal A^i\) 上。它的核是 \(\ker\mathcal A^{i-1}\)。它的像包含在 \(\operatorname{Im}\mathcal A^{i-1}\cap\ker\mathcal A\) 中。反过来，若 \(y=\mathcal A^{i-1}x\) 且 \(\mathcal Ay=0\)，则 \(\mathcal A^ix=0\)，故 \(y\) 属于这个像。秩与核维数公式给出所求等式。更一般地，这个限制给出同构
+\[
+\ker\mathcal A^i/\ker\mathcal A^{i-1}
+\simeq \operatorname{Im}\mathcal A^{i-1}\cap\ker\mathcal A,
+\]
+在无限维情形下，这个商空间形式仍成立。
+
+\BookSolution{2.2.8}
+设 \(C=P+iQ\) 为可逆复矩阵且 \(CA=BC\)，其中 \(P,Q\) 是实矩阵。比较实部、虚部，得到 \(PA=BP\)、\(QA=BQ\)。所以任意实数 \(s\) 都满足
+\((P+sQ)A=B(P+sQ)\)。实多项式 \(d(s)=\det(P+sQ)\) 非零，因为 \(d(i)=\det C\ne0\)。它的实根只有有限多个，可取实数 \(s\) 使 \(P+sQ\) 可逆，于是 \(A,B\) 在实数域上相似。
+
+\BookSolution{2.2.9}
+\BookHangingLabel{1}{a)}
+若多项式 \(f\) 零化 \(\mathbf v\)，将 \(f\) 除以 \(\mu_{\mathcal A,\mathbf v}\)。余式也零化 \(\mathbf v\)，而次数比最小多项式低，故只能为零。取 \(f=\mu_{\mathcal A}\)，得所求整除关系。
+
+\BookHangingLabel{1}{b)}
+零空间中取 \(\mathbf a=0\)，此时两个最小多项式均为 \(1\)。其余情形下，写 \(\mu_{\mathcal A}=\mu=\prod_j q_j\)，其中 \(q_j=p_j^{e_j}\)，各 \(p_j\) 为互异的首一不可约多项式。令 \(m_j=\mu/q_j\)。由于 \((\mu/p_j)(\mathcal A)\ne0\)，可取 \(w_j\) 使 \((\mu/p_j)(\mathcal A)w_j\ne0\)。置 \(v_j=m_j(\mathcal A)w_j\)，则
+\[
+q_j(\mathcal A)v_j=0,\qquad
+(q_j/p_j)(\mathcal A)v_j\ne0.
+\]
+最小多项式整除 \(q_j\)，却不整除 \(q_j/p_j\)，故 \(\mu_{\mathcal A,v_j}=q_j\)。
+
+令 \(\mathbf a=\sum_jv_j\)。若 \(f(\mathcal A)\mathbf a=0\)，对等式施加 \(m_j(\mathcal A)\)。由于 \(q_k\mid m_j\) 对 \(k\ne j\) 成立，得 \(m_j(\mathcal A)f(\mathcal A)v_j=0\)。又 \(q_j(\mathcal A)f(\mathcal A)v_j=0\)，而 \(q_j,m_j\) 互素。对它们的贝祖等式代入 \(\mathcal A\) 即得 \(f(\mathcal A)v_j=0\)。所以每个 \(q_j\) 都整除 \(f\)，从而其乘积 \(\mu\) 整除 \(f\)。这就给出了所求向量。
+
+\BookSolution{2.2.10}
+\BookHangingLabel{1}{a)}
+由第一条等式，\(V_1\subseteq W+U\)。第二条等式给出 \(\mathcal P_2(W+U)=V_2\)。给定 \(v\in V\)，可取 \(y\in W+U\) 使 \(\mathcal P_2y=\mathcal P_2v\)。此时 \(v-y\in V_1\subseteq W+U\)，故 \(v\in W+U\)。
+
+\BookHangingLabel{1}{b)}
+将 \(\mathcal P_2\) 作用于 \(V=W+U\) 即得 \(V_2=W_2+\mathcal P_2(U)\)。若 \(v\in V_1\)，写 \(v=w+u\)，其中 \(w=w_1+w_2\in W_1\oplus W_2\)、\(u\in U\)。则 \(0=w_2+\mathcal P_2u\)。由 \(\mathcal P_2(U)\cap W_2=\{0\}\)，有 \(w_2=0\)、\(u\in V_1\)，故 \(V_1=W_1+(U\cap V_1)\)。同样地，若 \(w\in W\cap U\)，则 \(\mathcal P_2w\in W_2\cap\mathcal P_2(U)=\{0\}\)，故 \(w\in W_1\cap U\)。反向包含显然成立。
+
+\BookSolution{2.2.11}
+先证明，在任意域上，迹为零的非标量算子均可表示为对角元全为零的矩阵。对维数归纳，维数 \(1\) 时迹零矩阵只能是零矩阵。设 \(A\) 非标量。必有 \(v,Av\) 线性无关，否则每条直线都不变，基向量 \(e_i\) 都是特征向量，而 \(e_i+e_j\) 也为特征向量迫使它们的特征值全相等。
+
+令 \(w_1=Av\)，取含 \(w_1\) 的 \(\mathfrak K v\) 的补空间 \(W\)，并把 \(w_1\) 补成 \(W\) 的一组基。令 \(B\) 为先在 \(W\) 上作用 \(A\)、再沿 \(\mathfrak K v\) 投影回 \(W\) 的算子。因为 \(Av\in W\)，按基 \((v,w_1,\ldots)\) 写出的 \(A\) 的第一个对角元为零，故 \(\operatorname{tr}B=\operatorname{tr}A=0\)。若 \(B=0\)，已经得到所要求的基。若 \(B\) 非标量，可用归纳假设在 \(W\) 中选基，使 \(B\) 的对角元全为零。
+
+余下的情形是 \(B=\lambda E_W\)、\(\lambda\ne0\)。由迹零知 \(\dim W\geqslant2\)。把第二个基向量 \(w_2\) 换成 \(w_2'=w_2+v\)，得到新的补空间 \(W'\)。仍有 \(Av=w_1\in W'\)，故新压缩算子 \(B'\) 的迹为零。写 \(Aw_2=\beta v+\lambda w_2\)，则
+\[
+A w_2'=(\beta-\lambda)v+\lambda w_2'+w_1.
+\]
+所以 \(B'w_2'=\lambda w_2'+w_1\)，新压缩是非标量算子，可以对它应用归纳假设。由此完成非标量情形的证明。
+
+在特征为零时，若 \(A=\lambda E\) 且 \(\operatorname{tr}A=n\lambda=0\)，则 \(\lambda=0\)。连同前证，这就是习题 11。
+
+\BookSolution{2.2.12}
+特征为 \(p>0\) 且 \(p\nmid n\) 时，零迹的标量矩阵仍为零。非标量情形由上一题的证明覆盖，所以此时结论对任意迹零矩阵成立。
+
+当 \(p\mid n\) 时，\(E\) 的迹为 \(n=0\)（在 \(\mathfrak K\) 中），但 \(E\) 的所有相似矩阵都等于 \(E\)，对角元都是 \(1\)。更一般地，此时恰是非零标量矩阵构成反例。故要使结论对任意阶的所有零迹矩阵成立，特征为零的限制不可删。对给定阶 \(n\)，只需在基域中有 \(n\ne0\)。
+\BookSolutionSection{2}{3}{不变子空间与特征向量}
+
+\BookSolution{2.3.1}
+正交性给出 \(A_iA_j=0\)（\(i\ne j\)），而 \(A_i^2=A_i\)。展开 \(A^2\) 时仅留下对角项，故 \(A^2=A\)。同理，\(AA_i=A_i^2=A_i=A_iA\)。因此
+\[
+(E-A)^2=E-2A+A^2=E-A,\qquad
+(E-A)A_i=A_i(E-A)=0.
+\]
+加入 \(A_m=E-A\) 后，各项相加为 \(E\)，所以所得正交组完备。
+
+\BookSolution{2.3.2}
+令 \(E_{ij}\) 为矩阵单位，记 \(D_{ij}=\mathcal D(E_{ij})\)。则 \(D_{ij}D_{kl}=\delta_{jk}D_{il}\)。若 \(D_{11}=0\)，由 \(D_{ij}=D_{i1}D_{11}D_{1j}\) 可知所有 \(D_{ij}=0\)，与 \(\mathcal D\ne0\) 矛盾。取 \(0\ne v_1\in\operatorname{Im}D_{11}\)，有 \(D_{11}v_1=v_1\)。对各 \(j\) 令 \(v_j=D_{j1}v_1\)。将 \(D_{1k}\) 作用于 \(\sum_j c_jv_j=0\)，得到 \(c_kv_1=0\)，故这些向量构成一组基。
+
+因为 \(D_{ij}v_k=\delta_{jk}v_i\)，在这组基下 \(D_{ij}\) 的矩阵就是 \(E_{ij}\)。令 \(P\) 的第 \(j\) 列为 \(v_j\)，则 \(\mathcal D(E_{ij})=PE_{ij}P^{-1}\)。线性延拓得 \(\mathcal D(X)=PXP^{-1}=f_C(X)\)，其中 \(C=P^{-1}\)。
+
+\BookSolution{2.3.3}
+令 \(W=\operatorname{Im}\mathcal A^p\)。由假设，\(\mathcal A(W)=W\)，所以有限维空间上的限制 \(\mathcal A|_W\) 可逆，\(\mathcal A^p|_W\) 也可逆。从而 \(W\cap\operatorname{Ker}\mathcal A^p=\{0\}\)。秩与零化度之和等于 \(\dim V\)，故两个子空间的直和为 \(V\)。其中 \(W\) 由 \(\mathcal A\) 保持，而 \(\mathcal A^px=0\) 蕴含 \(\mathcal A^p(\mathcal A x)=0\)，故核也不变。
+
+\BookSolution{2.3.4}
+设 \(\mu(t)\) 是 \(\mathcal A\) 的最小多项式。题设的线性无关性排除了次数小于 \(n\) 的非零零化多项式，而凯莱–哈密顿定理给出次数为 \(n\) 的零化多项式，故 \(\deg\mu=n\)。下面在任意基域上构造相对最小多项式恰为 \(\mu\) 的向量。
+
+写 \(\mu=\prod_i q_i\)，\(q_i=p_i^{a_i}\)，其中 \(p_i\) 是互异的首一不可约多项式。因为 \((\mu/p_i)(\mathcal A)\ne0\)，可取 \(w_i\) 使 \((\mu/p_i)(\mathcal A)w_i\ne0\)。置 \(v_i=(\mu/q_i)(\mathcal A)w_i\)，则
+\[
+q_i(\mathcal A)v_i=0,\qquad (q_i/p_i)(\mathcal A)v_i\ne0.
+\]
+故 \(v_i\) 的相对最小多项式为 \(q_i\)。由中国剩余定理，存在多项式 \(r_i\)，它模 \(q_i\) 为 \(1\)，模其他 \(q_j\) 为 \(0\)。令 \(v=\sum_i v_i\)，就有 \(r_i(\mathcal A)v=v_i\)。若 \(g(\mathcal A)v=0\)，对上式作用 \(g(\mathcal A)\) 可知 \(g(\mathcal A)v_i=0\) 对每个 \(i\) 成立，故 \(\mu\mid g\)。于是 \(v,\mathcal A v,\ldots,\mathcal A^{n-1}v\) 线性无关，在 \(n\) 维空间中构成一组基。
+
+\BookSolution{2.3.5}
+由于 \(\chi_A\) 的根都成非实共轭对出现，\(n\) 为偶数，且 \(0\) 不是特征值。将 \(\chi_A\) 写成 \(p_+\overline{p_+}\)，其中 \(p_+\) 收入虚部为正的根及其重数。两个因子互素。中国剩余定理给出唯一一个次数小于 \(n\) 的多项式 \(r\in\mathbb C[t]\)，使
+\[
+r\equiv i\pmod{p_+},\qquad r\equiv -i\pmod{\overline{p_+}}.
+\]
+共轭把这两个条件交换，所以 \(\bar r=r\)。又 \(\chi_A\mid(r^2+1)\)，故由凯莱–哈密顿定理，实矩阵 \(B=r(A)\) 满足 \(B^2=-E\)。它是 \(A\) 的多项式，故与 \(A\) 可交换。
+
+\BookSolution{2.3.6}
+考察分块矩阵
+\[
+M(t)=\begin{pmatrix}E&tA\\ B&E\end{pmatrix}.
+\]
+用第一块行消去左下角，得到 \(\det M(t)=\det(E-tBA)\)；用第二块行消去右上角，则得到 \(\det M(t)=\det(E-tAB)\)。在多项式恒等式中代入 \(t=1/\lambda\) 并乘 \(\lambda^n\)，即得 \(\det(\lambda E-AB)=\det(\lambda E-BA)\)。两端都是 \(\lambda\) 的多项式，因而该恒等式也涵盖 \(\lambda=0\)。
+
+\BookSolution{2.3.7}
+直接展开得 \(\det(tE-B)=t^3-1\)。在其分裂域上把 \(B\) 化为上三角形，对角元为 \(t^3-1\) 的三个根 \(\zeta\)，按重数计。将 \(B\) 代入多项式 \(a_0+a_1t+a_2t^2\) 后，对角元变为
+\[
+a_0+a_1\zeta+a_2\zeta^2,\qquad \zeta^3=1.
+\]
+这就是 \(A\) 的全部特征根，仍按重数计。若在复数域上，取 \(\zeta=1,\omega,\omega^2\)，其中 \(\omega=e^{2\pi i/3}\)。若基域特征为 \(3\)，三个根都等于 \(1\)，所求特征根只有 \(a_0+a_1+a_2\)，代数重数为三。
+
+\BookSolution{2.3.8}
+令 \(\mathbf 1=(1,\ldots,1)^t\)。半幻方的条件就是存在同一标量 \(s(A)\)，使 \(A\mathbf 1=s(A)\mathbf 1\) 且 \(A^t\mathbf 1=s(A)\mathbf 1\)。这些条件对线性组合封闭，单位矩阵满足条件。若 \(A,B\) 是半幻方，则
+\[
+AB\mathbf 1=s(A)s(B)\mathbf 1,\qquad
+(AB)^t\mathbf 1=B^tA^t\mathbf 1=s(A)s(B)\mathbf 1.
+\]
+因此半幻方对乘法封闭，构成子代数。
+
+\BookSolution{2.3.9}
+写 \(D=\operatorname{diag}(\theta_1,\ldots,\theta_n)\)，则 \(D^{-1}=D\)，而 \(1\) 是 \(DA\) 的特征值当且仅当 \(\det(D-A)=0\)。把
+\[
+P(x_1,\ldots,x_n)=\det\bigl(\operatorname{diag}(x_1,\ldots,x_n)-A\bigr)
+\]
+看作各变量次数都至多为一的多项式，\(x_1\cdots x_n\) 的系数为 \(1\)。对所有符号选择求和，得到
+\[
+\sum_{\theta_i=\pm1}\theta_1\cdots\theta_n P(\theta_1,\ldots,\theta_n)=2^n.
+\]
+这是因为乘上 \(\theta_1\cdots\theta_n\) 后，凡缺少某个变量的单项式在该符号的正、负取值下相互抵消。域的特征不为 \(2\)，所以右边非零，至少有一项 \(P(\theta_1,\ldots,\theta_n)\ne0\)。对应的 \(DA\in S(A)\) 没有特征值 \(1\)。
+
+\BookSolution{2.3.10}
+因为 \(x=\mathcal A x+(\mathcal E-\mathcal A)x\)，两算子的像之和为 \(V\)。该和为直和恰好等价于两像的维数之和等于 \(n\)。若 \(\mathcal A^2=\mathcal A\)，则 \(\mathcal A\) 在第一像上为恒等、在第二像上为零，故两像交为零。反之，若和为直和，则对于 \(u\in\operatorname{Im}\mathcal A\)，
+\[
+(\mathcal E-\mathcal A)u=u-\mathcal A u
+\]
+同时属于两像，所以 \((\mathcal E-\mathcal A)u=0\)。取 \(u=\mathcal A x\) 就得 \(\mathcal A^2x=\mathcal A x\)。
+
+\BookSolutionSection{2}{4}{若尔当标准形}
+
+\BookSolution{2.4.1}
+设矩阵为 \(n\) 阶，令 \(S\) 为同阶全一矩阵，那么 \(A=(m+1)E-S\)。在例 \ref{book:statement:2:4:example:4} 的基域上，\(S\) 在全一向量的直线上乘以 \(n\)，在坐标和为零的 \((n-1)\) 维子空间上为零。因此
+\[
+\det A=\chi_S(m+1)=(m+1-n)(m+1)^{n-1}.
+\]
+
+\BookSolution{2.4.2}
+幂零若尔当块的大小按合计为 \(4\) 形成一个整数分拆。去掉代表零矩阵的 \(1+1+1+1\)，便只有题中的四种。记题给的四个矩阵依次为 \(N_1,N_2,N_3,N_4\)。第一个的非零列均等于 \(e_2\)，且 \(N_1e_2=0\)，故其平方为零、秩为 \(1\)，对应 \(A_1\)。第二个把 \(e_3,e_4\) 分别映为 \(e_1+e_2,e_2\)，并杀死 \(e_1,e_2\)，故其平方为零、秩为 \(2\)，对应 \(A_2\)。
+
+第三个严格下三角，故 \(N_3^4=0\)。从各列读出 \(N_3^2e_1=-e_3+2e_4\)、\(N_3^3e_1=-e_4\ne0\)，所以最大块的大小为 \(4\)，对应 \(A_4\)。最后一个满足 \(N_4e_4=e_1\)、\(N_4e_1=e_3\)、\(N_4e_2=-e_3\)、\(N_4e_3=0\)。于是 \(N_4^2e_4=e_3\ne0\) 而 \(N_4^3=0\)，对应 \(A_3\)。
+
+\BookSolution{2.4.3}
+特征值 \(-2\) 的块为 \(J_1(-2)\)，对 \(\operatorname{rank}(\mathcal A-3\mathcal E)\) 的贡献为 \(1\)。若特征值 \(3\) 有 \(r\) 个块，它们的大小之和为 \(4\)，秩的总贡献为 \(4-r\)。所以题设的秩等于 \(5-r\)。
+
+\textbf{a)} 秩为 \(2\) 时 \(r=3\)，分拆只能是 \(2+1+1\)，故
+\[
+J(\mathcal A)=J_2(3)\dotplus J_1(3)\dotplus J_1(3)\dotplus J_1(-2).
+\]
+\textbf{b)} 秩为 \(1\) 时 \(r=4\)，只能分成 \(1+1+1+1\)。秩为 \(4\) 时 \(r=1\)，只能取一个四阶块。秩为 \(3\) 时 \(r=2\)，可取 \(3+1\) 或 \(2+2\)，故不能唯一确定。
+
+\BookSolution{2.4.4}
+\textbf{a)} \(A-4E\) 的各行都是 \((2,2,-2)\) 或其相反数，故其秩为 \(1\)。于是 \(A\) 有两个线性无关的特征值 \(4\) 的特征向量，可将它们扩成基。在此基下矩阵对角线的前两项为 \(4,4\)，左下分块为零。由 \(\operatorname{tr}A=10\)，末项为 \(2\)。\(B\) 的左上二阶块的迹为 \(8\)、行列式为 \(16\)，其右下块为 \((2)\)，由分块三角形式得同一特征多项式 \((t-4)^2(t-2)\)。
+
+\textbf{b)} 如上，\(\dim\ker(A-4E)=2\)。而 \(B-4E\) 的后两行 \((-2,-2,0)\)、\((0,0,-2)\) 独立，第一行等于这两行之和的相反数，故 \(\dim\ker(B-4E)=1\)。于是 \(A\) 在特征值 \(4\) 上的最大块大小为 \(1\)，\(B\) 为 \(2\)。特征值 \(2\) 的块均为一阶，因此
+\[
+\mu_A(t)=(t-4)(t-2),\qquad \mu_B(t)=(t-4)^2(t-2).
+\]
+\textbf{c)} 相应地，\(J(A)=\operatorname{diag}(2,4,4)\)，\(J(B)=J_1(2)\dotplus J_2(4)\)。
+
+\BookSolution{2.4.5}
+在特征多项式的分裂域上三角化 \(A\)。若 \(A\) 幂零，则对角元全为零，一切正整数次幂的迹也为零。反之，设非零的互异特征值为 \(\lambda_1,\ldots,\lambda_r\)，重数为 \(m_1,\ldots,m_r\)。当 \(r>0\) 时，题设给出
+\[
+\sum_{j=1}^r m_j\lambda_j^k=0,\qquad k=1,\ldots,r.
+\]
+系数矩阵的行列式是 \(\prod_j\lambda_j\) 乘上范德蒙德行列式 \(\prod_{i<j}(\lambda_j-\lambda_i)\)，所以非零，推出 \(m_j=0\)。但正整数 \(m_j\) 在特征为零的域中非零，矛盾。于是全部特征值为零，\(A\) 的三角形式是严格上三角矩阵，故 \(A^n=0\)。这个矩阵等式在原域中同样成立。
+
+\BookSolution{2.4.6}
+令 \(R_m\) 为反序置换矩阵，即 \(R_me_i=e_{m+1-i}\)。有 \(R_m^{-1}=R_m\)，且
+\[
+R_mJ_m(\lambda)R_m=J_m(\lambda)^t.
+\]
+这是因为反序把超对角线变为次对角线，主对角线不变。把这些 \(R_m\) 按若尔当块作直和，可知 \(J(A)\) 与 \(J(A)^t\) 相似。如果 \(A=PJ(A)P^{-1}\)，则 \(A^t=(P^{-1})^tJ(A)^tP^t\)，从而 \(A\) 与 \(A^t\) 相似。
+
+\BookSolution{2.4.7}
+设 \(N\ge1\)。若 \(A^N=E\)，则最小多项式整除 \(t^N-1\)。该多项式在 \(\mathbb C\) 上一切根都是单根，因为导数 \(Nt^{N-1}\) 在这些根处非零。因此所有若尔当块均为一阶，特征值都是 \(N\) 次单位根。反之，若 \(A=P\operatorname{diag}(\lambda_i)P^{-1}\) 且 \(\lambda_i^N=1\)，逐项取幂即得 \(A^N=E\)。
+
+\BookSolution{2.4.8}
+对题给的矩阵，记 \(T\) 为三阶循环移位矩阵 \(B\)（见习题 2.3.7）。题中 \(A=E+2T\) 的公共行列和及两条对角线和均为 \(3\)。\(A^2=E+4T+4T^2\) 的公共行列和为 \(9\)，但主对角线和为 \(3\)，因此 \(A^2\) 不是幻方。
+
+现设 \(A\) 为任意三阶有理幻方，公共和为 \(s\)，\(S\) 为全一矩阵。令 \(B=A-(s/3)S\)，则 \(B\) 为公共和为零的幻方，并且 \(BS=SB=0\)。由于 \(B\mathbf 1=0\) 且 \(\operatorname{tr}B=0\)，有 \(\chi_B(t)=t^3+c t\)。凯莱–哈密顿定理给出 \(B^3=-cB\)，继而 \(B^{2k+1}=(-c)^kB\) 对 \(k\ge0\) 成立。对于奇数 \(m\)，
+\[
+A^m=B^m+(s/3)^mS^m.
+\]
+第一项是 \(B\) 的倍数，第二项是 \(S\) 的倍数，故 \(A^m\) 为幻方。
+
+\BookSolution{2.4.9}
+四阶矩阵 \(A\) 的公共行列和、主对角线和与副对角线和均为 \(2\)。它分解成一阶块 \((2)\) 和三阶块 \(S_3-E_3\)，其中 \(S_3\) 为全一矩阵。后三阶块的特征值为 \(2,-1,-1\)，所以
+\[
+\operatorname{tr}(A^m)=2\cdot2^m+2(-1)^m.
+\]
+而 \(A^m\) 的公共行列和为 \(2^m\)。两者之差 \(2^m+2(-1)^m\) 在 \(m\ge2\) 时非零，因此 \(A^m\) 都不是幻方。
+
+令 \(Q=A-\tfrac12 S_4\)。它的公共行列和与两条对角线和均为零。由于 \(QS_4=S_4Q=0\) 且 \((\tfrac12 S_4)^m=\tfrac{2^m}{4}S_4\)，有
+\[
+\operatorname{tr}(Q^m)=\operatorname{tr}(A^m)-2^m=2^m+2(-1)^m.
+\]
+对于 \(n\ge4\)，将 \(Q\) 按顺序放入行、列指标 \(1,2,n-1,n\) 所选的四阶子矩阵，其余位置填零，所得矩阵记为 \(\widetilde Q\)。这四个指标在反序 \(i\mapsto n+1-i\) 下封闭，故两条对角线和仍都为零，公共行列和也为零。取幂只对该四阶子矩阵取幂，\(\widetilde Q^m\) 的行列和仍为零，而迹等于 \(\operatorname{tr}(Q^m)\ne0\)。这给出了所求的任意阶反例。
+
+\BookSolution{2.4.10}
+在二阶若尔当块上，若 \(N_2=J_2(0)\)，则 \(g(\mu E+N_2)=g(\mu)E+g'(\mu)N_2\)，因为 \(N_2^2=0\)。故 \(s(A)=S\) 的三个插值条件为 \(s(\lambda)=\lambda\)、\(s(\mu)=\mu\)、\(s'(\mu)=0\)。后二者意味着 \(s(t)=\mu+c(t-\mu)^2\)，由前者得 \(c=1/(\lambda-\mu)\)。于是
+\[
+s(t)=\mu+\frac{(t-\mu)^2}{\lambda-\mu},\qquad
+n(t)=t-s(t)=-\frac{(t-\lambda)(t-\mu)}{\lambda-\mu}.
+\]
+代入 \(A\) 即得 \(S=s(A)\) 和 \(N=n(A)\)。
+
+\BookSolution{2.4.11}
+设 \(V=\bigoplus_\lambda V_\lambda\) 是广义特征子空间分解，每个 \(V_\lambda=\ker(\mathcal A-\lambda\mathcal E)^n\)。在 \(V_\lambda\) 上定义 \(\mathcal S=\lambda\mathcal E\)，令 \(\mathcal N=\mathcal A-\mathcal S\)。\(\mathcal S\) 可对角化，\(\mathcal N\) 在每个直和项上幂零，二者可交换。由中国剩余定理，可找多项式 \(s\) 对每个 \(\lambda\) 满足 \(s(t)\equiv\lambda\pmod{(t-\lambda)^n}\)。因此 \(\mathcal S=s(\mathcal A)\)，\(\mathcal N=(t-s(t))(\mathcal A)\)。
+
+若另有一组满足条件的 \(\mathcal S',\mathcal N'\)，则 \(\mathcal S'\) 的普通特征子空间 \(W_\sigma\) 在 \(\mathcal N'\) 下不变。在 \(W_\sigma\) 上有 \(\mathcal A-\lambda\mathcal E=(\sigma-\lambda)\mathcal E+\mathcal N'\)。当 \(\sigma=\lambda\) 时它幂零，当 \(\sigma\ne\lambda\) 时可逆，因为非零标量算子加幂零算子的逆可由有限几何级数写出。利用 \(V=\bigoplus_\sigma W_\sigma\) 可知 \(V_\lambda=W_\lambda\)。因此 \(\mathcal S'\) 在每个 \(V_\lambda\) 上也等于 \(\lambda\mathcal E\)，从而 \(\mathcal S'=\mathcal S\)、\(\mathcal N'=\mathcal N\)。
+
+\BookSolution{2.4.12}
+令 \(N=J_n(0)\)，则 \(J_n(\lambda)=\lambda E+N\)，且 \(N^j\) 在第 \(j\) 条超对角线上全为 \(1\)，\(j=0\) 时为 \(E\)，\(j\ge n\) 时为零。两项可交换，二项式定理给出
+\[
+J_n(\lambda)^k=\sum_{j=0}^{\min(k,n-1)}\binom{k}{j}\lambda^{k-j}N^j.
+\]
+因此第 \(j\) 条超对角线的元素为 \(\binom{k}{j}\lambda^{k-j}\)（\(0\le j\le\min(k,n-1)\)），其余位置为零。若 \(\lambda=0\)，直接得到 \(N^k\)，其中 \(k=0\) 时为 \(E\)，\(k\ge n\) 时为零。
+
+\BookSolution{2.4.13}
+令 \(C=[X,Y]\)。由 \(\operatorname{tr}(XY)=\operatorname{tr}(YX)\)，有 \(\operatorname{tr}C=0\)。二阶的凯莱–哈密顿等式化为 \(C^2+(\det C)E=0\)。由于 \(C^2\) 是标量矩阵，它与任意 \(Z\) 可交换，故 \([[X,Y]^2,Z]=0\)。

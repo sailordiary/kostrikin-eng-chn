@@ -1,0 +1,1932 @@
+\setcounter{chapter}{0}
+\chapter[\BookHeading{The Origins of Algebra}{The Origins of Algebra}]{The Origins of Algebra}
+\label{book:chapter:1}
+\OriginalAnchor{011}
+Where does algebra begin? To a first approximation, its origins lie in the art of adding and multiplying integers and raising them to powers. Replacing numbers by letters is a formal step whose use is far from obvious and admits different interpretations. It allows us to apply analogous rules within much more general algebraic systems. An exhaustive answer would thus lead us back through the centuries to the beginnings of mathematical thought. The harder part would be to describe the basic structures of modern algebra, including groups, rings, fields, and modules. Much of this book is devoted to that task, so the objective of Chapter \ref{book:chapter:1} may still seem out of reach.
+
+Fortunately, behind the abstraction of most axiomatic theories in algebra lie quite concrete problems of a theoretical or practical kind. Solving them once provided a welcome and sometimes unavoidable occasion for far-reaching generalizations. Once developed, the theory supplied both the impetus and the means to solve new problems. The interplay between theory and application is a feature of mathematics as a whole. It is particularly clear in algebra and goes some way toward justifying our concentric approach to the subject.
+
+After a few general remarks on the history of the subject, we formulate several problems that anticipate later chapters. One of these will lead us into the study of systems of linear equations, matrices, and determinants. We explain Gaussian elimination and establish our first results about the solutions of linear systems.
+
+It is useful to introduce standard notation and terminology at this stage, so we give a brief review of sets and mappings.
+
+We introduce the important notions of an equivalence relation and the factorization of a mapping. We then establish elementary combinatorial identities while explaining the principle of mathematical induction. Permutations receive particular attention because the theory of determinants is based on them.
+
+In the last section we give the simplest arithmetic properties of the integers. We use them later, and they also serve as a model for developing similar arithmetic in more complicated algebraic systems.
+
+\OriginalParagraphAnchor{012}%
+The material in this chapter goes little beyond the school curriculum. Readers need only be willing to adopt a somewhat more general point of view. They may begin with § \ref{book:section:1:3}.
+
+\setcounter{section}{0}
+\section[\BookHeading{Algebra in Brief}{Algebra in Brief}]{Algebra in Brief}
+\BookSectionLabel{book:section:1:1}
+There is good reason to speak today of the “algebraization” of mathematics, the spread of algebraic ideas and methods into both theoretical and applied branches. This trend, unmistakable by the middle of the twentieth century, was not always apparent. Mathematics, like every human activity, is subject to fashions. The turn toward algebraic methods has sound reasons, though enthusiasm for them can go too far. An algebraic framework that obscures the substance is no less troublesome than a neglect of elementary algebra. An author’s ability to avoid overloading a book with algebraic formalism is therefore rightly regarded as a merit.
+
+Setting such extremes aside, algebra has been an essential part of mathematics since antiquity. The same could be said of geometry, but let us take refuge in Sophie Germain’s celebrated nineteenth-century remark: “Algebra is geometry written in symbols, and geometry is algebra embodied in figures.” The situation has changed since then, but, as Nicolas Bourbaki observes, “It is generally agreed that the ‘nature’ of mathematical objects is essentially secondary. It matters little, for example, whether a result is stated as a theorem of ‘pure’ geometry or expressed through analytic geometry as an algebraic theorem.”
+
+According to the principle that the relations between mathematical objects are what matter, algebra is defined as the study of algebraic operations on the elements of various sets. This definition is rather tautological and quite opaque to the uninitiated. The operations themselves grew out of elementary arithmetic. Algebraic reasoning, in turn, provides the most natural proofs of many facts in “higher arithmetic,” or number theory.
+
+Algebraic structures, meaning sets endowed with algebraic operations, have applications far beyond number theory. Many mathematical objects, including topological spaces and functions of several complex variables, are studied by constructing suitable algebraic structures. These structures may not capture the objects completely, but they reflect their essential features. Much the same can be said of objects in the physical world.
+
+\OriginalParagraphAnchor{013}%
+Over forty-five years ago, P. Dirac, one of the founders of quantum mechanics, expressed a definite view on this subject: “Modern physics requires increasingly abstract mathematics and the development of its foundations. Thus non-Euclidean geometry and noncommutative algebra, which were at one time considered to be purely fictions of the mind and pastimes for logical thinkers, are now found to be very necessary for the description of general facts of the physical world.”
+
+Algebraic tools are valuable in the study of elementary particles in quantum mechanics, of the properties of solids and crystals, of model problems in economics, and in the design of modern computers. The representation theory of groups is particularly important in the study of solids and crystals.
+
+Algebra in turn draws much of its vitality from other disciplines, including other branches of mathematics. The homological methods of algebra, for example, grew out of topology and algebraic number theory. It is hardly surprising, then, that both the subject and the way it is understood have changed over time. We cannot trace these changes in detail, partly for lack of space but chiefly because an account of a subject’s history needs to be concrete. That requires a thorough knowledge of the subject itself. We will confine ourselves to a rough outline of names and periods.
+
+\begingroup\setlength{\tabcolsep}{3pt}\small\renewcommand{\arraystretch}{1.13}
+\setlength{\LTpre}{\smallskipamount}\setlength{\LTpost}{\smallskipamount}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{\dimexpr0.46\linewidth-1.84\tabcolsep-1.38\arrayrulewidth\relax}|>{\raggedright\arraybackslash}p{\dimexpr0.54\linewidth-2.16\tabcolsep-1.62\arrayrulewidth\relax}|}
+\hline
+The ancient civilizations of Babylonia and Egypt. Greek civilization. Diophantus’s \emph{Arithmetica} (third century CE). & Arithmetic operations on positive integers and positive rational numbers. Algebraic formulas in geometric and astronomical calculations. The formulation of construction problems, including doubling the cube and trisecting an angle, that occupied algebraists much later.\\\hline
+The medieval civilization of the East. The work \emph{Hisab al-jabr wa-l-muqabala} (ca. 825) by Muhammad ibn Musa al-Khwarizmi, a native of Khiva. & First- and second-degree algebraic equations. The origin of the term “algebra” itself.\\\hline
+The Renaissance.\newline S. del Ferro (1465–1526)\newline N. Tartaglia (1500–1557)\newline G. Cardano (1501–1576)\newline L. Ferrari (1522–1565)\newline F. Viète (1540–1603)\newline R. Bombelli (1526–1572). & Solution of general cubic and quartic equations.\newline The creation of modern algebraic notation.\\\hline
+Seventeenth and eighteenth centuries.\newline R. Descartes (1596–1650)\newline P. Fermat (1601–1665)\newline I. Newton (1643–1727). & The emergence of analytic geometry as a lasting bridge between geometry and algebra. A renewal of work in number theory.\\\hline
+\OriginalAnchor{014}G. W. Leibniz (1646–1716)\newline L. Euler (1707–1783)\newline J. d’Alembert (1717–1783)\newline J.-L. Lagrange (1736–1813)\newline G. Cramer (1704–1752)\newline P.-S. Laplace (1749–1827)\newline A.-T. Vandermonde (1735–1796). & Development of the algebra of polynomials. An intensive search for general formulas for solving algebraic equations. Early approaches to proving the existence of a root of an equation with numerical coefficients. The beginnings of the theory of determinants.\\\hline
+Nineteenth and early twentieth centuries.\newline C. F. Gauss (1777–1855)\newline P. G. L. Dirichlet (1805–1859)\newline E. Kummer (1810–1893)\newline L. Kronecker (1823–1891)\newline R. Dedekind (1831–1916)\newline E. I. Zolotarev (1847–1878)\newline G. F. Voronoi (1868–1908)\newline A. A. Markov (1856–1922). & Proof of the fundamental theorem on the existence of roots of equations with numerical coefficients. Intensive development of the theory of algebraic numbers.\\\hline
+P. L. Chebyshev (1821–1894)\newline C. Hermite (1822–1901)\newline N. I. Lobachevsky (1792–1856)\newline A. Hurwitz (1859–1919). & The search for methods of solving algebraic equations approximately. Conditions on coefficients that ensure a prescribed location of the roots.\\\hline
+P. Ruffini (1765–1822)\newline N. H. Abel (1802–1829)\newline C. G. J. Jacobi (1804–1851)\newline É. Galois (1811–1832)\newline B. Riemann (1826–1866)\newline A.-L. Cauchy (1789–1857)\newline C. Jordan (1838–1922)\newline L. Sylow (1832–1918). & Resolution of the problem of the insolubility by radicals of general equations of degree \(n \geqslant 5\). Development of the theory of algebraic functions. Creation of Galois theory. The beginnings of finite group theory, based mainly on permutation groups.\\\hline
+H. Grassmann (1809–1877)\newline J. J. Sylvester (1814–1897)\newline A. Cayley (1821–1895)\newline W. R. Hamilton (1805–1865)\newline G. Boole (1815–1864)\newline S. Lie (1842–1899)\newline G. Frobenius (1849–1917)\newline J.-A. Serret (1819–1885)\newline M. Noether (1844–1921)\newline D. A. Grave (1863–1939)\newline H. Poincaré (1854–1912)\newline F. Klein (1849–1925)\newline W. Burnside (1852–1927)\newline F. E. Molin (1861–1941)\newline I. Schur (1875–1941)\newline H. Weyl (1885–1955)\newline F. Enriques (1871–1946). & Rapid development of the methods of linear algebra.\newline After the discovery of quaternions came the theory of hypercomplex systems, which are now called algebras. The development of continuous groups (Lie groups) in particular laid the foundations of the theory of Lie algebras. Algebraic geometry and invariant theory became important branches of mathematics. Nineteenth-century mathematics had yet to specialize as finely as it would later, and many leading scholars contributed original work in several of its branches.\\\hline
+J. von Neumann (1903–1957)\newline D. Hilbert (1862–1943)\newline É. Cartan (1869–1951)\newline K. Hensel (1861–1941)\newline E. Steinitz (1871–1928)\newline E. Noether (1882–1935).\newline \OriginalAnchor{015}E. Artin (1898–1962)\newline N. Bourbaki, \emph{Elements of Mathematics}. & The first half of the twentieth century saw a radical restructuring of mathematics as a whole. Having relinquished its special role as the science of algebraic equations, algebra took a decidedly axiomatic and much more abstract course.\\\hline
+\multicolumn{2}{|>{\raggedright\arraybackslash}p{\dimexpr\linewidth-2\tabcolsep-2\arrayrulewidth\relax}|}{The language of rings, modules, categories, and homology came into common use. Many disparate theories were brought together in the general framework of universal algebra. Model theory emerged at the meeting point of algebra and mathematical logic. Established theories were revitalized and their domains of application extended. Examples include modern algebraic geometry, algebraic topology, algebraic \(K\)-theory, and the theory of algebraic groups. The theory of finite groups made several striking advances.}\\\hline
+\end{longtable}\endgroup
+Algebra as a whole continues to develop rapidly. Russian mathematicians have made major contributions to that development. The high standing of algebraic research in Russia owes much to N. G. Chebotarev (1894–1947), O. Yu. Schmidt (1891–1956), A. I. Malcev (1909–1967), A. G. Kurosh (1908–1971), P. S. Novikov (1901–1975), and D. K. Faddeev (1907–1989).
+
+\setcounter{section}{1}
+\section[\BookHeading{Some Model Problems}{Some Model Problems}]{Some Model Problems}
+\BookSectionLabel{book:section:1:2}
+The following four problems are at different levels. The first three, which also vary in scope, are intended to motivate the study of different kinds of fields, vector spaces, groups, and representations, the algebraic topics to be discussed below. Many specialized monographs treat their “solutions.” Readers are encouraged to try the fourth problem, which introduces linear systems, before consulting the next section for the argument.
+
+\setcounter{subsection}{0}
+\subsection[\BookHeading{Solving Equations by Radicals}{Solving Equations by Radicals}]{Solving Equations by Radicals}
+\label{book:subsection:1:2:1}
+From elementary algebra we know the formula
+
+\begin{equation}\label{book:equation:1:2:1:1}
+x _ {1, 2} = \frac {- b \pm \sqrt {b ^ {2} - 4 a c}}{2 a}
+\end{equation}
+for the solutions \(x_{1}, x_{2}\) of the quadratic equation \(ax^{2} + bx + c = 0\).\footnote{\label{trnote:quadratic-formula}Translator’s note. The quadratic formula \eqref{book:equation:1:2:1:1} requires \(a\ne 0\). When \(a=0\), the equation is linear or constant.}
+
+Consider the cubic equation
+
+\begin{equation*}
+x ^ {3} + a x ^ {2} + b x + c = 0
+\end{equation*}
+The substitution \(x \mapsto x - a/3\) reduces it to the form \(x^{3} + px + q = 0\). The roots \(x_{1}, x_{2}, x_{3}\) of this equation can be expressed in terms of its coefficients as follows. If we put
+
+\begin{equation}\label{book:equation:1:2:2:1}
+\begin{array}{r l} D = - 4 p ^ {3} - 27 q ^ {2}, & \varepsilon = \frac {- 1 + \sqrt {- 3}}{2}, \\ u = \sqrt [ 3 ]{- \frac {27}{2} q + \frac {3}{2} \sqrt {- 3 D}}, & v = \sqrt [ 3 ]{- \frac {27}{2} q - \frac {3}{2} \sqrt {- 3 D}} \end{array}
+\end{equation}
+\OriginalParagraphAnchor{016}%
+(choosing the cube roots so that \(uv = -3p\)), then one can show that
+
+\begin{equation}\label{book:equation:1:2:3:1}
+x _ {1} = \frac {1}{3} (u + v), \qquad x _ {2} = \frac {1}{3} (\varepsilon^ {2} u + \varepsilon v), \qquad x _ {3} = \frac {1}{3} (\varepsilon u + \varepsilon^ {2} v).
+\end{equation}
+Formulas \eqref{book:equation:1:2:2:1} and \eqref{book:equation:1:2:3:1} are called Cardano’s formulas (1545), though they are also associated with other Italian Renaissance mathematicians, including S. del Ferro and N. Tartaglia. Like formula \eqref{book:equation:1:2:1:1}, they hold for arbitrary values of the coefficients \(a\), \(b\), \(c\), \(p\), \(q\), which may, for instance, take any rational values. Analogous formulas were found for the roots of quartic equations, and for almost three hundred years attempts to solve the general quintic equation by radicals were unsuccessful. Only in 1813 did P. Ruffini give a first approximation to a proof, and in 1827 N. Abel rigorously and independently proved that the general equation
+
+\begin{equation*}
+x ^ {n} + a _ {1} x ^ {n - 1} + \dots + a _ {n} = 0
+\end{equation*}
+is insoluble by radicals for \(n > 4\).\footnote{\label{trnote:ruffini-abel}Translator’s note. Ruffini first published an argument for the insolvability of the general quintic by radicals in 1799 and published a later version in 1813. Abel published his rigorous proof for the quintic in 1824 and a more detailed treatment in 1826. For Ruffini’s argument, see F. Brunk, \emph{The Development of Galois Theory}, chap. 2. Abel’s fuller proof appeared in \emph{Journal für die reine und angewandte Mathematik} 1 (1826), pp. 65–84, DOI 10.1515/crll.1826.1.65.}
+
+Évariste Galois made the fundamental discovery in this area in 1831, at the age of twenty. It became known only in 1846. He gave a general criterion for solvability by radicals of any degree-\(n\) equation, for example one with rational coefficients, extending the question beyond the general equation. To every polynomial or equation of degree \(n\) he associated a splitting field and a finite family of automorphisms of that field, of cardinality at most \(n!\). This is now called the Galois group of the field, or of the original polynomial.\footnote{\label{trnote:galois-base-field}Translator’s note. The Galois group here is taken over the coefficient field. Its automorphisms of the splitting field fix the coefficient field pointwise, and the subfields in the correspondence below are those that contain it.}
+
+We discuss Galois theory in more detail in \mbox{[IA III]}, where the special class of solvable groups is characterized by intrinsic properties. An equation of degree \(n\) with rational coefficients can be solved by radicals precisely when its Galois group is solvable. Consider, for instance, the quintic equation
+
+\begin{equation*}
+x ^ {5} - a x - 1 = 0,
+\end{equation*}
+where \(a\) is an integer. Its Galois group \(G_{a}\) depends on \(a\) in a rather complicated way. The group \(G_{0}\) is cyclic of order 4, and cyclic groups are abelian, hence solvable. Hence the equation
+
+\begin{equation*}
+x ^ {5} - 1 = 0
+\end{equation*}
+can be solved by radicals. In contrast, \(G_{1}\) has the same structure as the symmetric group \(S_{5}\) of order 120, which is not solvable, as shown in \mbox{[IA III]}. Consequently, the following equation is insoluble by radicals:
+
+\begin{equation*}
+x ^ {5} - x - 1 = 0.
+\end{equation*}
+\OriginalParagraphAnchor{017}%
+For practical purposes, there is little need to express a root of an algebraic equation explicitly by radicals. Approximation methods for computing roots are more useful. Galois’s achievement remains no less remarkable for that and profoundly influenced the subsequent development of mathematics. For one thing, it was Galois who laid the foundations of group theory. His one-to-one correspondence between the intermediate fields of a splitting field and the subgroups of its Galois group acquired new abstract forms in the twentieth century and became an indispensable tool in the study of mathematical objects.
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{The States of a Polyatomic Molecule}{The States of a Polyatomic Molecule}]{The States of a Polyatomic Molecule}
+\label{book:subsection:1:2:2}
+We can regard a molecule as a system of particles, the atomic nuclei surrounded by electrons. If its initial configuration is close to equilibrium, then under suitable conditions the particles remain close to their equilibrium positions and never acquire large velocities. Such motions are called vibrations about the equilibrium configuration, and the system is said to be stable.
+
+Every small vibration of a molecule near a stable equilibrium is a superposition of normal modes. In many cases, the molecule’s internal symmetries help determine its potential energy and the frequencies of its normal modes. The symmetry of the molecular structure is described by its point group. The various irreducible representations of this finite group and the functions on the group associated with them, the characters of the representations, determine the parameters of the vibrations.\footnote{\label{trnote:molecular-frequencies}Translator’s note. Superposition of normal modes holds for the model linearized at equilibrium. The point group and its representations determine the symmetry decomposition of the space of vibrations, which gives symmetry-imposed degeneracies and spectroscopic selection rules. The actual frequencies also depend on the atomic masses and the second derivatives of the potential energy at equilibrium.}
+
+For example, the water molecule \(H_{2}O\) (Fig. \ref{book:figure:01}) has the Klein four-group, the direct product of two cyclic groups of order two. The phosphorus molecule \(P_{4}\) (Fig. \ref{book:figure:02}), which has the shape of a regular
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{01}{}
+\end{minipage}\end{figure}
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{02}{}
+\end{minipage}\end{figure}
+
+tetrahedron with an atom of phosphorus at each vertex, has the symmetric group \(S_{4}\) of order 24. The irreducible representations of these groups will be studied in \mbox{[IA III]}.
+\OriginalAnchor{018}
+It is hard to imagine the modern development of the theory of molecular structure without group theory. Much earlier applications of group theory arose in crystallography. In 1891 the Russian crystallographer E. S. Fedorov, and subsequently the German scientist A. Schoenflies, identified the 230 crystallographic space groups that describe all the symmetries of crystals occurring in nature. Group theory has since been a standard tool for investigating how symmetry affects the physical properties of a crystal.
+
+\setcounter{subsection}{2}
+\subsection[\BookHeading{Encoding a Message}{Encoding a Message}]{Encoding a Message}
+\label{book:subsection:1:2:3}
+In the design of automated communication systems, whether on Earth or in space, an elementary message is usually an ordered sequence called a string or a word
+
+\begin{equation*}
+a = (a _ {1}, a _ {2}, \dots , a _ {n})
+\end{equation*}
+of length \(n\), where \(a_{i}=0\) or \(a_{i}=1\). Ordinary addition and multiplication modulo 2 are readily performed by a computer, and 0 and 1 are convenient to transmit as electrical signals. The symbols can be distinguished by the phase of signals separated in time, or by the presence or absence of a signal. Thus the field \(\mathrm{GF}(2)\) is an indispensable tool in information processing. See § \ref{book:section:4:3} of Chapter \ref{book:chapter:4}. It is sometimes convenient to take \(a_{i}\) from other finite fields.
+
+Interference such as atmospheric discharges or cosmic noise can flip a 0 to a 1 or vice versa. To protect against it, take \(a\) sufficiently long and use an encoding scheme. Choose a subset called a \emph{code}, denoted by \(S_0\), from the full set \(S\) of strings, and transmit only strings in this subset, the codewords. The aim is to recover \(a\) from the corrupted word \(a'\) provided that there are sufficiently few errors. This leads to error-correcting codes.
+
+Algebraic coding theory has developed rapidly and produced many ingenious encoding methods. It deals mainly with special linear codes, for which choosing \(S_{0}\) involves constructing suitable rectangular matrices and solving systems of linear equations whose coefficients lie in a specified finite field. Chapter \ref{book:chapter:4} will give a simple example of such a code.
+
+\setcounter{subsection}{3}
+\subsection[\BookHeading{The Heated Plate}{The Heated Plate}]{The Heated Plate}
+\label{book:subsection:1:2:4}
+A flat rectangular plate with three holes, shown in Fig. \ref{book:figure:03}, serves as a valve in an imaginary device for producing low temperatures.
+
+A square grid is marked on the valve. Its vertices on the four contours are called boundary vertices, and all the others are interior vertices. Direct measurement
+\OriginalAnchor{019}
+shows that, when the plate is heated or cooled, the temperature at each interior vertex is the arithmetic mean of the temperatures at its four nearest neighbors, whether those neighbors are boundary or interior vertices. The parts of the device are expected,
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{03}{}
+\end{minipage}\end{figure}
+
+through contact with various parts of the contours, to bring the corresponding boundary vertices to the temperatures indicated in Fig. \ref{book:figure:03}. Is this possible? If so, does it uniquely determine the temperature distribution at the interior vertices?\footnote{\label{trnote:heated-plate-steady-state}Translator’s note. Averaging the four neighboring temperatures is the discrete model for a steady state. Temperatures that are changing with time during heating or cooling need not satisfy this relation. The edge temperatures in Figure \ref{book:figure:03} apply away from the four corners. No interior vertex has an outer corner among its four neighbors, so each corner may be assigned independently.}
+
+\setcounter{section}{2}
+\section[\BookHeading{Systems of Linear Equations. First Steps}{Systems of Linear Equations. First Steps}]{Systems of Linear Equations. First Steps}
+\BookSectionLabel{book:section:1:3}
+Linear equations \(ax = b\) and systems of the form
+
+\begin{equation}\label{book:equation:1:3:1:1}
+\begin{array}{l} a x + b y = e, \\ c x + d y = f \end{array}
+\end{equation}
+with real coefficients \(a, b, c, d, e, f\) are “solved” in secondary school. Our aim is to learn how to work with a system of linear algebraic equations, or simply a linear system, of the most general form
+
+\begin{equation}\label{book:equation:1:3:2:1}
+\begin{array}{r l} & a _ {1 1} x _ {1} + a _ {1 2} x _ {2} + \ldots + a _ {1 n} x _ {n} = b _ {1}, \\ & a _ {2 1} x _ {1} + a _ {2 2} x _ {2} + \ldots + a _ {2 n} x _ {n} = b _ {2}, \\ & \dots \dots \\ & a _ {m 1} x _ {1} + a _ {m 2} x _ {2} + \ldots + a _ {m n} x _ {n} = b _ {m}. \end{array}
+\end{equation}
+Here \(m\) and \(n\) are arbitrary positive integers.
+
+The passage from \eqref{book:equation:1:3:1:1} to \eqref{book:equation:1:3:2:1} may look like a purely quantitative change, but it is fundamental. Systems of the form \eqref{book:equation:1:3:2:1} occur in virtually every branch of mathematics. Linear methods, whose final result is often the solution of a linear system, are among the most fully developed tools of mathematics. For example, in the late nineteenth century the theory of systems of the form \eqref{book:equation:1:3:2:1} served as the model for the theory of integral equations, which plays a particularly
+\OriginalAnchor{020}
+important role in mechanics and physics. A large number of practical problems solved by computer likewise reduce to systems of the form \eqref{book:equation:1:3:2:1}.
+
+\setcounter{subsection}{0}
+\subsection[\BookHeading{Terminology}{Terminology}]{Terminology}
+\label{book:subsection:1:3:1}
+The notation for the coefficients of system \eqref{book:equation:1:3:2:1} is economical and convenient. The coefficient \(a_{ij}\) is read “\(a\) sub \(i\) \(j\).” For example, \(a_{12}\) is read “a sub one two,” with the digits read separately. It multiplies the \(j\)th unknown \(x_{j}\) in the \(i\)th equation. The number \(b_{i}\) is called the constant term of the \(i\)th equation. System \eqref{book:equation:1:3:2:1} is called homogeneous if \(b_{i} = 0\) for \(i = 1, 2, \ldots, m\). Whatever the values of \(b_{i}\), the system
+
+\begin{equation*}\label{book:equation:1:3:2-sup-0:1}
+\begin{array}{l} a _ {1 1} x _ {1} + a _ {1 2} x _ {2} + \ldots + a _ {1 n} x _ {n} = 0, \\ a _ {2 1} x _ {1} + a _ {2 2} x _ {2} + \ldots + a _ {2 n} x _ {n} = 0, \\ \ldots \\ a _ {m 1} x _ {1} + a _ {m 2} x _ {2} + \ldots + a _ {m n} x _ {n} = 0 \end{array}\tag{\ensuremath{2^{0}}}
+\end{equation*}
+is called the homogeneous system associated with \eqref{book:equation:1:3:2:1}, or the reduced system of \eqref{book:equation:1:3:2:1}. The coefficients of the unknowns form the rectangular array
+
+\begin{equation}\label{book:equation:1:3:3:1}
+\left(\begin{array}{c c c c} a _ {1 1} & a _ {1 2} & \dots & a _ {1 n} \\ a _ {2 1} & a _ {2 2} & \dots & a _ {2 n} \\ \dots \dots \\ a _ {m 1} & a _ {m 2} & \dots & a _ {m n} \end{array}\right),
+\end{equation}
+called a matrix of size \(m \times n\), or an \(m \times n\) matrix. When \(m = n\), it is called a square matrix of order \(n\). For short, it is denoted by (\(a_{ij}\)) or simply by \(A\). We speak of the \(i\)th row (\(a_{i1}, a_{i2}, \ldots, a_{in}\)) of matrix (3) and the \(j\)th column
+
+\begin{equation*}
+\left(\begin{array}{c} a _ {1 j} \\ a _ {2 j} \\ \vdots \\ a _ {m j} \end{array}\right),
+\end{equation*}
+which we write horizontally in square brackets to save space, as \([a_{1j}, a_{2j}, \ldots, a_{mj}]\). A square matrix has a main diagonal with entries \(a_{11}, a_{22}, \ldots, a_{nn}\). When all other entries of \((a_{ij})\) are zero, we sometimes write
+
+\begin{equation*}
+\operatorname{diag} (a _ {1 1}, a _ {2 2}, \dots , a _ {n n})
+\end{equation*}
+and is called a diagonal matrix. When \(a_{11} = a_{22} = \ldots = a_{nn} = a\), it is called a scalar matrix and is denoted by \(\operatorname{diag}_{n}(a)\). The matrix \(\operatorname{diag}_{n}(1)\) is called the identity matrix and is usually denoted by \(E_{n}\), or simply by \(E\) when the size is fixed.
+
+\OriginalParagraphAnchor{021}%
+Besides matrix (3), we consider the augmented matrix \((a_{ij} \mid b_i)\) of system \eqref{book:equation:1:3:2:1}. It is obtained by adjoining the column \([b_1, b_2, \ldots, b_m]\) of constant terms to \eqref{book:equation:1:3:3:1}. For clarity, this column is separated from the others by a vertical line.
+
+Suppose every equation of system \eqref{book:equation:1:3:2:1} becomes an identity when the unknowns \(x_{i}\) are replaced by the numbers \(x_{i}^{0}\). Then the ordered list of \(n\) numbers \(x_{1}^{0}, x_{2}^{0}, \ldots, x_{n}^{0}\) is called a solution of system \eqref{book:equation:1:3:2:1}, and \(x_{i}^{0}\) is its \(i\)th component. We also say that the list \(x_{1}^{0}, x_{2}^{0}, \ldots, x_{n}^{0}\) satisfies all the equations of \eqref{book:equation:1:3:2:1}. A system with no solutions is called inconsistent. A system that has a solution is called consistent. A consistent system is determinate if its solution is unique and indeterminate if it has more than one solution. The first questions we need to answer are whether a given linear system is consistent and, if so, what all its solutions are.
+
+Return to the problem in § \ref{book:section:1:2}, Subsection \ref{book:subsection:1:2:4}. Number all the interior points
+
+of the plate in any order from 1 to 416, the number counted in Fig. \ref{book:figure:03} in the original discussion. Assign further numbers to the 204 boundary points. According to the prescribed rule for the temperature \(t_{i}\) at interior point \(i\), we obtain 416 relations of the form
+
+\begin{equation*}
+t _ {e} = \frac {t _ {a} + t _ {b} + t _ {c} + t _ {d}}{4}.
+\end{equation*}
+See Fig. \ref{book:figure:04}.
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{04}{}
+\end{minipage}\end{figure}
+
+Suppose, for example, that \(a, b, c \leqslant 416\) and \(d > 416\). Then the relation can be written as the linear equation
+
+\begin{equation*}
+- t _ {a} - t _ {b} - t _ {c} + 4 t _ {e} = t _ {d}
+\end{equation*}
+with right-hand side \(t_{d} = -273, -100, -50, 0, 50, 100, 300\), though other values are possible. Taken together, the equations form a square linear system of the form \eqref{book:equation:1:3:2:1} with \(n = m = 416\). The coefficients of the unknowns \(t_{i}\) are 0, \(-1\), or 4, most of them being zero. Is this system consistent and determinate?\footnote{\label{trnote:heated-plate-grid}Translator’s note. The grid in Figure \ref{book:figure:03} has 38 by 19 cells, and its three rectangular holes have sizes 6 by 6, 9 by 11, and 9 by 6. The diagram therefore has 427 interior grid points and 208 boundary grid points. The method for setting up the system and studying existence and uniqueness applies to any given finite grid.}
+
+We have given a precise mathematical reformulation of a qualitative problem. Questions of existence and uniqueness are typical of many areas of mathematics concerned with physical phenomena.
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{Equivalence of Linear Systems}{Equivalence of Linear Systems}]{Equivalence of Linear Systems}
+\label{book:subsection:1:3:2}
+Suppose we are given a second linear system of the same size
+
+\begin{equation*}\label{book:equation:1:3:2-prime:1}
+\begin{array}{r l} & {a _ {1 1} ^ {\prime} x _ {1} + a _ {1 2} ^ {\prime} x _ {2} + \ldots + a _ {1 n} ^ {\prime} x _ {n} = b _ {1} ^ {\prime},} \\ & {a _ {2 1} ^ {\prime} x _ {1} + a _ {2 2} ^ {\prime} x _ {2} + \ldots + a _ {2 n} ^ {\prime} x _ {n} = b _ {2} ^ {\prime},} \\ & {\dots \dots .} \\ & {a _ {m 1} ^ {\prime} x _ {1} + a _ {m 2} ^ {\prime} x _ {2} + \ldots + a _ {m n} ^ {\prime} x _ {n} = b _ {m} ^ {\prime}.} \end{array}\tag{\ensuremath{2^{\prime}}}
+\end{equation*}
+We say that system \eqref{book:equation:1:3:2-prime:1} is obtained from \eqref{book:equation:1:3:2:1} by an elementary transformation of type (I) if every equation other than the \(i\)th and the \(k\)th remains unchanged and those two equations
+\OriginalAnchor{022}
+are interchanged. Suppose instead that every equation of \eqref{book:equation:1:3:2-prime:1} except the \(i\)th is the same as in \eqref{book:equation:1:3:2:1}, and that the \(i\)th equation is
+
+\begin{equation*}\label{book:equation:1:3:star:1}
+(a _ {i 1} + c a _ {k 1}) x _ {1} + \dots + (a _ {i n} + c a _ {k n}) x _ {n} = b _ {i} + c b _ {k},\tag{*}
+\end{equation*}
+where \(c\) is a number, so \(a_{ij}^{\prime}=a_{ij}+ca_{kj}, b_{i}^{\prime}=b_{i}+cb_{k}\). Then we say that system \eqref{book:equation:1:3:2:1} has undergone an elementary transformation of type (II).\footnote{\label{trnote:row-addition-indices}Translator’s note. A type (II) operation requires \(i\ne k\). Adding \(-1\) times an equation to itself replaces it with the identity \(0=0\) and can change the solution set.}
+
+Linear systems \eqref{book:equation:1:3:2:1} and \eqref{book:equation:1:3:2-prime:1} are called equivalent if both are inconsistent, or if both are consistent and have the same solutions. Write \((a) \sim (b)\) to denote equivalence of systems (a) and (b). We have \((a) \sim (a)\), and \((a) \sim (b)\) implies \((b) \sim (a)\). If \((a) \sim (b)\) and \((b) \sim (c)\), then \((a) \sim (c)\).
+
+The following theorem gives a sufficient condition for two systems to be equivalent.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:3:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Two linear systems are equivalent if one can be obtained from the other by a finite sequence of elementary transformations.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} It suffices to show that system \eqref{book:equation:1:3:2:1} is equivalent to the system \eqref{book:equation:1:3:2-prime:1} obtained from \eqref{book:equation:1:3:2:1} by one elementary transformation.
+
+System \eqref{book:equation:1:3:2:1} can also be obtained from \eqref{book:equation:1:3:2-prime:1} in one step, because these transformations are reversible. In type (I), interchanging equations \(i\) and \(k\) a second time restores the original system. In type (II), add the \(k\)th equation of \eqref{book:equation:1:3:2-prime:1} multiplied by \((-c)\) to the \(i\)th equation. This restores the \(i\)th equation of \eqref{book:equation:1:3:2:1}.
+
+We now show that every solution \((x_{1}^{0},\ldots,\allowbreak x_{n}^{0})\) of system \eqref{book:equation:1:3:2:1} is also a solution of \eqref{book:equation:1:3:2-prime:1}. A transformation of type (I) changes only the order of the equations. Thus \(x_{1}^{0},x_{2}^{0},\ldots,\allowbreak x_{n}^{0}\), which satisfied the old equations, still satisfy them after the transformation. In type (II), all equations except the \(i\)th are unchanged and remain satisfied by \((x_{1}^{0},x_{2}^{0},\ldots,\allowbreak x_{n}^{0})\). The \(i\)th equation has become \eqref{book:equation:1:3:star:1}. Our solution satisfies the \(i\)th and \(k\)th equations of \eqref{book:equation:1:3:2:1}, so
+
+\begin{equation*}
+\begin{array}{r} a _ {i 1} x _ {1} ^ {0} + \ldots + a _ {i n} x _ {n} ^ {0} = b _ {i}, \\ a _ {k 1} x _ {1} ^ {0} + \ldots + a _ {k n} x _ {n} ^ {0} = b _ {k}. \end{array}
+\end{equation*}
+Multiplying both sides of the second identity by \(c\), adding it to the first and collecting terms yields the identity \eqref{book:equation:1:3:star:1} with \(x_{i}=x_{i}^{0}\).
+
+Since the elementary transformations are reversible, the same argument shows that every solution of \eqref{book:equation:1:3:2-prime:1} is also a solution of \eqref{book:equation:1:3:2:1}.
+
+\OriginalParagraphAnchor{023}%
+Finally, if one system is inconsistent, the other must be inconsistent as well, since a solution of either system would solve both. \BookProofEnd{}
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:1:3:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Reduction to Echelon Form}{Reduction to Echelon Form}}
+\textbf{\thesubsection. Reduction to Echelon Form.} Successive elementary transformations turn a given system of equations into a simpler one.
+
+First, at least one of the coefficients \(a_{i1}\) is nonzero. Otherwise there would be no need to mention the unknown \(x_{1}\). If \(a_{11}=0\), interchange the first equation with a \(j\)th equation for which \(a_{j1}\neq0\). This is a transformation of type (I). The coefficient of the first unknown in the first equation is now nonzero. Denote it by \(a_{11}^{\prime}\). From the \(i\)th equation \((i=2,3,\ldots,\allowbreak m)\) of the new system subtract the first equation with both sides multiplied by a coefficient \(c_{i}\) chosen to make the coefficient of \(x_{1}\) zero. This takes \(m\) minus one transformations of type (II). We need to choose \(c_{i}=a_{i1}/a_{11}^{\prime}\). In the resulting system, \(x_{1}\) occurs only in the first equation. The second unknown may be absent from every equation after the first. Let \(x_{k}\) be the unknown with the smallest index that occurs in any equation after the first. This gives the system
+
+\begin{equation*}
+\begin{array}{@{}r@{\quad}r@{\;}c@{}r@{}l@{}}
+ a_{11}^{\prime}x_1 +{} &                       & \dots & {}+a_{1n}^{\prime}x_n & {}=b_1^{\prime}, \\
+                      & a_{2k}^{\prime}x_k +{} & \dots & {}+a_{2n}^{\prime}x_n & {}=b_2^{\prime}, \\
+                      & \hdotsfor{4} \\
+                      & a_{mk}^{\prime}x_k +{} & \dots & {}+a_{mn}^{\prime}x_n & {}=b_m^{\prime}, \\
+ \multicolumn{5}{@{}c@{}}{k>1,\quad a_{11}^{\prime}\neq 0.}
+\end{array}
+\end{equation*}
+Set the first equation aside and apply the same reasoning to the remaining equations. After a series of elementary transformations, the original system takes the form
+
+\begin{equation*}
+\begin{array}{@{}r@{\quad}r@{\quad}r@{\;}c@{}r@{}l@{}}
+ a_{11}^{\prime\prime}x_1 +{} &                             &                             & \dots & {}+a_{1n}^{\prime\prime}x_n & {}=b_1^{\prime\prime}, \\
+                            & a_{2k}^{\prime\prime}x_k +{} &                             & \dots & {}+a_{2n}^{\prime\prime}x_n & {}=b_2^{\prime\prime}, \\
+                            &                             & a_{3l}^{\prime\prime}x_l +{} & \dots & {}+a_{3n}^{\prime\prime}x_n & {}=b_3^{\prime\prime}, \\
+                            &                             & \hdotsfor{4} \\
+                            &                             & a_{ml}^{\prime\prime}x_l +{} & \dots & {}+a_{mn}^{\prime\prime}x_n & {}=b_m^{\prime\prime}, \\
+ \multicolumn{6}{@{}c@{}}{l>k>1,\quad a_{11}^{\prime\prime}\neq 0,\quad a_{2k}^{\prime\prime}\neq 0.}
+\end{array}
+\end{equation*}
+Of course, \(a_{1j}^{\prime\prime}=a_{1j}^{\prime}, b_{1}^{\prime\prime}=b_{1}^{\prime}\) because the first equation was left unchanged. Continue the process as long as possible. We have to stop when the coefficients of the next unknown under consideration, say the
+\OriginalAnchor{024}
+\(j\)th, and the coefficients of all subsequent unknowns through the \(n\)th are all zero. In the case under consideration, with a pivot in the first column, system \eqref{book:equation:1:3:2:1} takes the form
+
+\begin{equation}\label{book:equation:1:3:4:1}
+\begin{array}{@{}r@{\quad}r@{\quad}r@{\quad}r@{\;}c@{}r@{}l@{}}
+ \bar{a}_{11}x_1 +{} &                   &                   &                   & \dots & {}+\bar{a}_{1n}x_n & {}=\bar{b}_1, \\
+                    & \bar{a}_{2k}x_k +{} &                   &                   & \dots & {}+\bar{a}_{2n}x_n & {}=\bar{b}_2, \\
+                    &                   & \bar{a}_{3l}x_l +{} &                   & \dots & {}+\bar{a}_{3n}x_n & {}=\bar{b}_3, \\
+                    &                   &                   & \hdotsfor{4} \\
+                    &                   &                   & \bar{a}_{rs}x_s +{} & \dots & {}+\bar{a}_{rn}x_n & {}=\bar{b}_r, \\
+                    &                   &                   &                   &       & 0                  & {}=\bar{b}_{r+1}, \\
+                    &                   &                   &                   &       & 0                  & {}=\bar{b}_m.
+\end{array}
+\end{equation}
+Here
+
+\begin{equation*}
+\bar {a} _ {1 1} \bar {a} _ {2 k} \bar {a} _ {3 l} \dots \bar {a} _ {r s} \neq 0, \quad 1 <   k <   l <   \dots <   s.
+\end{equation*}
+It may happen that \(r = m\), in which case there are no equations of the form \(0 = \bar{b}_{i}\) in system \eqref{book:equation:1:3:4:1}. A system of equations of the form \eqref{book:equation:1:3:4:1} is said to be in echelon form.
+
+The terminology is a matter of convention. One could equally refer here to trapezoidal or quasi-triangular form.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:3:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Every system of linear equations is equivalent to a system in echelon form.
+
+The proof follows directly from the preceding argument.\footnote{\label{trnote:echelon-zero-columns}Translator’s note. At each step, choose a pivot in the leftmost coefficient column with a nonzero entry among the remaining equations. The unknowns corresponding to skipped columns are free. When all remaining coefficients vanish, retain the equations with zero left-hand sides to test their right-hand sides. If every coefficient vanishes from the outset, then \(r=0\) in \eqref{book:equation:1:3:4:1}.}
+
+It is sometimes convenient to carry out the elementary transformations on the augmented matrix \((a_{ij} \mid b_i)\) of the system. The proof of Theorem \ref{book:statement:1:3:theorem:2} also proves the following result.
+
+\BookStatementStart\BookPrimedStatement{theorem}{book:statement:1:3:theorem:2-prime}{0}{'}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Every matrix can be reduced to echelon form by elementary transformations.
+
+\setcounter{subsection}{3}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:1:3:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Analyzing a System of Linear Equations}{Analyzing a System of Linear Equations}}
+\textbf{\thesubsection. Analyzing a System of Linear Equations.} By Theorems \ref{book:statement:1:3:theorem:1} and \ref{book:statement:1:3:theorem:2}, to decide consistency and uniqueness it suffices to consider systems in the echelon form \eqref{book:equation:1:3:4:1}.
+
+Begin with consistency. If system \eqref{book:equation:1:3:4:1} contains an equation \(0 = \bar{b}_{t}\) with \(\bar{b}_{t} \neq 0\), the system is inconsistent because no values of the unknowns satisfy \(0 = \bar{b}_{t}\). We will prove that if system \eqref{book:equation:1:3:4:1} has no such equations, then it is consistent.
+
+Assume, then, that \(\bar{b}_{t}=0\) for \(t\) greater than \(r\). The unknowns \(x_{1}, x_{k}, x_{l}, \ldots, x_{s}\) at the beginning of the first, second, through the \(r\)th equation are called leading unknowns. All remaining unknowns, if any, are called free unknowns. By definition there are exactly \(r\) leading unknowns.
+
+Assign arbitrary values to the free unknowns and substitute them into system \eqref{book:equation:1:3:4:1}. For \(x_{s}\) we then obtain one, the \(r\)th,
+\OriginalAnchor{025}
+an equation of the form \(ax_{s} = b\), with \(a = \bar{a}_{rs} \neq 0\), which has a unique solution. Substituting the value \(x_{s} = x_{s}^{0}\) into the first \(r - 1\) equations and continuing from the bottom upward through system \eqref{book:equation:1:3:4:1}, we see that the values of the leading unknowns are uniquely determined for any given values of the free unknowns.
+
+We have proved the following result.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:3:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} A system of linear equations is consistent if and only if, after reduction to echelon form, it contains no equation of the form \(0 = \bar{b}_{t}\) with \(\bar{b}_{t} \neq 0\). If this condition is met, the free unknowns may be assigned arbitrary values. Once those values are fixed, the system uniquely determines the leading unknowns.
+
+Suppose now that the consistency condition is met. When is the system determinate? If system \eqref{book:equation:1:3:4:1} has free unknowns, it is indeterminate. We can assign the free unknowns any values and express the leading unknowns in terms of them by Theorem \ref{book:statement:1:3:theorem:3}. If there are no free unknowns, all the unknowns are leading and Theorem \ref{book:statement:1:3:theorem:3} says that the system determines their values uniquely. The system is then determinate.
+
+The absence of free unknowns is equivalent to \(r = n\).
+
+We have therefore proved the following.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:3:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} The consistent linear system \eqref{book:equation:1:3:2:1} is determinate if and only if \(r = n\) in the echelon system \eqref{book:equation:1:3:4:1} obtained from it.
+
+For \(m = n\), a linear system reduced to echelon form can also be written in triangular form,
+
+\begin{equation}\label{book:equation:1:3:5:1}
+\begin{array}{c} \bar {a} _ {1 1} x _ {1} + \bar {a} _ {1 2} x _ {2} + \ldots + \bar {a} _ {1 n} x _ {n} = \bar {b} _ {1}, \\ \bar {a} _ {2 2} x _ {2} + \ldots + \bar {a} _ {2 n} x _ {n} = \bar {b} _ {2}, \\ \dots \dots \\ \bar {a} _ {n n} x _ {n} = \bar {b} _ {n}, \end{array}
+\end{equation}
+with no requirement that \(\bar{a}_{ii} \neq 0\) for every \(i\). The form \eqref{book:equation:1:3:5:1} simply means that the \(k\)th equation contains no unknown \(x_{i}\) with \(i < k\). An echelon system already has this property.
+
+For later reference, a matrix \((a_{ij})\) with \(a_{ij} = 0\) for \(i > j\) is called upper triangular. Lower triangular matrices are defined analogously.
+
+Theorems \ref{book:statement:1:3:theorem:3} and \ref{book:statement:1:3:theorem:4} imply the following.
+
+\BookStatementStart\BookNumberedStatement{corollary}{book:statement:1:3:corollary:1}\textbf{\BookStatementHead{result}{Corollary \BookStatementValue.}} For \(m = n\), the linear system \eqref{book:equation:1:3:2:1} is consistent and determinate if and only if
+\OriginalAnchor{026}
+reduction to echelon form yields a system \eqref{book:equation:1:3:5:1} with \(\bar{a}_{11}\bar{a}_{22}\ldots\bar{a}_{nn} \neq 0\).
+
+This condition is independent of the right-hand sides of the system. For \(m = n\), system \eqref{book:equation:1:3:2:1} is therefore consistent and determinate exactly when the same holds for its associated homogeneous system \eqref{book:equation:1:3:2-sup-0:1}. A homogeneous system is always consistent, since it has the zero solution
+
+\begin{equation*}
+x _ {1} ^ {0} = 0, \dots , x _ {n} ^ {0} = 0.
+\end{equation*}
+The condition \(\bar{a}_{11}\bar{a}_{22}\ldots\bar{a}_{nn}\neq0\) means that the homogeneous system has only the zero solution. This gives an alternative form of Corollary \ref{book:statement:1:3:corollary:1}, which can be stated without referring to echelon form.
+
+\BookStatementStart\BookPrimedStatement{corollary}{book:statement:1:3:corollary:1-prime}{0}{′}\textbf{\BookStatementHead{result}{Corollary \BookStatementValue.}} For \(m = n\), the linear system \eqref{book:equation:1:3:2:1} is consistent and determinate if and only if its associated homogeneous system \eqref{book:equation:1:3:2-sup-0:1} has only the zero solution.
+
+The case \(n > m\) deserves particular attention.
+
+\BookStatementStart\BookNumberedStatement{corollary}{book:statement:1:3:corollary:2}\textbf{\BookStatementHead{result}{Corollary \BookStatementValue.}} If \(n > m\), a consistent system \eqref{book:equation:1:3:2:1} is indeterminate. In particular, a homogeneous system with \(n > m\) always has a nonzero solution.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} In every case, \(r \leqslant m\), since (4) has no more equations than (2). Equations whose left- and right-hand sides are identically zero have been discarded. Thus \(n > m\) implies \(n > r\), which by Theorem \ref{book:statement:1:3:theorem:4} makes (2) indeterminate. It remains to observe that a homogeneous system is indeterminate if and only if it has a nonzero solution. \BookProofEnd{}
+
+The following table summarizes some of these results.
+
+\begingroup\setlength{\tabcolsep}{3pt}\small\renewcommand{\arraystretch}{1.13}
+\par\nopagebreak[4]\smallskip\noindent\makebox[\linewidth][c]{%
+\begin{tabular}{|>{\centering\arraybackslash}p{\dimexpr0.24\linewidth-2.40\tabcolsep-1.44\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr0.17\linewidth-1.70\tabcolsep-1.02\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr0.17\linewidth-1.70\tabcolsep-1.02\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr0.21\linewidth-2.10\tabcolsep-1.26\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr0.21\linewidth-2.10\tabcolsep-1.26\arrayrulewidth\relax}|}
+\cline{2-5}
+\multicolumn{1}{r|}{} & \multicolumn{4}{c|}{Type of linear system}\\
+\cline{2-5}
+\multicolumn{1}{r|}{} & General & Homogeneous & \(n > m\)\newline Inhomogeneous & \(n > m\)\newline Homogeneous\\
+\hline
+Number of solutions & 0, 1, \(\infty\) & 1, \(\infty\) & 0, \(\infty\) & \(\infty\)\\
+\hline
+\end{tabular}}\par\smallskip\endgroup
+\setcounter{subsection}{4}
+\subsection[\BookHeading{Further Remarks and Examples}{Further Remarks and Examples}]{Further Remarks and Examples}
+\label{book:subsection:1:3:5}
+The method we have described for solving systems of linear equations is called Gaussian elimination, or successive elimination of the unknowns. It is very convenient for small \(n\) and can also be implemented on a computer. For various reasons other techniques, such as iterative methods, are often more practical, especially when the coefficients are given and we only need solutions to a specified accuracy. In theoretical work, however, it is essential to have conditions for consistency and determinacy of a linear
+\OriginalAnchor{027}
+system, as well as general formulas for the solutions in terms of the coefficients and constant terms that avoid reduction to echelon form. Corollary \ref{book:statement:1:3:corollary:1-prime} meets one of these requirements to some extent.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:3:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let us return to the heated plate problem from § \ref{book:section:1:2}. As we saw in subsection \ref{book:subsection:1:3:1}, the question reduces to finding the properties of a particular linear system. Call it HP. It has a fairly large number of unknowns \(t_i\). Following the criterion in Corollary \ref{book:statement:1:3:corollary:1-prime}, consider the homogeneous system HHP associated with HP. We now take the temperature at each boundary point of the plate to be zero. Let \(e\) index an interior point where \(|t_e|\) is maximal. The condition
+
+\begin{equation*}
+t _ {e} = \frac {t _ {a} + t _ {b} + t _ {c} + t _ {d}}{4}
+\end{equation*}
+implies \(|t_{e}| = |t_{a}| = |t_{b}| = |t_{c}| = |t_{d}|\). Taking one grid step at a time in any of the four directions, we pass through points with the same value \(|t_{i}| = |t_{e}|\) until we reach a boundary point of zero temperature. Hence \(|t_{e}| = 0\), and therefore \(t_{i} = 0\) for every \(i\). The system HHP has only the zero solution, so HP is consistent and determinate. This solves the heated plate problem as originally stated.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:3:example:2}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Consider the linear system
+
+\begin{equation*}
+\begin{aligned}
+x_1 &= 1, \\
+x_2 &= 1, \\
+-x_1-x_2+x_3 &= 0, \\
+&\ \vdots \\
+-x_{n-2}-x_{n-1}+x_n &= 0.
+\end{aligned}
+\end{equation*}
+The system is consistent and has a unique solution. Its coefficient matrix is lower triangular, so we can solve the equations successively from top to bottom.\footnote{\label{trnote:fibonacci-lower-triangular}Translator’s note. The original calls this an echelon form. Reversing both the equation order and the variable order gives echelon form under the convention used above.}
+
+By definition, the solution is the sequence of the first \(n\) Fibonacci numbers \(f_{1}, f_{2}, \ldots, f_{n}\). These numbers are related to a botanical phenomenon called phyllotaxis, the arrangement of leaves on plants. For \(n = 1000\), or indeed for arbitrary \(n\), we would like to give a general expression, an explicit formula for the \(n\)th Fibonacci number. You might say that you have enough patience to compute \(f_{1000}\) recursively from the definition. The mathematical problem is to give a formula for general \(n\). In Chapters \ref{book:chapter:2} and \ref{book:chapter:3} we give two expressions for \(f_{n}\), though this particular problem can of course be solved by more direct means.
+
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:1:3:remark:1}\textbf{\BookStatementHead{neutral}{Remark \BookStatementValue}.} Sometimes it is more convenient to solve a linear system without reducing it to echelon form, especially if its matrix has many zero entries. A little practice is worth more here than lengthy explanations.
+
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:1:3:remark:2}\textbf{\BookStatementHead{neutral}{Remark \BookStatementValue}.} How many arithmetic operations \(\Gamma_{n}\) does Gaussian elimination require to solve a system of \(n\) linear equations in \(n\) unknowns? This is a practical question. Before using a computer for large \(n\), as is now commonplace, we need an estimate of the time the computation will take.
+
+\OriginalParagraphAnchor{028}%
+Multiplying two numbers takes more work than adding them, so we count only multiplications and divisions, which we call operations below. For this count we may assume that the linear system has a unique solution, so every unknown is leading. We ignore the right-hand sides for the moment. If necessary, first interchange two rows to obtain a nonzero pivot. This requires no multiplications or divisions. To eliminate \(x_{1}\) from equation \(i\) for \(i > 1\), we compute \(l_{i} = a_{i1}/a_{11}\), using one division, and the \(n - 1\) products \(l_{i}a_{1j}, j = 2, 3, \ldots, n\),\footnote{Translator’s note. The original prints \(l_i a_{ij}\). From equation \(i\) we subtract the first equation multiplied by \(l_i\). The coefficient \(a_{1j}\) therefore comes from the first row.} for a total of \(n\) operations. By convention we do not count the subtraction of the first equation, multiplied by \(l_{i}\), from the \(i\)th equation. Since \(i = 2, 3, \ldots, n\), eliminating \(x_{1}\) takes \(n(n - 1)\) operations. At the second step the system is of order \(n - 1\), so we need \((n - 1)(n - 2)\) operations. The third step takes \((n - 2)(n - 3)\), and so on. The total number of operations for reducing the left-hand sides to triangular form \eqref{book:equation:1:3:5:1} is
+
+\begin{equation*}
+\Gamma (n) = n (n - 1) + (n - 1) (n - 2) + \dots + 1 (1 - 1).
+\end{equation*}
+It is easy to check, either by proving it yourself or by referring to § \ref{book:section:1:7}, that
+
+\begin{equation*}
+\Gamma (n) = \frac {n ^ {3} - n}{3}.
+\end{equation*}
+Finding the components \(x_{n}^{0}, x_{n-1}^{0}, \ldots, x_{1}^{0}\) of the solution, by working upward through (5), requires only
+
+\begin{equation*}
+1 + 2 + 3 + \ldots + n = \frac {n (n + 1)}{2}
+\end{equation*}
+operations. For large \(n\) this makes little difference to the total. The Gaussian estimate \(\Gamma_{n}=n^{3}/3\) is therefore quite adequate.
+
+In 1969 Strassen developed a method, described in \mbox{[IA II]}, that requires only
+
+\begin{equation*}
+\mathsf{S}_{n} = C \cdot n^{\log_{2} 7} \approx C \cdot n^{2.81}
+\end{equation*}
+operations. This is a substantial saving for very large \(n\), at the cost of performing more additions. The constant \(C\) in \(\mathsf{S}_{n}\) is very large, however, and the implementation is complex, so the advantage is chiefly theoretical.
+
+Both methods are typical mathematical algorithms for solving a whole class of problems. We shall meet further examples later. Algorithms play a major role in our age of widespread computing, and estimates of their complexity are as important as the algorithms themselves.
+
+\setcounter{section}{3}
+\section[\BookHeading{Determinants of Small Orders}{Determinants of Small Orders}]{Determinants of Small Orders}
+\BookSectionLabel{book:section:1:4}
+\OriginalAnchor{029}
+In describing Gaussian elimination, we paid little attention to the values of the coefficients of the leading unknowns. It was enough for those coefficients to be nonzero. We now examine the elimination of unknowns more closely, at least for small square linear systems. This will give us some ideas and the material we need to develop the general theory of determinants in Chapter \ref{book:chapter:3}.
+
+As in § \ref{book:section:1:3}, consider a system of two equations in two unknowns,
+
+\begin{equation}\label{book:equation:1:4:1:1}
+\begin{array}{c} a _ {1 1} x _ {1} + a _ {1 2} x _ {2} = b _ {1}, \\ a _ {2 1} x _ {1} + a _ {2 2} x _ {2} = b _ {2} \end{array}
+\end{equation}
+and try to find general formulas for the components \(x_{1}^{0}, x_{2}^{0}\) of its solution.
+
+For the matrix \(\left(\begin{matrix}a_{11}&a_{12}\\ a_{21}&a_{22}\end{matrix}\right)\), we call the expression \(a_{11}a_{22}-a_{21}a_{12}\) its determinant and denote it by
+
+\begin{equation*}
+\left| \begin{array}{c c} a _ {1 1} & a _ {1 2} \\ a _ {2 1} & a _ {2 2} \end{array} \right|.
+\end{equation*}
+Thus the square matrix is assigned the number
+
+\begin{equation}\label{book:equation:1:4:2:1}
+\left| \begin{array}{c c} a _ {1 1} & a _ {1 2} \\ a _ {2 1} & a _ {2 2} \end{array} \right| = a _ {1 1} a _ {2 2} - a _ {2 1} a _ {1 2}.
+\end{equation}
+To eliminate \(x_{2}\) from system \eqref{book:equation:1:4:1:1}, multiply the first equation by \(a_{22}\) and add the second equation multiplied by \(-a_{12}\). The result is
+
+\begin{equation*}
+\left| \begin{array}{c c} a _ {1 1} & a _ {1 2} \\ a _ {2 1} & a _ {2 2} \end{array} \right| x _ {1} = b _ {1} a _ {2 2} - b _ {2} a _ {1 2}.
+\end{equation*}
+The right-hand side is itself the determinant of the matrix \(\left(\begin{array}{cc}b_{1}&a_{12}\\ b_{2}&a_{22}\end{array}\right)\). Assume that \(\left|\begin{array}{cc}a_{11}&a_{12}\\ a_{21}&a_{22}\end{array}\right|\neq0\). Then
+
+\begin{equation}\label{book:equation:1:4:3:1}
+x _ {1} = \frac {\left| \begin{array}{c c} b _ {1} & a _ {1 2} \\ b _ {2} & a _ {2 2} \end{array} \right|}{\left| \begin{array}{c c} a _ {1 1} & a _ {1 2} \\ a _ {2 1} & a _ {2 2} \end{array} \right|}, \qquad x _ {2} = \frac {\left| \begin{array}{c c} a _ {1 1} & b _ {1} \\ a _ {2 1} & b _ {2} \end{array} \right|}{\left| \begin{array}{c c} a _ {1 1} & a _ {1 2} \\ a _ {2 1} & a _ {2 2} \end{array} \right|}.
+\end{equation}
+Having formulas for the solutions of two linear equations in two unknowns also allows us to solve some other systems. To solve a system means to find its solutions. Consider,
+\OriginalAnchor{030}
+for example, a system of two homogeneous equations in three unknowns,
+
+\begin{equation}\label{book:equation:1:4:4:1}
+\begin{array}{l} {a _ {1 1} x _ {1} + a _ {1 2} x _ {2} + a _ {1 3} x _ {3} = 0,} \\ {a _ {2 1} x _ {1} + a _ {2 2} x _ {2} + a _ {2 3} x _ {3} = 0.} \end{array}
+\end{equation}
+We are interested in a nonzero solution, so at least one of the \(x_{i}\) is nonzero. Suppose, for instance, that \(x_{3} \neq 0\). Divide both sides by \(-x_{3}\) and put \(y_{1} = -x_{1}/x_{3}\) and \(y_{2} = -x_{2}/x_{3}\). We can write (4) in the form
+
+\begin{equation*}
+\begin{array}{l} {a _ {1 1} y _ {1} + a _ {1 2} y _ {2} = a _ {1 3},} \\ {a _ {2 1} y _ {1} + a _ {2 2} y _ {2} = a _ {2 3},} \end{array}
+\end{equation*}
+which is of the same type as \eqref{book:equation:1:4:1:1}. If \(\left|\begin{array}{cc}a_{11}&a_{12}\\ a_{21}&a_{22}\end{array}\right|\neq0\), formulas \eqref{book:equation:1:4:3:1} give the following ratios.\footnote{Translator’s note. The numerator for \(y_2\) has \(a_{12}\) in its upper-right entry in the original. By formula \eqref{book:equation:1:4:3:1}, the right-hand sides replace the second column, so this entry is \(a_{13}\), as in \eqref{book:equation:1:4:5:1}.}
+
+\begin{equation*}
+y _ {1} = - \frac {x _ {1}}{x _ {3}} = \frac {\left| \begin{array}{c c} a _ {1 3} & a _ {1 2} \\ a _ {2 3} & a _ {2 2} \end{array} \right|}{\left| \begin{array}{c c} a _ {1 1} & a _ {1 2} \\ a _ {2 1} & a _ {2 2} \end{array} \right|}, \qquad y _ {2} = - \frac {x _ {2}}{x _ {3}} = \frac {\left| \begin{array}{c c} a _ {1 1} & a _ {1 3} \\ a _ {2 1} & a _ {2 3} \end{array} \right|}{\left| \begin{array}{c c} a _ {1 1} & a _ {1 2} \\ a _ {2 1} & a _ {2 2} \end{array} \right|}.
+\end{equation*}
+It is natural that system \eqref{book:equation:1:4:4:1} gives us only the ratios of \(x_{1}, x_{2}, x_{3}\). Since the system is homogeneous, if \((x_{1}^{0}, x_{2}^{0}, x_{3}^{0})\) is a solution and \(c\) is any number, then \((cx_{1}^{0}, cx_{2}^{0}, cx_{3}^{0})\) is also a solution. We may therefore take
+
+\begin{equation}\label{book:equation:1:4:5:1}
+x _ {1} = - \left| \begin{array}{c c} a _ {1 3} & a _ {1 2} \\ a _ {2 3} & a _ {2 2} \end{array} \right|, \quad x _ {2} = - \left| \begin{array}{c c} a _ {1 1} & a _ {1 3} \\ a _ {2 1} & a _ {2 3} \end{array} \right|, \quad x _ {3} = \left| \begin{array}{c c} a _ {1 1} & a _ {1 2} \\ a _ {2 1} & a _ {2 2} \end{array} \right|
+\end{equation}
+and obtain every solution by multiplying all the \(x_{i}\) in this solution by some number \(c\). To write the answer in a slightly more symmetric form, note that
+
+\begin{equation*}
+\left| \begin{array}{cc}a & b\\ c & d \end{array} \right| = -\left| \begin{array}{cc}b & a\\ d & c \end{array} \right|,
+\end{equation*}
+as follows directly from formula \eqref{book:equation:1:4:2:1}. Hence (5) can be written as
+
+\begin{equation}\label{book:equation:1:4:6:1}
+x _ {1} = \left| \begin{array}{c c} a _ {1 2} & a _ {1 3} \\ a _ {2 2} & a _ {2 3} \end{array} \right|, \quad x _ {2} = - \left| \begin{array}{c c} a _ {1 1} & a _ {1 3} \\ a _ {2 1} & a _ {2 3} \end{array} \right|, \quad x _ {3} = \left| \begin{array}{c c} a _ {1 1} & a _ {1 2} \\ a _ {2 1} & a _ {2 2} \end{array} \right|.
+\end{equation}
+We derived these formulas under the assumption that \(\left|\begin{matrix}a_{11}&a_{12}\\ a_{21}&a_{22}\end{matrix}\right|\neq0\). It is easy to check that the result holds if at least one of the determinants in \eqref{book:equation:1:4:6:1} is nonzero. If all three determinants vanish, formulas \eqref{book:equation:1:4:6:1} still give a solution, namely the zero solution. In this case we cannot assert that
+\OriginalAnchor{031}
+every solution is a scalar multiple of it. For example, consider a system consisting of two copies of the equation \(x_{1} + x_{2} + x_{3} = 0\).
+
+Now consider a system of three equations in three unknowns.\footnote{Translator’s note. The original gives zero right-hand sides in this system. We use the general right-hand sides \(b_1,b_2,b_3\) that occur in equation \eqref{book:equation:1:4:7:1}. This leaves the calculation of the coefficient of \(x_1\) unchanged.}
+
+\begin{equation*}
+\begin{array}{l} {a _ {1 1} x _ {1} + a _ {1 2} x _ {2} + a _ {1 3} x _ {3} = b _ {1},} \\ \\ {a _ {2 1} x _ {1} + a _ {2 2} x _ {2} + a _ {2 3} x _ {3} = b _ {2},} \\ \\ {a _ {3 1} x _ {1} + a _ {3 2} x _ {2} + a _ {3 3} x _ {3} = b _ {3}.} \end{array}
+\end{equation*}
+We want to eliminate \(x_{2}\) and \(x_{3}\) from this system to obtain a value for \(x_{1}\). We multiply the first equation by \(c_{1}\), the second by \(c_{2}\), and the third by \(c_{3}\), then add them. Choose \(c_{1}, c_{2}, c_{3}\) so that the terms involving \(x_{2}\) and \(x_{3}\) vanish in the resulting equation. Equating their coefficients to zero gives the following equations for \(c_{1}, c_{2}\) and \(c_{3}\):
+
+\begin{equation*}
+\begin{array}{l} {a _ {1 2} c _ {1} + a _ {2 2} c _ {2} + a _ {3 2} c _ {3} = 0,} \\ \\ {a _ {1 3} c _ {1} + a _ {2 3} c _ {2} + a _ {3 3} c _ {3} = 0,} \end{array}
+\end{equation*}
+These are of the same type as \eqref{book:equation:1:4:4:1}, so we may take
+
+\begin{equation*}
+c _ {1} = \left| \begin{array}{c c} a _ {2 2} & a _ {3 2} \\ a _ {2 3} & a _ {3 3} \end{array} \right|, \quad c _ {2} = - \left| \begin{array}{c c} a _ {1 2} & a _ {3 2} \\ a _ {1 3} & a _ {3 3} \end{array} \right|, \quad c _ {3} = \left| \begin{array}{c c} a _ {1 2} & a _ {2 2} \\ a _ {1 3} & a _ {2 3} \end{array} \right|.
+\end{equation*}
+After straightforward rearrangement we obtain the following equation for \(x_{1}\):
+
+\begin{equation}\label{book:equation:1:4:7:1}
+\begin{array}{r l} & {\left(a _ {1 1} \left| \begin{array}{c c} a _ {2 2} & a _ {2 3} \\ a _ {3 2} & a _ {3 3} \end{array} \right| - a _ {2 1} \left| \begin{array}{c c} a _ {1 2} & a _ {1 3} \\ a _ {3 2} & a _ {3 3} \end{array} \right| + a _ {3 1} \left| \begin{array}{c c} a _ {1 2} & a _ {1 3} \\ a _ {2 2} & a _ {2 3} \end{array} \right|\right) x _ {1} =} \\ & {\qquad = b _ {1} \left| \begin{array}{c c} a _ {2 2} & a _ {2 3} \\ a _ {3 2} & a _ {3 3} \end{array} \right| - b _ {2} \left| \begin{array}{c c} a _ {1 2} & a _ {1 3} \\ a _ {3 2} & a _ {3 3} \end{array} \right| + b _ {3} \left| \begin{array}{c c} a _ {1 2} & a _ {1 3} \\ a _ {2 2} & a _ {2 3} \end{array} \right|.} \end{array}
+\end{equation}
+The coefficient of \(x_{1}\) is called the determinant of the matrix
+
+\begin{equation*}
+\left(\begin{array}{c c c} a _ {1 1} & a _ {1 2} & a _ {1 3} \\ a _ {2 1} & a _ {2 2} & a _ {2 3} \\ a _ {3 1} & a _ {3 2} & a _ {3 3} \end{array}\right)
+\end{equation*}
+and is denoted by
+
+\begin{equation*}
+\left| \begin{array}{c c c} a _ {1 1} & a _ {1 2} & a _ {1 3} \\ a _ {2 1} & a _ {2 2} & a _ {2 3} \\ a _ {3 1} & a _ {3 2} & a _ {3 3} \end{array} \right|.
+\end{equation*}
+Thus for the determinant of order three we take the
+\OriginalAnchor{032}
+expression
+
+\begin{equation}\label{book:equation:1:4:8:1}
+\begin{array}{r l} & {\left| \begin{array}{c c c} a _ {1 1} & a _ {1 2} & a _ {1 3} \\ a _ {2 1} & a _ {2 2} & a _ {2 3} \\ a _ {3 1} & a _ {3 2} & a _ {3 3} \end{array} \right| =} \\ & {\qquad = a _ {1 1} \left| \begin{array}{c c} a _ {2 2} & a _ {2 3} \\ a _ {3 2} & a _ {3 3} \end{array} \right| - a _ {2 1} \left| \begin{array}{c c} a _ {1 2} & a _ {1 3} \\ a _ {3 2} & a _ {3 3} \end{array} \right| + a _ {3 1} \left| \begin{array}{c c} a _ {1 2} & a _ {1 3} \\ a _ {2 2} & a _ {2 3} \end{array} \right| =} \\ & {= a _ {1 1} a _ {2 2} a _ {3 3} + a _ {1 2} a _ {2 3} a _ {3 1} + a _ {1 3} a _ {2 1} a _ {3 2} - a _ {1 1} a _ {2 3} a _ {3 2} - a _ {1 2} a _ {2 1} a _ {3 3} - a _ {1 3} a _ {2 2} a _ {3 1},} \end{array}
+\end{equation}
+defined using determinants of order two. The right-hand side of equation \eqref{book:equation:1:4:7:1} is obtained from the coefficient of \(x_{1}\) by replacing \(a_{11}\) with \(b_{1}\), \(a_{21}\) with \(b_{2}\), and \(a_{31}\) with \(b_{3}\). Thus \eqref{book:equation:1:4:7:1} can be written as
+
+\begin{equation*}
+\left| \begin{array}{c c c} a _ {1 1} & a _ {1 2} & a _ {1 3} \\ a _ {2 1} & a _ {2 2} & a _ {2 3} \\ a _ {3 1} & a _ {3 2} & a _ {3 3} \end{array} \right| x _ {1} = \left| \begin{array}{c c c} b _ {1} & a _ {1 2} & a _ {1 3} \\ b _ {2} & a _ {2 2} & a _ {2 3} \\ b _ {3} & a _ {3 2} & a _ {3 3} \end{array} \right|.
+\end{equation*}
+Suppose that the coefficient of \(x_{1}\) is nonzero. Similar calculations for \(x_{2}\) and \(x_{3}\) give \(x_{1}, x_{2}, x_{3}\), respectively, as
+
+\begin{equation}\label{book:equation:1:4:9:1}
+\frac{\begin{vmatrix}b_1&a_{12}&a_{13}\\b_2&a_{22}&a_{23}\\b_3&a_{32}&a_{33}\end{vmatrix}}
+     {\begin{vmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\end{vmatrix}},
+\quad
+\frac{\begin{vmatrix}a_{11}&b_1&a_{13}\\a_{21}&b_2&a_{23}\\a_{31}&b_3&a_{33}\end{vmatrix}}
+     {\begin{vmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\end{vmatrix}},
+\quad
+\frac{\begin{vmatrix}a_{11}&a_{12}&b_1\\a_{21}&a_{22}&b_2\\a_{31}&a_{32}&b_3\end{vmatrix}}
+     {\begin{vmatrix}a_{11}&a_{12}&a_{13}\\a_{21}&a_{22}&a_{23}\\a_{31}&a_{32}&a_{33}\end{vmatrix}}.
+\end{equation}
+The same reasoning applies to systems of four, five, or more equations with as many unknowns. For example, first derive formulas analogous to \eqref{book:equation:1:4:6:1} for solutions of a homogeneous system of three equations in four unknowns. Then, in a system of four equations in four unknowns, eliminate \(x_{2}\), \(x_{3}\), and \(x_{4}\) by multiplying its equations by \(c_{1}\), \(c_{2}\), \(c_{3}\), and \(c_{4}\) and adding. The values of the \(c_{i}\) (\(i = 1, 2, 3, 4\)) are found from a system of three homogeneous equations.
+
+We call the resulting coefficient of \(x_{1}\) a determinant of order four. It is built from determinants of order three in the same way as in \eqref{book:equation:1:4:8:1}.
+
+Repeating the argument for \(x_{2}, x_{3}, x_{4}\) gives formulas analogous to \eqref{book:equation:1:4:9:1} for the \(x_{i}\). This process can be continued indefinitely. A general principle widely used in mathematics, the principle of mathematical induction, ensures that we reach our goal at each finite stage (see § \ref{book:section:1:7}).
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\OriginalAnchor{033}
+\BookExerciseStart{1}{}{book:statement:1:4:exercise:1}Formula \eqref{book:equation:1:4:8:1} is easier to remember with the following visual sign rule for writing the products in the expansion of a determinant of order three:
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookDiagram{diagram-033}
+\end{minipage}\end{figure}
+
+\BookExerciseContinue{}Find an analogous rule for determinants of order four.
+
+\BookExerciseStart{2}{}{book:statement:1:4:exercise:2}Show that the six terms in the expansion of a determinant of order three cannot all be positive.
+
+\BookExerciseStart{3}{}{book:statement:1:4:exercise:3}Verify that
+
+\begin{equation*}
+\left| \begin{array}{c c c} a _ {1 1} & a _ {1 2} & a _ {1 3} \\ a _ {2 1} & a _ {2 2} & a _ {2 3} \\ a _ {3 1} & a _ {3 2} & a _ {3 3} \end{array} \right| = \left| \begin{array}{c c c} a _ {1 1} & a _ {2 1} & a _ {3 1} \\ a _ {1 2} & a _ {2 2} & a _ {3 2} \\ a _ {1 3} & a _ {2 3} & a _ {3 3} \end{array} \right|, \quad \left| \begin{array}{c c c} 0 & a & b \\ - a & 0 & c \\ - b & - c & 0 \end{array} \right| = 0.
+\end{equation*}
+\setcounter{section}{4}
+\section[\BookHeading{Sets and Mappings}{Sets and Mappings}]{Sets and Mappings}
+\BookSectionLabel{book:section:1:5}
+In the previous two sections we encountered sets with elements of various kinds, as well as mappings between sets. The set of solutions of a particular system of linear equations and the rule that assigns to each square matrix of order two its determinant are examples of a broader family of formal notions. Familiarity with these notions, at least at an intuitive level, will be useful in what follows.
+
+\setcounter{subsection}{0}
+\subsection[\BookHeading{Sets}{Sets}]{Sets}
+\label{book:subsection:1:5:1}
+A \emph{set} is a collection of objects, called the \emph{elements} of the set.
+
+A set with finitely many distinct elements can be described by listing them all, usually in braces. For example, \(\{1, 2, 4, 8\}\) is the set of powers of two from 1 through 10. A set is generally denoted by a capital letter from some alphabet, and its elements by lowercase letters from the same alphabet or another one.
+
+It is worth using the standard notation for certain particularly important sets. The letters \(\mathbb{N}\), \(\mathbb{Z}\), \(\mathbb{Q}\), and \(\mathbb{R}\) denote respectively the positive integers (the natural numbers), all integers, the rational numbers, and the real numbers.
+
+Given a set \(S\), the notation \(a \in S\) means that \(a\) is an element of \(S\). Otherwise we write \(a \notin S\).
+
+\OriginalParagraphAnchor{034}%
+We say that \(S\) is a subset of \(T\), and write \(S \subset T\), meaning \(S\) is contained in \(T\), if the following implication holds:
+
+\begin{equation*}
+\forall x \quad x \in S \Longrightarrow x \in T.
+\end{equation*}
+(See “Advice to the Reader” for the notation.)
+
+Two sets \(S\) and \(T\) coincide, or are equal, if they have the same elements. In symbols,
+
+\begin{equation*}
+S = T \Longleftrightarrow S \subset T, T \subset S
+\end{equation*}
+where \ensuremath{\Longleftrightarrow} means “if and only if,” or implication in both directions.
+
+The empty set \(\varnothing\) contains no elements and is by definition a subset of every set. If \(S \subset T\), \(S \neq \varnothing\), and \(S \neq T\), then \(S\) is a proper subset of \(T\).\footnote{Translator’s note. By convention, a proper subset in this book must differ both from the whole set and from the empty set. In a common definition, it need only differ from the whole set.} To specify a subset \(S \subset T\), we often give a property that characterizes the elements of \(S\). For instance,
+
+\begin{equation*}
+\{n \in \mathbb {Z} \mid n = 2 m \quad \ForSome \quad m \in \mathbb {Z} \}
+\end{equation*}
+is the set of all even integers, while
+
+\begin{equation*}
+\mathbb {N} = \{n \in \mathbb {Z} \mid n > 0 \}
+\end{equation*}
+is the set of natural numbers.
+
+The intersection of two sets \(S\) and \(T\) is the set
+
+\begin{equation*}
+S \cap T = \{x \mid x \in S, x \in T \},
+\end{equation*}
+and their union is the set
+
+\begin{equation*}
+S \cup T = \{x \mid x \in S \;\OrLabel\; x \in T \}.
+\end{equation*}
+The intersection \(S \cap T\) may be empty. In that case \(S\) and \(T\) are called disjoint. Intersection and union satisfy identities such as
+
+\begin{equation*}
+\begin{array}{l} R \cap (S \cup T) = (R \cap S) \cup (R \cap T), \\ R \cup (S \cap T) = (R \cup S) \cap (R \cup T), \end{array}
+\end{equation*}
+which we leave to the reader to verify as an exercise. Figure \ref{book:figure:05} suggests a short argument.
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{05}{}
+\end{minipage}\end{figure}
+
+The difference \(S \setminus T\) of the sets \(S\) and \(T\) consists of those elements of \(S\) that do not belong to \(T\). We need not assume that \(T \subset S\). We also write the difference \(S \setminus T\) as \(S - T\).
+
+\OriginalParagraphAnchor{035}%
+If \(T\) is a subset of \(S\), then \(S \setminus T\) is also called the complement of \(T\) in \(S\). Setting \(R = S \setminus T\) gives \(R \cap T = \varnothing\) and \(R \cup T = S\). Notice how the operations of intersection, union, and complement correspond to the logical connectives “and,” “or,” and “not.”
+
+Now let \(X\) and \(Y\) be arbitrary sets. We call the pair \((x, y)\) of elements \(x \in X\) and \(y \in Y\), taken in that order, an ordered pair. By definition, \((x_{1}, y_{1}) = (x_{2}, y_{2})\) if and only if \(x_{1} = x_{2}\) and \(y_{1} = y_{2}\).
+
+The Cartesian product of the sets \(X\) and \(Y\) is the set of all ordered pairs \((x, y)\):
+
+\begin{equation*}
+X \times Y = \{(x, y) \mid x \in X, y \in Y \}.
+\end{equation*}
+For example, let \(\mathbb{R}\) be the set of all real numbers. The Cartesian square \(\mathbb{R}^{2} = \mathbb{R} \times \mathbb{R}\) is simply the set of Cartesian coordinates of points in the plane relative to given coordinate axes. In the same way we can define the Cartesian product \(X_{1} \times X_{2} \times X_{3}\) of three sets \((= (X_{1} \times X_{2}) \times X_{3} = X_{1} \times (X_{2} \times X_{3}))\),\footnote{Translator’s note. These equalities use the natural identification of nested ordered pairs with ordered triples.} or the product of four or more sets.
+
+When \(X_{1} = X_{2} = \ldots = X_{k}\), we write
+
+\begin{equation*}
+X ^ {k} = X \times X \times \dots \times X
+\end{equation*}
+and call it the \(k\)th Cartesian power of \(X\). The elements of \(X^{k}\) are sequences, or strings, \((x_{1}, x_{2}, \ldots, x_{k})\) of length \(k\).
+
+To see the difference between \(X \times Y\) and \(X \cup Y\), take finite sets \(X\) and \(Y\) with cardinalities
+
+\begin{equation*}
+| X | = \operatorname{Card} X = n, \quad | Y | = \operatorname{Card} Y = m.
+\end{equation*}
+Then
+
+\begin{equation*}
+| X \times Y | = n m, \quad | X \cup Y | = n + m - | X \cap Y |.
+\end{equation*}
+If this is unclear, reread the definitions.
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{Mappings}{Mappings}]{Mappings}
+\label{book:subsection:1:5:2}
+The notion of a mapping, or function, plays a central role in mathematics. Given sets \(X\) and \(Y\), a mapping \(f\) with domain \(X\) and codomain \(Y\) assigns to each element \(x \in X\) an element \(f(x) \in Y\), also denoted by \(fx\) or \(f_x\). If \(Y = X\), we also call \(f\) a transformation of \(X\) into itself. A mapping is written symbolically as \(f : X \longrightarrow Y\) or \(X \stackrel{f}{\longrightarrow} Y\).
+
+The image of \(f\) is the set of all elements of the form \(f(x)\):
+
+\begin{equation*}
+\operatorname{Im} f = \{f (x) \mid x \in X \} = f (X) \subset Y
+\end{equation*}
+where Im stands for “image.”
+
+\OriginalParagraphAnchor{036}%
+The set
+
+\begin{equation*}
+f ^ {- 1} (y) = \{x \in X \mid f (x) = y \}
+\end{equation*}
+is called the preimage of the element \(y \in Y\). More generally, for \(Y_0 \subset Y\) we set\footnote{Translator’s note. The original prints \(f(x)\subset Y_0\). We have corrected this to \(f(x)\in Y_0\), since the value of the mapping is an element of the set.}
+
+\begin{equation*}
+f ^ {- 1} (Y _ {0}) = \{x \in X \mid f (x) \in Y _ {0} \} = \bigcup_ {y \in Y _ {0}} f ^ {- 1} (y).
+\end{equation*}
+If \(y \in Y \setminus \operatorname{Im} f\), then clearly \(f^{-1}(y) = \varnothing\).
+
+A mapping \(f\colon X \to Y\) is called surjective, or onto, if \(\operatorname{Im} f = Y\). It is called injective if \(x \neq x'\) implies \(f(x) \neq f(x')\). Finally, \(f\colon X \to Y\) is bijective, or one-to-one and onto, if it is both surjective and injective. The terms “surjective,” “injective,” and “bijective” are of French origin.
+
+By definition, equality \(f = g\) of two mappings means that their respective domains and codomains agree,
+
+\begin{equation*}
+X \xrightarrow {f} Y, \qquad X \xrightarrow {g} Y,
+\end{equation*}
+and \(\forall x \in X \quad f(x) = g(x)\). To indicate that the argument \(x\), an element \(x \in X\), is assigned the value \(f(x) \in Y\), we use the barred arrow: \(x \mapsto f(x)\).
+
+For example, let \(f_{n}\) be the Fibonacci number (see § \ref{book:section:1:3}) with index \(n\). The assignment \(n \mapsto f_{n}\) defines a mapping \(\mathbb{N} \to \mathbb{N}\). It is plainly not surjective, and it is not injective because \(f_{1} = f_{2} = 1\). Let \(\mathbb{R}_{+}\) be the set of positive real numbers. The mappings
+
+\begin{equation*}
+f \colon \mathbb {R} \to \mathbb {R}, \qquad g \colon \mathbb {R} \to \mathbb {R} _ {+} \cup \{0 \}, \qquad h \colon \mathbb {R} _ {+} \to \mathbb {R} _ {+},
+\end{equation*}
+are all distinct, although they are given by the same rule \(x \rightarrow x^{2}\). The mapping \(f\) is neither surjective nor injective, \(g\) is surjective but fails to be injective, and \(h\) is bijective. Specifying the domain and codomain is thus an essential part of defining a mapping or function.
+
+The identity mapping \(e_{X}: X \to X\) sends each element \(x \in X\) to itself. If \(X\) is a subset of \(Y\), so that \(X \subset Y\), a useful mapping is the inclusion \(I: X \to Y\). It assigns to each element \(x \in X\) that same element, regarded as a member of \(Y\). A mapping \(f: X \to Y\) is called a restriction of \(g: X' \to Y'\) if \(X \subset X'\), \(Y \subset Y'\), and \(\forall x \in X f(x) = g(x)\). In turn, \(g\) is called an extension of \(f\). For example, the inclusion \(I: X \to Y\) is a restriction of the identity mapping \(e_{Y}: Y \to Y\).
+
+We will also have occasion to discuss functions of several variables. The Cartesian power \(X^{n}\) of a set \(X\) lets us regard a
+\OriginalAnchor{037}
+function \(f(x_{1},\ldots,\allowbreak x_{n})\) of several variables \(x_{i}\in X\), \(i=1,\ldots,\allowbreak n\), as an ordinary mapping \(f\colon X^{n}\to Y\).
+
+The product, superposition, or composition of the mappings \(g\colon U \to V\) and \(f\colon V \to W\) is the mapping
+
+\begin{equation*}
+f \circ g \colon U \to W,
+\end{equation*}
+defined by
+
+\begin{equation*}
+(f \circ g) (u) = f \big (g (u) \big) \quad \forall u \in U.
+\end{equation*}
+The triangular diagram below shows the same rule.
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookDiagram{diagram-037a}
+\end{minipage}\end{figure}
+
+We say that this diagram commutes, or is commutative. Going from \(U\) to \(W\) directly via \(f \circ g\) gives the same result as passing through \(V\). Composition is defined only when the codomain of \(g\) is the domain of \(f\), the common set \(V\) in our notation. In particular, two transformations of a set \(X\) into itself can always be composed.
+
+From now on we write \(fg\) in place of \(f \circ g\). Clearly,
+
+\begin{equation*}
+f e _ {X} = f, \quad e _ {Y} f = f
+\end{equation*}
+for every mapping \(f: X \rightarrow Y\). This is immediate from the definitions. The following theorem gives an important property of composition.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:5:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Composition of mappings is associative. That is, if
+
+\begin{equation*}
+h \colon U \to V, \qquad g \colon V \to W, \qquad f \colon W \to T
+\end{equation*}
+are three mappings, then
+
+\begin{equation*}
+f (g h) = (f g) h.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The following diagram contains the entire argument:
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookDiagram{diagram-037b}
+\end{minipage}\end{figure}
+
+\OriginalParagraphAnchor{038}%
+Here \(\alpha = gh\) and \(\beta = fg\). By the definition of equality of mappings, it is enough to compare the values of \(f(gh): U \to T\) and \((fg)h: U \to T\) at an arbitrary point \(u \in U\). The definition of composition gives
+
+\begin{equation*}
+(f (g h)) u = f ((g h u)) = f (g (h u)) = (f g) (h u) = ((f g) h) u.\hspace{.3em}\square
+\end{equation*}
+Composition of mappings \(X \to X\) is generally noncommutative, so \(fg \neq gf\) can occur. For example, take the two-element set \(X = \{a, b\}\), and set \(f(a) = b\), \(f(b) = a\), \(g(a) = a\), and \(g(b) = a\). For a second example, suppose \(f\) and \(g\) are constant mappings from \(X\) to \(X\), meaning that \(f(x)\) and \(g(x)\) are independent of \(x\). Then \(f \neq g \Longrightarrow fg \neq gf\).
+
+Some functions have inverses. Let \(f: X \to Y\) and \(g: Y \to X\) be mappings, so that both compositions \(fg\) and \(gf\) are defined. If \(fg = e_{Y}\), then \(f\) is a left inverse of \(g\), and \(g\) is a right inverse of \(f\). If both compositions are identity mappings,
+
+\begin{equation}\label{book:equation:1:5:1:1}
+f g = e _ {Y}, \quad g f = e _ {X},
+\end{equation}
+then \(g\) is called a two-sided inverse, or simply an inverse, of \(f\), and \(f\) is also an inverse of \(g\). We denote the inverse of \(f\) by \(f^{-1}\). Thus \(f(u) = v \Longleftrightarrow f^{-1}(v) = u\).
+
+Suppose there is another mapping \(g'\): \(Y \rightarrow X\), for which
+
+\begin{equation*}\label{book:equation:1:5:1-prime:1}
+f g ^ {\prime} = e _ {Y}, \quad g ^ {\prime} f = e _ {X},\tag{\ensuremath{1^{\prime}}}
+\end{equation*}
+Then (1), (1′), and Theorem \ref{book:statement:1:5:theorem:1} give
+
+\begin{equation*}
+g ^ {\prime} = e _ {X} g ^ {\prime} = (g f) g ^ {\prime} = g \left(f g ^ {\prime}\right) = g e _ {Y} = g.
+\end{equation*}
+Thus a two-sided inverse of \(f\) is uniquely determined whenever it exists. This justifies the notation \(f^{-1}\).
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:5:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} A mapping \(f: X \to Y\) has an inverse if and only if it is bijective.
+
+The proof of the theorem relies on a lemma that is of independent interest.
+
+\BookStatementStart\BookStatementLabel{book:statement:1:5:lemma:unnumbered}{Lemma}\textbf{\BookStatementHead{result}{Lemma.}} If
+
+\begin{equation*}
+f \colon X \to Y, \qquad g \colon Y \to X
+\end{equation*}
+are mappings with \(gf = e_X\), then \(f\) is injective and \(g\) is surjective.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Suppose \(x, x' \in X\) and \(f(x) = f(x')\). Then
+
+\begin{equation*}
+x = e _ {X} (x) = (g f) x = g (f x) = (g f) x ^ {\prime} = e _ {X} (x ^ {\prime}) = x ^ {\prime}.
+\end{equation*}
+\OriginalParagraphAnchor{039}%
+Thus \(f\) is injective. For any element \(x\) of \(X\), we also have
+
+\begin{equation*}
+x = e _ {X} (x) = (g f) x = g (f x),
+\end{equation*}
+which proves that \(g\) is surjective. \BookProofEnd{}
+
+Returning to Theorem \ref{book:statement:1:5:theorem:2}, suppose first that \(f\) has inverse \(g = f^{-1}\). The identities \eqref{book:equation:1:5:1:1} and the lemma imply that \(f\) is both surjective and injective. Thus \(f\) is bijective. Conversely, suppose that \(f\) is bijective. For every \(y \in Y\) there is a unique \(x \in X\) with \(f(x) = y\). Setting \(g(y) = x\) defines a map \(g: Y \to X\) that satisfies \eqref{book:equation:1:5:1:1}. Hence \(f^{-1} = g\). \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:1:5:corollary:unnumbered}{Corollary}\textbf{\BookStatementHead{result}{Corollary.}} If the map \(f: X \to Y\) is bijective, then \(f^{-1}\) is bijective, and
+
+\begin{equation}\label{book:equation:1:5:2:1}
+(f ^ {- 1}) ^ {- 1} = f.
+\end{equation}
+Now let \(f\) : \(X \to Y\) and \(h\) : \(Y \to Z\) be bijective maps.
+
+Their composition \(hf\) is bijective as well, and
+
+\begin{equation}\label{book:equation:1:5:3:1}
+(h f) ^ {- 1} = f ^ {- 1} h ^ {- 1}.
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By Theorem \ref{book:statement:1:5:theorem:2}, the bijectivity of \(f\) implies the existence of \(f^{-1}\). The same theorem shows that this is equivalent to the bijectivity of \(f^{-1}\). By the symmetry of the conditions \eqref{book:equation:1:5:1:1}, written as \(ff^{-1} = e_{Y}\) and \(f^{-1}f = e_{X}\), we obtain \eqref{book:equation:1:5:2:1}. The hypotheses and Theorem \ref{book:statement:1:5:theorem:2} give the maps
+
+\begin{equation*}
+f ^ {- 1} \colon Y \to X, \qquad h ^ {- 1} \colon Z \to Y
+\end{equation*}
+and their composition
+
+\begin{equation*}
+f ^ {- 1} h ^ {- 1} \colon Z \to X.
+\end{equation*}
+We have the identities
+
+\begin{equation*}
+\begin{aligned}(hf)(f^{-1}h^{-1}) &= ((hf)f^{-1})h^{-1} \\ &= \bigl(h(ff^{-1})\bigr)h^{-1} = hh^{-1} = e_Z,\end{aligned}
+\end{equation*}
+\begin{equation*}
+\begin{aligned}(f^{-1}h^{-1})(hf) &= f^{-1}\bigl(h^{-1}(hf)\bigr) \\ &= f^{-1}\bigl((h^{-1}h)f\bigr) = f^{-1}f = e_X,\end{aligned}
+\end{equation*}
+which show that \(f^{-1}h^{-1}\) is the inverse of \(hf\). \BookProofEnd{}\footnote{\label{trnote:composite-inverse}Translator’s note. In the second composition identity the original omits an equality sign, repeats an \(h\), and names \(f\) as the map being inverted. The computation has been corrected to give the inverse of \(hf\) as in \eqref{book:equation:1:5:3:1}.}
+
+The successor map \(\sigma : \mathbb{N} \to \mathbb{N}\), defined by \(\sigma(n) = n + 1\), is injective. It is not surjective because the first element, 1, does not belong to the image of \(\sigma\). This cannot happen for a map from a finite set to itself.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:5:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} If \(X\) is a finite set and \(f\colon X \to X\) is injective, then it is bijective.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} It remains to show that \(f\) is surjective. For each element \(x \in X\), we must find \(x'\) such that \(f(x') = x\). Define
+
+\begin{equation*}
+f ^ {k} (x) = f (f \dots (f x) \dots) = f (f ^ {k - 1} x), \quad k = 1, 2, \dots
+\end{equation*}
+Since \(X\) is finite, some elements of this sequence are repeated. Suppose \(f^{m}(x) = f^{n}(x)\) with \(m\) greater than \(n\). If \(n\) is positive,
+\OriginalAnchor{040}
+then \(f(f^{m-1}x) = f(f^{n-1}x)\) and the injectivity of \(f\) give \(f^{m-1}(x) = f^{n-1}(x)\). Canceling \(f\) repeatedly yields
+
+\begin{equation*}
+f ^ {m - n} (x) = f ^ {0} (x) = e _ {X} (x) = x.
+\end{equation*}
+Thus \(f(x') = x\) for \(x' = f^{m-n-1}(x)\). \BookProofEnd{}
+
+It is also easy to see that a surjective map from a finite set to itself is bijective.
+
+A few words about cardinality. Two sets \(X\) and \(Y\) are said to have the same cardinality if and only if there exists a bijective map \(f: X \rightarrow Y\). Sets of the same cardinality as the natural numbers, or equivalently the integers, are called countable.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:1:5:exercise:1}Let \(\Omega = \{+, -, ++, +-, -+, --, +++, \ldots\}\) be the set of all finite sequences of plus and minus signs, and let \(f : \Omega \to \Omega\) be the map that sends \(\omega = \omega_1 \omega_2 \ldots \omega_n \in \Omega\) to \(\omega' = \omega_1 \dot{\omega}_1 \omega_2 \dot{\omega}_2 \ldots \omega_n \dot{\omega}_n\). Here \(\dot{\omega}_k = -\) if \(\omega_k = +\), and \(\dot{\omega}_k = +\) if \(\omega_k = -\). Show that in \(f(f\omega)\) every segment of length \(>4\) contains \(++\) or \(--\).
+
+\BookExerciseStart{2}{}{book:statement:1:5:exercise:2}Does the map \(f: \mathbb{N} \to \mathbb{N}\) given by \(n \mapsto n^{2}\) have a right inverse? Give two left inverses for \(f\).
+
+\BookExerciseStart{3}{}{book:statement:1:5:exercise:3}Let \(f: X \to Y\) be a map and let \(S, T\) be subsets of \(X\). Show that
+
+\begin{equation*}
+f (S \cup T) = f (S) \cup f (T), \quad f (S \cap T) \subset f (S) \cap f (T).
+\end{equation*}
+\BookExerciseContinue{}Give an example in which the second inclusion is strict.
+
+\BookExerciseStart{4}{}{book:statement:1:5:exercise:4}The set of all subsets of a set \(S\) is denoted by
+
+\begin{equation*}
+\mathcal {P} (S) = \{T \mid T \subset S \}.
+\end{equation*}
+\BookExerciseContinue{}For example, if \(S = \{s_1, s_2, \ldots, s_n\}\) is a finite set with \(n\) elements, then \(\mathcal{P}(S)\) consists of the empty set \(\varnothing\), the \(n\) one-element sets \(\{s_1\}, \{s_2\}, \ldots, \{s_n\}\), the \(n(n-1)/2\) two-element sets \(\{s_i, s_j\}\) with \(1 \leqslant i < j \leqslant n\), and so on through \(T = S\). What is the cardinality of \(\mathcal{P}(S)\)?
+
+\BookExerciseStart{5}{}{book:statement:1:5:exercise:5}Let \(f: X \to Y\) be a map and let \(b = f(a)\) for some \(a \in X\). The preimage
+
+\begin{equation*}
+f ^ {- 1} (b) = f ^ {- 1} (f (a)) = \{x \mid f (x) = f (a) \}
+\end{equation*}
+\BookExerciseContinue{}is also called the fiber over \(b \in \operatorname{Im} f\). Show that the whole set \(X\) is the disjoint union of these fibers, so the fibers form a partition of \(X\).
+
+\BookExerciseContinue{}Warning. The notation \(f^{-1}(b)\) denotes a preimage even if no inverse map exists.
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{06}{}
+\end{minipage}\end{figure}
+
+\BookExerciseStart{6}{}{book:statement:1:5:exercise:6}Show that a finite Cartesian power of a countable set is countable.
+
+\BookExerciseStart{7}{}{book:statement:1:5:exercise:7}The symmetric difference of two sets \(S\) and \(T\) is denoted by \(S\triangle T\). It is defined by \(S\triangle T = (S \setminus T) \cup (T \setminus S)\), as in Fig. \ref{book:figure:06}. Show that \(S \triangle T = (S \cup T) \setminus (S \cap T)\).\footnote{\label{trnote:symmetric-difference}Translator’s note. The original prints \(S\setminus T\) on the left of the final identity in Exercise \ref{book:statement:1:5:exercise:7}. The right side includes both \(S\setminus T\) and \(T\setminus S\) and is therefore \(S\triangle T\).}
+
+\setcounter{section}{5}
+\section[\BookHeading{Equivalence Relations. Factorization of Maps}{Equivalence Relations. Factorization of Maps}]{Equivalence Relations. Factorization of Maps}
+\BookSectionLabel{book:section:1:6}
+\OriginalAnchor{041}
+The equivalence of systems of linear equations introduced in § \ref{book:section:1:3} suggests looking at equivalence more generally. We use various kinds of equivalence all the time, often without noticing, in both logical reasoning and everyday life.
+
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:1:6:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Binary Relations}{Binary Relations}}
+\textbf{\thesubsection. Binary Relations.} For any two sets \(X\) and \(Y\), a subset \(\omega \subset X \times Y\) is called a binary relation between \(X\) and \(Y\), or simply a relation on \(X\) if \(Y\) equals \(X\). For an ordered pair \((x,y)\in\omega\), we write \(x\omega y\) and say that \(x\) is related to \(y\) by \(\omega\). For example, the strict order \(<\) on the real numbers is a binary relation on the same set. It consists of all points of the plane \(\mathbb{R}^{2}\) above the line \(x - y = 0\), as shown in Fig. \ref{book:figure:07}. Here the cumbersome expression \((x,y)\in\omega\) can be replaced with the familiar inequality \(x < y\).
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{07}{}
+\end{minipage}\end{figure}
+
+To every function \(f: X \to Y\) we associate its graph, the subset
+
+\begin{equation*}
+\Gamma (f) = \{(x, y) \mid x \in X, y = f (x) \} \subset X \times Y,
+\end{equation*}
+which is a relation between \(X\) and \(Y\). The study of graphs in \(\mathbb{R}^{2}\) of functions \(\mathbb{R} \rightarrow \mathbb{R}\) belongs to mathematical analysis. A relation \(\omega\) is the graph of a map \(X \rightarrow Y\) precisely when every \(x \in X\) has exactly one corresponding element \(y\) with \(x\omega y\). Thus the sets \(X\) and \(Y\) and the graph \(\Gamma(f)\) determine \(f\).
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:1:6:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Equivalence Relations}{Equivalence Relations}}
+\textbf{\thesubsection. Equivalence Relations.} A binary relation \(\sim\) on \(X\) is an equivalence relation if the following conditions hold for all \(x\), \(x'\), and \(x'' \in X\).
+
+\BookHangingLabel{0}{i)}\(x \sim x\) (reflexivity).
+
+\BookHangingLabel{0}{ii)}\(x \sim x' \Longrightarrow x' \sim x\) (symmetry).
+
+\BookHangingLabel{0}{iii)}Given \(x \sim x'\), the implication \(x' \sim x'' \Longrightarrow x \sim x''\) holds (transitivity).
+
+The notation \(a \nsim b\) means that the elements \(a, b \in X\) are inequivalent.
+
+The subset
+
+\begin{equation*}
+\bar {x} = \{x ^ {\prime} \in X \mid x ^ {\prime} \sim x \} \subset X
+\end{equation*}
+of all elements equivalent to a given \(x\) is called the equivalence class containing \(x\). We have \(x \sim x\) by (i), so \(x \in \bar{x}\). Any element \(x' \in \bar{x}\) is called a representative of the class \(\bar{x}\).
+
+\OriginalParagraphAnchor{042}%
+The following statement holds.
+
+The equivalence classes for the relation \ensuremath{\sim} form a partition of \(X\), which means that \(X\) is the disjoint union of these subsets. This partition may be denoted by \(\pi_{\sim}(X)\).
+
+Indeed, since \(x \in \bar{x}\), we have \(X = \bigcup_{x \in X} \bar{x}\). Now if \(\overline{x'} \cap \overline{x''} \neq \varnothing\) and \(x \in \overline{x'} \cap \overline{x''}\), then \(x \sim x'\) and \(x \sim x''\). By symmetry and transitivity, \(x' \sim x''\) and \(\overline{x'} = \overline{x''}\). Thus distinct classes are disjoint. \BookProofEnd{}
+
+Let \(\Pi = \mathbb{R}^{2}\) be the real plane with rectangular coordinates. Define \(\sim\) by requiring that the points \(P, P' \in \Pi\) lie on the same horizontal line. This gives an equivalence relation whose classes are the horizontal lines, as shown in Fig. \ref{book:figure:08}.
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{08}{}
+\end{minipage}\end{figure}
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{09}{}
+\end{minipage}\end{figure}
+
+The hyperbolas \(\Gamma_{\rho}\) in Fig. \ref{book:figure:09}, given by \(xy = \rho > 0\), define an equivalence relation on the region \(\Pi_{+} \subset \Pi\) consisting of points \(P(x, y)\) with coordinates \(x > 0, y > 0\). These geometric examples suggest the following converse.
+
+If \(\pi(X)\) is a partition of \(X\) into pairwise disjoint nonempty subsets \(C_x\), then these subsets \(C_x\) are the equivalence classes for some equivalence relation \(\sim\).
+
+Indeed, each element \(x \in X\) belongs to exactly one subset \(C_a\). Define \(x \sim x'\) to hold if and only if \(x\) and \(x'\) belong to the same subset \(C_a\). The relation \(\sim\) is clearly reflexive, symmetric, and transitive, so it is an equivalence relation. Furthermore, \(x \in C_a \Longrightarrow \bar{x} = C_a\) by the definition of \(\sim\). Thus \(\pi(X) = \pi_{\sim}(X)\). \BookProofEnd{}
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:1:6:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Factorization of Maps}{Factorization of Maps}}
+\textbf{\thesubsection. Factorization of Maps.} We have established a one-to-one correspondence between equivalence relations and partitions of \(X\). Accordingly, the partition associated with the relation \ensuremath{\sim} is denoted by \(X\)/\ensuremath{\sim} and is called the quotient set of \(X\) by \ensuremath{\sim}. The surjective map
+
+\begin{equation}\label{book:equation:1:6:1:1}
+p \colon x \mapsto p (x) = \bar {x}
+\end{equation}
+is called the natural map, or canonical projection, from \(X\) to the quotient set \(X/\sim\).
+
+\OriginalParagraphAnchor{043}%
+Let \(X, Y\) be two sets and \(f: X \to Y\) a map. The binary relation \(\omega_f\) defined by
+
+\begin{equation*}
+\forall x, x ^ {\prime} \in X \quad x \omega_ {f} x ^ {\prime} \Longleftrightarrow f (x) = f (x ^ {\prime}),
+\end{equation*}
+is reflexive \((f(x) = f(x))\), symmetric \((f(x') = f(x) \implies f(x) = f(x'))\), and transitive \((f(x) = f(x') \& f(x') = f(x'') \implies f(x) = f(x''))\). Thus \(\omega_f\) is an equivalence relation on \(X\). Its equivalence classes \(\bar{x}\) are fibers, or preimages, in the sense of Exercise \ref{book:statement:1:5:exercise:5} in § \ref{book:section:1:5}. That is,
+
+\begin{equation*}
+\bar {x} = \{x ^ {\prime} \mid f (x ^ {\prime}) = f (x) \}.
+\end{equation*}
+The map \(f\colon X\to Y\) induces a map \(\bar{f}\colon X/\omega_{f}\to Y\) defined by
+
+\begin{equation*}
+\bar {f} (\bar {x}) = f (x),
+\end{equation*}
+or equivalently by
+
+\begin{equation}\label{book:equation:1:6:2:1}
+\bar {f} p (x) = f (x),
+\end{equation}
+where \(p\) is the natural map (1). Since
+
+\begin{equation*}
+\bar {x} = \overline {{x ^ {\prime}}} \Longleftrightarrow f (x) = f (x ^ {\prime}),
+\end{equation*}
+formula \eqref{book:equation:1:6:2:1}, which defines \(\bar f\), is independent of the representative \(x\) chosen for the class \(\bar{x}\). In this situation \(\bar f\) is well-defined. The commutative diagram
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookDiagram{diagram-043}
+\end{minipage}\end{figure}
+
+illustrates the factorization
+
+\begin{equation}\label{book:equation:1:6:3:1}
+f = \bar {f} \cdot p
+\end{equation}
+of \(f\) into the surjection \(p\) followed by the injection \(\bar f\). The injectivity of \(\bar f\) follows from
+
+\begin{equation*}
+\bar {f} (\bar {x} _ {1}) = \bar {f} (\bar {x} _ {2}) \Longleftrightarrow f (x _ {1}) = f (x _ {2}) \Longleftrightarrow \bar {x} _ {1} = \bar {x} _ {2}.
+\end{equation*}
+Clearly \(\bar{f}\) is surjective if and only if \(f\) is. If \(f'\) is another map \(X/\omega_{f} \rightarrow Y\) satisfying \eqref{book:equation:1:6:3:1}, so that \(f' \cdot p = f\), then
+
+\begin{equation*}
+f ^ {\prime} (\bar {x}) = f ^ {\prime} (p x) = \left(f ^ {\prime} p\right) x = f (x) = \bar {f} (\bar {x})
+\end{equation*}
+which, together with \eqref{book:equation:1:6:2:1}, gives \(f'=\bar f\). Hence \(\bar{f}\) is the unique map making the triangular diagram above commute.\footnote{\label{trnote:induced-map-bar}Translator’s note. The original omits the bar in several places. Well-definedness, injectivity, and uniqueness all concern the induced map \(\bar f\) from the quotient \(X/\omega_f\).}
+
+\setcounter{subsection}{3}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:1:6:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Ordered Sets}{Ordered Sets}}
+\OriginalParagraphAnchor{044}%
+\textbf{\thesubsection. Ordered Sets.} An ordering of a set \(X\), or order on \(X\), is a binary relation \(\leqslant\) on \(X\) that is reflexive \((x \leqslant x)\), antisymmetric (if \(x \leqslant y\) and \(y \leqslant x\), then \(x = y\)), and transitive (if \(x \leqslant y\) and \(y \leqslant z\), then \(x \leqslant z\)). If \(x \leqslant y\) and \(x \neq y\), we write \(x < y\). We may express \(x \leqslant y\) by writing \(y \geqslant x\). A pair of elements \(x, x' \in X\) need not be comparable under \(\leqslant\). If \(x \leqslant x'\) or \(x' \leqslant x\) for every pair in \(X\), then \(X\) is called a linearly ordered set, or chain. The general case is called a partial order on \(X\).
+
+The power set \(X = \mathcal{P}(S)\) of a set \(S\), as in Exercise \ref{book:statement:1:5:exercise:4} of § \ref{book:section:1:5}, with the usual inclusion relation \(R \subseteq T\) between subsets is a partially ordered set. Another is the set \(\mathbb{N}\) of natural numbers ordered by divisibility \(d \mid n\), meaning that \(n\) is divisible by \(d\).
+
+Let \(X\) be a partially ordered set, and let \(x\) and \(y\) be elements of \(X\). We say that \(y\) covers \(x\) if \(x < y\) and there is no \(z\) with \(x < z < y\). If \(\operatorname{Card} X < \infty\), then \(x < y\) if and only if there is a chain \(x = x_{1}, x_{2}, \ldots, x_{n-1}, x_{n} = y\) in which \(x_{i+1}\) covers \(x_{i}\). Covering makes it convenient to represent a finite partially ordered set \(X\) by a diagram in the plane. The elements of \(X\) are represented by points. If \(y\) covers \(x\), place the point for \(y\) above that for \(x\) and connect them by a line segment. A comparison between \(y\) and \(x\) is shown by a descending path from \(y\) to \(x\), and there may be several such paths. Incomparable elements have no such path between them. Two of the diagrams in Fig. \ref{book:figure:10} show an initial segment of the natural numbers and the set \(\mathcal{P}(\{a, b, c\})\). The natural numbers are naturally linearly ordered, and the order on \(\mathcal{P}(S)\) was introduced above.
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{10}{}
+\end{minipage}\end{figure}
+
+A greatest element of a partially ordered set \(X\) is an element \(n \in X\) such that \(x \leqslant n\) for every \(x \in X\). A maximal element is an element \(m \in X\) such that \(m \leqslant x \in X\) implies \(x = m\). Every greatest element is maximal, though a maximal element need not be greatest.
+
+\OriginalParagraphAnchor{045}%
+There may be several maximal elements. A greatest element is unique whenever it exists. The same observations apply to least and minimal elements. In Fig. \ref{book:figure:10} the two diagrams on the left have both greatest and least elements. The diagram on the right has three maximal elements and one least element, but no greatest element.
+
+The theory of partially ordered algebraic systems, such as Boolean algebras and lattices, is rich in results and occupies an important place in algebra. We cannot pursue it here. The aim of this section is to introduce another natural binary relation and illustrate diagrams that can later help us understand how subgroups sit inside a group or how subfields sit inside a field.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:1:6:exercise:1}Show that the quotient set \(\mathbb{R}^{2}/\sim\) arising from Fig. \ref{book:figure:08} is in bijection with any straight line \(l\) with exactly one point in common with the \(x\)-axis.
+
+\BookExerciseStart{2}{}{book:statement:1:6:exercise:2}For points in the real coordinate plane, define \(P(x,y) \sim P(x',y')\) in \(\mathbb{R}^2\) precisely when \(x' - x \in \mathbb{Z}\) and \(y' - y \in \mathbb{Z}\). Prove that \(\sim\) is an equivalence relation and that the quotient set \(\mathbb{R}^2 / \sim\) can be represented geometrically by points on a torus, the surface of a doughnut. See Fig. \ref{book:figure:11}.
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{11}{}
+\end{minipage}\end{figure}
+
+\BookExerciseStart{3}{}{book:statement:1:6:exercise:3}Show that sets of two, three, and four elements have respectively 2, 5, and 15 distinct quotient sets.
+
+\BookExerciseStart{4}{}{book:statement:1:6:exercise:4}Let \ensuremath{\sim} be an equivalence relation on a set \(X\), and let \(f\) : \(X \to Y\) be a map such that
+
+\begin{equation*}
+x \sim x ^ {\prime} \Longrightarrow f (x) = f (x ^ {\prime}).
+\end{equation*}
+\BookExerciseContinue{}Show that this condition, which expresses compatibility of \(f\) with \(\sim\) and is weaker than the one considered in Subsection \ref{book:subsection:1:6:3}, defines a well-defined induced map \(\bar{f}: \bar{x} \mapsto f(x)\) from \(X / \sim\) to \(Y\), giving the factorization \(f = \bar{f} \cdot p\). The map \(\bar{f}\) need not be injective. What condition ensures the injectivity of \(\bar{f}\)?
+
+\BookExerciseStart{5}{}{book:statement:1:6:exercise:5}Draw diagrams for the following partially ordered sets.
+
+\BookHangingLabel{2}{1)}\(\mathcal{P}(\{a,b,c,d\})\)
+
+\BookHangingLabel{2}{2)}The set of all positive divisors of 24. Use the orders given in the text.
+
+\setcounter{section}{6}
+\section[\BookHeading{The Principle of Mathematical Induction}{The Principle of Mathematical Induction}]{The Principle of Mathematical Induction}
+\BookSectionLabel{book:section:1:7}
+\OriginalAnchor{046}
+We take the set \(\mathbb{N} = \{1, 2, 3, \ldots\}\) of all natural numbers (or positive integers) as known. The study of \(\mathbb{N}\) actually begins with the axioms of Giuseppe Peano (1858–1932). From Peano’s axioms, which we do not list here, follow the properties of addition, multiplication, and linear order (see § \ref{book:section:1:6}, Subsection \ref{book:subsection:1:6:4}) for the natural numbers, or more precisely for the system \(\mathbb{N} \cup \{0\}\). In particular, one can prove an intuitively clear fact. Every nonempty set \(S \subset \mathbb{N}\) has a least element, a natural number \(s \in S\) smaller than every other number in \(S\). This fact lets us derive the following principle from Peano’s axioms.
+
+Principle of induction. Suppose that for every \(n \in \mathbb{N}\) we have a statement \(M(n)\). Suppose also that we have a rule that establishes \(M(l)\) for a given \(l\) whenever \(M(k)\) holds for all \(k < l\). In particular, we assume that we can verify \(M(1)\).
+
+Then \(M(n)\) is true for every \(n \in \mathbb{N}\).
+
+Indeed, suppose that the subset
+
+\begin{equation*}
+S = \{s \mid s \in \mathbb{N},\ \neg M(s)\} \subseteq \mathbb{N}
+\end{equation*}
+is nonempty. By the preceding observation, \(S\) has a least element \(s_{0}\). Then \(M(s_{0})\) is false, while \(M(s)\) is true for every \(s < s_{0}\). This contradicts the assumption that we can prove \(M(s_{0})\) under these conditions.
+
+A full discussion of mathematical induction would take us too far afield. We simply observe that the principle expresses something essential about the natural numbers, whose study cannot be reduced to anything substantially simpler. One further point is worth noting. A proof by strong induction must establish its base cases, by checking the property or statement for the small values of \(n\) needed to start the argument. Skipping this check can lead to conclusions like “all students are the same height.” The argument goes as follows. The empty set of students and any set with just one student have this property. For the inductive hypothesis, suppose every set of \(\leqslant n\) students has the property. In a set of \(n+1\) students, the first \(n\) students are all the same height, and so are the last \(n\) students, by the hypothesis. The two sets overlap in \(n - 1\) students, who are of the same height. Therefore all \(n+1\) students are the same height. The first substantive claim concerns arbitrary pairs of students, and it is precisely this claim that is false. How many base cases are needed? Usually this is clear
+\OriginalAnchor{047}
+from the proof. In our elementary example the two sets must have a nonempty intersection, so \(n - 1 \geqslant 1\) and hence \(n \geqslant 2\).
+
+In more complicated situations, especially when we must define or construct something inductively by recurrence relations, we need to take particular care with the base cases. For example, that the Fibonacci numbers \(f_{5m}\) (see § \ref{book:section:1:3}, Example \ref{book:statement:1:3:example:2}) are divisible by 5 for every integer \(m \geqslant 1\) follows from \(f_5 = 5\) and the identity \(f_{5(m+1)} = 5f_{5m+1} + 3f_{5m}\), which must first be derived. We should also avoid the opposite extreme. Checking \(M(k)\) for every \(k\) in a long initial interval \(1 \leqslant k \leqslant l\) gives no warrant for concluding that \(M(n)\) holds for all \(n \in \mathbb{N}\). Such a conclusion is sometimes called incomplete induction.
+
+Here are two sobering examples.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:7:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Pierre Fermat believed that all numbers of the form \(F_{n}=2^{2^{n}}+1\), \(n=0,1,\ldots\) (the Fermat numbers), were prime. The first five Fermat numbers are prime, but Euler found a factorization of \(F_{5}\), namely \(F_{5}=4294967297=641\cdot6700417\). Persistent efforts using modern computers had yet to produce another Fermat prime. Among the more recent “achievements” in this direction was the verification that \(F_{1945}\) is divisible by \(5\cdot2^{1947}+1\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:7:example:2}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Examining the values at \(n=1,2,\ldots,\allowbreak 40\) of \(n^{2}-n+41\), a polynomial suggested by Euler, might lead one to believe that the values are prime for every \(n\) (see § \ref{book:section:1:9} on primes). However, \(41^{2}-41+41=41^{2}\).
+
+There are as many examples of this kind as one could wish.
+
+In an induction argument, the main challenge is sometimes to formulate the right statement to prove. Suppose we want to find the sum
+
+\begin{equation*}
+\mathbf {p} _ {k} (n) = 1 ^ {k} + 2 ^ {k} + 3 ^ {k} + \dots + (n - 1) ^ {k} + n ^ {k}, \quad k = 1, 2, 3.
+\end{equation*}
+The task is considerably easier if someone tells you the proposed answers:\footnote{\label{trnote:sum-of-squares}Translator’s note. The original prints \(2\) as the denominator of the sum-of-squares formula. The case \(n=1\) gives the corrected denominator \(6\), which is also the one used in the calculation of \(\Gamma(n)\) below.}
+
+\begin{equation*}
+\begin{gathered}
+\mathbf{p}_1(n) = \frac{n(n+1)}{2}, \quad \mathbf{p}_2(n) = \frac{n(n+1)(2n+1)}{6},\\
+\mathbf{p}_3(n) = \left[\frac{n(n+1)}{2}\right]^2.
+\end{gathered}
+\end{equation*}
+We will discuss the general power sums \(\mathbf{p}_{k}(n)\) again in connection with roots of polynomials (see Chapter \ref{book:chapter:6}). For now, observe that the sum \(\Gamma(n)\) encountered in § \ref{book:section:1:3}, Subsection \ref{book:subsection:1:3:5}, has the form
+
+\begin{equation*}
+\begin{array}{c} \Gamma (n) = n (n - 1) + \ldots + k (k - 1) + \ldots + 1 \cdot (1 - 1) = \\ = \sum_ {k = 1} ^ {n} k ^ {2} - \sum_ {k = 1} ^ {n} k = \mathbf {p} _ {2} (n) - \mathbf {p} _ {1} (n) \end{array}
+\end{equation*}
+(from now on we will use the summation symbol \(\sum\) regularly). Using the above expressions for \(\mathbf{p}_{2}(n)\) and
+\OriginalAnchor{048}
+\(\mathbf{p}_{1}(n)\), we obtain \(\Gamma(n) = (n^{3} - n)/3\). Of course, we can also get the same result easily by applying induction directly to \(\Gamma(n)\).
+
+The form of \(\mathbf{p}_{1}(n)\) is easy to guess. The forms of \(\mathbf{p}_{2}(n)\) and \(\mathbf{p}_{3}(n)\) are less obvious, and one would need some systematic way to discover the relation
+
+\begin{equation*}
+\mathbf {p} _ {5} + \mathbf {p} _ {7} = 2 \left[ \frac {n (n + 1)}{2} \right] ^ {4}
+\end{equation*}
+in the first place. Such a method is available here. Our concern is with proving these identities once we know them. For each one, direct calculation gives the induction step from \(n\) to \(n + 1\). We leave this useful exercise to the reader.
+
+The binomial formula will come in handy in this exercise:
+
+\begin{equation}\label{book:equation:1:7:1:1}
+(a + b) ^ {n} = a ^ {n} + \binom {n} {1} a ^ {n - 1} b + \dots + \binom {n} {k} a ^ {n - k} b ^ {k} + \dots + b ^ {n}.
+\end{equation}
+Here \(a\) and \(b\) are arbitrary numbers, and the binomial coefficient \(\binom{n}{k}\) of the monomial \(a^{n-k}b^{k}\) is given by
+
+\begin{equation}\label{book:equation:1:7:2:1}
+\binom {n} {k} = \frac {n !}{k ! (n - k) !} = \frac {n (n - 1) \dots (n - k + 1)}{k (k - 1) \dots 2 \cdot 1},
+\end{equation}
+where \(n! = n(n - 1) \ldots 2 \cdot 1\) is read “\(n\) factorial.” It grows rapidly. For instance, \(6! = 720\), \(10! = 3628800\), and \(100! > 10^{150}\). It is useful to supplement (2) with the conventions \(0! = 1\) and \(\binom{n}{k} = 0\) for \(k < 0\). Note also the symmetry of the binomial coefficients,
+
+\begin{equation*}
+\binom{n}{n - k} = \binom{n}{k}
+\end{equation*}
+which follows at once from \eqref{book:equation:1:7:2:1}.
+
+Formula \eqref{book:equation:1:7:1:1} clearly holds for \(n = 1\), 2. We prove it by induction on \(n\). Assuming it holds for all exponents \(\leqslant n\), multiply both sides of \eqref{book:equation:1:7:1:1} by \(a + b\). We obtain
+
+\begin{equation*}
+\begin{array}{c} (a + b) ^ {n + 1} = (a + b) ^ {n} (a + b) = \\ \quad = a ^ {n} (a + b) + \ldots + \binom {n} {k} a ^ {n - k} b ^ {k} (a + b) + \ldots + b ^ {n} (a + b) = \\ \quad = a ^ {n + 1} + a ^ {n} b + \ldots + \binom {n} {k - 1} a ^ {n + 2 - k} b ^ {k - 1} + \binom {n} {k - 1} a ^ {n + 1 - k} b ^ {k} + \\ \quad \quad \quad + \binom {n} {k} a ^ {n + 1 - k} b ^ {k} + \binom {n} {k} a ^ {n - k} b ^ {k + 1} + \ldots + a b ^ {n} + b ^ {n + 1}. \end{array}
+\end{equation*}
+Collecting like terms shows that the coefficient of the
+\OriginalAnchor{049}
+monomial \(a^{n+1-k}b^{k}\) is
+
+\begin{equation*}
+\begin{array}{c} \binom {n} {k - 1} + \binom {n} {k} = \frac {n !}{(k - 1) ! (n - k + 1) !} + \frac {n !}{k ! (n - k) !} = \\ \qquad = \frac {n !}{(k - 1) ! (n - k) !} \left[ \frac {1}{n - k + 1} + \frac {1}{k} \right] = \\ \qquad = \frac {n !}{(k - 1) ! (n - k) !} \cdot \frac {n + 1}{k (n - k + 1)} = \frac {(n + 1) !}{k ! (n + 1 - k) !} = \binom {n + 1} {k}, \end{array}
+\end{equation*}
+which is precisely the binomial coefficient in \eqref{book:equation:1:7:2:1} with its upper index increased by one. This proves \eqref{book:equation:1:7:1:1} for every \(n \in \mathbb{N}\).
+
+Write
+
+\begin{equation*}
+(a + b) ^ {n} = (a + b) (a + b) \dots (a + b),
+\end{equation*}
+number the factors on the right from 1 to \(n\), and consider the subsets of indices
+
+\begin{equation*}
+1 \leqslant i _ {1} <   i _ {2} <   \dots <   i _ {k} \leqslant n,
+\end{equation*}
+that give the monomial \(a^{n-k}b^{k}\) when the product is expanded. It follows that \(\binom{n}{k}\) is the number of subsets of cardinality \(k\) of an \(n\)-element set. The somewhat old-fashioned term “the number
+
+\begin{equation*}
+C _ {n} ^ {k} = \binom{n}{k}
+\end{equation*}
+of combinations of \(n\) things taken \(k\) at a time” expresses the same idea.
+
+In particular, the cardinality of \(\mathcal{P}(\{s_{1},\ldots,\allowbreak s_{n}\})\) (see § \ref{book:section:1:5}, Exercise \ref{book:statement:1:5:exercise:4}) is
+
+\begin{equation*}
+\binom{n}{0} + \binom{n}{1} + \dots + \binom{n}{n - 1} + \binom{n}{n}.
+\end{equation*}
+Setting \(a = b = 1\) in \eqref{book:equation:1:7:1:1}, we obtain
+
+\begin{equation*}
+2 ^ {n} = \binom{n}{0} + \binom{n}{1} + \binom{n}{2} + \dots + \binom{n}{n - 1} + \binom{n}{n}.
+\end{equation*}
+Thus
+
+\begin{equation*}
+\operatorname{Card} \mathcal {P} (\{s _ {1}, s _ {2}, \dots , s _ {n} \}) = 2 ^ {n}.
+\end{equation*}
+Binomial coefficients feature in nearly every elementary combinatorial argument. Here is a geometric illustration.
+
+\BookStatementStart\OriginalAnchor{050}\BookStatementLabel{book:statement:1:7:example:unnumbered}{Example}\textbf{\BookStatementHead{neutral}{Example} (Amer. Math. Monthly 84, no. 6, 1977).} A familiar problem asks
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{12}{}
+\end{minipage}\end{figure}
+
+for the number \(R_{n}\) of regions into which a disk is divided by the \(\binom{n}{2}\) chords that join \(n\) fixed points on its boundary, assuming no three chords pass through the same point in the interior (Fig. \ref{book:figure:12}). The results for \(n = 1, 2, 3, 4, 5\) suggest \(R_{n} = 2^{n-1}\). The actual formula is \(R_{n} = 1 + \binom{n}{2} + \binom{n}{4}\). Try to prove it.
+
+It is sometimes convenient to use more elaborate forms of induction to prove a theorem or construct an object. One example is double induction. Suppose that to each pair of natural numbers \(m\) and \(n\) corresponds a statement \(Y(m, n)\) satisfying the following conditions.
+
+\BookHangingLabel{0}{i)}\(Y(m, 1)\) and \(Y(1, n)\) are true for all \(m\) and \(n\).
+
+\BookHangingLabel{0}{ii)}For \(k,l>1\), if \(Y(k-1,l)\) and \(Y(k,l-1)\) hold, then so does \(Y(k,l)\).
+
+We may replace condition (ii) by the following one.
+
+ii') For \(k,l>1\), if \(Y(k', l')\) holds whenever \(k' \leqslant k, l' \leqslant l, k' + l' < k + l\), then \(Y(k, l)\) holds.
+
+Then \(Y(m,n)\) holds for all natural numbers \(m\) and \(n\).\footnote{\label{trnote:double-induction}Translator’s note. The original calls conditions (ii) and (ii′) equivalent. They are stated here as alternative induction steps. Either step proves the conclusion by induction on \(m+n\).}
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:1:7:exercise:1}Set
+
+\begin{equation*}
+s (n) = \sin \varphi + \sin 2 \varphi + \dots + \sin n \varphi ,
+\end{equation*}
+\begin{equation*}
+c (n) = \cos \varphi + \cos 2 \varphi + \dots + \cos n \varphi .
+\end{equation*}
+\BookExerciseContinue{}Use induction on \(n\) to prove the following formulas when \(\sin(\varphi/2)\ne0\):
+
+\begin{equation*}
+s (n) = \frac {\sin (n \varphi / 2) \sin ((n + 1) \varphi / 2)}{\sin (\varphi / 2)}, \quad c (n) = \frac {\sin (n \varphi / 2) \cos ((n + 1) \varphi / 2)}{\sin (\varphi / 2)}.
+\end{equation*}
+\BookExerciseContinue{}When \(\sin(\varphi/2)=0\), the sums are \(s(n)=0\) and \(c(n)=n\).
+
+\BookExerciseStart{2}{}{book:statement:1:7:exercise:2}The following formulas hold:
+
+\BookLabelledDisplay{2}{a)}{%
+\sum_ {k = 1} ^ {n} \cot ^ {2} \left(\frac {k \pi}{2 n + 1}\right) = \frac {n (2 n - 1)}{3};
+}
+\BookLabelledDisplay{2}{b)}{%
+\sum_ {k = 0} ^ {n} \binom{2 k}{k} \binom{2 n - 2 k}{n - k} = 4 ^ {n}.
+}
+\BookExerciseContinue{b)}Verify them at least for \(n \leqslant 5\).
+
+\setcounter{section}{7}
+\section[\BookHeading{Permutations}{Permutations}]{Permutations}
+\BookSectionLabel{book:section:1:8}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:1:8:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Standard notation for permutations}{Standard notation for permutations}}
+\textbf{\thesubsection. Standard notation for permutations.} We develop the ideas introduced in § \ref{book:section:1:5} a little further, applying them to bijections of finite sets. This leads naturally to some important algebraic concepts.
+
+Let \(\Omega\) be a finite set with \(n\) elements. Since the nature of its elements is immaterial here, it is convenient to take \(\Omega = \{1,2,\ldots,\allowbreak n\}\). The elements of the set \(S_n = S(\Omega)\) of all bijections \(\Omega \to \Omega\), usually denoted by lowercase
+\OriginalAnchor{051}
+Greek letters, are called permutations. The identity transformation \(e = e_{\Omega}\) alone retains a Latin letter.
+
+One can give an explicit picture of an arbitrary permutation \(\pi\colon i\mapsto\pi(i),\;i=1,2,\ldots,\allowbreak n,\) by writing
+
+\begin{equation*}
+\pi = \left( \begin{array}{c c c c} 1 & 2 & \dots & n \\ i _ {1} & i _ {2} & \dots & i _ {n} \end{array} \right),
+\end{equation*}
+which specifies all its images:
+
+\begin{equation*}
+\pi : \quad \begin{array}{c c c c c} & 1 & 2 & \ldots & n \\ & \Downarrow & \Downarrow & & \Downarrow \\ & i _ {1} & i _ {2} & \ldots & i _ {n} \end{array} ,
+\end{equation*}
+where \(i_{k} = \pi(k)\), \(k = 1, \ldots, n\), are the symbols \(1, 2, \ldots, n\) in permuted order.
+
+We multiply permutations \(\sigma\), \(\tau \in S_{n}\) by the usual rule for composing maps, \((\sigma\tau)(i) = \sigma(\tau(i))\). For example, for the permutations
+
+\begin{equation*}
+\sigma = \left( \begin{array}{c c c c} 1 & 2 & 3 & 4 \\ 2 & 3 & 4 & 1 \end{array} \right), \quad \tau = \left( \begin{array}{c c c c} 1 & 2 & 3 & 4 \\ 4 & 3 & 2 & 1 \end{array} \right)
+\end{equation*}
+we have
+
+\begin{equation*}
+\sigma \tau = \left( \begin{array}{c c c c} 1 & 2 & 3 & 4 \\ 2 & 3 & 4 & 1 \end{array} \right) \left( \begin{array}{c c c c} 1 & 2 & 3 & 4 \\ 4 & 3 & 2 & 1 \end{array} \right) = \begin{array}{c c c c} 1 & 2 & 3 & 4 \\ \downarrow & \downarrow & \downarrow & \downarrow \\ 4 & 3 & 2 & 1 \\ \downarrow & \downarrow & \downarrow & \downarrow \\ 1 & 4 & 3 & 2 \end{array} = \left( \begin{array}{c c c c} 1 & 2 & 3 & 4 \\ 1 & 4 & 3 & 2 \end{array} \right).
+\end{equation*}
+On the other hand,
+
+\begin{equation*}
+\tau \sigma = \left( \begin{array}{c c c c} 1 & 2 & 3 & 4 \\ 4 & 3 & 2 & 1 \end{array} \right) \left( \begin{array}{c c c c} 1 & 2 & 3 & 4 \\ 2 & 3 & 4 & 1 \end{array} \right) = \left( \begin{array}{c c c c} 1 & 2 & 3 & 4 \\ 3 & 2 & 1 & 4 \end{array} \right),
+\end{equation*}
+so \(\sigma\tau\neq\tau\sigma\).
+
+The results of § \ref{book:section:1:5} give the following rules for multiplying permutations.
+
+\BookHangingLabel{0}{i)}Multiplication is associative, that is, \((\alpha\beta)\gamma = \alpha(\beta\gamma)\) for all \(\alpha, \beta, \gamma \in S_{n}\).
+
+\BookHangingLabel{0}{ii)}\(S_{n}\) has an identity element \(e\), so \(\pi e = \pi = e\pi\) for every \(\pi \in S_{n}\).
+
+\BookHangingLabel{0}{iii)}Each permutation \(\pi \in S_{n}\) has an inverse permutation \(\pi^{-1}\), with \(\pi\pi^{-1} = \pi^{-1}\pi = e\).
+
+These three properties, together with some general principles that we defer to Chapter \ref{book:chapter:4}, justify speaking of the group \(S_{n}\). More precisely, the set \(S_{n}\) with the natural operation of multiplying its elements (composing permutations) is called the symmetric group of degree \(n\)
+\OriginalAnchor{052}
+(or the symmetric group on \(n\) symbols or on \(n\) points). For now this terminology serves a practical purpose: it directs attention from the set \(S_{n}\) itself to the multiplicative properties of permutations that emerge from composing elements of \(S_{n}\). The symmetric group \(S_{n}\) stood at the beginnings of general group theory and Galois theory more than 170 years ago. The wealth of mathematical ideas arising from it is remarkable.
+
+\BookStatementStart\BookStatementLabel{book:statement:1:8:remark:unnumbered:p52}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} Some authors call the elements of \(S_{n}\) substitutions and use “permutation” for an arrangement of the numbers 1, 2, ..., \(n\) in a fixed order. These arrangements correspond bijectively to the elements of \(S_{n}\), and the word “permutation” suggests an action more readily than a fixed ordering. We therefore reserve “permutation” for the elements of the group. Later, we will speak of substituting a number into a polynomial, which gives us another reason for this choice of terminology.
+
+For further reasons for this usage, see the research literature or P. S. Aleksandrov’s textbook \emph{Lectures on Analytic Geometry} (Nauka, 1968, p. 767).
+
+Let us find the order \(|S_n|\) of the group \(S_n\). A suitable permutation \(\sigma\) can send the symbol 1 to any symbol \(\sigma(1)\), so there are exactly \(n\) choices. Once we have fixed \(\sigma(1)\), however, we must choose \(\sigma(2)\) from the remaining \(n - 1\) symbols. The total number of distinct pairs \(\sigma(1), \sigma(2)\) is therefore \((n - 1) + (n - 1) + \ldots + (n - 1) = n(n - 1)\). For \(\sigma(3)\) there are then \(n - 2\) choices, and so on. Thus the total number of ways to choose \(\sigma(1), \sigma(2), \ldots, \sigma(n)\), and hence the total number of distinct permutations, is \(n(n - 1) \ldots 2 \cdot 1 = n!\). In other words,
+
+\begin{equation*}
+\operatorname{Card} S _ {n} = | S _ {n} | = n!.
+\end{equation*}
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:1:8:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Cycle structure of a permutation}{Cycle structure of a permutation}}
+\textbf{\thesubsection. Cycle structure of a permutation.} We now decompose permutations in \(S_{n}\) into products of simpler permutations. Figure \ref{book:figure:13} illustrates the idea for the permutations \(\sigma\), \(\tau \in S_{4}\) given above.
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{13}{}
+\end{minipage}\end{figure}
+
+The permutation \(\sigma\), written briefly as \(\sigma = (1\,2\,3\,4)\) or,
+\OriginalAnchor{053}
+equivalently, written as
+
+\begin{equation*}
+\sigma = (2\,3\,4\,1) = (3\,4\,1\,2) = (4\,1\,2\,3),
+\end{equation*}
+is called a \emph{cycle of length 4}. The permutation
+
+\begin{equation*}
+\tau = (1\,4)(2\,3)
+\end{equation*}
+is the product of two independent, or disjoint, cycles (1 4) and (2 3), each of length 2. Notice that
+
+\begin{equation*}
+\sigma^{2} = (1\,3)(2\,4), \qquad \sigma^{4} = (\sigma^{2})^{2} = e, \qquad \tau^{2} = e.
+\end{equation*}
+Now let \(\pi\) be an arbitrary permutation in \(S_{n}\). Its power \(\pi^{s}\) is defined inductively (see the proof of Theorem \ref{book:statement:1:5:theorem:3} in § \ref{book:section:1:5}).
+
+\begin{equation*}
+\pi^{s} = \begin{cases}
+\pi(\pi^{s-1}), & \IfLabel\quad s>0, \\
+e, & \IfLabel\quad s=0, \\
+\pi^{-1}((\pi^{-1})^{-s-1}), & \IfLabel\quad s<0.
+\end{cases}
+\end{equation*}
+With this definition it is clear that
+
+\begin{equation*}
+\pi^ {s} \pi^ {t} = \pi^ {s + t} = \pi^ {t} \pi^ {s}, \quad s, t \in \mathbb {Z}
+\end{equation*}
+To see this, concatenate copies of \(\pi\) or \(\pi^{-1}\) when \(s\) and \(t\) have the same sign. Cancel pairs \(\pi\pi^{-1}\) and \(\pi^{-1}\pi\) to \(e\) when \(s\) and \(t\) have opposite signs. Since \(|\Omega| < \infty\), for each permutation \(\pi \in S_n\) there is a least positive integer \(q = q(\pi)\) for which all distinct powers are contained in \(\langle\pi\rangle = \{e, \pi, \ldots, \pi^{q-1}\}\) and \(\pi^q = e\).\footnote{Translator’s note. The original omits the minimality condition. Without it, multiples of the period also satisfy the stated requirements.} The number \(q\) is called the \emph{order} of \(\pi\). The permutations \(\sigma\) and \(\tau\) above have orders 4 and 2, respectively.
+
+We call two points \(i, j \in \Omega\) \emph{\(\pi\)-equivalent} if \(j = \pi^{s}(i)\) for some \(s \in \mathbb{Z}\). Since
+
+\begin{equation*}
+\begin{gathered}
+i=\pi^0(i),\qquad j=\pi^s(i)\Longrightarrow i=\pi^{-s}(j),\\
+j=\pi^s(i),\quad k=\pi^t(j)\Longrightarrow k=\pi^{s+t}(i),
+\end{gathered}
+\end{equation*}
+this relation on \(\Omega\) is reflexive, symmetric, and transitive (see subsection \ref{book:subsection:1:6:2} of § \ref{book:section:1:6}). The general property of equivalence relations gives us a partition
+
+\begin{equation}\label{book:equation:1:8:1:1}
+\Omega = \Omega_ {1} \cup \dots \cup \Omega_ {p}
+\end{equation}
+of \(\Omega\) into pairwise disjoint classes \(\Omega_{1},\ldots,\allowbreak \Omega_{p}\), called the \emph{\(\pi\)-orbits}. The name is apt. Each point \(i\in\Omega\) belongs to exactly one orbit. If \(i\in\Omega_{k}\), then \(\Omega_{k}\) consists of the images of \(i\) under the powers of \(\pi\), namely \(i,\pi(i),\pi^{2}(i),\ldots,\allowbreak \pi^{l_{k}-1}(i)\). Here \(l_{k}=|\Omega_{k}|\) is the length of the \(\pi\)-orbit \(\Omega_{k}\). Clearly,
+
+\begin{equation*}
+l _ {k} \leqslant q = \operatorname{Card} \langle \pi \rangle , \quad \pi^ {l _ {k}} (i) = i,
+\end{equation*}
+\OriginalParagraphAnchor{054}%
+where \(l_{k}\) is the least positive number with this property. Putting\footnote{Translator’s note. The original two-row notation omits the column that closes the cycle.}
+
+\begin{equation*}
+\begin{gathered}
+\pi_k = (i\,\pi(i)\,\ldots\,\pi^{l_k-1}(i))\\
+=\begin{pmatrix}
+i & \pi(i) & \ldots & \pi^{l_k-2}(i) & \pi^{l_k-1}(i)\\
+\pi(i) & \pi^2(i) & \ldots & \pi^{l_k-1}(i) & i
+\end{pmatrix},
+\end{gathered}
+\end{equation*}
+gives a permutation called a cycle of length \(l_{k}\).
+
+Whether to write \((1\ 2\ 3\ \ldots\ l)\) or \((1,2,3,\ldots,\allowbreak l)\) is a matter of taste and convenience. The cycle \(\pi_{k}\) fixes every point of \(\Omega\setminus\Omega_{k}\), and \(\pi(j)=\pi_{k}(j)\) for every \(j\in\Omega_{k}\). This is why we call the cycles \(\pi_{s},\pi_{t},s\neq t\) the independent, or disjoint, cycles of the decomposition. Since \(\pi^{l_{k}}(i)=i\) for \(i\in\Omega_{k}\), we have \(\pi_{k}^{l_{k}}=e\).
+
+Thus partition (1) gives a factorization of \(\pi\) as a product
+
+\begin{equation}\label{book:equation:1:8:2:1}
+\pi = \pi_ {1} \pi_ {2} \dots \pi_ {p},
+\end{equation}
+of commuting cycles. We have \(\pi = \pi_{1}\pi_{2}\ldots\pi_{p} = \pi_{\rho(1)}\pi_{\rho(2)}\ldots\pi_{\rho(p)}\) for any permutation \(\rho\) of the indices. For instance, we may arrange the lengths so that \(l_{1}\geqslant l_{2}\geqslant\ldots\geqslant l_{m}>l_{m+1}=\ldots=l_{p}=1\).
+
+If a cycle \(\pi_{k} = (i)\) has length 1, it acts as the identity. It is natural to omit these cycles from \eqref{book:equation:1:8:2:1}:
+
+\begin{equation}\label{book:equation:1:8:3:1}
+\pi = \pi_ {1} \pi_ {2} \dots \pi_ {m}, \qquad l _ {k} > 1, \qquad 1 \leqslant k \leqslant m.
+\end{equation}
+For example, the permutation
+
+\begin{equation*}
+\pi = \left( \begin{array}{c c c c c c c c} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ 2 & 3 & 4 & 5 & 1 & 7 & 6 & 8 \end{array} \right) \in S _ {8}
+\end{equation*}
+can be written as
+
+\begin{equation}\label{book:equation:1:8:4:1}
+\pi = (1\,2\,3\,4\,5)(6\,7)(8) = (1\,2\,3\,4\,5)(6\,7).
+\end{equation}
+The notation (1 2 3 4 5)(6 7) can represent a permutation in \(S_{n}\) for any \(n \geqslant 7\). Once \(n\) is fixed, the notation is unambiguous.
+
+More precisely, suppose that besides (3) we have a second decomposition \(\pi = \alpha_{1}\alpha_{2}\ldots\alpha_{r}\) into disjoint cycles, and let \(i\) be a symbol moved by \(\pi\). Then \(\pi_{s}(i)\neq i\) and \(\alpha_{t}(i)\neq i\) for exactly one of the cycles \(\pi_{1},\ldots,\allowbreak \pi_{m}\) and exactly one of \(\alpha_{1},\ldots,\allowbreak \alpha_{r}\). We have \(\pi_{s}(i)=\pi(i)=\alpha_{t}(i)\). Suppose we already know that
+
+\begin{equation}\label{book:equation:1:8:5:1}
+\pi_ {s} ^ {k} (i) = \pi^ {k} (i) = \alpha_ {t} ^ {k} (i),
+\end{equation}
+Applying \(\pi\) to these equalities, and using the fact that \(\pi\) commutes with \(\pi_{s}^{k}\) and \(\alpha_{t}^{k}\), gives
+
+\begin{equation*}
+\pi \pi_s^k(i) = \pi^{k+1}(i) = \pi \alpha_t^k(i),
+\end{equation*}
+Hence \(\pi_{s}^{k}\pi(i)=\pi^{k+1}(i)=\alpha_{t}^{k}\pi(i)\), and finally
+
+\begin{equation*}
+\pi_ {s} ^ {k + 1} (i) = \pi^ {k + 1} (i) = \alpha_ {t} ^ {k + 1} (i).
+\end{equation*}
+\OriginalParagraphAnchor{055}%
+Thus \eqref{book:equation:1:8:5:1} holds for every \(k = 0, 1, 2, \ldots\). A cycle is determined by how its powers act on any symbol it moves, so \(\pi_{s} = \alpha_{t}\). We finish by induction on \(m\) or \(r\).
+
+We have proved the following.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:8:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Every permutation \(\pi \neq e\) in \(S_{n}\) is a product of disjoint cycles of lengths \(\geqslant 2\). The decomposition is unique up to the order of the cycles.
+
+Consider the cycles of length 2.
+
+\BookStatementStart\BookStatementLabel{book:statement:1:8:definition:unnumbered:p55}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} A cycle of length 2 is called a \emph{transposition}.
+
+Every transposition has the form \(\tau = (ij)\) and fixes all symbols other than \(i\) and \(j\). Theorem \ref{book:statement:1:8:theorem:1} has the following consequence.
+
+\BookStatementStart\BookStatementLabel{book:statement:1:8:corollary:unnumbered:p55}{Corollary}\textbf{\BookStatementHead{result}{Corollary.}} Every permutation \(\pi \in S_{n}\) is a product of transpositions.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By Theorem \ref{book:statement:1:8:theorem:1}, it suffices to express each cycle as a product of transpositions. One way to do this is
+
+\begin{equation*}
+(1\,2\,\dots\,l-1\,l) = (1\,l)(1\,l-1)\dots(1\,3)(1\,2).\hspace{.3em}\square
+\end{equation*}
+It is worth clarifying the statements of Theorem \ref{book:statement:1:8:theorem:1} and its corollary. By the definition of a cycle \(\sigma = (i_{1} i_{2} i_{3} \ldots i_{l-1} i_{l})\), we have
+
+\begin{equation*}
+i _ {1} \mapsto i _ {2}, \quad i _ {2} \mapsto i _ {3}, \quad \ldots , \quad i _ {l - 1} \mapsto i _ {l}, \quad i _ {l} \mapsto i _ {1}
+\end{equation*}
+and
+
+\begin{equation*}
+j \mapsto j, \quad j \in \Omega \setminus \left\{i _ {1}, i _ {2}, \dots , i _ {l - 1}, i _ {l} \right\},
+\end{equation*}
+Thus the permutation is unchanged if we write \(\sigma = (i_{2} i_{3} \ldots i_{l} i_{1})\), a cyclic shift of the entries in \(\sigma\). The uniqueness in Theorem \ref{book:statement:1:8:theorem:1} concerns the cycles themselves, independent of the way we write them. A factorization into transpositions need not be unique. For example,
+
+\begin{equation*}
+\begin{array}{r} \sigma = (i _ {1} i _ {2} i _ {3} \dots i _ {l - 1} i _ {l}) = (i _ {1} i _ {l}) (i _ {1} i _ {l - 1}) \dots (i _ {1} i _ {3}) (i _ {1} i _ {2}), \\ \sigma = (i _ {2} i _ {3} \dots i _ {l - 1} i _ {l} i _ {1}) = (i _ {2} i _ {1}) (i _ {2} i _ {l}) (i _ {2} i _ {l - 1}) \dots (i _ {2} i _ {3}). \end{array}
+\end{equation*}
+These representations of the same permutation \(\sigma\) contain the same number \(l - 1\) of transpositions, with only \((i_{2} i_{1}) = (i_{1} i_{2})\) in common. Transpositions generally do not commute, and the number of transpositions in a factorization is not an invariant of the permutation. For example, in \(S_{4}\) we have
+
+\begin{equation*}
+(1\,2\,3) = (1\,3)(1\,2) = (2\,3)(1\,3) = (1\,3)(2\,4)(1\,2)(1\,4).
+\end{equation*}
+\setcounter{subsection}{2}
+\subsection[\BookHeading{The Sign of a Permutation}{The Sign of a Permutation}]{The Sign of a Permutation}
+\label{book:subsection:1:8:3}
+\OriginalAnchor{056}
+The following is an important result.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:8:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Let \(\pi\) be a permutation in \(S_{n}\), and let
+
+\begin{equation}\label{book:equation:1:8:6:1}
+\pi = \tau_ {1} \tau_ {2} \dots \tau_ {k}
+\end{equation}
+be any factorization of \(\pi\) into transpositions. The number
+
+\begin{equation}\label{book:equation:1:8:7:1}
+\varepsilon_ {\pi} = (- 1) ^ {k},
+\end{equation}
+is called the \emph{sign} of \(\pi\), also its signature or parity. It is completely determined by \(\pi\) and independent of the choice of factorization (6). Thus the parity of \(k\) is the same in every such factorization of a given permutation. Moreover,
+
+\begin{equation}\label{book:equation:1:8:8:1}
+\varepsilon_ {\alpha \beta} = \varepsilon_ {\alpha} \varepsilon_ {\beta}
+\end{equation}
+for all \(\alpha, \beta \in S_{n}\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.}\par\nopagebreak
+\BookHangingLabel{0}{1)}Suppose that in addition to \eqref{book:equation:1:8:6:1} we have a factorization
+
+\begin{equation*}\label{book:equation:1:8:6-prime:1}
+\pi = \tau_1^{\prime}\tau_2^{\prime}\dots\tau_{k^{\prime}}^{\prime},\tag{\ensuremath{6^{\prime}}}
+\end{equation*}
+such that \(k\) and \(k'\) have opposite parity. Then \(k + k'\) is odd. Since \((\tau_s')^2 = e\), multiply both sides of the equality \(\tau_1\tau_2\ldots\tau_k = \tau_1'\tau_2'\ldots\tau_{k'}'\) from \eqref{book:equation:1:8:6:1} and \eqref{book:equation:1:8:6-prime:1} on the right in succession by \(\tau_{k'}', \ldots, \tau_2', \tau_1'\) to obtain \(\tau_1\tau_2\ldots\tau_k\tau_{k'}'\ldots\tau_2'\tau_1' = e\). The problem has been reduced to the following. Let
+
+\begin{equation}\label{book:equation:1:8:9:1}
+e = \sigma_ {1} \sigma_ {2} \dots \sigma_ {m - 1} \sigma_ {m}, \quad m > 0,
+\end{equation}
+be an expression for the identity permutation as a product of \(m > 0\) transpositions. We must show that \(m\) is even.
+
+We will show that \eqref{book:equation:1:8:9:1} can be reduced to a product of \(m - 2\) transpositions. If \(m\) were odd, repeating the reduction would give a single transposition \(\tau\). But \(e \neq \tau\). It remains to justify the step from \(m\) factors in \eqref{book:equation:1:8:9:1} to \(m - 2\).
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{1}
+\item 
+Fix a symbol \(s\), \(1 \leqslant s \leqslant n\), that occurs in one of the transpositions \(\sigma_{2}, \ldots, \sigma_{m}\). To be specific, write
+
+\end{enumerate}
+\begin{equation*}
+e = \sigma_ {1} \dots \sigma_ {p - 1} \sigma_ {p} \sigma_ {p + 1} \dots \sigma_ {m},
+\end{equation*}
+where \(\sigma_{p}=(st)\) and none of \(\sigma_{p+1},\ldots,\allowbreak \sigma_{m}\) contains \(s\). There are four possibilities for \(\sigma_{p-1}\).
+
+\BookHangingLabel{1}{(a)}\(\sigma_{p-1} = (st)\). In this case the pair \(\sigma_{p-1}\sigma_{p} = (st)(st)\) cancels from the product for \(e\), leaving \(m - 2\) transpositions.
+
+\BookHangingLabel{1}{(b)}\(\sigma_{p-1} = (sr)\) with \(r \neq s, t;\) here
+\begin{equation*}
+\sigma_ {p - 1} \sigma_ {p} = (s r) (s t) = (s t) (r t),
+\end{equation*}
+so the rightmost occurrence of \(s\) moves one position to the left while \(m\) stays the same.
+
+\BookHangingLabel{1}{(c)}\OriginalAnchor{057}\(\sigma_{p-1} = (tr)\) with \(r \neq s, t\). Here
+\begin{equation*}
+\sigma_ {p - 1} \sigma_ {p} = (t r) (s t) = (s r) (t r),
+\end{equation*}
+and as in case (b), \(s\) moves one position to the left while \(m\) stays the same.
+
+\BookHangingLabel{1}{(d)}\(\sigma_{p-1} = (qr)\) with \(\{q,r\}\cap\{s,t\}=\varnothing\). Here
+\begin{equation*}
+\sigma_ {p - 1} \sigma_ {p} = (q r) (s t) = (s t) (q r).
+\end{equation*}
+In case (a) we have finished. In cases (b)–(d), repeat the operation, shifting the rightmost occurrence of \(s\) one position to the left. Eventually either case (a) occurs or we reach \(e = \sigma_{1}^{\prime}\sigma_{2}^{\prime}\ldots\sigma_{m}^{\prime}\), with \(\sigma_{1}^{\prime} = (st^{\prime})\) and with no occurrence of \(s\) in \(\sigma_{2}^{\prime},\ldots,\allowbreak \sigma_{m}^{\prime}\). In the latter case \(\sigma_{k}^{\prime}(s)=s\) for \(k>1\), and \(s=e(s)=\sigma_{1}^{\prime}(s)=t^{\prime}\neq s\), a contradiction. This proves that \(\varepsilon_{\pi}\) is invariant.
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{2}
+\item 
+If \(\alpha = \tau_1 \ldots \tau_k\) and \(\beta = \tau_{k+1} \ldots \tau_{k+l}\), then \(\alpha\beta = \tau_1 \ldots \tau_k \tau_{k+1} \ldots \tau_{k+l}\). Hence \(\varepsilon_\alpha = (-1)^k\), \(\varepsilon_\beta = (-1)^l\), and \(\varepsilon_{\alpha\beta} = (-1)^{k+l} = (-1)^k(-1)^l = \varepsilon_\alpha\varepsilon_\beta\). \BookProofEnd{}
+
+\end{enumerate}
+\BookStatementStart\BookStatementLabel{book:statement:1:8:definition:unnumbered:p57}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} A permutation \(\pi \in S_{n}\) is \emph{even} if \(\varepsilon_{\pi} = 1\) and \emph{odd} if \(\varepsilon_{\pi} = -1\).
+
+It follows that every transposition is odd and \(\varepsilon_{e}=1\).
+
+\BookStatementStart\BookStatementLabel{book:statement:1:8:corollary:unnumbered:p57}{Corollary}\textbf{\BookStatementHead{result}{Corollary.}} Suppose a permutation \(\pi \in S_{n}\) is decomposed into disjoint cycles of lengths \(l_{1}, l_{2}, \ldots, l_{m}\). Then
+
+\begin{equation*}
+\varepsilon_ {\pi} = (- 1) ^ {\sum_ {k = 1} ^ {m} (l _ {k} - 1)}.
+\end{equation*}
+Indeed, Theorem \ref{book:statement:1:8:theorem:2} gives
+
+\begin{equation*}
+\varepsilon_ {\pi} = \varepsilon_ {\pi_ {1} \dots \pi_ {m}} = \varepsilon_ {\pi_ {1}} \dots \varepsilon_ {\pi_ {m}}.
+\end{equation*}
+Moreover, \(\varepsilon_{\pi_k} = (-1)^{l_k - 1}\) because \(\pi_k\) can be written as the product of \(l_k - 1\) transpositions (see the proof of the \hyperref[book:statement:1:8:corollary:unnumbered:p55]{corollary} to Theorem \ref{book:statement:1:8:theorem:1}). Thus
+
+\begin{equation*}
+\varepsilon_ {\pi} = (- 1) ^ {l _ {1} - 1} \dots (- 1) ^ {l _ {m} - 1} = (- 1) ^ {\sum_ {k = 1} ^ {m} (l _ {k} - 1)}.\hspace{.3em}\square
+\end{equation*}
+\BookStatementStart\BookStatementLabel{book:statement:1:8:example:unnumbered:p57}{Example}\textbf{\BookStatementHead{neutral}{Example}.} Let \(\pi=\left(\begin{array}{@{}*{10}{c@{\mkern4mu}}c@{}}1&2&3&4&5&6&7&8&9&10&11\\5&4&6&7&2&9&1&3&8&11&10\end{array}\right)\). We have \(\pi=(1\ 5\ 2\ 4\ 7)(3\ 6\ 9\ 8)(10\ 11)\), so \(l_{1}=5, l_{2}=4, l_{3}=2\) and \(\varepsilon_{\pi}=(-1)^{4+3+1}=1\).
+
+Write \(S_{n}\) as the union \(S_{n}=A_{n}\cup\bar{A}_{n}\), where
+
+\begin{equation*}
+A _ {n} = \{\pi \in S _ {n} \mid \varepsilon_ {\pi} = 1 \}
+\end{equation*}
+is the set of all even permutations and \(\bar{A}_{n} = S_{n} \setminus A_{n}\) is the set of odd permutations. Assume \(n\geqslant2\).\footnote{Translator’s note. The hypothesis is needed for formula \eqref{book:equation:1:8:11:1}. For \(n=1\), the only permutation is even and there are no transpositions.} Let \(\tau = (ij)\) be any transposition. The mapping of \(S_{n}\) to itself defined by \(L_{\tau}: \pi \mapsto \tau \pi\) is a bijection. It is injective, since \(\tau \alpha = \tau \beta \Longrightarrow \alpha = \beta\), and Theorem \ref{book:statement:1:5:theorem:3} in § \ref{book:section:1:5} applies. Or simply observe that \(L_{\tau}^{2}\) is the identity and \(L_{\tau}^{-1} = L_{\tau}\). We can represent \(L_{\tau}\) explicitly as a permutation
+\OriginalAnchor{058}
+of degree \(N = n!\) on the set \(S_{n} = \{\pi_{1} = e, \pi_{2}, \pi_{3}, \ldots, \pi_{N}\}\):
+
+\begin{equation}\label{book:equation:1:8:10:1}
+L _ {\tau} = \left( \begin{array}{c c c c c} \pi_ {1} & \pi_ {2} & \pi_ {3} & \dots & \pi_ {N} \\ \tau \pi_ {1} & \tau \pi_ {2} & \tau \pi_ {3} & \dots & \tau \pi_ {N} \end{array} \right).
+\end{equation}
+Likewise,
+
+\begin{equation*}\label{book:equation:1:8:10-prime:1}
+R _ {\tau} = \left( \begin{array}{c c c c c} \pi_ {1} & \pi_ {2} & \pi_ {3} & \dots & \pi_ {N} \\ \pi_ {1} \tau & \pi_ {2} \tau & \pi_ {3} \tau & \dots & \pi_ {N} \tau \end{array} \right).\tag{\ensuremath{10^{\prime}}}
+\end{equation*}
+is a permutation of \(S_{n}\). We will use the mappings (10) and \((10')\) again in a more general context. For now, note that \(\varepsilon_{\tau\pi} = \varepsilon_{\tau}\varepsilon_{\pi} = -\varepsilon_{\pi}\), so
+
+\begin{equation*}
+L _ {\tau} (A _ {n}) = \bar {A} _ {n}, \quad L _ {\tau} (\bar {A} _ {n}) = A _ {n}.
+\end{equation*}
+It follows that \(S_{n}\) contains as many even permutations as odd permutations, and thus
+
+\begin{equation}\label{book:equation:1:8:11:1}
+| A _ {n} | = \frac {1}{2} | S _ {n} | = \frac {n !}{2}.
+\end{equation}
+\setcounter{subsection}{3}
+\subsection[\BookHeading{The Action of \(S_{n}\) on Functions}{The Action of Sₙ on Functions}]{The Action of \(S_{n}\) on Functions}
+\label{book:subsection:1:8:4}
+There is another approach to the sign of a permutation \(\sigma \in S_{n}\), based on counting \(\sigma\)-inversions (see Exercise \ref{book:statement:1:8:exercise:5} at the end of this section). Here we give an alternative proof of Theorem \ref{book:statement:1:8:theorem:2} using skew-symmetric functions, which are of interest in their own right and useful later.
+
+\BookStatementStart\BookStatementLabel{book:statement:1:8:definition:unnumbered:p58}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} Let \(\pi \in S_{n}\) and let \(f\) be a function of \(n\) arguments. Define
+
+\begin{equation}\label{book:equation:1:8:12:1}
+(\pi\circ f)(x_1,\dots,x_n)=f(x_{\pi(1)},\dots,x_{\pi(n)}).
+\end{equation}
+We say that the function \(g = \pi \circ f\) is obtained by the action of \(\pi\) on \(f\).
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:1:8:lemma:1}\textbf{\BookStatementHead{result}{Lemma \BookStatementValue.}} Let \(\alpha, \beta\) be any two permutations in \(S_{n}\). Then
+
+\begin{equation*}
+(\alpha \beta) \circ f = \alpha \circ (\beta \circ f).
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By the defining relation \eqref{book:equation:1:8:12:1},
+
+\begin{equation*}
+(\alpha \circ (\beta \circ f)) (x _ {1}, \dots , x _ {n}) = (\beta \circ f) (x _ {\alpha 1}, \dots , x _ {\alpha n}),
+\end{equation*}
+or, setting \(y_{k}=x_{\alpha k}\) and noting that \(y_{\beta i}=x_{\alpha(\beta i)}\), we obtain
+
+\begin{equation*}
+\begin{aligned}
+(\alpha\circ(\beta\circ f))(x_1,\ldots,x_n)
+  &= (\beta\circ f)(y_1,\ldots,y_n)\\
+  &= f(y_{\beta 1},\ldots,y_{\beta n})
+   = f(x_{\alpha(\beta 1)},\ldots,x_{\alpha(\beta n)})\\
+  &= f(x_{(\alpha\beta)1},\ldots,x_{(\alpha\beta)n})\\
+  &= ((\alpha\beta)\circ f)(x_1,\ldots,x_n).\hspace{.3em}\square
+\end{aligned}
+\end{equation*}
+\BookStatementStart\BookStatementLabel{book:statement:1:8:definition:unnumbered:p58:2}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} A function \(f\) of \(n\) arguments is a skew-symmetric function if
+
+\begin{equation*}
+f (\dots , x _ {k}, x _ {k + 1}, \dots) = - f (\dots , x _ {k + 1}, x _ {k}, \dots),
+\end{equation*}
+\OriginalParagraphAnchor{059}%
+that is, if interchanging any two adjacent arguments reverses the sign of \(f\).
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:1:8:lemma:2}\textbf{\BookStatementHead{result}{Lemma \BookStatementValue.}} Interchanging any two arguments of a skew-symmetric function reverses its sign.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Suppose the \(i\)th and \(j\)th arguments are interchanged, where \(i < j\). We use induction on \(l = j - i - 1\), the number of arguments between those two. When \(l = 0\), the lemma is the definition of a skew-symmetric function. Suppose the lemma holds whenever \(j - i - 1 < l\). Then
+
+\begin{equation*}
+\begin{aligned}
+&f(\ldots,x_i,x_{i+1},\ldots,x_{j-1},x_j,\ldots)\\
+&\quad=-f(\ldots,x_{i+1},x_i,\ldots,x_{j-1},x_j,\ldots)\\
+&\quad=\phantom{-}f(\ldots,x_{i+1},x_j,\ldots,x_{j-1},x_i,\ldots)\\
+&\quad=-f(\ldots,x_j,x_{i+1},\ldots,x_{j-1},x_i,\ldots).\hspace{.3em}\square
+\end{aligned}
+\end{equation*}
+We still need to know that skew-symmetric functions need not vanish identically. Here is the simplest example.
+
+\BookStatementStart\BookStatementLabel{book:statement:1:8:example:unnumbered:p59}{Example}\textbf{\BookStatementHead{neutral}{Example}.} Let
+
+\begin{equation*}
+\Delta_ {n} = \Delta_ {n} (x _ {1}, x _ {2}, \dots , x _ {n}) = \prod_ {1 \leqslant j <   i \leqslant n} (x _ {i} - x _ {j}).
+\end{equation*}
+The symbol \(\prod\) denotes a product just as \(\sum\) denotes a sum. Singling out any two adjacent arguments \(x_{k}, x_{k+1}\), we obtain
+
+\begin{equation*}
+\Delta_ {n} = (x _ {k + 1} - x _ {k}) [ (x _ {k + 1} - x _ {k - 1}) \dots (x _ {k + 1} - x _ {1}) (x _ {k} - x _ {k - 1}) \dots (x _ {k} - x _ {1}) ] \cdot A \cdot B,
+\end{equation*}
+where
+
+\begin{equation*}
+A = \prod_ {1 \leqslant j <   i <   k} (x _ {i} - x _ {j}),
+\end{equation*}
+\begin{equation*}
+B = \prod_ {s = k + 2} ^ {n} [ (x _ {s} - x _ {s - 1}) \dots (x _ {s} - x _ {k + 1}) (x _ {s} - x _ {k}) \dots (x _ {s} - x _ {1}) ].
+\end{equation*}
+When we interchange \(x_{k}\) and \(x_{k+1}\), the factors
+
+\begin{equation*}
+[ (x _ {k + 1} - x _ {k - 1}) \dots (x _ {k + 1} - x _ {1}) \cdot (x _ {k} - x _ {k - 1}) \dots (x _ {k} - x _ {1}) ],
+\end{equation*}
+as well as A and B remain unchanged, while
+
+\begin{equation*}
+(x _ {k} - x _ {k + 1}) = - (x _ {k + 1} - x _ {k}).
+\end{equation*}
+In other words,
+
+\begin{equation*}
+\Delta_ {n} (\dots , x _ {k}, x _ {k + 1}, \dots) = - \Delta_ {n} (\dots , x _ {k + 1}, x _ {k}, \dots), \quad 1 \leqslant k \leqslant n - 1.
+\end{equation*}
+Lemma \ref{book:statement:1:8:lemma:2} also gives
+
+\begin{equation*}
+\Delta_ {n} (\dots , x _ {i}, \dots , x _ {j}, \dots) = - \Delta_ {n} (\dots , x _ {j}, \dots , x _ {i}, \dots).
+\end{equation*}
+Moreover, \(\Delta_{n}(x_{1},\ldots,\allowbreak x_{n})\neq0\) when \(x_{1},\ldots,\allowbreak x_{n}\) are pairwise distinct.
+
+\OriginalParagraphAnchor{060}%
+Second proof of Theorem \ref{book:statement:1:8:theorem:2}. Take any skew-symmetric function \(f\) of \(n\) arguments \(x_{1},\ldots,\allowbreak x_{n}\). By Lemma \ref{book:statement:1:8:lemma:1}, the action of \(\pi=\tau_{1}\tau_{2}\ldots\tau_{k}\) on \(f\) amounts to applying the transpositions \(\tau_{k},\tau_{k-1},\ldots,\allowbreak \tau_{1}\) in succession, that is, performing \(k\) multiplications of \(f\) by \(-1\).
+
+\begin{equation*}
+\pi \circ f = \left(\tau_ {1} \dots \tau_ {k - 1}\right) \circ \left(\tau_ {k} \circ f\right) = - \left(\tau_ {1} \dots \tau_ {k - 1}\right) \circ f = \dots = (- 1) ^ {k} f = \varepsilon_ {\pi} f.
+\end{equation*}
+The left-hand side depends only on \(\pi\), irrespective of how it is decomposed. Therefore, the map \(\varepsilon: \pi \mapsto \varepsilon_{\pi}\) given by \eqref{book:equation:1:8:7:1} is determined entirely by the permutation \(\pi\), provided that \(f\) is not identically zero. For instance, we may take the function \(f = \Delta_{n}\) discussed above.
+
+Applying to such a function \(f\) the permutation \(\alpha\beta\) according to Lemma \ref{book:statement:1:8:lemma:1} gives the following identity.
+
+\begin{equation*}
+\begin{array}{c} \varepsilon_ {\alpha \beta} f = (\alpha \beta) \circ f = \alpha \circ (\beta \circ f) = \alpha \circ (\varepsilon_ {\beta} f) = \varepsilon_ {\beta} (\alpha \circ f) = \\ = \varepsilon_ {\beta} (\varepsilon_ {\alpha} f) = (\varepsilon_ {\beta} \varepsilon_ {\alpha}) f, \end{array}
+\end{equation*}
+which gives \eqref{book:equation:1:8:8:1}. \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:1:8:remark:unnumbered:p60}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} We will use the action of \(S_{n}\) on functions on several occasions. In \mbox{[IA III]} we will see it as a special case of a much more general principle. For now, our modest achievement is a symbolic way to say “in the function \(f(x_{1},\ldots,\allowbreak x_{n})\), interchange the arguments \(x_{i}\) and \(x_{j}\).” We write \(\tau \circ f\), where \(\tau = (ij)\) is a transposition.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:1:8:exercise:1}In analysis one proves Stirling's formula
+
+\begin{equation*}
+n! \sim \sqrt {2 \pi n} n ^ {n} e ^ {- n},
+\end{equation*}
+\BookExerciseContinue{}where \(e = 2.718281\ldots\) is the base of the natural logarithm and \(\pi = 3.141592\ldots\). Here \(\sim\) means that the ratio \(\sqrt{2\pi n} n^n e^{-n}/n!\) tends to 1 as \(n \to \infty\).
+
+\BookExerciseContinue{}Use a Stirling lower bound with a remainder estimate to verify that \(100! > 9.33\times10^{157}\). How many cycles of length 100 are there in \(S_{100}\)?\footnote{\label{trnote:stirling-remainder}Translator’s note. At \(n=100\) the leading Stirling term is about \(9.32485\times10^{157}\). Robbins’s remainder estimate gives the stronger lower bound obtained by multiplying it by \(\exp(1/1201)\), about \(9.332615\times10^{157}\). See H. Robbins, “A Remark on Stirling’s Formula,” \emph{American Mathematical Monthly} 62 (1955), pp. 26–29.}
+
+\BookExerciseStart{2}{}{book:statement:1:8:exercise:2}Find the order of the permutation in \eqref{book:equation:1:8:4:1} and of the permutation
+
+\begin{equation*}
+\pi = \left( \begin{array}{c c c c c c c c} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ 3 & 6 & 8 & 2 & 1 & 4 & 5 & 7 \end{array} \right).
+\end{equation*}
+\BookExerciseStart{3}{}{book:statement:1:8:exercise:3}A permutation \(\pi\) of the form \eqref{book:equation:1:8:3:1} with \(m\) disjoint cycles fixes
+
+\begin{equation*}
+m ^ {\prime} = n - \sum_ {k = 1} ^ {m} l _ {k}
+\end{equation*}
+\BookExerciseContinue{}symbols, or points. The number \(d(\pi) = n - (m + m')\) is called the decrement of the permutation \(\pi\). Verify that \(\varepsilon_{\pi} = (-1)^{d(\pi)}\).
+
+\BookExerciseStart{4}{}{book:statement:1:8:exercise:4}\OriginalAnchor{061}Find the sign of the permutation
+
+\begin{equation*}
+\pi = \left( \begin{array}{c c c c c c} 1 & 2 & 3 & \dots & n - 1 & n \\ n & n - 1 & n - 2 & \dots & 2 & 1 \end{array} \right).
+\end{equation*}
+\BookExerciseStart{5}{}{book:statement:1:8:exercise:5}Let \(\Omega = \{1, 2, \ldots, n\}\) and consider its Cartesian square \(\Omega \times \Omega\). A pair \((i, j) \in \Omega \times \Omega\) is an inversion of the permutation \(\sigma \in S_n\), or a \(\sigma\)-inversion, if \(i < j\) and \(\sigma(i) > \sigma(j)\). Put
+
+\begin{equation*}
+\operatorname{sgn} \sigma = \prod_ {1 \leqslant i <   j \leqslant n} \frac {\sigma (j) - \sigma (i)}{j - i}.
+\end{equation*}
+\BookExerciseContinue{}The quotient \((\sigma(j)-\sigma(i))/(j-i)\) is a nonzero rational number. It is negative exactly when \((i,j)\) is a \(\sigma\)-inversion. Since \(\sigma:\Omega\to\Omega\) is a bijection, \(\operatorname{sgn}\sigma=(-1)^{k}\), where \(k\) is the total number of \(\sigma\)-inversions. If \(\tau=(ij)\) is a transposition, then \(\operatorname{sgn}\tau=-1\). We can see from
+
+\begin{equation*}
+\begin{array}{c} (\sigma (j) \sigma (i)) \sigma = \\ = \left( \begin{array}{c c c c c} \dots & \sigma (j) & \dots & \sigma (i) & \dots \\ \dots & \sigma (i) & \dots & \sigma (j) & \dots \end{array} \right) \left( \begin{array}{c c c c c} \dots & i & \dots & j & \dots \\ \dots & \sigma (i) & \dots & \sigma (j) & \dots \end{array} \right) = \\ = \left( \begin{array}{c c c c c} \dots & i & \dots & j & \dots \\ \dots & \sigma (j) & \dots & \sigma (i) & \dots \end{array} \right). \end{array}
+\end{equation*}
+\BookExerciseContinue{}that the \(\sigma\)-inversion \((i,j)\) is no longer an inversion of the permutation \(\tau\sigma\), where \(\tau = (\sigma(j)\sigma(i))\) is a transposition.
+
+\BookExerciseContinue{}Show that there are \(k\) transpositions \(\tau_{1},\ldots,\allowbreak \tau_{k}\) such that
+
+\begin{equation*}
+\tau_ {k} \tau_ {k - 1} \dots \tau_ {1} \sigma = e
+\end{equation*}
+\BookExerciseContinue{}is the identity permutation. Hence \(\sigma = \tau_{1} \ldots \tau_{k-1} \tau_{k}\), and \(\operatorname{sgn} \sigma = (-1)^{k} = \varepsilon_{\sigma}\). This gives two notations for the same invariant of a permutation. The abbreviation \(\operatorname{sgn}\) comes from the Latin \emph{signum}, meaning “sign.” This gives another convenient way to determine the sign of a permutation. For example, the inversions of \eqref{book:equation:1:8:4:1} are the five pairs (1, 5), (2, 5), (3, 5), (4, 5), and (6, 7), so \(\operatorname{sgn} \pi = -1\). In practice, in the bottom row of \(\pi\), count the entries \(j\) greater than \(i\) that precede \(i\), for each \(i = 1, 2, \ldots, n - 1\).
+
+\setcounter{section}{8}
+\section[\BookHeading{Arithmetic of the Integers}{Arithmetic of the Integers}]{Arithmetic of the Integers}
+\BookSectionLabel{book:section:1:9}
+This section reviews elementary divisibility properties of the integers for later reference. Chapter \ref{book:chapter:5} develops divisibility in more general algebraic systems.
+
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:1:9:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Fundamental Theorem of Arithmetic}{Fundamental Theorem of Arithmetic}}
+\textbf{\thesubsection. \hyperref[book:statement:1:9:theorem:unnumbered]{Fundamental Theorem of Arithmetic}.} An integer \(s\) is a divisor, or factor, of an integer \(n\) if \(n = st\) for some \(t \in \mathbb{Z}\). We call \(n\) a multiple of \(s\). Divisibility of \(n\) by \(s\) is denoted by \(s\mid n\). Failure of divisibility is denoted by \(s\nmid n\). Divisibility is a transitive relation on \(\mathbb{Z}\). If
+\OriginalAnchor{062}
+\(m|n\) and \(n|m\), then \(n = \pm m\), and the integers \(n\) and \(m\) are called associates. An integer \(p\) with \(|p|>1\) is called prime if its only divisors are \(\pm p\) and \(\pm 1\), the trivial divisors. By convention we usually take primes to be positive integers \(>1\).
+
+The fundamental role of prime numbers is expressed by the following result.
+
+\BookStatementStart\BookStatementLabel{book:statement:1:9:theorem:unnumbered}{Theorem}\textbf{\BookStatementHead{result}{Theorem} (Fundamental Theorem of Arithmetic).} Every positive integer \(n \neq 1\) is a product of primes, \(n = p_{1}p_{2} \ldots p_{s}\). The factorization is unique up to the order of the factors.
+
+Collecting equal prime factors and changing the notation gives
+
+\begin{equation*}
+n = p _ {1} ^ {\varepsilon_ {1}} p _ {2} ^ {\varepsilon_ {2}} \dots p _ {k} ^ {\varepsilon_ {k}}, \quad \varepsilon_ {i} > 0, \quad 1 \leqslant i \leqslant k.
+\end{equation*}
+A nonzero rational number \(a = n/m \in \mathbb{Q}\) has a similar factorization, with a minus sign in front when needed. The exponents \(\varepsilon_{i}\) may be positive or negative.
+
+Note that the set
+
+\begin{equation*}
+P = \{2, 3, 5, 7, 11, 13, \dots \}
+\end{equation*}
+of all primes is infinite, by Euclid's theorem. Indeed, suppose there were only finitely many primes, say \(p_{1}, p_{2}, \ldots, p_{t}\). By the fundamental theorem, the number \(c = p_{1}p_{2} \ldots p_{t} + 1\) would be divisible by at least one of the \(p_{i}\). After renumbering, assume that \(c = p_{1}c'\). Then \(p_{1}(c' - p_{2} \ldots p_{t}) = 1\), which is impossible because the only divisors of 1 in \(\mathbb{Z}\) are \(\pm1\). \BookProofEnd{}
+
+The proof of the fundamental theorem is deferred to Chapter \ref{book:chapter:5}. At first sight, it seems too obvious to require proof. Yet although the theorem concerns the multiplicative properties of the integers, specifically their divisibility properties, proving it requires both multiplication and addition in \(\mathbb{Z}\).
+
+To illustrate this, consider the subset of \(\mathbb{N}\) given by
+
+\begin{equation*}
+S = \{4 k + 1 \mid k = 0, 1, 2, \dots \}.
+\end{equation*}
+It is closed under multiplication, since
+
+\begin{equation*}
+(4 k _ {1} + 1) (4 k _ {2} + 1) = 4 k _ {3} + 1.
+\end{equation*}
+For \(n>1\), induction on \(n \in S\) shows that a factorization \(n = q_1 \ldots q_t\) exists, with each \(q_i\) irreducible in \(S\). This is the analogue of the first part of the fundamental theorem. We call these factors quasi-primes. The numbers 5, 9, 13, 17, 21, and 49 are examples.
+
+The second part of the fundamental theorem fails for \(S\). For example, \(441 \in S\) has two essentially different factorizations into quasi-primes, namely \(441 = 9 \cdot 49 = 21^{2}\).
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:1:9:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Greatest Common Divisors and Least Common Multiples in \(\mathbb{Z}\)}{Greatest Common Divisors and Least Common Multiples in ℤ}}
+\OriginalParagraphAnchor{063}%
+\textbf{\thesubsection. Greatest Common Divisors and Least Common Multiples in \(\mathbb{Z}\).} Given two nonzero integers \(n\) and \(m\), express each as a signed product of powers of the same primes,
+
+\begin{equation*}
+n = \pm p _ {1} ^ {\alpha_ {1}} p _ {2} ^ {\alpha_ {2}} \dots p _ {k} ^ {\alpha_ {k}}, \qquad m = \pm p _ {1} ^ {\beta_ {1}} p _ {2} ^ {\beta_ {2}} \dots p _ {k} ^ {\beta_ {k}},
+\end{equation*}
+allowing zero exponents with the usual convention \(p_{i}^{0}=1\). Introduce the two integers
+
+\begin{equation}\label{book:equation:1:9:1:1}
+\begin{aligned}
+\gcd(n,m) &= p_1^{\gamma_1}p_2^{\gamma_2}\cdots p_k^{\gamma_k},\\
+\operatorname{lcm}(n,m) &= p_1^{\delta_1}p_2^{\delta_2}\cdots p_k^{\delta_k},
+\end{aligned}
+\end{equation}
+where \(\gamma_i=\min(\alpha_i,\beta_i)\) and \(\delta_i=\max(\alpha_i,\beta_i)\) for \(i=1,2,\ldots,\allowbreak k\).
+
+Since \(d\mid n \Longrightarrow d=\pm p_1^{\alpha'_1}\cdots p_k^{\alpha'_k}\) with \(0\leqslant\alpha'_i\leqslant\alpha_i\), (1) gives the following properties.
+
+\BookHangingLabel{0}{i)}\(\gcd(n,m)\mid n\) and \(\gcd(n,m)\mid m\). If \(d\mid n\) and \(d\mid m\), then \(d\mid\gcd(n,m)\).
+\BookHangingLabel{0}{ii)}\(n\mid\operatorname{lcm}(n,m)\) and \(m\mid\operatorname{lcm}(n,m)\). If \(n\mid u\) and \(m\mid u\), then \(\operatorname{lcm}(n,m)\mid u\).
+
+Properties (i) and (ii) justify the notation \(\gcd\) and \(\operatorname{lcm}\) for the greatest common divisor and least common multiple of the integers \(n\) and \(m\). When both are positive,
+
+\begin{equation}\label{book:equation:1:9:2:1}
+\gcd (n, m) \cdot \operatorname{lcm} (n, m) = n m.
+\end{equation}
+The integers \(n\) and \(m\) are called coprime if \(\gcd(n,m)=1\). For positive coprime integers, (2) gives \(\operatorname{lcm}(n,m)=nm\).
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:1:9:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}The Division Algorithm in \(\mathbb{Z}\)}{The Division Algorithm in ℤ}}
+\textbf{\thesubsection. The Division Algorithm in \(\mathbb{Z}\).} Given \(a,b\in\mathbb{Z}\) with \(b>0\), there always exist \(q,r\in\mathbb{Z}\) such that
+
+\begin{equation*}
+a = b q + r, \quad 0 \leqslant r <   b
+\end{equation*}
+(if we assume only \(b \neq 0\), the bound is \(0 \leqslant r < |b|\)).
+
+Indeed, the set
+
+\begin{equation*}
+S = \{a - b s \mid s \in \mathbb {Z}, a - b s \geqslant 0 \},
+\end{equation*}
+is nonempty because, for example, \(a - b(-a^{2}) \geqslant 0\). Thus \(S\) has a least element, say \(r = a - bq\). By construction, \(r \geqslant 0\). If \(r \geqslant b\), the element \(r - b = a - b(q + 1) \in S\) would be smaller than \(r\). This contradiction shows that \(r < b\). \BookProofEnd{}
+
+This argument also furnishes a procedure, or algorithm, for finding the quotient \(q\) and remainder \(r\) in a finite number of steps. The division algorithm in \(\mathbb{Z}\) gives a second way to define the greatest common divisor and hence, using \eqref{book:equation:1:9:2:1}, the least common multiple.
+
+Specifically, for integers \(n\) and \(m\) that are not both zero, put
+
+\begin{equation}\label{book:equation:1:9:3:1}
+J = \{n u + m v \mid u, v \in \mathbb {Z} \}.
+\end{equation}
+\OriginalParagraphAnchor{064}%
+In \(J\), choose the least positive element \(d = nu_{0} + mv_{0}\). By the division algorithm, write \(n = dq + r\), with \(0 \leqslant r < d\). By the choice of \(d\), the relation
+
+\begin{equation*}
+r = n - d q = n - (n u _ {0} + m v _ {0}) q = n (1 - u _ {0} q) + m (- v _ {0} q) \in J
+\end{equation*}
+implies that \(r\) is zero. Thus \(d\) divides \(n\). The same argument shows that \(d\) divides \(m\). Now let \(d'\) be any common divisor of \(n\) and \(m\). Then
+
+\begin{equation*}
+d ^ {\prime} | n, d ^ {\prime} | m \Longrightarrow d ^ {\prime} | n u _ {0}, d ^ {\prime} | m v _ {0} \Longrightarrow d ^ {\prime} | (n u _ {0} + m v _ {0}) \Longrightarrow d ^ {\prime} | d.
+\end{equation*}
+Thus \(d\) has all the properties of the greatest common divisor, so \(d = \gcd(n, m)\). This proves the following assertion.
+
+The greatest common divisor of two integers \(n\) and \(m\) that are not both zero can always be written in the form
+
+\begin{equation}\label{book:equation:1:9:4:1}
+\gcd (n, m) = n u + m v, \quad u, v \in \mathbb {Z}.
+\end{equation}
+In particular, the integers \(n\) and \(m\) are coprime if and only if
+
+\begin{equation*}\label{book:equation:1:9:4-prime:1}
+n u + m v = 1\tag{\ensuremath{4^{\prime}}}
+\end{equation*}
+for some \(u,v\in\mathbb{Z}\).
+
+We have shown that coprimality implies \eqref{book:equation:1:9:4-prime:1}. Conversely, if \eqref{book:equation:1:9:4-prime:1} holds, then
+
+\begin{equation*}
+d | n, d | m \Longrightarrow d | n u, d | m v \Longrightarrow d | (n u + m v) \Longrightarrow d | 1 \Longrightarrow d = \pm 1.\hspace{.3em}\square
+\end{equation*}
+The proof of \eqref{book:equation:1:9:4:1} and \eqref{book:equation:1:9:4-prime:1} is constructive. Start with any positive element of \(J\) as defined in \eqref{book:equation:1:9:3:1}. Use the division algorithm to reduce it until you reach the least positive element, which is the greatest common divisor.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:1:9:exercise:1}Every odd prime is of the form \(4k + 1\) or \(4k-1\). Use the closure of \(S\) under multiplication, as shown in Subsection \ref{book:subsection:1:9:1}, to prove that there are infinitely many primes of the form \(4k-1\).
+
+\BookExerciseStart{2}{}{book:statement:1:9:exercise:2}Prove that there are infinitely many primes of the form \(4k + 1\). Use the following nontrivial result.
+
+\BookExerciseContinue{}If \(n,m\in\mathbb{Z}\), \(\gcd(n,m)=1\), and \(p\) is an odd prime dividing \(n^2+m^2\), then \(p=4k+1\).\footnote{\label{trnote:sum-of-two-squares-odd-prime}Translator’s note. The original omits “odd” in Exercise \ref{book:statement:1:9:exercise:2}. For \(n=m=1\), the prime \(2\) divides \(n^2+m^2\) and has remainder \(2\) modulo \(4\).}
+
+\BookExerciseStart{3}{}{book:statement:1:9:exercise:3}If the positive integer \(n\) is divisible by exactly \(r\) distinct primes \(p_{1}, \ldots, p_{r}\), then the number of positive integers at most \(n\) and coprime to \(n\) is
+
+\begin{equation*}
+\varphi (n) = n \left(1 - \frac {1}{p _ {1}}\right) \dots \left(1 - \frac {1}{p _ {r}}\right).
+\end{equation*}
+\BookExerciseContinue{}The function \(\varphi:\mathbb{N}\to\mathbb{N}\) is called Euler's totient function.
+
+\BookExerciseContinue{}Verify the formula for the values of \(\varphi(n)\) when \(n \leqslant 25\), and also when \(n = p^{m}\).\footnote{\label{trnote:totient-at-one}Translator’s note. The original Exercise \ref{book:statement:1:9:exercise:3} counts positive integers strictly below \(n\), which disagrees with the product formula for \(n=1\). Counting up to and including \(n\) gives \(\varphi(1)=1\).}
+
+\BookExerciseStart{4}{}{book:statement:1:9:exercise:4}Using the binomial formula, prove by induction on \(n\) that for any prime \(p\), \(n^{p} - n\) is divisible by \(p\) for every \(n \in \mathbb Z\).

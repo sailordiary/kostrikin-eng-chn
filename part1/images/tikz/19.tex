@@ -1,0 +1,18 @@
+% Figure 19, source p. 171. Parallelogram for addition.
+\begin{tikzpicture}[book diagram,scale=1.1,>=stealth]
+  \coordinate (O) at (0,0);
+  \coordinate (A) at (-1.45,0.82);
+  \coordinate (B) at (1.95,1.25);
+  \coordinate (C) at (0.5,2.07);
+  \coordinate (N) at (-1.95,-1.25);
+  \draw[->] (-2.7,0)--(2.7,0) node[below] {$x$};
+  \draw[->] (0,-1.47)--(0,2.5) node[left] {$iy$};
+  \draw (A)--(O)--(B) (N)--(O)--(C);
+  \draw[dashed] (A)--(C)--(B);
+  \foreach \p in {O,A,B,C,N} {\fill[white] (\p) circle (1.2pt); \draw (\p) circle (1.2pt);}
+  \node[below right] at (O) {$0$};
+  \node[left] at (A) {$z$};
+  \node[right] at (B) {$z'$};
+  \node[above right] at (C) {$z+z'$};
+  \node[below left] at (N) {$-z'$};
+\end{tikzpicture}

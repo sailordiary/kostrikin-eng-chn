@@ -1,0 +1,1196 @@
+\setcounter{chapter}{3}
+\chapter[\BookHeading{Groups, Rings, and Fields}{Groups, Rings, and Fields}]{Groups, Rings, and Fields}
+\label{book:chapter:4}
+\OriginalAnchor{134}
+The preceding chapters assembled a substantial body of concrete material. We now need to understand it from a more general point of view. To that end we will introduce the group, the ring, and the field, three concepts fundamental to all of algebra, and study them at an elementary level.
+
+\setcounter{section}{0}
+\section[\BookHeading{Sets with Algebraic Operations}{Sets with Algebraic Operations}]{Sets with Algebraic Operations}
+\BookSectionLabel{book:section:4:1}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:4:1:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Binary Operations}{Binary Operations}}
+\textbf{\thesubsection. Binary Operations.} Let \(X\) be any set. A binary operation, also called a \emph{law of composition}, on \(X\) is a fixed map \(\tau: X \times X \to X\) from the Cartesian square \(X^{2} = X \times X\) to \(X\). Such a map assigns each ordered pair \((a, b)\) of elements \(a, b \in X\) a uniquely determined element \(\tau(a, b)\) of the same set \(X\). We sometimes write \(\tau(a, b)\) as \(a\tau b\) and more often denote the operation by a separate symbol such as \(\ast\), \(o\), \(\cdot\), or \(+\). Following this usage, we call \(a \cdot b\), or simply \(ab\) with no intervening sign, the product, and \(a + b\) the sum of the elements \(a, b \in X\). These names are usually a matter of convention.
+
+In general, many different operations can be defined on \(X\). To single out one of them, we write \((X, *)\) in parentheses and say that the operation \(\ast\) gives \(X\) an algebraic structure, or that \((X, *)\) is an algebraic structure, also called an algebraic system. For instance, on the set of integers, besides the usual operations \(+\) and \(\cdot\) of addition and multiplication, the operations \(+\) (or \(-\)) and \(\cdot\) give rise to derived operations such as \(n \circ m = n + m - nm\) and \(n * m = -n - m\). We thus obtain different algebraic structures \((\mathbb{Z}, +)\), \((\mathbb{Z}, \cdot)\), \((\mathbb{Z}, \circ)\), and \((\mathbb{Z}, *)\).
+
+More general \(n\)-ary operations are also of interest, including unary operations when \(n = 1\) and ternary operations when \(n = 3\), as are combinations of such operations. The associated algebraic structures belong to the theory of \emph{universal algebras}. We mention this to emphasize the fundamental importance to mathematics of structures with binary operations, which may appear to be only a special case of that theory.
+
+There is ample scope for inventing different binary operations on a set \(X\). The problem of studying arbitrary algebraic structures is too general to be of practical value. For
+\OriginalAnchor{135}
+that reason, the problem is studied under various natural restrictions.
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:4:1:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Semigroups and Monoids}{Semigroups and Monoids}}
+\textbf{\thesubsection. Semigroups and Monoids.} A binary operation \(\ast\) on a set \(X\) is called \emph{associative} if
+
+\begin{equation*}
+(a * b) * c = a * (b * c)
+\end{equation*}
+for all \(a, b, c \in X\). It is called \emph{commutative} if
+
+\begin{equation*}
+a * b = b * a.
+\end{equation*}
+The same adjectives are used for the corresponding algebraic structure \((X, *)\).
+
+Associativity and commutativity are independent. For example, the operation \(\ast\) on the integers defined by
+
+\begin{equation*}
+n * m = - n - m,
+\end{equation*}
+is clearly commutative, but
+
+\begin{equation*}
+(1 * 2) * 3 = (- 1 - 2) * 3 = - (- 1 - 2) - 3 = 0 \neq 4 = 1 * (2 * 3),
+\end{equation*}
+so it is not associative. Multiplication on the set \(M_{n}(\mathbb{R})\) of square matrices of order \(n > 1\) is associative and noncommutative. See Subsection \ref{book:subsection:2:3:2} of § \ref{book:section:2:3} in Chapter \ref{book:chapter:2}.
+
+An element \(e \in X\) is an identity element, or neutral element, for the binary operation \(\ast\) if \(e * x = x * e = x\) for every \(x \in X\). If \(e'\) is another identity element, then the definition gives \(e' = e' * e = e\). Thus an algebraic structure \((X, *)\) has at most one identity element.
+
+A set \(X\) equipped with an associative binary operation is called a semigroup. A semigroup with an identity element is called a monoid, or a \emph{semigroup with identity}.
+
+As for any set, the cardinality of a monoid \(M = (M, *)\) is denoted by \(\operatorname{Card} M\) or \(|M|\). If it has finitely many elements, \(M\) is called a finite monoid of order \(|M|\). Here are some examples of semigroups and monoids.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:1:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let \(\Omega\) be any set, and let \(M(\Omega)\) be the set of all its transformations, that is, all maps from \(\Omega\) to itself. The properties of sets and maps given in § \ref{book:section:1:5} of Chapter \ref{book:chapter:1} show that \(M(\Omega)\) is a monoid. More precisely, it is the triple \((M(\Omega), o, e_{\Omega})\), where \(o\) is the usual composition of maps and \(e_{\Omega}\) is the identity map.
+
+Consider the case of a finite set \(\Omega\) with \(|\Omega| = n\ge 1\) elements, denoted by the natural numbers 1, 2, …, \(n\). Each transformation \(f : \Omega \to \Omega\) is determined by the ordered list \(f(1), f(2), \ldots, f(n)\), with any element of \(\Omega\) allowed as the image \(f(i)\). It is possible to have \(f(i) = f(j)\) even when \(i \neq j\). Taking all such lists gives exactly \(n^n\) transformations. Hence
+\OriginalAnchor{136}
+\(|M(\Omega)| = \operatorname{Card} M(\Omega) = n^{n}\). Take \(n = 2\), for example. The following two tables specify the elements \(e, f, g, h\) of \(M(\{1, 2\})\) and all their pairwise products.
+
+\begin{equation*}
+\begin{array}{c|cc}
+ & 1 & 2\\ \hline
+e & 1 & 2\\
+f & 2 & 1\\
+g & 1 & 1\\
+h & 2 & 2
+\end{array}
+\qquad
+\begin{array}{c|cccc}
+\cdot & e & f & g & h\\ \hline
+e & e & f & g & h\\
+f & f & e & h & g\\
+g & g & g & g & g\\
+h & h & h & h & h
+\end{array}
+\end{equation*}
+It follows immediately that \(M(\{1,2\})\) is a noncommutative monoid.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:1:example:2}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let \(\Omega\) again be any set, and let \(\mathcal{P}(\Omega)\) be the set of all its subsets. See Exercise \ref{book:statement:1:5:exercise:4} of § \ref{book:section:1:5} in Chapter \ref{book:chapter:1}. Because \((A \cap B) \cap C = A \cap (B \cap C)\) and \((A \cup B) \cup C = A \cup (B \cup C)\), there are two natural associative binary operations on \(\mathcal{P}(\Omega)\). Since \(\varnothing \cup A = A\) and \(A \cap \Omega = A\), we obtain two commutative monoids, \((\mathcal{P}(\Omega), \cup, \varnothing)\) and \((\mathcal{P}(\Omega), \cap, \Omega)\). As we know, \(|\mathcal{P}(\Omega)| = 2^n\) when \(|\Omega| = n\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:1:example:3}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The commutative monoid \((M_{n}(\mathbb{R}),+,0)\) has the zero matrix as its identity, while the monoid \((M_{n}(\mathbb{R}),\cdot,E)\) is noncommutative for \(n>1\) and has the identity matrix \(E\) as its identity. These facts follow directly from the properties of addition and multiplication of matrices in Chapter \ref{book:chapter:2}.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:1:example:4}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let \(n\mathbb{Z} = \{nm|m \in \mathbb{Z}\}\) be the set of integers divisible by \(n\). Then \((n\mathbb{Z}, +,0)\) is a commutative monoid, and \((n\mathbb{Z}, \cdot)\) is a commutative semigroup without identity \((n > 1)\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:1:example:5}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The set \(P_{n}(\mathbb{R})\) of stochastic matrices of order \(n\) is a monoid under ordinary matrix multiplication. See Exercise \ref{book:statement:2:3:exercise:4} of § \ref{book:section:2:3} in Chapter \ref{book:chapter:2}.
+
+A subset \(S'\) of a semigroup \(S\) with operation \(\ast\) is called a subsemigroup if \(x*y \in S'\) for all \(x,y \in S'\). In this case we also say that the subset \(S' \subset S\) is \emph{closed} under \(\ast\). If \((M,*)\) is a monoid and a subset \(M' \subset M\) is closed under \(\ast\) and contains its identity, then \(M'\) is called a submonoid of \(M\). For example, \((n\mathbb{Z},\cdot)\) is a subsemigroup of \((\mathbb{Z},\cdot)\), and \((n\mathbb{Z},+,0)\) is a submonoid of \((\mathbb{Z},+,0)\). Every submonoid of \(M(\Omega)\) is called a \emph{transformation monoid} on the set \(\Omega\).
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:4:1:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Generalized Associativity and Powers}{Generalized Associativity and Powers}}
+\textbf{\thesubsection. Generalized Associativity and Powers.} Let \((X,\cdot)\) be any algebraic structure with binary operation \(\cdot\). For simplicity, we omit the operation sign and write \(xy\) for \(x\cdot y\). Let \(x_{1},\ldots,\allowbreak x_{n}\) be an ordered list of elements of \(X\). There are many ways to form a product of length \(n\) while keeping the factors in order. Write \(l_{n}\) for the number of ways.
+
+\begin{equation*}
+\begin{aligned}
+l_2 &= 1:\quad x_1x_2;\\
+l_3 &= 2:\quad (x_1x_2)x_3,\quad x_1(x_2x_3);\\
+l_4 &= 5:\quad ((x_1x_2)x_3)x_4,\quad (x_1(x_2x_3))x_4,\\
+&\hphantom{= 5:\quad} x_1((x_2x_3)x_4),\quad x_1(x_2(x_3x_4)),\\
+&\hphantom{= 5:\quad} (x_1x_2)(x_3x_4).
+\end{aligned}
+\end{equation*}
+By forming all possible products \(x_{1}\ldots x_{k}\) and \(x_{k+1}\ldots x_{n}\) of lengths \(k\) and \(n - k\), for \(1 \leqslant k \leqslant n-1\), and then combining them in that order with our binary operation, we obtain all \(l_{n}\)
+\OriginalAnchor{137}
+possibilities. In monoids and semigroups, however, parentheses turn out to be unnecessary.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:1:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} If a binary operation on \(X\) is associative, the result of applying it successively to elements of \(X\) is independent of the placement of parentheses.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} For \(n = 1\) or 2 there is nothing to prove. When \(n = 3\) the assertion is the associative law. We proceed by induction on \(n\). Suppose \(n > 3\) and assume the assertion for fewer than \(n\) elements. We need only show that
+
+\begin{equation}\label{book:equation:4:1:1:1}
+(x _ {1} \dots x _ {k}) (x _ {k + 1} \dots x _ {n}) = (x _ {1} \dots x _ {l}) (x _ {l + 1} \dots x _ {n})
+\end{equation}
+for all \(k, l\) satisfying \(1 \leqslant k,l \leqslant n-1\). We have written only the outer pair of parentheses around each factor, since the induction hypothesis makes the placement of the inner parentheses immaterial. In particular, \(x_{1}x_{2}\ldots x_{k} = (\ldots((x_{1}x_{2})x_{3})\ldots x_{k-1})x_{k}\) is called the \emph{left-associated product}. There are two cases.
+
+\BookHangingLabel{0}{a)}If \(k = n - 1\), then \((x_{1} \ldots x_{n-1})x_{n} = (\ldots(x_{1}x_{2}) \ldots x_{n-1})x_{n}\) is the left-associated product.
+
+\BookHangingLabel{0}{b)}If \(k < n - 1\), associativity gives
+\begin{equation*}
+\begin{array}{c} (x _ {1} \ldots x _ {k}) (x _ {k + 1} \ldots x _ {n}) = (x _ {1} \ldots x _ {k}) ((x _ {k + 1} \ldots x _ {n - 1}) x _ {n}) = \\ \qquad = ((x _ {1} \ldots x _ {k}) (x _ {k + 1} \ldots x _ {n - 1})) x _ {n} = \\ \qquad \qquad = (\ldots ((\ldots (x _ {1} x _ {2}) \ldots x _ {k}) x _ {k + 1}) \ldots x _ {n - 1}) x _ {n}, \end{array}
+\end{equation*}
+This is again the left-associated product. The right-hand side of \eqref{book:equation:4:1:1:1} can be put in the same form. \BookProofEnd{}
+
+We introduced the summation symbol \(\sum x_{i}\) earlier. It also applies in any commutative additive monoid. In a multiplicative monoid, its counterpart is the product symbol.
+
+\begin{equation*}
+\prod_ {i = 1} ^ {2} x _ {i} = x _ {1} x _ {2}, \qquad \prod_ {i = 1} ^ {3} x _ {i} = (x _ {1} x _ {2}) x _ {3}, \qquad \prod_ {i = 1} ^ {n} x_i = \bigg (\prod_ {i = 1} ^ {n - 1} x _ {i} \bigg) x _ {n}.
+\end{equation*}
+By Theorem \ref{book:statement:4:1:theorem:1}, no parentheses are needed when writing or computing the product of elements \(x_{1}x_{2}\ldots x_{n}\) in a monoid. Only the order of the factors matters, and even that matters only when the factors do not all commute with one another. In particular, when \(x_{1}=x_{2}=\ldots=x_{n}=x\), we write the product \(xx\ldots x\) as \(x^{n}\), the \emph{\(n\)th power} of \(x\), just as we do for numbers. Theorem \ref{book:statement:4:1:theorem:1} yields the identities
+
+\begin{equation}\label{book:equation:4:1:2:1}
+x ^ {m} x ^ {n} = x ^ {m + n}, \qquad (x ^ {m}) ^ {n} = x ^ {m n}, \qquad m, n \in \mathbb {N}.
+\end{equation}
+In a monoid \((M,\cdot,e)\), for each \(x \in M\) we also set \(x^{0} = e\).
+
+\OriginalParagraphAnchor{138}%
+Powers \(x^{n} \in (M, \cdot, e)\) in a multiplicative monoid correspond, in an additive monoid \((M, +, 0)\), to multiples \(nx = x + x + \ldots + x\) of \(x\). The power rules \eqref{book:equation:4:1:2:1} become rules for multiples.
+
+\begin{equation*}\label{book:equation:4:1:2-prime:1}
+m x + n x = (m + n) x, \quad n (m x) = (n m) x.\tag{\ensuremath{2^{\prime}}}
+\end{equation*}
+Here is another useful fact. If \(xy = yx\) in a monoid \(M\), then
+
+\begin{equation}\label{book:equation:4:1:3:1}
+(x y) ^ {n} = x ^ {n} y ^ {n}, \quad n = 0, 1, 2, \dots
+\end{equation}
+This applies in particular to every commutative monoid. We prove identity \eqref{book:equation:4:1:3:1} by induction. For \(n=0\) both sides equal the identity. For \(n\ge1\) the induction hypothesis gives
+
+\begin{equation*}
+\begin{aligned}
+(xy)^n &=(xy)^{n-1}(xy)=(x^{n-1}y^{n-1})(xy)\\
+&=(x^{n-1}y^{n-1}x)y=(x^{n-1}xy^{n-1})y\\
+&=(x^{n-1}x)(y^{n-1}y)=x^ny^n.
+\end{aligned}
+\end{equation*}
+More generally, if \(x_{i}x_{j}=x_{j}x_{i},\quad i,j=1,\ldots,\allowbreak m,\) then induction on \(m\) using \eqref{book:equation:4:1:3:1} gives
+
+\begin{equation}\label{book:equation:4:1:4:1}
+(x _ {1} \dots x _ {m}) ^ {n} = x _ {1} ^ {n} \dots x _ {m} ^ {n}.
+\end{equation}
+Similarly, if \(x + y = y + x\) and \(x_{i} + x_{j} = x_{j} + x_{i}\) for \(i, j = 1, \ldots, m\), then
+
+\begin{equation*}\label{book:equation:4:1:3-prime:1}
+n (x + y) = n x + n y, \quad n = 0, 1, 2, \dots ,\tag{3'}
+\end{equation*}
+\begin{equation*}\label{book:equation:4:1:4-prime:1}
+n (x _ {1} + \dots + x _ {m}) = n x _ {1} + \dots + n x _ {m}, \quad n = 0, 1, 2, \dots\tag{\ensuremath{4^{\prime}}}
+\end{equation*}
+A monoid \((M,\cdot,e)\) is usually called \emph{multiplicative}, and \((M,+,0)\) \emph{additive}. Additive notation is used mainly for commutative monoids.
+
+\setcounter{subsection}{3}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:4:1:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Invertible Elements}{Invertible Elements}}
+\textbf{\thesubsection. Invertible Elements.} An element \(a\) of a monoid \((M, \cdot, e)\) is called \emph{invertible} if there is an element \(b \in M\) such that \(ab = e = ba\). The element \(b\) is then invertible as well. If \(ab' = e = b'a\) also holds, then \(b' = eb' = (ba)b' = b(ab') = be = b\). We may therefore speak of \emph{the inverse} \(a^{-1}\) of an invertible element \(a \in M\), with \(a^{-1}a = e = aa^{-1}\).
+
+Of course \((a^{-1})^{-1} = a\). An invertible element of a monoid is a natural generalization of an invertible matrix in the multiplicative monoid \((M_{n}(\mathbb{R}), \cdot, E)\).
+
+Since \((xy)(y^{-1}x^{-1}) = x(yy^{-1})x^{-1} = xex^{-1} = e\) and likewise \((y^{-1}x^{-1})(xy) = e\), it follows that \((xy)^{-1} = y^{-1}x^{-1}\). Thus the invertible elements of the monoid \((M, \cdot, e)\) are closed under its operation and form a submonoid of \(M\).
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\OriginalAnchor{139}
+\BookExerciseStart{1}{}{book:statement:4:1:exercise:1}In Subsection \ref{book:subsection:4:1:2} we introduced the operation \(\ast\) on the integers by \(n * m = -n - m\). It is commutative and fails to be associative. The algebraic structure \((\mathbb{Z}, *)\) satisfies \((n * m) * m = n\) and \(m * (m * n) = n\). Now let \((X, *)\) be any algebraic structure in which \((x * y) * y = x\) and \(y * (y * x) = x\) for every \(x, y \in X\). Prove that \(x * y = y * x\), that is, that \(\ast\) is commutative. No hint is given, since this is one of the least useful exercises in the book. Still, give it a try!
+
+\BookExerciseStart{2}{}{book:statement:4:1:exercise:2}Show that the set
+
+\begin{equation*}
+M _ {n} ^ {0} (\mathbb {R}) = \left\{A = (a _ {i j}) \in M _ {n} (\mathbb {R}) \Big | \sum_ {j = 1} ^ {n} a _ {i j} = 0, \quad i = 1, 2, \dots , n \right\}
+\end{equation*}
+\BookExerciseContinue{}is a semigroup under ordinary matrix multiplication. Is \((M_{n}^{0}(\mathbb{R}),\cdot)\) a monoid?
+
+\BookExerciseStart{3}{}{book:statement:4:1:exercise:3}Choose any element \(t\) of a multiplicative monoid \(M\) and define a new operation \(\ast\) by \(x * y = xty\). Show that \((M, *)\) is a semigroup and that \(t\) is invertible in \(M\) if and only if \((M, *)\) is a monoid with identity \(t^{-1}\).
+
+\BookExerciseStart{4}{}{book:statement:4:1:exercise:4}Show that the integers form a commutative monoid under the operation \(o\) defined by \(n \circ m = n + m + nm = (1 + n) \times (1 + m) - 1\). What is the identity element in \((\mathbb{Z}, \circ)\)? Find all invertible elements of \((\mathbb{Z}, \circ)\).
+
+\setcounter{section}{1}
+\section[\BookHeading{Groups}{Groups}]{Groups}
+\BookSectionLabel{book:section:4:2}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:4:2:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Definition and Examples}{Definition and Examples}}
+\textbf{\thesubsection. Definition and Examples.} Consider the set \(\mathrm{GL}_{n}(\mathbb{R})\) of all \(n \times n\) matrices with real entries and nonzero determinant. By Theorem \ref{book:statement:3:2:theorem:3} of § \ref{book:section:3:2} in Chapter \ref{book:chapter:3}, \(\det A\ne0,\quad\det B\ne0\Longrightarrow\det(AB)\ne0\). Thus \(A, B \in \mathrm{GL}_{n}(\mathbb{R}) \Longrightarrow AB \in \mathrm{GL}_{n}(\mathbb{R})\). Moreover, \((AB)C = A(BC)\), and there is a distinguished matrix \(E\) such that \(AE = EA = A\) for every \(A \in \mathrm{GL}_{n}(\mathbb{R})\). Each matrix \(A \in \mathrm{GL}_{n}(\mathbb{R})\) also has a counterpart, its inverse \(A^{-1}\), which satisfies \(AA^{-1} = A^{-1}A = E\).
+
+The set \(\mathrm{GL}_{n}(\mathbb{R})\), equipped with the law of composition \((A,B)\mapsto AB\), is called the general linear group of degree \(n\) over the real numbers. In the terminology of § \ref{book:section:4:1} it is simply the submonoid of all invertible elements of \((M_{n}(\mathbb{R}),\cdot,E)\). This submonoid is important enough to warrant its own name and motivates the following general definition.
+
+\BookStatementStart\BookStatementLabel{book:statement:4:2:definition:unnumbered:p139}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} A monoid \(G\) in which every element is invertible is called a group. Equivalently, it satisfies the following axioms.
+
+G0) A binary operation \((x, y) \mapsto xy\) is defined on \(G\).
+
+G1) The operation is associative, so \((xy)z = x(yz)\) for all \(x, y, z \in G\).
+
+G2) The set \(G\) has an identity element \(e\) with \(xe=ex=x\) for every \(x\in G\).
+
+\OriginalParagraphAnchor{140}%
+G3) Each element \(x \in G\) has an inverse \(x^{-1}\) satisfying
+\(xx^{-1} = x^{-1}x = e.\)
+
+In § \ref{book:section:1:8} of Chapter \ref{book:chapter:1} we saw that these axioms hold for \(S_{n}\), the symmetric group of degree \(n\). We had thus already met this important example before defining a group in general.
+
+It is striking that such simple axioms underpin one of the oldest and most fruitful branches of algebra, with a fundamental role in geometry and in applications of mathematics to the natural sciences. The axioms can be simplified further, but that is immaterial here.
+
+A group with a commutative operation is naturally called commutative, and more often an abelian group, after the Norwegian mathematician Abel. The term “group” itself is due to the French mathematician Galois, the founder of group theory. The ideas behind it had been in the air long before Galois, as often happens with fundamental mathematical ideas. Lagrange had already proved early forms of some of its theorems. Galois’s brilliant work was not understood at the time, and interest in it revived only after Camille Jordan published his \emph{Treatise on Substitutions and Algebraic Equations} in 1870.\footnote{Translator’s note. Jordan’s treatise was an important milestone in the dissemination of Galois’s ideas. Joseph Liouville had already published Galois’s mathematical works in 1846. \href{https://www.numdam.org/item/JMPA\_1846\_1\_11\_\_381\_0/}{1846 edition}.} Only toward the end of the nineteenth century did group theory “abandon imagination altogether and instead carefully dissect the logical skeleton,” as Felix Klein put it in his \emph{Lectures on the Development of Mathematics in the Nineteenth Century}.
+
+The number of elements in a group \(G\), or more precisely its cardinality, is denoted by any of \(\operatorname{Card} G\), \(|G|\), or \((G:e)\). Almost everything said in § \ref{book:section:4:1} about monoids carries over to groups with the appropriate change of terminology. In particular, a subset \(H \subset G\) is a subgroup of \(G\) if it satisfies \(e \in H\), \(h_1, h_2 \in H \Longrightarrow h_1 h_2 \in H\), and \(h \in H \Longrightarrow h^{-1} \in H\). In the terminology of this book, a subgroup \(H \subset G\) is a proper subgroup if \(H \neq \{e\}\) and \(H \neq G\).\footnote{Translator’s note. The text follows the author’s convention. In widely used terminology a proper subgroup need only satisfy \(H\neq G\), so \(H=\{e\}\) is also a proper subgroup when \(G\ne\{e\}\).}
+
+Here are some further examples of groups.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:2:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Inside the general linear group \(\mathrm{GL}_{n}(\mathbb{R})\), consider the subset \(\mathrm{SL}_{n}(\mathbb{R})\) of matrices with determinant 1.
+
+\begin{equation*}
+\mathrm{SL} _ {n} (\mathbb {R}) = \{A \in \mathrm{GL} _ {n} (\mathbb {R}) \mid \det A = 1 \}.
+\end{equation*}
+Clearly \(E \in \mathrm{SL}_n(\mathbb{R})\). The general properties of determinants established in Chapter \ref{book:chapter:3} give
+
+\begin{equation*}
+\begin{array}{c} \det A = 1, \det B = 1 \Longrightarrow \det A B = 1 \\ \det A ^ {- 1} = (\det A) ^ {- 1} = 1. \end{array}
+\end{equation*}
+Hence \(\mathrm{SL}_{n}(\mathbb{R})\) is a subgroup of \(\mathrm{GL}_{n}(\mathbb{R})\). It is called the special linear group of degree \(n\) over the real numbers. It is also known as the \emph{unimodular group}, although that name is often used for the group of matrices whose determinant is \(\pm 1\).
+
+\OriginalParagraphAnchor{141}%
+The group \(\mathrm{GL}_{n}(\mathbb{R})\) contains many interesting groups and has been an inexhaustible source of new ideas and unsolved problems for successive generations of mathematicians.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:2:example:2}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Replacing the real numbers by rational numbers gives the general linear group \(\mathrm{GL}_{n}(\mathbb{Q})\) of degree \(n\) over \(\mathbb{Q}\) and its subgroup \(\mathrm{SL}_{n}(\mathbb{Q})\). In turn, \(\mathrm{SL}_{n}(\mathbb{Q})\) contains the subgroup \(\mathrm{SL}_{n}(\mathbb{Z})\) of integer matrices with determinant 1. The explicit formula for the entries of the inverse matrix in Theorem \ref{book:statement:3:3:theorem:1} of § \ref{book:section:3:3} in Chapter \ref{book:chapter:3} shows that \(\mathrm{SL}_{n}(\mathbb{Z})\) is indeed a group. The groups \(\mathrm{SL}_{n}(\mathbb{Q})\) and \(\mathrm{SL}_{n}(\mathbb{Z})\) play a prominent role in number theory. Figure \ref{book:figure:15} shows the partial order on these subgroups of \(\mathrm{GL}_{n}(\mathbb{R})\) for \(n\ge 2\). See Subsection \ref{book:subsection:1:6:4} of § \ref{book:section:1:6} in Chapter \ref{book:chapter:1} for partially ordered sets.
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{15}{}
+\end{minipage}\end{figure}
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:2:example:3}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Setting \(n = 1\) in Examples \ref{book:statement:4:2:example:1} and \ref{book:statement:4:2:example:2} gives, first of all, the multiplicative groups
+
+\begin{equation*}
+\mathbb {R} ^ {*} = \mathbb {R} \setminus \{0 \} = \mathrm{GL} _ {1} (\mathbb {R}), \quad \mathbb {Q} ^ {*} = \mathbb {Q} \setminus \{0 \} = \mathrm{GL} _ {1} (\mathbb {Q})
+\end{equation*}
+of real and rational numbers. Both groups are clearly infinite. The only invertible elements of \((\mathbb{Z},\cdot,1)\) are 1 and \(-1\), so \(\mathrm{GL}_{1}(\mathbb{Z}) = \{\pm1\}\). We also have \(\mathrm{SL}_{1}(\mathbb{R}) = \mathrm{SL}_{1}(\mathbb{Q}) = \mathrm{SL}_{1}(\mathbb{Z}) = 1\). Already at \(n = 2\) the group \(\mathrm{SL}_{2}(\mathbb{Z})\) is infinite. It contains, for example, all the matrices
+
+\begin{equation*}
+\left(\begin{array}{c c} 1 & m \\ 0 & 1 \end{array}\right), \qquad \left(\begin{array}{c c} 1 & 0 \\ m & 1 \end{array}\right), \qquad \left(\begin{array}{c c} m & m - 1 \\ 1 & 1 \end{array}\right), \qquad m \in \mathbb {Z}.
+\end{equation*}
+Here are three more examples of infinite additive groups.
+
+\begin{equation*}
+(\mathbb {R}, +, 0), \quad (\mathbb {Q}, +, 0), \quad (\mathbb {Z}, +, 0).
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:2:example:4}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let \(\Omega\) be any set, and let \(S(\Omega)\) be the set of all bijective transformations \(f : \Omega \to \Omega\). By Theorem \ref{book:statement:1:5:theorem:1} of § \ref{book:section:1:5} in Chapter \ref{book:chapter:1}, composition of maps is associative. The \hyperref[book:statement:1:5:corollary:unnumbered]{corollary} to Theorem \ref{book:statement:1:5:theorem:2} of § \ref{book:section:1:5} in Chapter \ref{book:chapter:1} shows that bijections are closed under composition and taking inverses. Thus \(S(\Omega)\) is a group under composition. Of course, \(S(\Omega)\) is the submonoid of invertible elements of the monoid \(M(\Omega)\) in Example \ref{book:statement:4:1:example:1} of § \ref{book:section:4:1}, though we will have little occasion to emphasize this. The group \(S(\Omega)\) itself, and in particular its various subgroups, known as transformation groups, provide a starting point for many applications of group theory. One example is Felix Klein’s celebrated Erlangen Program of 1872, which based the classification of geometries on transformation groups. See \mbox{[IA II]} for more details.
+
+Taking \(\Omega\) to be the vector space \(\mathbb R^{n}\) gives the vast group \(S(\mathbb{R}^{n})\). The group \(S(\mathbb{R}^{n})\) contains the subgroup of invertible (equivalently, bijective) linear maps \(\varphi_{A}: \mathbb R^{n} \to \mathbb R^{n}\), in one-to-one correspondence with the nonsingular matrices \(A\) of order \(n\). See § \ref{book:section:2:3} in Chapter \ref{book:chapter:2}.
+
+This gives an embedding of \(\mathrm{GL}_{n}(\mathbb{R})\) into \(S(\mathbb{R}^{n})\).
+
+The meaning of this embedding will become clearer once we introduce the important notion of group isomorphism.
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:4:2:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Cyclic Groups}{Cyclic Groups}}
+\OriginalParagraphAnchor{142}%
+\textbf{\thesubsection. Cyclic Groups.} Let \(G\) be a multiplicative group, so that its operation is written as multiplication, and fix an element \(a\). If every element \(g \in G\) can be written as \(g = a^n\) for some \(n \in \mathbb{Z}\), we say that \(G = \langle a \rangle\) is a cyclic group with generator \(a\), or that it is generated by \(a\). In the additive case the definition is analogous: \(\langle a \rangle = \{na \mid n \in \mathbb{Z}\}\). Of course, the elements \(a^n\), or \(na\) in additive notation, need not be pairwise distinct. With the convention \((a^{-1})^k = a^{-k}\), we can now verify the following rules.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:2:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} For all \(m,n\in\mathbb Z\),
+
+\begin{equation*}
+a ^ {m} a ^ {n} = a ^ {m + n}, \quad (a ^ {m}) ^ {n} = a ^ {m n}
+\end{equation*}
+and, in additive notation, \(ma+na=(m+n)a\) and \(n(ma)=(nm)a\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} For nonnegative \(m\) and \(n\), see formulas \eqref{book:equation:4:1:2:1} and \eqref{book:equation:4:1:2-prime:1} in Subsection \ref{book:subsection:4:1:3} of § \ref{book:section:4:1}. If either exponent is zero, the identities follow from the definition of the zeroth power. If \(m < 0\) and \(n < 0\), then \(m' = -m > 0\) and \(n' = -n > 0\), and
+
+\begin{equation*}
+a ^ {m} a ^ {n} = (a ^ {- 1}) ^ {m ^ {\prime}} (a ^ {- 1}) ^ {n ^ {\prime}} = (a ^ {- 1}) ^ {m ^ {\prime} + n ^ {\prime}} = a ^ {- (m ^ {\prime} + n ^ {\prime})} = a ^ {m + n}.
+\end{equation*}
+If \(m^{\prime}=-m>0\) and \(n>0\), then
+
+\begin{equation*}
+a ^ {m} a ^ {n} = (a ^ {- 1}) ^ {m ^ {\prime}} a ^ {n} = (\underbrace {a ^ {- 1} \dots a ^ {- 1}} _ {m ^ {\prime}}) (\underbrace {a \dots a} _ {n}) = a ^ {n - m ^ {\prime}} = a ^ {m + n}.
+\end{equation*}
+When \(m' \geqslant n\) we have \(a^{n-m'} = (a^{-1})^{m'-n} = a^{m+n}\).
+
+The case \(m > 0\) and \(n < 0\) is analogous. The identity \((a^{m})^{n} = a^{mn}\) follows from the product rule and is readily seen from the definition of powers. \BookProofEnd{}
+
+The simplest example of a cyclic group is the additive group of integers \((\mathbb{Z}, +, 0)\), generated by 1 or by \(-1\). The matrix \(\left(\begin{matrix}1 & 1 \\ 0 & 1\end{matrix}\right)\) is readily seen to generate an infinite cyclic subgroup of \(\mathrm{SL}_{2}(\mathbb{Z})\). The set \(\{1, -1\}\) is a cyclic group of order 2 under multiplication.
+
+For an example of a cyclic group of order \(n\), take all rotations of the plane about a point \(O\) that carry a regular \(n\)-gon \(P_n\), with \(n\ge 3\) and center \(O\), onto itself. These rotations form a group under composition. Our group \(C_{n}\) consists of the counterclockwise rotations \(\varphi_{0}, \varphi_{1}, \ldots, \varphi_{n-1}\) through angles \(0, 2\pi/n, \ldots, (n-1)2\pi/n\), respectively. We have \(\varphi_{s} = \varphi_{1}^{s}\), and from the geometry we see that \(\varphi_{s}^{-1} = \varphi_{1}^{n-s}\) and \(\varphi_{1}^{n} = \varphi_{0}\), the identity transformation. Thus \(|C_{n}| = n\) and \(C_{n} = \langle \varphi_{1} \rangle\). The cyclic group \(C_{n}\) is a proper subgroup of the group \(D_{n}\) of all symmetries of the \(n\)-gon \(P_{n}\), that is, all rigid motions carrying \(P_{n}\) onto itself.
+
+Again let \(G\) be any group and let \(a\) be an element of \(G\). There are two possibilities.
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+\OriginalParagraphAnchor{143}%
+All powers of \(a\) are distinct, so \(m \neq n \Longrightarrow a^m \neq a^n\). We say that \(a \in G\) has infinite order.
+
+\item 
+Some powers coincide, so \(a^{m} = a^{n}\) for \(m\ne n\). If, for instance, \(m > n\), then \(a^{m-n} = e\). Thus some positive power of \(a \in G\) equals the identity. Let \(q\) be the least positive exponent for which \(a^{q} = e\). Then \(a\) is said to have finite order \(q\).
+
+\end{enumerate}
+In a finite group \(G\), with \(\operatorname{Card} G < \infty\), every element has finite order.
+
+A word of caution. The word “order” has several meanings in mathematics. We have spoken of square matrices of order \(n\), meaning matrices of size \(n \times n\). A nonsingular matrix \(A\), regarded as an element of \(\mathrm{GL}_{n}(\mathbb{R})\), also has an order in the sense just defined. Its order in this sense may be infinite. The context will make clear which meaning is intended.
+
+In view of the example of a cyclic group of order \(n\) above, the following result is nearly evident.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:2:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} The order of any element \(a \in G\) of an abstract group \(G\) is \(\operatorname{Card} \langle a\rangle\).
+
+If \(a\) has finite order \(q\), then \(\langle a\rangle = \{e, a, \ldots, a^{q-1}\}\), and
+
+\begin{equation*}
+a ^ {k} = e \Longleftrightarrow k = l q, \quad l \in \mathbb {Z}.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The assertion is immediate for elements of infinite order. Suppose \(a\) has order \(q\). The elements \(e, a, a^{2}, \ldots, a^{q-1}\) are distinct by the definition of order. Every other power \(a^{k}\) is equal to one of these elements, so \(\langle a \rangle = \{e, a, \ldots, a^{q-1}\}\). Indeed, by the division algorithm in \(\mathbb{Z}\), given in Subsection \ref{book:subsection:1:9:3} of § \ref{book:section:1:9} in Chapter \ref{book:chapter:1}, we can write the exponent \(k\) as follows.\footnote{Translator’s note. The original formula gives the upper bound on the remainder as \(r-1\). When dividing by \(q\), the remainder is at most \(q-1\).}
+
+\begin{equation*}
+k = l q + r, \quad 0\leqslant r\leqslant q-1,
+\end{equation*}
+Applying the rules for powers in Theorem \ref{book:statement:4:2:theorem:1} gives
+
+\begin{equation*}
+a ^ {k} = (a ^ {q}) ^ {l} a ^ {r} = e a ^ {r} = a ^ {r}
+\end{equation*}
+In particular, \(a^{k}=e \Longrightarrow r=0 \Longrightarrow k=lq\). \BookProofEnd{}
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:4:2:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Isomorphisms}{Isomorphisms}}
+\textbf{\thesubsection. Isomorphisms.} As noted earlier, the three counterclockwise rotations \(\varphi_{0}, \varphi_{1}, \varphi_{2}\) through angles \(0^{\circ}, 120^{\circ}, 240^{\circ}\), respectively, carry the equilateral triangle \(P_{3}\) onto itself. There are also three reflections \(\psi_{1}, \psi_{2}, \psi_{3}\) in the axes \(1-1'\), \(2-2'\), and \(3-3'\) shown in Figure \ref{book:figure:16}. Each of the six symmetries induces a permutation of the vertices.
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{16}{}
+\end{minipage}\end{figure}
+
+\OriginalParagraphAnchor{144}%
+The correspondence is as follows.
+
+\begin{equation*}
+\begin{array}{l l l} \varphi_ {0} \sim e, & \varphi_ {1} \sim (1 2 3), & \varphi_ {2} \sim (1 3 2), \\ \psi_ {1} \sim (2 3), & \psi_ {2} \sim (1 3), & \psi_ {3} \sim (1 2). \end{array}
+\end{equation*}
+There are no other permutations of degree 3. The group \(D_{3}\) of all symmetries of the equilateral triangle therefore closely resembles the symmetric group \(S_{3}\).
+
+The cyclic groups \(C_{n}\), from the example in Subsection \ref{book:subsection:4:2:2}, and \(\langle(1\ 2\ldots n)\rangle\subset S_{n}\) resemble each other in the same sense. These examples and more general considerations lead us to ask which properties of a group are essential. At first glance the multiplication table of \(G\), also called its \emph{Cayley table}, contains all the information.
+
+\begin{equation*}
+\begin{array}{c|ccccc}
+ &g_1&g_2&\cdots&g_n&\cdots\\ \hline
+g_1&g_1g_1&g_1g_2&\cdots&g_1g_n&\cdots\\
+g_2&g_2g_1&g_2g_2&\cdots&g_2g_n&\cdots\\
+\vdots&\vdots&\vdots&&\vdots&\\
+g_n&g_ng_1&g_ng_2&\cdots&g_ng_n&\cdots\\
+\vdots&\vdots&\vdots&&\vdots&
+\end{array}
+\end{equation*}
+Indeed, the Cayley table tells us many things about the group. The same information is given by the matrix \(M = (m_{ij})\), of size \(n \times n\) when \(n = (G : e)\), whose entries are \(m_{ij} = g_i g_j \in G\). For example, every element of \(G\) occurs exactly once in each row and in each column of \(M\). See the proof of Theorem \ref{book:statement:4:2:theorem:4} below. The group \(G\) is abelian if and only if \(M\) is symmetric, that is, if \(m_{ij} = m_{ji}\). The list could be extended, but comparing the tables of two groups \(G\) and \(G'\) of the same order is still difficult. The table depends on how the elements are ordered, and infinite groups present further complications.
+
+The notion of isomorphism provides the most direct way to tell whether groups \(G\) and \(G'\) are structurally the same.
+
+\BookStatementStart\BookStatementLabel{book:statement:4:2:definition:unnumbered:p144}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} Two groups \(G\) and \(G'\) with operations \(\ast\) and \(o\) are called isomorphic if there is a map \(f: G \to G'\) satisfying the following conditions.
+
+\BookHangingLabel{0}{i)}\(f(a * b) = f(a) \circ f(b)\) for all \(a, b \in G\).
+
+\BookHangingLabel{0}{ii)}The map \(f\) is bijective.
+
+Such a map is an isomorphism. We often write \(G \cong G'\) to indicate that the groups are isomorphic.
+
+Here are three basic properties of isomorphisms.
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+\OriginalParagraphAnchor{145}%
+The identity maps to the identity. Indeed, if \(e\) is the identity of \(G\), then \(e * a = a * e = a\), and hence \(f(e) \circ f(a) = f(a) \circ f(e) = f(a)\). It follows that \(f(e) = e'\), the identity of \(G'\). The argument uses both properties of \(f\). The use of i) is clear. Property ii) gives surjectivity, so the elements \(f(g)\) exhaust the group \(G'\).
+
+\item 
+\(f(a^{-1}) = f(a)^{-1}\). Indeed, by property 1), \(f(a) \circ f(a^{-1}) = f(a * a^{-1}) = f(e) = e'\), the identity of \(G'\). Hence
+
+\end{enumerate}
+\begin{equation*}
+\begin{array}{c} f (a) ^ {- 1} = f (a) ^ {- 1} \circ e ^ {\prime} = f (a) ^ {- 1} \circ (f (a) \circ f (a ^ {- 1})) = \\ \qquad \qquad \qquad = (f (a) ^ {- 1} \circ f (a)) \circ f (a ^ {- 1}) = e ^ {\prime} \circ f (a ^ {- 1}) = f (a ^ {- 1}). \end{array}
+\end{equation*}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{2}
+\item 
+The inverse map \(f^{-1} \colon G' \to G\), which exists by ii), is itself an isomorphism. By the \hyperref[book:statement:1:5:corollary:unnumbered]{corollary} to Theorem \ref{book:statement:1:5:theorem:2} of § \ref{book:section:1:5} in Chapter \ref{book:chapter:1}, it remains to verify only property i) for \(f^{-1}\). Let \(a', b' \in G'\). Since \(f\) is bijective, \(a' = f(a), b' = f(b)\) for some \(a, b \in G\). As \(f\) is an isomorphism, \(a' \circ b' = f(a) \circ f(b) = f(a * b)\). It follows that \(a * b = f^{-1}(a' \circ b')\). Since \(a = f^{-1}(a'), b = f^{-1}(b')\), we obtain \(f^{-1}(a' \circ b') = f^{-1}(a') * f^{-1}(b')\).
+
+\end{enumerate}
+\BookStatementStart\BookStatementLabel{book:statement:4:2:remark:unnumbered}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} A direct check shows that the correspondence \(\sim\) between \(D_{3}\) and \(S_{3}\) is an isomorphism.
+
+An example of an isomorphism \(f\) from the multiplicative group \((\mathbb{R}_{+}, \cdot)\) of positive real numbers onto the additive group \((\mathbb{R}, +)\) of all real numbers is \(f := \ln\). The familiar logarithm rule \(\ln ab = \ln a + \ln b\) is precisely property i) of an isomorphism. The inverse of \(f\) is \(x \mapsto e^{x}\).
+
+We now prove two general theorems that illustrate the role of isomorphisms in group theory.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:2:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} All cyclic groups of the same order are isomorphic, including cyclic groups of infinite order.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} If \(\langle g\rangle\) is an infinite cyclic group, then all powers \(g^{n}\) of its generator \(g\) are distinct. This gives an isomorphism \(f\colon\langle g\rangle\to(\mathbb{Z},+),\) defined by \(g^{n}\mapsto f(g^{n})=n\). The map \(f\) is clearly bijective, and \(f(g^{m}g^{n})=f(g^{n})+f(g^{m})\) follows from Theorem \ref{book:statement:4:2:theorem:1}.
+
+Now let \(G = \{e, g, \ldots, g^{q-1}\}\) and \(G' = \{e', g', \ldots, (g')^{q-1}\}\) be two cyclic groups of order \(q\). We use the same notation for the operations in \(G\) and \(G'\). Define the bijection
+
+\begin{equation*}
+f \colon g ^ {k} \mapsto (g ^ {\prime}) ^ {k}, \quad k = 0, 1, \dots , q - 1.
+\end{equation*}
+Write \(n + m = lq + r\) with \(0 \leqslant r \leqslant q - 1\) for any \(n, m = 0, 1, \ldots, q - 1\)
+\OriginalAnchor{146}
+and argue as in the proof of Theorem \ref{book:statement:4:2:theorem:2} to obtain
+
+\begin{equation*}
+f (g ^ {n + m}) = f (g ^ {r}) = (g ^ {\prime}) ^ {r} = (g ^ {\prime}) ^ {n + m} = (g ^ {\prime}) ^ {n} (g ^ {\prime}) ^ {m} = f (g ^ {n}) f (g ^ {m}).\hspace{.3em}\square
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:2:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue} (Cayley).} Every finite group of order \(n\) is isomorphic to a subgroup of the symmetric group \(S_{n}\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Let \(G\) be our group, with \(n = |G|\). We may regard \(S_{n}\) as the group of all bijections of the set \(G\) onto itself, since the nature of the elements permuted by \(S_{n}\) is immaterial.
+
+For any \(a \in G\), consider the map \(L_{a}: G \to G\) defined by
+
+\begin{equation*}
+L _ {a} (g) = a g
+\end{equation*}
+This is the same definition as in Subsection \ref{book:subsection:1:8:3} of § \ref{book:section:1:8} in Chapter \ref{book:chapter:1}. If \(e = g_{1}, g_{2}, \ldots, g_{n}\) are all the elements of \(G\), then \(a, ag_{2}, \ldots, ag_{n}\) are the same elements in some order, as one expects from the Cayley table. Indeed,
+
+\begin{equation*}
+a g _ {i} = a g _ {j} \Longrightarrow a ^ {- 1} (a g _ {i}) = a ^ {- 1} (a g _ {j}) \Longrightarrow (a ^ {- 1} a) g _ {i} = (a ^ {- 1} a) g _ {j} \Longrightarrow g _ {i} = g _ {j}
+\end{equation*}
+Thus \(L_{a}\) is a bijection, or permutation, with inverse \(L_{a}^{-1} = L_{a^{-1}}\). The identity map is \(L_{e}\).
+
+Associativity of multiplication in \(G\) gives \(L_{ab}(g) = (ab)g = a(bg) = L_a(L_bg)\), so \(L_{ab} = L_a L_b\).
+
+The maps \(L_{e}, L_{g_{2}}, \ldots, L_{g_{n}}\) thus form a subgroup \(H\) of the group \(S(G)\) of all bijections of \(G\) onto itself, which we have identified with \(S_{n}\). We have the inclusion \(H \subset S_{n}\) and the map \(L: a \mapsto L_{a} \in H\). As shown above, this map preserves multiplication and is onto \(H\). It is injective because \(L_a(e)=a\). \BookProofEnd{}
+
+Despite its simplicity, \hyperref[book:statement:4:2:theorem:4]{Cayley’s theorem} is important in group theory. It identifies a universal family, the symmetric groups \(\{S_{n} \mid n = 1, 2, \ldots\}\), in which all finite groups occur up to isomorphism. The expression “up to isomorphism” captures an essential idea in group theory, where isomorphic groups are treated as members of one class, and in mathematics more generally, where this kind of abstraction is indispensable.
+
+Setting \(G' = G\) in the definition of an isomorphism gives an isomorphism \(\varphi : G \to G\) of \(G\) onto itself. It is called an automorphism of \(G\). For example, the identity map \(e_{G} : g \mapsto g\), henceforth denoted simply by 1, is an automorphism. In general, \(G\) also has nontrivial automorphisms. By property 3) of isomorphisms, the inverse of an automorphism is again an automorphism. If \(\varphi, \psi\) are automorphisms of \(G\), then \((\varphi \circ \psi)(ab) = \varphi(\psi(ab))\)
+\OriginalAnchor{147}
+\(=\varphi(\psi(a)\psi(b)) = (\varphi \circ \psi)(a) \cdot (\varphi \circ \psi)(b)\) for all \(a, b \in G\). Thus the set \(\operatorname{Aut} (G)\) of all automorphisms of \(G\) forms a group, a subgroup of the group \(S(G)\) of all bijections \(G \to G\).
+
+\setcounter{subsection}{3}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:4:2:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Homomorphisms}{Homomorphisms}}
+\textbf{\thesubsection. Homomorphisms.} The automorphism group \(\operatorname{Aut}(G)\) of a group \(G\) contains a distinguished subgroup. It is denoted by \(\operatorname{Inn}(G)\) and called the group of inner automorphisms. Its elements are the maps
+
+\begin{equation*}
+I _ {a} \colon g \mapsto a g a ^ {- 1}.
+\end{equation*}
+The reader can readily verify that \(I_{a}\) is an automorphism, that \(I_{a}^{-1}=I_{a^{-1}}\), that \(I_{e}=1\) is the identity automorphism, and that \(I_{a}\circ I_{b}=I_{ab}\) (since \((I_{a}\circ I_{b})(g)=I_{a}(I_{b}(g))=I_{a}(bgb^{-1})=abgb^{-1}a^{-1}=abg(ab)^{-1}=I_{ab}(g)\)).
+
+The last identity shows that the map
+
+\begin{equation*}
+f \colon G \to \operatorname{Inn} (G)
+\end{equation*}
+from \(G\) onto its group \(\operatorname{Inn}(G)\) of inner automorphisms, defined by \(f(a) = I_{a}, a \in G\), satisfies property i) of an isomorphism: \(f(a) \circ f(b) = f(ab)\). It need not satisfy property ii). For example, if \(G\) is abelian, then \(aga^{-1} = g\) for all \(a, g \in G\), so \(I_{a} = I_{e}\) and the whole group \(\operatorname{Inn}(G)\) consists of the single element \(I_{e}\). This leads to the following definition.
+
+\BookStatementStart\BookStatementLabel{book:statement:4:2:definition:unnumbered:p147}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} A map \(f: G \to G'\) from a group \((G, *)\) to a group \((G', \circ)\) is called a homomorphism if
+
+\begin{equation*}
+\forall a, b \in G \quad f (a * b) = f (a) \circ f (b)
+\end{equation*}
+In other words, it is required to satisfy property i) in the definition of an isomorphism.
+
+The equality \(f(e)^2=f(e)\) gives \(f(e)=e'\). Then \(f(a)f(a^{-1})=e'\) gives \(f(a^{-1})=f(a)^{-1}\).
+
+The kernel of a homomorphism \(f\) is the set
+
+\begin{equation*}
+\operatorname{Ker} f = \{g \in G \mid f(g)=e^{\prime} \}.
+\end{equation*}
+Here \(e^{\prime}\) is the identity element of \(G^{\prime}\).
+
+A homomorphism of a group to itself is called an \emph{endomorphism}.
+
+A homomorphism \(f\) need not be bijective or even surjective. We can always take the image \(\operatorname{Im} f \subset G'\), which is clearly a subgroup of \(G'\), as the codomain. A nontrivial kernel \(\operatorname{Ker} f\) is exactly the obstruction to injectivity of \(f\).\footnote{Translator’s note. A trivial kernel guarantees injectivity. For the map to be an isomorphism onto \(G'\), it must also be surjective. The following statement instead considers an isomorphism onto the image.} If \(\operatorname{Ker} f = \{e\}\), then \(f: G \to \operatorname{Im} f\) is an isomorphism.
+
+\OriginalParagraphAnchor{148}%
+Note that
+
+\begin{equation*}
+\begin{array}{c} f (a) = e ^ {\prime}, f (b) = e ^ {\prime} \Longrightarrow f (a * b) = f (a) \circ f (b) = e ^ {\prime} \circ e ^ {\prime} = e ^ {\prime}, \\ f (a ^ {- 1}) = f (a) ^ {- 1} = (e ^ {\prime}) ^ {- 1} = e ^ {\prime}. \end{array}
+\end{equation*}
+Thus the kernel \(\operatorname{Ker} f\) is a subgroup of \(G\).
+
+\setcounter{subsection}{4}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:4:2:5}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Terminology and Examples}{Terminology and Examples}}
+\textbf{\thesubsection. Terminology and Examples.} For maps between arbitrary sets, we say \emph{surjective} (onto), \emph{injective} (an embedding), and \emph{bijective} (one-to-one and onto). For group homomorphisms, the corresponding terms are epimorphism (a homomorphism onto its codomain),\footnote{Translator’s note. Epimorphisms of groups are surjective. In some other categories an epimorphism can have a proper image. For example, the inclusion \(\mathbb Z\hookrightarrow\mathbb Q\) is an epimorphism in the category of rings with identity and identity-preserving homomorphisms, since such homomorphisms out of \(\mathbb Q\) are determined by their values on \(\mathbb Z\).} monomorphism (a homomorphism with trivial kernel), and isomorphism (a bijective homomorphism, hence both an epimorphism and a monomorphism). It is becoming common to use \emph{morphism} in place of \emph{homomorphism}. This terminology is useful when reading the literature. To begin with, one can make do with \emph{isomorphism} and \emph{homomorphism}, supplemented by “into” and “onto.”
+
+Here are a few more examples of group morphisms.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:2:example:5}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The additive group of the integers maps homomorphically onto the finite cyclic group \(\langle g\rangle\) of order \(q\) under \(f:n\mapsto g^{n}\) (see Theorem \ref{book:statement:4:2:theorem:2} of § \ref{book:section:4:2}). It is clear that \(\operatorname{Ker}f=\{lq\mid l\in\mathbb{Z}\}\). Indeed, \(\{lq\mid l\in\mathbb Z\}\subseteq\operatorname{Ker}f\), and the reverse inclusion follows from Theorem \ref{book:statement:4:2:theorem:2}.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:2:example:6}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Consider the map \(f: \mathbb{R} \to T = \mathrm{SO}(2)\) from the additive group of real numbers onto the group \(T\) of rotations of the plane about the origin. It is defined by \(f(\lambda) = \Phi_{\lambda}\), where \(\Phi_{\lambda}\) is counterclockwise rotation through an angle of \(2\pi\lambda\). This is a homomorphism because \(\Phi_{\lambda} \circ \Phi_{\mu} = \Phi_{\lambda + \mu}\). A rotation through an integer multiple of \(2\pi\) is the identity rotation through angle zero, so \(\operatorname{Ker} f = \mathbb{Z}\). We also call \(f\) a homomorphism from \(\mathbb{R}\) onto the unit circle \(S^{1}\), since \(\Phi_{\lambda}\) corresponds bijectively to the point on \(S^{1}\) with polar coordinates \((1, 2\pi\lambda)\) for \(0 \leqslant \lambda < 1\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:2:example:7}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The full linear group \(\mathrm{GL}_{m}(\mathbb{R})\) of real matrices \(A\), whose entries are in \(\mathbb{R}\) and whose determinant \(\det A\) is nonzero, maps homomorphically onto the multiplicative group \(\mathbb{R}^{*}\) of nonzero real numbers under \(f := \det\). The homomorphism condition \(f(AB) = f(A)f(B)\) is precisely Theorem \ref{book:statement:3:2:theorem:3} of § \ref{book:section:3:2} of Chapter \ref{book:chapter:3}. By definition, \(\mathrm{SL}_{m}(\mathbb{R}) = \operatorname{Ker}f\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:2:example:8}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Consider the cyclic group \(C_{2} = \langle -1\rangle = \{1, -1\}\) of order 2. It can also be specified abstractly by its Cayley table.
+
+\begin{equation*}
+C _ {2}: \begin{array}{c|cc} \cdot & 1 & - 1 \\ \hline 1 & 1 & - 1 \\ - 1 & - 1 & 1 \end{array}
+\end{equation*}
+For \(n\ge 2\), the map \(S_{n} \to C_{2}\) given by the familiar function \(\varepsilon = \operatorname{sgn} : \pi \mapsto \varepsilon_{\pi}\), the sign of the permutation \(\pi\), is a homomorphism from the symmetric group \(S_{n}\) onto \(C_{2}\). Its kernel \(\operatorname{Ker} \varepsilon = A_{n}\) has order \(n! / 2\) (see Subsection \ref{book:subsection:1:8:3} of § \ref{book:section:1:8} in Chapter \ref{book:chapter:1}) and is called the alternating group.\footnote{Translator’s note. When \(n=1\) the sign still defines a homomorphism, with image \(\{1\}\) and a kernel of order \(1\). For \(n\ge 2\) a transposition has sign \(-1\), so the homomorphism is surjective.}
+
+\BookStatementStart\OriginalAnchor{149}\BookNumberedStatement{example}{book:statement:4:2:example:9}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} An infinite group can be isomorphic to a proper subgroup of itself. Indeed, the additive group \((\mathbb{Z}, +)\) contains the proper subgroup \(n\mathbb{Z} = \{nk \mid k \in \mathbb{Z}\}\), where \(n\) is a fixed integer greater than 1. The map \(g_{n}:\mathbb Z\to n\mathbb{Z}\) defined by \(g_{n}(k) = nk\) is readily seen to be an isomorphism. The integers and \(n\mathbb{Z}\) are both infinite cyclic groups, with generators 1 or \(-1\) and \(n\) or \(-n\), respectively. Thus \(g_{n}\) and the map \(k \mapsto -nk\) are the only isomorphisms \(\mathbb Z\to n\mathbb Z\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:2:example:10}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The automorphism group \(\operatorname{Aut}(G)\), or even a single nonidentity element \(\varphi \in \operatorname{Aut}(G)\), can tell us a great deal about a group \(G\). Here is a striking example. Let \(G\) be a finite group with an automorphism \(\varphi\) of order \(2 (\varphi^{2} = 1)\) that fixes only the identity.
+
+\begin{equation*}
+a \neq e \Longrightarrow \varphi (a) \neq a.
+\end{equation*}
+Suppose \(\varphi(a)a^{-1} = \varphi(b)b^{-1}\) for some \(a, b \in G\). Multiplying on the left by \(\varphi(b)^{-1}\) and on the right by \(a\) gives \(\varphi(b)^{-1}\varphi(a) = b^{-1}a\), that is, \(\varphi(b^{-1}a) = b^{-1}a\). Hence \(b^{-1}a = e\) and \(b = a\). Thus \(\varphi(a)a^{-1}\) runs through all elements as \(a\) runs through \(G\). Equivalently, every \(g \in G\) can be written as \(g = \varphi(a)a^{-1}\). In that case \(\varphi(g) = \varphi(\varphi(a))\varphi(a^{-1}) = \varphi^{2}(a)\varphi(a^{-1}) = a\varphi(a)^{-1} = (\varphi(a)a^{-1})^{-1} = g^{-1}\). So \(\varphi\) is the map \(g \mapsto g^{-1}\). It follows that \(ab = \varphi(a^{-1})\varphi(b^{-1}) = \varphi(a^{-1}b^{-1}) = (a^{-1}b^{-1})^{-1} = ba\), and hence \(G\) is abelian. Its order \((G : e)\) is odd, since \(G\) is the disjoint union of \(e\) and the pairs \(g_{i}, g_{i}^{-1} = \varphi(g_{i})\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:2:example:11}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The following example shows how much we can change a group operation while preserving the group up to isomorphism (see also Exercise \ref{book:statement:4:1:exercise:3} of § \ref{book:section:4:1}). In an arbitrary group \(G\), fix an element \(t\) and define a new operation on \(G\) by
+
+\begin{equation*}
+(g, h) \mapsto g * h = g t h.
+\end{equation*}
+Direct calculation gives \((g_{1} * g_{2}) * g_{3} = g_{1} * (g_{2} * g_{3})\), so the new operation is associative. We also have \(g * t^{-1} = t^{-1} * g = g\) and \(g * (t^{-1} g^{-1} t^{-1}) = (t^{-1} g^{-1} t^{-1}) * g = t^{-1}\). Thus \((G, *)\) is a group with identity \(e_{*} = t^{-1}\). The inverse of \(g\) in \((G, *)\) is \(g_{*}^{-1} = t^{-1} g^{-1} t^{-1}\). The map \(f : g \mapsto gt^{-1}\) is an isomorphism between \((G, \cdot)\) and \((G, *)\), since \(f(gh) = f(g) * f(h)\).
+
+These examples illustrate a general principle. Studying the morphisms of a group \(G\) reveals a great deal about the group itself.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:4:2:exercise:1}Prove that the intersection \(\bigcap_{i\in I}H_{i}\) of any family \(\{H_{i}\mid i\in I\}\) of subgroups of \(G\) is a subgroup.
+
+\BookExerciseStart{2}{}{book:statement:4:2:exercise:2}We say that the group \(G\) is generated by a subset \(S\) and write \(G = \langle S \rangle\) if the intersection of all the subgroups \(H\) containing \(S\) is \(G\). Equivalently, no subgroup \(H\ne G\) contains \(S\). Prove that if \(G = \langle S \rangle\), then each element \(g \in G\) can be written as \(g = t_{1}t_{2}\ldots t_{n}, n = 0, 1, 2, \ldots\), where each factor satisfies \(t_{i} \in S\) or \(t_{i}^{-1} \in S, 1 \leqslant i \leqslant n\).\footnote{Translator’s note. The empty product at \(n=0\) is \(e\). This includes the case \(S=\varnothing\), for which \(\langle S\rangle=\{e\}\).}
+
+\BookExerciseStart{3}{}{book:statement:4:2:exercise:3}Show that commuting elements \(a, b\) of a group \(G\), of relatively prime orders \(s, t\), generate a cyclic subgroup of \(G\) of order \(st: \langle a, b \rangle = \langle ab \rangle\).
+
+\BookExerciseContinue{}\OriginalAnchor{150}\textbf{Hint.} The inclusion \(\langle ab\rangle\subseteq\langle a,b\rangle=\{a^{i}b^{j}\mid0\leqslant i\leqslant s-1,0\leqslant j\leqslant t-1\}\) is immediate. By Subsection \ref{book:subsection:1:9:3} of § \ref{book:section:1:9} in Chapter \ref{book:chapter:1}, \(\gcd(s,t)=1\) implies that \(tk+sl=1\) for some \(k,l\in\mathbb Z\). Theorem \ref{book:statement:4:2:theorem:1} then gives \(a=a^{1-s l}=a^{tk}=a^{tk}b^{tk}=(ab)^{tk}\in\langle ab\rangle\). Similarly, \(b\in\langle ab\rangle\), and consequently \(\langle a,b\rangle\subseteq\langle ab\rangle\).
+
+\BookExerciseStart{4}{}{book:statement:4:2:exercise:4}Suppose \(M = \langle S \rangle\) is a monoid generated by a set \(S\) and every \(s \in S\) is invertible in \(M\). Prove that \(M\) is a group.
+
+\BookExerciseStart{5}{}{book:statement:4:2:exercise:5}Prove that a monoid \(G\) is a group if and only if the equations \(ax = b\) and \(ya = b\) each have a unique solution for every \(a, b \in G\).
+
+\BookExerciseStart{6}{}{book:statement:4:2:exercise:6}Show that the set \(A_{1}(\mathbb{R})\) of affine transformations \(\varphi_{a,b}: x \mapsto ax+b\) with \(a,b\in\mathbb R\) and \(a\neq 0\) of the real line \(\mathbb{R}\) is a group under the law \(\varphi_{a,b} \varphi_{c,d} = \varphi_{ac,ad+b}\). The group \(A_{1}(\mathbb{R})\) contains a subgroup \(\mathrm{GL}_{1}(\mathbb{R})\) fixing \(x = 0\), and a subgroup of translations \(x \mapsto x + b\).
+
+\BookExerciseStart{7}{}{book:statement:4:2:exercise:7}The group \(\mathrm{SL}_2(\mathbb Z)\) contains the elements \(A = \left(\begin{array}{cc} 0 & 1 \\ -1 & 0 \end{array}\right)\) and \(B = \left(\begin{array}{cc} 0 & 1 \\ -1 & -1 \end{array}\right)\), of orders 4 and 3, respectively. Show that \(\langle AB \rangle\) is an infinite cyclic subgroup of \(\mathrm{SL}_2(\mathbb Z)\). Thus the product of two elements of finite order in a group \(G\) may have infinite order. What happens in an abelian group?
+
+\BookExerciseStart{8}{}{book:statement:4:2:exercise:8}Prove that a group \(G\) of even order \(|G| = 2n\) must contain an element \(g \neq e\) of order 2.
+
+\BookExerciseContinue{}\textbf{Hint.} Partition \(G\) into inverse pairs \(g, g^{-1}\), allowing singleton sets.
+
+\BookExerciseStart{9}{}{book:statement:4:2:exercise:9}Prove that \(S_{n} = \langle(1\ 2),(1\ 3),\ldots,\allowbreak (1\ n)\rangle\).
+
+\BookExerciseStart{10}{}{book:statement:4:2:exercise:10}Prove that for \(n\ge 2\) we have \(S_n=\langle (1\,2),(1\,2\,3\,\ldots\,n)\rangle\).
+
+\BookExerciseStart{11}{}{book:statement:4:2:exercise:11}Prove that the alternating group \(A_{n}\), for \(n \geqslant 3\), is generated by 3-cycles. More precisely,
+
+\begin{equation*}
+A _ {n} = \langle (1 2 3), (1 2 4), \dots , (1 2 n) \rangle .
+\end{equation*}
+\BookExerciseStart{12}{}{book:statement:4:2:exercise:12}Prove that the \(k\)th power \(\pi^{k}\) of the cycle \(\pi = (1\ 2\ \ldots\ n) \in S_{n}\) is the product of \(d=\gcd(n,k)\) disjoint cycles, each of length \(q = n/d\).
+
+\BookExerciseStart{13}{}{book:statement:4:2:exercise:13}Show that the order of a permutation \(\pi \in S_{n}\), equivalently the order of the cyclic subgroup \(\langle\pi\rangle\), is the least common multiple of the lengths of the disjoint cycles in the decomposition of \(\pi\).
+
+\BookExerciseStart{14}{}{book:statement:4:2:exercise:14}Let \(A, B \in M_n(\mathbb{R})\) and suppose \((AB)^m = E\) for some integer \(m\). Must \((BA)^m = E\) hold?
+
+\BookExerciseStart{15}{}{book:statement:4:2:exercise:15}Prove that any nonempty subset \(H\) of a finite multiplicative group \(G\) that is closed under multiplication is a subgroup. Thus closure already guarantees that \(H\) contains the identity \(e\) and the inverse \(h^{-1}\) of each \(h \in H\).
+
+\BookExerciseStart{16}{}{book:statement:4:2:exercise:16}What generating set can you give for the multiplicative group \((\mathbb{Q}_{+},\cdot)\) of positive rational numbers?
+
+\BookExerciseContinue{}\textbf{Hint.} Use the \hyperref[book:statement:1:9:theorem:unnumbered]{fundamental theorem of arithmetic} from § \ref{book:section:1:9} of Chapter \ref{book:chapter:1}.
+
+\BookExerciseContinue{}Does \((\mathbb{Q}_{+},\cdot)\) have a finite generating set?
+
+\BookExerciseStart{17}{}{book:statement:4:2:exercise:17}Show that, up to isomorphism, there are only finitely many groups \(\rho(n)\) of any given order \(n\).
+
+\BookExerciseContinue{}\textbf{Hint.} Find an upper bound for the number of Cayley tables of order \(n\). Theorem \ref{book:statement:4:2:theorem:4} readily gives an upper bound on \(\rho(n)\), namely the number \(\binom{n!}{n}\) of subsets of \(S_{n}\) with \(n\) elements. In fact \(\rho(n)\) is much smaller, but an estimate close to the exact count has yet to be found.\footnote{Translator’s note. Checked on 2 December 2026. Let \(\mu\) be the largest exponent of a prime in the prime factorization of \(n\). Pyber proved that \(\rho(n)\le n^{(2/27)\mu^2+O(\mu^{5/3})}\). For a fixed prime \(p\), the Higman–Sims asymptotic formula gives \(\rho(p^m)=p^{2m^3/27+O(m^{8/3})}\). See L. Pyber, \emph{Annals of Mathematics} 137 (1993), pp. 203–220. See also G. Higman, \emph{Proceedings of the London Mathematical Society} 10 (1960), pp. 24–30, and C. C. Sims, ibid. 15 (1965), pp. 151–166.}
+
+\BookExerciseStart{18}{}{book:statement:4:2:exercise:18}\OriginalAnchor{151}Use Exercise \ref{book:statement:4:2:exercise:10} to show that every finite group embeds in a finite group with two generators. That is, there is a monomorphism from the given group into such a group.
+
+\BookExerciseStart{19}{}{book:statement:4:2:exercise:19}Check that the diagram in Figure \ref{book:figure:17} shows all the subgroups of the alternating group \(A_{4}\). The symbol \(V_4\) denotes the Klein four-group \(V_{4} = \{e, (12)(34), (13)(24), (14)(23)\}\). The other vertices are labelled with generators of the corresponding cyclic subgroups.
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{17}{}
+\end{minipage}\end{figure}
+
+\BookExerciseStart{20}{}{book:statement:4:2:exercise:20}Prove that every group of order 4 is abelian and is isomorphic to one of the permutation groups \(U = \langle(1234)\rangle\) and \(V_{4}\), or equivalently to one of the matrix groups
+
+\begin{equation*}
+\begin{aligned}
+L_1&=\left\{
+\begin{pmatrix}1&0\\0&1\end{pmatrix},
+\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+\begin{pmatrix}-1&0\\0&-1\end{pmatrix},
+\begin{pmatrix}0&-1\\1&0\end{pmatrix}
+\right\}\subset\mathrm{GL}_2(\mathbb R),\\
+L_2&=\left\{
+\begin{pmatrix}1&0\\0&1\end{pmatrix},
+\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+\begin{pmatrix}-1&0\\0&1\end{pmatrix},
+\begin{pmatrix}-1&0\\0&-1\end{pmatrix}
+\right\}\subset\mathrm{GL}_2(\mathbb R).
+\end{aligned}
+\end{equation*}
+\BookExerciseContinue{}Write out the isomorphisms \(U \rightarrow L_{1}\) and \(V_{4} \rightarrow L_{2}\) explicitly.
+
+\BookExerciseContinue{}\textbf{Hint.} If \(x^{2}=e\) for every \(x\in G\), then \(abab=e\Longrightarrow ab=b^{-1}a^{-1}=b(b^{-1})^{2}(a^{-1})^{2}a=beea=ba\).
+
+\setcounter{section}{2}
+\section[\BookHeading{Rings and Fields}{Rings and Fields}]{Rings and Fields}
+\BookSectionLabel{book:section:4:3}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:4:3:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}The Definition and General Properties of Rings}{The Definition and General Properties of Rings}}
+\textbf{\thesubsection. The Definition and General Properties of Rings.} The algebraic structures \((\mathbb{Z}, +)\) and \((\mathbb{Z}, \cdot)\) were among our first examples of monoids. Later we treated \((\mathbb{Z}, +)\) as an additive abelian group, in fact a cyclic group. In everyday arithmetic, however, these two structures are usually combined, giving what mathematicians call a ring. An important part of elementary arithmetic is the distributive law \((a + b)c = ac + bc\), which seems trivial only through familiarity. If we try instead to combine the algebraic structures \((\mathbb{Z}, +)\) and \((\mathbb{Z}, \circ)\), where \(n \circ m = n + m + nm\), we find that the two binary operations no longer fit together quite so well. Before turning to further examples, let us define a ring precisely.
+
+\BookStatementStart\OriginalAnchor{152}\BookStatementLabel{book:statement:4:3:definition:unnumbered:p152}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} Let \(K\) be a nonempty set equipped with two binary operations, addition \(+\) and multiplication \(\cdot\), satisfying the following conditions.
+
+K1) \((K, +)\) is an abelian group.
+
+K2) \((K,\cdot)\) is a semigroup.
+
+K3) Addition and multiplication are related by the distributive laws
+
+\begin{equation*}
+(a + b) c = a c + b c, \quad c (a + b) = c a + c b
+\end{equation*}
+for all \(a, b, c \in K\).
+
+Then \((K, +, \cdot)\) is called a ring.
+
+We call \((K, +)\) the additive group of the ring and \((K, \cdot)\) its multiplicative semigroup. If \((K, \cdot)\) is a monoid, we say \((K, +, \cdot)\) is a ring with identity.
+
+The multiplicative identity of a ring is usually denoted by 1. Although many definitions of a ring require an identity, here it is an additional condition.
+
+In applications and in the extensive general theory of rings, one sometimes studies algebraic structures in which axiom K2) is omitted or replaced by a condition suited to the problem at hand. These are called nonassociative rings. Here we use ordinary associative rings. Thus Theorem \ref{book:statement:4:1:theorem:1} of § \ref{book:section:4:1} lets us omit parentheses in a product \(a_{1}a_{2}\ldots a_{k}\) of any number \(k\) of ring elements.
+
+A nonempty subset \(L\) of a ring \(K\) is called a subring if\footnote{Translator’s note. The empty set satisfies closure under subtraction and multiplication vacuously. Nonemptiness already follows from the equivalent condition that \(L\) is an additive subgroup.}
+
+\begin{equation*}
+x, y \in L \Longrightarrow x - y \in L, \quad x y \in L,
+\end{equation*}
+that is, if \(L\) is a subgroup of the additive group and a subsemigroup of the multiplicative semigroup of the ring.
+
+The intersection of any family of subrings of \(K\) is a subring, by the same argument as in Exercise \ref{book:statement:4:2:exercise:1} of § \ref{book:section:4:2}. We can therefore speak of the subring \(\langle T\rangle \subset K\) generated by a subset \(T \subset K\). By definition \(\langle T\rangle\) is the intersection of all subrings of \(K\) containing \(T\). If \(T\) is already a subring, then \(\langle T\rangle = T\).
+
+A ring is called commutative if \(xy = yx\) for all \(x, y \in K\). The term \emph{abelian} is reserved for groups in this context.
+
+Our definition of a ring is very broad. Even the apparently special class of commutative rings has been studied extensively for decades. Its theory is now closely interwoven with algebraic geometry,
+\OriginalAnchor{153}
+a beautiful mathematical discipline at the intersection of algebra, geometry, and topology.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:3:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} \((\mathbb{Z},+,\cdot)\) is the ring of integers under the usual operations of addition and multiplication. The set of integers divisible by \(m\) is a subring of the integers, without an identity when \(m > 1\). The rational and real numbers are also rings with identity, and the natural inclusions \(\mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}\) exhibit a chain of subrings of the reals.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:3:example:2}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The properties of addition and multiplication in \(M_{n}(\mathbb{R})\), introduced and studied in detail in Chapter \ref{book:chapter:2}, show that \(M_{n}(\mathbb{R})\) is a ring with identity \(1 = E\). We call it the full matrix ring over \(\mathbb{R}\) or the ring of square matrices of order \(n\) (equivalently, of size \(n \times n\)) over \(\mathbb{R}\). This is one of the most important examples of a ring. Matrices of order \(n > 1\) need not commute, so for \(n>1\) the ring \(M_{n}(\mathbb{R})\) is noncommutative. It contains the subrings \(M_{n}(\mathbb{Q})\) and \(M_{n}(\mathbb{Z})\) of square matrices of the same order over \(\mathbb{Q}\) and \(\mathbb{Z}\), respectively. In fact \(M_{n}(\mathbb{R})\) has all kinds of subrings, some of which will arise naturally as we go on. We can also form the ring of square matrices \(M_{n}(K)\) over any commutative ring \(K\). Adding or multiplying two matrices \(A, B \in M_{n}(K)\) again yields a matrix with entries in \(K\), and the distributive laws in \(M_{n}(K)\) follow from those in \(K\). These facts follow directly from the formal rules for matrix operations summarized in Subsections \ref{book:subsection:2:3:2} and \ref{book:subsection:2:3:5} of § \ref{book:section:2:3} in Chapter \ref{book:chapter:2}.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:3:example:3}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Alongside matrix rings, rings of functions are widely used throughout mathematics. Let \(X\) be an arbitrary set and \(K\) an arbitrary ring. Let \(K^{X} = \{X \to K\}\) be the set of all functions, or maps, \(f : X \to K\), equipped with two binary operations. These are the pointwise sum \(f + g\) and the pointwise product \(fg\), defined by
+
+\begin{equation*}
+\begin{array}{c} (f + g) (x) = f (x) \oplus g (x), \\ (f g) (x) = f (x) \odot g (x) \end{array}
+\end{equation*}
+where \(\oplus\) and \(\odot\) are addition and multiplication in \(K\). The product here differs from the composition of functions that led to \(M_{n}\) in the case of linear maps. We are following the usual convention in analysis. For instance, when \(X=(-\pi/2,\pi/2)\) and \(K=\mathbb R\), the product of tangent and sine is \(\tan \cdot \sin: x \mapsto \tan x \cdot \sin x\), whereas their composition is \(\tan \circ \sin: x \mapsto \tan(\sin x)\).\footnote{Translator’s note. The original takes \(X=\mathbb R\) in this example, although tangent is defined only on part of the real line. Both the pointwise product and the composition are defined on the interval used here.}
+
+It is easy to check that \(K^{X}\) satisfies the ring axioms. For example, by distributivity in \(K\) we have
+
+\begin{equation*}
+[ f (x) \oplus g (x) ] \odot h (x) = f (x) \odot h (x) \oplus g (x) \odot h (x)
+\end{equation*}
+for any three functions \(f, g, h \in K^{X}\) and any \(x \in X\). By the definition of the pointwise operations, this gives \((f + g)h = fh + gh\). The second distributive law is proved in the same way. If 0 and 1 are the zero and identity of \(K\), then
+
+\begin{equation*}
+0 _ {X} \colon x \mapsto 0, \quad 1 _ {X} \colon x \mapsto 1
+\end{equation*}
+are the constant functions that serve as zero and identity in \(K^{X}\). If \(K\) is commutative, so is the function ring \(K^{X}\).
+
+The ring \(K^{X}\) contains various subrings defined by special properties of their functions. For example, let \(X = [0,1]\) be the closed interval in \(\mathbb{R}\) and let \(K = \mathbb{R}\). Then the ring \(\mathbb{R}^{[0,1]}\) of all real-valued functions on
+\OriginalAnchor{154}
+[0,1] contains, as subrings, the ring \(\mathbb R_{\mathrm{bdd}}^{[0,1]}\) of all bounded functions, the ring \(\mathbb R_{\mathrm{cont}}^{[0,1]}\) of all continuous functions, and the ring \(\mathbb R_{C^1}^{[0,1]}\) of all continuously differentiable functions, among others. Each of these properties is preserved by addition, subtraction, and multiplication.
+
+Each number \(a \in \mathbb{R}\) corresponds to the constant function \(a_X : x \mapsto a\), and the embedding \(a \mapsto a_X\) identifies \(\mathbb{R}\) with a subring of \(\mathbb{R}^X\). In short, almost every natural class of functions gives a corresponding subring of \(\mathbb{R}^X\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:3:example:4}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} On any additive abelian group \((A,+)\), the rule \(xy = 0\) for all \(x, y \in A\) defines a ring structure with zero multiplication.
+
+Many properties of rings are restatements of properties of groups and, more generally, of sets equipped with one associative operation. For example, \(a^{m}a^{n}=a^{m+n}\) and \((a^{m})^{n}=a^{mn}\) for all positive integers \(m\), \(n\) and all \(a\in K\) (compare \eqref{book:equation:4:1:2:1} in § \ref{book:section:4:1}). In a ring with identity, zero exponents are also allowed.\footnote{Translator’s note. The zeroth power is defined by \(a^0=1\). The definition of a ring in this book allows rings without a multiplicative identity.} Other properties follow directly from the axioms and are specific to rings, generalizing familiar properties of the integers. Here are some of them. First, for every \(a\in K\),
+
+\begin{equation}\label{book:equation:4:3:1:1}
+a \cdot 0 = 0 \cdot a = 0.
+\end{equation}
+Indeed, \(a + 0 = a \Longrightarrow a(a + 0) = aa \Longrightarrow a^{2} + a \cdot 0 = a^{2} \Longrightarrow a^{2} + a \cdot 0 = a^{2} + 0 \Longrightarrow a \cdot 0 = 0\). The proof that \(0 \cdot a = 0\) is similar.
+
+Now suppose for a moment that \(0 = 1\). Then \(a = a \cdot 1 = a \cdot 0 = 0\) for every \(a \in K\), so \(K\) consists of zero alone. Consequently, in any nontrivial ring \(K\) with identity we have \(0 \neq 1\). Next,
+
+\begin{equation}\label{book:equation:4:3:2:1}
+(- a) \cdot b = a (- b) = - (a b),
+\end{equation}
+because, for example, (1) and the distributive law give
+
+\begin{equation}\label{book:equation:4:3:3:1}
+0 = a \cdot 0 = a (b - b) = a b + a (- b) \Longrightarrow a (- b) = - (a b).
+\end{equation}
+Since \(-(-a) = a\), it follows from \eqref{book:equation:4:3:2:1} that \((-a)(-b)=ab\). In a ring with identity we have, in particular, \((-1)(-1)=1\) and \(-a=(-1)\cdot a\).\footnote{Translator’s note. The arguments involving \(1\) apply to rings with identity. Equations \eqref{book:equation:4:3:1:1}–\eqref{book:equation:4:3:3:1} also hold in rings without identity.}
+
+The distributive laws imply the general distributive law
+
+\begin{equation}\label{book:equation:4:3:4:1}
+(a _ {1} + \dots + a _ {n}) (b _ {1} + \dots + b _ {m}) = \sum_ {i = 1} ^ {n} \sum_ {j = 1} ^ {m} a _ {i} b _ {j},
+\end{equation}
+which follows by induction, first on \(n\) with \(m = 1\), and then on \(m\). Using \eqref{book:equation:4:3:1:1}, \eqref{book:equation:4:3:2:1}, and \eqref{book:equation:4:3:3:1}, we now obtain
+
+\begin{equation*}
+n (a b) = (n a) b = a (n b)
+\end{equation*}
+for all \(n \in \mathbb Z\) and \(a, b \in K\).
+
+Finally, let us mention the binomial theorem for \(n\ge 1\),\footnote{Translator’s note. In a ring without identity, the end terms stand for \(b^n\) and \(a^n\). This convention makes the formula valid for positive \(n\) without introducing zeroth powers.}
+
+\begin{equation}\label{book:equation:4:3:5:1}
+(a + b) ^ {n} = \sum_ {i = 0} ^ {n} \binom{n}{i} a ^ {i} b ^ {n - i},
+\end{equation}
+\OriginalAnchor{155}
+which holds for all \(a, b \in K\) when \(K\) is commutative. To prove \eqref{book:equation:4:3:5:1}, use \eqref{book:equation:4:3:4:1} and argue as in § \ref{book:section:1:7} of Chapter \ref{book:chapter:1}, where we treated the special case \(K = \mathbb{Z}\).
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:4:3:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Congruences and the Ring of Residue Classes}{Congruences and the Ring of Residue Classes}}
+\textbf{\thesubsection. Congruences and the Ring of Residue Classes.} Fix a positive integer \(m\) with \(m>1\). The set \(m\mathbb{Z}\) is closed under addition and multiplication and satisfies all three ring axioms.
+
+We now use the subring \(m\mathbb{Z}\subset\mathbb{Z}\) to construct a nonzero ring with finitely many elements.
+
+\BookStatementStart\BookStatementLabel{book:statement:4:3:definition:unnumbered:p155}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} Two integers \(n\) and \(n'\) are congruent modulo \(m\) if they leave the same remainder on division by \(m\). We write \(n \equiv n'(m)\) or \(n \equiv n'(\bmod m)\) and call \(m\) the modulus.
+
+This partitions \(\mathbb{Z}\) into classes of integers that are congruent to one another modulo \(m\). We call them residue classes modulo \(m\). Each class has the form
+
+\begin{equation*}
+\{r \} _ {m} = r + m \mathbb {Z} = \{r + m k \mid k \in \mathbb {Z} \},
+\end{equation*}
+and we have the partition
+
+\begin{equation}\label{book:equation:4:3:6:1}
+\mathbb {Z} = \{0 \} _ {m} \cup \{1 \} _ {m} \cup \dots \cup \{m - 1 \} _ {m}.
+\end{equation}
+By definition, \(n \equiv n'(m) \Longleftrightarrow n - n'\) is divisible by \(m\). The usefulness of writing \(n \equiv n'(m)\) for the divisibility relation \(m\mid(n - n')\) is that we can manipulate congruences much like ordinary equalities. Specifically, if \(k \equiv k'(m)\) and \(l \equiv l'(m)\), then \(k \pm l \equiv k' \pm l'(m)\) and \(kl \equiv k'l'(m)\). In particular, \(k \equiv k'(m) \Longrightarrow ks \equiv k's(m)\) for every \(s \in \mathbb{Z}\).
+
+Thus each pair of classes \(\{k\}_{m}\) and \(\{l\}_{m}\) has a sum and a product independent of the choice of representatives \(k, l\). This gives well-defined operations on the set \(\mathbb{Z}_{m} = \mathbb{Z}/m\mathbb{Z}\) of residue classes modulo \(m\), namely \(\oplus\) and \(\odot\):
+
+\begin{equation}\label{book:equation:4:3:7:1}
+\begin{array}{c} \{k \} _ {m} \oplus \{l \} _ {m} = \{k + l \} _ {m}, \\ \{k \} _ {m} \odot \{l \} _ {m} = \{k l \} _ {m}. \end{array}
+\end{equation}
+These operations are induced by the corresponding operations on representatives in \(\mathbb{Z}\), so \((\mathbb{Z}_{m}, \oplus, \odot)\) is a commutative ring with identity \(\{1\}_{m} = 1 + m\mathbb{Z}\). It is called the ring of residue classes modulo \(m\). Once we have some practice and the modulus is fixed, we drop the subscript \(m\) and write \(\bar{k}\) for \(\{k\}_{m}\). Thus
+
+\begin{equation*}
+\bar {k} \oplus \bar {l} = \overline {{k + l}},
+\end{equation*}
+\begin{equation*}
+\bar {k} \odot \bar {l} = \overline {{k l}}.
+\end{equation*}
+\OriginalParagraphAnchor{156}%
+Once we become comfortable with \(\mathbb{Z}_{m}\), we can drop the bars and circles and work with a fixed set of representatives modulo \(m\). This may seem sacrilegious at first, but it makes calculations simpler. The usual choice is \(\{0,1,2,\ldots,\allowbreak m-1\}\), a complete residue system modulo \(m\).\footnote{Translator’s note. The original calls this set a reduced residue system. A complete residue system contains one representative of every class modulo \(m\). A reduced residue system contains representatives only of the classes relatively prime to \(m\).} Under this convention, for example, \(-k=m-k\) when \(1\leqslant k<m\), and \(2(m-1) = -2 = m-2\).
+
+Thus finite rings exist. Here are three simple examples, with separate tables for addition and multiplication.
+
+\begin{equation*}
+\begin{aligned}
+\mathbb Z_2:&\quad
+\begin{array}{c|cc}
++ & 0 & 1\\ \hline
+0 & 0 & 1\\
+1 & 1 & 0\\
+\end{array}
+\qquad
+\begin{array}{c|cc}
+\cdot & 0 & 1\\ \hline
+0 & 0 & 0\\
+1 & 0 & 1\\
+\end{array}
+\\[7pt]
+\mathbb Z_3:&\quad
+\begin{array}{c|ccc}
++ & 0 & 1 & 2\\ \hline
+0 & 0 & 1 & 2\\
+1 & 1 & 2 & 0\\
+2 & 2 & 0 & 1\\
+\end{array}
+\qquad
+\begin{array}{c|ccc}
+\cdot & 0 & 1 & 2\\ \hline
+0 & 0 & 0 & 0\\
+1 & 0 & 1 & 2\\
+2 & 0 & 2 & 1\\
+\end{array}
+\\[7pt]
+\mathbb Z_4:&\quad
+\begin{array}{c|cccc}
++ & 0 & 1 & 2 & 3\\ \hline
+0 & 0 & 1 & 2 & 3\\
+1 & 1 & 2 & 3 & 0\\
+2 & 2 & 3 & 0 & 1\\
+3 & 3 & 0 & 1 & 2\\
+\end{array}
+\qquad
+\begin{array}{c|cccc}
+\cdot & 0 & 1 & 2 & 3\\ \hline
+0 & 0 & 0 & 0 & 0\\
+1 & 0 & 1 & 2 & 3\\
+2 & 0 & 2 & 0 & 2\\
+3 & 0 & 3 & 2 & 1\\
+\end{array}
+\end{aligned}
+\end{equation*}
+The residue class ring \(\mathbb{Z}_{m}\) has long interested number theorists. In algebra it has served as the starting point for various generalizations.
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:4:3:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Ring Homomorphisms}{Ring Homomorphisms}}
+\textbf{\thesubsection. Ring Homomorphisms.} By \eqref{book:equation:4:3:7:1}, the map \(f : n \mapsto \{n\}_{m}\) has the following properties.
+
+\begin{equation*}
+f (k + l) = f (k) \oplus f (l), \quad f (k l) = f (k) \odot f (l).
+\end{equation*}
+These properties make this map a homomorphism from \(\mathbb{Z}\) to \(\mathbb{Z}_{m}\) in the sense of the following general definition.
+
+\BookStatementStart\BookStatementLabel{book:statement:4:3:definition:unnumbered:p156}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} Let \((K, +, \cdot)\) and \((K', \oplus, \odot)\) be rings. A map \(f : K \to K'\) is called a homomorphism if it preserves both operations. This means that
+
+\begin{equation*}
+\begin{array}{c} f (a + b) = f (a) \oplus f (b), \\ f (a b) = f (a) \odot f (b). \end{array}
+\end{equation*}
+It follows that \(f(0) = 0'\) and \(f(na) = nf(a)\) for \(n \in \mathbb{Z}\).
+
+The kernel of a homomorphism \(f\) is the set
+
+\begin{equation*}
+\operatorname{Ker} f = \{a \in K \mid f (a) = 0 ^ {\prime} \}.
+\end{equation*}
+The kernel of \(f\) is clearly a subring of \(K\).
+
+\OriginalParagraphAnchor{157}%
+As with groups (see the glossary in Subsection \ref{book:subsection:4:2:5} of § \ref{book:section:4:2}), a homomorphism
+
+\begin{equation*}
+f \colon K \to K ^ {\prime}
+\end{equation*}
+is called
+
+a monomorphism if \(\operatorname{Ker} f = 0\),
+
+an epimorphism if its image is all of \(K'\), so that
+
+\begin{equation*}
+\operatorname{Im} f = f (K) = \{f(a)\mid a\in K\} = K ^ {\prime};
+\end{equation*}
+and an isomorphism if \(f\) is both a monomorphism and an epimorphism. We write \(K \cong K'\) to indicate that the rings are isomorphic.
+
+The map \(f: n \mapsto \{n\}_{m}\) considered above is an epimorphism \(\mathbb{Z} \to \mathbb{Z}_{m}\) with kernel \(\operatorname{Ker} f = m\mathbb{Z}\).
+
+When working only with rings with identity, it is convenient to require that a homomorphism \(f: K \rightarrow K'\) satisfy
+
+\begin{equation*}
+f (1) = 1 ^ {\prime}.
+\end{equation*}
+A surjective homomorphism satisfies this condition automatically.
+Isomorphic rings have the same algebraic properties. The properties of mathematical interest are those preserved by isomorphisms. We had this principle in mind when we represented \(\mathbb{Z}_{m}\) either as the set of residue classes modulo \(m\) or as a set obtained by choosing one representative from each class.
+
+\setcounter{subsection}{3}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:4:3:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Types of Rings and the Notion of a Field}{Types of Rings and the Notion of a Field}}
+\textbf{\thesubsection. Types of Rings and the Notion of a Field.} In the familiar number rings \(\mathbb{Z}\), \(\mathbb{Q}\) and \(\mathbb{R}\), a product \(ab = 0\) implies that \(a = 0\) or \(b = 0\). The ring \(M_{n}\) of square matrices over any of these rings loses that property when \(n\geqslant 2\). The matrix units \(E_{ij}\) (see the proof of Theorem \ref{book:statement:2:3:theorem:4} of § \ref{book:section:2:3} in Chapter \ref{book:chapter:2}) give \(E_{ij}E_{ki} = 0\) when \(j \neq k\), even though \(E_{ij} \neq 0\) and \(E_{ki} \neq 0\). Note that \(E_{ik}E_{kj} = E_{ij} \neq 0\). One might ascribe this departure from elementary arithmetic to the noncommutativity of \(M_{n}\). Yet as we saw in Subsection \ref{book:subsection:4:3:2}, even in the commutative ring \(\mathbb{Z}_{4}\) we have \(2 \odot 2 = 0\), contrary to the familiar rule that two times two is four. Here are two more examples.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:3:example:5}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Consider pairs \((a, b)\) with \(a,b\) in the same ring \(\mathbb{Z}\), \(\mathbb{Q}\) or \(\mathbb{R}\), with addition and multiplication given by
+
+\begin{equation*}
+\begin{array}{c} (a _ {1}, b _ {1}) + (a _ {2}, b _ {2}) = (a _ {1} + a _ {2}, b _ {1} + b _ {2}), \\ (a _ {1}, b _ {1}) \cdot (a _ {2}, b _ {2}) = (a _ {1} a _ {2}, b _ {1} b _ {2}), \end{array}
+\end{equation*}
+They form a commutative ring with identity \((1,1)\). The same phenomenon occurs because \((1,0)\cdot(0,1)=(0,0)=0\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:3:example:6}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} In the ring \(\mathbb{R}^{\mathbb{R}}\) of real-valued functions (see Example \ref{book:statement:4:3:example:3} in Subsection \ref{book:subsection:4:3:1}), the functions \(f: x \mapsto |x| + x\) and \(g: x \mapsto |x| - x\) satisfy \(f(x) = 0\) for \(x \leqslant 0\) and \(g(x) = 0\) for \(x \geqslant 0\). Their pointwise product \(fg\) is therefore the zero function, even though \(f \neq 0\) and \(g \neq 0\).
+
+\BookStatementStart\OriginalAnchor{158}\BookStatementLabel{book:statement:4:3:definition:unnumbered:p158}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} If \(ab = 0\) with \(a \neq 0\) and \(b \neq 0\) in a ring \(K\), then \(a\) is a left zero divisor and \(b\) a right zero divisor. In a commutative ring \(K\), we say simply \emph{zero divisor}. Zero itself is called the trivial zero divisor in a ring \(K \neq 0\). When zero is the only zero divisor, we call \(K\) a ring without zero divisors. A commutative ring with identity \(1 \neq 0\) and without nonzero zero divisors is called an \emph{integral domain}.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} A nonzero commutative ring \(K\) with identity is an integral domain if and only if the cancellation law
+
+\begin{equation*}
+a b = a c, a \neq 0 \implies b = c
+\end{equation*}
+holds for all \(a,b,c\in K\).
+
+Indeed, if cancellation holds in \(K\), then \(ab = 0 = a \cdot 0\) implies either \(a = 0\) or \(a \neq 0\) and \(b = 0\). Conversely, if \(K\) is an integral domain, then
+
+\begin{equation*}
+a b = a c, a \neq 0 \Longrightarrow a (b - c) = 0 \Longrightarrow b - c = 0 \Longrightarrow b = c.\hspace{.3em}\square
+\end{equation*}
+In a ring \(K\) with identity, it is natural to consider the invertible elements. We call an element \(a\) an invertible element, or a \emph{unit}, if there exists an element \(a^{-1}\) such that \(aa^{-1} = 1 = a^{-1}a\). We can also speak of a right inverse (\(ab = 1\)) and a left inverse (\(ba = 1\)). Right and left invertibility coincide in a commutative ring and in a ring without zero divisors. In the latter case, \(ab = 1\) implies \(aba = a\), hence \(a(ba - 1) = 0\). Since \(a \neq 0\), we get \(ba - 1 = 0\), so \(ba = 1\).
+
+For example, the invertible elements in \(M_n(\mathbb{R})\) are exactly the matrices with nonzero determinant.\footnote{Translator’s note. Nonzero determinant is sufficient over a field. Over \(\mathbb{Z}\) it is insufficient: the matrix \((2)\) has nonzero determinant but no inverse over \(\mathbb{Z}\).} A unit \(a\) cannot be a zero divisor, since
+
+\begin{equation*}
+a b = 0 \Longrightarrow a ^ {- 1} (a b) = 0 \Longrightarrow (a ^ {- 1} a) b = 0 \Longrightarrow 1 \cdot b = 0 \Longrightarrow b = 0
+\end{equation*}
+and likewise \(ba = 0 \implies b = 0\). This leads to the following result.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} The invertible elements of a ring \(K\) with identity form a group \(U(K)\) under multiplication.
+
+Indeed, \(U(K)\) contains the identity, \(a \in U(K) \Longrightarrow a^{-1} \in U(K)\), and multiplication in \(K\) is associative. To check closure of \(U(K)\), it remains to show that the product \(ab\) of two elements \(a\) and \(b\) of \(U(K)\) again belongs to \(U(K)\). This follows from the identities\footnote{Translator’s note. The original checks only the first product. In a general ring with identity the product in the reverse order also needs to be checked.}
+
+\begin{equation*}
+\begin{aligned}
+(ab)(b^{-1}a^{-1}) &= a(bb^{-1})a^{-1}=1,\\
+(b^{-1}a^{-1})(ab) &= b^{-1}(a^{-1}a)b=1,
+\end{aligned}
+\end{equation*}
+so \(ab\) is invertible and \((ab)^{-1}=b^{-1}a^{-1}\). \BookProofEnd{}
+
+\OriginalParagraphAnchor{159}%
+It is easy to see that \(U(\mathbb{Z}) = \{\pm1\}\) is a cyclic group of order two.
+
+We obtain an important class of rings called \emph{division rings} (also called \emph{skew fields}) by replacing axiom K2) in the definition of a ring with the stronger condition below.
+
+K2′) Under multiplication, the set \(K^* = K \setminus \{0\}\) is a group.
+
+A division ring has no nonzero zero divisors, and every nonzero element is invertible. Addition and multiplication become almost completely symmetric in a commutative division ring, which is called a field.
+
+Let us state the definition again.
+
+\BookStatementStart\BookStatementLabel{book:statement:4:3:definition:unnumbered:p159}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} A field \(P\) is a commutative ring with identity \(1 \neq 0\) in which every element \(a \neq 0\) is invertible. The group \(P^{*} = U(P)\) is called the multiplicative group of the field.
+
+A field combines two abelian groups, one additive and the other multiplicative, linked by distributivity. Because multiplication is commutative, a single distributive law suffices.
+
+We usually write the product \(ab^{-1}\) as a fraction, ratio or quotient \(\frac{a}{b}\), or as \(a\)/\(b\) to save space. The fraction \(a\)/\(b\) is defined when \(b \neq 0\) and is the unique solution of the equation \(bx = a\).
+
+Fractions obey several rules.
+
+\begin{equation}\label{book:equation:4:3:8:1}
+\begin{aligned}
+\frac{a}{b}=\frac{c}{d} &\Longleftrightarrow ad=bc, & b,d&\ne0,\\
+\frac{a}{b}+\frac{c}{d} &= \frac{ad+bc}{bd}, & b,d&\ne0,\\
+-\frac{a}{b} &= \frac{-a}{b}=\frac{a}{-b}, & b&\ne0,\\
+\frac{a}{b}\cdot\frac{c}{d} &= \frac{ac}{bd}, & b,d&\ne0,\\
+\left(\frac{a}{b}\right)^{-1} &= \frac{b}{a}, & a,b&\ne0.
+\end{aligned}
+\end{equation}
+These are the usual rules from school. They follow easily from the field axioms, so there is no need to memorize them. To obtain the second rule in \eqref{book:equation:4:3:8:1}, let \(x = a/b\) and \(y = c/d\) solve \(bx = a\) and \(dy = c\), respectively. These equations give
+
+\begin{equation*}
+d b x = d a, b d y = b c \Longrightarrow b d (x + y) = d a + b c \Longrightarrow t = x + y = \frac {d a + b c}{b d}
+\end{equation*}
+the unique solution of \(bdt = da + bc\).
+
+\OriginalParagraphAnchor{160}%
+A subfield \(F\) of a field \(P\) is a subring of \(P\) which is itself a field. For example, the rational field \(\mathbb{Q}\) is a subfield of the real field \(\mathbb{R}\).
+
+When \(F \subset P\), we also say that \(P\) is an extension of its subfield \(F\). The definition implies that the zero and identity of \(P\) belong to \(F\) and serve as the zero and identity of \(F\). Take within \(P\) the intersection \(F_1\) of all subfields containing \(F\) and an element \(a \in P\) outside \(F\). Then \(F_1\) is the smallest subfield of \(P\) containing \(F\cup\{a\}\), by the same argument as for groups in Exercise \ref{book:statement:4:2:exercise:1} of § \ref{book:section:4:2}.
+
+To indicate that the extension \(F_{1}\) of \(F\) is obtained by adjoining \(a\) to \(F\), we write \(F_{1} = F(a)\). Similarly, the subfield \(F_{1} = F(a_{1}, \ldots, a_{n})\) of \(P\) is obtained by adjoining the \(n\) elements \(a_{1}, \ldots, a_{n}\) of \(P\) to \(F\).
+
+One readily checks that \(\mathbb{Q}(\sqrt{2})\) is the set of numbers \(a + b\sqrt{2}\) with \(a, b \in \mathbb{Q}\), since \((\sqrt{2})^2 = 2\) and
+
+\begin{equation*}
+\frac {1}{a + b \sqrt {2}} = \frac {a}{a ^ {2} - 2 b ^ {2}} - \frac {b}{a ^ {2} - 2 b ^ {2}} \sqrt {2}
+\end{equation*}
+when \(a + b\sqrt{2} \neq 0\). The same description applies with the corresponding radicals to \(\mathbb{Q}(\sqrt{3})\), \(\mathbb{Q}(\sqrt{5})\) and so on.
+
+Fields \(P\) and \(P'\) are called isomorphic when they are isomorphic as rings. By definition, \(f(0) = 0'\) and \(f(1) = 1'\) for any isomorphism \(f\). Every nonzero ring homomorphism between fields is injective, as the following argument shows.\footnote{Translator’s note. The original says there is no point in speaking of field homomorphisms. This calculation shows that a ring homomorphism between fields with nonzero kernel is zero. Under the usual requirement that the identity be preserved, the zero map is excluded and every field homomorphism is injective.}
+
+\begin{equation*}
+\begin{aligned}
+\operatorname{Ker} f\ne0 &\Longrightarrow \exists a\ne0:\quad f(a)=0\\
+&\Longrightarrow f(1)=f(aa^{-1})=f(a)f(a^{-1})=0\\
+&\Longrightarrow f(b)=f(1\cdot b)=f(1)f(b)=0\quad(\forall b)\\
+&\Longrightarrow \operatorname{Ker} f=P.
+\end{aligned}
+\end{equation*}
+In particular, automorphisms, the isomorphisms of a field \(P\) onto itself, are connected with the deepest properties of fields and are a powerful tool for studying them in Galois theory.
+
+Field extensions reflect the familiar impulse to enlarge the range of numbers we use. The gradual process represented schematically by
+
+\{one\} \(\leadsto\) \{one and one make two\} \(\leadsto\mathbb{N}\leadsto\{\mathbb{N},0\}\leadsto\mathbb{Z}\leadsto\mathbb{Q}\leadsto\mathbb{Q}(\sqrt{2})\leadsto\mathbb{R}\)
+
+has continued to this day and has produced a vast array of fields, many quite unlike the familiar number fields. Some of these developments used methods from outside algebra. For example, the transition from rational to real numbers rests on continuity and completeness
+\OriginalAnchor{161}
+(the existence of limits for Cauchy sequences) and is still treated in courses on mathematical analysis. The analogous construction of the fields of \(p\)-adic numbers, which we do not discuss here, led to modern \(p\)-adic analysis. The fields and the analysis they gave rise to are products of number theory, algebra and analysis.
+
+\setcounter{subsection}{4}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:4:3:5}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}The Characteristic of a Field}{The Characteristic of a Field}}
+\textbf{\thesubsection. The Characteristic of a Field.} In Subsection \ref{book:subsection:4:3:2} we constructed the finite residue class ring \(\mathbb{Z}_{m}\) with elements
+
+\begin{equation*}
+\overline {{0}}, \bar {1}, \bar {2}, \dots , \overline {{m - 1}}
+\end{equation*}
+and the addition and multiplication operations \(\bar{k} + \bar{l} = \overline{k + l}, \bar{k} \cdot \bar{l} = \overline{kl}\). We now dispense with the special operation symbols \(\oplus\) and \(\odot\). If \(m = st\) with \(s > 1\) and \(t > 1\), then \(\bar{s} \cdot \bar{t} = \bar{m} = \bar{0}\), so \(\bar{s}\) and \(\bar{t}\) are zero divisors in \(\mathbb{Z}_{m}\).
+
+Now let \(m = p\) be prime. We claim that \(\mathbb{Z}_{p}\) is a field with \(p\) elements. For \(p = 2,3\) this follows directly from the multiplication tables in Subsection \ref{book:subsection:4:3:2}. In general it suffices to show that each \(\bar{s}\in\mathbb{Z}_{p}\setminus\{\bar{0}\}\) has an inverse \(\overline{s'}\). Neither of the integers \(s\) and \(s'\) is divisible by \(p\).
+
+Consider the elements
+
+\begin{equation}\label{book:equation:4:3:9:1}
+\bar {s}, \overline {{2 s}}, \ldots , \overline {{(p - 1) s}}.
+\end{equation}
+They are all nonzero because
+
+\begin{equation*}
+s \not \equiv 0 (\mathrm{mod} p) \Longrightarrow k s \not \equiv 0 (\mathrm{mod} p)
+\end{equation*}
+for \(k = 1, 2, \ldots, p - 1\). Here we use that \(p\) is prime. For the same reason the elements in \eqref{book:equation:4:3:9:1} are all distinct. If \(\overline{ks} = \overline{ls}\) for \(1\leqslant k<l\leqslant p-1\), then \(\overline{(k-l)s}=\bar{0}\), which is impossible. Thus the sequence in \eqref{book:equation:4:3:9:1} is a permutation of the elements
+
+\begin{equation*}
+\bar {1}, \bar {2}, \dots , \overline {{p - 1}}.
+\end{equation*}
+In particular, there is an \(s'\) with \(1 \leqslant s' \leqslant p - 1\) such that \(\overline{s's} = \bar{1}\). This means that \(\overline{s'}\bar{s} = \bar{1}\), so \(\overline{s'}\) is the inverse of \(\bar{s}\). This proves the following theorem.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} The residue class ring \(\mathbb{Z}_{m}\) is a field if and only if \(m = p\) is prime.
+
+\BookStatementStart\BookStatementLabel{book:statement:4:3:corollary:unnumbered}{Corollary}\textbf{\BookStatementHead{result}{Corollary}} (Fermat’s little theorem). If an integer \(m\) is not divisible by a prime \(p\), then
+
+\begin{equation*}
+m ^ {p - 1} \equiv 1 \pmod {p}.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} We have seen that
+
+\begin{equation*}
+\{\overline {{m}}, \bar {2} \overline {{m}}, \dots , \overline {{(p - 1)}} \overline {{m}} \} = \{\bar {1}, \bar {2}, \dots , \overline {{p - 1}} \}
+\end{equation*}
+by replacing \(s\) with \(m\) in \eqref{book:equation:4:3:9:1} and using \(\overline{km} = \bar{k} \overline{m}\) for \(k = 1, \ldots, p - 1\). Thus, multiplying the elements
+\OriginalAnchor{162}
+on the two sides separately, we obtain
+
+\begin{equation*}
+\left(\prod_ {k = 1} ^ {p - 1} \bar {k}\right) \bar {m} ^ {p - 1} = \prod_ {k = 1} ^ {p - 1} \bar {k}.
+\end{equation*}
+Since \(\mathbb{Z}_{p}\) has no zero divisors, Theorem \ref{book:statement:4:3:theorem:1} allows us to cancel the factor \(\prod_{k=1}^{p-1}\bar{k} \neq \bar{0}\). This gives \(\bar{m}^{p-1} = \bar{1}\), which is the desired congruence. \BookProofEnd{}
+
+Euler’s theorem is more general, but we will only need it in \mbox{[IA III]}.
+
+The fields \(\mathbb{Z}_{2}, \mathbb{Z}_{3}, \mathbb{Z}_{5}, \ldots\), though quite different from the familiar fields \(\mathbb{Q}\), \(\mathbb{Q}(\sqrt{2})\), and \(\mathbb{R}\), occupy a place in algebra comparable in importance to the one long held by \(\mathbb{Q}\). The reason is as follows. Let \(P\) be a field. As we have already observed, the intersection \(\bigcap_{i} P_{i}\) of any family of subfields \(\{P_{i} \mid i \in I\}\) is a subfield of \(P\).
+
+\BookStatementStart\BookStatementLabel{book:statement:4:3:definition:unnumbered:p162}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} A field with no proper subfield is called a prime field.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Every field \(P\) contains exactly one prime subfield \(P_{0}\). This subfield is isomorphic either to \(\mathbb{Q}\) or to \(\mathbb{Z}_{p}\) for some prime \(p\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Suppose there are two distinct prime subfields \(P'\) and \(P'' \subset P\). Their intersection \(P' \cap P''\) is nonempty because 0 and 1 belong to both \(P'\) and \(P''\). The intersection is a subfield and must differ from both \(P'\) and \(P''\), contradicting their being prime. Thus there can be at most one prime subfield \(P_0 \subset P\).
+
+Every subfield of \(P\) contains the identity \(1\) and all its integer multiples. For positive \(n\) we have \(n \cdot 1 = 1 + \ldots + 1\). The additive group supplies the cases of zero and negative \(n\). The general properties of addition and multiplication in rings, discussed at the end of Subsection \ref{book:subsection:4:3:1}, give
+
+\begin{equation*}
+s \cdot 1 + t \cdot 1 = (s + t) \cdot 1, \quad (s \cdot 1) (t \cdot 1) = (s t) \cdot 1; \quad s, t \in \mathbb {Z}.
+\end{equation*}
+Thus the map \(f\) from the ring \(\mathbb{Z}\) to \(P\) defined by \(f(n)=n\cdot1\) is a homomorphism. Its kernel has the form \(\operatorname{Ker}f= m\mathbb{Z}\). If \(m=0\), then \(f\) is a monomorphism. The fractions \((s\cdot1)/(t\cdot1)\) with nonzero denominator are defined in \(P\) because \(P\) is a field. They form a subfield \(P_{0}\) isomorphic to \(\mathbb{Q}\). This is the prime subfield of \(P\).
+
+If \(m>0\), then \(m\geqslant 2\), since \(f(1)=1\ne0\). In this case the map \(f^{*}\) defined by
+
+\begin{equation*}
+f ^ {*} \colon \bar {k} = \{k \} _ {m} \mapsto f (k),
+\end{equation*}
+is an isomorphic embedding \(\mathbb{Z}_{m} \rightarrow P\). The embedded ring has no zero divisors. By Theorem \ref{book:statement:4:3:theorem:3}, \(m = p\) is prime. Therefore \(f^{*}(\mathbb{Z}_{p})\) is the prime subfield of \(P\). \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:4:3:definition:unnumbered:p162:2}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} A field \(P\) has characteristic zero if its prime subfield \(P_{0}\) is isomorphic to \(\mathbb{Q}\). It has prime
+\OriginalAnchor{163}
+or finite characteristic \(p\) if \(P_{0} \cong \mathbb{Z}_{p}\). We write \(\operatorname{char} P = 0\) or \(\operatorname{char} P = p > 0\), respectively.
+
+In place of \(\mathbb{Z}_{p}\), we usually write \(\mathbb{F}_{p}\) or \(\mathrm{GF}(p)\) for the abstract field of \(p\) elements. The letters GF stand for Galois field.
+
+There is a finite field \(\mathrm{GF}(q)\) with \(q = p^{n}\) elements for every prime \(p\) and every positive integer \(n\). We return to this question in \mbox{[IA III]}. For now, we give just one example, the field with four elements \(\{0, 1, \alpha, \beta\}\).
+
+\begin{equation*}
+\mathrm{GF}(4):\quad \begin{array}{c|cccc} + & 0 & 1 & \alpha & \beta \\ \hline 0 & 0 & 1 & \alpha & \beta \\ 1 & 1 & 0 & \beta & \alpha \\ \alpha & \alpha & \beta & 0 & 1 \\ \beta & \beta & \alpha & 1 & 0 \end{array} \qquad \begin{array}{c|cccc} \cdot & 0 & 1 & \alpha & \beta \\ \hline 0 & 0 & 0 & 0 & 0 \\ 1 & 0 & 1 & \alpha & \beta \\ \alpha & 0 & \alpha & \beta & 1 \\ \beta & 0 & \beta & 1 & \alpha \end{array}
+\end{equation*}
+We do not need to know what \(\alpha\) and \(\beta\) represent at this point. The reader should check that the distributive law holds.
+
+Characteristic zero is sometimes called \emph{infinite characteristic} because 1 has infinite order in the additive group of \(P\). Likewise, in finite characteristic \(p\), every nonzero element of the additive group has order \(p\), since
+
+\begin{equation*}
+p x = x + \dots + x = 1 \cdot x + \dots + 1 \cdot x = (1 + \dots + 1) x = (p \cdot 1) x = 0.
+\end{equation*}
+\setcounter{subsection}{5}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:4:3:6}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}A Remark on Linear Systems}{A Remark on Linear Systems}}
+\textbf{\thesubsection. A Remark on Linear Systems.} Let us review the theory of systems of linear equations developed in the preceding chapters and the theory of determinants that grew out of it. We used rational or real numbers for the coefficients of our equations and for the entries of our matrices, but the arguments made no use of properties specific to these numbers. We can just as well take elements of a fixed field \(P\). We must then state the results in terms of \(P\). Solution coordinates and determinant values lie in \(P\). Gauss’s method for solving linear systems, the theory of determinants, and Cramer's rule carry over to an arbitrary field \(P\) with no essential changes.\footnote{Translator’s note. In characteristic \(2\), the sign change under a row interchange alone does not force a function to vanish when two rows coincide. Both the determinant formula and the alternating property, which requires vanishing when two rows coincide, hold in this characteristic.}
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:3:example:7}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Consider the homogeneous linear system \(AX = 0\) with square matrix
+
+\begin{equation*}
+A = (a _ {i j}) = \left(\begin{array}{c c c c} 1 & 2 & 3 & 4 \\ -10 & 13 & 14 & 15 \\ 12 & -9 & 14 & 15 \\ 12 & 13 & -8 & 15 \end{array}\right)
+\end{equation*}
+and column of unknowns \(X = [x_{1}, x_{2}, x_{3}, x_{4}]\). Direct calculation gives \(\det A = 2^{3} \cdot 11^{3}\). Thus, if \(a_{ij}, x_{k} \in P\) and \(P\) has characteristic zero or characteristic \(p \neq 2, 11\) (in positive characteristic the integers 1, 2, 3, 4, \(-10\), …, 15 are replaced by their residue classes), the system has only the trivial solution \(X = 0\).
+
+\OriginalParagraphAnchor{164}%
+Suppose \(\operatorname{char} P = 2\), for instance \(P = \mathbb{Z}_{2}\). From the congruence
+
+\begin{equation*}
+\left(\begin{array}{r r r r} 1 & 2 & 3 & 4 \\ -10 & 13 & 14 & 15 \\ 12 & -9 & 14 & 15 \\ 12 & 13 & -8 & 15 \end{array}\right) \equiv \left(\begin{array}{c c c c} 1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 \\ 0 & 1 & 0 & 1 \\ 0 & 1 & 0 & 1 \end{array}\right) \pmod {2}
+\end{equation*}
+we find that the system has rank 2 and admits two linearly independent solutions \(X_{1} = [1,0,1,0]\) and \(X_{2} = [0,1,0,1]\). To avoid any ambiguity, we could write \(X_{1} = [\bar{1},\bar{0},\bar{1},\bar{0}]\) and \(X_{2} = [\bar{0},\bar{1},\bar{0},\bar{1}]\), but by now we can use the simpler notation.
+
+If \(\operatorname{char} P = 11\), the congruence
+
+\begin{equation*}
+\left(\begin{array}{r r r r} 1 & 2 & 3 & 4 \\ -10 & 13 & 14 & 15 \\ 12 & -9 & 14 & 15 \\ 12 & 13 & -8 & 15 \end{array}\right) \equiv \left(\begin{array}{r r r r} 1 & 2 & 3 & 4 \\ 1 & 2 & 3 & 4 \\ 1 & 2 & 3 & 4 \\ 1 & 2 & 3 & 4 \end{array}\right) \pmod {11}
+\end{equation*}
+gives three linearly independent solutions
+
+\begin{equation*}
+X _ {1} = [ 9, 1, 0, 0 ], \quad X _ {2} = [ 8, 0, 1, 0 ], \quad X _ {3} = [ 7, 0, 0, 1 ].
+\end{equation*}
+The number of solutions thus depends substantially on the choice of \(P\), although the method is the same in every case. Working over an arbitrary field allows us to give a single argument that applies over \(\mathbb{R}\), over \(\mathbb{Q}\), and elsewhere. There are even stronger reasons for taking this approach.
+
+Until now, we have considered general linear groups of nonsingular matrices with entries in \(\mathbb{Q}\) or \(\mathbb{R}\). The square matrices of order \(n\) with entries in an arbitrary field \(P\) form the matrix ring \(M_{n}(P)\). Its nonsingular matrices \(A \in M_{n}(P)\), namely those with \(\det A \neq 0\), form the general linear group \(\mathrm{GL}_{n}(P)\) over \(P\). By varying \(P\), for example by taking \(P = \mathbb{F}_{p}\), we obtain a number of important groups. See \mbox{[IA III]}.
+
+Fields such as \(\mathbb{R}\), \(\mathbb{Q}\), and \(\mathbb{Q}(\sqrt{2})\) are called \emph{number fields} here.\footnote{Translator’s note. Here the term covers subfields of the complex numbers. In algebraic number theory a number field usually means a finite extension of \(\mathbb Q\).} The field \(F_{p}\) is of a different kind. Identifying its elements with the members of \(\{0,1,\ldots,\allowbreak p-1\}\) does not make them ordinary numbers.
+
+In Problem 3 of § \ref{book:section:1:2} in Chapter \ref{book:chapter:1} we raised the question of how finite fields are used in coding theory. Here is a small example.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:3:example:8}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} To transmit the Russian slogan \BookOriginalScript{МИРУ МИР} (Peace to the World), we need only send four elementary messages in the appropriate sequence.
+
+\begin{equation*}
+\text{\BookOriginalScript{М}} = (0, 0), \quad \text{\BookOriginalScript{И}} = (1, 0), \quad \text{\BookOriginalScript{Р}} = (0, 1), \quad \text{\BookOriginalScript{У}} = (1, 1),
+\end{equation*}
+We regard these messages as row vectors in the two-dimensional vector space \(F_{2}^{2}\) over the two-element field \(F_{2} \cong \mathbb{Z}_{2} = \{0,1\}\). During transmission, however, noise may flip a 0 to a 1 or a 1 to a 0. For example, the receiving end might get \BookOriginalScript{РИМУ}
+\OriginalAnchor{165}
+\BookOriginalScript{РИМ}. Shannon’s fundamental theorem says that the probability of error can be made arbitrarily small by using longer blocks, at the cost of a lower transmission rate.\footnote{Translator’s note. Shannon’s theorem for discrete channels allows an arbitrarily small error rate at transmission rates below capacity. In this example, at most one error per block can always be corrected because the distance between distinct codewords is at least \(3\). \href{https://moser-isi.ethz.ch/nctu/doc/shannon1948.pdf\#page=22}{Shannon, 1948, Theorem 11}.} Suppose we know from the conditions of transmission that at most one bit changes in each block of length 5. In the vector space \(S = \mathbb{F}_2^5\), take the subset
+
+\begin{equation*}
+\begin{aligned}
+S _ {0} = \bigl\{ & \text{\BookOriginalScript{М}} = (0, 0, 1, 1, 0), \quad \text{\BookOriginalScript{И}} = (1, 0, 0, 1, 1),\\
+ & \text{\BookOriginalScript{Р}} = (0, 1, 1, 0, 1), \quad \text{\BookOriginalScript{У}} = (1, 1, 0, 0, 0) \bigr\}
+\end{aligned}
+\end{equation*}
+of vectors called codewords. The table shows the vectors received after one bit flip.
+
+\begingroup\setlength{\tabcolsep}{3pt}\small\renewcommand{\arraystretch}{1.13}
+\par\nopagebreak[4]\smallskip\noindent\makebox[\linewidth][c]{%
+\begin{tabular}{|>{\raggedright\arraybackslash}p{\dimexpr0.36\linewidth-3.60\tabcolsep-2.16\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr0.16\linewidth-1.60\tabcolsep-0.96\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr0.16\linewidth-1.60\tabcolsep-0.96\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr0.16\linewidth-1.60\tabcolsep-0.96\arrayrulewidth\relax}|>{\centering\arraybackslash}p{\dimexpr0.16\linewidth-1.60\tabcolsep-0.96\arrayrulewidth\relax}|}
+\hline
+Codewords & \texttt{00110} & \texttt{10011} & \texttt{01101} & \texttt{11000}\\
+\hline
+One-bit flips & \texttt{00010} & \texttt{00011} & \texttt{00101} & \texttt{01000}\\
+ & \texttt{00100} & \texttt{10001} & \texttt{01001} & \texttt{10000}\\
+ & \texttt{00111} & \texttt{10010} & \texttt{01100} & \texttt{11100}\\
+ & \texttt{01110} & \texttt{10111} & \texttt{01111} & \texttt{11001}\\
+ & \texttt{10110} & \texttt{11011} & \texttt{11101} & \texttt{11010}\\
+\hline
+\end{tabular}}\par\smallskip\endgroup
+The sets of altered vectors in different columns are disjoint. We can therefore decode correctly and recover the original message.
+
+We have obtained a code \(S_{0}\) that corrects one error. Using a space \(F_{2}^{n}\) of sufficiently large dimension \(n\), we can construct an analogous code capable of transmitting the entire Russian alphabet, and hence any text. The set \(S_{0}\) must be chosen with care if decoding by a slow exhaustive search is to be avoided. There are many ways to do this, including purely algebraic methods based on the finite fields \(F_{q}\).
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:4:3:exercise:1}Extend the idea of Example \ref{book:statement:4:1:example:2} in § \ref{book:section:4:1} and show that the set \(\mathcal{P}(\Omega)\) with operations
+
+\begin{equation*}
+A+B=(A\cup B)\setminus(A\cap B),\quad AB=A\cap B,\quad A,B\in\mathcal P(\Omega),
+\end{equation*}
+\BookExerciseContinue{}is a ring with identity whose nonzero elements all have order 2 in the additive group.\footnote{Translator’s note. The original says that all elements have order two. The empty set is the zero of this ring and has additive order one.}
+
+\BookExerciseStart{2}{}{book:statement:4:3:exercise:2}Prove that a ring is commutative if every element \(x\) satisfies \(x^{2}=x\). Does the same hold if every element satisfies \(x^{3}=x\)?
+
+\BookExerciseStart{3}{}{book:statement:4:3:exercise:3}Are the fields \(\mathbb{Q}(\sqrt{2}),\mathbb{Q}(\sqrt{5})\) isomorphic?
+
+\BookExerciseStart{4}{}{book:statement:4:3:exercise:4}Show that the image of a commutative ring under an epimorphism is a commutative ring.
+
+\BookExerciseStart{5}{}{book:statement:4:3:exercise:5}Show that every finite integral domain \(K\) is a field.
+
+\BookExerciseStart{6}{}{book:statement:4:3:exercise:6}Let \(p\) be prime and let \(K\) be a commutative ring with identity such that \(px = 0\) for every \(x \in K\). Show that
+
+\begin{equation*}
+(x + y) ^ {p ^ {m}} = x ^ {p ^ {m}} + y ^ {p ^ {m}}, \qquad m = 1, 2, \dots
+\end{equation*}
+\BookExerciseContinue{}Hint. Use induction on \(m\) and the fact that the binomial coefficient \(\binom{p}{k}\) is divisible by \(p\) whenever \(0 < k < p\).
+
+\BookExerciseStart{7}{}{book:statement:4:3:exercise:7}Prove that a ring \(K\) with five elements is either isomorphic to \(\mathbb{Z}_{5}\) or has zero multiplication.
+
+\BookExerciseStart{8}{}{book:statement:4:3:exercise:8}A nonzero element \(x \neq 0\) of a ring \(K\) is called \emph{nilpotent} if \(x^{n} = 0\) for some \(n \in \mathbb{N}\). Show the following.
+
+\BookHangingLabel{2}{1)}\OriginalAnchor{166}If \(x\) is nilpotent, then \(1 - x\) is invertible in any ring with identity.
+
+\BookHangingLabel{2}{2)}The ring \(\mathbb{Z}_{m} = \mathbb{Z} / mZ\) contains nilpotent elements precisely when \(m\) is divisible by the square of an integer greater than 1.
+
+\BookExerciseStart{9}{}{book:statement:4:3:exercise:9}Prove that a ring \(K\) with identity and infinite cardinality \(|K|\) cannot have a finite positive number \(n\geqslant 1\) of nonzero nonunits.\footnote{Translator’s note. The original prints \(n\leqslant1\). An infinite field has no nonzero nonunits. The hint rules out every finite positive number of such elements.}
+
+\BookExerciseContinue{}Hint. Argue by contradiction. Let \(N = \{a_1, \ldots, a_n\}\) be the set of all elements \(\neq 0\) that are nonunits in the ring \(K\). The map \(\rho_x: a_i \mapsto xa_i\) is a bijection \(N \to N\) for each \(x \in K \setminus (N \cup \{0\})\). The kernel \(\operatorname{Ker} \rho\) of \(\rho: x \mapsto \rho_x\) is infinite.
+
+\BookExerciseStart{10}{}{book:statement:4:3:exercise:10}Let \(K\) be any associative ring with identity 1, and let \(a\) and \(b\) belong to \(K\). Show that
+
+\begin{equation*}
+(1 - a b) c = 1 = c (1 - a b) \Longrightarrow (1 - b a) d = 1 = d (1 - b a),
+\end{equation*}
+\BookExerciseContinue{}where \(d = 1 + bca\). In other words, if \(1 - ab\) is invertible in \(K\), then so is \(1 - ba\). What is the value of \(1 + adb\)?
+
+\BookExerciseStart{11}{}{book:statement:4:3:exercise:11}Show that the matrices \(\begin{pmatrix}a&b\\ -b&a\end{pmatrix}\) with \(a,b\in\mathbb Z_{3}\) form a field of nine elements, and that its multiplicative group is cyclic of order 8.
+
+\BookExerciseStart{12}{}{book:statement:4:3:exercise:12}Can the code \(S_{0}\) from Example \ref{book:statement:4:3:example:8} at the end of this section correct two errors?

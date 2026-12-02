@@ -1,0 +1,1318 @@
+\setcounter{chapter}{4}
+\chapter[\BookHeading{复数与多项式}{复数与多项式}]{复数与多项式}
+\label{book:chapter:5}
+\OriginalAnchor{167}
+本章讨论几类具体的代数系统。其中有些在中学数学里已经见过，值得在这里作进一步研究。现在可以用上一章建立的观点重新审视这些传统的代数课题。以多项式为例，我们还可以更具体地理解环的扩张以及整环中不可约分解的唯一性等问题。
+
+\setcounter{section}{0}
+\section[\BookHeading{复数域}{复数域}]{复数域}
+\BookSectionLabel{book:section:5:1}
+数学史上，人们曾为是否接受「虚数」长期争论。这类数源自代数方程
+\begin{equation}\label{book:equation:5:1:1:1}
+x ^ {2} + 1 = 0.
+\end{equation}
+形式上，方程 \eqref{book:equation:5:1:1:1} 的解可以写成\(\pm\sqrt{-1}\)。早在几个世纪以前，这样写也并不难。困难在于给这个记号赋予意义。我们将从几个角度处理这个问题，先从一些启发性的想法说起。
+
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:1:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}一个辅助构造}{一个辅助构造}}
+\textbf{\thesubsection\quad 一个辅助构造}\quad 我们要扩张实数域，使方程 \eqref{book:equation:5:1:1:1} 在新域中有解。一个可行的模型是由下列形式的方阵组成的集合\(P\)
+\begin{equation}\label{book:equation:5:1:2:1}
+\left(\begin{array}{c c} a & b \\ - b & a \end{array}\right) \in M _ {2} (\mathbb {R}).
+\end{equation}
+我们断言，\(P\)是一个域。可对照第 \ref{book:chapter:4} 章第 \ref{book:section:4:3} 节习题 \ref{book:statement:4:3:exercise:11}。
+
+事实上，\(P\)包含矩阵环\(M_{2}(\mathbb{R})\)的零矩阵和单位矩阵\(E\)。由下列等式
+\begin{equation}\label{book:equation:5:1:3:1}
+\begin{gathered}
+\left(\begin{array}{c c} a & b \\ - b & a \end{array}\right) + \left(\begin{array}{c c} c & d \\ - d & c \end{array}\right) = \left(\begin{array}{c c} a + c & b + d \\ - (b + d) & a + c \end{array}\right),\\
+ - \left(\begin{array}{c c} a & b \\ - b & a \end{array}\right) = \left(\begin{array}{c c} - a & - b \\ - (- b) & - a \end{array}\right),\\
+\left(\begin{array}{c c} a & b \\ - b & a \end{array}\right) \left(\begin{array}{c c} c & d \\ - d & c \end{array}\right) = \left(\begin{array}{c c} a c - b d & a d + b c \\ - (a d + b c) & a c - b d \end{array}\right)
+\end{gathered}
+\end{equation}
+\OriginalAnchor{168}
+可知\(P\)对加法和乘法封闭。这两种运算的结合律沿用\(M_{2}(\mathbb{R})\)中的结合律，分配律和加法交换律也是如此。因此\(P\)是\(M_{2}(\mathbb{R})\)的子环。式 \eqref{book:equation:5:1:3:1} 中的第三个等式表明\(P\)的乘法满足交换律。现在只需证明\(P\)包含式 \eqref{book:equation:5:1:2:1} 中每个行列式\(a^{2}+b^{2}\neq0\)的矩阵的逆矩阵。可以直接用逆矩阵的元素公式，见第 \ref{book:chapter:3} 章第 \ref{book:section:3:3} 节定理 \ref{book:statement:3:3:theorem:1}，也可以解线性方程组
+\begin{equation*}
+\begin{array}{l} {a x - b y = 1,} \\ {b x + a y = 0,} \end{array}
+\end{equation*}
+这个方程组来自条件
+\begin{equation*}
+\left(\begin{array}{c c} a & b \\ - b & a \end{array}\right) \left(\begin{array}{c c} x & y \\ - y & x \end{array}\right) = \left(\begin{array}{c c} 1 & 0 \\ 0 & 1 \end{array}\right),
+\end{equation*}
+从而得到
+\begin{equation}\label{book:equation:5:1:4:1}
+\left(\begin{array}{c c} a & b \\ - b & a \end{array}\right) ^ {- 1} = \left(\begin{array}{c c} c & d \\ - d & c \end{array}\right),
+\end{equation}
+其中
+\begin{equation*}
+c = \frac {a}{a ^ {2} + b ^ {2}}, \quad d = \frac {- b}{a ^ {2} + b ^ {2}}.
+\end{equation*}
+利用第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节的式 \eqref{book:equation:2:3:5:1} 给出的矩阵数乘规则，可以把域\(P\)中的任意元素写成
+\begin{equation}\label{book:equation:5:1:5:1}
+\left(\begin{array}{c c} a & b \\ - b & a \end{array}\right) = a E + b J, \qquad a, b \in \mathbb {R}, J = \left(\begin{array}{c c} 0 & 1 \\ - 1 & 0 \end{array}\right).
+\end{equation}
+域\(P\)含有子域\(\{aE \mid a \in \mathbb R\} \cong \mathbb R\)。等式
+\begin{equation*}
+J ^ {2} + E = 0
+\end{equation*}
+表明在这一同构下，\(J \in P\)就是方程 \eqref{book:equation:5:1:1:1} 的一个解。这个所谓的「虚量\(J\)」其实就是一个矩阵。
+
+通常所说的复数域是与\(P\)同构的一个模型，其中的元素可用平面上的点来表示。这样的几何实现并不陌生。实数域通常也用实数直线来表示，直线上的一个固定点表示 0，数 1 的位置则确定了尺度。
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:1:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}复平面}{复平面}}
+\textbf{\thesubsection\quad 复平面}\quad 为此，我们要构造一个域\(\mathbb{C}\)，它的元素是平面\(\mathbb R^{2}\)中的点。点的加法和乘法要满足域的运算规则，并使方程 \eqref{book:equation:5:1:1:1} 有解。在笛卡儿平面上选定\CJKglue
+\OriginalAnchor{169}%
+一个直角坐标系，以\(x\)轴为横轴、\(y\)轴为纵轴。横坐标为\(a\)、纵坐标为\(b\)的点记作\((a, b)\)。对于点\((a, b)\)和\((c, d)\)，按下列规则定义它们的和与积
+\begin{equation}\label{book:equation:5:1:6:1}
+\begin{array}{l} (a, b) + (c, d) = (a + c, b + d), \\ (a, b) (c, d) = (a c - b d, a d + b c) \end{array}
+\end{equation}
+这里沿用实数域中的两个运算符号\(+\)和\(\cdot\)，不会引起混淆。逐条验证域的公理，就能证明这些数对，也就是平面上的点，在上述运算下构成所需的域。不过，我们可以借助下列对应省去这番繁琐的验证。
+\begin{equation*}
+(a, b) \mapsto \left(\begin{array}{c c} a & b \\ - b & a \end{array}\right)
+\end{equation*}
+它把平面\(\mathbb{C}\)上的点映到先前构造的域\(P\)中。比较式 \eqref{book:equation:5:1:3:1} 和式 \eqref{book:equation:5:1:6:1} 就知道，这是一个同构，因而\(\mathbb{C}\)是一个域。它通常称为复数域。着眼于它的几何实现，也称\(\mathbb{C}\)为复数平面，更常见的叫法是\Term{复平面}{complex plane}，尽管这个名称略有歧义。
+
+这里的横轴由点\((a,0)\)组成，其性质与实数直线相同，所以令\((a,0)=a\)。这样一来，域的零元\((0,0)\)和单位元\((1,0)\)就成了通常的实数。自欧拉和高斯以来，习惯把纵轴上的点\((0,1)\)记作\(i\)，称为\Term{虚数单位}{imaginary unit}。它是方程\eqref{book:equation:5:1:1:1}的根，因为\(i^{2}=(0,1)(0,1)=(-1,0)=-1\)。任取复数\(z=(x,y)=(x,0)+(0,1)(y,0)\)，现在可以写成常见的形式
+\begin{equation}\label{book:equation:5:1:7:1}
+z = x + i y, \quad x, y \in \mathbb {R},
+\end{equation}
+这与\(P\)中元素的写法 (5) 十分相近。注意到\(\mathbb{Q} \subset \mathbb{R} \subset \mathbb{C}\)，可见\(\mathbb{C}\)是特征为零的域，见第 \ref{book:chapter:4} 章第 \ref{book:section:4:3} 节第 \ref{book:subsection:4:3:5} 小节。
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:1:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}复数运算的几何意义}{复数运算的几何意义}}
+\textbf{\thesubsection\quad 复数运算的几何意义}\quad 复平面的横轴称为实轴，纵轴称为虚轴。虚轴上的数\(iy\)称为纯虚数，尽管「虚」这个字已经失去了原先的意思。在式 \eqref{book:equation:5:1:7:1} 中，\(x=\operatorname{Re}z\)与\(y=\operatorname{Im}z\)分别称为复数\(z\)的\Term{实部}{real part}与\Term{虚部}{imaginary part}。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{18}{}
+\end{minipage}\end{figure}
+
+考虑一个映射，它把每个复数\(z = x + iy\)对应到\CJKglue
+\OriginalAnchor{170}%
+其共轭复数\(\bar{z}=x-iy\)。这个运算称为\Term{复共轭}{complex conjugation}，在几何上相当于把复平面关于实轴作镜面反射，见图 \ref{book:figure:18}。这个运算有以下性质。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:1:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}映射\(z \mapsto \bar{z}\)是复数域的一个阶为 2 的自同构，它固定每个实数。一个复数与其共轭复数的和与积都是实数。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}按共轭复数的定义，\(\bar{x}=x,\ x\in\mathbb R\)显然成立。特别地，\(\bar{0} = 0\)且\(\bar{1} = 1\)。连续两次取共轭得到\(\overline{\bar z}=z\)，而取共轭会改变虚数单位的符号，所以这个映射的阶为 2。还需验证以下等式
+\begin{equation}\label{book:equation:5:1:8:1}
+\overline {{z _ {1} + z _ {2}}} = \bar {z} _ {1} + \bar {z} _ {2}, \quad \overline{z_1z_2} = \bar {z} _ {1} \bar {z} _ {2},
+\end{equation}
+只要把式 \eqref{book:equation:5:1:6:1} 改写成下面的形式，这两个等式就直接成立。
+\begin{equation}\label{book:equation:5:1:9:1}
+\begin{array}{c} (x _ {1} + i y _ {1}) + (x _ {2} + i y _ {2}) = (x _ {1} + x _ {2}) + i (y _ {1} + y _ {2}), \\ (x _ {1} + i y _ {1}) \cdot (x _ {2} + i y _ {2}) = (x _ {1} x _ {2} - y _ {1} y _ {2}) + i (x _ {1} y _ {2} + x _ {2} y _ {1}). \end{array}
+\end{equation}
+取\(z = x + iy\)及其共轭复数\(\bar{z}\)代入式 \eqref{book:equation:5:1:9:1}，就得到\(z + \bar{z} = 2x\)和\(z\bar{z} = x^{2} + y^{2}\)。 \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:5:1:remark:unnumbered:p170}{注}\textbf{\BookStatementHead{neutral}{注}。}在复数域的许多自同构中，\(z \mapsto \bar{z}\)是唯一连续的非恒等自同构。这里连续是说，复平面上彼此靠近的点经映射后仍彼此靠近。\footnote{译者注。恒等映射也是连续的。连续的域自同构固定\(\mathbb Q\)，由稠密性可知它也固定\(\mathbb R\)。它必将\(i\)映为\(i\)或\(-i\)，因此只有恒等映射和复共轭这两种可能。}这里不再进一步讨论或证明这个结论。
+
+复数\(z = x + iy\)的\Term{模}{modulus}是非负实数\(|z| = \sqrt{z\bar{z}} = \sqrt{x^2 + y^2}\)。如我们所知，给定极坐标就能确定点\(z\)在平面上的位置。其中\(r = |z|\)是原点到\(z\)的距离，而\(\varphi\)是从横轴正方向到原点指向\(z\)的射线所成的有向角，见图 \ref{book:figure:18}。角\(\varphi\)称为\(z\)的一个\Term{辐角}{argument}，记作\(\arg z = \varphi\)。辐角\(\arg z\)可以取正值、负值或零。在\(r\)固定时，相差\(2\pi\)整数倍的角对应于同一个数。数 0 的模\(|0| = 0\)，它的辐角没有定义。
+
+在非零实数中，正数的主辐角为 0，负数的主辐角为\(\pi\)。在整个复数域上，无法用「大于」或「小于」给出与域运算相容的顺序。
+
+\OriginalParagraphAnchor{171}%
+更确切地说，在\(\mathbb{C}\)上不存在满足以下条件的关系\(>\)。
+
+\BookHangingLabel{0}{i)}若\(z\in\mathbb C\)，则\(z>0\)、\(z=0\)和\(-z>0\)三种情形恰有一种成立。
+
+\BookHangingLabel{0}{ii)}若\(u > 0\)且\(v > 0\)，则\(u + v > 0\)且\(uv > 0\)。
+
+事实上，若有这样的关系，那么像在实数域中一样，由\(z \neq 0\)可得\(z^{2} > 0\)。特别地，\(1^{2} > 0\)且\(i^{2} > 0\)。于是由 ii) 得到\(0 = i^{2} + 1 > 0\)，矛盾。
+
+给定极坐标\(r\)和\(\varphi\)，可以按熟悉的公式求出直角坐标\(x\)和\(y\)
+\begin{equation}\label{book:equation:5:1:10:1}
+x = r \cos \varphi , \quad y = r \sin \varphi , \quad z = r (\cos \varphi + i \sin \varphi).
+\end{equation}
+最后一个等式给出复数\(z\)的三角形式。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{19}{}
+\end{minipage}\end{figure}
+
+用直角坐标表示时，复数\(z, z'\)的和可以通过平行四边形法则求出。等价地，只需将原点分别指向\(z, z'\)的两个向量相加，见图 \ref{book:figure:19}。以\(0, z\)和\(z + z'\)为顶点作三角形，把复数的模看作相应边长，比较这些边长就得到一个重要的不等式
+\begin{equation}\label{book:equation:5:1:11:1}
+| z + z ^ {\prime} | \leqslant | z | + | z ^ {\prime} |.
+\end{equation}
+不等式 \eqref{book:equation:5:1:11:1} 也可以写成更一般的形式
+\begin{equation*}
+| z | - | z ^ {\prime} | \leqslant | z \pm z ^ {\prime} | \leqslant | z | + | z ^ {\prime} |,
+\end{equation*}
+这与实数的情形完全类似。
+
+复数乘法用极坐标表示很方便。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:1:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}两个复数\(z\)和\(z'\)的积的模等于它们的模之积。若两个因子均非零，则乘积的辐角等于两个因子的辐角之和，辐角等式按一整周取模。\footnote{译者注。只有非零复数才有辐角。辐角等式按模\(2\pi\)理解，也可以选取彼此相容的辐角代表，使等式严格成立。即使某个因子为零，模的乘积公式仍成立。}
+\begin{equation}\label{book:equation:5:1:12:1}
+| z z ^ {\prime} | = | z | \cdot | z ^ {\prime} |, \quad \arg z z ^ {\prime} = \arg z + \arg z ^ {\prime}.
+\end{equation}
+类似地，当分母非零时，有如下商的模公式。辐角公式还要求分子非零。
+\begin{equation*}
+\left| \frac {z}{z ^ {\prime}} \right| = \frac {| z |}{| z ^ {\prime} |}, \quad \arg \frac {z}{z ^ {\prime}} = \arg z - \arg z ^ {\prime}.
+\end{equation*}
+\BookStatementStart\OriginalAnchor{172}\textbf{\BookStatementHead{proof}{证明}。}若有一个因子为零，模的等式显然成立。以下把非零的\(z\)和\(z'\)写成式 \eqref{book:equation:5:1:10:1} 的三角形式
+\begin{equation*}
+z = r (\cos \varphi + i \sin \varphi), \qquad z ^ {\prime} = r ^ {\prime} (\cos \varphi^ {\prime} + i \sin \varphi^ {\prime}).
+\end{equation*}
+直接相乘，或者应用式 \eqref{book:equation:5:1:9:1}，就得到
+\begin{equation*}
+z z ^ {\prime} = r r ^ {\prime} \left[ \left(\cos \varphi \cos \varphi^ {\prime} - \sin \varphi \sin \varphi^ {\prime}\right) + i \left(\cos \varphi \sin \varphi^ {\prime} + \sin \varphi \cos \varphi^ {\prime}\right) \right],
+\end{equation*}
+再由和角公式得到\(zz'\)的三角形式
+\begin{equation*}
+z z ^ {\prime} = | z | \cdot | z ^ {\prime} | \cdot [ \cos (\varphi + \varphi^ {\prime}) + i \sin (\varphi + \varphi^ {\prime}) ].
+\end{equation*}
+设\(z'' = z / z'\)，则\(z = z' z''\)。把已经证明的式 \eqref{book:equation:5:1:12:1} 用到乘积\(z'z''\)上，即得商\(z/z'\)的公式。 \BookProofEnd{}
+
+特别地，
+\begin{equation*}
+z ^ {- 1} = | z | ^ {- 1} [ \cos (- \varphi) + i \sin (- \varphi) ].
+\end{equation*}
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{20}{}
+\end{minipage}\end{figure}
+
+要在复平面上作出\(z^{-1}\)，先将\(z\)关于以原点为圆心的单位圆作反演，得到点\(z'\)。再把这一点关于实轴作镜面反射，也就是应用自同构\(z' \mapsto \bar{z}'\)，见图 \ref{book:figure:20}。
+
+乘积的模公式与和的模不等式，也可直接由定理 \ref{book:statement:5:1:theorem:1} 用代数方法推出。首先，
+\begin{equation*}
+\left| z z ^ {\prime} \right| ^ {2} = z z ^ {\prime} \overline {{z z ^ {\prime}}} = z z ^ {\prime} \bar {z} \bar {z} ^ {\prime} = z \bar {z} z ^ {\prime} \bar {z} ^ {\prime} = \left| z \right| ^ {2} \left| z ^ {\prime} \right| ^ {2},
+\end{equation*}
+因此\(|zz'| = |z|\cdot|z'|\)。再注意到\(|z| = \sqrt{x^{2} + y^{2}} \geqslant \sqrt{x^{2}} = |x|\)，可得
+\begin{equation*}
+\begin{array}{c} | 1 + z | ^ {2} = (1 + z) (1 + \bar {z}) = 1 + (z + \bar {z}) + z \bar {z} = \\ \qquad \qquad \qquad = 1 + 2 x + | z | ^ {2} \leqslant 1 + 2 | z | + | z | ^ {2} = (1 + | z |) ^ {2}, \end{array}
+\end{equation*}
+所以\(|1+z|\leqslant1+|z|\)。若\(z\neq0\)且\(z^{\prime}\neq0\)，则
+\begin{equation*}
+\begin{array}{c} | z + z ^ {\prime} | = | z (1 + z ^ {- 1} z ^ {\prime}) | = | z | \cdot | 1 + z ^ {- 1} z ^ {\prime} | \leqslant \\ \leqslant | z | \cdot (1 + | z ^ {- 1} z ^ {\prime} |) = | z | (1 + | z | ^ {- 1} | z ^ {\prime} |) = | z | + | z ^ {\prime} |. \end{array}
+\end{equation*}
+这些结果给出一条一般原则。对复数的加法性质，用通常的形式 \eqref{book:equation:5:1:7:1} 表述比较方便。三角形式 \eqref{book:equation:5:1:10:1} 则适合用来\CJKglue
+\OriginalAnchor{173}%
+表述乘法性质。形式选得不合适，公式就会变得繁琐，掩盖推理的实质。
+
+\setcounter{subsection}{3}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:1:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}乘方与开方}{乘方与开方}}
+\textbf{\thesubsection\quad 乘方与开方}\quad 根据三角形式下的乘法公式 \eqref{book:equation:5:1:12:1}，可以推出\Term{棣莫弗公式}{de Moivre\textquoteright{}s formula}
+\begin{equation}\label{book:equation:5:1:13:1}
+[ r (\cos \varphi + i \sin \varphi) ] ^ {n} = r ^ {n} (\cos n \varphi + i \sin n \varphi),
+\end{equation}
+其中\(n\in\mathbb Z\)，\(z\ne 0\)。换一种写法，就是\(|z^n| = |z|^n\)和\(\arg z^n = n \cdot \arg z\)，辐角等式按一整周取模。取式 \eqref{book:equation:5:1:13:1} 中\(r = 1\)的特例，再利用第 \ref{book:chapter:1} 章第 \ref{book:section:1:7} 节的式 \eqref{book:equation:1:7:1:1} 所给出的二项式公式和下列等式
+\begin{equation*}
+i ^ {2} = - 1, \quad i ^ {3} = - i, \quad i ^ {4} = 1, \quad i ^ {4 k + l} = i ^ {l}
+\end{equation*}
+就能写出\(n\ge 0\)时的多倍角正弦和余弦公式
+\begin{equation}\label{book:equation:5:1:14:1}
+\begin{array}{c} \cos n\varphi=\sum_{k=0}^{\lfloor n/2\rfloor} (- 1) ^ {k} \binom{n}{2 k} \cos^ {n - 2 k} \varphi \cdot \sin^ {2 k} \varphi , \\ \sin n\varphi=\sum_{k=0}^{\lfloor(n-1)/2\rfloor} (- 1) ^ {k} \binom{n}{2 k + 1} \cos^ {n - 1 - 2 k} \varphi \sin^ {2 k + 1} \varphi . \end{array}
+\end{equation}
+前面证明定理 \ref{book:statement:5:1:theorem:2} 时用到了两角和公式。两角相等时，它们就给出式 \eqref{book:equation:5:1:14:1} 在\(n = 2\)时的特例。
+
+\BookStatementStart\BookStatementLabel{book:statement:5:1:remark:unnumbered:p173}{注}\textbf{\BookStatementHead{neutral}{注}。}设\(e^{\alpha} = \lim_{n \to \infty} (1 + \alpha / n)^{n}\)。在分析学里，把复变函数展开成幂级数，可以证明\Term{欧拉公式}{Euler\textquoteright{}s formula}
+\begin{equation}\label{book:equation:5:1:15:1}
+e ^ {i \varphi} = \cos \varphi + i \sin \varphi ,
+\end{equation}
+结合下面的等式，就可以由此推出复数乘法与求幂的三角公式。\footnote{译者注。在最后一个等式的底数中，原书印的是\(\varphi\)，正确的指数应为\(i\varphi\)。}
+\begin{equation*}
+e ^ {i \varphi} e ^ {i \varphi^ {\prime}} = e ^ {i (\varphi + \varphi^ {\prime})}, \quad (e^{i\varphi})^n=e^{in\varphi}.
+\end{equation*}
+于是，复数\(z\)的三角形式可以写成
+\begin{equation*}
+z = | z | \cdot e ^ {i \varphi}.
+\end{equation*}
+下面讨论怎样给复数开方。任意次数的方根都一定存在吗？棣莫弗公式给出了肯定的回答，也给出了求根的方法。设非零复数\(z=r(\cos\varphi+i\sin\varphi)\)已给定，我们要找出复数\(z' = r'(\cos \varphi' + i \sin \varphi')\)，使\((z')^n=z\)，其中\(n\)是给定的正整数。\footnote{译者注。原书漏印了正弦项前的因子\(i\)。\(z=0\)时无须用到辐角，唯一的方根就是零。}用棣莫弗公式展开\((z')^n\)，再比较等式\((z')^n = z\)两边的模和辐角，得到\((r')^n = r\)和\(n\varphi' = \varphi + 2\pi k\)。\allowbreak
+\OriginalAnchor{174}%
+（加上\(2\pi k\)是因为辐角可以相差任意整周。）于是
+\begin{equation*}
+r ^ {\prime} = \sqrt [ n ]{r}, \quad \varphi^ {\prime} = \frac {\varphi + 2 \pi k}{n}
+\end{equation*}
+这里的\(\sqrt[n]{r}\)表示正实数\(r\)的正\(n\)次方根。因此，\(\sqrt[n]{z}\)存在，但未必唯一。令\(k = 0, 1, \ldots, n - 1\)，可以得到\(z'\)的\(n\)个不同值。这些值已穷尽所有方根，因为把\(k\)写成\(k = nq + r\)，其中\(0 \leqslant r \leqslant n - 1\)，便有
+\begin{equation*}
+\varphi^ {\prime} = \frac {\varphi + 2 \pi r}{n} + 2 \pi q.
+\end{equation*}
+这就证明了以下定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:1:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}对于任意整数\(n\geqslant 1\)和任意非零复数\(z = |z| (\cos \varphi + i \sin \varphi)\)，恰有\(n\)个不同的\(n\)次方根。它们均匀分布在以原点为圆心、以\(\sqrt[n]{|z|}\)为半径的圆上。当\(n\geqslant 3\)时，它们是内接正\(n\)边形的顶点。\footnote{译者注。当\(z=0\)时，只有一个不同的根，即零。\(n=1\)时，圆上只有一个相应的点。\(n=2\)时，有两个关于圆心对称的点。}
+\begin{equation}\label{book:equation:5:1:16:1}
+\sqrt [ n ]{z} = \sqrt [ n ]{| z |} \left(\cos \frac {\varphi + 2 \pi k}{n} + i \sin \frac {\varphi + 2 \pi k}{n}\right),
+\end{equation}
+\(k=0,1,\ldots,\allowbreak n-1.\)
+
+\BookStatementStart\BookStatementLabel{book:statement:5:1:corollary:unnumbered}{推论}\textbf{\BookStatementHead{result}{推论}。}\(n\)次单位根由下式给出
+\begin{equation}\label{book:equation:5:1:17:1}
+\sqrt [ n ]{1} = \varepsilon_ {k} = \cos {\frac {2 \pi k}{n}} + i \sin {\frac {2 \pi k}{n}},
+\end{equation}
+其中\(k = 0,1,\ldots,\allowbreak n-1\)。这些根均匀分布在以原点为圆心的单位圆上。当\(n\geqslant 3\)时，它们是内接正\(n\)边形的顶点。
+
+由式 \eqref{book:equation:5:1:16:1} 和式 \eqref{book:equation:5:1:17:1} 可以直接看出实根的个数。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{21}{}
+\end{minipage}\end{figure}
+
+在\(\sqrt[n]{z}\)的各个值中，有零个、一个或两个实根，而\(\sqrt[n]{1}\)有一个或两个实根。图 \ref{book:figure:21} 画出了五次单位根。
+
+如果一个\(n\)次单位根在小于\(n\)的任何正整数次幂下都不等于 1，就称它为\Term{本原单位根}{primitive root of unity}。当\(n\geqslant 2\)时，例如有
+\begin{equation*}
+\varepsilon = \varepsilon_ {1} = \cos {\frac {2 \pi}{n}} + i \sin {\frac {2 \pi}{n}}, \quad \varepsilon_ {n - 1}.
+\end{equation*}
+任意单位根\(\varepsilon_{k}\)都可以写成上述第一个本原单位根的幂
+\begin{equation*}
+\varepsilon_ {k} = \varepsilon_ {1} ^ {k},
+\end{equation*}
+这也可以由棣莫弗公式看出。进一步有\(\varepsilon_{k}\varepsilon_{l}=\varepsilon_{k+l}\)，其中\(k+l\)按模\(n\)取值。特别地，\(\varepsilon_{k}^{-1}=\varepsilon_{n-k}\)，且\(\varepsilon_{0}=1\)。有了前面的群论知识，\allowbreak
+\OriginalAnchor{175}%
+我们便能认出，\(n\)次单位根组成一个\(n\)阶循环群\(\langle\varepsilon\rangle\)。
+
+这给出了\(n\)阶循环群的另一种实现。对于每个\(d|n\)，\(\langle\varepsilon\rangle\)中恰有一个\(d\)阶子群\((\varepsilon^{n/d})\)。根\(\varepsilon_{m}\)是本原的，当且仅当\(\langle\varepsilon_{m}\rangle=\langle\varepsilon\rangle\)，也就是 \(\operatorname{Card} \langle\varepsilon^{m}\rangle=n\)，而这一条件恰在\(m\)与\(n\)互素时成立。例如，\(n = 12\)时，本原单位根是\(\varepsilon,\varepsilon^{5},\varepsilon^{7},\varepsilon^{11}\)。当\(n = p\)是素数时，除 1 外，所有\(p\)次单位根都是本原的。就这些代数性质而言，同一阶的本原单位根地位相同，它们在圆上的具体位置无关紧要。
+
+再来看非零复数\(z \neq 0\)的\(n\)次方根。若\(z'\)是某个固定的方根，例如\(z' = \sqrt[n]{|z|} \left( \cos \frac{\varphi}{n} + i \sin \frac{\varphi}{n} \right)\)，那么所有方根都具有形式\(z' \varepsilon_k\)，其中\(k = 0, 1, \ldots, n - 1\)。这与式 \eqref{book:equation:5:1:16:1} 一致。
+
+\setcounter{subsection}{4}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:1:5}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}唯一性定理}{唯一性定理}}
+\textbf{\thesubsection\quad 唯一性定理}\quad 复数域\(\mathbb{C}\)比实数域\(\mathbb{R}\)多了哪些性质，后文还会看到更多例子。单是\(\mathbb{C}\)包含所有单位根这一点，就足以说明复数为何值得研究。按照前面的构造，\(\mathbb{C}\)是\(\mathbb{R}\)上的二维向量空间，定义见第 \ref{book:chapter:2} 章第 \ref{book:section:2:1} 节第 \ref{book:subsection:2:1:2} 小节。它以 1 和\(i\)为基，即\(\mathbb{C} = \langle 1, i \rangle_{\mathbb{R}}\)。
+
+自然会问，具有这类性质的域究竟有多少？下面的定理说明了复数域的唯一性。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:1:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设\(K\)是实数域\(\mathbb R\)上的二维结合交换代数，带单位元 1 且无零因子。则它与域\(\mathbb C\)同构。\footnote{译者注。原书只要求\(K\)是实向量空间，而证明还用到了乘法与数乘的相容性，具体来说，用到了嵌入\(r\mapsto r\cdot1\)，它把实数域\(\mathbb R\)嵌入\(K\)，也用到了乘法在\(\mathbb R\)上的双线性。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}不失一般性，把\(1 \cdot \mathbb{R}\)与\(\mathbb{R}\)等同，从而把\(\mathbb{R}\)看作嵌入\(K\)的子域。因为\(\dim_{\mathbb{R}} K = 2\)，可取\(e \in K \setminus \mathbb{R}\)，使 1 与\(e\)构成\(K\)在\(\mathbb{R}\)上的一组基。显然可以写成\(e^{2} = \alpha \cdot 1 + 2\beta \cdot e\)，其中\(\alpha, \beta \in \mathbb{R}\)。取\(f = e - \beta \notin \mathbb{R}\)，则\(f^{2} = \gamma\)，其中\(\gamma = \alpha + \beta^{2} \in \mathbb{R}\)。必有\(\gamma < 0\)，否则\(\sqrt{\gamma} \in \mathbb{R}\)，进而\(f = \pm\sqrt{\gamma}\)。因此存在\(\delta \in \mathbb{R}\)使\(\delta^{2} = -\gamma^{-1}\)。于是有\(j^{2} = -1\)，其中\(j = \delta f\)。仿照构造\(\mathbb{C}\)时的验证，容易看出\(K\)中每个非零元素都可逆，因而\(K\)是域。映射\(\varphi: \mathbb{C} \to K\)由\(x + iy \mapsto x + jy\)给出，正是所求的域同构。 \BookProofEnd{}
+
+证明中哪里用到了\(K\)无零因子这一条件？首先，若无此条件，就可能有\(e^{2}=0\)，从而\(\alpha=\beta=0\Longrightarrow\gamma=0\)。其次，我们还断言了\(\gamma\geqslant0\Longrightarrow f=\pm\sqrt{\gamma}\)。这确实成立，因为
+
+\begin{equation*}
+\OriginalDisplayAnchor{176}
+0 = f ^ {2} - \gamma = (f - \sqrt {\gamma}) (f + \sqrt {\gamma}) \Longrightarrow f - \sqrt {\gamma} = 0 \;\OrLabel\; f + \sqrt {\gamma} = 0.
+\end{equation*}
+除\(\mathbb{Q}\)和\(\mathbb{R}\)外，\(\mathbb{C}\)还包含许多其他子域。特别值得研究的是把\(\mathbb{C}\)中不属于\(\mathbb{Q}\)的一个元素添到\(\mathbb{Q}\)中所得到的域扩张。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:5:1:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}（二次域）。}设\(d\)是一个非零整数，可以取负值，且\(\sqrt{d} \notin \mathbb{Q}\)。域\(\mathbb{Q}(\sqrt{d}) \subset \mathbb{C}\)在\(d > 0\)时称为实二次域，在\(d < 0\)时称为虚二次域。第 \ref{book:chapter:4} 章第 \ref{book:section:4:3} 节提到过域\(\mathbb{Q}(\sqrt{2})\)。在定理 \ref{book:statement:5:1:theorem:4} 的证明中，把\(j\)换成\(\sqrt{d}\)，把\(j^2 = -1\)换成\((\sqrt{d})^2 = d\)，照样可以得到
+\begin{equation*}
+\mathbb {Q} (\sqrt {d}) = \{a + b \sqrt {d} \mid a, b \in \mathbb {Q} \}.
+\end{equation*}
+特别地，
+\begin{equation}\label{book:equation:5:1:18:1}
+\begin{array}{c} (a _ {1} + b _ {1} \sqrt {d}) + (a _ {2} + b _ {2} \sqrt {d}) = (a _ {1} + a _ {2}) + (b _ {1} + b _ {2}) \sqrt {d}, \\ (a _ {1} + b _ {1} \sqrt {d}) (a _ {2} + b _ {2} \sqrt {d}) = (a _ {1} a _ {2} + b _ {1} b _ {2} d) + (a _ {1} b _ {2} + a _ {2} b _ {1}) \sqrt {d}. \end{array}
+\end{equation}
+此外，逆元可以写成
+\begin{equation*}
+(a + b \sqrt {d}) ^ {- 1} = \frac {a}{a ^ {2} - d b ^ {2}} + \frac {- b}{a ^ {2} - d b ^ {2}} \sqrt {d}
+\end{equation*}
+这里要求\(a + b\sqrt{d} \neq 0\)，也就是\(a\)与\(b\)不全为零。
+
+利用式 \eqref{book:equation:5:1:18:1}，容易验证映射
+\begin{equation*}
+f: a + b \sqrt {d} \mapsto a - b \sqrt {d}
+\end{equation*}
+是域\(\mathbb{Q}(\sqrt{d})\)的一个自同构，类似于复共轭。\BookMarginHint{31}
+
+数\(\alpha = a + b\sqrt{d}\)的\Term{域范数}{field norm}
+\begin{equation*}
+N (\alpha) = a ^ {2} - d b ^ {2} = \alpha f (\alpha).
+\end{equation*}
+显然，\(N(\alpha)=0\Longleftrightarrow\alpha=0\)。又因为\(f\)是自同构，所以
+\begin{equation*}
+N (\alpha \beta) = \alpha \beta f (\alpha \beta) = \alpha \beta f (\alpha) f (\beta) = \alpha f (\alpha) \cdot \beta f (\beta) = N (\alpha) \cdot N (\beta).
+\end{equation*}
+特别地，对非零元素有\(N(\alpha) \cdot N(\alpha^{-1}) = N(\alpha\alpha^{-1}) = N(1) = 1\)。因此，这里的范数和域\(\mathbb{C}\)中复数的模的平方具有一些共同的基本性质。
+
+\setcounter{subsection}{5}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:1:6}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}复数的初等几何}{复数的初等几何}}
+\textbf{\thesubsection\quad 复数的初等几何}\quad 实向量空间\(\mathbb{C} = \langle 1, i \rangle_{\mathbb{R}}\)是欧几里得空间，其正定内积为
+\begin{equation*}
+(z _ {1} | z _ {2}) = \operatorname{Re} z _ {1} \bar {z} _ {2} = x _ {1} x _ {2} + y _ {1} y _ {2},
+\end{equation*}
+其中\(z_{k} = x_{k} + iy_{k}, k = 1,2\)。
+
+柯西–布尼亚科夫斯基–施瓦茨不等式（Cauchy–Bunyakovsky–Schwarz inequality）
+\begin{equation*}
+\left| \left(z _ {1} \mid z _ {2}\right) \right| \leqslant \left| z _ {1} \right| \cdot \left| z _ {2} \right|,
+\end{equation*}
+成立，因为\(\left|(z_{1}|z_{2})\right|=\left|\mathrm{Re}\ z_{1}\bar{z}_{2}\right|\leqslant\left|z_{1}\bar{z}_{2}\right|= \left|z_{1}\right|\left|\bar{z}_{2}\right|=\left|z_{1}\right|\left|z_{2}\right|\)。
+
+两个向量，也就是复数\(z_{1}, z_{2}\)，在\((z_{1}|z_{2}) = 0\)时称为相互正交或垂直。
+
+由式 \eqref{book:equation:5:1:12:1} 立刻可知，两个向量\(z, cz \in \mathbb{C}^*\)正交，当且仅当\(c\)为纯虚数。
+
+\OriginalParagraphAnchor{177}%
+过两个不同点\(u, v \in \mathbb{C}\)的直线可以用参数式表示为
+\begin{equation*}
+w = u + (v - u) t, \quad t \in \mathbb {R}.
+\end{equation*}
+因此，两条直线\(w = u + (v - u)t\)和\(w' = u' + (v' - u')t\)正交，当且仅当\((v - u|v' - u') = 0\)。同样，设有三点\(z_1, z_2, z_3 \in \mathbb{C}\)，且\(z_1 \neq z_2\)。它们共线，当且仅当
+\begin{equation}\label{book:equation:5:1:19:1}
+\frac {z _ {3} - z _ {1}}{z _ {2} - z _ {1}} \in \mathbb {R},
+\end{equation}
+也就是\(z_{3}\bar{z}_{2} - z_{3}\bar{z}_{1} - z_{1}\bar{z}_{2}\in \mathbb{R}\)。
+
+来看一个正交性的应用。把任意三角形放在复平面上，使其两个顶点\(\alpha\)与\(\beta\)在实轴上，第三个顶点\(i\gamma\)在虚轴上。容易验证，三条高所在的直线相交于同一点\(i\delta\)，其中\(\delta = -\alpha\beta/\gamma\)。例如，\((- \alpha + i\delta| - \beta + i\gamma) = 0\)，见图 \ref{book:figure:22}。\BookMarginHint{32}
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{22}{}
+\end{minipage}\end{figure}
+
+\Term{交比}{cross-ratio}\([z_{1}, z_{2}, z_{3}, z_{4}]\)在许多几何问题中都很重要，详见《代数学引论》第二部分。给定四个点\(z_{1}, z_{2}, z_{3}, z_{4} \in \mathbb{C}\)，其中\(z_{1} \neq z_{4}, z_{2} \neq z_{3}\)，则它们的交比定义为
+\begin{equation}\label{book:equation:5:1:20:1}
+\begin{aligned} \left[z_1,z_2,z_3,z_4\right] &= \frac{(z_1-z_2)(z_3-z_4)}{(z_1-z_4)(z_3-z_2)} \\ &= \frac{(z_1-z_2)(z_3-z_4)(\bar z_1-\bar z_4)(\bar z_3-\bar z_2)}{|z_1-z_4|^2\cdot|z_3-z_2|^2}. \end{aligned}
+\end{equation}
+交比是一个依赖于\(z_{1}, z_{2}, z_{3}, z_{4}\)排列次序的复数。\footnote{译者注。原书式 \eqref{book:equation:5:1:20:1} 的两处分母印为\(z_3-z_4\)，应为\(z_3-z_2\)。接下来推导中的纯虚项应取正号。循环置换使交比取倒数的公式是针对四点两两不同写出的。点有重合的情形在下文另行讨论。}当四点两两不同时，作循环置换可得
+\begin{equation*}
+\left[ z _ {2}, z _ {3}, z _ {4}, z _ {1} \right] = \left[ z _ {1}, z _ {2}, z _ {3}, z _ {4} \right] ^ {- 1}.
+\end{equation*}
+由式 \eqref{book:equation:5:1:20:1} 可知，平移\(T_{a}: z \mapsto z + a\)不改变交比。设\(z_{1}, z_{2}, z_{3}\)三点不共线。平移同样保持这一性质。因此，可以把过\(z_{1}, z_{2}, z_{3}\)三点的圆的圆心置于原点，再计算\([z_{1}, z_{2}, z_{3}, z_{4}]\)。这时\(|z_{1}| = |z_{2}| = |z_{3}|\)，且容易验证
+\begin{equation*}
+\begin{array}{l} (z_1-z_2)(z_3-z_4)(\bar z_1-\bar z_4)(\bar z_3-\bar z_2) \\ \qquad {}+i(|z_3|^2-|z_4|^2)\operatorname{Im}(z_3\bar z_2-z_3\bar z_1-z_1\bar z_2)\in\mathbb R. \end{array}
+\end{equation*}
+这一步可由读者自行验算。\BookMarginHint{33}由式 \eqref{book:equation:5:1:19:1} 可知，必有\(\operatorname{Im}(z_{3}\bar{z}_{2}-z_{3}\bar{z}_{1}-z_{1}\bar{z}_{2})\neq0\)，\allowbreak
+\OriginalAnchor{178}%
+所以乘积\((z_{1}-z_{2})(z_{3}-z_{4})(\bar{z}_{1}-\bar{z}_{4})(\bar{z}_{3}-\bar{z}_{2})\)为实数，或者等价地，由式 \eqref{book:equation:5:1:20:1} 得\([z_{1}, z_{2}, z_{3}, z_{4}] \in \mathbb{R}\)，当且仅当\(|z_{3}|^{2}-|z_{4}|^{2}=0\)，即\(|z_{3}|=|z_{4}|\)。所以交比为实数恰好意味着各点\(z_{k}, 1 \leqslant k \leqslant 4\)等模，因而共圆。
+
+对于两两不同的四点，若不共线的是另外三个点，道理也一样，因为循环置换保持交比\([z_{1}, z_{2}, z_{3}, z_{4}]\)取实值这一性质。若在上述条件下有两个点重合，四点中共有三个不同的点，且它们不共线。三点必共圆，而且交比等于\(0\)或\(1\)。由此得到以下结论。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:1:theorem:5}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}给定不全共线的四点\(z_{1}, z_{2}, z_{3}, z_{4} \in \mathbb{C}\)，且\(z_{1} \neq z_{4}\)、\(z_{2} \neq z_{3}\)。这四点共圆，当且仅当它们的交比为实数。
+
+交比还能用来描述许多其他几何构形的性质。
+
+最后，我们用几何方法构造一类在数学史上占有重要地位的数域。
+
+\BookStatementStart\BookStatementLabel{book:statement:5:1:example:unnumbered}{例}\textbf{\BookStatementHead{neutral}{例}（可作数域）。}在直角坐标平面\(\mathbb{R}^{2}\)上，给定两点\((0,0)\)与\((1,0)\)。此后的作图只使用圆规和无刻度直尺。作出两点\(P\)与\(Q\)后，就能作出线段\(PQ\)。给定已作出的点\(P\)和一条长度为\(r\)的线段，就能作出以\(P\)为圆心、以\(r\)为半径的圆。两条已作出的直线或线段、两个已作出的圆，以及一条这样的直线或线段与一个这样的圆，其交点也都可以作出。
+
+复数\(a + ib\)称为\Term{可作数}{constructible number}，如果从\((0, 0)\)与\((1, 0)\)出发，经过有限次上述允许的作图就能得到点\(P = (a, b)\)。不难看出，\(a + ib\)可作，当且仅当\(|a|\)与\(|b|\)都可作。把平面上能用尺规作出的点的集合，也就是所有可作复数的集合，记作\(CS\)。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:1:theorem:6}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}集合\(CS\)是域\(\mathbb{C}\)的子域。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由可作数的定义可直接看出，\(CS\)对加法封闭，而且从\(z = x + iy \in CS\)可以作出\(-z = -x - iy\)。点\(z+z'\)可以按平行四边形法则作出。若\(0,z,z'\)三点共线，就把同一直线上的有向线段相加。\footnote{译者注。原书提出作两个圆的交点，但两圆可能有两个交点。平行四边形法则可以唯一确定所求的点。}
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{23}{}
+\end{minipage}\end{figure}
+
+接下来，在坐标轴上截取长度可作的线段。
+
+\OriginalParagraphAnchor{179}%
+取长度 1、\(\alpha\)、\(\beta\)，利用图 \ref{book:figure:23}(a)、(b) 中的相似三角形，就能作出乘积\(\gamma = \alpha \beta\)和商\(\delta = \alpha /\beta\)。新作出的线段用虚线表示。由于作出
+\begin{equation*}
+\begin{array}{c} {z z ^ {\prime} = (x + i y) (x ^ {\prime} + i y ^ {\prime}) = (x x ^ {\prime} - y y ^ {\prime}) + i (x y ^ {\prime} + x ^ {\prime} y),} \\ {\frac {1}{z} = \frac {x}{x ^ {2} + y ^ {2}} - i \frac {y}{x ^ {2} + y ^ {2}}} \end{array}
+\end{equation*}
+只需作出形如\(\gamma\)与\(\delta\)的量，所以乘积\(zz'\)可作，\(z\)非零时倒数\(1/z\)也可作。由此证明了集合\(CS\)对\(\mathbb{C}\)中的各项域运算封闭。 \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:5:1:remark:unnumbered:p179}{注}\textbf{\BookStatementHead{neutral}{注}。}1) \(CS\)在共轭自同构\(z \mapsto \bar{z}\)下不变。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{1}
+\item 
+图 \ref{book:figure:23}(c) 表明，平方根\(\sqrt{\alpha}\)是可作的，只要\(\alpha > 0\)是可作实数。事实上，任意可作复数\(z\)的平方根都可作。
+
+\end{enumerate}
+任一子域\(F \subset CS\)都称为\Term{可作数域}{constructible number field}。显然，\(Q \subset CS\)，且每个可作数域的特征都是零。由注 2) 可知，每个二次域都是可作数域，见第 \ref{book:subsection:5:1:5} 小节的例子。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:5:1:exercise:1}求出使\(z^{2} + (1 + i)z\)为纯虚数的所有模为 1 的复数\(z\)，并在复平面\(\mathbb{C}\)上画出相应的点集。
+
+\BookExerciseStart{2}{}{book:statement:5:1:exercise:2}设域\(\mathbb{R}(\delta)\)由\(\mathbb{R}\)添入复数\(\delta\)得到，其中\(\delta^{4} = -1\)。对于这个域，能得到什么结论？
+
+\BookExerciseStart{3}{}{book:statement:5:1:exercise:3}设\(A, B \in M_n(\mathbb{R})\)。用定理 \ref{book:statement:5:1:theorem:1} 证明\(\overline{\det(A + iB)} = \det(A - iB)\)，其中上划线表示取共轭。
+
+\BookExerciseStart{4}{}{book:statement:5:1:exercise:4}设\(A, B \in M_n(\mathbb{R})\)，并令
+\begin{equation*}
+C = \left(\begin{array}{c c} A & B \\ - B & A \end{array}\right) \in M _ {2 n} (\mathbb {R}).
+\end{equation*}
+\BookExerciseContinue{}在复数域\(\mathbb{C}\)上对实矩阵\(C\)作第一类和第二类初等变换，证明
+\begin{equation*}
+\det C = \left| \det (A + i B) \right| ^ {2}.
+\end{equation*}
+\BookExerciseStart{5}{}{book:statement:5:1:exercise:5}（G. 波利亚与 G. 塞格）\footnote{\label{trnote:polya-szego-realification-source}译者注。本题见 G. Pólya 与 G. Szegő 的 \emph{Problems and Theorems in Analysis} 第二卷第七部分「行列式与二次型」第一节第 14 题。1978 年 Nauka 俄译本见第 113 页。柯斯特利金在 1977 年单卷本第 206 页已收入此题，并引导读者用前两题比较复系数方程组及其对应的实系数方程组。}用习题 \ref{book:statement:5:1:exercise:3} 和习题 \ref{book:statement:5:1:exercise:4} 解释下面这个看似奇怪的事实。设齐次线性方程组
+\begin{equation*}\label{book:equation:5:1:star:1}
+\begin{array}{l} d _ {1 1} z _ {1} + \ldots + d _ {1 n} z _ {n} = 0, \\ \ldots \\ d _ {n 1} z _ {1} + \ldots + d _ {n n} z _ {n} = 0 \end{array}\tag{*}
+\end{equation*}
+\BookExerciseContinue{}有\(n\)个方程和\(n\)个未知量，复系数为\(d_{kl} = a_{kl} + ib_{kl}\)，未知量为\(z_{i} = x_{i} + iy_{i}\)。此方程组有非平凡解\((z_{1}, \ldots, z_{n})\)，当且仅当\(\det(d_{kl})\)
+\OriginalAnchor{180}
+\(= a + ib = 0\)，一般性的讨论见第 \ref{book:chapter:4} 章第 \ref{book:section:4:3} 节第 \ref{book:subsection:4:3:6} 小节。这个条件给出两个方程\(a = 0\)、\(b = 0\)，把\(2n^{2}\)个实量\(a_{kl}, b_{kl}\)联系起来。另一方面，方程组 \eqref{book:equation:5:1:star:1} 可以写成\(2n\)个齐次线性方程，其中有\(2n\)个实未知量\(x_{i}, y_{i}\)。此时，存在非平凡解的条件是一个\(2n \times 2n\)的实矩阵的行列式为零，因而只得到关于\(a_{kl}, b_{kl}\)的一个方程。怎样解释这两种结果？
+
+\BookExerciseStart{6}{}{book:statement:5:1:exercise:6}二次域\(\mathbb{Q}(\sqrt{d})\)的自同构固定每个有理数。利用这一点求这个域的所有自同构。
+
+\BookExerciseContinue{}答。恒等映射与\(a + b\sqrt{d} \mapsto a - b\sqrt{d}\)。
+
+\BookExerciseStart{7}{}{book:statement:5:1:exercise:7}当\(n > 1\)时，所有\(n\)次单位根的和等于多少？所有本原十二次单位根的和以及所有本原十五次单位根的和分别如何？
+
+\BookExerciseStart{8}{}{book:statement:5:1:exercise:8}证明\(\zeta = (2 + i)/(2 - i)\)虽然满足\(|\zeta| = 1\)，却不是单位根。
+
+\BookExerciseContinue{}提示。
+\begin{equation*}
+\zeta^ {n} = 1 \implies (2 - i) ^ {n} = (2 + i) ^ {n} = (2 - i + 2 i) ^ {n} = (2 - i) ^ {n} + \dots
+\end{equation*}
+\BookExerciseContinue{}\(\ldots + (2i)^n \Longrightarrow (2-i)(a+bi) = (2i)^n \Longrightarrow 5(a^2 + b^2) = 2^{2n} \Longrightarrow 5|2^{2n}\)，矛盾。
+
+\BookExerciseStart{9}{}{book:statement:5:1:exercise:9}集合\(S^1 = \{e^{i\varphi} | \varphi \in \mathbb{R}\}\)是单位圆。在\(\mathbb{C}\)的乘法下，它构成群（\(\mathbb{C}^*, \cdot\)）的子群。若\(\mathbb{R}\)-线性映射\(f: \mathbb{C} \to \mathbb{C}\)满足\((f(z)|f(z')) = (z|z')\)，也就是保持向量的长度，等价地说，保持点之间的距离，就称它为正交映射。证明\(f: \mathbb{C} \to \mathbb{C}\)正交，当且仅当\(f(z) = cz\)或\(f(z) = c\bar{z}\)，其中\(c \in S^1\)。
+
+\BookExerciseStart{10}{}{book:statement:5:1:exercise:10}证明
+\begin{equation*}
+\left| \begin{array}{ccccc} x _ {0} & x _ {1} & x _ {2} & \dots & x _ {n - 1} \\ x _ {n - 1} & x _ {0} & x _ {1} & \dots & x _ {n - 2} \\ x _ {n - 2} & x _ {n - 1} & x _ {0} & \dots & x _ {n - 3} \\ \dots\dots\\ x _ {1} & x _ {2} & x _ {3} & \dots & x _ {0} \end{array} \right| = \prod_ {k = 0} ^ {n - 1} (x _ {0} + \zeta^ {k} x _ {1} + \zeta^ {2 k} x _ {2} + \dots + \zeta^ {(n - 1) k} x _ {n - 1}),
+\end{equation*}
+\BookExerciseContinue{}其中\(\zeta\)是本原\(n\)次单位根。
+
+\setcounter{section}{1}
+\section[\BookHeading{多项式环}{多项式环}]{多项式环}
+\BookSectionLabel{book:section:5:2}
+和第 \ref{book:chapter:2} 章、第 \ref{book:chapter:3} 章讨论的线性方程组一样，多项式也是传统代数中历史悠久、研究得很充分的内容。数学中许多不同类型的问题都可以用多项式表述或求解。原因之一在于多项式环的\Term{泛性质}{universal property}，我们将在第 \ref{book:subsection:5:2:1} 小节略作说明。
+
+设\(K\)是带单位元 1 的交换环，和往常一样假定乘法满足结合律。设\(A\)是\(K\)的一个含 1 的子环。若\(t \in K\)，则\(K\)中包含\(A\)与\(t\)的最小子环显然由形如
+\begin{equation*}\label{book:equation:5:2:star:1}
+a (t) = a _ {0} + a _ {1} t + a _ {2} t ^ {2} + \dots + a _ {n} t ^ {n},\tag{*}
+\end{equation*}
+的元素组成，其中\(a_{s} \in A\)，\(n \in \mathbb{Z}\)，且\(n \geqslant 0\)。把这个子环记为\(A[t]\)，称为由\(A\)添入元素\(t\)所得的环，并把式 \eqref{book:equation:5:2:star:1} 称为关于\(t\)、系数在\(A\)中的多项式。多项式怎样相加、相乘，从下面最简单的例子便可看出\allowbreak
+\OriginalAnchor{181}%
+（这里以\(n = 2\)为例）。
+\begin{equation*}
+\begin{aligned} a(t)+b(t) &= (a_0+a_1t+a_2t^2)+(b_0+b_1t+b_2t^2) \\ &= (a_0+b_0)+(a_1+b_1)t+(a_2+b_2)t^2, \\ a(t)b(t) &= a_0b_0+(a_0b_1+a_1b_0)t+(a_0b_2+a_1b_1+a_2b_0)t^2 \\ &\quad +(a_1b_2+a_2b_1)t^3+a_2b_2t^4. \end{aligned}
+\end{equation*}
+之所以能合并同类项，是因为各个元素\(a_{i}, b_{j}, t^{k}\)两两可交换。
+
+回想一下，\(t\)是从环\(K\)中任意选取的元素。因此，形如式 \eqref{book:equation:5:2:star:1} 的两个表达式虽然看起来不同，却可能表示同一个元素。例如，若\(A = \mathbb{Q}\)且\(t = \sqrt{2}\)，就有\(t^{2} = 2\)和\(t^{3} = 2t\)。这些关系无法由形式运算规则推出。要得到通常所说的多项式，可以暂且撇开这类关系，把\(t\)视为一个形式符号，无须把它取成\(K\)中的元素。这个符号只起辅助作用，真正重要的是怎样算出\(a(t) + b(t)\)与\(a(t)b(t)\)的系数。有了这些准备，就可以给出多项式及由它们组成的多项式环的准确定义。
+
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:2:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}一元多项式}{一元多项式}}
+\textbf{\thesubsection\quad 一元多项式}\quad 设\(A\)是任意含幺交换环。构造一个新环\(B\)，以如下无穷序列为元素
+\begin{equation}\label{book:equation:5:2:1:1}
+f = (f _ {0}, f _ {1}, f _ {2}, \dots), \quad f _ {i} \in A,
+\end{equation}
+其中只有有限多个\(f_{i}\)非零。我们在集合\(B\)上定义加法与乘法如下
+\begin{equation*}
+\begin{aligned} f+g &= (f_0,f_1,f_2,\ldots)+(g_0,g_1,g_2,\ldots) \\ &= (f_0+g_0,f_1+g_1,f_2+g_2,\ldots), \end{aligned}
+\end{equation*}
+\begin{equation*}
+f \cdot g = h = (h _ {0}, h _ {1}, h _ {2}, \dots),
+\end{equation*}
+其中
+\begin{equation*}
+h _ {k} = \sum_ {i + j = k} f _ {i} g _ {j}, \quad k = 0, 1, 2, \dots
+\end{equation*}
+所得的和与积仍是形如式 \eqref{book:equation:5:2:1:1} 的序列，其中只有有限多个非零项，因而仍是\(B\)的元素。第 \ref{book:chapter:4} 章第 \ref{book:section:4:3} 节给出的各条环公理，都容易验证，只有乘法结合律值得略作说明。事实上，\(B\)中两个元素的加法归结为\(A\)中有限次加法，所以\((B, +)\)是交换群，其零元为\((0, 0, 0, \ldots)\)，加法逆元\(-f\)
+\OriginalAnchor{182}
+\(= (-f_{0}, - f_{1}, - f_{2}, \ldots)\)对应于任意给定的\(f = (f_{0}, f_{1}, f_{2}, \ldots)\)。乘积各项\(h_{k}\)关于\(f_{i}\)与\(g_{j}\)的表达式是对称的，所以乘法满足交换律。同一表达式还表明，在\(B\)中分配律\((f + g)h = fh + gh\)成立。为了验证乘法结合律，考虑
+\begin{equation*}
+f = (f _ {0}, f _ {1}, f _ {2}, \dots), \quad g = (g _ {0}, g _ {1}, g _ {2}, \dots), \quad h = (h _ {0}, h _ {1}, h _ {2}, \dots)
+\end{equation*}
+这三个\(B\)中的任意元素。记\(fg = d = (d_0, d_1, d_2, \ldots)\)，其中\(d_l = \sum_{i+j=l} f_i g_j\)，\(l = 0, 1, 2, \ldots\)。再记\((fg)h = dh = e = (e_0, e_1, e_2, \ldots)\)，则\(e_s = \sum_{l+k=s} d_l h_k = \sum_{l+k=s} \left( \sum_{i+j=l} f_i g_j \right) h_k = \sum_{i+j+k=s} f_i g_j h_k\)。计算\(f(gh)\)也得到同样的结果。因此，\(B\)是一个交换结合环，其单位元为\((1, 0, 0, \ldots)\)。
+
+形如\((a,0,0,\ldots)\)的序列按加法、乘法运算时，结果与环\(A\)中相应元素的运算一致。因此可以约定\(a=(a,0,0,\ldots)\)，其中\(a\in A\)。这样\(A\)就成为环\(B\)的子环。
+
+把\((0,1,0,0,\ldots)\)记为\(X\)，称\(X\)为\(A\)上的变量，也称\Term{不定元}{indeterminate}。根据\(B\)上定义的乘法，
+\begin{equation}\label{book:equation:5:2:2:1}
+\begin{array}{c} X = (0, 1, 0, 0, \ldots), \\ X ^ {2} = (0, 0, 1, 0, \ldots), \\ \dots \\ X ^ {n} = (0, 0, \ldots , 0, 1, 0, \ldots) \end{array}
+\end{equation}
+此外，由式 \eqref{book:equation:5:2:2:1} 和包含关系\(A \subset B\)可得
+\begin{equation*}
+(0, 0, \dots , 0, a, 0, \dots) = a X ^ {n} = X ^ {n} a.
+\end{equation*}
+于是，若\(f_n\)是序列\(f = (f_0, f_1, \ldots, f_n, 0, 0, \ldots)\)中最后一个非零项，用新记号便可写成
+\begin{equation}\label{book:equation:5:2:3:1}
+f=\sum_{i=0}^n(0,\ldots,0,\underset{i}{f_i},0,\ldots)=\sum_{i=0}^n f_iX^i.
+\end{equation}
+元素\(f\)的这种表示是唯一的。式 \eqref{book:equation:5:2:3:1} 右边的\(f_{0},\ldots,\allowbreak f_{n}\)正是序列\((f_{0},\ldots,\allowbreak f_{n},0,\ldots)\)的各项，而这个序列为零，当且仅当\(f_{0}=\ldots=f_{n}=0\)。
+
+\BookStatementStart\BookStatementLabel{book:statement:5:2:definition:unnumbered}{定义}\textbf{\BookStatementHead{definition}{定义}。}上述环\(B\)记为\(A[X]\)，称为\(A\)上关于一个变量\(X\)的多项式环，其元素称为多项式。
+
+\OriginalParagraphAnchor{183}%
+把一个固定的字母\(X\)称为变量或不定元，乍看似乎有些矛盾。不过，它不会引起误解，因而沿用下来。
+
+我们有意采用大写字母\(X\)，以便把这个特定的多项式\(f = X\)与函数中在某个集合中取值的变量\(x\)区别开来。这只是一个暂时的约定，以后不一定遵守。人们更习惯把多项式\(f\)写成
+\begin{equation*}
+f (X) = a _ {0} X ^ {n} + a _ {1} X ^ {n - 1} + \dots + a _ {n},
+\end{equation*}
+也就是按\(X\)的幂次从高到低排列。以下选用哪种顺序，以方便为准。
+
+各个元素\(f_{i}\)，或者用另一种记法写作\(a_{i}\)，称为多项式\(f\)的系数。多项式\(f\)为零，当且仅当它的所有系数都为零。\(f_{0}\)是\(X\)的零次幂的系数，也称为\Term{常数项}{constant term}。对写成式 \eqref{book:equation:5:2:3:1} 的多项式，若\(f_{n} \neq 0\)，则称\(f_{n}\)为\Term{首项系数}{leading coefficient}，称\(n\)为多项式的次数，记作\(n = \deg f\)。约定零多项式的次数为\(-\infty\)，并约定\(-\infty + (-\infty) = -\infty\)、\(-\infty + n = -\infty\)，且\(-\infty < n\)对每个\(n \in \mathbb{N}\)成立。次数为\(1, 2, 3, \ldots\)的多项式分别称为一次、二次、三次多项式，依此类推。
+
+环\(A[X]\)的单位元就是\(A\)的单位元 1，把它看作常数多项式。当\(A\ne0\)时，它的次数为零。直接根据\(A[X]\)中加法和乘法的定义，对任意两个多项式
+\begin{equation}\label{book:equation:5:2:4:1}
+f = f _ {0} + f _ {1} X + \dots + f _ {n} X ^ {n}, \quad g = g _ {0} + g _ {1} X + \dots + g _ {m} X ^ {m}
+\end{equation}
+若它们的次数分别为\(n\)和\(m\)，则有不等式
+\begin{equation}\label{book:equation:5:2:5:1}
+\deg (f + g) \leqslant \max (\deg f, \deg g), \quad \deg (f g) \leqslant \deg f + \deg g.
+\end{equation}
+式 \eqref{book:equation:5:2:5:1} 中第二个不等式取等号，即
+\begin{equation*}
+\deg (f g) = \deg f + \deg g
+\end{equation*}
+成立的条件是式 \eqref{book:equation:5:2:4:1} 中两个多项式的首项系数之积\(f_{n}g_{m}\)非零。这是因为
+\begin{equation}\label{book:equation:5:2:6:1}
+f g = f _ {0} g _ {0} + \left(f _ {0} g _ {1} + f _ {1} g _ {0}\right) X + \dots + \left(f _ {n} g _ {m}\right) X ^ {n + m}.
+\end{equation}
+由此得到以下定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:2:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}若\(A\)是整环，则\(A[X]\)也是整环。
+
+下面的定理说明了多项式环在交换环中的地位。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:2:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设含幺交换环\(K\)包含子环\(A\)，且两者的单位元相同。对每个元素\(t \in K\)，存在\CJKglue
+\OriginalAnchor{184}%
+唯一的环同态\(\Pi_{t}: A[X] \rightarrow K\)满足
+\begin{equation}\label{book:equation:5:2:7:1}
+\forall a \in A \qquad \Pi_ {t} (a) = a, \quad \Pi_ {t} (X) = t.
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}先假设这样的同态\(\Pi_{t}\)存在。把多项式\(f\)写成式 \eqref{book:equation:5:2:3:1} 的标准形式，则对其中每个系数都有\(\Pi_{t}(f_{i}) = f_{i}\)。由同态的性质与条件 \eqref{book:equation:5:2:7:1}，又有\(\Pi_{t}(X^{k}) = (\Pi_{t}(X))^{k} = t^{k}\)。因此
+\begin{equation}\label{book:equation:5:2:8:1}
+\Pi_ {t} (f) = \Pi_ {t} (f _ {0} + f _ {1} X + \dots + f _ {n} X ^ {n}) = f _ {0} + f _ {1} t + \dots + f _ {n} t ^ {n},
+\end{equation}
+即\(\Pi_{t}(f)\)由式 \eqref{book:equation:5:2:8:1} 唯一确定。反过来，由式 \eqref{book:equation:5:2:8:1} 定义映射\(\Pi_{t}\)，便满足条件 \eqref{book:equation:5:2:7:1}。它显然保持加法。对于乘法，把\(\Pi_{t}\)作用于式 \eqref{book:equation:5:2:6:1} 中的乘积，再用分配律展开即可得到
+\begin{equation*}
+\begin{aligned} \Pi_t(fg) &= f_0g_0+(f_0g_1+f_1g_0)t+\cdots+(f_ng_m)t^{n+m} \\ &= \left(\sum_{i=0}^n f_it^i\right)\left(\sum_{j=0}^m g_jt^j\right)=\Pi_t(f)\cdot\Pi_t(g).\hspace{.3em}\square \end{aligned}
+\end{equation*}
+式 \eqref{book:equation:5:2:8:1} 所给的映射\(\Pi_{t}\)作用于多项式\(f = f(X)\)时，就是把\(t\)代入\(f\)，替换其中的\(X\)。所得结果称为\(f\)在\(X = t\)处的值，于是\(\Pi_{t}(f) = f(t)\)。知道\(\Pi_{t}(f)\)，也就是知道怎样求出\(f\)在\(X = t\)处的值。同态\(\Pi_{x}\)，其中\(x \in A\)，把多项式的函数观点与代数观点联系起来。例如，若\(A\ne0\)，则一次多项式\(X - c = (-c, 1, 0, \ldots)\)本身永远不等于零，但由它给出的函数\(x \mapsto x - c\)在\(x = c\)处取零值。再比如，非零多项式\(X^{2} + X\)的系数取自域\(\mathbb{F}_{2}\)，其中\(1 + 1 = 0\)。它给出零函数\(\tilde{f}: \mathbb{F}_{2} \to \mathbb{F}_{2}\)，因为\(0^{2} + 0 = 0\)且\(1^{2} + 1 = 0\)。
+
+如果元素\(t\in K\)使\(\Pi_t(f)=0\)对某个非零多项式\(f\in A[X]\)成立，就称它在\(A\)上代数。\footnote{译者注。原书漏掉了多项式\(f\)必须非零的条件。零多项式在任何代入下都取值为零。} 若\(\Pi_t\colon A[X]\to K\)是同构嵌入，也就是单同态，则称\(t\)在\(A\)上超越。当\(A=\mathbb Q\)且\(K=\mathbb C\)时，通常直接说代数数和超越数。例如，分析学中定义的数\(e\)和\(\pi\)是超越数，而\(\sqrt{2}, \sqrt{3}, \sqrt{2}+\sqrt{3}\)是代数数。
+
+同态\(\Pi_{t}\)体现了多项式环\(A[X]\)的泛性质。下面的结论推广了定理 \ref{book:statement:5:2:theorem:2}，更完整地表述了这一性质。
+
+\BookStatementStart\OriginalAnchor{185}\BookNumberedStatement{theorem}{book:statement:5:2:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设\(A\)与\(K\)是含幺交换环，\(t\)是\(K\)中的元素，且\(\varphi\)是保持单位元的同态\(A \to K\)。\footnote{译者注。原书没有说明同态须保持单位元。对于任意环同态，延拓存在的充要条件是\(t=\varphi(1)t\)。必要性由\(X=1\cdot X\)得到。充分性可由代入公式验证，只需先对各系数作用\(\varphi\)。}
+
+那么，\(\varphi\)可唯一延拓为环同态\(\varphi_{t}\)（\(A[X] \to K\)），使多项式环\(A[X]\)的变量\(X\)映为\(K\)中的\(t\)。
+
+稍加改动定理 \ref{book:statement:5:2:theorem:2} 的证明即可。留给读者作为练习。\BookMarginHint{34} \BookProofEnd{}
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:2:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}多元多项式}{多元多项式}}
+\textbf{\thesubsection\quad 多元多项式}\quad 回到本节开头\(A \subset K\)的情形。取任意\(n\)个元素\(t_1, \ldots, t_n \in K\)，将\(K\)中所有包含\(A, t_1, \ldots, t_n\)的子环相交，所得的环记为\(A[t_1, \ldots, t_n]\)。与\(n = 1\)时一样，其中元素的形式提示我们引入\(n\)元多项式环。构造很简单。前面构造环\(B = A[X]\)时，出发点是任意含幺交换环\(A\)。现在可以把\(A\)换成\(B\)，构造环\(C = B[Y]\)，其中\(Y\)是一个新的独立变量。它对\(B\)所起的作用与\(X\)对\(A\)所起的作用相同。\(C\)中的元素唯一地写成\(\sum b_j Y^j\)，其中\(b_j \in B\)。我们把\(B\)等同于\(C\)的一个子环，这个子环的元素形如\(bY^0 = b \cdot 1\)。另一方面，\(b_j = \sum a_{ij} X^i\)是\(b_j \in B\)的唯一表示。因此\(C\)中任一元素都可以写成
+\begin{equation*}
+\sum_ {i = 0} ^ {k} \sum_ {j = 0} ^ {l} a _ {i j} X ^ {i} Y ^ {j}, \qquad a _ {i j} \in A,
+\end{equation*}
+按构造，\(a_{ij}\)分别与\(X\)和\(Y\)可交换，\(X\)与\(Y\)也可交换。环\(C\)称为\(A\)上关于两个独立变量\(X\)和\(Y\)的多项式环。
+
+重复这一构造，得到环\(A[X_{1},\ldots,\allowbreak X_{n}]\)，即\(A\)上关于\(n\)个独立变量\(X_{1},\ldots,\allowbreak X_{n}\)的多项式环。
+
+数组\((i_1, \ldots, i_n) \in \overline{\mathbb{N}}^n\)由\(n\)个非负整数\(i_1, \ldots, i_n\)组成，其中\(\overline{\mathbb{N}} = \mathbb{N} \cup \{0\}\)。把这个数组简记为\((i)\)。于是，任一元素\(f \in A[X_1, \ldots, X_n]\)都可以写成
+\begin{equation}\label{book:equation:5:2:9:1}
+f = \sum_ {(i)} a _ {(i)} X ^ {(i)}, \qquad a _ {(i)} \in A,
+\end{equation}
+其中\(X^{(i)} = X_{1}^{i_{1}} \ldots X_{n}^{i_{n}}\)称为\Term{单项式}{monomial}，所以\(f\)是单项式的线性组合，系数取自\(A\)。根据多项式的定义，式 \eqref{book:equation:5:2:9:1} 的系数\(a_{(i)}\)中只有\CJKglue
+\OriginalAnchor{186}%
+有限多个可以非零。式 \eqref{book:equation:5:2:9:1} 的唯一性直接来自下面这个结论。
+
+多项式\(f\)为零，当且仅当它的所有系数\(a_{i_{1}\ldots i_{n}}\)均为零。在构造环\(A[X]\)时已经验证了\(n = 1\)的情形。对于\(n > 1\)，最简单的办法是对\(n\)归纳。具体来说，可以写成
+\begin{equation*}
+f = \sum a _ {i _ {1} \dots i _ {n}} X _ {1} ^ {i _ {1}} \dots X _ {n} ^ {i _ {n}} = \sum_ {i _ {n}} b _ {i _ {n}} X _ {n} ^ {i _ {n}},
+\end{equation*}
+其中
+\begin{equation*}
+b _ {i _ {n}} = \sum_ {i _ {1}, \dots , i _ {n - 1}} a _ {i _ {1} \dots i _ {n - 1} i _ {n}} X _ {1} ^ {i _ {1}} \dots X _ {n - 1} ^ {i _ {n - 1}}
+\end{equation*}
+是变量数较少的多项式。由\(n = 1\)的情形及归纳假设可知
+\begin{equation*}
+f = 0 \Longleftrightarrow \forall i _ {n} \quad b _ {i _ {n}} = 0 \Longleftrightarrow \forall (i _ {1}, \dots , i _ {n}) \quad a _ {i _ {1} \dots i _ {n - 1} i _ {n}} = 0.
+\end{equation*}
+因此，两个多项式\(f, g \in A[X_1, \ldots, X_n]\)相等，当且仅当同一单项式的系数分别相等。当\(A\ne0\)时，由上面的讨论可知，\((i_1, \ldots, i_n) \neq (j_1, \ldots, j_n) \implies X_1^{i_1} \ldots X_n^{i_n} \neq X_1^{j_1} \ldots X_n^{j_n}\)。
+
+多项式\(f\)关于\(X_{k}\)的次数记为\(\deg_{k} f\)，是变量\(X_{k}\)在各项\(a_{(i)} X^{(i)}\)中出现的最大指数，其中只考虑\(a_{(i)} \neq 0\)的项。约定\(\deg_k0=-\infty\)对每个\(k\)成立。例如，多项式\(1 + X + XY^{3} + X^{2} Y^{2}\)关于\(X\)的次数是 2，关于\(Y\)的次数是 3。
+
+整数\(i_{1}+\ldots+i_{n}\)称为单项式\(X_{1}^{i_{1}}\ldots X_{n}^{i_{n}}\)的\Term{总次数}{total degree}，也简称次数。
+
+多项式\(f\)的次数\(\deg f\)，也叫总次数，是它各项总次数的最大值。约定\(\deg 0 = -\infty\)。次数最高的项可能有好几个，因此未必有唯一的最高次项。
+
+多元多项式环\(A[X_{1},\ldots,\allowbreak X_{n}]\)继承了第 \ref{book:subsection:5:2:1} 小节中关于\(A[X]\)的许多结论。例如，由定理 \ref{book:statement:5:2:theorem:1} 对\(n\)归纳，就能立即得到下面的结论。
+
+\BookStatementStart\BookPrimedStatement{theorem}{book:statement:5:2:theorem:1-prime}{-2}{\ensuremath{{}^{\prime}}}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}若\(A\)是整环，则\(A[X_{1},\ldots,\allowbreak X_{n}]\)也是整环。特别地，任何域\(P\)上的\(n\)元多项式环都是整环。
+
+下面的定理补充了定理 \ref{book:statement:5:2:theorem:1-prime}。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:2:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设\(f\)和\(g\)是关于\(n\)个变量、系数取自整环\(A\)的任意多项式。那么
+\begin{equation*}
+\deg (f g) = \deg f + \deg g.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}如果两个多项式有一个为零，按零多项式的次数约定，等式成立。以下设两个多项式均非零。如果多项式\(h(X_{1},\ldots,\allowbreak X_{n})\)中的各项都具有\CJKglue
+\OriginalAnchor{187}%
+同一个总次数\(m\)，就称它为\(m\)次\Term{齐次多项式}{homogeneous polynomial}，也称\(m\)次型。一次、二次、三次的型分别称为线性型、二次型、三次型。把\(f\)中总次数相同的非零项合在一起，便可将多项式\(f = \sum a_{(i)} X^{(i)}\)唯一地写成不同次数的型\(f_m\)之和
+\begin{equation*}
+f = f _ {0} + f _ {1} + \dots + f _ {k}, \quad k = \deg f.
+\end{equation*}
+再设
+\begin{equation*}
+g = g _ {0} + g _ {1} + \dots + g _ {l}, \quad l = \deg g,
+\end{equation*}
+显然有
+\begin{equation*}
+f g = f _ {0} g _ {0} + \left(f _ {0} g _ {1} + f _ {1} g _ {0}\right) + \dots + f _ {k} g _ {l}
+\end{equation*}
+这与式 \eqref{book:equation:5:2:6:1} 类似，只是那里\(f_{i}, g_{j}\)所指不同。因此\(\deg fg \leqslant k + l\)。由定理 \ref{book:statement:5:2:theorem:1-prime}可知，\(f_{k} \neq 0\)、\(g_{l} \neq 0\)蕴含\(f_{k}g_{l} \neq 0\)，所以\(\deg(fg) = \deg(f_{k}g_{l}) = k + l = \deg f + \deg g\)。 \BookProofEnd{}
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:2:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}带余除法}{带余除法}}
+\textbf{\thesubsection\quad 带余除法}\quad 第 \ref{book:chapter:1} 章第 \ref{book:section:1:9} 节第 \ref{book:subsection:1:9:3} 小节介绍了整数的带余除法。整环\(A\)上的多项式环\(A[X]\)中也有完全类似的算法。例如，\(A = \mathbb{R}\)时，算法就是初等代数中的多项式长除法。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:2:theorem:5}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设\(A\)是整环，\(g\)是\(A[X]\)中的多项式，其首项系数在\(A\)中可逆。则对任意\(f \in A[X]\)，存在且仅存在一对多项式\(q, r \in A[X]\)满足
+\begin{equation}\label{book:equation:5:2:10:1}
+f = q g + r, \quad \deg r <   \deg g.
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}若\(f=0\)，取\(q=r=0\)即可证明存在性。若\(f\ne 0\)，设
+\begin{equation*}
+\begin{array}{r} f = a _ {0} X ^ {n} + a _ {1} X ^ {n - 1} + \ldots + a _ {n}, \\ g = b _ {0} X ^ {m} + b _ {1} X ^ {m - 1} + \ldots + b _ {m}, \end{array}
+\end{equation*}
+其中\(a_0b_0 \neq 0\)且\(b_0|1\)。对\(n\)归纳。若\(n = 0\)且\(m = \deg g > \deg f = 0\)，取\(q = 0\)、\(r = f\)。若\(n = m = 0\)，取\(r = 0\)、\(q = a_0b_0^{-1}\)。设定理已对次数\(< n\)的所有多项式成立，其中\(n > 0\)。不失一般性，设\(m \leqslant n\)，因为另一种情形可直接取\(q = 0\)、\(r = f\)。这样就有
+\begin{equation*}
+f = a _ {0} b _ {0} ^ {- 1} X ^ {n - m} \cdot g + \bar {f},
+\end{equation*}
+其中\(\deg\bar{f}<n\)。根据归纳假设，可以找到\(\bar{q}\)和\(r\)，使\(\bar{f}=\bar{q}g+r\)，且\(\deg r<m\)。令
+\begin{equation*}
+q = a _ {0} b _ {0} ^ {- 1} X ^ {n - m} + \bar {q},
+\end{equation*}
+就得到所需的一对多项式。
+
+\OriginalParagraphAnchor{188}%
+下面证明商\(q\)与余式\(r\)的唯一性。设
+\begin{equation*}
+q g + r = f = q ^ {\prime} g + r ^ {\prime}.
+\end{equation*}
+于是\((q' - q)g = r - r'\)。由乘积的次数公式 \eqref{book:equation:5:2:6:1} 可得\(\deg(r - r') = \deg(q' - q) + \deg g\)。在这里，两个余式的次数都低于除式的次数，因而只有\(r' = r\)且\(q' = q\)时等式才成立。这里沿用了约定\(\deg 0 = -\infty\)以及\(-\infty + m = -\infty\)。
+
+最后，商\(q\)与余式\(r\)的系数都留在原整环\(A\)中，即\(f, g \in A[X] \Longrightarrow q, r \in A[X]\)。 \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:5:2:remark:unnumbered}{注}\textbf{\BookStatementHead{neutral}{注}。}首项系数为 1 的多项式通常称为\Term{首一多项式}{monic polynomial}。上述将多项式\(f\)除以\(g\)的过程叫作欧几里得除法。当\(g\)是首一多项式时，计算会稍简单一些。若\(f\)除以\(g\)所得的余式\(r\)在式 \eqref{book:equation:5:2:10:1} 中为零，即\(f = qg\)，就说前者能被后者整除。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:5:2:exercise:1}多项式\(f(X) = X^{5} + 3X^{4} + X^{3} + 4X^{2} - 3X - 1\)和\(g(X) = X^{2} + X + 1\)既可看作\(\mathbb{Z}[X]\)中的多项式，也可将系数模 \(5\) 化简，看作\(\mathbb{Z}_{5}[X]\)中的多项式。用带余除法证明，在前一种情况下，\(f(X)\)不能被\(g(X)\)整除，而在后一种情况下可以整除。有没有可能出现相反的情形？
+
+\BookExerciseStart{2}{}{book:statement:5:2:exercise:2}用定理 \ref{book:statement:5:2:theorem:3} 证明，若\(F\)是域，则环\(F[X]\)的所有逐点固定\(F\)的自同构组成的群，同构于由变换\(X \mapsto aX + b\)组成的群，其中\(a, b \in F\)且\(a \neq 0\)。
+
+\BookExerciseStart{3}{}{book:statement:5:2:exercise:3}证明多项式\(f \in F[X_{1}, \ldots, X_{n}]\)是\(m\)次型，当且仅当\(f(tX_{1}, \ldots, tX_{n}) = t^{m}f(X_{1}, \ldots, X_{n})\)，其中\(t\)是一个新的变量。\(m\)次型的定义见定理 \ref{book:statement:5:2:theorem:4} 的证明。
+
+\BookExerciseStart{4}{}{book:statement:5:2:exercise:4}证明在\(n\)个独立变量中，总次数为\(m\)的不同单项式共有\(\binom{m+n-1}{m}\)个。
+
+\BookExerciseContinue{}提示。根据下面的等式，对\(n\)和\(m\)使用双重归纳法。
+\begin{equation*}
+\binom {m + (n - 1) - 1} {m} + \binom {(m - 1) + n - 1} {m - 1} = \binom {m + n - 1} {m}.
+\end{equation*}
+\BookExerciseStart{5}{}{book:statement:5:2:exercise:5}回顾第 \ref{book:subsection:5:2:1} 小节的定义，记\(A[[X]]\)为所有\Term{形式幂级数}{formal power series}\(f(X) = \sum_{i \geqslant 0} a_i X^i\)构成的集合，级数以\(X\)为不定元。也可以把它看成序列\((a_0, a_1, a_2, \ldots)\)的集合，其中允许有无穷多个非零系数\(a_i \neq 0\)，各系数都属于交换环\(A\)。对\(A[[X]]\)中的形式幂级数，运算规则与多项式相同。
+\begin{equation*}
+\left(\sum a _ {i} X ^ {i}\right) + \left(\sum b _ {i} X ^ {i}\right) = \sum (a _ {i} + b _ {i}) X ^ {i},
+\end{equation*}
+\begin{equation*}
+\left(\sum a _ {i} X ^ {i}\right) \cdot \left(\sum b _ {i} X ^ {i}\right) = \sum c _ {k} X ^ {k}, \quad c _ {k} = \sum_ {i + j = k} a _ {i} b _ {j}.
+\end{equation*}
+\BookExerciseContinue{}\OriginalAnchor{189}证明\(A[[X]]\)在上述运算下构成结合交换环，单位元为\(1 = (1, 0, 0, \ldots)\)。
+
+\BookExerciseContinue{}幂级数\(f=\sum a_i X^i\)可以在任意高次的\(X^i\)项有非零系数，因此自然要考虑它的阶\(\omega(f)\)，也就是满足\(a_{n} \neq 0\)的最小下标\(n\)。另约定\(\omega(0) = +\infty\)。
+
+\BookExerciseContinue{}证明下列性质。
+
+\BookHangingLabel{3}{i)}\(\omega(f-g)\geqslant\min\{\omega(f),\omega(g)\};\)
+
+\BookHangingLabel{3}{ii)}\(\omega(fg) \geqslant \omega(f) + \omega(g).\)
+
+\BookExerciseContinue{ii)}若\(A\)是整环，则\(\omega(fg) = \omega(f) + \omega(g)\)。特别地，此时\(A[[X]]\)也是整环。
+
+\BookExerciseContinue{ii)}再证明\(A[X]\)是\(A[[X]]\)的子环。
+
+\BookExerciseStart{6}{}{book:statement:5:2:exercise:6}多项式和幂级数常用作各种数列的生成函数。下面用两个简单例子说明这种用法。
+
+\BookHangingLabel{3}{a)}证明等式
+\begin{equation*}
+\sum_ {i = 0} ^ {k} \binom {m} {i} \binom {n} {k - i} = \binom {m + n} {k},
+\end{equation*}
+\BookExerciseContinue{a)}只需用到\(\mathbb{Z}[X]\)中的二项式公式\(\sum\binom{n}{i}X^{i}=(1+X)^{n}\)和恒等式\((1+X)^{m}(1+X)^{n}=(1+X)^{m+n}\)。
+
+\BookHangingLabel{3}{b)}在带有一个二元运算的集合中，对\(n\)个元素的乘积加上括号，求所有不同加括号方式的数目\(l_{n}\)。为此，可以引入如下\Term{生成函数}{generating function}，它是一个形式幂级数。
+\begin{equation*}
+l (X) = \sum_ {n \geqslant 1} l _ {n} X ^ {n} = X + X ^ {2} + 2 X ^ {3} + \dots ,
+\end{equation*}
+\BookExerciseContinue{b)}它的前几个系数已在第 \ref{book:chapter:4} 章第 \ref{book:section:4:1} 节第 \ref{book:subsection:4:1:3} 小节算过。对\(n\geqslant 2\)，有显然的递推式
+\begin{equation*}
+l _ {n} = \sum_ {k = 1} ^ {n - 1} l _ {k} l _ {n - k}
+\end{equation*}
+\BookExerciseContinue{b)}从而\(l(X)^{2}=l(X)-X\)。解这个二次方程，得到
+\begin{equation*}
+l (X) = \frac {1 - \sqrt {1 - 4 X}}{2}
+\end{equation*}
+\BookExerciseContinue{b)}根式前的符号由\(l(X)\)的常数项为零决定。若幂级数\(f(X)\in\mathbb Q[[X]]\)的常数项为\(1\)，且\(f^{r}=1+\lambda X\)，其中\(r\in\mathbb N\)、\(\lambda\in\mathbb Q\)，则\footnote{译者注。形式二项式展开取的是常数项为\(1\)的根。只须取\(r=2\)，就还存在一个常数项为\(-1\)的根。}
+\begin{equation*}
+f (X) = 1 + \sum_ {k = 1} ^ {\infty} \left[ \prod_ {i = 0} ^ {k - 1} \left(\frac {1}{r} - i\right) \right] \frac {(\lambda X) ^ {k}}{k !}
+\end{equation*}
+\BookExerciseContinue{b)}这是泰勒级数展开（Brook Taylor），这里可以先接受这个公式。在本题中，\(r = 2\)、\(\lambda = -4\)，代入计算即可得到
+\begin{equation*}
+l _ {n} = \frac {1}{n} \binom{2 n - 2}{n - 1}
+\end{equation*}
+\BookExerciseContinue{b)}这里的\(l_{n}=C_{n-1}\)就是经典的卡塔兰数（Eugène Catalan）。
+
+\BookExerciseContinue{b)}请完成上述推导的各个中间步骤。
+
+\setcounter{section}{2}
+\section[\BookHeading{多项式环中的分解}{多项式环中的分解}]{多项式环中的分解}
+\BookSectionLabel{book:section:5:3}
+\OriginalAnchor{190}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:3:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}整除的基本性质}{整除的基本性质}}
+\textbf{\thesubsection\quad 整除的基本性质}\quad 从第 \ref{book:chapter:1} 章起，我们在几处讨论过整数环\(\mathbb{Z}\)中的整除问题，但一直没有证明\hyperref[book:statement:1:9:theorem:unnumbered]{算术基本定理}。现在不仅要补上这一证明，还要把相应结论推广到更广的一类环。本节首先关心的是域\(P\)上的多项式环\(P[X]\)。
+
+先考虑一个任意的整环\(K\)。前面已经把\(K\)中的可逆元称为单位。本书在这里也用「正则元」指可逆元。多项式\(f \in K[X]\)可逆，当且仅当\(\deg f = 0\)且\(f = f_0\)是环\(K\)的可逆元，因为\(fg = 1 \implies \deg f + \deg g = \deg 1 = 0\)。
+
+称元素\(b \in K\)是\(a \in K\)的倍数，或说\(b\)能被\(a\)整除，若存在元素\(c \in K\)使\(b = ac\)，记作\(a|b\)。若\(a|b\)且\(b|a\)，则称\(a\)与\(b\)为\Term{相伴元}{associate elements}。这时\(b = ua\)，其中\(u|1\)。由上面的结论可知，多项式\(f\)与\(g \in K[X]\)相伴，当且仅当它们只相差一个来自\(K\)的可逆因子。
+
+称元素\(p \in K\)为\Term{不可约元}{irreducible element}，若\(p\ne0\)，\(p\)不可逆，而且无法写成\(p=ab\)，其中\(a,b\)均不可逆。\footnote{译者注。原书定义漏掉了\(p\ne0\)的条件，把这里定义的元素称为素元或不可分解元。现代术语称之为不可约元。素元通常指一个非零非单位，它若整除某个乘积，就整除其中至少一个因子。这两个概念在唯一分解整环中等价。}域\(P\)中每个非零元素都可逆，因此\(P\)中没有不可约元。环\(K[X]\)中的不可约元通常称为\Term{不可约多项式}{irreducible polynomial}。
+
+整环\(K\)中的整除关系具有以下基本性质。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+若\(a|b\)且\(b|c\)，则\(a|c\)。事实上，设\(b = ab'\)、\(c = bc'\)，其中\(b'\)、\(c' \in K\)，就有\(c = (ab')c' = a(b'c')\)。
+
+\item 
+若\(c|a\)且\(c|b\)，则\(c|(a \pm b)\)。事实上，按假设可以写出\(a = ca'\)和\(b = cb'\)，其中\(a'\)、\(b' \in K\)。由分配律可得\(a \pm b = c(a' \pm b')\)。
+
+\item 
+若\(a|b\)，则\(a|bc\)。只需注意\(b = ab' \Longrightarrow bc = (ab')c = a(b'c)\)。
+
+\end{enumerate}
+综合 2) 与 3)，可得
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{3}
+\item 
+若各个元素\(b_{1}, b_{2}, \ldots, b_{m} \in K\)都能被\(a \in K\)整除，那么\(b_{1}c_{1} + b_{2}c_{2} + \ldots + b_{m}c_{m}\)也能被\(a\)整除，其中\(c_{1}, c_{2}, \ldots, c_{m}\)为任意元素。
+
+\end{enumerate}
+\BookStatementStart\BookStatementLabel{book:statement:5:3:definition:unnumbered:p190}{定义}\textbf{\BookStatementHead{definition}{定义}。}若整环\(K\)中每个元素\(a \neq 0\)都可以写成
+\begin{equation}\label{book:equation:5:3:1:1}
+a = u p _ {1} p _ {2} \dots p _ {r},
+\end{equation}
+其中\(u\)是可逆元，\(p_{1}, p_{2}, \ldots, p_{r}\)是不可约元，它们\CJKglue
+\OriginalAnchor{191}%
+可以有重复，而且只要另有一个这样的分解\(a = v q_{1} q_{2} \ldots q_{s}\)，就有\(r = s\)，适当排列\(p_{i}\)与\(q_{j}\)便有
+\begin{equation*}
+q _ {1} = u _ {1} p _ {1}, \dots , q _ {r} = u _ {r} p _ {r},
+\end{equation*}
+其中\(u_{1},\ldots,\allowbreak u_{r}\)都是可逆元，那么就称\(K\)为\Term{唯一分解整环}{unique factorization domain}。
+
+允许式 \eqref{book:equation:5:3:1:1} 取\(r = 0\)，意味着\(K\)中的可逆元也有不可约分解。若\(p\)不可约、\(u\)可逆，则与\(p\)相伴的元素\(up\)显然也不可约。环\(\mathbb{Z}\)的可逆元是 1 和\(-1\)，用整数的大小关系\(a < b\)，可以选正素数\(p\)作为两个相伴不可约元\(\pm p\)中的代表。对于\(P[X]\)，通常选用首一不可约多项式，参见第 \ref{book:section:5:2} 节末尾的注。
+
+下面的定理给出了通用的判据。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设整环\(K\)中每个非零非单位都能分解为不可约元的乘积。分解在\(K\)中唯一，即\(K\)是唯一分解整环，当且仅当任一不可约元\(p \in K\)只要整除乘积\(ab \in K\)，就整除\(a\)与\(b\)中的至少一个。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设\(K\)是唯一分解整环且\(ab=pc\)。如果\(a,b\)中有一个是零，所需的整除关系自然成立。否则\(c\ne0\)。若
+\begin{equation*}
+a = \prod a _ {i}, \quad b = \prod b _ {j}, \quad c = \prod c _ {k}
+\end{equation*}
+给出\(a, b, c\)的不可约分解，那么在相差一个可逆因子的意义下，有等式\(\prod a_i \cdot \prod b_j=p\prod c_k\)。由分解的唯一性，\(p\)与某个\(a_i\)或\(b_j\)相伴，也就是\(p\)整除\(a\)或\(b\)。
+
+反之，设\(K\)满足\(p|ab \Longrightarrow p|a\)或\(p|b\)，下面证明分解的唯一性。可逆元的分解是空的。使用归纳法，假设\(K\)中凡可分解为\(\leqslant n\)个不可约因子的元素，分解都是唯一的，也就是只相差因子的顺序和可逆因子。现考虑任一非零元素\(a \neq 0\)，它可以分解为\(n + 1\)个不可约因子的乘积。若另一种分解的因子更少，归纳假设已保证分解唯一，所以只须考虑以下情形。每个非空分解所带的单位都可吸收进一个不可约因子，因而可写成
+\begin{equation}\label{book:equation:5:3:2:1}
+a = \prod_ {i = 1} ^ {n + 1} p _ {i} = \prod_ {j = 1} ^ {m + 1} r _ {j}
+\end{equation}
+这给出了\(a\)的两种分解，其中\(m \geqslant n\)。把定理中的条件用于\(p = p_{n+1}\)，可知\(p_{n+1}\)必整除\(r_1, \ldots, r_{m+1}\)中的某一个。重新编号后，可以设\(p_{n+1} | r_{m+1}\)。由于\(r_{m+1}\)不可约，所以\(r_{m+1} = up_{n+1}\)，其中\(u\)是可逆元。由\(K\)中的消去律，见第 \ref{book:chapter:4} 章第 \ref{book:section:4:3} 节定理 \ref{book:statement:4:3:theorem:1}，从式 \eqref{book:equation:5:3:2:1} 得\CJKecglue
+\OriginalAnchor{192}%
+\(\prod_{i=1}^{n} p_{i} = u \prod_{j=1}^{m} r_{j}\)。左边是\(n\)个不可约因子的乘积。由归纳假设可知\(m = n\)，两个分解只相差因子的排列顺序，且对应因子只可能相差可逆因子。 \BookProofEnd{}
+
+在任意整环\(K\)中，非零元素\(a \neq 0\)未必能分解成式 \eqref{book:equation:5:3:1:1} 的形式。更值得注意的是，在有些整环中，分解虽然存在，却不唯一。也就是说，定理 \ref{book:statement:5:3:theorem:1} 中看似显然的条件未必成立。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:5:3:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}考虑虚二次域\(\mathbb{Q}(\sqrt{-5})\)，见第 \ref{book:section:5:1} 节第 \ref{book:subsection:5:1:5} 小节的例子。它的子环\(K = \{a + b\sqrt{-5} \mid a, b \in \mathbb{Z}\}\)是整环。范数\(N(a + b\sqrt{-5}) = a^2 + 5b^2\)对每个非零元素\(\alpha \in K\)都是正整数。若\(\alpha\)在\(K\)中可逆，则\((N(\alpha))^{-1} = N(\alpha^{-1}) \in \mathbb{Z}\)，于是\(N(\alpha) = 1\)。只有\(b = 0, a = \pm 1\)时才会如此。因此，在\(K\)中，与在\(\mathbb{Z}\)中一样，可逆元只有\(\pm 1\)。若\(\alpha = \varepsilon\alpha_1\alpha_2 \ldots \alpha_r \neq 0\)，其中\(\varepsilon = \pm 1\)且各因子均不可逆，则\(N(\alpha) = N(\alpha_1) \ldots N(\alpha_r)\)。由于\(1 < N(\alpha_i) \in \mathbb{N}\)，对固定的\(\alpha\)，因子的个数\(r\)有上界。因此，对给定元素取不可逆因子数最多的分解，就得到\(K\)中的不可约分解。
+
+另一方面，数 9，以及其他一些数，有两个本质不同的不可约分解。
+\begin{equation*}
+9 = 3 \cdot 3 = (2 + \sqrt {- 5}) (2 - \sqrt {- 5}).
+\end{equation*}
+3 与\(2 \pm \sqrt{-5}\)显然不相伴。又因为\(N(3) = N(2 \pm \sqrt{-5}) = 9\)，如果其中一项有分解\(\alpha = \alpha_{1}\alpha_{2}\)，其中\(\alpha = 3\)或\(2 \pm \sqrt{-5}\)，且\(\alpha_{1}, \alpha_{2}\)均不可逆，那么\(9 = N(\alpha) = N(\alpha_{1})N(\alpha_{2})\)，这就要求\(N(\alpha_{i}) = 3\)，\(i = 1, 2\)。然而方程\(x^{2} + 5y^{2} = 3\)没有整数解\(x, y \in \mathbb{Z}\)。由此证明 3 与\(2 \pm \sqrt{-5}\)都不可约。
+
+这个例子引出了关于二次域\(\mathbb{Q}(\sqrt{d})\)的诸多问题，其中有些至今仍未解决。这些问题属于代数数论的研究范围。
+
+在运用定理 \ref{book:statement:5:3:theorem:1} 证明某些环具有唯一分解之前，先介绍几个本身也值得研究的概念。
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:3:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}环中的最大公因子与最小公倍数}{环中的最大公因子与最小公倍数}}
+\textbf{\thesubsection\quad 环中的最大公因子与最小公倍数}\quad 设\(K\)是整环。给定\(a, b \in K\)，若存在元素\(d \in K\)满足以下两个条件，就称\(d\)为\(a\)与\(b\)的一个\Term{最大公因子}{greatest common divisor}，记作 \(\gcd (a, b)\)。
+
+\BookHangingLabel{0}{i)}\(d|a, d|b;\)
+
+\BookHangingLabel{0}{ii)}\(c|a, c|b \Longrightarrow c|d\)。
+
+与\(d\)相伴的任一元素显然也满足 i) 和 ii)。反过来，若\(c\)与\(d\)都是\(a\)和\(b\)的最大公因子，就有\(c|d\)和\(d|c\)，所以\(c\)与\(d\)相伴。记号\(\gcd(a,b)\)可以表示其中任何一个，因而在这一记法中不区分相伴元。在所涉及的最大公因子都存在时，除定义中的 i) 和 ii) 外，它还有以下性质。
+
+\BookHangingLabel{0}{iii)}\OriginalAnchor{193}\(\gcd(a,b)=a\Longleftrightarrow a|b\)；
+
+\BookHangingLabel{0}{iv)}\(\gcd(a,0)=a;\)
+
+\BookHangingLabel{0}{v)}\(\gcd(ta, tb)=t\gcd(a, b);\)
+
+\BookHangingLabel{0}{vi)}\(\gcd(\gcd(a,b),c)=\gcd(a,\gcd(b,c)).\)
+
+这些性质容易验证，留给读者。\BookMarginHint{35}性质 vi) 还让我们可以对任意有限多个元素定义最大公因子。
+
+与最大公因子相对应的概念是\Term{最小公倍数}{least common multiple}\(m = \operatorname{lcm}(a, b)\)，其中\(a, b \in K\)。它由以下两个条件确定，同样只确定到相伴。
+
+i') \(a|m\)，\(b|m\)；
+
+ii') \(a|c, b|c \Longrightarrow m|c\)。
+
+特别地，取\(c = ab\)，即得\(m|ab\)。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设\(a, b\)是整环\(K\)中的元素，并且\(\gcd(a, b)\)与\(\operatorname{lcm}(a, b)\)都存在。
+
+那么，
+
+\BookHangingLabel{0}{a)}\(\operatorname{lcm}(a,b)=0\)当且仅当\(a=0\)或\(b=0\)。
+\BookLabelledDisplay{0}{b)}{%
+a,b\ne0,\quad m=\operatorname{lcm}(a,b),\quad ab=dm\quad\Longrightarrow\quad d=\gcd(a,b).
+}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}结论 a) 可直接由最小公倍数的定义得到。对于 b)，只要验证由\(ab = dm\)确定的元素\(d\)具有性质 i) 和 ii)。条件 i') \(\Longrightarrow m = a'a\)且\(m = b'b\)。所以\(ab = dm = da'a\)。在整环中消去非零因子\(a\)，得到\(b = da'\)，即\(d|b\)。同理，\(ab = dm = db'b\) \(\Longrightarrow a = db'\)，即\(d|a\)。这样就验证了 i)。
+
+再设\(a = fa''\)、\(b = fb''\)，并令\(c = fa''b''\)。于是\(c = ab'' = ba''\)是\(a\)和\(b\)的公倍数。由 ii')，有\(c = c'm\)，其中\(c' \in K\)。于是\(fc'm = fc = f^2a''b'' = ab = dm\)，由于\(m\)非零，可消去\(m\)，得到\(d = fc'\)，即\(f|d\)。这就验证了 ii)。 \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:5:3:definition:unnumbered:p193}{定义}\textbf{\BookStatementHead{definition}{定义}。}若整环中元素\(a, b\)的最大公因子存在，且 \(\gcd (a, b) = 1\)，则称这两个元素互素。
+
+从性质 i)、ii)、i')、ii') 或定理 \ref{book:statement:5:3:theorem:2} 出发，还不能得到计算最大公因子与最小公倍数的算法，也不能无条件地证明它们存在。定理 \ref{book:statement:5:3:theorem:2} 的 b) 只建立了两者的关系。
+
+现在暂且假设\(K\)是唯一分解整环。用\(\mathcal P\)表示\(K\)中这样一个不可约元的集合：\(K\)中每个不可约元都恰与\(\mathcal P\)中的一个元素相伴。写出两个非零元素\(a, b \in K\)的不可约分解时，可以采用来自\(\mathcal P\)的同一组不可约因子，允许把其中一些因子的指数取成零，即
+\begin{equation}\label{book:equation:5:3:3:1}
+\begin{array}{c} a = u p _ {1} ^ {k _ {1}} \dots p _ {r} ^ {k _ {r}}, \qquad b = v p _ {1} ^ {l _ {1}} \dots p _ {r} ^ {l _ {r}}, \\ u | 1, \quad v | 1; \qquad k _ {i} \geqslant 0, \quad l _ {i} \geqslant 0; \qquad p _ {i} \in \mathcal {P}; \qquad 1 \leqslant i \leqslant r. \end{array}
+\end{equation}
+\OriginalParagraphAnchor{194}%
+由定理 \ref{book:statement:5:3:theorem:1} 可得以下容易记住的判据。
+
+整除判据。设\(a, b\)是唯一分解整环\(K\)中写成式 \eqref{book:equation:5:3:3:1} 的两个元素。
+
+有下列结论。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+\(a|b\)当且仅当\(k_i\leqslant l_i\)对所有\(i=1,2,\ldots,\allowbreak r\)都成立。
+
+\item 
+\(\gcd(a,b)=p_1^{s_1}\cdots p_r^{s_r}\)，其中\(s_i=\min\{k_i,l_i\}\)，\(i=1,2,\ldots,\allowbreak r\)。
+
+\item 
+\(\operatorname{lcm}(a,b)=p_1^{t_1}\cdots p_r^{t_r}\)，其中\(t_i=\max\{k_i,l_i\}\)，\(i=1,2,\ldots,\allowbreak r\)。
+
+\end{enumerate}
+也就是说，\(s_{i}\)取两个指数\(k_{i}, l_{i}\)中较小的，而\(t_{i}\)取较大的。特别地，元素\(a, b \in K\)互素，当且仅当一个元素分解中出现的不可约因子都不出现在另一个元素的分解中。
+
+这个整除判据的不足在于，实际求出式 \eqref{book:equation:5:3:3:1} 所示的分解往往十分困难。即使在\(K=\mathbb Z\)中，用不超过给定数\(n\)的素数逐一试除也可能很费工夫。这里还没有用到\(\mathbb Z\)的唯一分解性。好在对于下面要讨论的那些唯一分解整环，可以有效地计算\(\gcd(a,b)\)与\(\operatorname{lcm}(a,b)\)。
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:3:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}欧几里得整环的唯一分解}{欧几里得整环的唯一分解}}
+\textbf{\thesubsection\quad 欧几里得整环的唯一分解}\quad \(\mathbb{Z}\)与\(P[X]\)中的带余除法，见第 \ref{book:chapter:1} 章第 \ref{book:section:1:9} 节第 \ref{book:subsection:1:9:3} 小节和本章第 \ref{book:section:5:2} 节第 \ref{book:subsection:5:2:3} 小节，引导我们考虑满足如下条件的整环\(K\)。给每个非零元素\(a \neq 0\)指定一个非负整数\(\delta(a)\)，即定义映射
+\begin{equation*}
+\delta : K \setminus \{0 \} = K ^ {*} \to \mathbb {N} \cup \{0 \}
+\end{equation*}
+使得
+
+E1) \(\delta(ab)\geqslant\delta(a)\)对任意非零的\(a,b\in K\)成立。
+
+E2) 任给\(a, b \in K\)且\(b \neq 0\)，存在\(q, r \in K\)，其中\(q\)称为商，\(r\)称为余数，使得
+\begin{equation}\label{book:equation:5:3:4:1}
+a=qb+r,\quad r=0\quad \OrLabel\quad \delta(r)<\delta(b).
+\end{equation}
+具有上述性质的整环\(K\)称为\Term{欧几里得整环}{Euclidean domain}。给整数定义\(\delta(a) = |a|\)，其中\(a \in \mathbb{Z}\)。给多项式定义\(\delta(a) = \deg a\)，其中\(a = a(X) \in P[X]\)。这就表明\(\mathbb{Z}\)与\(P[X]\)都是欧几里得整环。
+
+在欧几里得整环中，可以用辗转相除法求\(\gcd(a,b)\)，它也叫欧几里得算法。设\(a\)、\(b\)是欧几里得整环\(K\)中的非零元素。按 E2) 反复作有限次带余除法，可得下面一组等式。\allowbreak
+\OriginalAnchor{195}%
+每个等式都形如式 \eqref{book:equation:5:3:4:1}，最后一个余数为零。
+\begin{equation}\label{book:equation:5:3:5:1}
+\begin{array}{l l} a = q _ {1} b + r _ {1}, & \delta (r _ {1}) <   \delta (b), \\ b = q _ {2} r _ {1} + r _ {2}, & \delta (r _ {2}) <   \delta (r _ {1}), \\ r _ {1} = q _ {3} r _ {2} + r _ {3}, & \delta (r _ {3}) <   \delta (r _ {2}), \\ \dots \dots . & \\ r _ {k - 2} = q _ {k} r _ {k - 1} + r _ {k}, & \delta (r _ {k}) <   \delta (r _ {k - 1}), \\ r _ {k - 1} = q _ {k + 1} r _ {k}, & r _ {k + 1} = 0. \end{array}
+\end{equation}
+这是因为非负整数的严格递减序列\(\delta(b) > \delta(r_{1}) > \delta(r_{2}) > \ldots\)必定终止，而算法只有在某个余数为零时才会停止。
+
+若第一个余数为零，即\(r_1=0\)，则\(b\)整除\(a\)，因而给出了它们的一个最大公因子。否则，最后一个非零余数\(r_{k}\)恰为\(a\)与\(b\)的一个最大公因子，定义见第 \ref{book:subsection:5:3:2} 小节。事实上，由最后一个等式可知\(r_{k}|r_{k-1}\)。从下往上考察等式组 (5)，运用第 \ref{book:subsection:5:3:1} 小节的整除性质 4)，依次得到\(r_{k}|r_{k-1}\)、\(r_{k}|r_{k-2}\)、\(\ldots\)、\(r_{k}|r_{2}\)、\(r_{k}|r_{1}\)，最后得到\(r_{k}|b\)、\(r_{k}|a\)。所以\(r_{k}\)是\(a\)和\(b\)的公因子。反过来，设\(c\)是这两个元素的任一公因子，则\(c|r_{1}\)。从上往下考察等式组 (5)，依次得到\(c|r_{2}\)、\(c|r_{3}\)、\(\ldots\)、\(c|r_{k}\)。因此\(\gcd(a,b)\)存在，且可以取为
+\begin{equation}\label{book:equation:5:3:6:1}
+r _ {k} = \gcd (a, b).
+\end{equation}
+再看等式组 (5) 中的余数\(r_{i}\)。每个余数都能写成前两个余数\(r_{i-1}\)与\(r_{i-2}\)的线性组合，系数属于\(K\)。头两个余数也有这样的表示：\(r_{1}\)可由\(a\)和\(b\)表示为\(r_{1} = a - q_{1}b\)，而\(r_{2}\)可用\(b\)和\(r_{1}\)表示，因此也是\(a\)与\(b\)的线性组合。在表示\(r_{i}\)的等式中，依次用\(r_{i-1}\)、\(r_{i-2}\)关于\(a\)和\(b\)的线性组合替换它们，在\(i = k\)时得到
+\begin{equation}\label{book:equation:5:3:7:1}
+r _ {k} = a u + b v
+\end{equation}
+其中\(u, v \in K\)。
+
+若\(a,b\)中有一个为零，最大公因子可取另一个元素，最小公倍数为零。若\(a,b\)均非零，令\(d=au+bv=\gcd(a,b)\)，取\(m=ab/d\)。则\(m\)是公倍数。对任意公倍数\(w=a\alpha=b\beta\)，有\(wd=ab(u\beta+v\alpha)\)。消去\(d\)即得\(m\mid w\)。由此得到以下结论。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}在欧几里得整环\(K\)中，任意两个元素\(a, b\)都有最大公因子和最小公倍数。用\Term{欧几里得算法}{Euclidean algorithm}可以求出\(u, v \in K\)，使得
+\begin{equation*}
+\gcd (a, b) = a u + b v.
+\end{equation*}
+\OriginalParagraphAnchor{196}%
+特别地，元素\(a, b \in K\)互素，当且仅当存在\(u, v \in K\)，使得
+\begin{equation*}
+a u + b v = 1.
+\end{equation*}
+\BookStatementStart\BookStatementLabel{book:statement:5:3:corollary:unnumbered:p196}{推论}\textbf{\BookStatementHead{result}{推论}。}设\(a, b, c\)为欧几里得整环\(K\)中的元素。
+
+\BookHangingLabel{0}{i)}若\(\gcd(a,b)=1\)且\(\gcd(a,c)=1\)，则\(\gcd(a,bc)=1\)。
+
+\BookHangingLabel{0}{ii)}若\(a|bc\)且\(\gcd(a,b)=1\)，则\(a|c\)。
+
+\BookHangingLabel{0}{iii)}若\(b|a\)、\(c|a\)且\(\gcd(b,c)=1\)，则\(bc|a\)。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} i) 由定理 \ref{book:statement:5:3:theorem:3}，有\(au_1 + bv_1 = 1\)和\(au_2 + cv_2 = 1\)。将两式的左端和右端分别相乘，得到\(a(au_1u_2 + bu_2v_1 + cu_1v_2) + bc(v_1v_2) = 1\)，即得所求结论。
+
+\BookHangingLabel{0}{ii)}由\(au + bv = 1\)得\(ac \cdot u + (bc)v = c\)。又\(bc = aw\)，故\(c = a(cu + wv)\)，即\(a|c\)。
+
+\BookHangingLabel{0}{iii)}由最小公倍数的性质 ii') 得
+\begin{equation*}
+b | a, c | a \Longrightarrow \operatorname{lcm} (b, c) | a \Longrightarrow b c | a,
+\end{equation*}
+其中最后一步用到了\(bc = \gcd(b,c)\operatorname{lcm}(b,c)\)以及题设\(\gcd(b,c) = 1\)。 \BookProofEnd{}
+
+读者不难将定理 \ref{book:statement:5:3:theorem:3} 推广到欧几里得整环中的任意有限个元素。\BookMarginHint{36}
+
+要证明欧几里得整环是唯一分解整环，先证下面的引理。
+
+\BookStatementStart\BookStatementLabel{book:statement:5:3:lemma:unnumbered:p196}{引理}\textbf{\BookStatementHead{result}{引理}。}任一欧几里得整环\(K\)都具有不可约分解，也就是说，\(K\)中的每个非零元素\(a \neq 0\)都可写成式 \eqref{book:equation:5:3:1:1} 的形式。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设非零元素\(a\in K\)有一个真因子\(b\)，即\(a = bc\)，其中\(c\)不可逆，因而\(a\)与\(b\)不相伴。我们证明\(\delta(b) < \delta(a)\)。
+
+由 E1) 直接得到\(\delta(b) \leqslant \delta(bc) = \delta(a)\)。假设\(\delta(b) = \delta(a)\)，则由 E2) 可找到\(q\)和\(r\)，使得\(b = qa + r\)，且\(\delta(r) < \delta(a)\)或\(r = 0\)。\(a\)与\(b\)不相伴，所以\(r = 0\)的情形不可能。同理也有\(1 - qc \neq 0\)。于是，对乘积\(b(1-qc)\)运用 E1)，得到
+\begin{equation*}
+\delta (a) = \delta (b) \leqslant \delta (b (1 - q c)) = \delta (b - q a) = \delta (r) <   \delta (a)
+\end{equation*}
+这就产生了矛盾。因此\(\delta(b) < \delta(a)\)。
+
+若\(a = a_{1}a_{2}\ldots a_{n}\)，且每个\(a_{i}\)都不可逆，则\(a_{m+1}a_{m+2}\ldots a_{n}\)是\(a_{m}a_{m+1}\ldots a_{n}\)的真因子。由上面的结论可得
+\begin{equation*}
+\delta (a) = \delta (a _ {1} a _ {2} \dots a _ {n}) > \delta (a _ {2} \dots a _ {n}) > \dots > \delta (a _ {n}) > \delta (1).
+\end{equation*}
+这一非负整数链严格递减，因而其长度\(n \leqslant \delta(a)\)。所以非零不可逆元\(a\in K\)有一个长度最大的分解。它的各个因子都不可约，否则还可以继续分解。可逆元的分解为空。\BookProofEnd{}
+
+\BookStatementStart\OriginalAnchor{197}\BookNumberedStatement{theorem}{book:statement:5:3:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}每个欧几里得整环 \(K\)都是唯一分解整环，也就是说，分解为不可约因子的方式在相伴和次序的意义下唯一。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}根据引理和定理 \ref{book:statement:5:3:theorem:1} 中的唯一分解判据，只需证明：若\(K\)中的不可约元 \(p\)整除两个元素\(b, c \in K\)的乘积\(bc\)，则\(p\)整除\(b\)或\(c\)。
+
+若\(b = 0\)或\(c = 0\)，结论显然。现设\(bc \neq 0\)，令\(d = \gcd(b,p)\)。\(d\)是不可约元\(p\)的因子，因而它或者等于 1（准确地说是可逆元），或者与\(p\)相伴。第一种情况下，\(b\)与\(p\)互素，由定理 \ref{book:statement:5:3:theorem:3} 的\hyperref[book:statement:5:3:corollary:unnumbered:p196]{推论} ii) 得\(p|c\)。第二种情况下，\(d = up\)且\(u|1\)，所以\(p|b\)。 \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:5:3:corollary:unnumbered:p197}{推论}\textbf{\BookStatementHead{result}{推论}。}\(\mathbb{Z}\)和\(P[X]\)都是唯一分解整环，其中\(P\)为任意域。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}在定义欧几里得整环之后，我们已经为\(\mathbb{Z}\)和\(P[X]\)分别给出了满足 E1) 与 E2) 的自然函数\(\delta\)。因此应用定理 \ref{book:statement:5:3:theorem:4} 即可。\BookProofEnd{}
+
+建议读者分别证明\(\mathbb{Z}\)和\(P[X]\)的唯一分解性，便会发现这个问题其实并不玄奥。\BookMarginHint{37}
+
+当\(n > 1\)时，多项式环\(P[X_{1},\ldots,\allowbreak X_{n}]\)仍是唯一分解整环，却已不是欧几里得整环。\mbox{[IA III]} 将证明这一点，并给出更多欧几里得整环的例子。
+
+\setcounter{subsection}{3}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:3:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}不可约多项式}{不可约多项式}}
+\textbf{\thesubsection\quad 不可约多项式}\quad 将前面不可约元的定义用于多项式环。设\(f\)是环\(P[X]\)中次数为正的多项式。在\(P[X]\)中称它为不可约多项式，也称它在域\(P\)上不可约，条件是不存在能整除它的多项式\(g \in P[X]\)，其次数满足\(0 < \deg g < \deg f\)。特别地，每个一次多项式都不可约。次数\(>1\)的多项式是否不可约、能分解成哪些不可约因子，都与基域\(P\)密切相关。构造复数时见过的多项式\(X^{2} + 1 = (X + i)(X - i)\)就说明了这一点。多项式\(X^{4} + 4\)在\(\mathbb{Q}\)上可约，虽然它的分解不易猜到。
+\begin{equation*}
+X ^ {4} + 4 = (X ^ {2} - 2 X + 2) (X ^ {2} + 2 X + 2).
+\end{equation*}
+右端的两个因式在\(\mathbb{Q}\)上以及在\(\mathbb{R}\)上都不可约，在\(\mathbb{C}\)上则都可约。
+
+正如\(\mathbb{Z}\)中的素数有无穷多个，见第 \ref{book:chapter:1} 章第 \ref{book:section:1:9} 节，任意域\(P\)上的首一不可约多项式也有无穷多个。
+
+\OriginalParagraphAnchor{198}%
+若\(P\)为无限域，只须考察形如\(X - c\)的不可约多项式，其中\(c \in P\)。
+
+若\(P\)为有限域，则可用欧几里得的论证。设已经找到\(n\)个首一不可约多项式\(p_1, \ldots, p_n\)。多项式\(f = p_1 p_2 \ldots p_n + 1\)至少有一个首一不可约因子，因为\(\deg f \geqslant n\)。记这个因子为\(p_{n+1}\)。它与\(p_1, \ldots, p_n\)都不相同。否则，若\(p_{n+1} = p_s\)且\(s \leqslant n\)，便有\(p_s | (f - p_1 \ldots p_n)\)，即\(p_s|1\)。 \BookProofEnd{}
+
+有限域上每个给定次数的多项式只有有限多个。因此可以得出以下结论。
+
+在任意有限域上，都存在次数任意高的不可约多项式。
+
+\mbox{[IA III]} 会把这一结论表述得更精确。
+
+\(\mathbb{Q}\)上的不可约多项式在代数数域理论中有特殊作用。\(\mathbb{Q}[X]\)中的多项式总能乘上一个适当的自然数，化为\(\mathbb{Z}[X]\)中的多项式。于是自然要先弄清在\(\mathbb{Q}\)上与在\(\mathbb{Z}\)上的可约性有何关系。考虑到其他应用，下面将对唯一分解整环\(K\)上的多项式证明一个更一般的命题。
+
+把多项式\(f = a_{0} + a_{1}X + \ldots +a_{n}X^{n}\in K[X]\)的全体系数的最大公因子\(d = d(f)\)称为\Term{多项式的容度}{content of a polynomial}。前面讨论的是两个环元素的最大公因子 \(\gcd (a,b)\)。借助最大公因子的性质 i)–vi)，可以把它推广到整环中任意有限个元素。
+
+如果\(d(f)\)是\(K\)中的可逆元，就称\(f\)为\Term{本原多项式}{primitive polynomial}。
+
+\BookStatementStart\BookStatementLabel{book:statement:5:3:lemma:unnumbered:p198}{引理}\textbf{\BookStatementHead{result}{引理}（高斯）。}设\(K\)为唯一分解整环，且\(f, g \in K[X]\)。则
+\begin{equation*}
+d (f g) \approx d (f) \cdot d (g).
+\end{equation*}
+特别地，两个本原多项式的乘积仍是本原多项式。这里及下文，\(\approx\)表示两边相伴。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}先证最后一个结论。设
+\begin{equation*}
+f = a _ {0} + a _ {1} X + \ldots + a _ {n} X ^ {n}, \quad g = b _ {0} + b _ {1} X + \ldots + b _ {m} X ^ {m}
+\end{equation*}
+是\(K[X]\)中的本原多项式，而其乘积\(fg\)并非本原。于是，存在不可约元\(p \in K\)整除\(d(fg)\)。分别选取最小的指标\(s, t\)，使得\(p \nmid a_s, p \nmid b_t\)。由于\(f\)和\(g\)是本原多项式，这样的指标确实存在。\(X^{s+t}\)在\(fg\)中的系数为
+\begin{equation*}
+c _ {s + t} = a _ {s} b _ {t} + \left(a _ {s + 1} b _ {t - 1} + a _ {s + 2} b _ {t - 2} + \dots\right) + \left(a _ {s - 1} b _ {t + 1} + a _ {s - 2} b _ {t + 2} + \dots\right).
+\end{equation*}
+\OriginalParagraphAnchor{199}%
+按指标的选取，\(i > 0\)时\(a_{s-i}\)和\(b_{t-i}\)都被\(p\)整除，而按假设\(p|c_{s+t}\)。因此有
+\begin{equation*}
+p u = a _ {s} b _ {t} + p v,
+\end{equation*}
+从而\(p|a_{s}b_{t}\)。由于\(K\)是唯一分解整环，必有\(p|a_{s}\)或\(p|b_{t}\)，与指标的选取矛盾。这就证明了所需结论。
+
+下面来看一般情形。若其中一个多项式为零，因 \(d(0)=0\)，两边均为零。以下设两者均非零，把\(f, g \in K[X]\)写成
+\begin{equation*}
+f = d (f) f _ {0}, \quad g = d (g) g _ {0},
+\end{equation*}
+其中\(f_{0}, g_{0}\)是本原多项式。由于\(fg = d(f)d(g) \cdot f_{0}g_{0}\)，且由刚证明的结论有\(d(f_{0}g_{0}) \approx 1\)，可知\(d(fg) \approx d(f)d(g)\)。 \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:5:3:corollary:unnumbered:p199}{推论}\textbf{\BookStatementHead{result}{推论}。}若多项式\(f \in \mathbb{Z}[X]\)在\(\mathbb{Z}\)上不可约，则它在\(\mathbb{Q}\)上仍不可约，前提是 \(\deg f > 0\)。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由定理 \ref{book:statement:5:3:theorem:4} 的\hyperref[book:statement:5:3:corollary:unnumbered:p197]{推论}，\(\mathbb{Z}\)是唯一分解整环，故\hyperref[book:statement:5:3:lemma:unnumbered:p198]{高斯引理}适用于\(\mathbb{Z}[X]\)。假设有分解\(f = gh\)，其中\(f \in \mathbb{Z}[X]\)，而\(g, h \in \mathbb{Q}[X]\)的次数均为正。把等式两边乘上\(g\)和\(h\)的所有系数分母的最小公倍数，可以把它改写为\(af = bg_0h_0\)，其中\(a, b \in \mathbb{Z}\)，\(g_0, h_0\)为\(\mathbb{Z}\)上的本原多项式。由\hyperref[book:statement:5:3:lemma:unnumbered:p198]{高斯引理}有\(a \cdot d(f) = b\)（调整符号即可把相伴写成相等），因而在\(\mathbb{Z}\)上得到分解\(f = d(f)g_0h_0\)。这与\(f\)在\(\mathbb{Z}[X]\)中不可约矛盾。 \BookProofEnd{}
+
+艾森斯坦不可约判别法（Gotthold Eisenstein）。设
+\begin{equation*}
+f (X) = X ^ {n} + a _ {1} X ^ {n - 1} + \dots + a _ {n - 1} X + a _ {n}
+\end{equation*}
+是\(\mathbb{Z}\)上的首一多项式。若\(a_{1},\ldots,\allowbreak a_{n}\)均被某个素数\(p\)整除，但\(a_{n}\)不被\(p^{2}\)整除，则\(f(X)\)在\(\mathbb{Q}\)上不可约。
+
+事实上，若假设结论不成立，则由\hyperref[book:statement:5:3:corollary:unnumbered:p199]{高斯引理的推论}，可以将\(f\)写成\(\mathbb{Z}\)上两个多项式的乘积。
+\begin{equation*}
+f (X) = (X ^ {s} + b _ {1} X ^ {s - 1} + \ldots + b _ {s}) (X ^ {t} + c _ {1} X ^ {t - 1} + \ldots + c _ {t}), \quad s t > 0.
+\end{equation*}
+把整系数多项式的各个系数取模\(p\)，就得到\(\mathbb{Z}_{p}[X]\)中的多项式，且上述分解在这个环中仍成立。根据题设，\(\bar{a}_{i} = \bar{0}\)，其中\(\bar{a}_{i}\)是整数\(a_{i}\)的模\(p\)剩余类。由定理 \ref{book:statement:5:3:theorem:4} 的\hyperref[book:statement:5:3:corollary:unnumbered:p197]{推论}，\(\mathbb{Z}_{p}[X]\)是唯一分解整环。比较下面两种分解，
+\begin{equation*}
+X ^ {s} X ^ {t} = (X ^ {s} + \bar {b} _ {1} X ^ {s - 1} + \dots) (X ^ {t} + \bar {c} _ {1} X ^ {t - 1} + \dots), \quad s + t = n,
+\end{equation*}
+可知\(\bar b_i=\bar 0=\bar c_j\)，即两个因子的非首项系数\(b_{i}, c_{j}\)都被\(p\)整除。这使得\(a_{n} = b_{s}c_{t}\)被\(p^{2}\)整除，与题设矛盾。因此艾森斯坦判别法成立。\BookProofEnd{}
+
+\BookStatementStart\OriginalAnchor{200}\BookStatementLabel{book:statement:5:3:remark:unnumbered}{注}\textbf{\BookStatementHead{neutral}{注}。}首项系数\(a_{0}\)即使不等于 1，只要不被\(p\)整除，这个判别法仍然适用。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:5:3:example:2}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}多项式\(f(X) = X^{p-1} + X^{p-2} + \ldots + X + 1\)在\(\mathbb{Q}\)上不可约，其中\(p\)是任意素数。
+
+只须注意，\(f(X)\)不可约，当且仅当下列多项式不可约。
+\begin{equation*}
+f (X + 1) = \frac {(X + 1) ^ {p} - 1}{(X + 1) - 1} = X ^ {p - 1} + \binom{p}{1} X ^ {p - 2} + \dots + \binom{p}{p - 2} X + \binom{p}{p - 1},
+\end{equation*}
+它除首项外的系数都被\(p\)整除，见第 \ref{book:chapter:4} 章第 \ref{book:section:4:3} 节习题 \ref{book:statement:4:3:exercise:6}，而常数项等于\(p\)。因此可以应用艾森斯坦判别法。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:5:3:exercise:1}证明
+\begin{equation*}
+\begin{array}{l} n \mathbb {Z} + m \mathbb {Z} = \mathbb {Z} \cdot \gcd(n,m), \\ n \mathbb {Z} \cap m \mathbb {Z} = \mathbb {Z} \cdot \operatorname{lcm} (n, m). \end{array}
+\end{equation*}
+\BookExerciseStart{2}{}{book:statement:5:3:exercise:2}设\(f,g\)是\(\mathbb Z[X]\)中的首一多项式，且至少一个次数为正。证明下述结论。若最大公因子可表示为整系数多项式的线性组合，\footnote{译者注。原题遗漏了两个多项式都是常数的情况。若\(f=g=1\)，两个次数限制会迫使\(u=v=0\)。在\(\mathbb Z[X]\)中上述表示须作为假设。比如\(X\)与\(X+2\)的最大公因子为\(1\)，但这两个多项式的任意整系数多项式线性组合在\(X=0\)处的值都是偶数。}即\(\gcd(f, g) = fu + gv\)且\(u,v\in\mathbb Z[X]\)，则可选取系数使\(\deg u < \deg g\)、\(\deg v < \deg f\)。
+
+\BookExerciseStart{3}{}{book:statement:5:3:exercise:3}环\(\mathbb{Z}[\sqrt{-3}]\)与\(\mathbb{Z}_{8}[X]\)是唯一分解整环吗？
+
+\BookExerciseStart{4}{}{book:statement:5:3:exercise:4}在\(\mathbb{Z}[X]\)中将多项式\(X^{n}-1\)分解为不可约因子的乘积，其中\(5 \leqslant n \leqslant 12\)。
+
+\BookExerciseStart{5}{}{book:statement:5:3:exercise:5}证明下列齐次多项式的不可约因子都是齐次的。
+\begin{equation*}
+f (X, Y) = a _ {0} X ^ {n} + a _ {1} X ^ {n - 1} Y + \dots + a _ {n - 1} X Y ^ {n - 1} + a _ {n} Y ^ {n} \in \mathbb {Q} [ X, Y ]
+\end{equation*}
+\BookExerciseContinue{}若\(Y\nmid f\)，证明\(f(X,Y)\)不可约，当且仅当\(f(X,1)=a_{0}X^{n}+a_{1}X^{n-1}+\ldots+a_{n-1}X+a_{n}\in\mathbb{Q}[X]\)不可约。\footnote{译者注。原书遗漏了\(Y\nmid f\)这一条件。例如\(XY\)可约，但\((XY)|_{Y=1}=X\)不可约。若\(Y\nmid f\)，代入\(Y=1\)会保持齐次多项式的总次数，逆操作则是齐次化。}
+
+\BookExerciseStart{6}{}{book:statement:5:3:exercise:6}设\(P\)是域，\(f(X) = \sum_{i \geqslant 0} a_i X^i\)是\(P[[X]]\)中的形式幂级数，见第 \ref{book:section:5:2} 节习题 \ref{book:statement:5:2:exercise:5}。条件\(a_0 \neq 0\)，等价地说\(\omega(f) = 0\)，等价于存在级数\(g(X) \in P[[X]]\)，它逆于\(f: fg = 1\)。例如\((1 - X)^{-1} = \sum_{i \geqslant 0} X^i\)。在相伴的意义下，\(X\)是\(P[[X]]\)中唯一的不可约元。环\(P[[X]]\)是唯一分解整环。证明这些断言。
+
+\BookExerciseStart{7}{}{book:statement:5:3:exercise:7}证明\(\det(x_{ij})=\sum_{\pi\in S_{n}}\varepsilon_{\pi}x_{\pi(1),1}\ldots x_{\pi(n),n}\)是任意域上关于\(n^{2}\)个独立变量\(x_{ij}\)的\(n\)次不可约齐次多项式。
+
+\BookExerciseContinue{}提示。用反证法，假设存在分解
+\begin{equation*}
+\det (x _ {i j}) = g _ {1} (\dots , x _ {i j}, \dots) \times g _ {2} (\dots , x _ {i j}, \dots).
+\end{equation*}
+\BookExerciseContinue{}由于\(\det(x_{ij})\)对任一固定列的变量都是一次齐次多项式，对固定的\(j\)来说，因子\(g_{1}, g_{2}\)中恰有一个是关于\(x_{ij}, 1 \leqslant i \leqslant n\)的一次齐次多项式，而另一个完全不含\(x_{ij}, 1 \leqslant i \leqslant n\)。将列改为行，同样的论证仍适用。不妨设\(x_{11}\)出现在\(g_{1}\)中。那么\(g_{2}\)不含\(x_{1j}, 1 \leqslant j \leqslant n\)。对每个\(j\)，变量\(x_{1j}\)都出现在行列式中，因而也出现在\(g_1\)中。将关于列的论证应用于每个这样的\(j\)，可知\(g_2\)不含\(x_{ij}, 1 \leqslant i, j \leqslant n\)，即\(g_{2}\)是常数。
+
+\setcounter{section}{3}
+\section[\BookHeading{分式域}{分式域}]{分式域}
+\BookSectionLabel{book:section:5:4}
+\OriginalAnchor{201}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:4:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}整环的分式域构造}{整环的分式域构造}}
+\textbf{\thesubsection\quad 整环的分式域构造}\quad 前两节已经证明\(\mathbb{Z}\)与\(P[X]\)具有许多共同性质。接下来我们要把\(P[X]\)嵌入一个域，并使这个域尽可能小。\(\mathbb{Z}\)嵌入\(\mathbb{Q}\)的方式可以作为参照。对任意整环\(A\)解决同样的问题，实际上也不更困难。
+
+考虑集合\(A \times A^{*}\)，其中\(A^{*} = A \setminus \{0\}\)。它的元素是有序对\((a, b)\)，其中\(a, b \in A\)且\(b \neq 0\)。我们要将这个集合分成若干类，规定\((a, b)\)与\((c, d)\)同类当且仅当\(ad = bc\)，记为\((a, b) \sim (c, d)\)。显然总有\((a, b) \sim (a, b)\)。又有\((a, b) \sim (c, d) \Longleftrightarrow (c, d) \sim (a, b)\)。最后，\((a, b) \sim (c, d)\)与\((c, d) \sim (e, f) \Longrightarrow (a, b) \sim (e, f)\)。事实上，由\(ad=bc\)与\(cf=de\)得\(adf = bcf = bde\)，即\(d (af - be) = 0\)。由于\(d \neq 0\)，而\(A\)是整环，可知\(af = be\)，也就是\((a, b) \sim (e, f)\)。因此关系\(\sim\)具有自反性、对称性和传递性。按第 \ref{book:chapter:1} 章第 \ref{book:section:1:6} 节的定义，它是集合\(A \times A^{*}\)上的等价关系，从而把\(A \times A^{*}\)划分为互不相交的等价类。
+
+设\(Q(A)\)为所有等价类组成的集合，也就是说，\(Q(A)\)是\(A \times A^{*} / \sim\)，即集合\(A \times A^{*}\)关于等价关系\(\sim\)的商集。用\([a, b]\)表示有序对\((a, b)\)所在的等价类。按定义，
+\begin{equation}\label{book:equation:5:4:1:1}
+[ a, b ] = [ c, d ] \Longleftrightarrow a d = b c.
+\end{equation}
+在集合\(A \times A^{*}\)上用下式定义加法和乘法。
+\begin{equation*}
+(a, b) + (c, d) = (a d + b c, b d), \quad (a, b) (c, d) = (a c, b d)
+\end{equation*}
+在\(A\)中，\(b \neq 0\)和\(d \neq 0\)保证\(bd \neq 0\)，所以上式给出了封闭的运算。这两个二元运算还能转移到\(Q(A)\)上。为此须证明
+\begin{equation*}
+(a ^ {\prime}, b ^ {\prime}) \sim (a, b) \Longrightarrow \left\{ \begin{array}{l} (a, b) + (c, d) \sim (a ^ {\prime}, b ^ {\prime}) + (c, d), \\ (a, b) \cdot (c, d) \sim (a ^ {\prime}, b ^ {\prime}) \cdot (c, d). \end{array} \right.
+\end{equation*}
+这也就是要验证
+\begin{equation*}
+\begin{array}{c} (a d + b c) b ^ {\prime} d = (a ^ {\prime} d + b ^ {\prime} c) b d, \\ a c \cdot b ^ {\prime} d = a ^ {\prime} c \cdot b d, \end{array}
+\end{equation*}
+这两个等式直接由\(a'b = ab'\)推出。同理，将\((c, d)\)换成\((c', d')\)也不改变结果，只要\(cd' = c'd\)。因此，\(Q(A)\)上的加法和乘法\CJKglue
+\OriginalAnchor{202}%
+与各等价类中代表元的选取无关，且由下式给出
+\begin{equation}\label{book:equation:5:4:2:1}
+[ a, b ] + [ c, d ] = [ a d + b c, b d ], \quad [ a, b ] [ c, d ] = [ a c, b d ].
+\end{equation}
+这里本可写作\([a, b] \oplus [c, d]\)和\([a, b] \odot [c, d]\)。为简便，改用通常的加法和乘法记号代替\(\oplus\)与\(\odot\)，不会引起混淆。
+
+现在验证\(Q(A)\)连同式 \eqref{book:equation:5:4:2:1} 的运算构成一个域。例如，由等式
+\begin{equation*}
+\begin{array}{l} [ a, b ] + ([ c, d ] + [ e, f ]) = [ a, b ] + [ c f + d e, d f ] = [ a d f + b c f + b d e, b d f ], \\ ([ a, b ] + [ c, d ]) + [ e, f ] = [ a d + b c, b d ] + [ e, f ] = [ a d f + b c f + b d e, b d f ] \end{array}
+\end{equation*}
+可知加法满足结合律。乘法结合律显然成立。再结合下列关系
+\begin{equation*}
+\begin{aligned}
+([a,b]+[c,d])\cdot[e,f]&=[ade+bce,bdf],\\
+[a,b][e,f]+[c,d][e,f]&=[adef+bcef,bfdf]\\
+&=[(ade+bce)f,(bdf)f].
+\end{aligned}
+\end{equation*}
+与式 \eqref{book:equation:5:4:1:1} 中的等价类相等条件，就可验证分配律。
+
+加法与乘法的交换律也同样容易验证。加法零元是类\([0,1]\)，因为\([0,1]+[a,b]=[a,b]\)。乘法单位元是类\([1,1]\)。又有\(-[a,b]=[-a,b]\)，因为\([a,b]+[-a,b]=[0,b^{2}]=[0,1]\)。综上，\(Q(A)\)是含幺交换环。若\([a,b]\neq[0,1]\)，则\(A\)中\(a\neq0\)。于是\([b,a]\in Q(A)\)且\([a,b][b,a]=[1,1]\)，所以\([a,b]\neq[0,1]\)的乘法逆元就是\([b,a]\)。由此证明\(Q(A)\)是一个域。
+
+对应\(a \mapsto [a,1]\)给出了单射\(f: A \to Q(A)\)。它实际上是一个环单同态，满足\((f(a+b) = f(a) + f(b), f(ab) = f(a)f(b); a \neq b \implies f(a) \neq f(b))\)。对任意元素\(x = [a,b] \in Q(A)\)，有
+\begin{equation*}
+[ b, 1 ] x = [ a, 1 ],
+\end{equation*}
+所以\(x\)可以写成\(f(a)/f(b)\)，即\(f(A)\)中两个元素之商。由此称\(Q(A)\)为环\(A\)的\Term{分式域}{field of fractions}。
+
+可以把每个元素\(a \in A\)与它的像\(f(a) = [a, 1] \in Q(A)\)视为同一个元素，即用\(f(A)\)代表\(A\)。也可以换一种做法，把每个\([a, 1] \in Q(A)\)换成\(a \in A\)，保持域\(Q(A)\)的其他元素不变，并在式 \eqref{book:equation:5:4:2:1} 中作相应的替换，即令
+\begin{equation*}
+a + [ b, c ] = [ a c + b, c ], \quad a [ b, c ] = [ a b, c ].
+\end{equation*}
+这样，整环\(A\)便成为一个域的子环，这个域与\(Q(A)\)同构，通常也用\(Q(A)\)表示。作了这样的等同以后，可以把其中的元素\CJKecglue
+\OriginalAnchor{203}%
+\([a,b]\)称为分式，简写成我们熟悉的形式
+\begin{equation*}
+[ a, b ] = \frac {a}{b}.
+\end{equation*}
+显然，上面对类\([a, b]\)定义的运算规则，就是域内分式的运算规则，见第 \ref{book:chapter:4} 章第 \ref{book:section:4:3} 节第 \ref{book:subsection:4:3:4} 小节的式 \eqref{book:equation:4:3:8:1}。我们由此证明了下列定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:4:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}对每个整环\(A\)，存在一个分式域，也称商域，记为\(Q(A)\)。它的元素形如\(a/b\)，其中\(a \in A\)且\(0 \neq b \in A\)。分式的运算由式 \eqref{book:equation:5:4:1:1} 与式 \eqref{book:equation:5:4:2:1} 给出，其中取\([a, b] = a/b\)。
+
+数学中常用到分式域。例如，域\(\mathbb{Q}\)就是分式域\(Q(\mathbb{Z})\)，即对整环\(\mathbb{Z}\)所得的分式域。等式\(Q(A) \cong A\)在\(A\)本身是域时成立。请自行验证。\BookMarginHint{38}
+
+\BookStatementStart\BookStatementLabel{book:statement:5:4:remark:unnumbered:p203}{注}\textbf{\BookStatementHead{neutral}{注}。}设整环\(A\)是域\(P\)的一个子环，而且每个元素\(x \in P\)都能写成分式\(a/b\)，其中\(a \in A\)且\(0 \neq b \in A\)。可以证明\(P \cong Q(A)\)。例如，\(\mathbb{Q}(\sqrt{d}) = Q(\mathbb{Z}[\sqrt{d}])\)。
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:4:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}有理分式域}{有理分式域}}
+\textbf{\thesubsection\quad 有理分式域}\quad 设\(P\)是域，\(P[X]\)是\(P\)上的多项式环。分式域\(Q(P[X])\)由\(P[X]\)构造，记为\(P(X)\)。把方括号换成圆括号，便得到关于变量\(X\)、系数在\(P\)中的\Term{有理分式域}{rational function field}的记号。
+
+有理分式域\(P(X)\)总有无穷多个元素，其特征与\(P\)的特征相同。域\(\mathbb{F}_{p}(X)\)就是一个具有特征\(p > 0\)的无限域。
+
+\(P(X)\)中的每个有理分式有许多种写法。可以简写作\(f/g\)，也可以写作\(\frac{f}{g}\)，其中\(f, g\)是环\(P[X]\)中的多项式，\(g \neq 0\)。按定义，\(f/g = f_1/g_1 \Longleftrightarrow fg_1 = f_1g\)。自然把\(f\)与\(g\)分别称为分式\(f/g\)的分子与分母。把分子与分母同时乘以同一个非零多项式，或者约去它们的任一公因子，都不改变分式。特别地，整数\(\deg f - \deg g\)与非零有理分式所选的表示\(f/g\)无关。这个整数称为分式的次数。关于变量\(X\)的有理分式，如果分子与分母互素，就称为既约。如果把分子和分母同乘\(P\)中一个非零标量所得的写法视为相同，则每个有理分式\(f/g\)的既约表示都是唯一的。事实上，将\(f\)与\(g\)同除以\(\gcd(f,g)\)，就得到既约分式。两个既约分式若有\(f/g = f_1/g_1\)，这一等式\CJKglue
+\OriginalAnchor{204}%
+可以写成\(fg_1 = f_1g\)，从而\(f=cf_1\)，其中\(c\in P^*\)，并有\(g=cg_1\)。这里可用第 \ref{book:section:5:3} 节定理 \ref{book:statement:5:3:theorem:4} 的\hyperref[book:statement:5:3:corollary:unnumbered:p197]{推论}。
+
+若\(\deg(f/g) = \deg f - \deg g < 0\)，则称分式\(f/g\)为\Term{真分式}{proper rational fraction}。由于已经约定\(\deg 0 = -\infty\)，零多项式也算作真分式。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:4:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\(P(X)\)中的每个有理分式都能唯一地表示为一个多项式与一个真分式的和。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}对分式\(f/g\)的分子与分母应用带余除法，得到\(f = qg + r\)，其中\(\deg r < \deg g\)。于是\(f/g = q + r/g\)就是所求的表示。把它同任何一个同样的表示\(f/g = \bar{q} + \bar{r}/\bar{g}\)比较，其中\(\bar{q}, \bar{r}, \bar{g} \in P[X]\)且\(\deg \bar{r} < \deg \bar{g}\)，便得到
+\begin{equation*}
+\bar {q} - q = \frac {r}{g} - \frac {\bar {r}}{\bar {g}} = \frac {r \bar {g} - \bar {r} g}{g \bar {g}}.
+\end{equation*}
+由于\(\bar{q}-q\in P[X]\)，而
+\begin{equation*}
+\deg \Big (\frac {r \bar {g} - \bar {r} g}{g \bar {g}} \Big) = \deg (r \bar {g} - \bar {r} g) - \deg g - \deg \bar {g} <   0,
+\end{equation*}
+所以只能有\(\bar{q}-q=0\)与\(r/g=\bar{r}/\bar{g}\)。 \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:5:4:remark:unnumbered:p204}{注}\textbf{\BookStatementHead{neutral}{注}。}所有真分式的集合\(P_{0}(X)\)，按\(P(X)\)中的加法与乘法运算，构成一个没有乘法单位元的环。
+
+事实上，取\(f_{1}/g_{1}\)、\(f_{2}/g_{2} \in P_{0}(X)\)。由于
+\begin{equation*}
+\deg f _ {1} f _ {2} = \deg f _ {1} + \deg f _ {2} <   \deg g _ {1} + \deg g _ {2} = \deg g _ {1} g _ {2},
+\end{equation*}
+可知
+\begin{equation*}
+\left(\frac {f _ {1}}{g _ {1}}\right) \left(\frac {f _ {2}}{g _ {2}}\right) = \frac {f _ {1} f _ {2}}{g _ {1} g _ {2}} \in P _ {0} (X).
+\end{equation*}
+此外，
+\begin{equation*}
+\frac {f _ {1}}{g _ {1}} \pm \frac {f _ {2}}{g _ {2}} = \frac {f _ {1} g _ {2} \pm f _ {2} g _ {1}}{g _ {1} g _ {2}} \in P _ {0} (X),
+\end{equation*}
+因为两个加项\(f_{1}g_{2}\)与\(f_{2}g_{1}\)的次数都严格小于分母\(g_{1}g_{2}\)的次数。定理 \ref{book:statement:5:4:theorem:2} 前已约定\(0\in P_0(X)\)，但\(1\notin P_0(X)\)。乘法也不可能有别的单位元，因为在域中消去任意一个非零真分式，就会发现这个单位元必等于\(1\)。 \BookProofEnd{}
+
+到目前为止，我们一直在强调\(\mathbb{Z}\)与\(P[X]\)这两个环多么相似。转到它们的分式域，就会出现一个显著的区别：\(\mathbb{Q}\)中的真分数不构成环。例如，
+\begin{equation*}
+\frac {2}{3} + \frac {3}{5} = \frac{19}{15}.
+\end{equation*}
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:4:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}部分分式}{部分分式}}
+\textbf{\thesubsection\quad 部分分式}\quad 真分式\(f/g \in P(X)\)称为\Term{部分分式}{partial fraction}，如果\(g = p^n\)且\(n \geqslant 1\)，其中\(p=p(X)\)为首一不可约多项式，并且\(\deg f < \deg p\)。
+
+\OriginalParagraphAnchor{205}%
+以下是有理分式的基本定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:4:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}每个真分式都可以分解为分母各不相同、分子均非零的部分分式之和。除加项次序外，这种分解唯一。零的分解是空和。\footnote{译者注。为保证分解的唯一性，分母中的不可约多项式取首项系数为\(1\)，把分母相同的项合并，并删去零项。证明的第 1 步要用\(g_1\)的次数来限制分子之差的次数，原书在此处写成\(g\)。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设\(f/g \in P(X)\)是给定的真分式。不失一般性，可以假定\(g\)是首一多项式。若\(\lambda \neq 0\)是\(g\)的首项系数，只需把\(f/g\)换成与之相等的分式\(\lambda^{-1}f/\lambda^{-1}g\)。下面分几步证明。
+
+第 1 步。设\(g = g_{1}g_{2}\)是两个互素的首一多项式的乘积。那么有
+\begin{equation}\label{book:equation:5:4:3:1}
+\frac {f}{g _ {1} g _ {2}} = \frac {f _ {1}}{g _ {1}} + \frac {f _ {2}}{g _ {2}},
+\end{equation}
+其中右边两个分式都是真分式，并且这种表示是唯一的。
+
+事实上，由\(g_{1}, g_{2}\)互素和第 \ref{book:section:5:3} 节定理 \ref{book:statement:5:3:theorem:3}，可得\(1 = u_{1}g_{1} + u_{2}g_{2}\)，其中\(u_{1}, u_{2} \in P[X]\)。等式两边同乘\(f\)，得到\(f = fu_{1}g_{1} + fu_{2}g_{2}\)。设\(fu_{2} = qg_{1} + f_{1}\)，其中\(\deg f_{1} < \deg g_{1}\)，这是用\(fu_{2}\)除以\(g_{1}\)所得的带余除法等式。于是\(f = f_{1}g_{2} + f_{2}g_{1}\)，其中\(f_{2} = fu_{1} + qg_{2}\)。等式两边同除以\(g_{1}g_{2}\)，即各项先同用分母\(g_{1}g_{2}\)再消去相应的因子，就得到所求的分解 \eqref{book:equation:5:4:3:1}。按照构造，\(f_{1}/g_{1} \in P_{0}(X)\)，即它是真分式。再根据第 \ref{book:subsection:5:4:2} 小节末尾的注，有\(f_{2}/g_{2} = f/g - f_{1}/g_{1} \in P_{0}(X)\)。
+
+设除分解 \eqref{book:equation:5:4:3:1} 外，还有另一个真分式分解\(f/g = f_{1}^{\prime}/g_{1} + f_{2}^{\prime}/g_{2}\)。由等式\(f_{1}/g_{1} + f_{2}/g_{2} = f_{1}^{\prime}/g_{1} + f_{2}^{\prime}/g_{2}\)可得
+\begin{equation*}
+(f _ {1} - f _ {1} ^ {\prime}) g _ {2} = (f _ {2} ^ {\prime} - f _ {2}) g _ {1}.
+\end{equation*}
+由于\((f_{1}-f_{1}^{\prime})g_{2}\)能被\(g_{1}\)整除，且\(g_{1}, g_{2}\)互素，因此差\(f_{1}-f_{1}^{\prime}\)也能被\(g_{1}\)整除。但\(\deg(f_1-f^{\prime}_1)<\deg g_1\)，所以\(f_{1}-f_{1}^{\prime}=0\)。分解 \eqref{book:equation:5:4:3:1} 的唯一性得证。
+
+第 2 步。设真分式\(f/g\)的首一分母\(g\)有标准分解
+\begin{equation}\label{book:equation:5:4:4:1}
+g = p _ {1} ^ {n _ {1}} p _ {2} ^ {n _ {2}} \dots p _ {m} ^ {n _ {m}}
+\end{equation}
+其中各因子是\(P\)上两两不同的首一不可约多项式\(p_{1}(X), p_{2}(X), \ldots, p_{m}(X)\)的幂。那么存在唯一的分解
+\begin{equation*}
+\frac {f}{g} = \sum_ {i = 1} ^ {m} \frac {f _ {i}}{p _ {i} ^ {n _ {i}}}
+\end{equation*}
+\OriginalAnchor{206}
+把原分式写成真分式\(f_{i}/p_{i}^{n_{i}}\)的和，这些分式也叫初等主分式。
+
+对\(m\)归纳即可得到此结论。\(m=1\)的情形一目了然，而归纳步骤来自第 1 步
+\begin{equation*}
+\frac {f}{g} = \frac {f _ {1}}{p _ {1} ^ {n _ {1}}} + \frac {f _ {0}}{p _ {2} ^ {n _ {2}} \cdots p _ {m} ^ {n _ {m}}} = \frac {f _ {1}}{p _ {1} ^ {n _ {1}}} + \left(\frac {f _ {2}}{p _ {2} ^ {n _ {2}}} + \dots + \frac {f _ {m}}{p _ {m} ^ {n _ {m}}}\right).
+\end{equation*}
+由于\(f_{1}\)与\(f_{0}\)唯一确定，归纳假设又保证\(f_{2}, \ldots, f_{m}\)也唯一确定。
+
+第 3 步。每个初等主分式\(a/p^{n}\)都能唯一表示为部分分式之和。
+
+\(n=1\)的情形显然。若\(n\ge2\)，按假设\(\deg a<n\deg p\)，逐次作带余除法得到一组等式
+\begin{equation*}
+\begin{gathered} r_0=a,\qquad r_{n-1}=q_n, \\ r_{j-1}=q_jp^{n-j}+r_j,\qquad \deg r_j<(n-j)\deg p,\quad 1\leqslant j<n. \end{gathered}
+\end{equation*}
+这里的次数限制 \(\deg q_{i} < \deg p\)对每个\(q_{1}, \ldots, q_{n}\)都成立。这些多项式由上述算法唯一确定。因此
+\begin{equation*}
+a=\sum_{j=1}^n q_jp^{n-j},
+\end{equation*}
+从而
+\begin{equation*}
+\frac{a}{p^n}=\sum_{j=1}^n\frac{q_j}{p^j}.
+\end{equation*}
+因为\(\deg q_{i} < \deg p\)，所以\(q_{i}/p^{i}\)是部分分式。按构造，这些分式均唯一确定，类似于整数的二进制或十进制表示。
+
+第 4 步。前 1–3 步给出分解的存在性。比较两个分解时，取它们的一个公分母，使每个出现的不可约因子都取其中较大的幂次。必要时补上零项。由第 2 步和第 3 步，相应的分子全部相同。 \BookProofEnd{}
+
+由定理 \ref{book:statement:5:4:theorem:3} 的证明可见，若\(f/g\)是真分式，且已知\(g\)的标准分解 \eqref{book:equation:5:4:4:1}，那么它的部分分式分解只可能含有以下分母\(p_{1}^{n_{1}}, p_{1}^{n_{1}-1}, \ldots, p_{1}; \ldots; p_{m}^{n_{m}}, p_{m}^{n_{m}-1}, \ldots, p_{m}\)。
+
+部分分式在代数中的用处相对有限，可以用来构造一些环。它们在分析中有重要的应用，这是因为域\(\mathbb{C}\)与\(\mathbb{R}\)上的不可约多项式具有特殊形式。第 \ref{book:chapter:6} 章将进一步讨论这一点。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\OriginalAnchor{207}
+\BookExerciseStart{1}{}{book:statement:5:4:exercise:1}构造分式域\(\mathbb{R}((X))\)，即形式幂级数环\(\mathbb{R}[[X]]\)的分式域，其中以\(X\)为不定元，系数在域\(\mathbb{R}\)中。用第 \ref{book:section:5:3} 节习题 \ref{book:statement:5:3:exercise:6} 证明，\(\mathbb{R}((X))\)中的每个元素都是\Term{形式洛朗级数}{formal Laurent series}，原书称亚纯幂级数，形如
+\begin{equation*}
+\begin{array}{c} \varphi (X) = a _ {- m} X ^ {- m} + a _ {- m + 1} X ^ {- m + 1} + \ldots \\ \qquad \qquad \qquad \dots + a _ {- 1} X ^ {- 1} + a _ {0} + a _ {1} X + a _ {2} X ^ {2} + \ldots , \qquad a _ {i} \in \mathbb {R}, \end{array}
+\end{equation*}
+\BookExerciseContinue{}即只允许有限多个负指数。换言之，\(\varphi(X)=X^{-m}f(X)\)，其中\(f(X)\)是\(\mathbb{R}[[X]]\)中的普通形式幂级数。
+
+\BookExerciseStart{2}{}{book:statement:5:4:exercise:2}设无穷实数列\(a_{0}, a_{1}, a_{2}, \ldots\)从某一项起是周期的。证明幂级数\(f(X) = a_{0} + a_{1}X + a_{2}X^{2} + \ldots\)可以写成\(\mathbb{R}(X)\)中的一个有理分式。
+
+\BookExerciseStart{3}{}{book:statement:5:4:exercise:3}考虑形如\(f/p^n\)的部分分式，其中\(p\)是固定的首一不可约多项式，\(n\ge1\)可以任取。证明这些分式的线性生成空间是\(P_{0}(X)\)的子环，见第 \ref{book:subsection:5:4:2} 小节末尾的注。
+
+\BookExerciseStart{4}{}{book:statement:5:4:exercise:4}在习题 \ref{book:statement:5:4:exercise:3} 的情形下，证明\(P = \mathbb{Z}_3\)上形如
+\begin{equation*}
+\frac {a _ {1} X + b _ {1}}{X ^ {2} + 1} + \frac {a _ {2} X + b _ {2}}{(X ^ {2} + 1) ^ {2}} + \dots , \quad a _ {i}, b _ {i} \in \mathbb {Z} _ {3},
+\end{equation*}
+\BookExerciseContinue{}的部分分式的有限和构成一个环\(K\)。它有一条无限递降的子环链
+\begin{equation*}
+K = K _ {1} \supset K _ {2} \supset \dots \supset K _ {N} \supset \dots
+\end{equation*}
+\BookExerciseContinue{}其中子环\(K_{N}\)由分式\((aX+b)/(X^{2}+1)^{n}, n \geqslant N\)线性生成。

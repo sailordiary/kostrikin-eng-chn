@@ -1,0 +1,18 @@
+% Figure 16, source p. 143. The three reflection axes.
+\begin{tikzpicture}[book diagram,scale=1.13]
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (3,0);
+  \coordinate (C) at (1.5,{1.5*sqrt(3)});
+  \coordinate (P) at (2.25,{0.75*sqrt(3)});
+  \coordinate (Q) at (0.75,{0.75*sqrt(3)});
+  \coordinate (R) at (1.5,0);
+  \draw (A)--(B)--(C)--cycle;
+  \draw[dashed] (A)--(P) (B)--(Q);
+  \draw (C)--(R);
+  \node[below left] at (A) {$1$};
+  \node[below right] at (B) {$2$};
+  \node[above] at (C) {$3$};
+  \node[above right] at (P) {$1'$};
+  \node[above left] at (Q) {$2'$};
+  \node[below] at (R) {$3'$};
+\end{tikzpicture}

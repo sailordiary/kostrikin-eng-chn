@@ -1,0 +1,199 @@
+\BookSolutionSection{1}{1}{抽象向量空间}
+
+\BookSolution{1.1.1}
+按通常的矩阵或多项式运算检验向量子空间条件。
+
+\BookHangingLabel{1}{a)}
+若 \(r=0\)，集合只有零矩阵，是向量空间。若 \(r>0\)，集合不含零矩阵，因而不是向量空间。
+
+\BookHangingLabel{1}{b)}
+是。若 \(A,B\) 对称，则
+\({}^t(\alpha A+\beta B)=\alpha\,{}^tA+\beta\,{}^tB=\alpha A+\beta B\)，且零矩阵对称。
+
+\BookHangingLabel{1}{c)}
+是。反对称矩阵是线性映射 \(A\mapsto{}^tA+A\) 的核。
+
+\BookHangingLabel{1}{d)}
+若 \(n\geqslant2\)，取 \(A=\operatorname{diag}(1,0,\ldots,0)\)、\(B=E-A\)。两者都奇异，但 \(A+B=E\) 可逆。若 \(n=1\)，集合为零空间。
+
+\BookHangingLabel{1}{e)}
+是。迹是线性泛函，迹为零的矩阵构成它的核。
+
+\BookHangingLabel{1}{f)}
+不是。零矩阵的迹为 \(0\)，故不在其中。
+
+\BookHangingLabel{1}{g)}
+是。题中的多项式恰为 \(\sum_{i=1}^n a_i(1-t^i)\)，它们构成 \(1-t,\ldots,1-t^n\) 的线性生成空间。
+
+\BookSolution{1.1.2}
+每一个坐标有 \(p\) 种选择，故共有 \(p^n\) 个向量。取 \(\alpha_j\ne0\)，任意指定其余 \(n-1\) 个坐标后，方程唯一确定
+\[
+x_j=-\alpha_j^{-1}\sum_{i\ne j}\alpha_i x_i.
+\]
+因此恰有 \(p^{n-1}\) 个解。
+
+\BookSolutionSection{1}{2}{维数与基}
+
+\BookSolution{1.2.1}
+顺次选取 \(V\) 中的 \(k\) 个线性无关向量。已选的 \(i\) 个向量的线性生成空间含 \(q^i\) 个元素，故下一向量有 \(q^n-q^i\) 种选法。每个 \(k\) 维向量子空间在自身内部恰有 \(\prod_{i=0}^{k-1}(q^k-q^i)\) 组有序基。将有序线性无关组的数目除以每个子空间的有序基数，得到
+\[
+\prod_{i=0}^{k-1}\frac{q^n-q^i}{q^k-q^i}.
+\]
+
+\BookSolution{1.2.2}
+记 \(E_{ij}\) 为矩阵单位。
+
+\BookHangingLabel{1}{a)}
+基可取 \(E_{ii}\) 及 \(E_{ij}+E_{ji}\)（\(i<j\)），维数为 \(n(n+1)/2\)。
+
+\BookHangingLabel{1}{b)}
+对角元为零，其余元素由严格上三角部分决定。基为 \(E_{ij}-E_{ji}\)（\(i<j\)），维数为 \(n(n-1)/2\)。
+
+\BookHangingLabel{1}{c)}
+迹映射非零，因为 \(\operatorname{tr}E_{11}=1\)，所以其核的维数为 \(n^2-1\)。一组基是所有 \(E_{ij}\)（\(i\ne j\)）和 \(E_{ii}-E_{nn}\)（\(1\leqslant i<n\)）。
+
+\BookSolution{1.2.3}
+由因式定理，\(f(1)=0\) 等价于 \(f=(t-1)g\)，其中 \(g\) 的次数至多 \(n-1\)。乘以 \(t-1\) 是从该 \(g\) 空间到所求空间的线性同构，故维数为 \(n\)，一组基为
+\[
+t-1,\ t(t-1),\ldots,t^{n-1}(t-1).
+\]
+
+\BookSolution{1.2.4}
+若和为直和，则零向量只有全零分解。若 \(u_i\in(U_1+\cdots+U_{i-1})\cap U_i\)，写 \(u_i=u_1+\cdots+u_{i-1}\)，则 \(u_1+\cdots+u_{i-1}-u_i=0\)，故 \(u_i=0\)。
+
+反过来，设所有这些交都为零，并有 \(u_1+\cdots+u_m=0\)，其中 \(u_i\in U_i\)。由
+\(u_m=-\sum_{j<m}u_j\in (U_1+\cdots+U_{m-1})\cap U_m\)，得到 \(u_m=0\)。依次对 \(u_{m-1},u_{m-2},\ldots\) 作同样的推理，得各项均为零，故和为直和。
+
+\BookSolution{1.2.5}
+按本书的约定，第 \(j\) 列是新基向量 \((t-\alpha)^{j-1}\) 在旧基中的坐标。将它按二项式定理展开，得到上三角矩阵 \(A\)，其中
+\[
+A_{ij}=
+\begin{cases}
+\binom{j-1}{i-1}(-\alpha)^{j-i},& i\leqslant j,\\
+0,&i>j.
+\end{cases}
+\]
+它将新坐标列送到旧坐标列。将 \(t^{j-1}=((t-\alpha)+\alpha)^{j-1}\) 展开可见，逆矩阵由上式把 \(-\alpha\) 换成 \(\alpha\) 得到。
+
+\BookSolution{1.2.6}
+令 \(d=\deg f\)。因为 \(f\) 在 \(\mathbb Q[t]\) 中不可约且 \(f(\theta)=0\)，其首一化是 \(\theta\) 在 \(\mathbb Q\) 上的最小多项式。把任意 \(g\in\mathbb Q[t]\) 除以 \(f\)，在 \(\theta\) 处代入即可用次数小于 \(d\) 的余式表示 \(g(\theta)\)。另一方面，次数小于 \(d\) 的非零多项式不能以 \(\theta\) 为根。因此
+\(1,\theta,\ldots,\theta^{d-1}\) 构成一组基，维数为 \(d\)。
+
+\BookSolution{1.2.7}
+在 \(\mathbb R^2\) 中取 \(U=\mathbb R(1,0)\)、\(W_1=\mathbb R(0,1)\)、\(W_2=\mathbb R(1,1)\)。\(W_1,W_2\) 都与 \(U\) 相交于零，且都与 \(U\) 张成 \(\mathbb R^2\)。故
+\(U\oplus W_1=\mathbb R^2=U\oplus W_2\)，但 \(W_1\ne W_2\)。
+
+\BookSolution{1.2.8}
+把 \(\mathfrak K[t]\) 的单项式基按是否属于 \(L\) 分成两组。属于 \(L\) 的这一组张成 \(L\)，其余单项式的陪集便构成商空间的一组基。
+
+\BookHangingLabel{1}{a)}
+基为 \(\overline{t^n},\overline{t^{n+1}},\ldots\)，故无限维。
+
+\BookHangingLabel{1}{b)}
+基为 \(\overline1,\overline t,\ldots,\overline{t^{n-1}}\)，故维数为 \(n\)。这也可由除以 \(t^n\) 后的唯一余式看出。
+
+\BookHangingLabel{1}{c)}
+\(L\) 由偶数次幂张成，故 \(\overline t,\overline{t^3},\overline{t^5},\ldots\) 构成一组基，商空间无限维。
+
+\BookSolution{1.2.9}
+考虑映射
+\[
+V/(U\cap W)\xrightarrow{\ i\ } V/U\oplus V/W
+\xrightarrow{\ d\ } V/(U+W),
+\]
+其中 \(i(x+U\cap W)=(x+U,x+W)\)，而
+\(d(x+U,y+W)=x-y+(U+W)\)。两映射均定义明确。\(i\) 是单射，\(d\) 是满射，且 \(d\circ i=0\)。若 \(d(x+U,y+W)=0\)，则 \(x-y=u+w\)（\(u\in U,\ w\in W\)），从而 \(z=x-u=y+w\) 满足 \(i(z+U\cap W)=(x+U,y+W)\)。因此 \(\ker d=\operatorname{Im}i\)。中间空间有限维，对 \(d\) 应用秩与核维数公式即得所求等式。
+
+\BookSolution{1.2.10}
+对于半幻方，可任取左上角的 \((n-1)\times(n-1)\) 个元素和公共行列和 \(s\)。前 \(n-1\) 行的末列由行和确定，前 \(n-1\) 列的末行由列和确定。设所取方块的总和为 \(T\)，则由最后一行或最后一列得右下角元素均为 \((2-n)s+T\)。因而
+\[
+\dim\operatorname{SMag}_n(\mathbb Q)=(n-1)^2+1.
+\]
+
+令 \(\sigma(A)\) 为副对角线元素和。半幻方成为幻方的附加条件是 \(\operatorname{tr}A-s=\sigma(A)-s=0\)。在由 \(E,D\) 张成的空间上，这两个线性泛函的值分别组成列向量 \((n-1,d-1)^t\) 与 \((d-1,n-1)^t\)，其中 \(d=\operatorname{tr}D\)，在奇数阶为 \(1\)，偶数阶为 \(0\)。当 \(n\geqslant3\) 时，两列组成的矩阵行列式为 \((n-1)^2-(d-1)^2>0\)，所以两个附加条件独立，幻方空间维数为 \((n-1)^2-1\)。当 \(n=1,2\) 时，幻方空间均由全 \(1\) 矩阵 \(S\) 张成。于是 \(n=3\) 时半幻方与幻方的维数分别为 \(5,3\)，\(n=4\) 时分别为 \(10,8\)。
+
+\BookSolution{1.2.11}
+沿用上一题的记号，令
+\(\Phi(A)=(\operatorname{tr}A-s,\sigma(A)-s)\)。其核为幻方空间，而 \(\Phi(E),\Phi(D)\) 构成 \(\mathbb Q^2\) 的一组基。对任意半幻方 \(A\)，存在唯一的 \(\alpha,\beta\) 使 \(\Phi(A)=\alpha\Phi(E)+\beta\Phi(D)\)。于是 \(A-\alpha E-\beta D\) 是幻方，且 \(\alpha,\beta\) 的唯一性也保证了和为直和。
+
+\BookSolution{1.2.12}
+定义线性映射
+\[
+V_1\oplus\cdots\oplus V_k\longrightarrow V^{k-1},
+\qquad
+(v_1,\ldots,v_k)\longmapsto(v_1-v_2,\ldots,v_{k-1}-v_k).
+\]
+其核恰由形如 \((v,\ldots,v)\) 的元素组成，与 \(\bigcap_i V_i\) 同构。值域维数至多为 \(n(k-1)\)，故交空间的维数至少为
+\(\sum_i\dim V_i-n(k-1)>0\)。
+
+\BookSolutionSection{1}{3}{对偶空间}
+
+\BookSolution{1.3.1}
+记 \(E_{ij}\) 为矩阵单位。对任意 \(A=(a_{ij})\)，有
+\(\operatorname{tr}(AE_{ij})=a_{ji}\)。给定 \(f\)，定义 \(a_{ji}=f(E_{ij})\)，则
+\[
+\operatorname{tr}(AX)=\sum_{i,j}x_{ij}\operatorname{tr}(AE_{ij})
+=\sum_{i,j}x_{ij}f(E_{ij})=f(X).
+\]
+若一个矩阵也满足所要求的等式，将 \(X=E_{ij}\) 代入就确定了其所有元素，故它必为 \(A\)。
+
+\BookSolution{1.3.2}
+a)、b) 和 d) 都是线性的。将 \(\alpha u+\beta v\) 代入时，函数评价、与固定多项式相乘、积分和求导都与线性组合相容。
+
+在 c) 中，\(f(2u)=4f(u)\)。如果 \(f\) 线性，则还应有 \(f(2u)=2f(u)\)，于是 \(f(u)=0\) 对所有 \(u\) 成立。反之，恒零函数是线性的。对 \(n\geqslant1\)，恒零的充要条件为
+\[
+\int_0^1 a(t)t^k\,dt=0\qquad(0\leqslant k\leqslant2n-2).
+\]
+事实上，若 \(f\equiv0\)，展开 \(f(u+v)-f(u)-f(v)\)，得 \(\int_0^1a(t)u(t)v(t)\,dt=0\)。每个 \(t^k\)（\(0\leqslant k\leqslant2n-2\)）都可写成两个次数至多 \(n-1\) 的单项式之积。反过来，若这些积分均为零，则对任意 \(u\) 展开 \(u^2\) 便得 \(f(u)=0\)。
+
+\BookSolution{1.3.3}
+若 \(f=0\)，则共同的核为 \(V\)，因而 \(g=0\)。若 \(f\ne0\)，取 \(u\) 使 \(f(u)=1\)。任意 \(x\in V\) 满足 \(x-f(x)u\in\ker f=\ker g\)，故
+\(g(x)=f(x)g(u)\)。可取 \(\lambda=g(u)\)，且在非零情形下 \(\lambda\ne0\)。
+
+\BookSolution{1.3.4}
+恰在 \(\dim V=1\) 时唯一。此时每个向量是 \(x\) 的倍数，故 \(f(\alpha x)=\alpha\)。在维数大于 \(1\) 时，把 \(x\) 扩充为一组基，并从基中另取 \(y\)。分别在 \(y\) 上指定函数值 \(0\) 与 \(1\)，在 \(x\) 上都指定值 \(1\)，在其余基向量上都指定值 \(0\)。线性延拓得到两个不同的泛函，均满足条件。
+
+\BookSolution{1.3.5}
+取 \(e_i\) 使 \(f(e_i)=1\)，并以 \(\ker f\) 的一组基作为其余 \(n-1\) 个基向量。因为任意 \(x\in V\) 都可唯一写成
+\(f(x)e_i+(x-f(x)e_i)\)，且括号内的向量在核中，所以这些向量构成所求的一组基。线性性给出 \(f(\sum_j\alpha_j e_j)=\alpha_i\)。
+
+\BookSolutionSection{1}{4}{双线性型与二次型}
+
+\BookSolution{1.4.1}
+\(q\) 负定等价于 \(-q\) 正定。\(-q\) 对应矩阵 \(-F\)，其第 \(k\) 个顺序主子式等于 \((-1)^k\Delta_k\)。对 \(-F\) 应用西尔维斯特判据即得所要求的充要条件。
+
+\BookSolution{1.4.2}
+\BookHangingLabel{1}{a)}
+取 \(A=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}\)。它的顺序主子式为 \(2,3\)，故正定，而非对角元为负。
+
+\BookHangingLabel{1}{b)}
+取 \(A=\begin{pmatrix}1&2\\2&1\end{pmatrix}\)。各元素为正，但它在列向量 \((1,-1)^t\) 上的二次型取值为 \(-2\)，故不正定。
+
+\BookSolution{1.4.3}
+第一个矩阵为 \((1-\lambda)E+\lambda S\)，其中 \(S\) 是全 \(1\) 矩阵。\(S\) 在 \((1,1,1)^t\) 所张成的直线上为 \(3E\)，在坐标和为零的正交补上为零。故第一个矩阵正定当且仅当
+\(1+2\lambda>0\) 与 \(1-\lambda>0\)，即 \(-\tfrac12<\lambda<1\)。
+
+第二个矩阵的左上角二阶顺序主子式为 \(\mu-1\)，正定要求 \(\mu>1\)。但其二次型在 \((1,0,-1)^t\) 上取值 \(2(1-\mu)<0\)。因此不存在这样的 \(\mu\)。
+
+\BookSolution{1.4.4}
+令 \(f_{\mathbf{x}}(t)=x_1+x_2t+x_3t^2\)，对 \(\mathbf{y}\) 同样定义。在模 \(t^3-1\) 的意义下相乘，余式 \(f_{\mathbf{z}}(t)\) 的系数为
+\[
+\begin{aligned}
+z_1&=x_1y_1+x_2y_3+x_3y_2,\\
+z_2&=x_1y_2+x_2y_1+x_3y_3,\\
+z_3&=x_1y_3+x_2y_2+x_3y_1.
+\end{aligned}
+\]
+三式分别对 \(\mathbf x,\mathbf y\) 线性，交换两者也不改变结果。在 \(1,\varepsilon,\varepsilon^2\) 处，余式与原乘积取值相同。将这三个等式相乘，并用题给的因式分解，得到 \(Q(\mathbf z)=Q(\mathbf x)Q(\mathbf y)\)。
+
+\BookSolution{1.4.5}
+设 \(M=(\sum_{i,j}|a_{ij}|^2)^{1/2}\)。由柯西–施瓦茨不等式，
+\[
+|x^tAx|\leqslant M\Bigl(\sum_{i,j}x_i^2x_j^2\Bigr)^{1/2}
+=M\|x\|^2.
+\]
+若 \(M>0\)，取 \(|\varepsilon|<1/M\)，则对 \(x\ne0\)
+\[
+x^tBx\geqslant (1-|\varepsilon|M)\|x\|^2>0.
+\]
+若 \(M=0\)，则 \(A=0\)、\(B=E\)，故总为正定。

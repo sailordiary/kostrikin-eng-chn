@@ -1,0 +1,1467 @@
+\setcounter{chapter}{4}
+\chapter[\BookHeading{Complex Numbers and Polynomials}{Complex Numbers and Polynomials}]{Complex Numbers and Polynomials}
+\label{book:chapter:5}
+\OriginalAnchor{167}
+This chapter examines concrete algebraic systems. Some will be familiar from school mathematics, but they merit a closer look. The perspective developed in the preceding chapter gives us a fresh view of the domain in which algebra traditionally worked. Polynomials also give us concrete examples with which to study ring extensions and the uniqueness of factorization into prime factors in integral domain\(s\).
+
+\setcounter{section}{0}
+\section[\BookHeading{The Field of Complex Numbers}{The Field of Complex Numbers}]{The Field of Complex Numbers}
+\BookSectionLabel{book:section:5:1}
+Mathematicians long disagreed over the use of “imaginary” numbers, which arise from the algebraic equation
+
+\begin{equation}\label{book:equation:5:1:1:1}
+x ^ {2} + 1 = 0.
+\end{equation}
+One could simply write down the formal solutions of equation \eqref{book:equation:5:1:1:1} as \(\pm\sqrt{-1}\). This was easy enough to do even centuries ago. The difficulty was giving meaning to the notation. We will address this question in several ways, beginning with some heuristic considerations.
+
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:1:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}An Auxiliary Construction}{An Auxiliary Construction}}
+\textbf{\thesubsection. An Auxiliary Construction.} We want to extend the field of real numbers \(\mathbb{R}\) so that equation \eqref{book:equation:5:1:1:1} has a solution in the new field. The set \(P\) of all square matrices of the following form provides a model for such an extension:
+
+\begin{equation}\label{book:equation:5:1:2:1}
+\left(\begin{array}{c c} a & b \\ - b & a \end{array}\right) \in M _ {2} (\mathbb {R}).
+\end{equation}
+We claim that \(P\) is a field. Compare Exercise \ref{book:statement:4:3:exercise:11} in § \ref{book:section:4:3} of Chapter \ref{book:chapter:4}.
+
+Indeed, \(P\) contains the zero matrix and the identity \(E\) of the ring \(M_{2}(\mathbb{R})\). Furthermore, the identities
+
+\begin{equation}\label{book:equation:5:1:3:1}
+\begin{gathered}
+\left(\begin{array}{c c} a & b \\ - b & a \end{array}\right) + \left(\begin{array}{c c} c & d \\ - d & c \end{array}\right) = \left(\begin{array}{c c} a + c & b + d \\ - (b + d) & a + c \end{array}\right),\\
+ - \left(\begin{array}{c c} a & b \\ - b & a \end{array}\right) = \left(\begin{array}{c c} - a & - b \\ - (- b) & - a \end{array}\right),\\
+\left(\begin{array}{c c} a & b \\ - b & a \end{array}\right) \left(\begin{array}{c c} c & d \\ - d & c \end{array}\right) = \left(\begin{array}{c c} a c - b d & a d + b c \\ - (a d + b c) & a c - b d \end{array}\right)
+\end{gathered}
+\end{equation}
+\OriginalAnchor{168}
+show that \(P\) is closed under addition and multiplication. These operations are associative because they are associative in \(M_{2}(\mathbb{R})\). The distributive laws and the commutativity of addition are inherited in the same way. Thus \(P\) is a subring of \(M_{2}(\mathbb{R})\). The third identity in \eqref{book:equation:5:1:3:1} shows that multiplication in \(P\) is commutative. It remains to show that \(P\) contains the inverse of every matrix in \eqref{book:equation:5:1:2:1} with determinant \(a^{2}+b^{2}\neq0\). We can use the formula for the entries of the inverse matrix from Theorem \ref{book:statement:3:3:theorem:1} of § \ref{book:section:3:3} in Chapter \ref{book:chapter:3}, or solve the linear system
+
+\begin{equation*}
+\begin{array}{l} {a x - b y = 1,} \\ {b x + a y = 0,} \end{array}
+\end{equation*}
+which arises from the condition
+
+\begin{equation*}
+\left(\begin{array}{c c} a & b \\ - b & a \end{array}\right) \left(\begin{array}{c c} x & y \\ - y & x \end{array}\right) = \left(\begin{array}{c c} 1 & 0 \\ 0 & 1 \end{array}\right),
+\end{equation*}
+to obtain
+
+\begin{equation}\label{book:equation:5:1:4:1}
+\left(\begin{array}{c c} a & b \\ - b & a \end{array}\right) ^ {- 1} = \left(\begin{array}{c c} c & d \\ - d & c \end{array}\right),
+\end{equation}
+where
+
+\begin{equation*}
+c = \frac {a}{a ^ {2} + b ^ {2}}, \quad d = \frac {- b}{a ^ {2} + b ^ {2}}.
+\end{equation*}
+Using the rule for scalar multiplication of matrices given by formula \eqref{book:equation:2:3:5:1} of § \ref{book:section:2:3} in Chapter \ref{book:chapter:2}, we can write every element of the field \(P\) in the form
+
+\begin{equation}\label{book:equation:5:1:5:1}
+\left(\begin{array}{c c} a & b \\ - b & a \end{array}\right) = a E + b J, \qquad a, b \in \mathbb {R}, J = \left(\begin{array}{c c} 0 & 1 \\ - 1 & 0 \end{array}\right).
+\end{equation}
+The field \(P\) contains the subfield \(\{aE \mid a \in \mathbb R\} \cong \mathbb R\). The identity
+
+\begin{equation*}
+J ^ {2} + E = 0
+\end{equation*}
+shows that \(J \in P\) solves equation \eqref{book:equation:5:1:1:1} under this identification. The “imaginary quantity” \(J\) is simply a matrix.
+
+We use the name “field of complex numbers” for an isomorphic model in which the elements are represented by points in the plane. This geometric realization of \(P\) has a familiar precedent. We associate the field \(\mathbb{R}\) with the real line, where a fixed point represents 0 and the location of 1 determines the scale.
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:1:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}The Complex Plane}{The Complex Plane}}
+\textbf{\thesubsection. The Complex Plane.} We want to construct a field \(\mathbb{C}\) whose elements are points in the plane \(\mathbb R^{2}\). Addition and multiplication of points should obey the field laws and give a solution to equation \eqref{book:equation:5:1:1:1}. On the Cartesian plane, choose
+\OriginalAnchor{169}
+a rectangular coordinate system with axes \(x\) and \(y\). Write \((a, b)\) for the point with \(x\)-coordinate \(a\) and \(y\)-coordinate \(b\). For points \((a, b)\) and \((c, d)\), define addition and multiplication by
+
+\begin{equation}\label{book:equation:5:1:6:1}
+\begin{array}{l} (a, b) + (c, d) = (a + c, b + d), \\ (a, b) (c, d) = (a c - b d, a d + b c) \end{array}
+\end{equation}
+We use the same symbols \(+\) and \(\cdot\) as in the field \(\mathbb{R}\). A straightforward but tedious check would show that these operations make the set of pairs, or points in the plane, a field with the desired properties. We can avoid this calculation by using the correspondence
+
+\begin{equation*}
+(a, b) \mapsto \left(\begin{array}{c c} a & b \\ - b & a \end{array}\right)
+\end{equation*}
+from the points of the plane \(\mathbb{C}\) to the elements of the field \(P\) constructed above. Comparing \eqref{book:equation:5:1:3:1} and \eqref{book:equation:5:1:6:1} shows that this is an isomorphism, so \(\mathbb{C}\) is a field. It is usually called the field of complex numbers. In its geometric realization, \(\mathbb{C}\) is also called the plane of complex numbers or, more commonly and somewhat ambiguously, the complex plane.
+
+The \(x\)-axis we have chosen, consisting of the points \((a,0)\), has all the properties of the real line, and we identify \((a,0)=a\). The zero \((0,0)\) and the identity \((1,0)\) of the field thus become ordinary real numbers. Following Euler and Gauss, we denote the point \((0,1)\) on the \(y\)-axis by \(i\). This is the imaginary unit, a root of equation \eqref{book:equation:5:1:1:1} because \(i^{2}=(0,1)(0,1)=(-1,0)=-1\). An arbitrary complex number \(z=(x,y)=(x,0)+(0,1)(y,0)\) can now be written in the familiar form
+
+\begin{equation}\label{book:equation:5:1:7:1}
+z = x + i y, \quad x, y \in \mathbb {R},
+\end{equation}
+which closely resembles the representation \eqref{book:equation:5:1:5:1} of the elements of \(P\). Observe that \(\mathbb{Q} \subset \mathbb{R} \subset \mathbb{C}\). Thus \(\mathbb{C}\) is a field of characteristic zero. See Subsection \ref{book:subsection:4:3:5} of § \ref{book:section:4:3} in Chapter \ref{book:chapter:4}.
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:1:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}The Geometry of Operations on Complex Numbers}{The Geometry of Operations on Complex Numbers}}
+\textbf{\thesubsection. The Geometry of Operations on Complex Numbers.} The horizontal and vertical axes of the complex plane are usually called the real and imaginary axes, respectively. The numbers \(iy\) on the latter axis are called purely imaginary numbers, although the word “imaginary” has lost its original sense. In \eqref{book:equation:5:1:7:1}, \(x=\operatorname{Re}z\) is the real part and \(y=\operatorname{Im}z\) is the imaginary part of \(z\).
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{18}{}
+\end{minipage}\end{figure}
+
+Consider the map that sends each complex number \(z = x + iy\) to
+\OriginalAnchor{170}
+its conjugate \(\bar{z}=x-iy\). The operation is called complex conjugation and geometrically is reflection in the real axis, as shown in Fig. \ref{book:figure:18}. This operation has the following properties.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:1:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} The map \(z \mapsto \bar{z}\) is an automorphism of order 2 of the field \(\mathbb{C}\) that fixes all real numbers. A complex number and its conjugate have real sum and product.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The identity \(\bar{x}=x,\ x\in\mathbb R\) follows from the definition of the conjugate. In particular, \(\bar{0} = 0\) and \(\bar{1} = 1\). Applying conjugation twice gives \(\overline{\bar z}=z\), and conjugation changes the sign of the imaginary unit, so the map has order 2. It remains to check the identities
+
+\begin{equation}\label{book:equation:5:1:8:1}
+\overline {{z _ {1} + z _ {2}}} = \bar {z} _ {1} + \bar {z} _ {2}, \quad \overline{z_1z_2} = \bar {z} _ {1} \bar {z} _ {2},
+\end{equation}
+which follow directly from \eqref{book:equation:5:1:6:1} when we write those formulas as
+
+\begin{equation}\label{book:equation:5:1:9:1}
+\begin{array}{c} (x _ {1} + i y _ {1}) + (x _ {2} + i y _ {2}) = (x _ {1} + x _ {2}) + i (y _ {1} + y _ {2}), \\ (x _ {1} + i y _ {1}) \cdot (x _ {2} + i y _ {2}) = (x _ {1} x _ {2} - y _ {1} y _ {2}) + i (x _ {1} y _ {2} + x _ {2} y _ {1}). \end{array}
+\end{equation}
+The sum and product of \(z = x + iy\) and its conjugate \(\bar{z}\) are special cases of \eqref{book:equation:5:1:9:1}. We obtain \(z + \bar{z} = 2x\) and \(z\bar{z} = x^{2} + y^{2}\). \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:5:1:remark:unnumbered:p170}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} Among the many automorphisms of the field \(\mathbb{C}\), the map \(z \mapsto \bar{z}\) is the only continuous nonidentity automorphism. Continuity means that points close to one another in the complex plane are sent to points close to one another.\footnote{Translator’s note. The identity map is also continuous. A continuous automorphism fixes \(\mathbb Q\), and by density it fixes \(\mathbb R\) as well. It must send \(i\) to \(i\) or \(-i\), leaving only the identity and conjugation.} We will leave the claim without further discussion or proof.
+
+The modulus of a complex number \(z = x + iy\) is the nonnegative real number \(|z| = \sqrt{z\bar{z}} = \sqrt{x^2 + y^2}\). As usual, the position of \(z\) in the plane is determined by its polar coordinates: the distance \(r = |z|\) from the origin to \(z\), and the angle \(\varphi\) measured from the positive horizontal axis to the ray from the origin through \(z\). See Fig. \ref{book:figure:18}. We call the angle \(\varphi\) an argument of \(z\) and write \(\arg z = \varphi\). By definition, \(\arg z\) can take positive or negative values. For a given \(r\), angles differing by an integer multiple of \(2\pi\) give the same number. The number 0, whose modulus is \(|0| = 0\), has no argument.
+
+For nonzero real numbers, the principal argument is 0 for positive numbers and \(\pi\) for negative numbers. On the complex field as a whole, the symbols “greater than” and “less than” cannot describe an order compatible with the field operations.
+
+\OriginalParagraphAnchor{171}%
+More precisely, on \(\mathbb{C}\) there is no relation \(>\) with the following properties:
+
+\BookHangingLabel{0}{i)}For \(z\in\mathbb C\), exactly one of \(z>0\), \(z=0\) and \(-z>0\) holds.
+
+\BookHangingLabel{0}{ii)}If \(u > 0\) and \(v > 0\), then \(u + v > 0\) and \(uv > 0\).
+
+Indeed, such a relation would imply that \(z \neq 0\) gives \(z^{2} > 0\), as it does in \(\mathbb{R}\). In particular, \(1^{2} > 0\) and \(i^{2} > 0\). By ii), we then obtain \(0 = i^{2} + 1 > 0\), a contradiction.
+
+The polar coordinates \(r\) and \(\varphi\) determine \(x\) and \(y\) by the familiar formulas
+
+\begin{equation}\label{book:equation:5:1:10:1}
+x = r \cos \varphi , \quad y = r \sin \varphi , \quad z = r (\cos \varphi + i \sin \varphi).
+\end{equation}
+The last expression is called the trigonometric form of \(z\).
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{19}{}
+\end{minipage}\end{figure}
+
+In Cartesian coordinates, the sum of complex numbers \(z, z'\) is given by the parallelogram rule. Equivalently, add the vectors based at the origin that represent \(z, z'\), as in Fig. \ref{book:figure:19}. Comparing the sides of the triangle with vertices \(0, z\) and \(z + z'\) in that figure and interpreting the moduli as lengths, we obtain the important inequality
+
+\begin{equation}\label{book:equation:5:1:11:1}
+| z + z ^ {\prime} | \leqslant | z | + | z ^ {\prime} |.
+\end{equation}
+Inequality \eqref{book:equation:5:1:11:1} can also be written more generally as
+
+\begin{equation*}
+| z | - | z ^ {\prime} | \leqslant | z \pm z ^ {\prime} | \leqslant | z | + | z ^ {\prime} |,
+\end{equation*}
+just as for real numbers.
+
+Polar coordinates are convenient for multiplying complex numbers.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:1:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} The modulus of the product of complex numbers \(z\) and \(z'\) is the product of their moduli. For nonzero factors, an argument of the product is the sum of their arguments modulo one complete turn:\footnote{Translator’s note. Only nonzero numbers have arguments. The argument formulas are equalities modulo \(2\pi\), or exact equalities for compatible representatives of the angle classes. The product formula for moduli holds even if a factor is zero.}
+
+\begin{equation}\label{book:equation:5:1:12:1}
+| z z ^ {\prime} | = | z | \cdot | z ^ {\prime} |, \quad \arg z z ^ {\prime} = \arg z + \arg z ^ {\prime}.
+\end{equation}
+The corresponding quotient formulas hold for a nonzero denominator, with the argument formula requiring a nonzero numerator as well:
+
+\begin{equation*}
+\left| \frac {z}{z ^ {\prime}} \right| = \frac {| z |}{| z ^ {\prime} |}, \quad \arg \frac {z}{z ^ {\prime}} = \arg z - \arg z ^ {\prime}.
+\end{equation*}
+\BookStatementStart\OriginalAnchor{172}\textbf{\BookStatementHead{proof}{Proof}.} The modulus formula holds immediately if either factor is zero. Otherwise write \(z\) and \(z'\) in the trigonometric form \eqref{book:equation:5:1:10:1}:
+
+\begin{equation*}
+z = r (\cos \varphi + i \sin \varphi), \qquad z ^ {\prime} = r ^ {\prime} (\cos \varphi^ {\prime} + i \sin \varphi^ {\prime}).
+\end{equation*}
+Multiplying directly or using \eqref{book:equation:5:1:9:1}, we get
+
+\begin{equation*}
+z z ^ {\prime} = r r ^ {\prime} \left[ \left(\cos \varphi \cos \varphi^ {\prime} - \sin \varphi \sin \varphi^ {\prime}\right) + i \left(\cos \varphi \sin \varphi^ {\prime} + \sin \varphi \cos \varphi^ {\prime}\right) \right],
+\end{equation*}
+The angle-addition identities give the trigonometric form of \(zz'\):
+
+\begin{equation*}
+z z ^ {\prime} = | z | \cdot | z ^ {\prime} | \cdot [ \cos (\varphi + \varphi^ {\prime}) + i \sin (\varphi + \varphi^ {\prime}) ].
+\end{equation*}
+If \(z'' = z / z'\), then \(z = z' z''\). Applying \eqref{book:equation:5:1:12:1} to the product \(z'z''\) gives the desired formulas for the quotient \(z/z'\). \BookProofEnd{}
+
+In particular,
+
+\begin{equation*}
+z ^ {- 1} = | z | ^ {- 1} [ \cos (- \varphi) + i \sin (- \varphi) ].
+\end{equation*}
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{20}{}
+\end{minipage}\end{figure}
+
+To construct \(z^{-1}\) in the complex plane, first invert \(z\) in the unit circle centered at 0 to obtain \(z'\), then reflect that point in the real axis, applying the automorphism \(z' \mapsto \bar{z}'\). See Fig. \ref{book:figure:20}.
+
+The formulas for the modulus of a product and the bound for the modulus of a sum also follow easily from Theorem \ref{book:statement:5:1:theorem:1} by algebra. First,
+
+\begin{equation*}
+\left| z z ^ {\prime} \right| ^ {2} = z z ^ {\prime} \overline {{z z ^ {\prime}}} = z z ^ {\prime} \bar {z} \bar {z} ^ {\prime} = z \bar {z} z ^ {\prime} \bar {z} ^ {\prime} = \left| z \right| ^ {2} \left| z ^ {\prime} \right| ^ {2},
+\end{equation*}
+so \(|zz'| = |z|\cdot|z'|\). Next, since \(|z| = \sqrt{x^{2} + y^{2}} \geqslant \sqrt{x^{2}} = |x|\), we have
+
+\begin{equation*}
+\begin{array}{c} | 1 + z | ^ {2} = (1 + z) (1 + \bar {z}) = 1 + (z + \bar {z}) + z \bar {z} = \\ \qquad \qquad \qquad = 1 + 2 x + | z | ^ {2} \leqslant 1 + 2 | z | + | z | ^ {2} = (1 + | z |) ^ {2}, \end{array}
+\end{equation*}
+so \(|1+z|\leqslant1+|z|\). If \(z\neq0\) and \(z^{\prime}\neq0\), then
+
+\begin{equation*}
+\begin{array}{c} | z + z ^ {\prime} | = | z (1 + z ^ {- 1} z ^ {\prime}) | = | z | \cdot | 1 + z ^ {- 1} z ^ {\prime} | \leqslant \\ \leqslant | z | \cdot (1 + | z ^ {- 1} z ^ {\prime} |) = | z | (1 + | z | ^ {- 1} | z ^ {\prime} |) = | z | + | z ^ {\prime} |. \end{array}
+\end{equation*}
+These results suggest a general principle. The usual form \eqref{book:equation:5:1:7:1} is well suited to expressing the additive properties of complex numbers, and the trigonometric form \eqref{book:equation:5:1:10:1} is well suited to
+\OriginalAnchor{173}
+expressing their multiplicative properties. Using the wrong form leads to cumbersome formulas that obscure the reasoning.
+
+\setcounter{subsection}{3}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:1:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Powers and Roots}{Powers and Roots}}
+\textbf{\thesubsection. Powers and Roots.} The multiplication rule \eqref{book:equation:5:1:12:1} for complex numbers in trigonometric form yields de Moivre’s formula:
+
+\begin{equation}\label{book:equation:5:1:13:1}
+[ r (\cos \varphi + i \sin \varphi) ] ^ {n} = r ^ {n} (\cos n \varphi + i \sin n \varphi),
+\end{equation}
+This holds for every \(n\in\mathbb Z\) when \(z\ne 0\). Equivalently, \(|z^n| = |z|^n\) and \(\arg z^n = n \cdot \arg z\), with arguments taken modulo a full turn. The special case of \eqref{book:equation:5:1:13:1} with \(r = 1\), the binomial formula \eqref{book:equation:1:7:1:1} in § \ref{book:section:1:7} of Chapter \ref{book:chapter:1}, and the identities
+
+\begin{equation*}
+i ^ {2} = - 1, \quad i ^ {3} = - i, \quad i ^ {4} = 1, \quad i ^ {4 k + l} = i ^ {l}
+\end{equation*}
+give the following expressions for the sine and cosine of a multiple angle when \(n\ge 0\):
+
+\begin{equation}\label{book:equation:5:1:14:1}
+\begin{array}{c} \cos n\varphi=\sum_{k=0}^{\lfloor n/2\rfloor} (- 1) ^ {k} \binom{n}{2 k} \cos^ {n - 2 k} \varphi \cdot \sin^ {2 k} \varphi , \\ \sin n\varphi=\sum_{k=0}^{\lfloor(n-1)/2\rfloor} (- 1) ^ {k} \binom{n}{2 k + 1} \cos^ {n - 1 - 2 k} \varphi \sin^ {2 k + 1} \varphi . \end{array}
+\end{equation}
+The proof of Theorem \ref{book:statement:5:1:theorem:2} used the angle addition formulas. Taking the two angles equal gives the case \(n = 2\) of formulas \eqref{book:equation:5:1:14:1}.
+
+\BookStatementStart\BookStatementLabel{book:statement:5:1:remark:unnumbered:p173}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} Let \(e^{\alpha} = \lim_{n \to \infty} (1 + \alpha / n)^{n}\). In analysis, Euler’s formula is proved by expanding functions of a complex variable in power series:
+
+\begin{equation}\label{book:equation:5:1:15:1}
+e ^ {i \varphi} = \cos \varphi + i \sin \varphi ,
+\end{equation}
+The trigonometric formulas for multiplication and powers follow once we observe that\footnote{Translator’s note. In the last identity the original prints \(\varphi\) instead of \(i\varphi\) as the exponent in the base.}
+
+\begin{equation*}
+e ^ {i \varphi} e ^ {i \varphi^ {\prime}} = e ^ {i (\varphi + \varphi^ {\prime})}, \quad (e^{i\varphi})^n=e^{in\varphi}.
+\end{equation*}
+The trigonometric form of a complex number \(z\) thus becomes
+
+\begin{equation*}
+z = | z | \cdot e ^ {i \varphi}.
+\end{equation*}
+We now turn to extracting roots of complex numbers. Does a root always exist, whatever its degree? De Moivre’s formula gives a complete answer in the affirmative. Given a nonzero complex number \(z=r(\cos\varphi+i\sin\varphi)\), we seek a number \(z' = r'(\cos \varphi' + i \sin \varphi')\) satisfying \((z')^n=z\) for a given positive integer \(n\).\footnote{Translator’s note. The original omits the factor \(i\) before the sine. The case \(z=0\) does not require an argument. Its only root is zero.} Using de Moivre’s formula to expand \((z')^n\) and comparing the moduli and arguments on both sides of \((z')^n = z\), we find \((r')^n = r\) and \(n\varphi' = \varphi + 2\pi k\).
+\OriginalAnchor{174}
+(the term \(2\pi k\) accounts for the ambiguity of the argument). Thus
+
+\begin{equation*}
+r ^ {\prime} = \sqrt [ n ]{r}, \quad \varphi^ {\prime} = \frac {\varphi + 2 \pi k}{n}
+\end{equation*}
+(here \(\sqrt[n]{r}\) denotes the positive \(n\)th root of the positive real number \(r\)). An \(n\)th root \(\sqrt[n]{z}\) therefore exists, but need not be unique. For \(k = 0, 1, \ldots, n - 1\), we obtain \(n\) distinct values of \(z'\). These are all the roots, since writing \(k = nq + r\) with \(0 \leqslant r \leqslant n - 1\) gives
+
+\begin{equation*}
+\varphi^ {\prime} = \frac {\varphi + 2 \pi r}{n} + 2 \pi q.
+\end{equation*}
+This proves the next theorem.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:1:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} For each integer \(n\geqslant 1\) and each nonzero complex number \(z = |z| (\cos \varphi + i \sin \varphi)\), there are exactly \(n\) distinct \(n\)th roots. They are equally spaced on the circle centered at zero with radius \(\sqrt[n]{|z|}\) and, when \(n\geqslant 3\), are the vertices of a regular \(n\)-gon:\footnote{Translator’s note. When \(z=0\), there is just one distinct root, namely zero. When \(n=1\), there is one point on the circle, and when \(n=2\), there are two opposite points.}
+
+\begin{equation}\label{book:equation:5:1:16:1}
+\sqrt [ n ]{z} = \sqrt [ n ]{| z |} \left(\cos \frac {\varphi + 2 \pi k}{n} + i \sin \frac {\varphi + 2 \pi k}{n}\right),
+\end{equation}
+\(k=0,1,\ldots,\allowbreak n-1.\)
+
+\BookStatementStart\BookStatementLabel{book:statement:5:1:corollary:unnumbered}{Corollary}\textbf{\BookStatementHead{result}{Corollary.}} The \(n\)th roots of unity are given by
+
+\begin{equation}\label{book:equation:5:1:17:1}
+\sqrt [ n ]{1} = \varepsilon_ {k} = \cos {\frac {2 \pi k}{n}} + i \sin {\frac {2 \pi k}{n}},
+\end{equation}
+\(k = 0,1,\ldots,\allowbreak n-1\). They are equally spaced on the unit circle centered at zero and, when \(n\geqslant 3\), are the vertices of a regular \(n\)-gon.
+
+The numbers of real roots can be read off directly from \eqref{book:equation:5:1:16:1} and \eqref{book:equation:5:1:17:1}.
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{21}{}
+\end{minipage}\end{figure}
+
+Among the values of \(\sqrt[n]{z}\) there are zero, one or two real roots. Among the values of \(\sqrt[n]{1}\) there are one or two. Figure \ref{book:figure:21} shows the fifth roots of unity.
+
+An \(n\)th root of unity is called a primitive root of unity if it is no root of unity of smaller positive degree. For \(n\geqslant 2\), examples are
+
+\begin{equation*}
+\varepsilon = \varepsilon_ {1} = \cos {\frac {2 \pi}{n}} + i \sin {\frac {2 \pi}{n}}, \quad \varepsilon_ {n - 1}.
+\end{equation*}
+Each root \(\varepsilon_{k}\) is a power of the first primitive root displayed above:
+
+\begin{equation*}
+\varepsilon_ {k} = \varepsilon_ {1} ^ {k},
+\end{equation*}
+again by de Moivre’s formula. Moreover, \(\varepsilon_{k}\varepsilon_{l}=\varepsilon_{k+l}\), with \(k+l\) taken modulo \(n\). In particular, \(\varepsilon_{k}^{-1}=\varepsilon_{n-k}\) and \(\varepsilon_{0}=1\). With our knowledge of group theory,
+\OriginalAnchor{175}
+we recognize that the \(n\)th roots of unity form a cyclic group \(\langle\varepsilon\rangle\) of order \(n\).
+
+This gives another realization of a cyclic group of order \(n\). For each \(d|n\), the group \(\langle\varepsilon\rangle\) has exactly one subgroup \((\varepsilon^{n/d})\) of order \(d\). The root \(\varepsilon_{m}\) is primitive precisely when \(\langle\varepsilon_{m}\rangle=\langle\varepsilon\rangle\), that is, when \(\operatorname{Card} \langle\varepsilon^{m}\rangle=n\). This holds precisely when \(m\) and \(n\) are relatively prime. For example, when \(n = 12\) the primitive roots are \(\varepsilon,\varepsilon^{5},\varepsilon^{7},\varepsilon^{11}\). When \(n = p\) is prime, every \(p\)th root of unity other than 1 is primitive. Algebraically, all primitive roots of unity of a given degree \(n\) are on an equal footing.
+
+Returning to the \(n\)th roots of an arbitrary complex number \(z \neq 0\), fix one root \(z'\), for example \(z' = \sqrt[n]{|z|} \left( \cos \frac{\varphi}{n} + i \sin \frac{\varphi}{n} \right)\). All the roots are then of the form \(z' \varepsilon_k\), for \(k = 0, 1, \ldots, n - 1\), in agreement with \eqref{book:equation:5:1:16:1}.
+
+\setcounter{subsection}{4}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:1:5}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}The Uniqueness Theorem}{The Uniqueness Theorem}}
+\textbf{\thesubsection. The Uniqueness Theorem.} The full advantage of the field \(\mathbb{C}\) over \(\mathbb{R}\) will become clear later, but the fact that \(\mathbb{C}\) contains all roots of unity is already enough to explain the interest in complex numbers. By construction, \(\mathbb{C}\) is a two-dimensional vector space over \(\mathbb{R}\) in the sense of Subsection \ref{book:subsection:2:1:2} of § \ref{book:section:2:1} in Chapter \ref{book:chapter:2}. It has basis 1, \(i\), so \(\mathbb{C} = \langle 1, i \rangle_{\mathbb{R}}\).
+
+How many fields have these same properties? The following theorem establishes the uniqueness of the field of complex numbers.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:1:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Every two-dimensional associative commutative algebra \(K\) over \(\mathbb R\) with identity 1 and without zero divisor\(s\) is isomorphic to the field \(\mathbb C\).\footnote{Translator’s note. The original vector space hypothesis has been supplemented by compatibility of multiplication with scalars. The proof uses the embedding \(r\mapsto r\cdot1\) of \(\mathbb R\) in \(K\) and bilinearity of multiplication over \(\mathbb R\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} We may identify \(1 \cdot \mathbb{R}\) with \(\mathbb{R}\) and regard \(\mathbb{R}\) as embedded in \(K\). Since \(\dim_{\mathbb{R}} K = 2\), there is an element \(e \in K \setminus \mathbb{R}\) such that 1 and \(e\) form a basis of \(K\) over \(\mathbb{R}\). We can write \(e^{2} = \alpha \cdot 1 + 2\beta \cdot e\) with \(\alpha, \beta \in \mathbb{R}\). The element \(f = e - \beta \notin \mathbb{R}\) then satisfies \(f^{2} = \gamma\), where \(\gamma = \alpha + \beta^{2} \in \mathbb{R}\). We must have \(\gamma < 0\), since otherwise \(\sqrt{\gamma} \in \mathbb{R}\) and \(f = \pm\sqrt{\gamma}\). Hence there is a \(\delta \in \mathbb{R}\) with \(\delta^{2} = -\gamma^{-1}\). Then \(j^{2} = -1\) for \(j = \delta f\). As in the construction of \(\mathbb{C}\), one easily checks that every nonzero element of \(K\) is invertible, so \(K\) is a field. The map \(\varphi: \mathbb{C} \to K\) given by \(x + iy \mapsto x + jy\) is the desired field isomorphism. \BookProofEnd{}
+
+Where did we use the absence of zero divisors in \(K\)? First, without it we could have \(e^{2}=0\), giving \(\alpha=\beta=0\Longrightarrow\gamma=0\). We also asserted that \(\gamma\geqslant0\Longrightarrow f=\pm\sqrt{\gamma}\). This follows from
+
+\begin{equation*}
+\OriginalDisplayAnchor{176}
+0 = f ^ {2} - \gamma = (f - \sqrt {\gamma}) (f + \sqrt {\gamma}) \Longrightarrow f - \sqrt {\gamma} = 0 \;\OrLabel\; f + \sqrt {\gamma} = 0.
+\end{equation*}
+Besides \(\mathbb{Q}\) and \(\mathbb{R}\), the field \(\mathbb{C}\) contains many other subfields. Of particular interest are the field extension\(s\) of \(\mathbb{Q}\) obtained by adjoining an element of \(\mathbb{C}\) outside \(\mathbb{Q}\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:5:1:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue} (Quadratic fields).} Let \(d\) be a nonzero, possibly negative integer such that \(\sqrt{d} \notin \mathbb{Q}\). The field \(\mathbb{Q}(\sqrt{d}) \subset \mathbb{C}\) is called a \emph{real quadratic field} when \(d > 0\) and an \emph{imaginary quadratic field} when \(d < 0\). We encountered \(\mathbb{Q}(\sqrt{2})\) in § \ref{book:section:4:3} of Chapter \ref{book:chapter:4}. The argument in the proof of Theorem \ref{book:statement:5:1:theorem:4} applies here with \(j\) replaced by \(\sqrt{d}\) and \(j^2 = -1\) by \((\sqrt{d})^2 = d\). It gives
+
+\begin{equation*}
+\mathbb {Q} (\sqrt {d}) = \{a + b \sqrt {d} \mid a, b \in \mathbb {Q} \}.
+\end{equation*}
+In particular,
+
+\begin{equation}\label{book:equation:5:1:18:1}
+\begin{array}{c} (a _ {1} + b _ {1} \sqrt {d}) + (a _ {2} + b _ {2} \sqrt {d}) = (a _ {1} + a _ {2}) + (b _ {1} + b _ {2}) \sqrt {d}, \\ (a _ {1} + b _ {1} \sqrt {d}) (a _ {2} + b _ {2} \sqrt {d}) = (a _ {1} a _ {2} + b _ {1} b _ {2} d) + (a _ {1} b _ {2} + a _ {2} b _ {1}) \sqrt {d}. \end{array}
+\end{equation}
+Furthermore,
+
+\begin{equation*}
+(a + b \sqrt {d}) ^ {- 1} = \frac {a}{a ^ {2} - d b ^ {2}} + \frac {- b}{a ^ {2} - d b ^ {2}} \sqrt {d}
+\end{equation*}
+when \(a + b\sqrt{d} \neq 0\), that is, when \(a\) and \(b\) are not both zero.
+
+Using \eqref{book:equation:5:1:18:1}, we readily check that the map
+
+\begin{equation*}
+f: a + b \sqrt {d} \mapsto a - b \sqrt {d}
+\end{equation*}
+is an automorphism of \(\mathbb{Q}(\sqrt{d})\) analogous to complex conjugation.
+
+The field norm of \(\alpha = a + b\sqrt{d}\) is the number
+
+\begin{equation*}
+N (\alpha) = a ^ {2} - d b ^ {2} = \alpha f (\alpha).
+\end{equation*}
+Clearly \(N(\alpha)=0\Longleftrightarrow\alpha=0\). Since \(f\) is an automorphism,
+
+\begin{equation*}
+N (\alpha \beta) = \alpha \beta f (\alpha \beta) = \alpha \beta f (\alpha) f (\beta) = \alpha f (\alpha) \cdot \beta f (\beta) = N (\alpha) \cdot N (\beta).
+\end{equation*}
+In particular, \(N(\alpha) \cdot N(\alpha^{-1}) = N(\alpha\alpha^{-1}) = N(1) = 1\). Thus the norm shares important properties with the squared modulus in \(\mathbb{C}\).
+
+\setcounter{subsection}{5}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:1:6}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Elementary Geometry of Complex Numbers}{Elementary Geometry of Complex Numbers}}
+\textbf{\thesubsection. Elementary Geometry of Complex Numbers.} The real vector space \(\mathbb{C} = \langle 1, i \rangle_{\mathbb{R}}\) is Euclidean, with the positive definite inner product
+
+\begin{equation*}
+(z _ {1} | z _ {2}) = \operatorname{Re} z _ {1} \bar {z} _ {2} = x _ {1} x _ {2} + y _ {1} y _ {2},
+\end{equation*}
+where \(z_{k} = x_{k} + iy_{k}, k = 1,2\).
+
+The Cauchy–Bunyakovsky–Schwarz inequality holds:
+
+\begin{equation*}
+\left| \left(z _ {1} \mid z _ {2}\right) \right| \leqslant \left| z _ {1} \right| \cdot \left| z _ {2} \right|,
+\end{equation*}
+since \(\left|(z_{1}|z_{2})\right|=\left|\mathrm{Re}\ z_{1}\bar{z}_{2}\right|\leqslant\left|z_{1}\bar{z}_{2}\right|= \left|z_{1}\right|\left|\bar{z}_{2}\right|=\left|z_{1}\right|\left|z_{2}\right|\).
+
+Two vectors (complex numbers) \(z_{1}, z_{2}\) are called \emph{orthogonal} or \emph{perpendicular} if \((z_{1}|z_{2}) = 0\).
+
+Formula \eqref{book:equation:5:1:12:1} shows directly that two vectors \(z, cz \in \mathbb{C}^*\) are orthogonal exactly when \(c\) is purely imaginary.
+
+\OriginalParagraphAnchor{177}%
+The line through distinct points \(u, v \in \mathbb{C}\) is given parametrically by
+
+\begin{equation*}
+w = u + (v - u) t, \quad t \in \mathbb {R}.
+\end{equation*}
+Thus the lines \(w = u + (v - u)t\) and \(w' = u' + (v' - u')t\) are orthogonal if and only if \((v - u|v' - u') = 0\). Likewise, three points \(z_1, z_2, z_3 \in \mathbb{C}\) with \(z_1 \neq z_2\) are collinear if and only if
+
+\begin{equation}\label{book:equation:5:1:19:1}
+\frac {z _ {3} - z _ {1}}{z _ {2} - z _ {1}} \in \mathbb {R},
+\end{equation}
+that is, if and only if \(z_{3}\bar{z}_{2} - z_{3}\bar{z}_{1} - z_{1}\bar{z}_{2}\in \mathbb{R}\).
+
+Here is a short application of orthogonality. Place an arbitrary triangle so that two of its vertices, \(\alpha\) and \(\beta\), lie on the real axis and the third, \(i\gamma\), lies on the imaginary axis. One readily checks that the three altitudes meet at \(i\delta\), where \(\delta = -\alpha\beta/\gamma\). For example, \((- \alpha + i\delta| - \beta + i\gamma) = 0\) (see Fig. \ref{book:figure:22}).
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{22}{}
+\end{minipage}\end{figure}
+
+The \emph{cross ratio} \([z_{1}, z_{2}, z_{3}, z_{4}]\) of four points \(z_{1}, z_{2}, z_{3}, z_{4} \in \mathbb{C}\) with \(z_{1} \neq z_{4}, z_{2} \neq z_{3}\) plays an important role in geometry. See \mbox{[IA II]} for details. By definition,
+
+\begin{equation}\label{book:equation:5:1:20:1}
+\begin{aligned} \left[z_1,z_2,z_3,z_4\right] &= \frac{(z_1-z_2)(z_3-z_4)}{(z_1-z_4)(z_3-z_2)} \\ &= \frac{(z_1-z_2)(z_3-z_4)(\bar z_1-\bar z_4)(\bar z_3-\bar z_2)}{|z_1-z_4|^2\cdot|z_3-z_2|^2}. \end{aligned}
+\end{equation}
+The cross ratio is a complex number that depends on the order of \(z_{1}, z_{2}, z_{3}, z_{4}\).\footnote{Translator’s note. In two denominators of equation \eqref{book:equation:5:1:20:1}, the original prints \(z_3-z_4\) in place of \(z_3-z_2\). In the next calculation, the imaginary term must have a plus sign. The cyclic reciprocal formula is stated for distinct points. The case of coinciding points is treated separately below.} For four distinct points, a cyclic permutation gives
+
+\begin{equation*}
+\left[ z _ {2}, z _ {3}, z _ {4}, z _ {1} \right] = \left[ z _ {1}, z _ {2}, z _ {3}, z _ {4} \right] ^ {- 1}.
+\end{equation*}
+By \eqref{book:equation:5:1:20:1}, the cross ratio is unchanged by a translation \(T_{a}: z \mapsto z + a\). Suppose the three points \(z_{1}, z_{2}, z_{3}\) are noncollinear. Translations preserve this property as well. Thus we may place the center of the circle through \(z_{1}, z_{2}, z_{3}\) at the origin when computing \([z_{1}, z_{2}, z_{3}, z_{4}]\). Then \(|z_{1}| = |z_{2}| = |z_{3}|\), and one can easily check that
+
+\begin{equation*}
+\begin{array}{l} (z_1-z_2)(z_3-z_4)(\bar z_1-\bar z_4)(\bar z_3-\bar z_2) \\ \qquad {}+i(|z_3|^2-|z_4|^2)\operatorname{Im}(z_3\bar z_2-z_3\bar z_1-z_1\bar z_2)\in\mathbb R. \end{array}
+\end{equation*}
+(We suggest verifying this as an exercise.) By \eqref{book:equation:5:1:19:1}, we have \(\operatorname{Im}(z_{3}\bar{z}_{2}-z_{3}\bar{z}_{1}-z_{1}\bar{z}_{2})\neq0\),
+\OriginalAnchor{178}
+so \((z_{1}-z_{2})(z_{3}-z_{4})(\bar{z}_{1}-\bar{z}_{4})(\bar{z}_{3}-\bar{z}_{2})\) is real, or equivalently by \eqref{book:equation:5:1:20:1}, \([z_{1}, z_{2}, z_{3}, z_{4}] \in \mathbb{R}\), if and only if \(|z_{3}|^{2}-|z_{4}|^{2}=0\), that is, \(|z_{3}|=|z_{4}|\). Thus the cross ratio is real precisely when all the \(z_{k}, 1 \leqslant k \leqslant 4\), have equal moduli and lie on the same circle.
+
+For distinct points, the same reasoning applies if some other three of the four points are noncollinear, since a cyclic permutation preserves the reality of \([z_{1}, z_{2}, z_{3}, z_{4}]\). If two points coincide under the stated restrictions, there are three distinct noncollinear points. They lie on a common circle, and the cross ratio is \(0\) or \(1\). This proves the following result.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:1:theorem:5}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Let \(z_{1}, z_{2}, z_{3}, z_{4} \in \mathbb{C}\) with \(z_{1} \neq z_{4}\) and \(z_{2} \neq z_{3}\) be four points that do not all lie on one line. They lie on one circle if and only if their cross ratio is real.
+
+This is just one example of a configuration whose properties can be expressed in terms of cross ratios.
+
+To conclude, we use geometry to construct new number fields that occupy a prominent place in the history of mathematics.
+
+\BookStatementStart\BookStatementLabel{book:statement:5:1:example:unnumbered}{Example}\textbf{\BookStatementHead{neutral}{Example} (Constructible number fields).} In the Cartesian plane \(\mathbb{R}^{2}\), take the points \((0,0)\) and \((1,0)\) as given. All subsequent constructions use only a straightedge and compass. Once points \(P\) and \(Q\) have been constructed, the segment \(PQ\) joining them is available as well. Given a constructed point \(P\) and a segment of length \(r\), we can draw the circle of radius \(r\) centered at \(P\). We can also construct the intersections of two previously constructed lines, segments or circles.
+
+A complex number \(a + ib\) is called a constructible number if, starting with \((0, 0)\) and \((1, 0)\), we can obtain the point \(P = (a, b)\) by a finite sequence of these permitted constructions. It is easy to see that \(a + ib\) is constructible if and only if both \(|a|\) and \(|b|\) are constructible. Write \(CS\) for the set of points in the plane constructible by straightedge and compass, or equivalently the set of all constructible complex numbers.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:1:theorem:6}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} The set \(CS\) is a subfield of \(\mathbb{C}\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The definition of constructibility immediately gives closure of \(CS\) under addition and under passage from \(z = x + iy \in CS\) to \(-z = -x - iy\). We construct \(z+z'\) by the parallelogram rule. If \(0,z,z'\) are collinear, we add directed segments along their common line.\footnote{Translator’s note. The original proposes intersecting two circles, but there can be two intersections. The parallelogram rule uniquely specifies the desired point.}
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{23}{}
+\end{minipage}\end{figure}
+
+For the next construction, we mark off segments of constructible lengths on the coordinate axes.
+
+\OriginalParagraphAnchor{179}%
+Take the lengths 1, \(\alpha\) and \(\beta\). The similar triangles in Fig. \ref{book:figure:23}(a) and (b) give constructions for the product \(\gamma = \alpha \beta\) and the quotient \(\delta = \alpha /\beta\). The newly constructed segments are shown dashed. Since constructing
+
+\begin{equation*}
+\begin{array}{c} {z z ^ {\prime} = (x + i y) (x ^ {\prime} + i y ^ {\prime}) = (x x ^ {\prime} - y y ^ {\prime}) + i (x y ^ {\prime} + x ^ {\prime} y),} \\ {\frac {1}{z} = \frac {x}{x ^ {2} + y ^ {2}} - i \frac {y}{x ^ {2} + y ^ {2}}} \end{array}
+\end{equation*}
+reduces to constructing quantities such as \(\gamma\) and \(\delta\), we can construct the product \(zz'\) and the reciprocal \(1/z\) when \(z\) is nonzero. This proves that \(CS\) is closed under all the field operations in \(\mathbb{C}\). \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:5:1:remark:unnumbered:p179}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} 1) \(CS\) is invariant under the conjugation automorphism \(z \mapsto \bar{z}\).
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{1}
+\item 
+Figure \ref{book:figure:23}(c) gives a construction for the square root \(\sqrt{\alpha}\) of a constructible real number \(\alpha > 0\). In fact, one can construct a square root of any constructible complex number \(z\).
+
+\end{enumerate}
+A subfield \(F \subset CS\) is called a constructible number field. We have \(Q \subset CS\), and every constructible number field has characteristic zero. Remark 2 shows that all quadratic fields are constructible (see the example in Subsection \ref{book:subsection:5:1:5}).
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:5:1:exercise:1}Find all complex numbers \(z\) of modulus 1 for which \(z^{2} + (1 + i)z\) is purely imaginary. Draw the corresponding locus in the complex plane.
+
+\BookExerciseStart{2}{}{book:statement:5:1:exercise:2}What can be said about the field \(\mathbb{R}(\delta)\) obtained by adjoining to \(\mathbb{R}\) a complex number \(\delta\) satisfying \(\delta^{4} = -1\)?
+
+\BookExerciseStart{3}{}{book:statement:5:1:exercise:3}Let \(A, B \in M_n(\mathbb{R})\). Use Theorem \ref{book:statement:5:1:theorem:1} to prove that \(\overline{\det(A + iB)} = \det(A - iB)\), where the bar denotes conjugation.
+
+\BookExerciseStart{4}{}{book:statement:5:1:exercise:4}Let \(A, B \in M_n(\mathbb{R})\) and let
+
+\begin{equation*}
+C = \left(\begin{array}{c c} A & B \\ - B & A \end{array}\right) \in M _ {2 n} (\mathbb {R}).
+\end{equation*}
+\BookExerciseContinue{}Apply elementary operations of the first and second types over the complex field \(\mathbb{C}\) to the real matrix \(C\) to show that
+
+\begin{equation*}
+\det C = \left| \det (A + i B) \right| ^ {2}.
+\end{equation*}
+\BookExerciseStart{5}{}{book:statement:5:1:exercise:5}(G. Pólya and G. Szegő)\footnote{\label{trnote:polya-szego-realification-source}Translator’s note. This is problem 14 in the first section of Part Seven, “Determinants and Quadratic Forms,” in G. Pólya and G. Szegő’s \emph{Problems and Theorems in Analysis}, vol. II. See p. 113 of the 1978 Russian translation published by Nauka. Kostrikin included the problem on p. 206 of his 1977 single-volume edition, where he also directs readers to the two preceding exercises to compare the complex system with its corresponding real system.} Use Exercises \ref{book:statement:5:1:exercise:3} and \ref{book:statement:5:1:exercise:4} to explain the following curious fact. The square homogeneous linear system
+
+\begin{equation*}\label{book:equation:5:1:star:1}
+\begin{array}{l} d _ {1 1} z _ {1} + \ldots + d _ {1 n} z _ {n} = 0, \\ \ldots \\ d _ {n 1} z _ {1} + \ldots + d _ {n n} z _ {n} = 0 \end{array}\tag{*}
+\end{equation*}
+\BookExerciseContinue{}with complex coefficients \(d_{kl} = a_{kl} + ib_{kl}\) and unknowns \(z_{i} = x_{i} + iy_{i}\) has a nontrivial solution \((z_{1}, \ldots, z_{n})\) precisely when \(\det(d_{kl})\)
+\OriginalAnchor{180}
+\(= a + ib = 0\). See the general discussion in Subsection \ref{book:subsection:4:3:6} of § \ref{book:section:4:3} in Chapter \ref{book:chapter:4}. This condition gives two equations \(a = 0\), \(b = 0\) among the \(2n^{2}\) real quantities \(a_{kl}, b_{kl}\). On the other hand, the system \eqref{book:equation:5:1:star:1} can be written as \(2n\) homogeneous linear equations in the \(2n\) real unknowns \(x_{i}, y_{i}\). The condition for a nontrivial solution now says that a single real determinant of size \(2n \times 2n\) vanishes. This gives only one equation among \(a_{kl}, b_{kl}\). How can the two results be reconciled?
+
+\BookExerciseStart{6}{}{book:statement:5:1:exercise:6}The automorphisms of a quadratic field \(\mathbb{Q}(\sqrt{d})\) must fix the rational numbers. Use this fact to find all automorphisms of the field.
+
+\BookExerciseContinue{}Answer. The identity map and \(a + b\sqrt{d} \mapsto a - b\sqrt{d}\).
+
+\BookExerciseStart{7}{}{book:statement:5:1:exercise:7}What is the sum of all \(n\)th roots of unity for \(n > 1\)? What can be said about the sum of the primitive 12th roots of unity and the sum of the primitive 15th roots of unity?
+
+\BookExerciseStart{8}{}{book:statement:5:1:exercise:8}Show that \(\zeta = (2 + i)/(2 - i)\) is not a root of unity, even though \(|\zeta| = 1\).
+
+\BookExerciseContinue{}Hint.
+
+\begin{equation*}
+\zeta^ {n} = 1 \implies (2 - i) ^ {n} = (2 + i) ^ {n} = (2 - i + 2 i) ^ {n} = (2 - i) ^ {n} + \dots
+\end{equation*}
+\BookExerciseContinue{}\(\ldots + (2i)^n \Longrightarrow (2-i)(a+bi) = (2i)^n \Longrightarrow 5(a^2 + b^2) = 2^{2n} \Longrightarrow 5|2^{2n}\), a contradiction.
+
+\BookExerciseStart{9}{}{book:statement:5:1:exercise:9}The set \(S^1 = \{e^{i\varphi} | \varphi \in \mathbb{R}\}\), the unit circle, forms a subgroup under multiplication in \(\mathbb{C}\) of the group (\(\mathbb{C}^*, \cdot\)). An \(\mathbb{R}\)-linear map \(f: \mathbb{C} \to \mathbb{C}\) is called \emph{orthogonal} if \((f(z)|f(z')) = (z|z')\), that is, if it preserves vector lengths, or equivalently distances between points. Prove that \(f: \mathbb{C} \to \mathbb{C}\) is orthogonal exactly when \(f(z) = cz\) or \(f(z) = c\bar{z}\) for some \(c \in S^1\).
+
+\BookExerciseStart{10}{}{book:statement:5:1:exercise:10}Show that
+
+\begin{equation*}
+\left| \begin{array}{ccccc} x _ {0} & x _ {1} & x _ {2} & \dots & x _ {n - 1} \\ x _ {n - 1} & x _ {0} & x _ {1} & \dots & x _ {n - 2} \\ x _ {n - 2} & x _ {n - 1} & x _ {0} & \dots & x _ {n - 3} \\ \dots\dots\\ x _ {1} & x _ {2} & x _ {3} & \dots & x _ {0} \end{array} \right| = \prod_ {k = 0} ^ {n - 1} (x _ {0} + \zeta^ {k} x _ {1} + \zeta^ {2 k} x _ {2} + \dots + \zeta^ {(n - 1) k} x _ {n - 1}),
+\end{equation*}
+\BookExerciseContinue{}where \(\zeta\) is a primitive \(n\)th root of unity.
+
+\setcounter{section}{1}
+\section[\BookHeading{The Polynomial Ring}{The Polynomial Ring}]{The Polynomial Ring}
+\BookSectionLabel{book:section:5:2}
+Like the linear systems discussed in Chapters \ref{book:chapter:2} and \ref{book:chapter:3}, polynomials belong to a long-established part of traditional algebra. Polynomials are used to formulate and solve a wide range of problems in mathematics. One reason is the universal property of the polynomial ring, which we will discuss briefly in Subsection \ref{book:subsection:5:2:1}.
+
+Let \(K\) be a commutative, and as usual associative, ring with identity 1, and let \(A\) be a subring containing 1. For \(t \in K\), the smallest subring of \(K\) containing \(A\) and \(t\) consists of all elements of the form
+
+\begin{equation*}\label{book:equation:5:2:star:1}
+a (t) = a _ {0} + a _ {1} t + a _ {2} t ^ {2} + \dots + a _ {n} t ^ {n},\tag{*}
+\end{equation*}
+where \(a_{s} \in A\), \(n \in \mathbb{Z}\) and \(n \geqslant 0\). We denote this subring by \(A[t]\) and call it the ring obtained from \(A\) by adjoining \(t\). We call expression \eqref{book:equation:5:2:star:1} a polynomial in \(t\) with coefficients in \(A\). The simplest examples illustrate how to add and multiply polynomials
+\OriginalAnchor{181}
+(for example, when \(n = 2\)).
+
+\begin{equation*}
+\begin{aligned} a(t)+b(t) &= (a_0+a_1t+a_2t^2)+(b_0+b_1t+b_2t^2) \\ &= (a_0+b_0)+(a_1+b_1)t+(a_2+b_2)t^2, \\ a(t)b(t) &= a_0b_0+(a_0b_1+a_1b_0)t+(a_0b_2+a_1b_1+a_2b_0)t^2 \\ &\quad +(a_1b_2+a_2b_1)t^3+a_2b_2t^4. \end{aligned}
+\end{equation*}
+Collecting like terms is possible because the elements \(a_{i}, b_{j}, t^{k}\) all commute pairwise.
+
+Recall that \(t\) was chosen arbitrarily in the ring \(K\), so expressions of the form \eqref{book:equation:5:2:star:1} that look different may represent the same element. For example, if \(A = \mathbb{Q}\) and \(t = \sqrt{2}\), then \(t^{2} = 2\) and \(t^{3} = 2t\). These relations do not follow from the formal rules. To recover the familiar notion of a polynomial, we set all such extra relations aside and let \(t\) stand for a formal symbol that need not belong to \(K\). The symbol serves a purely auxiliary role. What matters is how the coefficients of \(a(t) + b(t)\) and \(a(t)b(t)\) are formed. We can now give a precise definition of a polynomial and of the ring formed by all these objects.
+
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:2:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Polynomials in One Variable}{Polynomials in One Variable}}
+\textbf{\thesubsection. Polynomials in One Variable.} Let \(A\) be an arbitrary commutative ring with identity. We construct a new ring \(B\) whose elements are infinite ordered sequences
+
+\begin{equation}\label{book:equation:5:2:1:1}
+f = (f _ {0}, f _ {1}, f _ {2}, \dots), \quad f _ {i} \in A,
+\end{equation}
+in which all but finitely many \(f_{i}\) are zero. We define addition and multiplication on \(B\) by setting
+
+\begin{equation*}
+\begin{aligned} f+g &= (f_0,f_1,f_2,\ldots)+(g_0,g_1,g_2,\ldots) \\ &= (f_0+g_0,f_1+g_1,f_2+g_2,\ldots), \end{aligned}
+\end{equation*}
+\begin{equation*}
+f \cdot g = h = (h _ {0}, h _ {1}, h _ {2}, \dots),
+\end{equation*}
+where
+
+\begin{equation*}
+h _ {k} = \sum_ {i + j = k} f _ {i} g _ {j}, \quad k = 0, 1, 2, \dots
+\end{equation*}
+The sum and product are again sequences of the form \eqref{book:equation:5:2:1:1} with finitely many nonzero entries, hence elements of \(B\). All the ring axioms in § \ref{book:section:4:3} of Chapter \ref{book:chapter:4} follow directly, with the possible exception of associativity of multiplication. Indeed, addition in \(B\) reduces to adding finitely many elements of \(A\), so \((B, +)\) is a commutative group with zero element \((0, 0, 0, \ldots)\) and additive inverse \(-f\)
+\OriginalAnchor{182}
+\(= (-f_{0}, - f_{1}, - f_{2}, \ldots)\) for any \(f = (f_{0}, f_{1}, f_{2}, \ldots)\). Commutativity of multiplication follows immediately from the symmetry of the expression for \(h_{k}\) in terms of \(f_{i}\) and \(g_{j}\). The same expression shows that in \(B\) the distributive law \((f + g)h = fh + gh\) holds. To verify associativity of multiplication, consider
+
+\begin{equation*}
+f = (f _ {0}, f _ {1}, f _ {2}, \dots), \quad g = (g _ {0}, g _ {1}, g _ {2}, \dots), \quad h = (h _ {0}, h _ {1}, h _ {2}, \dots)
+\end{equation*}
+as three arbitrary elements of \(B\). Write \(fg = d = (d_0, d_1, d_2, \ldots)\), where \(d_l = \sum_{i+j=l} f_i g_j\) for \(l = 0, 1, 2, \ldots\). Then \((fg)h = dh = e = (e_0, e_1, e_2, \ldots)\), where \(e_s = \sum_{l+k=s} d_l h_k = \sum_{l+k=s} \left( \sum_{i+j=l} f_i g_j \right) h_k = \sum_{i+j+k=s} f_i g_j h_k\). Computing \(f(gh)\) gives the same result. Thus \(B\) is a commutative associative ring with identity \((1, 0, 0, \ldots)\).
+
+The sequences \((a,0,0,\ldots)\) are added and multiplied just as the corresponding elements of \(A\) are. We therefore identify each such sequence with its corresponding element by setting \(a=(a,0,0,\ldots)\) for every \(a\in A\). This makes \(A\) a subring of \(B\).
+
+Next denote \((0,1,0,0,\ldots)\) by \(X\) and call \(X\) the \emph{variable}, or indeterminate, over \(A\). From the multiplication defined on \(B\), we obtain
+
+\begin{equation}\label{book:equation:5:2:2:1}
+\begin{array}{c} X = (0, 1, 0, 0, \ldots), \\ X ^ {2} = (0, 0, 1, 0, \ldots), \\ \dots \\ X ^ {n} = (0, 0, \ldots , 0, 1, 0, \ldots) \end{array}
+\end{equation}
+Moreover, by formula \eqref{book:equation:5:2:2:1} and the inclusion \(A \subset B\), we have
+
+\begin{equation*}
+(0, 0, \dots , 0, a, 0, \dots) = a X ^ {n} = X ^ {n} a.
+\end{equation*}
+Thus, if \(f_n\) is the last nonzero entry of the sequence \(f = (f_0, f_1, \ldots, f_n, 0, 0, \ldots)\), our new notation gives
+
+\begin{equation}\label{book:equation:5:2:3:1}
+f=\sum_{i=0}^n(0,\ldots,0,\underset{i}{f_i},0,\ldots)=\sum_{i=0}^n f_iX^i.
+\end{equation}
+This representation of \(f\) is unique because the coefficients \(f_{0},\ldots,\allowbreak f_{n}\) on the right of formula \eqref{book:equation:5:2:3:1} are the entries of the sequence \((f_{0},\ldots,\allowbreak f_{n},0,\ldots)\), which is zero precisely when \(f_{0}=\ldots=f_{n}=0\).
+
+\BookStatementStart\BookStatementLabel{book:statement:5:2:definition:unnumbered}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} The ring \(B\) just constructed is denoted by \(A[X]\) and called the polynomial ring over \(A\) in one variable \(X\). Its elements are called polynomials.
+
+\OriginalParagraphAnchor{183}%
+Calling the fixed symbol \(X\) a variable or an unknown may seem an odd choice of terminology. The usage has stuck because it causes no confusion.
+
+We chose the capital letter \(X\) to distinguish the particular polynomial \(f = X\) from the variable \(x\) of a function, which ranges over some set of values. This is a temporary convention that we need not retain later. The more familiar way to write a polynomial \(f\) is
+
+\begin{equation*}
+f (X) = a _ {0} X ^ {n} + a _ {1} X ^ {n - 1} + \dots + a _ {n},
+\end{equation*}
+in descending powers of \(X\). We will use whichever order is more convenient.
+
+The elements \(f_{i}\), or \(a_{i}\) in the other notation, are called the \emph{coefficients} of the polynomial \(f\). A polynomial \(f\) is zero if all its coefficients are zero. The coefficient \(f_{0}\) of the zeroth power of \(X\) is also called the constant term. If \(f_{n} \neq 0\), then \(f_{n}\) is the leading coefficient and \(n\) is the \emph{degree} of the polynomial, written \(n = \deg f\). We assign degree \(-\infty\) to the zero polynomial, with the conventions \(-\infty + (-\infty) = -\infty\), \(-\infty + n = -\infty\), and \(-\infty < n\) for every \(n \in \mathbb{N}\). Polynomials of degrees \(1, 2, 3, \ldots\) are called linear, quadratic, cubic, and so on, respectively.
+
+The identity of \(A[X]\) is the identity 1 of \(A\), regarded as a constant polynomial. It has degree zero when \(A\ne0\). The definitions of addition and multiplication in \(A[X]\) immediately imply that for any two polynomials
+
+\begin{equation}\label{book:equation:5:2:4:1}
+f = f _ {0} + f _ {1} X + \dots + f _ {n} X ^ {n}, \quad g = g _ {0} + g _ {1} X + \dots + g _ {m} X ^ {m}
+\end{equation}
+of degrees \(n\) and \(m\), respectively, we have
+
+\begin{equation}\label{book:equation:5:2:5:1}
+\deg (f + g) \leqslant \max (\deg f, \deg g), \quad \deg (f g) \leqslant \deg f + \deg g.
+\end{equation}
+The second inequality in \eqref{book:equation:5:2:5:1} is an equality,
+
+\begin{equation*}
+\deg (f g) = \deg f + \deg g
+\end{equation*}
+whenever the product \(f_{n}g_{m}\) of the leading coefficients of the polynomials in \eqref{book:equation:5:2:4:1} is nonzero, because
+
+\begin{equation}\label{book:equation:5:2:6:1}
+f g = f _ {0} g _ {0} + \left(f _ {0} g _ {1} + f _ {1} g _ {0}\right) X + \dots + \left(f _ {n} g _ {m}\right) X ^ {n + m}.
+\end{equation}
+This proves the following theorem.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:2:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} If \(A\) is an integral domain, so is \(A[X]\).
+
+The next theorem helps explain the role of polynomial rings among commutative rings.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:2:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Let \(K\) be a commutative ring with identity containing \(A\) as a subring with the same identity. For each element \(t \in K\), there is a
+\OriginalAnchor{184}
+unique ring homomorphism \(\Pi_{t}: A[X] \rightarrow K\) such that
+
+\begin{equation}\label{book:equation:5:2:7:1}
+\forall a \in A \qquad \Pi_ {t} (a) = a, \quad \Pi_ {t} (X) = t.
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} First suppose that such a homomorphism \(\Pi_{t}\) exists. For each coefficient of a polynomial \(f\) written in the standard form \eqref{book:equation:5:2:3:1}, we have \(\Pi_{t}(f_{i}) = f_{i}\). We also have \(\Pi_{t}(X^{k}) = (\Pi_{t}(X))^{k} = t^{k}\) by the homomorphism property and condition \eqref{book:equation:5:2:7:1}. Hence
+
+\begin{equation}\label{book:equation:5:2:8:1}
+\Pi_ {t} (f) = \Pi_ {t} (f _ {0} + f _ {1} X + \dots + f _ {n} X ^ {n}) = f _ {0} + f _ {1} t + \dots + f _ {n} t ^ {n},
+\end{equation}
+so \(\Pi_{t}(f)\) is uniquely determined by formula \eqref{book:equation:5:2:8:1}. Conversely, formula \eqref{book:equation:5:2:8:1} defines a map \(\Pi_{t}\) that satisfies condition \eqref{book:equation:5:2:7:1} and is a ring homomorphism. It clearly respects addition. For multiplication, applying \(\Pi_{t}\) to the product in \eqref{book:equation:5:2:6:1} and using the general distributive law gives
+
+\begin{equation*}
+\begin{aligned} \Pi_t(fg) &= f_0g_0+(f_0g_1+f_1g_0)t+\cdots+(f_ng_m)t^{n+m} \\ &= \left(\sum_{i=0}^n f_it^i\right)\left(\sum_{j=0}^m g_jt^j\right)=\Pi_t(f)\cdot\Pi_t(g).\hspace{.3em}\square \end{aligned}
+\end{equation*}
+Applying the map \(\Pi_{t}\) defined by formula \eqref{book:equation:5:2:8:1} to a polynomial \(f = f(X)\) gives the result of \emph{substituting} \(t\) in \(f\) for \(X\). In a slightly extended sense, this is simply the value of \(f\) at \(X = t\), so \(\Pi_{t}(f) = f(t)\). Thus knowing \(\Pi_{t}(f)\) amounts to knowing how to compute the value of \(f\) at \(X = t\). The homomorphisms \(\Pi_{x}\) for \(x \in A\) link the functional and algebraic views of a polynomial. For example, if \(A\ne0\), the linear polynomial \(X - c = (-c, 1, 0, \ldots)\) is nonzero, while the associated function \(x \mapsto x - c\) vanishes at \(x = c\). Another example is the nonzero polynomial \(X^{2} + X\) over the field \(\mathbb{F}_{2}\), where \(1 + 1 = 0\). It represents the zero function \(\tilde{f}: \mathbb{F}_{2} \to \mathbb{F}_{2}\), since \(0^{2} + 0 = 0\) and \(1^{2} + 1 = 0\).
+
+An element \(t\in K\) is called \emph{algebraic} over \(A\) if \(\Pi_t(f)=0\) for some nonzero \(f\in A[X]\).\footnote{Translator’s note. The original omits the requirement that the polynomial \(f\) be nonzero. The zero polynomial evaluates to zero at every element.} If \(\Pi_t\colon A[X]\to K\) is an embedding, or monomorphism, then \(t\) is \emph{transcendental} over \(A\). When \(A=\mathbb Q\) and \(K=\mathbb C\), we simply speak of algebraic and transcendental numbers. For example, the numbers \(e\) and \(\pi\) defined in analysis are transcendental, while \(\sqrt{2}, \sqrt{3}, \sqrt{2}+\sqrt{3}\) are algebraic.
+
+The homomorphism \(\Pi_{t}\) expresses the universal property of the polynomial ring \(A[X]\). The following generalization of Theorem \ref{book:statement:5:2:theorem:2} gives a fuller statement of this property.
+
+\BookStatementStart\OriginalAnchor{185}\BookNumberedStatement{theorem}{book:statement:5:2:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Let \(A\) and \(K\) be commutative rings with identity, let \(t\) be an element of \(K\), and let \(\varphi\) be an identity-preserving homomorphism \(A \to K\).\footnote{Translator’s note. The original does not specify that the homomorphism preserves the identity. For an arbitrary ring homomorphism, an extension exists precisely when \(t=\varphi(1)t\). Necessity follows from \(X=1\cdot X\). For sufficiency, use the evaluation formula after applying \(\varphi\) to the coefficients.}
+
+Then \(\varphi\) extends uniquely to a homomorphism \(\varphi_{t}\) with domain and codomain \(A[X] \to K\). This extension sends the indeterminate \(X\) of the polynomial ring \(A[X]\) to \(t\) in \(K\).
+
+The proof is a slight modification of the proof of Theorem \ref{book:statement:5:2:theorem:2} and is left as an exercise. \BookProofEnd{}
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:2:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Polynomials in Several Variables}{Polynomials in Several Variables}}
+\textbf{\thesubsection. Polynomials in Several Variables.} Return to the setting \(A \subset K\) at the beginning of the section. Given any \(n\) elements \(t_1, \ldots, t_n \in K\), intersect all the subrings of \(K\) that contain \(A, t_1, \ldots, t_n\). This gives the ring \(A[t_1, \ldots, t_n]\). As in the case \(n = 1\), the formal expressions for its elements suggest introducing a polynomial ring in \(n\) variables. The construction is straightforward. Recall that to construct \(B = A[X]\) we started with an arbitrary commutative ring \(A\) with identity. We can now replace \(A\) with \(B\) and construct \(C = B[Y]\), where \(Y\) is a new indeterminate that plays the same role over \(B\) as \(X\) does over \(A\). The elements of \(C\) can be written uniquely as \(\sum b_j Y^j\) with \(b_j \in B\). We identify \(B\) with the subring of \(C\) consisting of the elements \(bY^0 = b \cdot 1\). In turn, \(b_j = \sum a_{ij} X^i\) is a unique expression for each \(b_j \in B\). Hence every element of \(C\) has the form
+
+\begin{equation*}
+\sum_ {i = 0} ^ {k} \sum_ {j = 0} ^ {l} a _ {i j} X ^ {i} Y ^ {j}, \qquad a _ {i j} \in A,
+\end{equation*}
+where by construction the \(a_{ij}\) commute with \(X\) and \(Y\), and \(X\) commutes with \(Y\). The ring \(C\) is called the polynomial ring over \(A\) in the two independent variables, or indeterminates, \(X\) and \(Y\).
+
+Repeating this construction yields the polynomial ring \(A[X_{1},\ldots,\allowbreak X_{n}]\) over \(A\) in \(n\) indeterminates \(X_{1},\ldots,\allowbreak X_{n}\).
+
+We abbreviate an \(n\)-tuple \((i_1, \ldots, i_n) \in \overline{\mathbb{N}}^n\) of nonnegative integers \(i_1, \ldots, i_n\), where \(\overline{\mathbb{N}} = \mathbb{N} \cup \{0\}\), by \((i)\). Then every element \(f \in A[X_1, \ldots, X_n]\) can be written as
+
+\begin{equation}\label{book:equation:5:2:9:1}
+f = \sum_ {(i)} a _ {(i)} X ^ {(i)}, \qquad a _ {(i)} \in A,
+\end{equation}
+where \(X^{(i)} = X_{1}^{i_{1}} \ldots X_{n}^{i_{n}}\) is a monomial. Thus \(f\) is a linear combination of monomials with coefficients in \(A\). By definition, all the coefficients \(a_{(i)}\) in \eqref{book:equation:5:2:9:1} are zero except for
+\OriginalAnchor{186}
+finitely many. The following assertion immediately implies that the representation in \eqref{book:equation:5:2:9:1} is unique.
+
+A polynomial \(f\) is zero precisely when all its coefficients \(a_{i_{1}\ldots i_{n}}\) are zero. We saw this for \(n = 1\) in constructing \(A[X]\). For \(n > 1\), the simplest approach is induction on \(n\). Write
+
+\begin{equation*}
+f = \sum a _ {i _ {1} \dots i _ {n}} X _ {1} ^ {i _ {1}} \dots X _ {n} ^ {i _ {n}} = \sum_ {i _ {n}} b _ {i _ {n}} X _ {n} ^ {i _ {n}},
+\end{equation*}
+where
+
+\begin{equation*}
+b _ {i _ {n}} = \sum_ {i _ {1}, \dots , i _ {n - 1}} a _ {i _ {1} \dots i _ {n - 1} i _ {n}} X _ {1} ^ {i _ {1}} \dots X _ {n - 1} ^ {i _ {n - 1}}
+\end{equation*}
+are polynomials in fewer variables. The case \(n = 1\) and the induction hypothesis give
+
+\begin{equation*}
+f = 0 \Longleftrightarrow \forall i _ {n} \quad b _ {i _ {n}} = 0 \Longleftrightarrow \forall (i _ {1}, \dots , i _ {n}) \quad a _ {i _ {1} \dots i _ {n - 1} i _ {n}} = 0.
+\end{equation*}
+It is now natural to regard two polynomials \(f, g \in A[X_1, \ldots, X_n]\) as equal if their coefficients agree at each monomial. When \(A\ne0\), the preceding argument shows that \((i_1, \ldots, i_n) \neq (j_1, \ldots, j_n) \implies X_1^{i_1} \ldots X_n^{i_n} \neq X_1^{j_1} \ldots X_n^{j_n}\).
+
+The \emph{degree} of a polynomial \(f\) \emph{in} \(X_{k}\), denoted by \(\deg_{k} f\), is the largest exponent of \(X_{k}\) occurring in a term \(a_{(i)} X^{(i)}\) with \(a_{(i)} \neq 0\). Set \(\deg_k0=-\infty\) for every \(k\). For example, the polynomial \(1 + X + XY^{3} + X^{2} Y^{2}\) has degree 2 in \(X\) and degree 3 in \(Y\).
+
+The integer \(i_{1}+\ldots+i_{n}\) is called the total degree of the monomial \(X_{1}^{i_{1}}\ldots X_{n}^{i_{n}}\).
+
+The \emph{degree}, or \emph{total degree}, of a polynomial \(f\), written \(\deg f\), is the maximum of the total degrees of its monomials. We set \(\deg 0 = -\infty\). A polynomial can have several terms of the highest total degree.
+
+Many results for \(A[X_{1},\ldots,\allowbreak X_{n}]\) follow from those established in Subsection \ref{book:subsection:5:2:1} for \(A[X]\). For example, Theorem \ref{book:statement:5:2:theorem:1} and induction on \(n\) immediately give the following.
+
+\BookStatementStart\BookPrimedStatement{theorem}{book:statement:5:2:theorem:1-prime}{-2}{'}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} If \(A\) is an integral domain, so is \(A[X_{1},\ldots,\allowbreak X_{n}]\). In particular, the polynomial ring in \(n\) variables over any field \(P\) is an integral domain.
+
+The following theorem sharpens Theorem \ref{book:statement:5:2:theorem:1-prime}.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:2:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Let \(f\) and \(g\) be arbitrary polynomials in \(n\) variables over an integral domain \(A\). Then
+
+\begin{equation*}
+\deg (f g) = \deg f + \deg g.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} If either polynomial is zero, the equality follows from our convention for the degree of zero. Assume both are nonzero. A homogeneous polynomial, or \emph{form}, of degree \(m\) is a polynomial \(h(X_{1},\ldots,\allowbreak X_{n})\) whose terms all have
+\OriginalAnchor{187}
+the same total degree \(m\). Forms of degrees 1, 2, and 3 are called linear, quadratic, and cubic forms, respectively. By collecting the monomials of each degree that occur in \(f\), meaning those with nonzero coefficients, we obtain a unique expression of the polynomial \(f = \sum a_{(i)} X^{(i)}\) as a sum of forms \(f_m\) of different degrees
+
+\begin{equation*}
+f = f _ {0} + f _ {1} + \dots + f _ {k}, \quad k = \deg f.
+\end{equation*}
+If we likewise write
+
+\begin{equation*}
+g = g _ {0} + g _ {1} + \dots + g _ {l}, \quad l = \deg g,
+\end{equation*}
+then
+
+\begin{equation*}
+f g = f _ {0} g _ {0} + \left(f _ {0} g _ {1} + f _ {1} g _ {0}\right) + \dots + f _ {k} g _ {l}
+\end{equation*}
+This resembles formula \eqref{book:equation:5:2:6:1}, where \(f_{i}, g_{j}\) denoted coefficients. It follows that \(\deg fg \leqslant k + l\). By Theorem \ref{book:statement:5:2:theorem:1-prime}, the conditions \(f_{k} \neq 0\) and \(g_{l} \neq 0\) give \(f_{k}g_{l} \neq 0\), and hence \(\deg(fg) = \deg(f_{k}g_{l}) = k + l = \deg f + \deg g\). \BookProofEnd{}
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:2:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}The Division Algorithm}{The Division Algorithm}}
+\textbf{\thesubsection. The Division Algorithm.} In Subsection \ref{book:subsection:1:9:3} of § \ref{book:section:1:9} in Chapter \ref{book:chapter:1}, we introduced the division algorithm for integers. The same algorithm applies to the polynomial ring \(A[X]\) over an integral domain \(A\). When \(A = \mathbb{R}\), it is the familiar long division of polynomials from elementary algebra.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:2:theorem:5}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Let \(A\) be an integral domain and let \(g\) be a polynomial in \(A[X]\) whose leading coefficient is invertible in \(A\). Then for every polynomial \(f \in A[X]\), there is a unique pair of polynomials \(q, r \in A[X]\) with
+
+\begin{equation}\label{book:equation:5:2:10:1}
+f = q g + r, \quad \deg r <   \deg g.
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} If \(f=0\), take \(q=r=0\). If \(f\ne 0\), write
+
+\begin{equation*}
+\begin{array}{r} f = a _ {0} X ^ {n} + a _ {1} X ^ {n - 1} + \ldots + a _ {n}, \\ g = b _ {0} X ^ {m} + b _ {1} X ^ {m - 1} + \ldots + b _ {m}, \end{array}
+\end{equation*}
+with \(a_0b_0 \neq 0\) and \(b_0|1\). We proceed by induction on \(n\). If \(n = 0\) and \(m = \deg g > \deg f = 0\), put \(q = 0\) and \(r = f\). If \(n = m = 0\), put \(r = 0\) and \(q = a_0b_0^{-1}\). Suppose the theorem has been proved for all polynomials of degree \(< n\), where \(n > 0\). We may assume that \(m \leqslant n\), as we can take \(q = 0\) and \(r = f\) otherwise. Under this assumption,
+
+\begin{equation*}
+f = a _ {0} b _ {0} ^ {- 1} X ^ {n - m} \cdot g + \bar {f},
+\end{equation*}
+where \(\deg\bar{f}<n\). By induction, we can find \(\bar{q}\) and \(r\) such that \(\bar{f}=\bar{q}g+r\) and \(\deg r<m\). Setting
+
+\begin{equation*}
+q = a _ {0} b _ {0} ^ {- 1} X ^ {n - m} + \bar {q},
+\end{equation*}
+gives a pair of polynomials with the required properties.
+
+\OriginalParagraphAnchor{188}%
+To prove that the quotient \(q\) and remainder \(r\) are unique, suppose that
+
+\begin{equation*}
+q g + r = f = q ^ {\prime} g + r ^ {\prime}.
+\end{equation*}
+Then \((q' - q)g = r - r'\). By the degree rule for products, from formula \eqref{book:equation:5:2:6:1} we have \(\deg(r - r') = \deg(q' - q) + \deg g\). Under our assumptions this is possible only if \(r' = r\) and \(q' = q\). Recall that \(\deg 0 = -\infty\) and \(-\infty + m = -\infty\).
+
+The argument also shows that the coefficients of the quotient \(q\) and remainder \(r\) lie in the same integral domain \(A\). In other words, \(f, g \in A[X] \Longrightarrow q, r \in A[X]\). \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:5:2:remark:unnumbered}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} A polynomial with leading coefficient 1 is called a monic polynomial. The procedure above, called Euclidean division of a polynomial \(f\) by \(g\), simplifies somewhat if \(g\) is monic. We say that \(f\) is divisible by \(g\) if the remainder \(r\) vanishes in formula \eqref{book:equation:5:2:10:1}, so that \(f = qg\).
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:5:2:exercise:1}The polynomials \(f(X) = X^{5} + 3X^{4} + X^{3} + 4X^{2} - 3X - 1\) and \(g(X) = X^{2} + X + 1\) can be regarded as elements of \(\mathbb{Z}[X]\) or, for example, of \(\mathbb{Z}_{5}[X]\), depending on how we interpret their coefficients. Use the division algorithm to show that in the first ring \(f(X)\) is not divisible by \(g(X)\), whereas in the second ring it is. Can the reverse occur?
+
+\BookExerciseStart{2}{}{book:statement:5:2:exercise:2}Use Theorem \ref{book:statement:5:2:theorem:3} to show that, for a field \(F\), the group of all automorphisms of the ring \(F[X]\) that fix \(F\) pointwise is isomorphic to the group of transformations \(X \mapsto aX + b\) with \(a, b \in F\) and \(a \neq 0\).
+
+\BookExerciseStart{3}{}{book:statement:5:2:exercise:3}Show that a polynomial \(f \in F[X_{1}, \ldots, X_{n}]\) is a form of degree \(m\) in the sense of the proof of Theorem \ref{book:statement:5:2:theorem:4} if and only if \(f(tX_{1}, \ldots, tX_{n}) = t^{m}f(X_{1}, \ldots, X_{n})\), where \(t\) is a new indeterminate.
+
+\BookExerciseStart{4}{}{book:statement:5:2:exercise:4}Show that there are \(\binom{m+n-1}{m}\) distinct monomials in \(n\) indeterminates of total degree \(m\).
+
+\BookExerciseContinue{}Hint. Use double induction on \(n\) and \(m\), based on the identity
+
+\begin{equation*}
+\binom {m + (n - 1) - 1} {m} + \binom {(m - 1) + n - 1} {m - 1} = \binom {m + n - 1} {m}.
+\end{equation*}
+\BookExerciseStart{5}{}{book:statement:5:2:exercise:5}Returning to the definitions in Subsection \ref{book:subsection:5:2:1}, consider the set \(A[[X]]\) of formal power series \(f(X) = \sum_{i \geqslant 0} a_i X^i\) in the indeterminate \(X\). Equivalently, consider sequences \((a_0, a_1, a_2, \ldots)\) with any number of nonzero coefficients \(a_i \neq 0\), even infinitely many, all in the commutative ring \(A\). The operations on formal power series in \(A[[X]]\) follow the same rules as those for polynomials.
+
+\begin{equation*}
+\left(\sum a _ {i} X ^ {i}\right) + \left(\sum b _ {i} X ^ {i}\right) = \sum (a _ {i} + b _ {i}) X ^ {i},
+\end{equation*}
+\begin{equation*}
+\left(\sum a _ {i} X ^ {i}\right) \cdot \left(\sum b _ {i} X ^ {i}\right) = \sum c _ {k} X ^ {k}, \quad c _ {k} = \sum_ {i + j = k} a _ {i} b _ {j}.
+\end{equation*}
+\BookExerciseContinue{}\OriginalAnchor{189}Show that \(A[[X]]\) with these operations is an associative commutative ring with identity \(1 = (1, 0, 0, \ldots)\).
+
+\BookExerciseContinue{}A power series \(f=\sum a_i X^i\) may have nonzero coefficients at arbitrarily high powers \(X^i\). It is natural to consider its \emph{order} \(\omega(f)\), the least index \(n\) for which \(a_{n} \neq 0\). We set \(\omega(0) = +\infty\).
+
+\BookExerciseContinue{}Show that the following hold.
+
+\BookHangingLabel{2}{i)}\(\omega(f-g)\geqslant\min\{\omega(f),\omega(g)\};\)
+
+\BookHangingLabel{2}{ii)}\(\omega(fg) \geqslant \omega(f) + \omega(g).\)
+
+\BookExerciseContinue{ii)}If \(A\) is an integral domain, then \(\omega(fg) = \omega(f) + \omega(g)\). In particular, \(A[[X]]\) is an integral domain whenever \(A\) is.
+
+\BookExerciseContinue{ii)}Show also that \(A[X]\) is a subring of \(A[[X]]\).
+
+\BookExerciseStart{6}{}{book:statement:5:2:exercise:6}Polynomials and power series are often used as generating functions for various numerical quantities. Two simple examples illustrate how this works.
+
+\BookHangingLabel{2}{a)}Establish the identity
+\begin{equation*}
+\sum_ {i = 0} ^ {k} \binom {m} {i} \binom {n} {k - i} = \binom {m + n} {k},
+\end{equation*}
+\BookExerciseContinue{a)}using the binomial formula \(\sum\binom{n}{i}X^{i}=(1+X)^{n}\) in \(\mathbb{Z}[X]\) and the identity \((1+X)^{m}(1+X)^{n}=(1+X)^{m+n}\).
+
+\BookHangingLabel{2}{b)}Find the number \(l_{n}\) of ways to parenthesize a product of \(n\) elements of a set with a binary operation. It is convenient to introduce a generating function, the formal power series
+\begin{equation*}
+l (X) = \sum_ {n \geqslant 1} l _ {n} X ^ {n} = X + X ^ {2} + 2 X ^ {3} + \dots ,
+\end{equation*}
+\BookExerciseContinue{b)}whose first few coefficients were computed in Subsection \ref{book:subsection:4:1:3} of § \ref{book:section:4:1} in Chapter \ref{book:chapter:4}. For \(n\geqslant 2\), the recurrence
+
+\begin{equation*}
+l _ {n} = \sum_ {k = 1} ^ {n - 1} l _ {k} l _ {n - k}
+\end{equation*}
+\BookExerciseContinue{b)}gives \(l(X)^{2}=l(X)-X\). Solving this quadratic equation gives
+
+\begin{equation*}
+l (X) = \frac {1 - \sqrt {1 - 4 X}}{2}
+\end{equation*}
+\BookExerciseContinue{b)}where the constant term of \(l(X)\) is zero, determining the sign before the radical. If a power series \(f(X)\in\mathbb Q[[X]]\) with constant term \(1\) satisfies \(f^{r}=1+\lambda X\) for \(r\in\mathbb N\) and \(\lambda\in\mathbb Q\), then\footnote{Translator’s note. The formal binomial expansion gives the root with constant term \(1\). Already for \(r=2\), there is also a root with constant term \(-1\).}
+
+\begin{equation*}
+f (X) = 1 + \sum_ {k = 1} ^ {\infty} \left[ \prod_ {i = 0} ^ {k - 1} \left(\frac {1}{r} - i\right) \right] \frac {(\lambda X) ^ {k}}{k !}
+\end{equation*}
+\BookExerciseContinue{b)}This is the Taylor expansion, which we may take for granted here. In our case \(r = 2\) and \(\lambda = -4\). Substitution gives the final expression
+
+\begin{equation*}
+l _ {n} = \frac {1}{n} \binom{2 n - 2}{n - 1}
+\end{equation*}
+\BookExerciseContinue{b)}where \(l_{n}=C_{n-1}\) is the classical Catalan number.
+
+\BookExerciseContinue{b)}Carry out the intermediate calculations.
+
+\setcounter{section}{2}
+\section[\BookHeading{Factorization in Polynomial Rings}{Factorization in Polynomial Rings}]{Factorization in Polynomial Rings}
+\BookSectionLabel{book:section:5:3}
+\OriginalAnchor{190}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:3:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Basic Divisibility Properties}{Basic Divisibility Properties}}
+\textbf{\thesubsection. Basic Divisibility Properties.} We have encountered divisibility in the ring \(\mathbb{Z}\) of integers in several places since Chapter \ref{book:chapter:1}, but have yet to prove the \hyperref[book:statement:1:9:theorem:unnumbered]{fundamental theorem of arithmetic}. We now prove it and extend its conclusions to a wider class of rings. Our main interest here is the polynomial ring \(P[X]\) over a field \(P\).
+
+Start with an arbitrary integral domain \(K\). We called the invertible elements of \(K\) \emph{units}. The term \emph{regular element} is also used in this sense here. A polynomial \(f \in K[X]\) is a unit precisely when \(\deg f = 0\) and \(f = f_0\) is a unit of \(K\). This follows because \(fg = 1 \implies \deg f + \deg g = \deg 1 = 0\).
+
+An element \(b \in K\) is \emph{divisible by} \(a \in K\), or equivalently \(b\) is a \emph{multiple} of \(a\), if there is an element \(c \in K\) such that \(b = ac\). We write \(a|b\). If \(a|b\) and \(b|a\), then \(a\) and \(b\) are called associate elements. In that case \(b = ua\) with \(u|1\). By the preceding observation, the polynomials \(f\), \(g \in K[X]\) are associates exactly when they differ by a unit factor from \(K\).
+
+An element \(p \in K\) is called an irreducible element if \(p\ne0\), \(p\) is a nonunit, and there is no factorization \(p=ab\) in which both \(a,b\) are nonunits.\footnote{Translator’s note. The original omits the hypothesis \(p\ne0\) and calls the elements defined here simple or indecomposable. The modern term is irreducible element. A prime element usually means a nonzero nonunit that divides at least one factor of every product it divides. The two notions coincide in a unique factorization domain.} Every nonzero element of a field \(P\) is a unit, so \(P\) has no irreducible elements. An irreducible element of the ring \(K[X]\) is usually called an irreducible polynomial.
+
+Here are the basic properties of divisibility in an integral domain \(K\).
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+If \(a|b\) and \(b|c\), then \(a|c\). Indeed, \(b = ab'\) and \(c = bc'\) for some \(b'\), \(c' \in K\). Hence \(c = (ab')c' = a(b'c')\).
+
+\item 
+If \(c|a\) and \(c|b\), then \(c|(a \pm b)\). We have \(a = ca'\) and \(b = cb'\) for some \(a'\), \(b' \in K\). By distributivity, \(a \pm b = c(a' \pm b')\).
+
+\item 
+If \(a|b\), then \(a|bc\). Indeed, \(b = ab' \Longrightarrow bc = (ab')c = a(b'c)\).
+
+\end{enumerate}
+Combining 2) and 3), we obtain the following.
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{3}
+\item 
+If each of \(b_{1}, b_{2}, \ldots, b_{m} \in K\) is divisible by \(a \in K\), so is \(b_{1}c_{1} + b_{2}c_{2} + \ldots + b_{m}c_{m}\) for arbitrary elements \(c_{1}, c_{2}, \ldots, c_{m}\).
+
+\end{enumerate}
+\BookStatementStart\BookStatementLabel{book:statement:5:3:definition:unnumbered:p190}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} An integral domain \(K\) is called a unique factorization domain if every element \(a \neq 0\) of \(K\) can be written as
+
+\begin{equation}\label{book:equation:5:3:1:1}
+a = u p _ {1} p _ {2} \dots p _ {r},
+\end{equation}
+where \(u\) is a unit and \(p_{1}, p_{2}, \ldots, p_{r}\) are irreducible elements that need
+\OriginalAnchor{191}
+not be distinct. Furthermore, if \(a = v q_{1} q_{2} \ldots q_{s}\) is another such factorization, then \(r = s\) and, after a suitable reordering of the \(p_{i}\) and \(q_{j}\), we have
+
+\begin{equation*}
+q _ {1} = u _ {1} p _ {1}, \dots , q _ {r} = u _ {r} p _ {r},
+\end{equation*}
+with units \(u_{1},\ldots,\allowbreak u_{r}\).
+
+Allowing \(r = 0\) in formula \eqref{book:equation:5:3:1:1} gives the convention that the units of \(K\) also have factorizations into irreducibles. If \(p\) is irreducible and \(u\) is a unit, then the element associated to \(p\), namely \(up\), is irreducible as well. In \(\mathbb{Z}\), whose units are 1 and \(-1\), the order relation (\(a < b\)) singles out the positive prime \(p\) from the two irreducibles \(\pm p\). In \(P[X]\), it is convenient to choose monic irreducible polynomials. See the remark at the end of § \ref{book:section:5:2}.
+
+The following general result holds.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Let \(K\) be an integral domain in which every nonzero nonunit admits a factorization into irreducibles. Then factorization in \(K\) is unique, making \(K\) a unique factorization domain, if and only if every irreducible element \(p \in K\) that divides a product \(ab \in K\) divides at least one of \(a\) and \(b\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Suppose \(K\) is a unique factorization domain and \(ab=pc\). If either of \(a,b\) is zero, the divisibility assertion is immediate. Otherwise \(c\ne0\). If
+
+\begin{equation*}
+a = \prod a _ {i}, \quad b = \prod b _ {j}, \quad c = \prod c _ {k}
+\end{equation*}
+are factorizations of \(a, b, c\) into irreducibles, the equality \(\prod a_i \cdot \prod b_j=p\prod c_k\) up to a unit factor implies that \(p\) is an associate of one of the \(a_i\) or \(b_j\). Hence \(p\) divides \(a\) or \(b\).
+
+Conversely, let us prove uniqueness of factorization in \(K\) given that \(p|ab \Longrightarrow p|a\) or \(p|b\) for every irreducible \(p\). Units have the empty factorization. Proceed by induction and assume that a factorization of any element of \(K\) with \(\leqslant n\) irreducible factors is unique up to order and associates. We prove the assertion for an element \(a \neq 0\) with a factorization into \(n + 1\) irreducibles. Let
+
+\begin{equation}\label{book:equation:5:3:2:1}
+a = \prod_ {i = 1} ^ {n + 1} p _ {i} = \prod_ {j = 1} ^ {m + 1} r _ {j}
+\end{equation}
+be two factorizations of \(a\) with \(m \geqslant n\). By the hypothesis of the theorem applied to \(p = p_{n+1}\), the element \(p_{n+1}\) divides one of \(r_1, \ldots, r_{m+1}\). After reordering, we may assume \(p_{n+1} | r_{m+1}\). Since \(r_{m+1}\) is irreducible, \(r_{m+1} = up_{n+1}\) for a unit \(u\). The cancellation law in \(K\), given by Theorem \ref{book:statement:4:3:theorem:1} of § \ref{book:section:4:3} in Chapter \ref{book:chapter:4}, yields from \eqref{book:equation:5:3:2:1} the equality
+\OriginalAnchor{192}
+\(\prod_{i=1}^{n} p_{i} = u \prod_{j=1}^{m} r_{j}\). There are \(n\) irreducible factors on the left. By the induction hypothesis \(m = n\), and the two factorizations differ only in the order of their irreducible factors and by unit factors. \BookProofEnd{}
+
+In an arbitrary integral domain \(K\), a nonzero element \(a \neq 0\) need not admit a factorization of the form \eqref{book:equation:5:3:1:1}. More interestingly, in some integral domains factorizations into irreducibles exist but need not be unique. The seemingly obvious condition in Theorem \ref{book:statement:5:3:theorem:1} can fail.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:5:3:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Consider the imaginary quadratic field \(\mathbb{Q}(\sqrt{-5})\), as in the example in Subsection \ref{book:subsection:5:1:5} of § \ref{book:section:5:1}, and its subring \(K = \{a + b\sqrt{-5} \mid a, b \in \mathbb{Z}\}\), an integral domain. The norm \(N(a + b\sqrt{-5}) = a^2 + 5b^2\) of every nonzero element \(\alpha \in K\) is a positive integer. If \(\alpha\) is a unit in \(K\), then \((N(\alpha))^{-1} = N(\alpha^{-1}) \in \mathbb{Z}\), giving \(N(\alpha) = 1\). This requires \(b = 0, a = \pm 1\). Thus in \(K\), as in \(\mathbb{Z}\), the only units are \(\pm 1\). In a factorization \(\alpha = \varepsilon\alpha_1\alpha_2 \ldots \alpha_r \neq 0\) with \(\varepsilon = \pm 1\) and all the factors nonunits, \(N(\alpha) = N(\alpha_1) \ldots N(\alpha_r)\). Since \(1 < N(\alpha_i) \in \mathbb{N}\), fixing \(\alpha\) bounds the number of factors \(r\). Thus factorization into irreducibles is possible in \(K\).
+
+Nevertheless, 9 is one example of a number with two essentially different factorizations into irreducibles.
+
+\begin{equation*}
+9 = 3 \cdot 3 = (2 + \sqrt {- 5}) (2 - \sqrt {- 5}).
+\end{equation*}
+Clearly 3 and \(2 \pm \sqrt{-5}\) are not associates. Moreover, \(N(3) = N(2 \pm \sqrt{-5}) = 9\). If \(\alpha = \alpha_{1}\alpha_{2}\) for \(\alpha = 3\) or \(2 \pm \sqrt{-5}\) with nonunits \(\alpha_{1}, \alpha_{2}\), then \(9 = N(\alpha) = N(\alpha_{1})N(\alpha_{2})\). It would follow that \(N(\alpha_{i}) = 3\) for \(i = 1, 2\). This is impossible because \(x^{2} + 5y^{2} = 3\) has no solution with \(x, y \in \mathbb{Z}\). This proves that 3 and \(2 \pm \sqrt{-5}\) are irreducible.
+
+This example points to many questions about quadratic fields \(\mathbb{Q}(\sqrt{d})\), some of which remain unsolved. Their study is part of algebraic number theory.
+
+Before applying Theorem \ref{book:statement:5:3:theorem:1} to show that certain rings are unique factorization domains, we introduce some auxiliary notions of independent interest.
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:3:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Greatest Common Divisors and Least Common Multiples in Rings}{Greatest Common Divisors and Least Common Multiples in Rings}}
+\textbf{\thesubsection. Greatest Common Divisors and Least Common Multiples in Rings.} Let \(K\) be an integral domain. A greatest common divisor of two elements \(a, b \in K\) is an element \(d \in K\), denoted by \(\gcd (a, b)\), with the following two properties.
+
+\BookHangingLabel{0}{i)}\(d|a, d|b;\)
+
+\BookHangingLabel{0}{ii)}\(c|a, c|b \Longrightarrow c|d\).
+
+Every associate of \(d\) also has properties i) and ii). Conversely, if \(c\) and \(d\) are greatest common divisors of \(a\) and \(b\), then \(c|d\) and \(d|c\), so \(c\) and \(d\) are associates. The notation \(\gcd(a,b)\) refers to any such divisor, identifying associated elements. With this convention, the following properties supplement the defining properties i) and ii), whenever the relevant greatest common divisors exist.
+
+\BookHangingLabel{0}{iii)}\OriginalAnchor{193}\(\gcd(a,b)=a\Longleftrightarrow a|b\).
+
+\BookHangingLabel{0}{iv)}\(\gcd(a,0)=a;\)
+
+\BookHangingLabel{0}{v)}\(\gcd(ta, tb)=t\gcd(a, b);\)
+
+\BookHangingLabel{0}{vi)}\(\gcd(\gcd(a,b),c)=\gcd(a,\gcd(b,c)).\)
+
+These properties are straightforward to verify, and we leave the details to the reader. Property vi) also extends the notion of greatest common divisor to any finite number of elements.
+
+The dual notion to \(\gcd(a, b)\) is the least common multiple \(m = \operatorname{lcm}(a, b)\) of \(a, b \in K\). It, too, is determined up to associates by two properties.
+
+i') \(a|m\), \(b|m\).
+
+ii') \(a|c, b|c \Longrightarrow m|c\).
+
+In particular, taking \(c = ab\) gives \(m | ab\).
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Suppose that for elements \(a, b\) in the integral domain \(K\), both \(\gcd(a, b)\) and \(\operatorname{lcm}(a, b)\) exist.
+
+Then the following hold.
+
+\BookHangingLabel{0}{a)}\(\operatorname{lcm}(a,b)=0\) if and only if \(a=0\) or \(b=0\).
+\BookLabelledDisplay{0}{b)}{%
+a,b\ne0,\quad m=\operatorname{lcm}(a,b),\quad ab=dm\quad\Longrightarrow\quad d=\gcd(a,b).
+}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Part a) follows directly from the definition of \(\operatorname{lcm}(a, b)\). To prove part b), we check that \(d\), defined by \(ab = dm\), has properties i) and ii). Indeed, i') \(\Longrightarrow m = a'a\) and \(m = b'b\). Hence \(ab = dm = da'a\), and cancelling \(a\), as we may in any integral domain, gives \(b = da'\) and thus \(d|b\). Likewise, \(ab = dm = db'b\) \(\Longrightarrow a = db'\), so \(d|a\). This proves i).
+
+Now suppose that \(a = fa''\) and \(b = fb''\). Set \(c = fa''b''\). Then \(c = ab'' = ba''\) is a common multiple of \(a\) and \(b\). By ii'), \(c = c'm\) for some \(c' \in K\). It follows that \(fc'm = fc = f^2a''b'' = ab = dm\), so \(d = fc'\) and \(f|d\). This proves ii). \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:5:3:definition:unnumbered:p193}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} In an integral domain where greatest common divisors exist, elements \(a, b\) are called \emph{relatively prime} if \(\gcd (a, b) = 1\).
+
+Properties i), ii), i'), and ii'), as well as Theorem \ref{book:statement:5:3:theorem:2}, give neither a way to compute \(\gcd(a, b)\) and \(\operatorname{lcm}(a, b)\) nor a proof that they exist. Part b) of Theorem \ref{book:statement:5:3:theorem:2} gives a relation between them.
+
+For now, assume \(K\) is a unique factorization domain. Let \(\mathcal P\) be a set of irreducible elements of \(K\) such that each irreducible in \(K\) is an associate of exactly one element of \(\mathcal P\). To compare the factorizations of two nonzero elements \(a, b \in K\), it is convenient to use the same elements of \(\mathcal P\) in both, allowing some exponents to be zero.
+
+\begin{equation}\label{book:equation:5:3:3:1}
+\begin{array}{c} a = u p _ {1} ^ {k _ {1}} \dots p _ {r} ^ {k _ {r}}, \qquad b = v p _ {1} ^ {l _ {1}} \dots p _ {r} ^ {l _ {r}}, \\ u | 1, \quad v | 1; \qquad k _ {i} \geqslant 0, \quad l _ {i} \geqslant 0; \qquad p _ {i} \in \mathcal {P}; \qquad 1 \leqslant i \leqslant r. \end{array}
+\end{equation}
+\OriginalParagraphAnchor{194}%
+Theorem \ref{book:statement:5:3:theorem:1} gives the following easy rule to remember.
+
+Divisibility Criterion. Let \(a, b\) be elements of a unique factorization domain \(K\) written in the form \eqref{book:equation:5:3:3:1}.
+
+Then the following hold.
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+\(a|b\) if and only if \(k_i\leqslant l_i\) for \(i=1,2,\ldots,\allowbreak r\).
+
+\item 
+\(\gcd(a,b)=p_1^{s_1}\cdots p_r^{s_r}\), where \(s_i=\min\{k_i,l_i\}\) for \(i=1,2,\ldots,\allowbreak r\).
+
+\item 
+\(\operatorname{lcm}(a,b)=p_1^{t_1}\cdots p_r^{t_r}\), where \(t_i=\max\{k_i,l_i\}\) for \(i=1,2,\ldots,\allowbreak r\).
+
+\end{enumerate}
+Thus \(s_{i}\) is the smaller of the exponents \(k_{i}, l_{i}\) and \(t_{i}\) is the larger. In particular, \(a, b \in K\) are relatively prime exactly when the irreducible factors appearing in the factorization of one do not appear in the factorization of the other.
+
+Of course, the drawback of this criterion is that in practice it is often hard to obtain factorizations of the form \eqref{book:equation:5:3:3:1}. Even for \(K=\mathbb Z\), simple trial division by primes up to a given \(n\) can be laborious. We have yet to use unique factorization in \(\mathbb Z\). It is therefore particularly useful that in the unique factorization domains considered below there is an efficient way to compute \(\gcd(a,b)\) and \(\operatorname{lcm}(a,b)\).
+
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:3:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Unique Factorization in Euclidean Domains}{Unique Factorization in Euclidean Domains}}
+\textbf{\thesubsection. Unique Factorization in Euclidean Domains.} The division algorithm in \(\mathbb{Z}\) and \(P[X]\), discussed in Subsection \ref{book:subsection:1:9:3} of § \ref{book:section:1:9} in Chapter \ref{book:chapter:1} and Subsection \ref{book:subsection:5:2:3} of § \ref{book:section:5:2}, suggests considering an integral domain \(K\) in which every element \(a \neq 0\) is assigned a nonnegative integer \(\delta(a)\). Thus there is a map
+
+\begin{equation*}
+\delta : K \setminus \{0 \} = K ^ {*} \to \mathbb {N} \cup \{0 \}
+\end{equation*}
+with the following properties.
+
+E1) \(\delta(ab)\geqslant\delta(a)\) for all nonzero \(a,b\in K\).
+
+E2) For every \(a, b \in K\) with \(b \neq 0\), there are \(q, r \in K\), called the quotient \(q\) and remainder \(r\), with
+
+\begin{equation}\label{book:equation:5:3:4:1}
+a=qb+r,\quad r=0\quad \OrLabel\quad \delta(r)<\delta(b).
+\end{equation}
+An integral domain \(K\) with these properties is called a Euclidean domain. Take \(\delta(a) = |a|\) for \(a \in \mathbb{Z}\) and \(\delta(a) = \deg a\) for \(a = a(X) \in P[X]\). It follows that \(\mathbb{Z}\) and \(P[X]\) are Euclidean domains.
+
+In a Euclidean domain, a procedure for finding \(\gcd(a,b)\) is known as the method of successive division, or the \emph{Euclidean algorithm}. Let \(a\) and \(b\) be nonzero elements of a Euclidean domain \(K\). Applying E2) a suitable finite number of times gives a system of equations
+\OriginalAnchor{195}
+of the form \eqref{book:equation:5:3:4:1}, with the final remainder equal to zero.
+
+\begin{equation}\label{book:equation:5:3:5:1}
+\begin{array}{l l} a = q _ {1} b + r _ {1}, & \delta (r _ {1}) <   \delta (b), \\ b = q _ {2} r _ {1} + r _ {2}, & \delta (r _ {2}) <   \delta (r _ {1}), \\ r _ {1} = q _ {3} r _ {2} + r _ {3}, & \delta (r _ {3}) <   \delta (r _ {2}), \\ \dots \dots . & \\ r _ {k - 2} = q _ {k} r _ {k - 1} + r _ {k}, & \delta (r _ {k}) <   \delta (r _ {k - 1}), \\ r _ {k - 1} = q _ {k + 1} r _ {k}, & r _ {k + 1} = 0. \end{array}
+\end{equation}
+Indeed, the strictly decreasing sequence of nonnegative integers \(\delta(b) > \delta(r_{1}) > \delta(r_{2}) > \ldots\) must terminate, which happens only when a remainder vanishes.
+
+If \(r_1=0\) at the first step, then \(b\) divides \(a\) and is their greatest common divisor. Otherwise the last nonzero remainder \(r_{k}\) is the greatest common divisor of \(a\) and \(b\) in the sense of Subsection \ref{book:subsection:5:3:2}. Indeed, by construction, \(r_{k}|r_{k-1}\). Working upwards through (5) and applying property 4) of divisibility in Subsection \ref{book:subsection:5:3:1}, we obtain \(r_{k}|r_{k-1}\), \(r_{k}|r_{k-2}\), \(\ldots\), \(r_{k}|r_{2}\), \(r_{k}|r_{1}\), and finally \(r_{k}|b\) and \(r_{k}|a\). Thus \(r_{k}\) is a common divisor of \(a\) and \(b\). Conversely, let \(c\) be any common divisor of the same elements. Then \(c|r_{1}\), and working downwards through (5) gives \(c|r_{2}\), \(c|r_{3}\), \(\ldots\), \(c|r_{k}\). The last relation shows that \(\gcd(a,b)\) exists and that
+
+\begin{equation}\label{book:equation:5:3:6:1}
+r _ {k} = \gcd (a, b).
+\end{equation}
+Observe next that each remainder \(r_{i}\) in \eqref{book:equation:5:3:5:1} is a linear combination over \(K\) of the preceding two remainders \(r_{i-1}\) and \(r_{i-2}\). In particular, \(r_{1}\) can be expressed in terms of \(a\) and \(b\), since \(r_{1} = a - q_{1}b\). The remainder \(r_{2}\) is a linear combination of \(b\) and \(r_{1}\), and hence also of \(a\) and \(b\). By successively substituting the expressions for the preceding remainders, we express \(r_{i}\) in terms of \(r_{i-1}\) and \(r_{i-2}\) and ultimately of \(a\) and \(b\). When \(i = k\) this gives
+
+\begin{equation}\label{book:equation:5:3:7:1}
+r _ {k} = a u + b v
+\end{equation}
+for some \(u, v \in K\).
+
+If at least one of \(a,b\) is zero, the other can be taken as their greatest common divisor, and their least common multiple is zero. For nonzero \(a,b\), let \(d=au+bv=\gcd(a,b)\) and \(m=ab/d\). Then \(m\) is a common multiple. For any common multiple \(w=a\alpha=b\beta\), we have \(wd=ab(u\beta+v\alpha)\). Canceling \(d\) gives \(m\mid w\). This proves the following theorem.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} In a Euclidean domain \(K\), any two elements \(a, b\) have a greatest common divisor and a least common multiple. The Euclidean algorithm gives elements \(u, v \in K\) satisfying
+
+\begin{equation*}
+\gcd (a, b) = a u + b v.
+\end{equation*}
+\OriginalParagraphAnchor{196}%
+In particular, elements \(a, b \in K\) are relatively prime if and only if there are elements \(u, v \in K\) such that
+
+\begin{equation*}
+a u + b v = 1.
+\end{equation*}
+\BookStatementStart\BookStatementLabel{book:statement:5:3:corollary:unnumbered:p196}{Corollary}\textbf{\BookStatementHead{result}{Corollary.}} Let \(a, b, c\) belong to a Euclidean domain \(K\).
+
+\BookHangingLabel{0}{i)}If \(\gcd(a,b)=1\) and \(\gcd(a,c)=1\), then \(\gcd(a,bc)=1\).
+
+\BookHangingLabel{0}{ii)}If \(a|bc\) and \(\gcd(a,b)=1\), then \(a|c\).
+
+\BookHangingLabel{0}{iii)}If \(b|a\), \(c|a\) and \(\gcd(b,c)=1\), then \(bc|a\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} i) By Theorem \ref{book:statement:5:3:theorem:3}, we have \(au_1 + bv_1 = 1\) and \(au_2 + cv_2 = 1\). Multiplying the two equalities gives \(a(au_1u_2 + bu_2v_1 + cu_1v_2) + bc(v_1v_2) = 1\), which is the required conclusion.
+
+\BookHangingLabel{0}{ii)}We have \(au + bv = 1\), so \(ac \cdot u + (bc)v = c\). Since \(bc = aw\), this gives \(c = a(cu + wv)\), and hence \(a|c\).
+
+\BookHangingLabel{0}{iii)}By property ii') of the least common multiple,
+\begin{equation*}
+b | a, c | a \Longrightarrow \operatorname{lcm} (b, c) | a \Longrightarrow b c | a,
+\end{equation*}
+since \(bc = \gcd(b,c)\operatorname{lcm}(b,c)\) and \(\gcd(b,c) = 1\) by hypothesis. \BookProofEnd{}
+
+The reader can readily extend Theorem \ref{book:statement:5:3:theorem:3} to any finite number of elements of a Euclidean domain.
+
+We take the following step toward proving unique factorization in Euclidean domains.
+
+\BookStatementStart\BookStatementLabel{book:statement:5:3:lemma:unnumbered:p196}{Lemma}\textbf{\BookStatementHead{result}{Lemma.}} Every Euclidean domain \(K\) admits factorization into irreducibles. In other words, every element \(a \neq 0\) of \(K\) can be written in the form \eqref{book:equation:5:3:1:1}.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Suppose that a nonzero element \(a\in K\) has a proper divisor \(b\), so \(a = bc\) with \(c\) a nonunit, so \(a\) and \(b\) are not associates. We will show that \(\delta(b) < \delta(a)\).
+
+By E1), \(\delta(b) \leqslant \delta(bc) = \delta(a)\). Suppose that \(\delta(b) = \delta(a)\). By E2), choose \(q\) and \(r\) such that \(b = qa + r\) with \(\delta(r) < \delta(a)\) or \(r = 0\). The case \(r = 0\) is excluded because \(a\) and \(b\) are not associates. For the same reason, \(1 - qc \neq 0\). Applying E1) to the product \(b(1-qc)\) gives
+
+\begin{equation*}
+\delta (a) = \delta (b) \leqslant \delta (b (1 - q c)) = \delta (b - q a) = \delta (r) <   \delta (a)
+\end{equation*}
+a contradiction. Thus \(\delta(b) < \delta(a)\).
+
+Now suppose \(a = a_{1}a_{2}\ldots a_{n}\) with all \(a_{i}\) nonunits. Then \(a_{m+1}a_{m+2}\ldots a_{n}\) is a proper divisor of \(a_{m}a_{m+1}\ldots a_{n}\), so the inequality just proved yields
+
+\begin{equation*}
+\delta (a) = \delta (a _ {1} a _ {2} \dots a _ {n}) > \delta (a _ {2} \dots a _ {n}) > \dots > \delta (a _ {n}) > \delta (1).
+\end{equation*}
+This strictly decreasing sequence of nonnegative integers has \(n \leqslant \delta(a)\) strict inequalities. Consequently, a nonzero nonunit \(a\in K\) has a factorization of maximal length, which must be a factorization into irreducibles. Units have the empty factorization. \BookProofEnd{}
+
+\BookStatementStart\OriginalAnchor{197}\BookNumberedStatement{theorem}{book:statement:5:3:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Every Euclidean domain \(K\) is a unique factorization domain.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By the lemma and the criterion for unique factorization in Theorem \ref{book:statement:5:3:theorem:1}, it remains to show that if an irreducible element \(p\) of \(K\) divides the product \(bc\) of elements \(b, c \in K\), then \(p\) divides \(b\) or \(c\).
+
+If \(b = 0\) or \(c = 0\), there is nothing to prove. If \(bc \neq 0\) and \(d = \gcd(b,p)\), then \(d\), as a divisor of the irreducible element \(p\), is either a unit or an associate of \(p\). In the first case, \(b\) and \(p\) are relatively prime, and part ii) of the \hyperref[book:statement:5:3:corollary:unnumbered:p196]{corollary} to Theorem \ref{book:statement:5:3:theorem:3} gives \(p|c\). In the second case, \(d = up\) with \(u|1\), so \(p|b\). \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:5:3:corollary:unnumbered:p197}{Corollary}\textbf{\BookStatementHead{result}{Corollary.}} The rings \(\mathbb{Z}\) and \(P[X]\) are unique factorization domains, where \(P\) is any field.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} As noted just after the definition of a Euclidean domain, each of \(\mathbb{Z}\) and \(P[X]\) has a natural function \(\delta\) with the required properties E1) and E2). Theorem \ref{book:statement:5:3:theorem:4} therefore applies. \BookProofEnd{}
+
+We recommend proving unique factorization separately for \(\mathbb{Z}\) and \(P[X]\) to appreciate how elementary the arguments are.
+
+Unique factorization in the polynomial ring \(P[X_{1},\ldots,\allowbreak X_{n}]\) for \(n > 1\), which is no longer Euclidean, is proved in \mbox{[IA III]}. Further examples of Euclidean domains are also given there.
+
+\setcounter{subsection}{3}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:3:4}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Irreducible Polynomials}{Irreducible Polynomials}}
+\textbf{\thesubsection. Irreducible Polynomials.} To specialize the earlier definition of an irreducible element, a polynomial \(f\) of positive degree in \(P[X]\) is called irreducible in \(P[X]\), or irreducible over the field \(P\), if it has no divisor \(g \in P[X]\) with \(0 < \deg g < \deg f\). In particular, every polynomial of degree one is irreducible. Whether a polynomial of degree \(>1\) is irreducible, and how it factors into irreducibles, depends on the ground field \(P\). We saw this in the construction of the complex numbers through the example \(X^{2} + 1 = (X + i)(X - i)\). The polynomial \(X^{4} + 4\) is reducible over \(\mathbb{Q}\), although its factorization is less obvious.
+
+\begin{equation*}
+X ^ {4} + 4 = (X ^ {2} - 2 X + 2) (X ^ {2} + 2 X + 2).
+\end{equation*}
+Both factors on the right are irreducible over \(\mathbb{Q}\) and over \(\mathbb{R}\), but reducible over \(\mathbb{C}\).
+
+Just as there are infinitely many primes in \(\mathbb{Z}\), as discussed in § \ref{book:section:1:9} of Chapter \ref{book:chapter:1}, there are infinitely many monic irreducible polynomials over any field \(P\).
+
+\OriginalParagraphAnchor{198}%
+If \(P\) is infinite, it suffices to consider the irreducible polynomials \(X - c\) with \(c \in P\).
+
+If \(P\) is finite, Euclid’s argument applies. Suppose that \(n\) irreducible polynomials \(p_1, \ldots, p_n\) have already been found. The polynomial \(f = p_1 p_2 \ldots p_n + 1\) has at least one monic irreducible factor, since \(\deg f \geqslant n\). Denote it by \(p_{n+1}\). It differs from \(p_1, \ldots, p_n\), because \(p_{n+1} = p_s\) for some \(s \leqslant n\) would imply \(p_s | (f - p_1 \ldots p_n)\), which is to say \(p_s|1\). \BookProofEnd{}
+
+Over a finite field there are only finitely many polynomials of a given degree. We can therefore draw the following useful conclusion.
+
+Over every finite field there are irreducible polynomials of arbitrarily large degree.
+
+This qualitative statement is made more precise in \mbox{[IA III]}.
+
+Irreducible polynomials over \(\mathbb{Q}\) play a special role in the theory of algebraic number fields. Multiplication by a suitable positive integer takes any polynomial in \(\mathbb{Q}[X]\) to one in \(\mathbb{Z}[X]\). It is therefore natural first to clarify how reducibility over \(\mathbb{Q}\) and over \(\mathbb{Z}\) are related. With other applications in mind, we prove a general statement about polynomials over a unique factorization domain \(K\).
+
+The \emph{content} of a polynomial \(f = a_{0} + a_{1}X + \ldots +a_{n}X^{n}\in K[X]\) is the greatest common divisor \(d = d(f)\) of all its coefficients. We have so far used \(\gcd (a,b)\) for two elements, but properties i) through vi) of the greatest common divisor extend the notion to any finite number of elements of an integral domain.
+
+If \(d(f)\) is a unit of \(K\), then \(f\) is called a \emph{primitive polynomial}.
+
+\BookStatementStart\BookStatementLabel{book:statement:5:3:lemma:unnumbered:p198}{Lemma}\textbf{\BookStatementHead{result}{Lemma} (Gauss).} Let \(K\) be a unique factorization domain and let \(f, g \in K[X]\). Then
+
+\begin{equation*}
+d (f g) \approx d (f) \cdot d (g).
+\end{equation*}
+In particular, the product of two primitive polynomials is primitive. Here and below, \(\approx\) denotes equality up to a unit factor.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} We begin with the last assertion. Suppose
+
+\begin{equation*}
+f = a _ {0} + a _ {1} X + \ldots + a _ {n} X ^ {n}, \quad g = b _ {0} + b _ {1} X + \ldots + b _ {m} X ^ {m}
+\end{equation*}
+are primitive polynomials in \(K[X]\) whose product \(fg\) is not primitive. Then some irreducible element \(p \in K\) divides \(d(fg)\). Choose the least indices \(s, t\) for which \(p \nmid a_s, p \nmid b_t\). Such indices exist by primitivity of \(f\) and \(g\). The coefficient of \(X^{s+t}\) in \(fg\) is
+
+\begin{equation*}
+c _ {s + t} = a _ {s} b _ {t} + \left(a _ {s + 1} b _ {t - 1} + a _ {s + 2} b _ {t - 2} + \dots\right) + \left(a _ {s - 1} b _ {t + 1} + a _ {s - 2} b _ {t + 2} + \dots\right).
+\end{equation*}
+\OriginalParagraphAnchor{199}%
+Since \(a_{s-i}\) and \(b_{t-i}\) for \(i > 0\) are divisible by \(p\) by the choice of the indices, and \(p|c_{s+t}\) by assumption, we have
+
+\begin{equation*}
+p u = a _ {s} b _ {t} + p v,
+\end{equation*}
+which implies \(p|a_{s}b_{t}\). Because \(K\) is a unique factorization domain, \(p|a_{s}\) or \(p|b_{t}\). This contradiction proves our assertion.
+
+If either polynomial is zero, both sides of the desired identity vanish, since \(d(0)=0\). In the remaining case, write \(f, g \in K[X]\) as
+
+\begin{equation*}
+f = d (f) f _ {0}, \quad g = d (g) g _ {0},
+\end{equation*}
+with \(f_{0}, g_{0}\) primitive polynomials. Since \(fg = d(f)d(g) \cdot f_{0}g_{0}\) and \(d(f_{0}g_{0}) \approx 1\) by what we have proved, we conclude that \(d(fg) \approx d(f)d(g)\). \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:5:3:corollary:unnumbered:p199}{Corollary}\textbf{\BookStatementHead{result}{Corollary.}} A polynomial \(f \in \mathbb{Z}[X]\) that is irreducible over \(\mathbb{Z}\) remains irreducible over \(\mathbb{Q}\), provided \(\deg f > 0\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By the \hyperref[book:statement:5:3:corollary:unnumbered:p197]{corollary} to Theorem \ref{book:statement:5:3:theorem:4}, \(\mathbb{Z}\) is a unique factorization domain, so \hyperref[book:statement:5:3:lemma:unnumbered:p198]{Gauss’s lemma} applies to \(\mathbb{Z}[X]\). Suppose \(f = gh\) with \(f \in \mathbb{Z}[X]\) and \(g, h \in \mathbb{Q}[X]\) of positive degree. Multiplying both sides by the least common multiple of the denominators of all coefficients of \(g\) and \(h\), we obtain \(af = bg_0h_0\) with \(a, b \in \mathbb{Z}\) and \(g_0, h_0\) primitive polynomials over \(\mathbb{Z}\). By \hyperref[book:statement:5:3:lemma:unnumbered:p198]{Gauss’s lemma}, \(a \cdot d(f) = b\) after choosing the signs of the representatives, so we obtain a factorization \(f = d(f)g_0h_0\) over \(\mathbb{Z}\). This contradicts irreducibility of \(f\) in \(\mathbb{Z}[X]\). \BookProofEnd{}
+
+Eisenstein’s irreducibility criterion. Let
+
+\begin{equation*}
+f (X) = X ^ {n} + a _ {1} X ^ {n - 1} + \dots + a _ {n - 1} X + a _ {n}
+\end{equation*}
+be a monic polynomial over \(\mathbb{Z}\). Suppose that all coefficients \(a_{1},\ldots,\allowbreak a_{n}\) are divisible by some prime \(p\), but \(a_{n}\) is not divisible by \(p^{2}\). Then \(f(X)\) is irreducible over \(\mathbb{Q}\).
+
+Indeed, suppose otherwise. By the \hyperref[book:statement:5:3:corollary:unnumbered:p199]{corollary to Gauss’s lemma}, \(f\) can be written as a product of two polynomials over \(\mathbb{Z}\).
+
+\begin{equation*}
+f (X) = (X ^ {s} + b _ {1} X ^ {s - 1} + \ldots + b _ {s}) (X ^ {t} + c _ {1} X ^ {t - 1} + \ldots + c _ {t}), \quad s t > 0.
+\end{equation*}
+This factorization remains valid in \(\mathbb{Z}_{p}[X]\) after reducing the coefficients of polynomials over the integers modulo \(p\). By assumption \(\bar{a}_{i} = \bar{0}\), where \(\bar{a}_{i}\) is the residue class of \(a_{i}\) modulo \(p\). By the \hyperref[book:statement:5:3:corollary:unnumbered:p197]{corollary} to Theorem \ref{book:statement:5:3:theorem:4}, \(\mathbb{Z}_{p}[X]\) is a unique factorization domain. Comparing the two factorizations
+
+\begin{equation*}
+X ^ {s} X ^ {t} = (X ^ {s} + \bar {b} _ {1} X ^ {s - 1} + \dots) (X ^ {t} + \bar {c} _ {1} X ^ {t - 1} + \dots), \quad s + t = n,
+\end{equation*}
+we conclude that \(\bar b_i=\bar 0=\bar c_j\), so every coefficient \(b_{i}, c_{j}\) is divisible by \(p\). Then \(a_{n} = b_{s}c_{t}\) is divisible by \(p^{2}\), a contradiction. This proves Eisenstein’s criterion. \BookProofEnd{}
+
+\BookStatementStart\OriginalAnchor{200}\BookStatementLabel{book:statement:5:3:remark:unnumbered}{Note}\textbf{\BookStatementHead{neutral}{Note}.} The criterion also applies when the leading coefficient \(a_{0}\) differs from 1, provided it is not divisible by \(p\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:5:3:example:2}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The polynomial \(f(X) = X^{p-1} + X^{p-2} + \ldots + X + 1\) is irreducible over \(\mathbb{Q}\) for every prime \(p\).
+
+It suffices to observe that irreducibility of \(f(X)\) is equivalent to irreducibility of
+
+\begin{equation*}
+f (X + 1) = \frac {(X + 1) ^ {p} - 1}{(X + 1) - 1} = X ^ {p - 1} + \binom{p}{1} X ^ {p - 2} + \dots + \binom{p}{p - 2} X + \binom{p}{p - 1},
+\end{equation*}
+whose nonleading coefficients are divisible by \(p\), as in Exercise \ref{book:statement:4:3:exercise:6} of § \ref{book:section:4:3} in Chapter \ref{book:chapter:4}, and whose constant term is \(p\). Thus Eisenstein’s criterion applies.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:5:3:exercise:1}Show that
+
+\begin{equation*}
+\begin{array}{l} n \mathbb {Z} + m \mathbb {Z} = \mathbb {Z} \cdot \gcd(n,m), \\ n \mathbb {Z} \cap m \mathbb {Z} = \mathbb {Z} \cdot \operatorname{lcm} (n, m). \end{array}
+\end{equation*}
+\BookExerciseStart{2}{}{book:statement:5:3:exercise:2}Let \(f,g\) be monic polynomials in \(\mathbb Z[X]\), at least one of positive degree. Suppose that a representation of the following form exists,\footnote{Translator’s note. The original exercise needs a separate qualification for two constant polynomials. For \(f=g=1\), the two degree bounds force \(u=v=0\). Existence of a representation in \(\mathbb Z[X]\) is a hypothesis. For example, \(X\) and \(X+2\) have greatest common divisor \(1\), but every polynomial linear combination of them over the integers takes an even value at \(X=0\).} \(\gcd(f, g) = fu + gv\) with \(u,v\in\mathbb Z[X]\). Show that one can choose \(\deg u < \deg g\) and \(\deg v < \deg f\).
+
+\BookExerciseStart{3}{}{book:statement:5:3:exercise:3}Are the rings \(\mathbb{Z}[\sqrt{-3}]\) and \(\mathbb{Z}_{8}[X]\) unique factorization domains?
+
+\BookExerciseStart{4}{}{book:statement:5:3:exercise:4}Factor the polynomials in \(\mathbb{Z}[X]\) given by \(X^{n}-1\) for \(5 \leqslant n \leqslant 12\) into irreducibles.
+
+\BookExerciseStart{5}{}{book:statement:5:3:exercise:5}Prove that the irreducible factors of the homogeneous polynomial
+
+\begin{equation*}
+f (X, Y) = a _ {0} X ^ {n} + a _ {1} X ^ {n - 1} Y + \dots + a _ {n - 1} X Y ^ {n - 1} + a _ {n} Y ^ {n} \in \mathbb {Q} [ X, Y ]
+\end{equation*}
+\BookExerciseContinue{}are homogeneous. If \(Y\nmid f\), prove that \(f(X,Y)\) is irreducible if and only if \(f(X,1)=a_{0}X^{n}+a_{1}X^{n-1}+\ldots+a_{n-1}X+a_{n}\in\mathbb{Q}[X]\) is irreducible.\footnote{Translator’s note. The original omits the condition \(Y\nmid f\). For example, \(XY\) is reducible even though \((XY)|_{Y=1}=X\) is irreducible. If \(Y\nmid f\), setting \(Y=1\) preserves the total degree of the homogeneous polynomial, and homogenization reverses the substitution.}
+
+\BookExerciseStart{6}{}{book:statement:5:3:exercise:6}Let \(P\) be a field and let \(f(X) = \sum_{i \geqslant 0} a_i X^i\) be a formal power series in \(P[[X]]\), as in Exercise \ref{book:statement:5:2:exercise:5} of § \ref{book:section:5:2}. The condition \(a_0 \neq 0\), or equivalently \(\omega(f) = 0\), is necessary and sufficient for the existence of an inverse series \(g(X) \in P[[X]]\) of \(f: fg = 1\). For example, \((1 - X)^{-1} = \sum_{i \geqslant 0} X^i\). Up to associates, \(X\) is the only irreducible element of \(P[[X]]\). The ring \(P[[X]]\) is a unique factorization domain. Justify these assertions.
+
+\BookExerciseStart{7}{}{book:statement:5:3:exercise:7}Show that \(\det(x_{ij})=\sum_{\pi\in S_{n}}\varepsilon_{\pi}x_{\pi(1),1}\ldots x_{\pi(n),n}\) is an irreducible homogeneous polynomial of degree \(n\) in the \(n^{2}\) independent variables \(x_{ij}\) over any field.
+
+\BookExerciseContinue{}Hint. Suppose for contradiction that
+
+\begin{equation*}
+\det (x _ {i j}) = g _ {1} (\dots , x _ {i j}, \dots) \times g _ {2} (\dots , x _ {i j}, \dots).
+\end{equation*}
+\BookExerciseContinue{}Since \(\det(x_{ij})\) is homogeneous of degree one in the variables from any fixed column, one of the factors \(g_{1}, g_{2}\) is homogeneous of degree one in \(x_{ij}, 1 \leqslant i \leqslant n\) for fixed \(j\), while the other is independent of \(x_{ij}, 1 \leqslant i \leqslant n\). The same argument applies to rows. Suppose \(x_{11}\) occurs in \(g_{1}\). Then \(g_{2}\) does not contain \(x_{1j}, 1 \leqslant j \leqslant n\). For every \(j\), the variable \(x_{1j}\) occurs in the determinant and therefore in \(g_1\). Applying the column argument for each such \(j\) shows that \(g_2\) contains none of the variables \(x_{ij}, 1 \leqslant i, j \leqslant n\). Hence \(g_{2}\) is constant.
+
+\setcounter{section}{3}
+\section[\BookHeading{The Field of Fractions}{The Field of Fractions}]{The Field of Fractions}
+\BookSectionLabel{book:section:5:4}
+\OriginalAnchor{201}
+\setcounter{subsection}{0}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:4:1}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Constructing the Field of Fractions of an Integral Domain}{Constructing the Field of Fractions of an Integral Domain}}
+\textbf{\thesubsection. Constructing the Field of Fractions of an Integral Domain.} In the previous two sections we established many properties shared by \(\mathbb{Z}\) and \(P[X]\). Our immediate aim is to embed \(P[X]\) in a field as economically as possible, using the embedding of \(\mathbb{Z}\) in \(\mathbb{Q}\) as a model. The same problem for an arbitrary integral domain \(A\) is no harder.
+
+Consider the set \(A \times A^{*}\) with \(A^{*} = A \setminus \{0\}\) of all pairs \((a, b)\) with \(a, b \in A\) and \(b \neq 0\). We partition this set into classes by putting \((a, b)\) and \((c, d)\) in the same class whenever \(ad = bc\), and write \((a, b) \sim (c, d)\). Clearly \((a, b) \sim (a, b)\) always holds. The relation is symmetric, \((a, b) \sim (c, d) \Longleftrightarrow (c, d) \sim (a, b)\), and also transitive. In fact, \((a, b) \sim (c, d)\) and \((c, d) \sim (e, f) \Longrightarrow (a, b) \sim (e, f)\) because \(ad=bc\) and \(cf=de\) give \(adf = bcf = bde\), hence \(d (af - be) = 0\). Since \(d \neq 0\) and \(A\) is an integral domain, this implies \(af = be\), which means \((a, b) \sim (e, f)\). Thus \(\sim\) is reflexive, symmetric and transitive. By § \ref{book:section:1:6} of Chapter \ref{book:chapter:1} it is an equivalence relation on \(A \times A^{*}\) and therefore partitions \(A \times A^{*}\) into disjoint classes.
+
+Let \(Q(A)\) be the set of all equivalence classes. Equivalently, \(Q(A)\) is the quotient set \(A \times A^{*} / \sim\) of \(A \times A^{*}\) by the equivalence relation \(\sim\). Denote by \([a, b]\) the class of the ordered pair \((a, b)\). By definition,
+
+\begin{equation}\label{book:equation:5:4:1:1}
+[ a, b ] = [ c, d ] \Longleftrightarrow a d = b c.
+\end{equation}
+We can define addition and multiplication on \(A \times A^{*}\) by
+
+\begin{equation*}
+(a, b) + (c, d) = (a d + b c, b d), \quad (a, b) (c, d) = (a c, b d)
+\end{equation*}
+because in \(A\), \(b \neq 0\) and \(d \neq 0\) imply \(bd \neq 0\). These binary operations then pass to \(Q(A)\). Indeed, we must show that
+
+\begin{equation*}
+(a ^ {\prime}, b ^ {\prime}) \sim (a, b) \Longrightarrow \left\{ \begin{array}{l} (a, b) + (c, d) \sim (a ^ {\prime}, b ^ {\prime}) + (c, d), \\ (a, b) \cdot (c, d) \sim (a ^ {\prime}, b ^ {\prime}) \cdot (c, d). \end{array} \right.
+\end{equation*}
+This is equivalent to the equalities
+
+\begin{equation*}
+\begin{array}{c} (a d + b c) b ^ {\prime} d = (a ^ {\prime} d + b ^ {\prime} c) b d, \\ a c \cdot b ^ {\prime} d = a ^ {\prime} c \cdot b d, \end{array}
+\end{equation*}
+which follow directly from \(a'b = ab'\). We obtain the same result upon replacing \((c, d)\) by \((c', d')\) with \(cd' = c'd\). We conclude that on \(Q(A)\) addition and multiplication
+\OriginalAnchor{202}
+are independent of the choice of representatives of the equivalence classes and are given by
+
+\begin{equation}\label{book:equation:5:4:2:1}
+[ a, b ] + [ c, d ] = [ a d + b c, b d ], \quad [ a, b ] [ c, d ] = [ a c, b d ].
+\end{equation}
+Strictly speaking, we would write \([a, b] \oplus [c, d]\) and \([a, b] \odot [c, d]\), but we replace \(\oplus\) and \(\odot\) with the usual symbols for addition and multiplication for clarity.
+
+Let us now verify that \(Q(A)\) with the operations (2) is a field. For example, the equalities
+
+\begin{equation*}
+\begin{array}{l} [ a, b ] + ([ c, d ] + [ e, f ]) = [ a, b ] + [ c f + d e, d f ] = [ a d f + b c f + b d e, b d f ], \\ ([ a, b ] + [ c, d ]) + [ e, f ] = [ a d + b c, b d ] + [ e, f ] = [ a d f + b c f + b d e, b d f ] \end{array}
+\end{equation*}
+give associativity of addition. Associativity of multiplication is immediate. Furthermore, the equalities
+
+\begin{equation*}
+\begin{aligned}
+([a,b]+[c,d])\cdot[e,f]&=[ade+bce,bdf],\\
+[a,b][e,f]+[c,d][e,f]&=[adef+bcef,bfdf]\\
+&=[(ade+bce)f,(bdf)f].
+\end{aligned}
+\end{equation*}
+together with criterion (1) for equality of equivalence classes give the distributive law.
+
+Commutativity of addition and multiplication is just as easy to verify. The additive identity is the class \([0,1]\), since \([0,1]+[a,b]=[a,b]\), and the multiplicative identity is \([1,1]\). In addition, \(-[a,b]=[-a,b]\) since \([a,b]+[-a,b]=[0,b^{2}]=[0,1]\). Thus \(Q(A)\) is a commutative ring with identity. If \([a,b]\neq[0,1]\), then \(a\neq0\) in \(A\). It follows that \([b,a]\in Q(A)\) and \([a,b][b,a]=[1,1]\). Hence the multiplicative inverse of \([a,b]\neq[0,1]\) is \([b,a]\). This shows that \(Q(A)\) is a field.
+
+The assignment \(a \mapsto [a,1]\) defines an injective map \(f: A \to Q(A)\). It is a ring monomorphism since \((f(a+b) = f(a) + f(b), f(ab) = f(a)f(b); a \neq b \implies f(a) \neq f(b))\). For any element \(x = [a,b] \in Q(A)\), we have
+
+\begin{equation*}
+[ b, 1 ] x = [ a, 1 ],
+\end{equation*}
+so \(x\) is the quotient \(f(a)/f(b)\) of elements of \(f(A)\). For this reason, \(Q(A)\) is called the field of fractions of \(A\).
+
+We can conveniently identify each element \(a \in A\) with its image \(f(a) = [a, 1] \in Q(A)\), replacing \(A\) by \(f(A)\). Alternatively, we may replace each element \([a, 1] \in Q(A)\) with \(a \in A\), retain the other elements of \(Q(A)\), and adjust formulas \eqref{book:equation:5:4:2:1} accordingly. That is, we set
+
+\begin{equation*}
+a + [ b, c ] = [ a c + b, c ], \quad a [ b, c ] = [ a b, c ].
+\end{equation*}
+The integral domain \(A\) then sits as a subring of a field isomorphic to \(Q(A)\), and we generally use the same notation \(Q(A)\) for this field. After making this identification, it is natural to call the elements
+\OriginalAnchor{203}
+\([a,b]\) \emph{fractions} and use the shorter, familiar notation
+
+\begin{equation*}
+[ a, b ] = \frac {a}{b}.
+\end{equation*}
+The rules for operating on the classes \([a, b]\) are precisely the usual rules for fractions in a field. See formula \eqref{book:equation:4:3:8:1} in Subsection \ref{book:subsection:4:3:4} of § \ref{book:section:4:3} in Chapter \ref{book:chapter:4}. We have thus proved the following theorem.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:4:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Every integral domain \(A\) has a \emph{field of fractions}, also called a \emph{fraction field} or \emph{quotient field}, \(Q(A)\) whose elements have the form \(a/b\), with \(a \in A\) and \(0 \neq b \in A\). Operations on fractions obey formulas \eqref{book:equation:5:4:1:1} and \eqref{book:equation:5:4:2:1}, with \([a, b] = a/b\).
+
+The construction of fields of fractions is used frequently in mathematics. For instance, the field \(\mathbb{Q}\) is the field of fractions \(Q(\mathbb{Z})\) of the ring \(\mathbb{Z}\). Verify that \(Q(A) \cong A\) whenever \(A\) is a field.
+
+\BookStatementStart\BookStatementLabel{book:statement:5:4:remark:unnumbered:p203}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} If an integral domain \(A\) is a subring of a field \(P\) and every element \(x \in P\) can be written as a quotient \(a/b\) with \(a \in A\) and \(0 \neq b \in A\), then \(P \cong Q(A)\). For example, \(\mathbb{Q}(\sqrt{d}) = Q(\mathbb{Z}[\sqrt{d}])\).
+
+\setcounter{subsection}{1}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:4:2}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}The Field of Rational Functions}{The Field of Rational Functions}}
+\textbf{\thesubsection. The Field of Rational Functions.} Let \(P\) be a field and \(P[X]\) the polynomial ring over \(P\). We denote the field of fractions \(Q(P[X])\) of \(P[X]\) by \(P(X)\), changing square brackets to parentheses. This is the \emph{field of rational functions} in the variable \(X\) with coefficients in \(P\).
+
+The field of rational functions \(P(X)\) always has infinitely many elements, and its characteristic is the same as that of \(P\). The field \(\mathbb{F}_{p}(X)\) is an example of an infinite field of characteristic \(p > 0\).
+
+Each rational fraction in \(P(X)\) can be written in many ways as \(f/g\), or \(\frac{f}{g}\) when space permits, with polynomials \(f, g\) in \(P[X]\) and \(g \neq 0\). By definition, \(f/g = f_1/g_1 \Longleftrightarrow fg_1 = f_1g\). We call \(f\) the numerator and \(g\) the denominator of the fraction \(f/g\). Multiplying the numerator and denominator by the same nonzero polynomial or cancelling any common factor leaves the fraction unchanged. In particular, the integer \(\deg f - \deg g\) is independent of the representation of a nonzero rational fraction as a quotient \(f/g\) of two polynomials. This integer is called the \emph{degree} of the fraction. A rational fraction in \(X\) is called \emph{reduced} if its numerator and denominator are relatively prime. Up to multiplication of the numerator and denominator by a common nonzero scalar in \(P\), each rational fraction \(f/g\) has a unique reduced representation. Indeed, dividing \(f\) and \(g\) by \(\gcd(f,g)\) produces a reduced fraction. An equality \(f/g = f_1/g_1\) between two reduced
+\OriginalAnchor{204}
+fractions gives \(fg_1 = f_1g\), hence \(f=cf_1\) with \(c\in P^*\) and \(g=cg_1\). Use the \hyperref[book:statement:5:3:corollary:unnumbered:p197]{corollary} to Theorem \ref{book:statement:5:3:theorem:4} of § \ref{book:section:5:3}.
+
+If \(\deg(f/g) = \deg f - \deg g < 0\), then \(f/g\) is called a \emph{proper fraction}. Our convention \(\deg 0 = -\infty\) includes the zero polynomial among the proper fractions.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:4:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Each rational fraction in \(P(X)\) can be expressed uniquely as the sum of a polynomial and a proper fraction.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Apply the division algorithm to the numerator and denominator of \(f/g\) to obtain \(f = qg + r\), where \(\deg r < \deg g\). Then \(f/g = q + r/g\) is the desired expression. Comparing it with any other expression of the same kind, \(f/g = \bar{q} + \bar{r}/\bar{g}\), where \(\bar{q}, \bar{r}, \bar{g} \in P[X]\) and \(\deg \bar{r} < \deg \bar{g}\), gives
+
+\begin{equation*}
+\bar {q} - q = \frac {r}{g} - \frac {\bar {r}}{\bar {g}} = \frac {r \bar {g} - \bar {r} g}{g \bar {g}}.
+\end{equation*}
+Since \(\bar{q}-q\in P[X]\) and
+
+\begin{equation*}
+\deg \Big (\frac {r \bar {g} - \bar {r} g}{g \bar {g}} \Big) = \deg (r \bar {g} - \bar {r} g) - \deg g - \deg \bar {g} <   0,
+\end{equation*}
+we must have \(\bar{q}-q=0\) and \(r/g=\bar{r}/\bar{g}\). \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:5:4:remark:unnumbered:p204}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} The set \(P_{0}(X)\) of proper fractions is a ring without identity under the operations of addition and multiplication in \(P(X)\).
+
+Indeed, let \(f_{1}/g_{1}\) and \(f_{2}/g_{2} \in P_{0}(X)\). Since
+
+\begin{equation*}
+\deg f _ {1} f _ {2} = \deg f _ {1} + \deg f _ {2} <   \deg g _ {1} + \deg g _ {2} = \deg g _ {1} g _ {2},
+\end{equation*}
+we have
+
+\begin{equation*}
+\left(\frac {f _ {1}}{g _ {1}}\right) \left(\frac {f _ {2}}{g _ {2}}\right) = \frac {f _ {1} f _ {2}}{g _ {1} g _ {2}} \in P _ {0} (X).
+\end{equation*}
+Furthermore,
+
+\begin{equation*}
+\frac {f _ {1}}{g _ {1}} \pm \frac {f _ {2}}{g _ {2}} = \frac {f _ {1} g _ {2} \pm f _ {2} g _ {1}}{g _ {1} g _ {2}} \in P _ {0} (X),
+\end{equation*}
+since the degrees of both \(f_{1}g_{2}\) and \(f_{2}g_{1}\) are strictly less than the degree of the denominator \(g_{1}g_{2}\). By the convention stated before Theorem \ref{book:statement:5:4:theorem:2}, \(0\in P_0(X)\). We also have \(1\notin P_0(X)\). Any multiplicative identity for the ring would have to equal \(1\), as can be seen by cancelling any nonzero proper fraction in the ambient field. \BookProofEnd{}
+
+So far we have stressed the similarities between the rings \(\mathbb{Z}\) and \(P[X]\). Their fields of fractions show an important difference, since the proper fractions in \(\mathbb{Q}\) do not form a ring. For example,
+
+\begin{equation*}
+\frac {2}{3} + \frac {3}{5} = \frac{19}{15}.
+\end{equation*}
+\setcounter{subsection}{2}
+\par\noindent\refstepcounter{subsection}\label{book:subsection:5:4:3}
+\addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}Partial Fractions}{Partial Fractions}}
+\textbf{\thesubsection. Partial Fractions.} A proper rational fraction \(f/g \in P(X)\) is called a partial fraction if \(g = p^n\) with \(n \geqslant 1\), where \(p=p(X)\) is a monic irreducible polynomial and \(\deg f < \deg p\).
+
+\OriginalParagraphAnchor{205}%
+The main theorem on rational fractions is as follows.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:4:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Every proper rational fraction is a sum of partial fractions with distinct denominators and nonzero numerators. This decomposition is unique up to the order of the summands. For zero the sum is empty.\footnote{Translator’s note. For uniqueness, the irreducible polynomials in the denominators have leading coefficient \(1\), terms with the same denominator are combined, and zero terms are dropped. In Step 1 of the proof, the degree of the difference between the numerators is bounded by the degree of \(g_1\). The original used \(g\) in this bound.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Let \(f/g \in P(X)\) be a proper rational fraction. We may assume that \(g\) is monic. If \(\lambda \neq 0\) is the leading coefficient of \(g\), we replace \(f/g\) with the equal fraction \(\lambda^{-1}f/\lambda^{-1}g\). The proof proceeds in several steps.
+
+Step 1. Suppose \(g = g_{1}g_{2}\) is a product of two relatively prime monic polynomials. Then
+
+\begin{equation}\label{book:equation:5:4:3:1}
+\frac {f}{g _ {1} g _ {2}} = \frac {f _ {1}}{g _ {1}} + \frac {f _ {2}}{g _ {2}},
+\end{equation}
+where both fractions on the right are proper and the decomposition is unique.
+
+Since \(g_{1}, g_{2}\) are relatively prime, Theorem \ref{book:statement:5:3:theorem:3} of § \ref{book:section:5:3} gives \(1 = u_{1}g_{1} + u_{2}g_{2}\) for some \(u_{1}, u_{2} \in P[X]\). Multiplying by \(f\) gives \(f = fu_{1}g_{1} + fu_{2}g_{2}\). Suppose \(fu_{2} = qg_{1} + f_{1}\) with \(\deg f_{1} < \deg g_{1}\), obtained by dividing \(fu_{2}\) by \(g_{1}\) with remainder. Then \(f = f_{1}g_{2} + f_{2}g_{1}\), where \(f_{2} = fu_{1} + qg_{2}\). Dividing both sides by \(g_{1}g_{2}\), or placing the terms over the common denominator \(g_{1}g_{2}\), gives \eqref{book:equation:5:4:3:1}. By construction \(f_{1}/g_{1} \in P_{0}(X)\), the set of proper fractions. The remark at the end of Subsection \ref{book:subsection:5:4:2} then gives \(f_{2}/g_{2} = f/g - f_{1}/g_{1} \in P_{0}(X)\).
+
+Now suppose there is another decomposition \(f/g = f_{1}^{\prime}/g_{1} + f_{2}^{\prime}/g_{2}\) into proper fractions. Then \(f_{1}/g_{1} + f_{2}/g_{2} = f_{1}^{\prime}/g_{1} + f_{2}^{\prime}/g_{2}\) gives
+
+\begin{equation*}
+(f _ {1} - f _ {1} ^ {\prime}) g _ {2} = (f _ {2} ^ {\prime} - f _ {2}) g _ {1}.
+\end{equation*}
+The product \((f_{1}-f_{1}^{\prime})g_{2}\) is divisible by \(g_{1}\). As \(g_{1}, g_{2}\) are relatively prime, the difference \(f_{1}-f_{1}^{\prime}\) must be divisible by \(g_{1}\). But \(\deg(f_1-f^{\prime}_1)<\deg g_1\), so \(f_{1}-f_{1}^{\prime}=0\). This proves uniqueness of the decomposition \eqref{book:equation:5:4:3:1}.
+
+Step 2. Suppose the monic denominator \(g\) of the proper rational fraction \(f/g\) has canonical factorization
+
+\begin{equation}\label{book:equation:5:4:4:1}
+g = p _ {1} ^ {n _ {1}} p _ {2} ^ {n _ {2}} \dots p _ {m} ^ {n _ {m}}
+\end{equation}
+into powers of distinct monic polynomials \(p_{1}(X), p_{2}(X), \ldots, p_{m}(X)\) irreducible over \(P\). Then there is a unique decomposition
+
+\begin{equation*}
+\frac {f}{g} = \sum_ {i = 1} ^ {m} \frac {f _ {i}}{p _ {i} ^ {n _ {i}}}
+\end{equation*}
+\OriginalAnchor{206}
+into proper fractions \(f_{i}/p_{i}^{n_{i}}\), called \emph{primary fractions}.
+
+This follows by induction on \(m\). The base case \(m=1\) is immediate, and Step 1 gives the inductive step.
+
+\begin{equation*}
+\frac {f}{g} = \frac {f _ {1}}{p _ {1} ^ {n _ {1}}} + \frac {f _ {0}}{p _ {2} ^ {n _ {2}} \cdots p _ {m} ^ {n _ {m}}} = \frac {f _ {1}}{p _ {1} ^ {n _ {1}}} + \left(\frac {f _ {2}}{p _ {2} ^ {n _ {2}}} + \dots + \frac {f _ {m}}{p _ {m} ^ {n _ {m}}}\right).
+\end{equation*}
+Since \(f_{1}\) and \(f_{0}\) are uniquely determined, the induction hypothesis gives uniqueness of \(f_{2}, \ldots, f_{m}\) as well.
+
+Step 3. Every proper primary fraction \(a/p^{n}\) has a unique expression as a sum of partial fractions.
+
+The case \(n=1\) is immediate. For \(n\ge2\), we have \(\deg a<n\deg p\) by hypothesis, and successive applications of the division algorithm give
+
+\begin{equation*}
+\begin{gathered} r_0=a,\qquad r_{n-1}=q_n, \\ r_{j-1}=q_jp^{n-j}+r_j,\qquad \deg r_j<(n-j)\deg p,\quad 1\leqslant j<n. \end{gathered}
+\end{equation*}
+where \(\deg q_{i} < \deg p\) for all the uniquely determined quotients \(q_{1}, \ldots, q_{n}\). Thus
+
+\begin{equation*}
+a=\sum_{j=1}^n q_jp^{n-j},
+\end{equation*}
+which gives
+
+\begin{equation*}
+\frac{a}{p^n}=\sum_{j=1}^n\frac{q_j}{p^j}.
+\end{equation*}
+Because \(\deg q_{i} < \deg p\), the fractions \(q_{i}/p^{i}\) are partial fractions. They are unique by construction, just as with binary or decimal expansions of an integer.
+
+Step 4. Steps 1–3 give existence. To compare two decompositions, use a common denominator that includes the highest power of each irreducible factor that occurs. Pad the decompositions with zero terms as needed. By Steps 2 and 3, all corresponding numerators agree. \BookProofEnd{}
+
+The proof of Theorem \ref{book:statement:5:4:theorem:3} shows that if \(f/g\) is a proper rational fraction and the canonical factorization (4) of \(g\) is given, then the possible denominators of its partial fractions are \(p_{1}^{n_{1}}, p_{1}^{n_{1}-1}, \ldots, p_{1}; \ldots; p_{m}^{n_{m}}, p_{m}^{n_{m}-1}, \ldots, p_{m}\).
+
+Partial fractions occupy a modest place in algebra, where they give some further examples of rings, and have important applications in analysis. These applications depend on the special form of irreducible polynomials over the fields \(\mathbb{C}\) and \(\mathbb{R}\), which we will discuss further in Chapter \ref{book:chapter:6}.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\OriginalAnchor{207}
+\BookExerciseStart{1}{}{book:statement:5:4:exercise:1}Construct the field of fractions \(\mathbb{R}((X))\) of the ring \(\mathbb{R}[[X]]\) of formal power series in \(X\) with coefficients in \(\mathbb{R}\). Use Exercise \ref{book:statement:5:3:exercise:6} of § \ref{book:section:5:3} to show that each element of \(\mathbb{R}((X))\) is a formal Laurent series, called a \emph{meromorphic power series} here,
+
+\begin{equation*}
+\begin{array}{c} \varphi (X) = a _ {- m} X ^ {- m} + a _ {- m + 1} X ^ {- m + 1} + \ldots \\ \qquad \qquad \qquad \dots + a _ {- 1} X ^ {- 1} + a _ {0} + a _ {1} X + a _ {2} X ^ {2} + \ldots , \qquad a _ {i} \in \mathbb {R}, \end{array}
+\end{equation*}
+\BookExerciseContinue{}which allows finitely many negative exponents. In other words, \(\varphi(X)=X^{-m}f(X)\), where \(f(X)\) is an ordinary formal power series in \(\mathbb{R}[[X]]\).
+
+\BookExerciseStart{2}{}{book:statement:5:4:exercise:2}Let the infinite sequence of real numbers \(a_{0}, a_{1}, a_{2}, \ldots\) be periodic from some point onward. Show that the power series \(f(X) = a_{0} + a_{1}X + a_{2}X^{2} + \ldots\) can be expressed as a rational function in \(\mathbb{R}(X)\).
+
+\BookExerciseStart{3}{}{book:statement:5:4:exercise:3}Show that the linear span of the partial fractions \(f/p^n\), for a fixed monic irreducible polynomial \(p\) and all \(n\ge1\), is a subring of \(P_{0}(X)\). See the remark at the end of Subsection \ref{book:subsection:5:4:2}.
+
+\BookExerciseStart{4}{}{book:statement:5:4:exercise:4}In the setting of Exercise \ref{book:statement:5:4:exercise:3}, show that the finite sums of partial fractions over \(P = \mathbb{Z}_3\) of the form
+
+\begin{equation*}
+\frac {a _ {1} X + b _ {1}}{X ^ {2} + 1} + \frac {a _ {2} X + b _ {2}}{(X ^ {2} + 1) ^ {2}} + \dots , \quad a _ {i}, b _ {i} \in \mathbb {Z} _ {3},
+\end{equation*}
+\BookExerciseContinue{}form a ring \(K\) with an infinite strictly descending chain
+
+\begin{equation*}
+K = K _ {1} \supset K _ {2} \supset \dots \supset K _ {N} \supset \dots
+\end{equation*}
+\BookExerciseContinue{}of subrings \(K_{N}\) spanned by the fractions \((aX+b)/(X^{2}+1)^{n}, n \geqslant N\).

@@ -1,0 +1,23 @@
+% Figure 17, source p. 151. Subgroup lattice of the alternating group.
+\begin{tikzpicture}[book diagram,x=0.94cm,y=0.87cm,
+  vertex/.style={circle,draw,fill=white,inner sep=0pt,minimum size=3pt}]
+  \coordinate (A) at (0,4.3);
+  \coordinate (V) at (4.5,2.75);
+  \coordinate (E) at (0,0);
+  \draw (A)--(V);
+  \foreach \i/\x/\lab in {1/-2.1/(123),2/-0.95/(124),3/0/(134),4/1.15/(234)} {
+    \coordinate (C\i) at (\x,2.12);
+    \draw (A)--(C\i)--(E);
+    \node[vertex,label={[label distance=-1pt]left:{$\lab$}}] at (C\i) {};
+  }
+  \coordinate (D1) at (2.25,0.7);
+  \coordinate (D2) at (4.5,0.72);
+  \coordinate (D3) at (5.7,0.6);
+  \foreach \i in {1,2,3} {\draw (V)--(D\i)--(E);}
+  \node[vertex,label=above:{$A_4$}] at (A) {};
+  \node[vertex,label=above:{$V_4$}] at (V) {};
+  \node[vertex,label=below:{$e$}] at (E) {};
+  \node[vertex,label=above left:{$(12)(34)$}] at (D1) {};
+  \node[vertex,label=above left:{$(13)(24)$}] at (D2) {};
+  \node[vertex,label=below:{$(14)(23)$}] at (D3) {};
+\end{tikzpicture}

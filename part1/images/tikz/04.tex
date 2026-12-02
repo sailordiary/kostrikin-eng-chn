@@ -1,0 +1,15 @@
+% Original page 21.
+\begin{tikzpicture}[book diagram,x=8mm,y=6.2mm]
+  \foreach \k in {-1,0,1}{
+    \draw (-1.93,\k)--(1.85,\k) (\k,-1.85)--(\k,1.80);
+  }
+  \node[above left] at (-1,1) {$f$};
+  \node[above left] at (0,1) {$b$};
+  \node[above right] at (1,1) {$g$};
+  \node[above left] at (-1,0) {$a$};
+  \node[below left] at (0,0) {$e$};
+  \node[above right] at (1,0) {$c$};
+  \node[below left] at (-1,-1) {$k$};
+  \node[below left] at (0,-1) {$d$};
+  \node[below right] at (1,-1) {$h$};
+\end{tikzpicture}

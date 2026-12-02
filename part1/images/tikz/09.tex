@@ -1,0 +1,11 @@
+% Original page 42. Each drawn branch has xy = rho for a fixed positive rho.
+\begin{tikzpicture}[book diagram]
+  \draw[book arrow] (-.67,0)--(3.58,0) node[below] {$x$};
+  \draw[book arrow] (0,-.58)--(0,2.56) node[left] {$y$};
+  \foreach \rho/\left/\right in {.37/.20/2.53,1.05/.50/2.77,2.24/.97/3.24}{
+    \draw[domain=\left:\right,samples=42,variable=\t] plot ({\t},{\rho/\t});
+  }
+  \node[below left] at (0,0) {$O$};
+  \node at (2.04,1.99) {$\Pi_{+}$};
+  \node[above right] at (2.92,.78) {$\Gamma_{\rho}$};
+\end{tikzpicture}

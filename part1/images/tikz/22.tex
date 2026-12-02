@@ -1,0 +1,18 @@
+% Figure 22, source p. 177. Altitudes in the complex plane.
+\begin{tikzpicture}[book diagram,scale=1.07]
+  \coordinate (A) at (-2.4,0);
+  \coordinate (B) at (1.42,0);
+  \coordinate (C) at (0,1.45);
+  \coordinate (H) at (0,{2.4*1.42/1.45});
+  \draw (-2.7,0)--(1.83,0);
+  \draw (0,-0.26)--(0,3.2);
+  \draw (A)--(C)--(B)--cycle;
+  \draw[dashed] (A)--(0.68,{(2.4+0.68)*1.42/1.45})
+    (B)--(-0.38,{(1.42+0.38)*2.4/1.45});
+  \foreach \p in {A,B,C,H} {\fill[white] (\p) circle (1pt); \draw (\p) circle (1pt);}
+  \node[below] at (A) {$\alpha$};
+  \node[below] at (B) {$\beta$};
+  \node[below left] at (0,0) {$0$};
+  \node[above left] at (C) {$i\gamma$};
+  \node[right] at (H) {$i\delta$};
+\end{tikzpicture}

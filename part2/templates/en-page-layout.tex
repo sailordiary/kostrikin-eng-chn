@@ -7,6 +7,8 @@
 \newcommand{\BookStatementHead}[2]{{\csuse{BookEnglishStatementStyle@#1}{#2}}}
 \csdef{BookEnglishStatementStyle@result}#1{%
   \setlength{\fboxsep}{.8pt}%
+  % Let the tint extend left so the label starts at the text edge.
+  \kern-\dimexpr\fboxsep+.15em\relax
   \colorbox{BookEnglishStatementTint}{\color{BookEnglishStatementInk}\kern.15em\vphantom{Ag}#1\kern.15em}}
 \csdef{BookEnglishStatementStyle@definition}#1{#1}
 \csdef{BookEnglishStatementStyle@neutral}#1{#1}

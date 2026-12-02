@@ -1,0 +1,16 @@
+% Figure 21, source p. 174. The fifth roots of unity.
+\begin{tikzpicture}[book diagram,scale=1.77,>=stealth]
+  \draw[->] (-1.2,0)--(1.73,0) node[below] {$x$};
+  \draw[->] (0,-1.24)--(0,1.35) node[left] {$iy$};
+  \draw[dashed] (0,0) circle (1);
+  \foreach \i in {0,...,4} {\coordinate (R\i) at ({72*\i}:1);}
+  \draw (R0)--(R1)--(R2)--(R3)--(R4)--cycle;
+  \foreach \i in {1,...,4} {\draw[dashed] (0,0)--(R\i);}
+  \foreach \i in {0,...,4} {\fill[white] (R\i) circle (0.85pt); \draw (R\i) circle (0.85pt);}
+  \fill (0,1) circle (0.6pt) node[above left] {$i$};
+  \node[above right] at (R0) {$1$};
+  \node[above right] at (R1) {$\varepsilon=\cos72^\circ+i\sin72^\circ$};
+  \node[above left] at (R2) {$\varepsilon^2$};
+  \node[below left] at (R3) {$\varepsilon^3$};
+  \node[below right] at (R4) {$\varepsilon^4$};
+\end{tikzpicture}

@@ -26,3 +26,12 @@ __pycache__/
 
 # Springer Nature class from the official monograph template
 /part2/SNmono.cls
+
+# First volume workspace and build dependencies
+/part1/work/
+/part1/output/
+/part1/*.py
+/part1/SNmono.cls
+/part1/DescriptionTexts.txt
+/part1/images/*.jpg
+/part1/images/*.png

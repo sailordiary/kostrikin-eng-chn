@@ -1,0 +1,14 @@
+% Original page 42. The horizontal lines are the equivalence classes.
+\begin{tikzpicture}[book diagram]
+  \draw[book arrow] (-1.08,0)--(3.05,0) node[below] {$x$};
+  \draw[book arrow] (0,-.58)--(0,2.56) node[left] {$y$};
+  \foreach \y in {.42,.84,1.26,1.68}{
+    \draw (-1.08,\y)--(2.94,\y);
+  }
+  \draw (.52,-.58)--(1.64,2.37) node[pos=0,below right] {$l$};
+  \draw[fill=white] (1.38,1.68) circle[radius=1pt] (2.21,1.68) circle[radius=1pt];
+  \node[above right] at (1.38,1.68) {$p$};
+  \node[above right] at (2.21,1.68) {$p'$};
+  \node[right] at (2.98,1.68) {$f^{-1}(p)$};
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}

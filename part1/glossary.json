@@ -1,0 +1,2493 @@
+{
+  "version": 2,
+  "terms": [
+    {
+      "id": "abelian-group",
+      "source": "абелева группа",
+      "zh": "阿贝尔群",
+      "en": "abelian group",
+      "category": "term",
+      "aliases": [
+        "абелевой группы"
+      ]
+    },
+    {
+      "id": "additive-group",
+      "source": "аддитивная группа",
+      "zh": "加法群",
+      "en": "additive group",
+      "category": "term",
+      "aliases": [
+        "аддитивной группой",
+        "аддитивной группе",
+        "аддитивную группу"
+      ]
+    },
+    {
+      "id": "algebra",
+      "source": "алгебра",
+      "zh": "代数",
+      "en": "algebra",
+      "aliases": [
+        "алгебры",
+        "алгеброй",
+        "алгебрам"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "algebraic-closedness",
+      "source": "алгебраическая замкнутость",
+      "zh": "代数闭性",
+      "en": "algebraic closedness",
+      "category": "term",
+      "aliases": [
+        "алгебраической замкнутости"
+      ]
+    },
+    {
+      "id": "associative-ring",
+      "source": "ассоциативное кольцо",
+      "zh": "结合环",
+      "en": "associative ring",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "automorphism",
+      "source": "автоморфизм",
+      "zh": "自同构",
+      "en": "automorphism",
+      "category": "term",
+      "aliases": [
+        "автоморфизма",
+        "автоморфизмы",
+        "автоморфизмом"
+      ]
+    },
+    {
+      "id": "basis",
+      "source": "базис",
+      "zh": "基",
+      "en": "basis",
+      "category": "term",
+      "aliases": [
+        "базисы",
+        "базиса",
+        "базисов",
+        "базисом",
+        "базисе"
+      ]
+    },
+    {
+      "id": "basis-vector",
+      "source": "базисный вектор",
+      "zh": "基向量",
+      "en": "basis vector",
+      "category": "term",
+      "aliases": [
+        "базисные векторы",
+        "базисных векторов"
+      ]
+    },
+    {
+      "id": "bijection",
+      "source": "биективное отображение",
+      "zh": "双射",
+      "en": "bijection",
+      "aliases": [
+        "биективным отображением",
+        "биективного отображения",
+        "взаимно однозначное соответствие",
+        "биективное соответствие"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "bourbaki",
+      "source": "Н. Бурбаки",
+      "zh": "布尔巴基",
+      "en": "N. Bourbaki",
+      "category": "person",
+      "aliases": [
+        "Н. Бурбаки́"
+      ],
+      "notes": "题辞署名，原书第 8 页。"
+    },
+    {
+      "id": "characteristic",
+      "source": "характеристика",
+      "zh": "特征",
+      "en": "characteristic",
+      "category": "term",
+      "aliases": [
+        "характеристики",
+        "характеристикой"
+      ],
+      "notes": "指域或环的特征。"
+    },
+    {
+      "id": "composition-of-maps",
+      "source": "композиция отображений",
+      "zh": "映射的复合",
+      "en": "composition of maps",
+      "aliases": [
+        "композиции отображений"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "coordinates",
+      "source": "координаты",
+      "zh": "坐标",
+      "en": "coordinates",
+      "category": "term",
+      "aliases": [
+        "координат",
+        "координатами"
+      ]
+    },
+    {
+      "id": "cross-ratio",
+      "source": "двойное отношение",
+      "zh": "交比",
+      "en": "cross-ratio",
+      "aliases": [
+        "двойного отношения"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "determinant",
+      "source": "определитель",
+      "zh": "行列式",
+      "en": "determinant",
+      "category": "term",
+      "aliases": [
+        "определителя",
+        "определителей",
+        "определителем"
+      ]
+    },
+    {
+      "id": "diagonal-matrix",
+      "source": "диагональная матрица",
+      "zh": "对角矩阵",
+      "en": "diagonal matrix",
+      "aliases": [
+        "диагональные матрицы",
+        "диагональной матрицы"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "differentiation-operator",
+      "source": "оператор дифференцирования",
+      "zh": "微分算子",
+      "en": "differentiation operator",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "dimension",
+      "source": "размерность",
+      "zh": "维数",
+      "en": "dimension",
+      "category": "term",
+      "aliases": [
+        "размерности",
+        "размерностью"
+      ]
+    },
+    {
+      "id": "equivalence-relation",
+      "source": "отношение эквивалентности",
+      "zh": "等价关系",
+      "en": "equivalence relation",
+      "aliases": [
+        "отношения эквивалентности"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "fibonacci-numbers",
+      "source": "числа Фибоначчи",
+      "zh": "斐波那契数",
+      "en": "Fibonacci numbers",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "field",
+      "source": "поле",
+      "zh": "域",
+      "en": "field",
+      "category": "term",
+      "aliases": [
+        "поля",
+        "полем",
+        "полей"
+      ]
+    },
+    {
+      "id": "general-linear-group",
+      "source": "полная линейная группа",
+      "zh": "一般线性群",
+      "en": "general linear group",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "grassmann",
+      "source": "Г. Грассман",
+      "zh": "赫尔曼·格拉斯曼",
+      "en": "Hermann Grassmann",
+      "aliases": [],
+      "category": "person"
+    },
+    {
+      "id": "homogeneous-form",
+      "source": "однородная форма",
+      "zh": "齐次型",
+      "en": "homogeneous form",
+      "aliases": [
+        "однородные формы"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "homogeneous-linear-system",
+      "source": "однородная линейная система",
+      "zh": "齐次线性方程组",
+      "en": "homogeneous linear system",
+      "category": "term",
+      "aliases": [
+        "однородной линейной системы",
+        "система линейных однородных уравнений",
+        "линейной однородной системе"
+      ]
+    },
+    {
+      "id": "hyperplane",
+      "source": "гиперплоскость",
+      "zh": "超平面",
+      "en": "hyperplane",
+      "aliases": [
+        "гиперплоскости",
+        "гиперплоскостей"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "identity-map",
+      "source": "тождественное отображение",
+      "zh": "恒等映射",
+      "en": "identity map",
+      "aliases": [
+        "единичное отображение"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "identity-matrix",
+      "source": "единичная матрица",
+      "zh": "单位矩阵",
+      "en": "identity matrix",
+      "aliases": [
+        "единичной матрице"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "image",
+      "source": "образ",
+      "zh": "像",
+      "en": "image",
+      "category": "term",
+      "aliases": [
+        "образа",
+        "образом"
+      ]
+    },
+    {
+      "id": "injectivity",
+      "source": "инъективность",
+      "zh": "单射性",
+      "en": "injectivity",
+      "aliases": [
+        "инъективности"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "isomorphism",
+      "source": "изоморфизм",
+      "zh": "同构",
+      "en": "isomorphism",
+      "category": "term",
+      "aliases": [
+        "изоморфизмы",
+        "изоморфизма",
+        "изоморфизмов"
+      ]
+    },
+    {
+      "id": "jordan-person",
+      "source": "К. Жордан",
+      "zh": "卡米尔·若尔当",
+      "en": "Camille Jordan",
+      "aliases": [
+        "К. Жорданом"
+      ],
+      "category": "person"
+    },
+    {
+      "id": "kernel",
+      "source": "ядро",
+      "zh": "核",
+      "en": "kernel",
+      "category": "term",
+      "aliases": [
+        "ядра",
+        "ядром"
+      ]
+    },
+    {
+      "id": "kronecker-delta",
+      "source": "символ Кронекера",
+      "zh": "克罗内克 δ 符号",
+      "en": "Kronecker delta",
+      "category": "term",
+      "aliases": [
+        "символа Кронекера"
+      ]
+    },
+    {
+      "id": "lagrange",
+      "source": "Лагранж",
+      "zh": "拉格朗日",
+      "en": "Lagrange",
+      "aliases": [
+        "Лагранжа"
+      ],
+      "category": "person"
+    },
+    {
+      "id": "lie-algebra",
+      "source": "алгебра Ли",
+      "zh": "李代数",
+      "en": "Lie algebra",
+      "category": "term",
+      "aliases": [
+        "алгебр Ли",
+        "алгебры Ли",
+        "лиева алгебра"
+      ]
+    },
+    {
+      "id": "linear-algebra",
+      "source": "линейная алгебра",
+      "zh": "线性代数",
+      "en": "linear algebra",
+      "category": "term",
+      "aliases": [
+        "линейной алгебры",
+        "линейную алгебру",
+        "линейной алгебре"
+      ]
+    },
+    {
+      "id": "linear-combination",
+      "source": "линейная комбинация",
+      "zh": "线性组合",
+      "en": "linear combination",
+      "category": "term",
+      "aliases": [
+        "линейной комбинации",
+        "линейных комбинаций",
+        "линейные комбинации",
+        "линейной комбинацией"
+      ]
+    },
+    {
+      "id": "linear-dependence",
+      "source": "линейная зависимость",
+      "zh": "线性相关性",
+      "en": "linear dependence",
+      "category": "term",
+      "aliases": [
+        "линейной зависимости"
+      ]
+    },
+    {
+      "id": "linear-functional",
+      "source": "линейная функция",
+      "zh": "线性泛函",
+      "en": "linear functional",
+      "category": "term",
+      "aliases": [
+        "линейные функции",
+        "линейной функции",
+        "линейных функций",
+        "линейный функционал",
+        "линейная форма"
+      ]
+    },
+    {
+      "id": "linear-group",
+      "source": "линейная группа",
+      "zh": "线性群",
+      "en": "linear group",
+      "category": "term",
+      "aliases": [
+        "линейных групп",
+        "линейной группы"
+      ]
+    },
+    {
+      "id": "linear-map",
+      "source": "линейное отображение",
+      "zh": "线性映射",
+      "en": "linear map",
+      "category": "term",
+      "aliases": [
+        "линейные отображения",
+        "линейного отображения",
+        "линейных отображений"
+      ]
+    },
+    {
+      "id": "linear-operator",
+      "source": "линейный оператор",
+      "zh": "线性算子",
+      "en": "linear operator",
+      "category": "term",
+      "aliases": [
+        "линейные операторы",
+        "линейных операторов",
+        "линейного оператора"
+      ]
+    },
+    {
+      "id": "linear-span",
+      "source": "линейная оболочка",
+      "zh": "线性生成空间",
+      "en": "linear span",
+      "category": "term",
+      "aliases": [
+        "линейной оболочки",
+        "линейную оболочку",
+        "линейные оболочки",
+        "линейной оболочкой"
+      ],
+      "zh_aliases": [
+        "线性包"
+      ]
+    },
+    {
+      "id": "linearly-dependent",
+      "source": "линейно зависимый",
+      "zh": "线性相关",
+      "en": "linearly dependent",
+      "category": "term",
+      "aliases": [
+        "линейно зависимая система",
+        "линейно зависимыми",
+        "линейно зависимы",
+        "линейно зависимая",
+        "линейно зависимых"
+      ]
+    },
+    {
+      "id": "linearly-independent",
+      "source": "линейно независимый",
+      "zh": "线性无关",
+      "en": "linearly independent",
+      "category": "term",
+      "aliases": [
+        "линейно независимая система",
+        "линейно независимыми",
+        "линейно независимы",
+        "линейно независимая",
+        "линейно независимых",
+        "линейно независимые"
+      ]
+    },
+    {
+      "id": "main-diagonal",
+      "source": "главная диагональ",
+      "zh": "主对角线",
+      "en": "main diagonal",
+      "aliases": [
+        "главной диагонали"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "matrix",
+      "source": "матрица",
+      "zh": "矩阵",
+      "en": "matrix",
+      "category": "term",
+      "aliases": [
+        "матрицы",
+        "матриц",
+        "матрицами",
+        "матрице",
+        "матрицу"
+      ]
+    },
+    {
+      "id": "matrix-of-linear-map",
+      "source": "матрица линейного отображения",
+      "zh": "线性映射的矩阵",
+      "en": "matrix of a linear map",
+      "aliases": [
+        "матрицей линейного отображения"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "monic-polynomial",
+      "source": "нормализованный многочлен",
+      "zh": "首一多项式",
+      "en": "monic polynomial",
+      "aliases": [
+        "нормализованного многочлена"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "multiple-root",
+      "source": "кратный корень",
+      "zh": "重根",
+      "en": "multiple root",
+      "aliases": [
+        "кратные корни"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "multiplicativity",
+      "source": "мультипликативность",
+      "zh": "乘法性",
+      "en": "multiplicativity",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "nonsingular-matrix",
+      "source": "невырожденная матрица",
+      "zh": "非奇异矩阵",
+      "en": "nonsingular matrix",
+      "aliases": [
+        "невырожденной матрицы"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "partial-derivative",
+      "source": "частная производная",
+      "zh": "偏导数",
+      "en": "partial derivative",
+      "aliases": [
+        "частные производные",
+        "частных производных"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "peano",
+      "source": "Дж. Пеано",
+      "zh": "朱塞佩·皮亚诺",
+      "en": "Giuseppe Peano",
+      "category": "person",
+      "aliases": []
+    },
+    {
+      "id": "polynomial",
+      "source": "многочлен",
+      "zh": "多项式",
+      "en": "polynomial",
+      "category": "term",
+      "aliases": [
+        "многочлены",
+        "многочленов",
+        "многочленом"
+      ]
+    },
+    {
+      "id": "polynomial-ring",
+      "source": "кольцо многочленов",
+      "zh": "多项式环",
+      "en": "polynomial ring",
+      "aliases": [
+        "кольца многочленов"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "prime-field",
+      "source": "простое поле",
+      "zh": "素域",
+      "en": "prime field",
+      "aliases": [
+        "простого поля"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "quotient-field",
+      "source": "поле отношений",
+      "zh": "分式域",
+      "en": "field of fractions",
+      "aliases": [
+        "полем отношений",
+        "поле частных",
+        "поле дробей"
+      ],
+      "category": "term",
+      "zh_aliases": [
+        "商域"
+      ]
+    },
+    {
+      "id": "rank",
+      "source": "ранг",
+      "zh": "秩",
+      "en": "rank",
+      "category": "term",
+      "aliases": [
+        "ранга",
+        "ранги",
+        "рангов",
+        "рангом"
+      ]
+    },
+    {
+      "id": "reflexivity",
+      "source": "рефлексивность",
+      "zh": "自反性",
+      "en": "reflexivity",
+      "aliases": [
+        "рефлексивности"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "ring",
+      "source": "кольцо",
+      "zh": "环",
+      "en": "ring",
+      "aliases": [
+        "кольца",
+        "кольцом"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "row-vector",
+      "source": "вектор-строка",
+      "zh": "行向量",
+      "en": "row vector",
+      "category": "term",
+      "aliases": [
+        "векторов-строк",
+        "вектор-строку",
+        "векторы-строки"
+      ]
+    },
+    {
+      "id": "scalar",
+      "source": "скаляр",
+      "zh": "标量",
+      "en": "scalar",
+      "category": "term",
+      "aliases": [
+        "скаляра",
+        "скаляры",
+        "скаляров",
+        "скалярами"
+      ]
+    },
+    {
+      "id": "scalar-matrix",
+      "source": "скалярная матрица",
+      "zh": "数量矩阵",
+      "en": "scalar matrix",
+      "category": "term",
+      "aliases": [
+        "скалярную матрицу",
+        "скалярной матрицей"
+      ],
+      "zh_aliases": [
+        "标量矩阵"
+      ]
+    },
+    {
+      "id": "scalar-multiplication",
+      "source": "умножение на скаляры",
+      "zh": "数乘",
+      "en": "scalar multiplication",
+      "category": "term",
+      "aliases": [
+        "умножения на скаляры",
+        "умножении на скаляры"
+      ],
+      "notes": "指向量空间中的标量乘法。"
+    },
+    {
+      "id": "signature",
+      "source": "сигнатура",
+      "zh": "惯性指数对",
+      "en": "signature",
+      "aliases": [
+        "сигнатуры",
+        "сигнатурой"
+      ],
+      "category": "term",
+      "zh_gloss_note": "取正、负惯性指数之差时称为符号差"
+    },
+    {
+      "id": "subfield",
+      "source": "подполе",
+      "zh": "子域",
+      "en": "subfield",
+      "category": "term",
+      "aliases": [
+        "подполя",
+        "подполем"
+      ]
+    },
+    {
+      "id": "subspace",
+      "source": "векторное подпространство",
+      "zh": "向量子空间",
+      "en": "vector subspace",
+      "category": "term",
+      "aliases": [
+        "векторного подпространства",
+        "векторным подпространством",
+        "векторные подпространства",
+        "подпространство",
+        "подпространством",
+        "подпространств",
+        "подпространства",
+        "линейное подпространство"
+      ]
+    },
+    {
+      "id": "surjectivity",
+      "source": "сюръективность",
+      "zh": "满射性",
+      "en": "surjectivity",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "system-linear-equations",
+      "source": "система линейных уравнений",
+      "zh": "线性方程组",
+      "en": "system of linear equations",
+      "category": "term",
+      "aliases": [
+        "системы линейных уравнений",
+        "системой линейных уравнений"
+      ]
+    },
+    {
+      "id": "triangular-matrix",
+      "source": "треугольная матрица",
+      "zh": "三角矩阵",
+      "en": "triangular matrix",
+      "aliases": [
+        "треугольные матрицы"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "vector",
+      "source": "вектор",
+      "zh": "向量",
+      "en": "vector",
+      "category": "term",
+      "aliases": [
+        "векторы",
+        "вектора",
+        "векторов",
+        "векторами"
+      ]
+    },
+    {
+      "id": "vector-space",
+      "source": "векторное пространство",
+      "zh": "向量空间",
+      "en": "vector space",
+      "category": "term",
+      "aliases": [
+        "векторного пространства",
+        "векторные пространства",
+        "линейное пространство",
+        "линейные пространства"
+      ]
+    },
+    {
+      "id": "fundamental-system-of-solutions",
+      "source": "фундаментальная система решений",
+      "zh": "基础解系",
+      "en": "fundamental system of solutions",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "module",
+      "source": "модуль",
+      "zh": "模",
+      "en": "module",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "norm",
+      "source": "норма",
+      "zh": "范数",
+      "en": "norm",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "cauchy-bunyakovsky-inequality",
+      "source": "неравенство Коши—Буняковского",
+      "zh": "柯西–布尼亚科夫斯基不等式",
+      "en": "Cauchy–Bunyakovsky inequality",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "scalar-projection",
+      "source": "проекция",
+      "zh": "投影",
+      "en": "projection",
+      "aliases": [
+        "проекцией",
+        "проекциями"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "complex-conjugation",
+      "source": "комплексная сопряжённость",
+      "zh": "复共轭",
+      "en": "complex conjugation",
+      "aliases": [
+        "комплексного сопряжения",
+        "комплексное сопряжение"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "hyperbola",
+      "source": "гипербола",
+      "zh": "双曲线",
+      "en": "hyperbola",
+      "aliases": [
+        "гиперболы",
+        "гиперболой"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "matrix-unit",
+      "source": "матричная единица",
+      "zh": "矩阵单位",
+      "en": "matrix unit",
+      "aliases": [
+        "матричные единицы"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "schur-person",
+      "source": "И. Шур",
+      "zh": "I. 舒尔",
+      "en": "I. Schur",
+      "aliases": [],
+      "category": "person"
+    },
+    {
+      "id": "generating-function",
+      "source": "производящая функция",
+      "zh": "生成函数",
+      "en": "generating function",
+      "aliases": [
+        "производящей функцией"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "translation",
+      "source": "сдвиг",
+      "zh": "平移",
+      "en": "translation",
+      "aliases": [
+        "сдвига",
+        "сдвиги",
+        "параллельный перенос",
+        "параллельным переносом",
+        "параллельных переносов"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "perpendicular-segment",
+      "source": "перпендикуляр",
+      "zh": "垂线段",
+      "en": "perpendicular",
+      "aliases": [
+        "перпендикуляром",
+        "перпендикуляра"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "motion",
+      "source": "движение",
+      "zh": "运动",
+      "en": "motion",
+      "aliases": [
+        "движением",
+        "движений",
+        "движения"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "parallelepiped",
+      "source": "параллелепипед",
+      "zh": "平行多面体",
+      "en": "parallelepiped",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "multiplicative-group",
+      "source": "мультипликативная группа",
+      "zh": "乘法群",
+      "en": "multiplicative group",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "epimorphism",
+      "source": "эпиморфизм",
+      "zh": "满同态",
+      "en": "epimorphism",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "homomorphism",
+      "source": "гомоморфизм",
+      "zh": "同态",
+      "en": "homomorphism",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "euclidean-geometry",
+      "source": "евклидова геометрия",
+      "zh": "欧几里得几何",
+      "en": "Euclidean geometry",
+      "aliases": [
+        "евклидовой геометрии"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "transitivity",
+      "source": "транзитивность",
+      "zh": "传递性",
+      "en": "transitivity",
+      "aliases": [
+        "транзитивности"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "zero-vector",
+      "source": "нулевой вектор",
+      "zh": "零向量",
+      "en": "zero vector",
+      "category": "term",
+      "aliases": [
+        "нулевым вектором",
+        "нулевого вектора"
+      ]
+    },
+    {
+      "id": "metric-form",
+      "source": "метрическая форма",
+      "zh": "度量型",
+      "en": "metric form",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "algebraically-closed-field",
+      "source": "алгебраически замкнутое поле",
+      "zh": "代数闭域",
+      "en": "algebraically closed field",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "discriminant",
+      "source": "дискриминант",
+      "zh": "判别式",
+      "en": "discriminant",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "polynomial-function",
+      "source": "полиномиальная функция",
+      "zh": "多项式函数",
+      "en": "polynomial function",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "augmented-matrix",
+      "source": "расширенная матрица",
+      "zh": "增广矩阵",
+      "en": "augmented matrix",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "bundle",
+      "source": "связка",
+      "zh": "空间线面束",
+      "en": "bundle",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "quotient-set",
+      "source": "фактормножество",
+      "zh": "商集",
+      "en": "quotient set",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "equivalence-class",
+      "source": "класс эквивалентности",
+      "zh": "等价类",
+      "en": "equivalence class",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "homogeneous-polynomial",
+      "source": "однородный многочлен",
+      "zh": "齐次多项式",
+      "en": "homogeneous polynomial",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "algebraic-geometry",
+      "source": "алгебраическая геометрия",
+      "zh": "代数几何",
+      "en": "algebraic geometry",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "subgroup",
+      "source": "подгруппа",
+      "zh": "子群",
+      "en": "subgroup",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "pole",
+      "source": "полюс",
+      "zh": "极点",
+      "en": "pole",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "cartesian-product",
+      "source": "декартово произведение",
+      "zh": "笛卡尔积",
+      "en": "Cartesian product",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "group-representation-theory",
+      "source": "теория представлений групп",
+      "zh": "群表示论",
+      "en": "group representation theory",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "distributive-law",
+      "source": "закон дистрибутивности",
+      "zh": "分配律",
+      "en": "distributive law",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "square-matrix",
+      "source": "квадратная матрица",
+      "zh": "方阵",
+      "en": "square matrix",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "invertible-matrix",
+      "source": "обратимая матрица",
+      "zh": "可逆矩阵",
+      "en": "invertible matrix",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "inverse-matrix",
+      "source": "обратная матрица",
+      "zh": "逆矩阵",
+      "en": "inverse matrix",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "symmetric-group",
+      "source": "симметрическая группа",
+      "zh": "对称群",
+      "en": "symmetric group",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "permutation",
+      "source": "перестановка",
+      "zh": "置换",
+      "en": "permutation",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "transposition",
+      "source": "транспозиция",
+      "zh": "对换",
+      "en": "transposition",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "identity-element",
+      "source": "единичный элемент",
+      "zh": "单位元",
+      "en": "identity element",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "embedding",
+      "source": "вложение",
+      "zh": "嵌入",
+      "en": "embedding",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "inversion",
+      "source": "инверсия",
+      "zh": "逆序",
+      "en": "inversion",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "solution-space",
+      "source": "пространство решений",
+      "zh": "解空间",
+      "en": "solution space",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "minor",
+      "source": "минор",
+      "zh": "子式",
+      "en": "minor",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "column-vector",
+      "source": "вектор-столбец",
+      "zh": "列向量",
+      "en": "column vector",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "power-series",
+      "source": "степенной ряд",
+      "zh": "幂级数",
+      "en": "power series",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "geometric-series",
+      "source": "геометрическая прогрессия",
+      "zh": "几何级数",
+      "en": "geometric series",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "commutative-ring",
+      "source": "коммутативное кольцо",
+      "zh": "交换环",
+      "en": "commutative ring",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "exponential",
+      "source": "экспонента",
+      "zh": "矩阵指数映射",
+      "en": "exponential",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "special-linear-group",
+      "source": "специальная линейная группа",
+      "zh": "特殊线性群",
+      "en": "special linear group",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "simple-root",
+      "source": "простой корень",
+      "zh": "单根",
+      "en": "simple root",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "vertex",
+      "source": "вершина",
+      "zh": "顶点",
+      "en": "vertex",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "probability-vector",
+      "source": "вероятностный вектор",
+      "zh": "概率向量",
+      "en": "probability vector",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "invariant-theory",
+      "source": "теория инвариантов",
+      "zh": "不变量理论",
+      "en": "invariant theory",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "sign-of-a-permutation",
+      "source": "знак перестановки",
+      "zh": "置换的符号",
+      "en": "sign of a permutation",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "upper-triangular-matrix",
+      "source": "верхняя треугольная матрица",
+      "zh": "上三角矩阵",
+      "en": "upper triangular matrix",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "vandermonde-determinant",
+      "source": "определитель Вандермонда",
+      "zh": "范德蒙德行列式",
+      "en": "Vandermonde determinant",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "singular-matrix",
+      "source": "вырожденная матрица",
+      "zh": "奇异矩阵",
+      "en": "singular matrix",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "oriented-volume",
+      "source": "ориентированный объём",
+      "zh": "定向体积",
+      "en": "oriented volume",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "well-defined",
+      "source": "корректно определено",
+      "zh": "定义明确",
+      "en": "well-defined",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "group",
+      "source": "группа",
+      "zh": "群",
+      "en": "group",
+      "aliases": [
+        "группы",
+        "группой"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "universal-quantifier",
+      "source": "квантор всеобщности",
+      "zh": "全称量词",
+      "en": "universal quantifier",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "splitting-field",
+      "source": "поле разложения",
+      "zh": "分裂域",
+      "en": "splitting field",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "galois-group",
+      "source": "группа Галуа",
+      "zh": "伽罗瓦群",
+      "en": "Galois group",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "cyclic-group",
+      "source": "циклическая группа",
+      "zh": "循环群",
+      "en": "cyclic group",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "solvable-group",
+      "source": "разрешимая группа",
+      "zh": "可解群",
+      "en": "solvable group",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "direct-product",
+      "source": "прямое произведение",
+      "zh": "直积",
+      "en": "direct product",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "point-group",
+      "source": "точечная группа",
+      "zh": "点群",
+      "en": "point group",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "irreducible-representation",
+      "source": "неприводимое представление",
+      "zh": "不可约表示",
+      "en": "irreducible representation",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "representation-character",
+      "source": "характер представления",
+      "zh": "表示的特征标",
+      "en": "character of a representation",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "jacobian-matrix",
+      "source": "матрица Якоби",
+      "zh": "雅可比矩阵",
+      "en": "Jacobian matrix",
+      "aliases": ["матрицей Якоби"],
+      "notes": "第一分册指多项式映射的一阶偏导数矩阵。第二分册的同形俄文词条指三对角 Jacobi matrix。",
+      "category": "term"
+    },
+    {
+      "id": "jacobian-determinant",
+      "source": "якобиан",
+      "zh": "雅可比行列式",
+      "en": "Jacobian determinant",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "critical-point",
+      "source": "критическая точка",
+      "zh": "临界点",
+      "en": "critical point",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "critical-value",
+      "source": "критическое значение",
+      "zh": "临界值",
+      "en": "critical value",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "conservative-polynomial",
+      "source": "консервативный многочлен",
+      "zh": "保守多项式",
+      "en": "conservative polynomial",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "newton-map",
+      "source": "отображение Ньютона",
+      "zh": "牛顿映射",
+      "en": "Newton map",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "basin-of-attraction",
+      "source": "бассейн притяжения",
+      "zh": "吸引域",
+      "en": "basin of attraction",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "mathematical-induction",
+      "source": "математическая индукция",
+      "zh": "数学归纳法",
+      "en": "mathematical induction",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "strong-induction",
+      "source": "полная индукция",
+      "zh": "强归纳法",
+      "en": "strong induction",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "double-induction",
+      "source": "двойная индукция",
+      "zh": "双重归纳法",
+      "en": "double induction",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "induction-base-case",
+      "source": "база индукции",
+      "zh": "归纳基础",
+      "en": "base case of induction",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "induction-step",
+      "source": "индуктивный шаг",
+      "zh": "归纳步骤",
+      "en": "induction step",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "power-sum",
+      "source": "степенная сумма",
+      "zh": "幂和",
+      "en": "power sum",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "binomial-coefficient",
+      "source": "биномиальный коэффициент",
+      "zh": "二项式系数",
+      "en": "binomial coefficient",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "cycle",
+      "source": "цикл",
+      "zh": "轮换",
+      "en": "cycle",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "disjoint-cycles",
+      "source": "непересекающиеся циклы",
+      "zh": "不相交轮换",
+      "en": "disjoint cycles",
+      "aliases": [],
+      "category": "term",
+      "zh_aliases": [
+        "独立轮换"
+      ]
+    },
+    {
+      "id": "orbit",
+      "source": "орбита",
+      "zh": "轨道",
+      "en": "orbit",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "skew-symmetric-function",
+      "source": "кососимметрическая функция",
+      "zh": "反对称函数",
+      "en": "skew-symmetric function",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "even-permutation",
+      "source": "чётная перестановка",
+      "zh": "偶置换",
+      "en": "even permutation",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "odd-permutation",
+      "source": "нечётная перестановка",
+      "zh": "奇置换",
+      "en": "odd permutation",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "fundamental-theorem-of-arithmetic",
+      "source": "основная теорема арифметики",
+      "zh": "算术基本定理",
+      "en": "fundamental theorem of arithmetic",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "associate-elements",
+      "source": "ассоциированные элементы",
+      "zh": "相伴元",
+      "en": "associate elements",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "division-algorithm",
+      "source": "алгоритм деления с остатком",
+      "zh": "带余除法",
+      "en": "division algorithm",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "euler-totient-function",
+      "source": "функция Эйлера",
+      "zh": "欧拉函数",
+      "en": "Euler’s totient function",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "greatest-common-divisor",
+      "source": "наибольший общий делитель",
+      "zh": "最大公因子",
+      "en": "greatest common divisor",
+      "aliases": [],
+      "category": "term",
+      "zh_aliases": [
+        "最大公约数"
+      ]
+    },
+    {
+      "id": "least-common-multiple",
+      "source": "наименьшее общее кратное",
+      "zh": "最小公倍数",
+      "en": "least common multiple",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "echelon-form",
+      "source": "ступенчатый вид",
+      "zh": "阶梯形",
+      "en": "echelon form",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "elementary-matrix",
+      "source": "элементарная матрица",
+      "zh": "初等矩阵",
+      "en": "elementary matrix",
+      "category": "term",
+      "aliases": [
+        "элементарные матрицы",
+        "элементарных матриц"
+      ]
+    },
+    {
+      "id": "free-unknowns",
+      "source": "свободные неизвестные",
+      "zh": "自由未知量",
+      "en": "free unknowns",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "leading-unknowns",
+      "source": "главные неизвестные",
+      "zh": "主未知量",
+      "en": "leading unknowns",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "skew-symmetric-matrix",
+      "source": "кососимметричная матрица",
+      "zh": "反对称矩阵",
+      "en": "skew-symmetric matrix",
+      "category": "term",
+      "aliases": [
+        "кососимметричные матрицы",
+        "кососимметричных матриц"
+      ]
+    },
+    {
+      "id": "cofactor",
+      "source": "алгебраическое дополнение",
+      "zh": "代数余子式",
+      "en": "cofactor",
+      "category": "term",
+      "aliases": [
+        "алгебраическим дополнением",
+        "алгебраические дополнения"
+      ]
+    },
+    {
+      "id": "adjugate-matrix",
+      "source": "присоединённая матрица",
+      "zh": "伴随矩阵",
+      "en": "adjugate matrix",
+      "category": "term",
+      "aliases": [
+        "взаимная матрица",
+        "присоединённую матрицу"
+      ]
+    },
+    {
+      "id": "cramers-rule",
+      "source": "правило Крамера",
+      "zh": "克拉默法则",
+      "en": "Cramer's rule",
+      "category": "term",
+      "aliases": [
+        "правила Крамера"
+      ],
+      "zh_aliases": [
+        "克拉默公式"
+      ]
+    },
+    {
+      "id": "laplace-expansion-formula",
+      "source": "формула Лапласа",
+      "zh": "拉普拉斯展开公式",
+      "en": "Laplace expansion formula",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "bordering-minor",
+      "source": "окаймляющий минор",
+      "zh": "加边子式",
+      "en": "bordering minor",
+      "category": "term",
+      "aliases": [
+        "окаймляющих миноров"
+      ]
+    },
+    {
+      "id": "cauchy-binet-formula",
+      "source": "теорема Бине—Кошу",
+      "zh": "柯西–比内公式",
+      "en": "Cauchy–Binet formula",
+      "category": "term"
+    },
+    {
+      "id": "stochastic-matrix",
+      "source": "стохастическая матрица",
+      "zh": "随机矩阵",
+      "en": "stochastic matrix",
+      "aliases": [
+        "стохастические матрицы"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "permutation-matrix",
+      "source": "матрица перестановки",
+      "zh": "置换矩阵",
+      "en": "permutation matrix",
+      "aliases": [],
+      "category": "term"
+    },
+    {
+      "id": "multilinear-function",
+      "source": "полилинейная функция",
+      "zh": "多线性函数",
+      "en": "multilinear function",
+      "category": "term"
+    },
+    {
+      "id": "transpose-matrix",
+      "source": "транспонированная матрица",
+      "zh": "转置矩阵",
+      "en": "transpose matrix",
+      "category": "term"
+    },
+    {
+      "id": "column-space",
+      "source": "пространство столбцов",
+      "zh": "列空间",
+      "en": "column space",
+      "category": "term"
+    },
+    {
+      "id": "row-space",
+      "source": "пространство строк",
+      "zh": "行空间",
+      "en": "row space",
+      "category": "term"
+    },
+    {
+      "id": "binary-operation",
+      "source": "бинарная операция",
+      "zh": "二元运算",
+      "en": "binary operation",
+      "category": "term",
+      "aliases": [
+        "бинарная алгебраическая операция",
+        "закон композиции"
+      ]
+    },
+    {
+      "id": "algebraic-structure",
+      "source": "алгебраическая структура",
+      "zh": "代数结构",
+      "en": "algebraic structure",
+      "category": "term",
+      "aliases": [
+        "алгебраическая система"
+      ]
+    },
+    {
+      "id": "semigroup",
+      "source": "полугруппа",
+      "zh": "半群",
+      "en": "semigroup",
+      "category": "term",
+      "aliases": [
+        "полугруппы",
+        "полугруппой"
+      ]
+    },
+    {
+      "id": "monoid",
+      "source": "моноид",
+      "zh": "幺半群",
+      "en": "monoid",
+      "category": "term",
+      "aliases": [
+        "полугруппа с единицей"
+      ]
+    },
+    {
+      "id": "subsemigroup",
+      "source": "подполугруппа",
+      "zh": "子半群",
+      "en": "subsemigroup",
+      "category": "term",
+      "aliases": [
+        "подполугруппой"
+      ]
+    },
+    {
+      "id": "submonoid",
+      "source": "подмоноид",
+      "zh": "子幺半群",
+      "en": "submonoid",
+      "category": "term",
+      "aliases": [
+        "подмоноидом"
+      ]
+    },
+    {
+      "id": "invertible-element",
+      "source": "обратимый элемент",
+      "zh": "可逆元",
+      "en": "invertible element",
+      "category": "term",
+      "aliases": [
+        "обратимые элементы"
+      ]
+    },
+    {
+      "id": "proper-subgroup",
+      "source": "собственная подгруппа",
+      "zh": "真子群",
+      "en": "proper subgroup",
+      "category": "term",
+      "aliases": [
+        "собственной подгруппой"
+      ]
+    },
+    {
+      "id": "cayley-table",
+      "source": "таблица Кэли",
+      "zh": "凯莱表",
+      "en": "Cayley table",
+      "category": "term",
+      "aliases": [
+        "таблицей Кэли",
+        "таблицы Кэли"
+      ]
+    },
+    {
+      "id": "endomorphism",
+      "source": "эндоморфизм",
+      "zh": "自同态",
+      "en": "endomorphism",
+      "category": "term",
+      "aliases": [
+        "эндоморфизмом"
+      ]
+    },
+    {
+      "id": "inner-automorphism",
+      "source": "внутренний автоморфизм",
+      "zh": "内自同构",
+      "en": "inner automorphism",
+      "category": "term",
+      "aliases": [
+        "внутренних автоморфизмов"
+      ]
+    },
+    {
+      "id": "generator",
+      "source": "образующий элемент",
+      "zh": "生成元",
+      "en": "generator",
+      "category": "term",
+      "aliases": [
+        "образующим",
+        "образующими"
+      ]
+    },
+    {
+      "id": "order-of-an-element",
+      "source": "порядок элемента",
+      "zh": "元素的阶",
+      "en": "order of an element",
+      "category": "term",
+      "aliases": [
+        "порядка элемента"
+      ]
+    },
+    {
+      "id": "monomorphism",
+      "source": "мономорфизм",
+      "zh": "单同态",
+      "en": "monomorphism",
+      "category": "term",
+      "aliases": [
+        "мономорфизмом"
+      ]
+    },
+    {
+      "id": "alternating-group",
+      "source": "знакопеременная группа",
+      "zh": "交错群",
+      "en": "alternating group",
+      "category": "term",
+      "aliases": [
+        "знакопеременной группы"
+      ]
+    },
+    {
+      "id": "klein-four-group",
+      "source": "группа Клейна",
+      "zh": "克莱因四元群",
+      "en": "Klein four-group",
+      "category": "term",
+      "aliases": [
+        "четверная группа"
+      ]
+    },
+    {
+      "id": "subring",
+      "source": "подкольцо",
+      "zh": "子环",
+      "en": "subring",
+      "category": "term",
+      "aliases": [
+        "подкольцом",
+        "подколец"
+      ]
+    },
+    {
+      "id": "unital-ring",
+      "source": "кольцо с единицей",
+      "zh": "含幺环",
+      "en": "ring with identity",
+      "category": "term",
+      "aliases": [
+        "кольце с единицей",
+        "кольцом с единицей"
+      ]
+    },
+    {
+      "id": "function-ring",
+      "source": "кольцо функций",
+      "zh": "函数环",
+      "en": "ring of functions",
+      "category": "term",
+      "aliases": [
+        "кольца функций"
+      ]
+    },
+    {
+      "id": "matrix-ring",
+      "source": "матричное кольцо",
+      "zh": "矩阵环",
+      "en": "matrix ring",
+      "category": "term",
+      "aliases": [
+        "кольцо матриц"
+      ]
+    },
+    {
+      "id": "integral-domain",
+      "source": "целостное кольцо",
+      "zh": "整环",
+      "en": "integral domain",
+      "category": "term",
+      "aliases": [
+        "целостные кольца",
+        "область целостности"
+      ]
+    },
+    {
+      "id": "galois-field",
+      "source": "поле Галуа",
+      "zh": "伽罗瓦域",
+      "en": "Galois field",
+      "category": "term",
+      "aliases": []
+    },
+    {
+      "id": "codeword",
+      "source": "кодовый вектор",
+      "zh": "码字",
+      "en": "codeword",
+      "category": "term",
+      "aliases": [
+        "кодовые векторы",
+        "кодовых векторов"
+      ]
+    },
+    {
+      "id": "zero-divisor",
+      "source": "делитель нуля",
+      "zh": "零因子",
+      "en": "zero divisor",
+      "aliases": [
+        "делители нуля",
+        "делителей нуля"
+      ],
+      "category": "term"
+    },
+    {
+      "id": "division-ring",
+      "source": "кольцо с делением",
+      "zh": "除环",
+      "en": "division ring",
+      "category": "term",
+      "aliases": [
+        "тело",
+        "кольцом с делением"
+      ],
+      "zh_aliases": [
+        "斜域"
+      ]
+    },
+    {
+      "id": "field-extension",
+      "source": "расширение поля",
+      "zh": "域扩张",
+      "en": "field extension",
+      "category": "term",
+      "aliases": [
+        "расширением поля"
+      ]
+    },
+    {
+      "id": "complete-residue-system",
+      "source": "полная система вычетов",
+      "zh": "完全剩余系",
+      "en": "complete residue system",
+      "category": "term",
+      "aliases": []
+    },
+    {
+      "id": "residue-class",
+      "source": "класс вычетов",
+      "zh": "剩余类",
+      "en": "residue class",
+      "category": "term",
+      "aliases": [
+        "классы вычетов"
+      ]
+    },
+    {
+      "id": "imaginary-unit",
+      "source": "мнимая единица",
+      "zh": "虚数单位",
+      "en": "imaginary unit",
+      "category": "term",
+      "aliases": [
+        "мнимой единицы"
+      ]
+    },
+    {
+      "id": "complex-plane",
+      "source": "комплексная плоскость",
+      "zh": "复平面",
+      "en": "complex plane",
+      "category": "term",
+      "aliases": [
+        "плоскость комплексных чисел"
+      ]
+    },
+    {
+      "id": "complex-modulus",
+      "source": "модуль комплексного числа",
+      "zh": "模",
+      "en": "modulus",
+      "category": "term",
+      "aliases": [
+        "модулем комплексного числа"
+      ]
+    },
+    {
+      "id": "complex-argument",
+      "source": "аргумент комплексного числа",
+      "zh": "辐角",
+      "en": "argument",
+      "category": "term",
+      "aliases": [
+        "аргументом числа"
+      ]
+    },
+    {
+      "id": "real-part",
+      "source": "вещественная часть",
+      "zh": "实部",
+      "en": "real part",
+      "category": "term",
+      "aliases": [
+        "действительная часть"
+      ]
+    },
+    {
+      "id": "imaginary-part",
+      "source": "мнимая часть",
+      "zh": "虚部",
+      "en": "imaginary part",
+      "category": "term",
+      "aliases": []
+    },
+    {
+      "id": "de-moivres-formula",
+      "source": "формула Муавра",
+      "zh": "棣莫弗公式",
+      "en": "de Moivre’s formula",
+      "category": "term",
+      "aliases": [
+        "формуле Муавра"
+      ]
+    },
+    {
+      "id": "eulers-formula",
+      "source": "формула Эйлера",
+      "zh": "欧拉公式",
+      "en": "Euler’s formula",
+      "category": "term",
+      "aliases": [
+        "формуле Эйлера"
+      ]
+    },
+    {
+      "id": "root-of-unity",
+      "source": "корень из единицы",
+      "zh": "单位根",
+      "en": "root of unity",
+      "category": "term",
+      "aliases": [
+        "корни из единицы",
+        "корень n-й степени из 1"
+      ]
+    },
+    {
+      "id": "primitive-root-of-unity",
+      "source": "первообразный корень",
+      "zh": "本原单位根",
+      "en": "primitive root of unity",
+      "category": "term",
+      "aliases": [
+        "примитивный корень",
+        "примитивные корни"
+      ]
+    },
+    {
+      "id": "quadratic-field",
+      "source": "квадратичное поле",
+      "zh": "二次域",
+      "en": "quadratic field",
+      "category": "term",
+      "aliases": []
+    },
+    {
+      "id": "field-norm",
+      "source": "норма числа",
+      "zh": "域范数",
+      "en": "field norm",
+      "category": "term",
+      "aliases": []
+    },
+    {
+      "id": "constructible-number",
+      "source": "конструктивное число",
+      "zh": "可作数",
+      "en": "constructible number",
+      "category": "term",
+      "aliases": []
+    },
+    {
+      "id": "constructible-number-field",
+      "source": "конструктивное числовое поле",
+      "zh": "可作数域",
+      "en": "constructible number field",
+      "category": "term",
+      "aliases": []
+    },
+    {
+      "id": "indeterminate",
+      "source": "неизвестная",
+      "zh": "不定元",
+      "en": "indeterminate",
+      "category": "term",
+      "aliases": []
+    },
+    {
+      "id": "constant-term",
+      "source": "постоянный член",
+      "zh": "常数项",
+      "en": "constant term",
+      "category": "term",
+      "aliases": []
+    },
+    {
+      "id": "leading-coefficient",
+      "source": "старший коэффициент",
+      "zh": "首项系数",
+      "en": "leading coefficient",
+      "category": "term",
+      "aliases": [
+        "старшим коэффициентом"
+      ]
+    },
+    {
+      "id": "universal-property",
+      "source": "универсальное свойство",
+      "zh": "泛性质",
+      "en": "universal property",
+      "category": "term",
+      "aliases": [
+        "универсального свойства"
+      ]
+    },
+    {
+      "id": "monomial",
+      "source": "одночлен",
+      "zh": "单项式",
+      "en": "monomial",
+      "category": "term",
+      "aliases": [
+        "моном",
+        "одночлены"
+      ]
+    },
+    {
+      "id": "total-degree",
+      "source": "полная степень",
+      "zh": "总次数",
+      "en": "total degree",
+      "category": "term",
+      "aliases": [
+        "полной степени",
+        "полных степеней"
+      ]
+    },
+    {
+      "id": "formal-power-series",
+      "source": "формальный степенной ряд",
+      "zh": "形式幂级数",
+      "en": "formal power series",
+      "category": "term",
+      "aliases": [
+        "формальные степенные ряды",
+        "формальных степенных рядов"
+      ]
+    },
+    {
+      "id": "irreducible-element",
+      "source": "неразложимый элемент",
+      "zh": "不可约元",
+      "en": "irreducible element",
+      "category": "term",
+      "aliases": [
+        "простой элемент"
+      ]
+    },
+    {
+      "id": "prime-element",
+      "source": "простой элемент в современном смысле",
+      "zh": "素元",
+      "en": "prime element",
+      "category": "term",
+      "aliases": []
+    },
+    {
+      "id": "unique-factorization-domain",
+      "source": "факториальное кольцо",
+      "zh": "唯一分解整环",
+      "en": "unique factorization domain",
+      "category": "term",
+      "aliases": [
+        "кольцо с однозначным разложением на простые множители",
+        "факториальном кольце"
+      ]
+    },
+    {
+      "id": "euclidean-domain",
+      "source": "евклидово кольцо",
+      "zh": "欧几里得整环",
+      "en": "Euclidean domain",
+      "category": "term",
+      "aliases": [
+        "евклидовым кольцом"
+      ]
+    },
+    {
+      "id": "euclidean-algorithm",
+      "source": "алгоритм Евклида",
+      "zh": "欧几里得算法",
+      "en": "Euclidean algorithm",
+      "category": "term",
+      "aliases": [
+        "алгоритмом Евклида"
+      ]
+    },
+    {
+      "id": "irreducible-polynomial",
+      "source": "неприводимый многочлен",
+      "zh": "不可约多项式",
+      "en": "irreducible polynomial",
+      "category": "term",
+      "aliases": [
+        "неприводимые многочлены"
+      ]
+    },
+    {
+      "id": "primitive-polynomial",
+      "source": "примитивный многочлен",
+      "zh": "本原多项式",
+      "en": "primitive polynomial",
+      "category": "term",
+      "aliases": [
+        "примитивные многочлены"
+      ]
+    },
+    {
+      "id": "polynomial-content",
+      "source": "содержание многочлена",
+      "zh": "多项式的容度",
+      "en": "content of a polynomial",
+      "category": "term",
+      "aliases": [
+        "содержанием многочлена"
+      ]
+    },
+    {
+      "id": "rational-function-field",
+      "source": "поле рациональных дробей",
+      "zh": "有理分式域",
+      "en": "rational function field",
+      "category": "term",
+      "aliases": [],
+      "zh_aliases": [
+        "有理函数域"
+      ]
+    },
+    {
+      "id": "proper-rational-fraction",
+      "source": "правильная рациональная дробь",
+      "zh": "真分式",
+      "en": "proper rational fraction",
+      "category": "term",
+      "aliases": [
+        "правильная дробь"
+      ]
+    },
+    {
+      "id": "partial-fraction",
+      "source": "простейшая дробь",
+      "zh": "部分分式",
+      "en": "partial fraction",
+      "category": "term",
+      "aliases": [
+        "простейшие дроби",
+        "простейших дробей"
+      ],
+      "zh_aliases": [
+        "最简分式"
+      ]
+    },
+    {
+      "id": "formal-laurent-series",
+      "source": "ряд Лорана",
+      "zh": "形式洛朗级数",
+      "en": "formal Laurent series",
+      "category": "term",
+      "aliases": [
+        "мероморфный степенной ряд"
+      ]
+    },
+    {
+      "id": "monomial-symmetric-polynomial",
+      "source": "моногенный симметрический многочлен",
+      "zh": "单项式对称多项式",
+      "en": "monomial symmetric polynomial",
+      "category": "term",
+      "aliases": []
+    },
+    {
+      "id": "sign-variation",
+      "source": "число перемен знаков",
+      "zh": "符号变化次数",
+      "en": "number of sign changes",
+      "category": "term",
+      "aliases": []
+    },
+    {
+      "id": "sturm-sequence",
+      "source": "система Штурма",
+      "zh": "施图姆序列",
+      "en": "Sturm sequence",
+      "category": "term",
+      "aliases": ["ряд Штурма", "системой Штурма"],
+      "zh_aliases": ["施图姆系统"]
+    },
+    {
+      "id": "descartes-rule-of-signs",
+      "source": "правило знаков Декарта",
+      "zh": "笛卡尔符号法则",
+      "en": "Descartes' rule of signs",
+      "category": "term",
+      "aliases": []
+    },
+    {
+      "id": "budan-fourier-theorem",
+      "source": "теорема Бюдана—Фурье",
+      "zh": "比当–傅里叶定理",
+      "en": "Budan–Fourier theorem",
+      "category": "term",
+      "aliases": ["теоремы Бюдана—Фурье"]
+    },
+    {
+      "id": "rouche-theorem",
+      "source": "теорема Руше",
+      "zh": "鲁歇定理",
+      "en": "Rouché's theorem",
+      "category": "term",
+      "aliases": ["теоремы Руше", "теорему Руше"]
+    },
+    {
+      "id": "newtons-method",
+      "source": "метод Ньютона",
+      "zh": "牛顿法",
+      "en": "Newton's method",
+      "category": "term",
+      "aliases": ["методом Ньютона"]
+    },
+    {
+      "id": "newtons-identities",
+      "source": "формулы Ньютона",
+      "zh": "牛顿恒等式",
+      "en": "Newton's identities",
+      "category": "term",
+      "aliases": ["формулами Ньютона"]
+    }
+  ]
+}

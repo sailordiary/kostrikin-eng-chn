@@ -2,7 +2,7 @@
 \OriginalAnchor{344}
 The number \textbf{p.q.r} refers to exercise \textbf{r} in § \textbf{q} of Chapter \textbf{p}.
 
-\textbf{1.2.10.} \(\dim\operatorname{Mag}_3(\mathbb{Q})=3\). \(\dim\operatorname{Mag}_4(\mathbb{Q})=8\).
+\textbf{1.2.10.} \(\dim\operatorname{Mag}_3(\mathbb{Q})=3\). \(\dim\operatorname{Mag}_4(\mathbb{Q})=8\).\footnote{Translator’s note. The original gives the dimensions for magic squares only. For semimagic squares the dimensions are \(5\) and \(10\). The upper-left \((n-1)\times(n-1)\) block and the common row and column sum can be prescribed independently and determine the rest of the entries.}
 
 \textbf{1.2.11.} A direct check shows that \(SA=sS=AS\) for any semimagic matrix \(A\) with common row and column sum \(s\). Also, \(S^m=n^{m-1}S\) for any exponent \(m\geqslant 1\).\footnote{Translator’s note. The original wrote \(\sigma(A)\), the sum on the secondary diagonal, in place of the common row sum \(s\). It also listed \(E,D\) themselves as generators in the trace-zero decomposition, although \(\operatorname{tr}E=n\).}
 
@@ -68,9 +68,9 @@ and we obtain
 \textbf{2.2.8.} By hypothesis, \(A=C^{-1}BC\), where \(C\in M_n(\mathbb{C})\). We have to show that the equation \(XA=BX\) has, in addition to \(X=C\), a solution that is a nonsingular real matrix \(D\). The solutions over \(\mathbb{C}\) form a complex vector space \(W\) with a basis \(C_1,\ldots,\allowbreak C_m\). Writing \(C_j\) as \(C_j=G_j+iH_j\), with \(G_j,H_j\in M_n(\mathbb{R})\), gives \(G_jA=BG_j\) and \(H_jA=BH_j\). Thus \(W\) has a complex basis consisting of real matrices \((D_1,\ldots,\allowbreak D_m)\) obtained by choosing from \(G_1,\ldots,\allowbreak G_m;H_1,\ldots,\allowbreak H_m\). Let \(f(t_1,\ldots,\allowbreak t_m)=\det(t_1D_1+\ldots+t_mD_m)\), a real polynomial in \(m\) variables. By hypothesis it is not identically zero over \(\mathbb{C}\), so it is not identically zero over \(\mathbb{R}\) either. Hence the matrix equation has a nonsingular real solution \(t_1^0D_1+\ldots+t_m^0D_m\).\footnote{Translator’s note. The original printed \(C_jA=BC_j\) where the separated real-part equation \(G_jA=BG_j\) is needed.}
 
 \indent \textbf{2.2.9.}\par\nopagebreak
-\BookHangingLabel{2}{(a)}This is immediate.\footnote{Translator’s note. The original proof applies induction to an arbitrary hyperplane, which need not be invariant. It also uses the integers as distinct scalars in an infinite field, although they repeat in positive characteristic. The proof below works over every field.}
+\BookHangingLabel{2}{(a)}This is immediate.
 
-\BookHangingLabel{2}{(b)}Write \(\mu=\mu_{\mathcal{A}}=\prod_i q_i\), where \(q_i=p_i^{e_i}\) are powers of distinct monic irreducible polynomials. By minimality, \((\mu/p_i)(\mathcal{A})\) is nonzero. Choose \(w_i\) on which it is nonzero and set \(v_i=(\mu/q_i)(\mathcal{A})w_i\). Then \(q_i(\mathcal{A})v_i=0\), but \((q_i/p_i)(\mathcal{A})v_i\ne0\). Thus the minimal polynomial of \(v_i\) is \(q_i\).
+\BookHangingLabel{2}{(b)}Write \(\mu=\mu_{\mathcal{A}}=\prod_i q_i\), where \(q_i=p_i^{e_i}\) are powers of distinct monic irreducible polynomials. By minimality, \((\mu/p_i)(\mathcal{A})\) is nonzero. Choose \(w_i\) on which it is nonzero and set \(v_i=(\mu/q_i)(\mathcal{A})w_i\). Then \(q_i(\mathcal{A})v_i=0\), but \((q_i/p_i)(\mathcal{A})v_i\ne0\). Thus the minimal polynomial of \(v_i\) is \(q_i\).\footnote{Translator’s note. The original proof applies induction to an arbitrary hyperplane, which need not be invariant. It also uses the integers as distinct scalars in an infinite field, although they repeat in positive characteristic. The proof here works over every field.}
 
 The spaces \(\ker q_i(\mathcal{A})\) form a direct sum by Bézout's identity, and each is invariant. If a polynomial annihilates \(v=\sum_i v_i\), it therefore annihilates each \(v_i\) separately. It must be divisible by all the \(q_i\), hence by \(\mu\). Thus the minimal polynomial of \(v\) is \(\mu\). On the zero space take \(v=0\) and \(\mu=1\).
 
@@ -95,9 +95,11 @@ Finally, \(\mathbf{w}\in W\cap U\Longrightarrow\mathcal{P}_2(\mathbf{w})\in\math
 
 \textbf{2.2.11.} The matrix \(A\) corresponds to a linear operator \(\mathcal{A}\colon V\to V\) with \(\operatorname{tr}A=0\). Let \(V=\langle\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\rangle\). The task is to construct a new basis \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\) in which the operator \(\mathcal{A}\) is represented by a matrix \(A'\) with the required properties.
 
-If \(\mathcal{A}=\lambda\mathcal{E}\), then \(\operatorname{tr}\mathcal{A}=n\lambda\) and \(\lambda=0\). If \(\mathcal{A}\neq\lambda\mathcal{E}\), there must be two linearly independent vectors of the form \(\mathbf{e}'_1\) and \(\mathbf{e}'_2=\mathcal{A}\mathbf{e}'_1\). This makes it possible
+We argue by induction on dimension. In dimension one a trace-zero operator is zero. If \(\mathcal{A}=\lambda\mathcal{E}\), then \(\operatorname{tr}\mathcal{A}=n\lambda\) and \(\lambda=0\). If \(\mathcal{A}\neq\lambda\mathcal{E}\), there must be two linearly independent vectors of the form \(\mathbf{e}'_1\) and \(\mathbf{e}'_2=\mathcal{A}\mathbf{e}'_1\). This makes it possible
 \OriginalAnchor{346}
-to put \(0\) in the upper-left corner of the matrix of the operator \(\mathcal{A}\). Suppose we have already constructed linearly independent vectors \(\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_k'\) with \(a_{11}'=\ldots=a_{kk}'=0\). Now choose a vector \(\mathbf{e}_{k+1}'\notin V_k\), where \(V_k=\langle\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_k'\rangle\), such that \(\mathbf{e}_{k+2}':=\mathcal{A}\mathbf{e}_{k+1}'\) does not belong to \(\langle V_k,\mathbf{e}_{k+1}'\rangle\). This gives another zero on the diagonal. If this is impossible, we arrive at the situation \(\mathbf{x}\notin V_k\Longrightarrow\mathcal{A}\mathbf{x}\in V_k\). If \(\mathcal{A}\mathbf{x}\in V_k\quad\forall\mathbf{x}\notin V_k\), any basis of \(V\) extending \(\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_k'\) will have the required property. Now suppose \(\mathcal{A}\mathbf{x}=\lambda_x\mathbf{x}+\ldots\), where the dots stand for a vector in \(V_k\). If \(\lambda_x=\lambda\quad\forall\mathbf{x}\notin V_k\), then again \(\operatorname{tr}\mathcal{A}=(n-k)\lambda=0\Longrightarrow\lambda=0\), and this completes the proof. If \(\mathcal{A}\mathbf{u}=\lambda\mathbf{u},\mathcal{A}\mathbf{v}=\mu\mathbf{v},\lambda\neq\mu\) for some vectors \(\mathbf{u},\mathbf{v}\notin V_k\), put, for example, \(\mathbf{e}_{k+1}'=\mathbf{u}+\mathbf{v},\ \mathbf{e}_{k+2}'=\mathcal{A}(\mathbf{u}+\mathbf{v})=\lambda\mathbf{u}+\mu\mathbf{v}\). This lets us put an additional zero on the diagonal. The argument now follows by induction.\footnote{Translator’s note. The failure of the selection step gives only \(Ax\in V_k+\mathfrak K x\). A proof over any field is by induction for nonscalar \(A\) of trace zero. Choose \(v,Av=w_1\) independent, and a complement \(W\) to \(\mathfrak K v\) containing \(w_1\). The first diagonal entry is zero, so the compression \(B\) to \(W\) has trace zero. If \(B\) is a nonzero scalar and \(\dim W\geqslant2\), replace a second basis vector \(w_2\) of \(W\) by \(w_2+v\). In the new compression its image has an additional \(w_1\) component, so the compression is nonscalar. A one-dimensional trace-zero compression is zero. Apply induction to the resulting zero or nonscalar compression.}
+to put \(0\) in the upper-left corner of the matrix. Write \(v=\mathbf{e}'_1\) and \(w_1=\mathbf{e}'_2=\mathcal{A}v\), and choose a complement \(W\) to \(\mathfrak{K}v\) containing \(w_1\). Let \(B:W\to W\) be the restriction of \(\mathcal{A}\) to \(W\) followed by projection onto \(W\) along \(\mathfrak{K}v\). Its trace is zero because the first diagonal entry of the full matrix is zero. If \(B\) is zero, any basis of \(W\) works. If \(B\) is nonscalar, the induction hypothesis gives a basis with zero diagonal.\footnote{Translator’s note. In the original induction, failure to extend the basis as proposed gives only \(Ax\in V_k+\mathfrak K x\). The argument here uses the compression to a complementary subspace instead.}
+
+If \(B\) is a nonzero scalar, then \(\dim W\geqslant2\), since a scalar on a one-dimensional space has trace equal to that scalar. Extend \(w_1\) to a basis \(w_1,w_2,\ldots\) of \(W\). Replace \(w_2\) by \(w_2+v\) to obtain a basis of a new complement. Relative to the new basis of the complement, column \(2\) of the compressed matrix acquires an additional entry \(1\) in row \(1\), since \(\mathcal{A}v=w_1\). The other columns are unchanged. This compression is nonscalar and still has trace zero, so the induction hypothesis applies. In either case, adjoining \(v\) to the resulting basis gives the required matrix.
 
 \textbf{2.2.12.} The conclusion can fail in characteristic \(p>0\) when \(p\) divides \(n\). If \(p\) does not divide \(n\), the trace-zero scalar case again forces \(A=0\), and the proof for nonscalar matrices works in any characteristic. For example, if \(n=p\) and \(A=E\), then \(\operatorname{tr}A=0\), while all similar matrices \(C^{-1}AC\) coincide with \(A\).
 
@@ -147,7 +149,7 @@ It remains to set \(B=g(A)\).
 
 \textbf{2.3.6.} If one of the matrices \(A,B\) is nonsingular, the equality holds. For example, \(\chi_{AB}(\lambda)=\det(\lambda E-AB)=\det\bigl(A^{-1}(\lambda E-AB)A\bigr)=\det(\lambda E-BA)=\chi_{BA}(\lambda)\). Since the polynomials in \(\lambda\) given by \(\det(\lambda E-AB)\) and \(\det(\lambda E-BA)\) depend continuously on the entries of \(A,B\), the desired equality also holds for singular matrices.\footnote{Translator’s note. The original used \(\det(AB-\lambda E)\) for the monic characteristic polynomial. The two expressions differ by \((-1)^n\).}
 
-\textbf{2.3.7.} Reduce the matrix \(B\) to diagonal form.\footnote{Translator’s note. Over a splitting field, triangularize \(B\) and read the characteristic roots of \(a_0I+a_1B+a_2B^2\) as \(a_0+a_1\zeta+a_2\zeta^2\), for the roots \(\zeta\) of \(t^3-1\) counted with multiplicity. Diagonalization works if the characteristic is not \(3\). In characteristic \(3\) the minimal polynomial of the cyclic matrix \(B\) is \((t-1)^3\), so the triangular argument is needed.}
+\textbf{2.3.7.} Put \(B\) into triangular form over a splitting field.\footnote{Translator’s note. Over a splitting field, triangularize \(B\) and read the characteristic roots of \(a_0I+a_1B+a_2B^2\) as \(a_0+a_1\zeta+a_2\zeta^2\), for the roots \(\zeta\) of \(t^3-1\) counted with multiplicity. Diagonalization works if the characteristic is not \(3\). In characteristic \(3\) the minimal polynomial of the cyclic matrix \(B\) is \((t-1)^3\), so the triangular argument is needed.}
 
 \textbf{2.3.8.} Verify that the matrix \(A\in M_n(\mathbb{Q})\), viewed as a linear operator on the coordinate space \(\mathbb{Q}^n\), is semimagic exactly when the column \(\mathbf{e}:=[1,1,\ldots,\allowbreak 1]\) is a common eigenvector of \(A\) and \({}^tA\) with the same eigenvalue \(\lambda=s(A)=s({}^tA)\), where \(s(A)\) is the common row and column sum. It follows that \(A,B\in\operatorname{SMag}_n(\mathbb{Q})\Longrightarrow(AB)\mathbf{e}=A(B\mathbf{e})=s(B)A\mathbf{e}=s(A)s(B)\mathbf{e}\), and \({}^t(AB)\mathbf{e}={}^tB({}^tA\mathbf{e})=s(A)s(B)\mathbf{e}\Longrightarrow AB\in\operatorname{SMag}_n(\mathbb{Q})\).\footnote{Translator’s note. The original used the secondary diagonal sum \(\sigma(A)\) in place of the common sum \(s(A)\). For the \(2\times2\) identity, \(s(A)=1\) but \(\sigma(A)=0\).}
 
@@ -207,14 +209,14 @@ Thus \(\mathcal{A}\) and \(\mathcal{E}-\mathcal{A}\) are projection operators, a
 \BookHangingLabel{2}{(b)}\(\mu_A(t)=(t-4)(t-2)\), \(\mu_B(t)=(t-4)^2(t-2)\).
 \BookHangingLabel{2}{(c)}\(J(A)=\operatorname{diag}(2,4,4)\), \(J(B)=J_1(2)\dotplus J_2(4)\).
 
-\textbf{2.4.5.} It is convenient to consider an extension \(\widetilde{\mathfrak{K}}\) of the field \(\mathfrak{K}\) containing all the characteristic roots of the matrix \(A\). Of course, \(\mathfrak{K}=\mathbb{C}\Longrightarrow\widetilde{\mathfrak{K}}=\mathbb{C}\). An analogue of Theorem \ref{book:statement:2:4:theorem:4} permits us to put \(A\) in triangular form. Since \(\operatorname{tr}A^k=\operatorname{tr}(C^{-1}AC)^k\), we may assume from the start that \(A\) is upper triangular with characteristic roots \(\lambda_0,\ldots,\allowbreak \lambda_{n-1}\) on its diagonal. Let \(\lambda_0,\lambda_1,\ldots,\allowbreak \lambda_p\) be all the pairwise distinct roots, with multiplicities \(n_0\geqslant0\) and \(n_1\geqslant1,\ldots,\allowbreak n_p\geqslant1\), where \(\sum n_i=n\). For the power \(A^k\) the characteristic roots are \(\lambda_0^k,\ldots,\allowbreak \lambda_p^k\), so by hypothesis
+\textbf{2.4.5.} It is convenient to consider an extension \(\widetilde{\mathfrak{K}}\) of the field \(\mathfrak{K}\) containing all the characteristic roots of the matrix \(A\). Of course, \(\mathfrak{K}=\mathbb{C}\Longrightarrow\widetilde{\mathfrak{K}}=\mathbb{C}\). An analogue of Theorem \ref{book:statement:2:4:theorem:4} permits us to put \(A\) in triangular form. Since \(\operatorname{tr}A^k=\operatorname{tr}(C^{-1}AC)^k\), we may assume from the start that \(A\) is upper triangular with characteristic roots \(\lambda_0,\ldots,\allowbreak \lambda_{n-1}\) on its diagonal. Let \(\lambda_1,\ldots,\allowbreak \lambda_p\) be the distinct nonzero characteristic roots, and put \(\lambda_0=0\) whether or not zero is a root. The multiplicities are \(n_0\geqslant0\) and \(n_1\geqslant1,\ldots,\allowbreak n_p\geqslant1\), where \(\sum n_i=n\). For the power \(A^k\) the characteristic roots are \(\lambda_0^k,\ldots,\allowbreak \lambda_p^k\), so by hypothesis
 
 \begin{equation*}
 n_1\lambda_1^k+\ldots+n_p\lambda_p^k=0,\qquad k=1,2,\ldots,p.
 \end{equation*}
-For \(p\geqslant1\) this is a homogeneous linear system with nonzero Vandermonde determinant, whence \(n_1=\ldots=n_p=0\), a contradiction. Thus \(\lambda_0=0\) is the only characteristic root, of multiplicity \(n\). Consequently \(\chi_A(t)=t^n\), that is, \(A^n=0\). The converse is immediate.\footnote{Translator’s note. Here \(\lambda_1,\ldots,\allowbreak \lambda_p\) are the distinct nonzero characteristic roots, and \(\lambda_0=0\) is recorded with multiplicity zero if it is absent. Factoring \(\lambda_i\) from column \(i\) leaves an ordinary Vandermonde matrix, so the determinant is nonzero. The positive integer multiplicities remain nonzero in characteristic zero.}
+For \(p\geqslant1\) this is a homogeneous linear system with nonzero Vandermonde determinant, whence \(n_1=\ldots=n_p=0\), a contradiction. Thus \(\lambda_0=0\) is the only characteristic root, of multiplicity \(n\). Consequently \(\chi_A(t)=t^n\), that is, \(A^n=0\). The converse is immediate.\footnote{Translator’s note. Factoring \(\lambda_i\) from column \(i\) leaves an ordinary Vandermonde matrix, so the determinant is nonzero. The positive integer multiplicities remain nonzero in characteristic zero.}
 
-\textbf{2.4.6.} First let \(A\) be a Jordan block of order \(m\). Then a direct check gives \(\Pi_m^{-1}A\Pi_m={}^tA\), where \(\Pi_m=\|\delta_{i,m+1-j}\|_1^m\) is the matrix with \(1\) on the antidiagonal and \(0\) everywhere else. If \(A\) is a direct sum of Jordan blocks, take the direct sum of the corresponding matrices \(\Pi_m\).
+\textbf{2.4.6.} First let \(A\) be a Jordan block of order \(m\). Then a direct check gives \(\Pi_m^{-1}A\Pi_m={}^tA\), where \(\Pi_m=(\delta_{i,m+1-j})_{1\leqslant i,j\leqslant m}\) is the matrix with \(1\) on the antidiagonal and \(0\) everywhere else. If \(A\) is a direct sum of Jordan blocks, take the direct sum of the corresponding matrices \(\Pi_m\).
 
 \textbf{2.4.7.} Without loss of generality, assume \(A\) has been put in Jordan canonical form, so \(A=J(A)\). The relation \(A^N=E\) holds exactly when
 \OriginalAnchor{349}
@@ -240,7 +242,7 @@ N=A-S=N_{n_1}\dotplus\ldots\dotplus N_{n_p},
 \end{equation*}
 where \(N_{n_i}\) is a direct sum of Jordan blocks \(J_k(0)\) with \(k\leqslant n_i\). Since \(E_{n_i}N_{n_i}=N_{n_i}E_{n_i}\), we have \(SN=NS\).
 
-The Chinese remainder theorem, which may be taken on trust or looked up in [ВА III], gives an effective construction of a complex polynomial \(f(t)\) such that
+The Chinese remainder theorem, which may be taken on trust or looked up in [IA~III], gives an effective construction of a complex polynomial \(f(t)\) such that
 
 \begin{equation*}
 f(t)-\lambda_i=(t-\lambda_i)^{n_i}h_i(t),\qquad h_i(t)\in\mathbb{C}[t],\qquad i=1,\ldots,p.
@@ -253,18 +255,14 @@ If \(\mathbf{w}\) is any vector in \(V(\lambda_i)\), then
 \end{equation*}
 and hence \((f(\mathcal{A})-\lambda_i)\mathbf{w}=\chi_{\mathcal{A}}(\mathcal{A})f_i(\mathcal{A})h_i(\mathcal{A})\mathbf{v}=\mathbf{0}\). We may therefore put \(\mathcal{S}=f(\mathcal{A})\) and \(\mathcal{N}=\mathcal{A}-f(\mathcal{A})\). Clearly, we may assume \(\deg f(t)<n\).\footnote{Translator’s note. For uniqueness, let \(A=S'+N'\) be any commuting decomposition of the required kind. Each eigenspace of \(S'\) for \(\lambda\) is invariant under \(N'\). On this space \(A-\lambda I=N'\), so the eigenspace is contained in the root subspace of \(A\) for \(\lambda\). Both families give direct sums of the whole space, so the corresponding subspaces coincide. Hence \(S'\) acts by \(\lambda\) on each root subspace and \(N'=A-S'\) is determined as well.}
 
-\textbf{2.4.12.}\footnote{Translator’s note. Put \(N=J_n(0)\). Use \(J_n(\lambda)^k=\sum_{j=0}^{\min(k,n-1)}\binom{k}{j}\lambda^{k-j}N^j\). Equivalently, entries with \(j>k\) are zero before evaluating any power of \(\lambda\). This convention covers \(\lambda=0\) without negative powers.}
+\textbf{2.4.12.} Put \(N=J_n(0)\). Expand \(J_n(\lambda)=\lambda E+N\), using \(N^n=0\).\footnote{Translator’s note. The entrywise display in the original has negative exponents when \(j>k\). The truncated binomial expansion also covers \(\lambda=0\).}
 
 \begin{equation*}
-\bigl(J_n(\lambda)\bigr)^k=
-\begin{Vmatrix}
-\lambda^k&k\lambda^{k-1}&\binom{k}{2}\lambda^{k-2}&\cdots&\binom{k}{n-1}\lambda^{k-n+1}\\
-0&\lambda^k&k\lambda^{k-1}&\cdots&\binom{k}{n-2}\lambda^{k-n+2}\\
-\hdotsfor{5}\\
-0&0&0&\cdots&\lambda^k
-\end{Vmatrix}.
+J_n(\lambda)^k=\sum_{j=0}^{\min(k,n-1)}\binom{k}{j}\lambda^{k-j}N^j.
 \end{equation*}
-\textbf{2.4.13.} By the Cayley–Hamilton theorem (see also Exercise 14 at the end of Chapter 2 of [ВА I]), the \(2\times2\) matrix \([X,Y]=XY-YX\) satisfies \([X,Y]^2=\lambda E\), with \(\lambda=-\det[X,Y]\), since we know that \(\operatorname{tr}[X,Y]=0\). Because \([E,Z]=0\), we also have \([[X,Y]^2,Z]=0\).
+The \(j\)th superdiagonal is zero for \(j>k\).
+
+\textbf{2.4.13.} By the Cayley–Hamilton theorem (see also Exercise 14 at the end of Chapter 2 of [IA~I]), the \(2\times2\) matrix \([X,Y]=XY-YX\) satisfies \([X,Y]^2=\lambda E\), with \(\lambda=-\det[X,Y]\), since we know that \(\operatorname{tr}[X,Y]=0\). Because \([E,Z]=0\), we also have \([[X,Y]^2,Z]=0\).
 
 \OriginalAnchor{350}
 \indent \textbf{3.1.1.}\par\nopagebreak
@@ -315,15 +313,15 @@ The same determinant calculation without the minus sign gives \(1\) in \eqref{bo
 \end{equation*}
 of the space \(\mathbb{R}^n\).
 
-\textbf{3.1.8.} If the rows are linearly dependent, the determinant vanishes. Otherwise obtain from \((X_{(i)})\) an orthogonal basis \((Y_{(i)})\) of \(\mathbb{R}^n\). Compare \(\|Y_{(i)}\|\) with \(\|X_{(i)}\|\) and \(\det[Y_{(1)},\ldots,\allowbreak Y_{(n)}]\) with \(\det[X_{(1)},\ldots,\allowbreak X_{(n)}]\), and use the preceding exercise.\footnote{Translator’s note. The original omitted the case of linearly dependent rows and the determinant sign before the second matrix.}
+\textbf{3.1.8.} If the rows are linearly dependent, the determinant vanishes. Otherwise obtain from \((X_{(i)})\) an orthogonal basis \((Y_{(i)})\) of \(\mathbb{R}^n\). Compare \(\|Y_{(i)}\|\) with \(\|X_{(i)}\|\) and \(\det(Y_{(1)},\ldots,\allowbreak Y_{(n)})\) with \(\det(X_{(1)},\ldots,\allowbreak X_{(n)})\), and use the preceding exercise.\footnote{Translator’s note. The original omitted the case of linearly dependent rows and the determinant sign before the second matrix.}
 
 \OriginalAnchor{351}
 \textbf{3.2.1.} No. For example, consider the matrix
 
 \begin{equation*}
-A=\begin{Vmatrix}i&-\sqrt{2}\\\sqrt{2}&i\end{Vmatrix}.
+A=\begin{pmatrix}i&-\sqrt{2}\\\sqrt{2}&i\end{pmatrix}.
 \end{equation*}
-We have \(\mathord{}^{t}A\cdot A=E\) and \(\det A=1\), so \(A\in S\mathbb{C}O(n)\). But \(\mathord{}^{t}\overline{A}\cdot A\neq E\), and hence \(A\notin U(n)\).
+We have \(\mathord{}^{t}A\cdot A=E\) and \(\det A=1\), so \(A\in S\mathbb{C}O(2)\). But \(\mathord{}^{t}\overline{A}\cdot A\neq E\), and hence \(A\notin U(2)\).
 
 \textbf{3.3.1.} Without loss of generality, assume that the unitary matrix \(A\in SU(n)\) is diagonal:
 
@@ -335,30 +333,30 @@ A=\operatorname{diag}(\lambda_0,\lambda_1,\ldots,\lambda_{n-1}),\qquad
 For \(n>2\), one solution of the equation \(XYX^{-1}Y^{-1}=A\) is the following pair of unitary matrices:
 
 \begin{equation*}
-X=\begin{Vmatrix}
+X=\begin{pmatrix}
 0&0&\ldots&0&1\\
 1&0&\ldots&0&0\\
 0&1&\ldots&0&0\\
 \hdotsfor{5}\\
 0&0&\ldots&1&0
-\end{Vmatrix},\quad
-Y=\begin{Vmatrix}
+\end{pmatrix},\quad
+Y=\begin{pmatrix}
 0&\alpha_1&0&\ldots&0\\
 0&0&\alpha_2&\ldots&0\\
 \hdotsfor{5}\\
 0&0&0&\ldots&\alpha_{n-1}\\
 1&0&0&\ldots&0
-\end{Vmatrix},\quad
+\end{pmatrix},\quad
 \alpha_i\overline{\alpha_i}=1.
 \end{equation*}
 Direct substitution verifies that \(\alpha_k=\lambda_k\lambda_{k+1}\ldots\lambda_{n-1}\) works. For \(n=2\), we have
 
 \begin{equation*}
-A=\begin{Vmatrix}\lambda&0\\0&\overline{\lambda}\end{Vmatrix},\quad
-X=\begin{Vmatrix}0&1\\1&0\end{Vmatrix},\quad
-Y=\begin{Vmatrix}0&\alpha\\-\overline{\alpha}&0\end{Vmatrix},
+A=\begin{pmatrix}\lambda&0\\0&\overline{\lambda}\end{pmatrix},\quad
+X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+Y=\begin{pmatrix}0&\alpha\\-\overline{\alpha}&0\end{pmatrix},
 \end{equation*}
-where \(\lambda=e^{i\theta}\) and \(\alpha=e^{i(\pi-\theta)/2}\).
+where \(\lambda=e^{i\theta}\) and \(\alpha=e^{i(\pi-\theta)/2}\). In both cases, scale \(X\) and \(Y\) by unit complex numbers to make their determinants \(1\). Such scalar factors cancel in the commutator. For \(n=1\) the result is immediate.
 
 \textbf{3.3.2.} Let \(\chi_n(t):=\chi_J(t)\) be the characteristic polynomial of a Jacobi matrix of order \(n\), with \(\chi_0(t)=1\). Expanding the principal minors of \(J\) along their last rows gives the recurrence relation
 
@@ -434,15 +432,15 @@ Suppose we have already found a common eigenvector \(\mathbf{x}\) for \(\mathcal
 \textbf{3.3.10.} Hint. The assertion is clear for \(n=1\). Proceed by induction on \(n\). We may suppose that \(A_j\), \(j\in J\), is the matrix of a linear operator \(\mathcal{A}_j\) acting on a vector space \(V\) with a fixed basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\), and that \(A_iA_j=A_jA_i\) for \(i,j\in J\). By Exercise \hyperref[book:statement:3:3:exercise:9]{3.3.9}, the family \(\{A_j\mid j\in J\}\) has a common eigenvector with \(A_j\mathbf{x}=\lambda_j\mathbf{x}\). Without loss of generality, take \(\mathbf{x}=\mathbf{e}_1\), replacing \(\mathfrak{S}\) by the conjugate set \(\mathfrak{S}'=(C')^{-1}\mathfrak{S}C'\) if necessary. With this convention we have
 
 \begin{equation*}\label{book:equation:3:3:star:1}
-A_j=\begin{Vmatrix}
+A_j=\begin{pmatrix}
 \lambda_j&\alpha_{j2}&\ldots&\alpha_{jn}\\
 0&\multicolumn{3}{c}{B_j}
-\end{Vmatrix},\qquad B_j\in M_{n-1}(\mathbb{C}).\tag{*}
+\end{pmatrix},\qquad B_j\in M_{n-1}(\mathbb{C}).\tag{*}
 \end{equation*}
 The condition \(A_iA_j=A_jA_i\) implies that \(B_iB_j=B_jB_i\). By the induction hypothesis, there is a nonsingular matrix \(D\in M_{n-1}(\mathbb{C})\) for which all the matrices \(D^{-1}B_iD\) are upper triangular. Now it suffices to set
 
 \begin{equation*}
-C=C'C'',\qquad C''=\begin{Vmatrix}1&0\\0&D\end{Vmatrix}.
+C=C'C'',\qquad C''=\begin{pmatrix}1&0\\0&D\end{pmatrix}.
 \end{equation*}
 \textbf{3.3.12.} Hint. By Exercise \hyperref[book:statement:3:3:exercise:11]{3.3.11}, the maximum dimension of a commutative subalgebra of \(M_n(\mathbb{C})\) is at least
 \OriginalAnchor{354}
@@ -451,18 +449,18 @@ C=C'C'',\qquad C''=\begin{Vmatrix}1&0\\0&D\end{Vmatrix}.
 \begin{equation*}
 \mathfrak{R}=\langle B_1,\ldots,B_m\rangle_{\mathbb{C}}.
 \end{equation*}
-By the induction hypothesis, \(r=\dim\mathfrak{R}\leqslant[(n-1)^2/4]+1\). Without loss of generality suppose \(B_1,\ldots,\allowbreak B_r\) are linearly independent, so that \(B_i=\sum_{j=1}^{r}\alpha_{ij}B_j\). For \(i>r\), set \(C_i=A_i-\sum_{j=1}^{r}\alpha_{ij}A_j\). Clearly, the matrices \(C_j\) are linearly independent, and for \(i=r+1,\ldots,\allowbreak m\) each of them has the form \(C_i=\begin{Vmatrix}\mathbf{c}_i\\0\end{Vmatrix}\), where \(\mathbf{c}_i\) is a \(1\times n\) matrix. Moreover, the vectors \(\mathbf{c}_i\) must be linearly independent over \(\mathbb{C}\).
+By the induction hypothesis, \(r=\dim\mathfrak{R}\leqslant[(n-1)^2/4]+1\). Without loss of generality suppose \(B_1,\ldots,\allowbreak B_r\) are linearly independent, so that \(B_i=\sum_{j=1}^{r}\alpha_{ij}B_j\). For \(i>r\), set \(C_i=A_i-\sum_{j=1}^{r}\alpha_{ij}A_j\). Clearly, the matrices \(C_j\) are linearly independent, and for \(i=r+1,\ldots,\allowbreak m\) each of them has the form \(C_i=\begin{pmatrix}\mathbf{c}_i\\0\end{pmatrix}\), where \(\mathbf{c}_i\) is a \(1\times n\) matrix. Moreover, the vectors \(\mathbf{c}_i\) must be linearly independent over \(\mathbb{C}\).
 
 Now note that the commuting upper triangular matrices \(A_j\) can also be written as
 
 \begin{equation*}
-A_j=\begin{Vmatrix}
+A_j=\begin{pmatrix}
 B_j'&\mu_{1j}\\
 &\vdots\\
 0&\mu_{nj}
-\end{Vmatrix}
+\end{pmatrix}
 \end{equation*}
-with commuting matrices \(B_j'\). Applying the induction hypothesis again gives a set of linearly independent \(n\times1\) matrices \(\mathbf{c}_{s+1}',\ldots,\allowbreak \mathbf{c}_m'\), where \(s\leqslant[(n-1)^2/4]+1\). We have \(C_j'=\begin{Vmatrix}0&\mathbf{c}_j'\end{Vmatrix}\) for \(j\geqslant s+1\). Since \(C_i\) and \(C_j'\) belong to one commuting family, \(\mathbf{c}_i\mathbf{c}_j'=0\) for \(i=r+1,\ldots,\allowbreak m\) and \(j=s+1,\ldots,\allowbreak m\).
+with commuting matrices \(B_j'\). Applying the induction hypothesis again gives a set of linearly independent \(n\times1\) matrices \(\mathbf{c}_{s+1}',\ldots,\allowbreak \mathbf{c}_m'\), where \(s\leqslant[(n-1)^2/4]+1\). We have \(C_j'=\begin{pmatrix}0&\mathbf{c}_j'\end{pmatrix}\) for \(j\geqslant s+1\). Since \(C_i\) and \(C_j'\) belong to one commuting family, \(\mathbf{c}_i\mathbf{c}_j'=0\) for \(i=r+1,\ldots,\allowbreak m\) and \(j=s+1,\ldots,\allowbreak m\).
 
 Finally, consider the \((m-r)\times n\) matrix \(C\) whose \(i\)-th row is \(\mathbf{c}_i\), for \(i=r+1,\ldots,\allowbreak m\). Since \(\mathbf{c}_i\) are linearly independent, \(\operatorname{rank}C\geqslant m-r\). On the other hand, \(C\mathbf{c}_j'=0\) for \(j=s+1,\ldots,\allowbreak m\). The vectors \(\mathbf{c}_j'\) are linearly independent, and \(\dim\operatorname{Ker}\mathcal{C}+\dim\operatorname{Im}\mathcal{C}=n\) by Theorem \ref{book:statement:2:1:theorem:4} of Chapter \ref{book:chapter:2}, § \ref{book:section:2:1}, applied to the linear operator \(\mathcal{C}\) with matrix \(C\). Using the inequalities for \(m,r,s\), we obtain
 
@@ -476,12 +474,12 @@ This contradiction proves the assertion.\footnote{Translator’s note. For an ar
 \textbf{3.3.13.} Hint. Choose a basis of \(V\) in which the matrix of the form \(f\) is
 
 \begin{equation*}
-J_0=\begin{Vmatrix}0&-E_m\\E_m&0\end{Vmatrix}.
+J_0=\begin{pmatrix}0&-E_m\\E_m&0\end{pmatrix}.
 \end{equation*}
 Consider the symmetric nondegenerate form \(\varphi(\mathbf{x},\mathbf{y})\) with matrix
 
 \begin{equation*}
-\Phi=\begin{Vmatrix}0&-E_m\\-E_m&0\end{Vmatrix}
+\Phi=\begin{pmatrix}0&-E_m\\-E_m&0\end{pmatrix}
 \end{equation*}
 and the decomposition \(V=V_1\oplus V_2\) adapted to this matrix, so that
 
@@ -499,14 +497,14 @@ where \(\mathcal{A}\) is a linear operator with all the required properties. Non
 \textbf{3.4.1.} Consider an orthonormal basis in which \(\mathcal{A}\) takes its canonical form, and interpret each block
 
 \begin{equation*}
-\begin{Vmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{Vmatrix}
+\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix}
 \end{equation*}
 as multiplication by \(e^{i\varphi}\) in a one-dimensional subspace of \(U\).
 
 \textbf{3.4.2.} Set \(\lambda_j=\alpha_j+i\beta_j\), the usual representation of a complex number. Then in the basis \((\mathbf{e}_1,i\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n,i\mathbf{e}_n)\) the matrix \(A_{\mathbb{R}}\) of the operator \(\mathcal{A}_{\mathbb{R}}\) is block triangular with blocks
 
 \begin{equation*}
-\begin{Vmatrix}\alpha_j&-\beta_j\\\beta_j&\alpha_j\end{Vmatrix}
+\begin{pmatrix}\alpha_j&-\beta_j\\\beta_j&\alpha_j\end{pmatrix}
 \end{equation*}
 on the diagonal. The determinant formula for a block triangular matrix gives
 
@@ -558,7 +556,7 @@ Therefore
 
 \textbf{6.1.3.} Hint: see [2, Part 4, § 1].
 
-\textbf{6.1.4.} For example, take \(V=\Re^2=W\) and consider the element
+\textbf{6.1.4.} For example, take \(V=\mathbb{R}^2=W\) and consider the element
 
 \begin{equation*}
 (1,0)\otimes(0,1)+(0,1)\otimes(1,0).
@@ -571,7 +569,7 @@ Trying to represent it as \((a,b)\otimes(c,d)\) leads to the contradictory relat
 
 \textbf{6.3.2.} Hint: use relation \eqref{book:equation:6:3:10:1}.\footnote{Translator’s note. In infinite dimension, each element lies in the exterior algebra of a finite-dimensional subspace, so the positive-degree part of that element is nilpotent. The unit criterion is unchanged. To test an odd homogeneous component for centrality, wedge it with a vector outside such a finite-dimensional subspace. This gives a nonzero result unless the component vanishes, so the center is the even part.}
 
-\textbf{6.3.3.} Hint: use Laplace’s expansion formula [ВА I, Chapter 3, § 3, Exercise 8].
+\textbf{6.3.3.} Hint: use Laplace’s expansion formula [IA~I, Chapter 3, § 3, Exercise 8].
 
 \textbf{7.1.4.} Exercise \hyperref[book:statement:7:1:exercise:3]{7.1.3} gives the desired isomorphism for the algebra \(\mathfrak{su}(2)\). Indeed, if
 
@@ -594,9 +592,9 @@ is the cross product (or exterior product).
 The same holds for \(\mathfrak{so}(3,\mathbb{R})\) once we observe that the matrices\footnote{Translator’s note. The original printed \(1\) for the upper-right entry of \(P_1\), which must be zero for skew-symmetry.}
 
 \begin{equation*}
-P_1=\begin{Vmatrix}0&0&0\\0&0&-1\\0&1&0\end{Vmatrix},\qquad
-P_2=\begin{Vmatrix}0&0&1\\0&0&0\\-1&0&0\end{Vmatrix},\qquad
-P_3=\begin{Vmatrix}0&-1&0\\1&0&0\\0&0&0\end{Vmatrix}
+P_1=\begin{pmatrix}0&0&0\\0&0&-1\\0&1&0\end{pmatrix},\qquad
+P_2=\begin{pmatrix}0&0&1\\0&0&0\\-1&0&0\end{pmatrix},\qquad
+P_3=\begin{pmatrix}0&-1&0\\1&0&0\\0&0&0\end{pmatrix}
 \end{equation*}
 form a basis of the space \(\mathfrak{so}(3,\mathbb{R})\) and satisfy
 

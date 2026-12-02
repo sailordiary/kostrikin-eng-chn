@@ -463,7 +463,7 @@ f \colon G \to \operatorname{Inn} (G)
 \setcounter{subsection}{4}
 \par\noindent\refstepcounter{subsection}\label{book:subsection:4:2:5}
 \addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}术语与例子}{术语与例子}}
-\textbf{\thesubsection\quad 术语与例子}\quad 对于集合之间的映射，无须考虑集合上是否有运算，便可谈满射、单射（嵌入）和双射（一一对应）。对群同态，相应的术语是\Term{满同态}{epimorphism}、\Term{单同态}{monomorphism}与同构。满同态是满射的同态，\footnote{译者注。群的满同态必为满射。若将相应的范畴论概念推广到别的范畴，这个结论可能失效。例如，包含映射\(\mathbb Z\hookrightarrow\mathbb Q\)在含幺环范畴中是一个满同态，因为从\(\mathbb Q\)出发的保幺同态由它在\(\mathbb Z\)上的值唯一确定。}单同态的核只含单位元，而同构是双射的同态，既是满同态也是单同态。也有人用「态射」一词代替「同态」。阅读数学文献时，记住这些术语会有帮助。初学时也可只用「同构」和「同态」两个术语，并按需要说明同态是否为满射。
+\textbf{\thesubsection\quad 术语与例子}\quad 对于集合之间的映射，无须考虑集合上是否有运算，便可谈满射、单射（嵌入）和双射（一一对应）。对群同态，相应的术语是\Term{满同态}{epimorphism}、\Term{单同态}{monomorphism}与同构。满同态是满射的同态，\footnote{译者注。群的满同态必为满射。若将相应的范畴论概念推广到别的范畴，这个结论可能失效。例如，包含映射\(\mathbb Z\hookrightarrow\mathbb Q\)在以保幺同态为态射的环范畴中是一个满态射，因为从\(\mathbb Q\)出发的保幺同态由它在\(\mathbb Z\)上的值唯一确定。}单同态的核只含单位元，而同构是双射的同态，既是满同态也是单同态。也有人用「态射」一词代替「同态」。阅读数学文献时，记住这些术语会有帮助。初学时也可只用「同构」和「同态」两个术语，并按需要说明同态是否为满射。
 
 除了上面已经讨论过的情形，我们再举几个群态射的例子。
 
@@ -982,7 +982,7 @@ f ^ {*} \colon \bar {k} = \{k \} _ {m} \mapsto f (k),
 \OriginalAnchor{163}%
 \(P_{0} \cong \mathbb{Z}_{p}\)，就称 \(p\) 为 \(P\) 的素数特征，也称有限特征。分别记作 \(\operatorname{char} P = 0\) 或 \(\operatorname{char} P = p > 0\)。
 
-对于有 \(p\) 个元素的抽象域，除了\(\mathbb{Z}_{p}\)，通常还用\(\mathbb{F}_{p}\)或\(\mathrm{GF}(p)\)表示。 GF 是\Term{伽罗瓦域}{Galois field}的英文缩写。对任意素数 \(p\) 和任意正整数 \(n\)，都存在有限域\(\mathrm{GF}(q)\)，其中有\(q = p^{n}\)个元素。我们将在 \mbox{[IA III]} 再讨论这个问题。这里暂且只举一个含四个元素\(\{0, 1, \alpha, \beta\}\)的域为例。
+对于有 \(p\) 个元素的抽象域，除了\(\mathbb{Z}_{p}\)，通常还用\(\mathbb{F}_{p}\)或\(\mathrm{GF}(p)\)表示。\(\mathrm{GF}\) 是伽罗瓦域（Galois field）的缩写。对任意素数 \(p\) 和任意正整数 \(n\)，都存在有限域\(\mathrm{GF}(q)\)，其中有\(q = p^{n}\)个元素。我们将在 \mbox{[IA III]} 再讨论这个问题。这里暂且只举一个含四个元素\(\{0, 1, \alpha, \beta\}\)的域为例。
 \begin{equation*}
 \mathrm{GF}(4):\quad \begin{array}{c|cccc} + & 0 & 1 & \alpha & \beta \\ \hline 0 & 0 & 1 & \alpha & \beta \\ 1 & 1 & 0 & \beta & \alpha \\ \alpha & \alpha & \beta & 0 & 1 \\ \beta & \beta & \alpha & 1 & 0 \end{array} \qquad \begin{array}{c|cccc} \cdot & 0 & 1 & \alpha & \beta \\ \hline 0 & 0 & 0 & 0 & 0 \\ 1 & 0 & 1 & \alpha & \beta \\ \alpha & 0 & \alpha & \beta & 1 \\ \beta & 0 & \beta & 1 & \alpha \end{array}
 \end{equation*}

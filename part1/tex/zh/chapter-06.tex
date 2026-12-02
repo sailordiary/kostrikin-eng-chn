@@ -722,9 +722,9 @@ R2. 设多项式\(f\)与\(g\)在\(P[X]\)中完全分解为一次因子。
 \begin{equation*}
 \begin{aligned} \operatorname{Res}(f,g)&=a_0^m\prod_{i=1}^n g(\alpha_i)\\ &=(-1)^{mn}b_0^n\prod_{j=1}^m f(\beta_j)\\ &=a_0^m b_0^n\prod_{i,j}(\alpha_i-\beta_j). \end{aligned}
 \end{equation*}
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}为证第一个等式，先把\(f\)的首项系数和各根以及\(g\)的所有系数视为\(\mathbb Q\)上的独立变量。在相应的有理分式域中，\(g(\alpha_{1}), \ldots, g(\alpha_{n})\)两两不同。待证等式两边都是这些独立变量的整系数多项式，因此证得的恒等式可以在任意域上作特化。\footnote{译者注。第一个等式是关于\(f\)的根与首项系数以及\(g\)的所有系数的整系数多项式恒等式。因此，根有重合时它仍然成立，按域的特征取模后也是如此。}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}为证第一个等式，先把\(f\)的首项系数和各根以及\(g\)的所有系数视为\(\mathbb Q\)上的独立变量。在相应的有理函数域中，\(g(\alpha_{1}), \ldots, g(\alpha_{n})\)两两不同。待证等式两边都是这些独立变量的整系数多项式，因此证得的恒等式可以在任意域上作特化。\footnote{译者注。第一个等式是关于\(f\)的根与首项系数以及\(g\)的所有系数的整系数多项式恒等式。因此，根有重合时它仍然成立，按域的特征取模后也是如此。}
 
-又由定义可知\(\operatorname{Res}(g,f)=(-1)^{mn}\operatorname{Res}(f,g)\)，因此只需证明\(\operatorname{Res}(f,g)=a_{0}^{m}\prod g(\alpha_{i})\)。为此引入新变量\(Y\)，并在有理分式域\(P(Y)\)上考虑多项式\(f(X),g(X)-Y\)。在结式的定义中把\(b_{m}\)换为\(b_{m}-Y\)，便得到
+又由定义可知\(\operatorname{Res}(g,f)=(-1)^{mn}\operatorname{Res}(f,g)\)，因此只需证明\(\operatorname{Res}(f,g)=a_{0}^{m}\prod g(\alpha_{i})\)。为此引入新变量\(Y\)，并在有理函数域\(P(Y)\)上考虑多项式\(f(X),g(X)-Y\)。在结式的定义中把\(b_{m}\)换为\(b_{m}-Y\)，便得到
 \begin{equation*}
 \operatorname{Res} (f, g - Y) = (- 1) ^ {n} a _ {0} ^ {m} Y ^ {n} + \dots + \operatorname{Res} (f, g)
 \end{equation*}

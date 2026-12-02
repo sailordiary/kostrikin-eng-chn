@@ -937,7 +937,7 @@
     {
       "id": "external-direct-sum",
       "source": "внешняя прямая сумма",
-      "zh": "外部直和",
+      "zh": "外直和",
       "en": "external direct sum",
       "aliases": [
         "внешней прямой суммой"
@@ -985,16 +985,6 @@
         "конечным полем",
         "конечные поля"
       ]
-    },
-    {
-      "id": "fraction-field",
-      "source": "поле частных",
-      "zh": "分式域",
-      "en": "field of fractions",
-      "aliases": [
-        "полем частных"
-      ],
-      "category": "term"
     },
     {
       "id": "frobenius-inequality",
@@ -1267,7 +1257,7 @@
     {
       "id": "internal-direct-sum",
       "source": "внутренняя прямая сумма",
-      "zh": "内部直和",
+      "zh": "内直和",
       "en": "internal direct sum",
       "aliases": [
         "внутренней прямой суммой"
@@ -2236,12 +2226,18 @@
     {
       "id": "quotient-field",
       "source": "поле отношений",
-      "zh": "商域",
-      "en": "quotient field",
+      "zh": "分式域",
+      "en": "field of fractions",
       "aliases": [
-        "полем отношений"
+        "полем отношений",
+        "поле частных",
+        "поле дробей",
+        "полем частных"
       ],
-      "category": "term"
+      "category": "term",
+      "zh_aliases": [
+        "商域"
+      ]
     },
     {
       "id": "quotient-operator",
@@ -5480,11 +5476,14 @@
       "category": "term"
     },
     {
-      "id": "universality",
-      "source": "универсальность",
+      "id": "universal-property",
+      "source": "универсальное свойство",
       "zh": "泛性质",
-      "en": "universality",
-      "aliases": [],
+      "en": "universal property",
+      "aliases": [
+        "универсального свойства",
+        "универсальность"
+      ],
       "category": "term"
     },
     {

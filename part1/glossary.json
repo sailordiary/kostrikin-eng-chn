@@ -1562,7 +1562,10 @@
       "zh": "轮换",
       "en": "cycle",
       "aliases": [],
-      "category": "term"
+      "category": "term",
+      "zh_aliases": [
+        "循环"
+      ]
     },
     {
       "id": "disjoint-cycles",
@@ -2028,12 +2031,20 @@
       ]
     },
     {
-      "id": "galois-field",
-      "source": "поле Галуа",
-      "zh": "伽罗瓦域",
-      "en": "Galois field",
+      "id": "finite-field",
+      "source": "конечное поле",
+      "zh": "有限域",
+      "en": "finite field",
       "category": "term",
-      "aliases": []
+      "aliases": [
+        "конечного поля",
+        "конечным полем",
+        "конечные поля",
+        "поле Галуа"
+      ],
+      "zh_aliases": [
+        "伽罗瓦域"
+      ]
     },
     {
       "id": "codeword",
@@ -2382,12 +2393,12 @@
     {
       "id": "rational-function-field",
       "source": "поле рациональных дробей",
-      "zh": "有理分式域",
+      "zh": "有理函数域",
       "en": "rational function field",
       "category": "term",
       "aliases": [],
       "zh_aliases": [
-        "有理函数域"
+        "有理分式域"
       ]
     },
     {

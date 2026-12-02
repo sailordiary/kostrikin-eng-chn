@@ -335,7 +335,7 @@ f_k^{\prime s}=\sum_{i,j} a_k^i f_i^j b_j^s,
 \begin{equation*}
 T=\langle\tau(\mathbf{v},\mathbf{w})\mid\mathbf{v}\in V,\ \mathbf{w}\in W\rangle_{\mathfrak{K}}.
 \end{equation*}
-\emph{此外，二元组 \((\tau,T)\) 具有如下\Term{泛性质}{universality}。无论 \((\tau',T')\) 是由怎样的向量空间 \(T'\) 和双线性映射 \(\tau':V\times W\to T'\) 组成的，都存在唯一的线性映射 \(\sigma:T\to T'\)，使得 \(\tau'(\mathbf{v},\mathbf{w})=\sigma(\tau(\mathbf{v},\mathbf{w}))\) 对所有 \(\mathbf{v}\in V\)、\(\mathbf{w}\in W\) 成立。}
+\emph{此外，二元组 \((\tau,T)\) 具有如下\Term{泛性质}{universal property}。无论 \((\tau',T')\) 是由怎样的向量空间 \(T'\) 和双线性映射 \(\tau':V\times W\to T'\) 组成的，都存在唯一的线性映射 \(\sigma:T\to T'\)，使得 \(\tau'(\mathbf{v},\mathbf{w})=\sigma(\tau(\mathbf{v},\mathbf{w}))\) 对所有 \(\mathbf{v}\in V\)、\(\mathbf{w}\in W\) 成立。}
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}在 \(V\) 和 \(W\) 中各取一组代数基 \((\mathbf{e}_i)_{i\in I}\)、\((\mathbf{f}_j)_{j\in J}\)。每个向量在其基下只有有限个非零坐标。
 
@@ -1031,7 +1031,7 @@ T\in\Lambda^p(V^*)&\Longrightarrow A(T)
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:6:2:definition:7}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 反对称的协变张量，也就是空间 \(\Lambda^p(V^*)\) 中的元素，通常称为\emph{外 \(p\)-形式}，也称为\emph{次数为 \(p\)、定义在 \(V\) 上的\Term{外形式}{exterior form}}。反对称的逆变张量（空间 \(\Lambda^p(V)\) 的元素）称为 \emph{\(p\)-向量}。
 
-约定 \(\Lambda^1(V^*)=V^*\) 和 \(\Lambda^1(V)=V\)。接着引入外部直和（见第 \ref{book:chapter:1} 章第 \ref{book:section:1:2} 节）
+约定 \(\Lambda^1(V^*)=V^*\) 和 \(\Lambda^1(V)=V\)。接着引入外直和（见第 \ref{book:chapter:1} 章第 \ref{book:section:1:2} 节）
 \setcounter{equation}{4}\begin{equation}\label{book:equation:6:2:5:2}
 \mathbb{T}(V^*)=\mathfrak{K}\oplus\mathbb{T}_1^0(V)\oplus\mathbb{T}_2^0(V)\oplus\ldots
 \end{equation}
@@ -1052,7 +1052,7 @@ T\in\Lambda^p(V^*)&\Longrightarrow A(T)
 
 规则 \eqref{book:equation:6:2:6:2} 与多项式的乘法规则很相似，主要区别在于张量乘法一般不满足交换律。在 \(\mathbb{T}_p^0(V)\) 中，由对称张量组成的向量子空间 \(\mathbb{T}_p^+(V)\)，如本节第 \ref{book:subsection:6:2:3} 小节末尾所见，可以等同于\CJKglue
 \OriginalAnchor{284}%
-次数为 \(p\)、含 \(n\) 个变量的齐次多项式空间。这些空间的外部直和就是通常的\Term{多项式代数}{polynomial algebra}。适当扩充规则 \eqref{book:equation:6:2:6:2}，便得到多项式的乘法规则。
+次数为 \(p\)、含 \(n\) 个变量的齐次多项式空间。这些空间的外直和就是通常的\Term{多项式代数}{polynomial algebra}。适当扩充规则 \eqref{book:equation:6:2:6:2}，便得到多项式的乘法规则。
 
 用同样的方式引入\emph{逆变张量代数}
 \begin{equation}\label{book:equation:6:2:7:2}
@@ -1313,7 +1313,7 @@ P=A(P)=\sum_{j_1\ldots j_p}P^{j_1\ldots j_p}
 \OriginalAnchor{289}%
 由于张量 \(\mathbf{e}_{i_1}\otimes\ldots\otimes\mathbf{e}_{i_p}\) 线性无关，由式 \eqref{book:equation:6:3:9:1} 可知 \(\lambda^{i_1\ldots i_p}=0\)。\BookProofEnd{}
 
-回顾第 \ref{book:section:6:2} 节式 \eqref{book:equation:6:2:8:2}，\(\Lambda(V)\) 是各向量子空间 \(\Lambda^p(V)\) 的外部直和。特别地，
+回顾第 \ref{book:section:6:2} 节式 \eqref{book:equation:6:2:8:2}，\(\Lambda(V)\) 是各向量子空间 \(\Lambda^p(V)\) 的外直和。特别地，
 \begin{equation*}
 \dim\Lambda(V)=\sum_{p\geqslant0}\dim\Lambda^p(V),
 \end{equation*}

@@ -605,7 +605,7 @@ U_i\cap(U_1+\cdots+\widehat{U}_i+\cdots+U_m)=\mathbf{0}
 \OriginalAnchor{030}
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 将任意一组基 \((\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_m)\)（属于 \(U\)）扩充为基 \((\mathbf{a}_1,\ldots,\allowbreak \mathbf{a}_m;\mathbf{b}_1,\ldots,\allowbreak \mathbf{b}_{n-m})\)（属于 \(V\)，可用定理 \ref{book:statement:1:2:theorem:3}），并令 \(W=\langle\mathbf{b}_1,\ldots,\allowbreak \mathbf{b}_{n-m}\rangle\)，结论立即得到。\BookProofEnd{}
 
-此前讨论直和时，我们一直在固定的向量空间 \(V\) 中进行。这样的直和通常称为\emph{内部}直和。不过，有时需要考虑\emph{外部}直和 \(U\oplus W\)，其中两个向量空间定义在同一个域 \(\mathfrak{K}\) 上，构造时无须预先把它们作为向量子空间\Term{嵌入}{embedding}同一个空间。此时，\(U\oplus W\) 指集合 \(V=U\times W\)，由所有满足条件的有序对 \((\mathbf{u},\mathbf{w})\) 组成，其中 \(\mathbf{u}\in U\)、\(\mathbf{w}\in W\)。\(V\) 中向量的加法和数乘由下式给出：
+此前我们一直在固定的向量空间 \(V\) 中讨论直和。这种直和称为\Term{内直和}{internal direct sum}。有时也需要考虑\Term{外直和}{external direct sum} \(U\oplus W\)，其中两个向量空间定义在同一个域 \(\mathfrak{K}\) 上，构造时无须预先把它们作为向量子空间\Term{嵌入}{embedding}同一个空间。此时，\(U\oplus W\) 指集合 \(V=U\times W\)，由所有满足条件的有序对 \((\mathbf{u},\mathbf{w})\) 组成，其中 \(\mathbf{u}\in U\)、\(\mathbf{w}\in W\)。\(V\) 中向量的加法和数乘由下式给出：
 \begin{equation*}
 \alpha(\mathbf{u},\mathbf{w})+\beta(\mathbf{u}',\mathbf{w}')=(\alpha\mathbf{u}+\beta\mathbf{u}',\alpha\mathbf{w}+\beta\mathbf{w}').
 \end{equation*}
@@ -615,7 +615,7 @@ U_i\cap(U_1+\cdots+\widehat{U}_i+\cdots+U_m)=\mathbf{0}
 \begin{equation*}
 \underbrace{U\oplus W}_{\ExternalSumLabel}=V=\underbrace{\widetilde{U}\oplus\widetilde{W}}_{\InternalSumLabel},
 \end{equation*}
-因为我们已将 \(\widetilde{U}\oplus\widetilde{W}\) 看作给定向量空间 \(V\) 的向量子空间的直和。下文主要讨论\Term{内部直和}{internal direct sum}，因此省去区分内外的限定语。
+因为我们已将 \(\widetilde{U}\oplus\widetilde{W}\) 看作给定向量空间 \(V\) 的向量子空间的直和。下文主要讨论内直和，因此省去区分内外的限定语。
 
 \subsection[\BookHeading{商空间}{商空间}]{商空间}
 \label{book:subsection:1:2:6}
@@ -1646,7 +1646,7 @@ f(\mathbf{x},\mathbf{y})=(x'_1y'_2-x'_2y'_1)+\ldots+(x'_{2m-1}y'_{2m}-x'_{2m}y'_
 E_m&0
 \end{array}\right)=J_0.
 \end{equation*}
-因此 \((\det A)^2\det F=1\)，即 \(\det F\) 是基域 \(\mathfrak{K}\) 中的平方。这提示我们考虑商域（分式域）
+因此 \((\det A)^2\det F=1\)，即 \(\det F\) 是基域 \(\mathfrak{K}\) 中的平方。这提示我们考虑\Term{分式域}{field of fractions}
 \begin{equation*}
 \mathfrak{K}=\mathbb{Q}(t)=\mathbb{Q}(t_{12},t_{13},\ldots,t_{n-1,n})
 \end{equation*}

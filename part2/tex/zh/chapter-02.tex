@@ -1219,7 +1219,7 @@ V_i=V(\lambda_1)\oplus\ldots\oplus V(\lambda_{i-1})\oplus V(\lambda_{i+1})\oplus
 \end{equation*}
 \emph{最后，\(\lambda_i\) 是算子 \(\mathcal{A}|_{V(\lambda_i)}\) 的唯一特征值。}
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}任一不可约因子 \(t-\lambda_k\) 都不能同时整除下列所有多项式
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}任一不可约因子 \(t-\lambda_k\) 都不能同时整除下列所有多项式\BookMarginHint{19}
 \begin{equation*}
 \chi_i(t)=\prod_{j\ne i}(t-\lambda_j)^{n_j},\qquad i=1,2,\ldots,p,
 \end{equation*}
@@ -1321,7 +1321,7 @@ U=\mathfrak{K}[\mathcal{B}]\mathbf{e}_1\oplus\ldots\oplus\mathfrak{K}[\mathcal{B
 \begin{equation}\label{book:equation:2:4:8:1}
 m_1\geqslant m_2\geqslant\ldots\geqslant m_s.
 \end{equation}
-其次，\(V=\langle\mathbf{v},U\rangle\) 和 \(\mathcal{B}\mathbf{v}\in U\) 对任何向量 \(\mathbf{v}\) 都成立，只要它不在 \(U\) 内。因此 \(\mathcal{B}\mathbf{v}=\sum_i\alpha_i\mathbf{e}_i+\mathcal{B}\mathbf{u}\)，其中 \(\mathbf{u}\in U\)。将 \(\mathbf{v}\) 换成 \(\mathbf{v}'=\mathbf{v}-\mathbf{u}\)，便有
+其次，\(V=\langle\mathbf{v},U\rangle\) 和 \(\mathcal{B}\mathbf{v}\in U\) 对任何向量 \(\mathbf{v}\) 都成立，只要它不在 \(U\) 内。因此 \(\mathcal{B}\mathbf{v}=\sum_i\alpha_i\mathbf{e}_i+\mathcal{B}\mathbf{u}\)，其中 \(\mathbf{u}\in U\)。将 \(\mathbf{v}\) 换成 \(\mathbf{v}'=\mathbf{v}-\mathbf{u}\)，便有\BookMarginHint{20}
 \begin{equation*}
 V=\langle\mathbf{v}',U\rangle,\qquad\mathcal{B}\mathbf{v}'=\sum_{i=1}^{s}\alpha_i\mathbf{e}_i.
 \end{equation*}
@@ -1624,9 +1624,9 @@ f(\mathcal{A})[\mathcal{A}^i\mathbf{v}]=\mathcal{A}^i[f(\mathcal{A})\mathbf{v}]=
 
 \BookHangingLabel{0}{b)}\emph{判定循环空间的条件。}由前面的讨论可知，若 \(V\) 关于 \(\mathcal{A}\) 是循环空间，则其维数 \(n\) 等于线性算子 \(\mathcal{A}\) 的极小多项式的次数，因此极小多项式与特征多项式相同。反过来，这也是循环空间的充分条件（见第 \ref{book:section:2:3} 节习题 4）。
 
-\BookHangingLabel{0}{c)}\emph{在适当的基下，任一线性算子的矩阵都可化为循环块的直和。}\footnote{译者注。 原书漏写了“的幂”。这些幂 \(p(t)^e\) 称为初等因子。若只准 \(e=1\)，便会排除极小多项式为 \(t^2\) 的 \(J_2(0)\)。}
+\BookHangingLabel{0}{c)}\emph{在适当的基下，任一线性算子的矩阵都可化为循环块的直和。}
 
-证明可仿照若尔当标准形定理的证明。将特征多项式的因子 \((t-\lambda_i)^{n_i}\) 换成因子 \(p_i(t)^{r_i}\)，其中 \(p_i(t)\) 是特征多项式在域 \(\mathfrak{K}\) 上的不可约因子。若要求每个循环块的极小多项式均为首一不可约多项式的幂，则这种分解存在，且除排列次序外唯一。去掉这一限制，唯一性便不再成立，因为一个循环空间可能是两个循环子空间的直和，两者的极小多项式互素。\BookMarginHint{19}
+证明可仿照若尔当标准形定理的证明。将特征多项式的因子 \((t-\lambda_i)^{n_i}\) 换成因子 \(p_i(t)^{r_i}\)，其中 \(p_i(t)\) 是特征多项式在域 \(\mathfrak{K}\) 上的不可约因子。若要求每个循环块的极小多项式均为首一不可约多项式的幂，则这种分解存在，且除排列次序外唯一。\footnote{译者注。 原书在唯一性条件中漏写了“的幂”。这些幂 \(p(t)^e\) 称为初等因子。若只准 \(e=1\)，便会排除极小多项式为 \(t^2\) 的 \(J_2(0)\)。}去掉这一限制，唯一性便不再成立，因为一个循环空间可能是两个循环子空间的直和，两者的极小多项式互素。\BookMarginHint{21}
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
@@ -1754,7 +1754,7 @@ N=\left(\begin{array}{ccc}
 把 \(S\) 和 \(N\) 写成多项式 \(s(A)\) 和 \(n(A)\)，以 \(A\) 为自变量（由凯莱–哈密顿定理，可设 \(\deg s(t)\leqslant2\) 且 \(\deg n(t)\leqslant2\)。照例，\(A^0=E\)）。
 
 \OriginalAnchor{102}%
-\BookExerciseStart{11}{}{book:statement:2:4:exercise:11}设 \(V\) 是 \(n\) 维复向量空间，\(\mathcal{A}\) 是 \(V\) 上的线性算子。证明 \(\mathcal{A}\) 可唯一地写成\BookMarginHint{20}
+\BookExerciseStart{11}{}{book:statement:2:4:exercise:11}设 \(V\) 是 \(n\) 维复向量空间，\(\mathcal{A}\) 是 \(V\) 上的线性算子。证明 \(\mathcal{A}\) 可唯一地写成\BookMarginHint{22}
 \begin{equation*}
 \mathcal{A}=\mathcal{S}+\mathcal{N},\qquad \mathcal{S}\mathcal{N}=\mathcal{N}\mathcal{S},
 \end{equation*}
@@ -1762,5 +1762,5 @@ N=\left(\begin{array}{ccc}
 
 \BookExerciseStart{12}{}{book:statement:2:4:exercise:12}计算 \(\left(J_n(\lambda)\right)^k\)，其中 \(k\) 是任意自然数。
 
-\BookExerciseStart{13}{}{book:statement:2:4:exercise:13}证明 \([[X,Y]^2,Z]=0\) 对任意三个矩阵 \(X,Y,Z\in M_2(\mathfrak{K})\) 成立。这里 \([X,Y]=XY-YX\) 是矩阵 \(X,Y\) 的交换子。\BookMarginHint{21}
+\BookExerciseStart{13}{}{book:statement:2:4:exercise:13}证明 \([[X,Y]^2,Z]=0\) 对任意三个矩阵 \(X,Y,Z\in M_2(\mathfrak{K})\) 成立。这里 \([X,Y]=XY-YX\) 是矩阵 \(X,Y\) 的交换子。\BookMarginHint{23}
 \end{BookExercises}

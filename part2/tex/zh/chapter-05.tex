@@ -83,7 +83,7 @@ f(\mathbf{x},\mathbf{y})+l(\mathbf{y})=0\qquad\forall\mathbf{y}\in V.
 \begin{equation}\label{book:equation:5:1:8:1}
 \dot{o},\dot{o}'\in C(Q)\implies Q(\dot{o})=Q(\dot{o}').
 \end{equation}
-怎样判断由式 \eqref{book:equation:5:1:3:1} 或式 \eqref{book:equation:5:1:4:1} 给出的二次函数 \(Q\) 是否有中心？如果有中心，又怎样求出集合 \(C(Q)\)？\BookMarginHint{47}
+怎样判断由式 \eqref{book:equation:5:1:3:1} 或式 \eqref{book:equation:5:1:4:1} 给出的二次函数 \(Q\) 是否有中心？如果有中心，又怎样求出集合 \(C(Q)\)？\BookMarginHint{50}
 
 要回答这些问题，需要从条件 \eqref{book:equation:5:1:7:1} 出发。不难看出，它等价于方程组
 \begin{equation*}
@@ -218,7 +218,7 @@ z_i&=y_i,& i&=r+1,\ldots,n,
 \begin{equation*}
 Q(\dot{o}+\mathbf{z})=\sum_{i=1}^r\lambda_iz_i^2+2\sum_{i=r+1}^n\mu_iz_i+2\mu_0,
 \end{equation*}
-由于 \(Q\) 无中心，各个 \(\mu_i\)（\(i>r\)）不全为零。取
+由于 \(Q\) 无中心，各个 \(\mu_i\)（\(i>r\)）不全为零。\BookMarginHint{51}取
 \begin{equation*}
 \mu=\sqrt{\mu_{r+1}^2+\ldots+\mu_n^2}>0
 \end{equation*}
@@ -318,7 +318,7 @@ x_1^2+2\sum_{1\leqslant i<j\leqslant n}x_ix_j+2\sum_{i=1}^nx_i+1.
 \begin{equation*}
 S_{Q_1}=S=S_{Q_2}\implies Q_2=\lambda Q_1,\qquad \lambda\in\mathbb{R}^*.
 \end{equation*}
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}按照假设，二次超曲面 \(S\) 由两个方程给出：\(Q_1(\dot{p})=0\) 和 \(Q_2(\dot{p})=0\)。考察第 \ref{book:section:5:1} 节的式 \eqref{book:equation:5:1:12:1} 和 \eqref{book:equation:5:1:13:1}，就可看出二次超曲面 \(S\) 上至少有两个不同的点。进一步说，至少存在两个不同的点 \(\dot{p},\dot{q}\in S\)，使得经过它们的直线 \(\Pi_{\dot{p},\dot{q}}\) 并非整条都包含在 \(S\) 中。否则，根据第 \ref{book:chapter:4} 章 § \ref{book:section:4:1} 定理 \ref{book:statement:4:1:theorem:4}，二次超曲面 \(S\) 就会归结为一个仿射子空间（平面），也就是一个二重子空间。容易看出，\(\Pi_{\dot{p},\dot{q}}\cap S=\{\dot{p},\dot{q}\}\) 是一个由两点组成的集合。\BookMarginHint{48}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}按照假设，二次超曲面 \(S\) 由两个方程给出：\(Q_1(\dot{p})=0\) 和 \(Q_2(\dot{p})=0\)。考察第 \ref{book:section:5:1} 节的式 \eqref{book:equation:5:1:12:1} 和 \eqref{book:equation:5:1:13:1}，就可看出二次超曲面 \(S\) 上至少有两个不同的点。进一步说，至少存在两个不同的点 \(\dot{p},\dot{q}\in S\)，使得经过它们的直线 \(\Pi_{\dot{p},\dot{q}}\) 并非整条都包含在 \(S\) 中。否则，根据第 \ref{book:chapter:4} 章 § \ref{book:section:4:1} 定理 \ref{book:statement:4:1:theorem:4}，二次超曲面 \(S\) 就会归结为一个仿射子空间（平面），也就是一个二重子空间。容易看出，\(\Pi_{\dot{p},\dot{q}}\cap S=\{\dot{p},\dot{q}\}\) 是一个由两点组成的集合。\BookMarginHint{52}
 
 固定具有上述性质的两点 \(\dot{p},\dot{q}\in S\)，取 \(\dot{p}\) 为 \(\mathbb{A}\) 的坐标原点，并取向量 \(\overrightarrow{pq}\ne0\) 为基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 的最后一个向量，这里该基取自空间 \(V\)。于是直线 \(\Pi_{\dot{p},\dot{q}}\) 由坐标为 \((0,\ldots,\allowbreak 0,\beta)\) 的点组成。点 \(\dot{p}\) 的坐标为 \((0,\ldots,\allowbreak 0,0)\)，点 \(\dot{q}\) 的坐标为 \((0,\ldots,\allowbreak 0,1)\)。
 
@@ -534,7 +534,7 @@ x_{n+1} &= x'_{n+1}
 \end{equation*}
 由于 \(\det A\neq 0\)，\(\widetilde{r}\) 是仿射变换下的不变量。特别地，\(\widetilde{r}\) 很容易由二次超曲面 \(S_Q\) 方程的典范形算出。当 \(S_Q\) 满足 \(\widetilde{r}<n+1\)，或者等价地满足 \(\det\widetilde{F}=0\) 时，它是退化的，即为锥面或柱面。
 
-我们先前已指出，小秩 \(r\) 在仿射变换下不变。典范形方程中系数为 \(\pm1\) 的平方项个数，由特征多项式 \(\chi_F(t)\) 的正根和负根的个数决定。二次超曲面有唯一中心的条件是 \(\det F\neq 0\)。写 \(b=(\varphi_1,\ldots,\allowbreak \varphi_n)^t\)，则中心方程为 \(Fx=-b\)。若 \(\det F=0\) 且 \(\operatorname{rank}[F\mid b]>\operatorname{rank}F\)，则无中心。若 \(\det F=0\) 且两秩相等，则有无穷多个中心，此时是柱形二次超曲面。判定有心二次超曲面的典范类型时，须把 \(F\) 的惯性指数与中心值 \(Q(\dot{o})\) 一同考察。若中心值非零，应先将整个方程同乘一个常数，使中心值归一为 \(-1\)，再数正平方项。\footnote{译者注。 原书将检验中心是否存在的增广矩阵 \([F\mid b]\) 误作完整的齐次化矩阵 \(\widetilde F\)。例如，\(Q=x_1^2-1\) 的增广矩阵秩为 \(1\)，齐次化矩阵秩为 \(2\)，其中心集为超平面 \(x_1=0\)。}
+我们先前已指出，小秩 \(r\) 在仿射变换下不变。典范形方程中系数为 \(\pm1\) 的平方项个数，由特征多项式 \(\chi_F(t)\) 的正根和负根的个数决定。二次超曲面有唯一中心的条件是 \(\det F\neq 0\)。令 \(b=(\varphi_1,\ldots,\allowbreak \varphi_n)^t\)，则中心方程为 \(Fx=-b\)。若 \(\det F=0\) 且 \(\operatorname{rank}[F\mid b]>\operatorname{rank}F\)，则无中心。若 \(\det F=0\) 且两秩相等，则有无穷多个中心，此时是柱形二次超曲面。判定有心二次超曲面的典范类型时，须把 \(F\) 的惯性指数与中心值 \(Q(\dot{o})\) 一同考察。若中心值非零，应先将整个方程同乘一个常数，使中心值归一为 \(-1\)，再数正平方项。\footnote{译者注。 原书将检验中心是否存在的增广矩阵 \([F\mid b]\) 误作完整的齐次化矩阵 \(\widetilde F\)。例如，\(Q=x_1^2-1\) 的增广矩阵秩为 \(1\)，齐次化矩阵秩为 \(2\)，其中心集为超平面 \(x_1=0\)。}
 
 求直线与二次超曲面的交点时，会用到以下几个概念。假设我们要找二次超曲面 \eqref{book:equation:5:2:9:1} 与经过点 \(\dot{p}_0=(x_1^0,\ldots,\allowbreak x_n^0)\) 的直线的交点：
 \begin{equation}\label{book:equation:5:2:10:1}
@@ -929,7 +929,7 @@ V_i=\langle\mathbf{e}_0,\ldots,\mathbf{e}_{i-1},\mathbf{e}_{i+1},\ldots,\mathbf{
 \begin{equation*}
 \mathbb{P}^n=\mathbb{P}(V)=\bigcup_{i=0}^n\mathbb{E}_i.
 \end{equation*}
-容易看出，要覆盖 \(\mathbb{P}^n\)，至少需要这么多个坐标卡。\BookMarginHint{49}
+容易看出，要覆盖 \(\mathbb{P}^n\)，至少需要这么多个坐标卡。\BookMarginHint{53}
 
 \OriginalAnchor{243}
 \refstepcounter{subsection}\label{book:subsection:5:3:5}
@@ -1219,7 +1219,7 @@ W=\langle\mathbf{w}_0,\mathbf{w}_1,\ldots,\mathbf{w}_m\rangle.
 \end{equation}
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:5:3:definition:6}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}表达式 \eqref{book:equation:5:3:15:1} 称为四点 \(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4\) 的交比。
 
-还须验证 \([\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]\) 只取决于点 \(\widetilde{\mathbf{a}}_i\)，与代表它们的向量 \(\mathbf{a}_i\) 的选取无关（回想 \(\widetilde{\lambda\mathbf{a}_i}=\widetilde{\mathbf{a}}_i\)）。也就是说，把 \(\mathbf{a}_i\) 换成 \(\lambda_i\mathbf{a}_i\) 不会改变该值。\BookMarginHint{50}
+还须验证 \([\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]\) 只取决于点 \(\widetilde{\mathbf{a}}_i\)，与代表它们的向量 \(\mathbf{a}_i\) 的选取无关（回想 \(\widetilde{\lambda\mathbf{a}_i}=\widetilde{\mathbf{a}}_i\)）。也就是说，把 \(\mathbf{a}_i\) 换成 \(\lambda_i\mathbf{a}_i\) 不会改变该值。\BookMarginHint{54}
 
 \OriginalAnchor{250}
 事实上，把 \(\mathbf{a}_1\) 换成 \(\mathbf{b}_1=\lambda\mathbf{a}_1\)。若 \(\mathbf{a}_1=\mathbf{a}_1\)，\(\mathbf{a}_3=\gamma\mathbf{a}_1+\delta\mathbf{a}_4\)，则 \(\mathbf{b}_1=\mathbf{b}_1\)，\(\mathbf{a}_3=\gamma\lambda^{-1}\mathbf{b}_1+\delta\mathbf{a}_4\)，因而

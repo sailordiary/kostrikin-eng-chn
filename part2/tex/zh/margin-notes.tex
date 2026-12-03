@@ -16,51 +16,56 @@
 \BookMarginNoteText{16}{这是\textbf{西尔维斯特行列式定理}的方阵推论。一般式为 \(\det(I+XY)=\det(I+YX)\)，见 [IA~I] 第 3 章第 2 节习题 9。}
 \BookMarginNoteText{17}{\textbf{舒尔分解}（Schur decomposition）。对证明中的基依次作格拉姆–施密特正交化，前 \(k\) 个基向量张成的子空间保持不变。因此复方阵可写成 \(A=QTQ^*\)，其中 \(Q\) 酉、\(T\) 上三角。}
 \BookMarginNoteText{18}{先展开行列式再代入 \(t=A\)，等价于在交换环 \(\mathfrak K[A]\) 上求行列式。第 \((i,j)\) 项是矩阵 \(\delta_{ij}A-a_{ij}E\)，外层的单位矩阵和各项中的 \(E\) 处在不同层次，故不能把整个矩阵写成 \(AE-A\)。}
-\BookMarginNoteText{19}{把两个循环向量相加。零化其和的多项式须分别零化两个分量，故其极小多项式是两个互素多项式的乘积。次数等于直和的维数，所以该向量生成整个直和。}
-\BookMarginNoteText{20}{\textbf{加性若尔当–谢瓦莱分解}（Jordan–Chevalley decomposition）。半单分量和幂零分量可交换，并且均为原算子的多项式。}
-\BookMarginNoteText{21}{\textbf{Wagner–Hall 恒等式}，也称 Hall 恒等式。二阶交换子的平方是标量矩阵。参见 V. Drensky，\emph{Commun. Math.} 29（2021），第 293 页。}
-\BookMarginNoteText{22}{在实内积空间中展开 \((\mathbf x+\mathbf y\mid\mathbf x-\mathbf y)\)，由对称性抵消两个交叉项，只剩 \(\|\mathbf x\|^2-\|\mathbf y\|^2=0\)。}
-\BookMarginNoteText{23}{\textbf{里斯表示定理}（Riesz representation theorem）的有限维实情形。第 2 节给出复情形。}
-\BookMarginNoteText{24}{同构 \(\Phi\) 的逆将两个泛函送回原向量，故双线性与对称性直接继承。非零泛函的原像也非零，故其与自身的内积为正。}
-\BookMarginNoteText{25}{把 \({}^t\!(AB)J_0AB\) 展开，依次代入 \(A\) 和 \(B\) 的保辛条件，就得到 \(J_0\)。在 \({}^t\!AJ_0A=J_0\) 左右乘以 \(A^{-1}\) 的转置和 \(A^{-1}\)，即得逆矩阵的保辛条件。}
-\BookMarginNoteText{26}{\textbf{QR 分解}（QR factorization）。题中的正交矩阵 \(B\) 和上三角矩阵 \(C\) 分别记为 \(Q\) 和 \(R\)，即实可逆方阵的 \(A=QR\)。}
-\BookMarginNoteText{27}{写 \(\mathbf x=\sum_i x_i\mathbf e_i\)，与 \(\mathbf e_j\) 作内积即得 \(x_j=(\mathbf x\mid\mathbf e_j)\)。把坐标展开代入内积的第一个变量就得 ii)，再取 \(\mathbf y=\mathbf x\) 并用共轭对称性即得 iii)。}
-\BookMarginNoteText{28}{这是\textbf{里斯表示定理}的有限维复情形。书中约定内积对第二个变量共轭线性，因此这里的对应为共轭线性。}
-\BookMarginNoteText{29}{坐标差的绝对值非负且对称，全部为零时两向量相等。把每个坐标的三角不等式分别取最大值或求和，便得到 \(d_1\)、\(d_2\) 的三角不等式。}
-\BookMarginNoteText{30}{与 \(\mathcal A\) 作若尔当乘积，就是左乘 \(\mathcal A\) 和右乘 \(\mathcal A\) 再取平均。左乘与右乘可交换，同侧乘以 \(\mathcal A\) 或 \(\mathcal A^2\) 也可交换，故先与哪一个作若尔当乘积都一样。}
-\BookMarginNoteText{31}{\textbf{后藤换位子定理}（\mbox{Gotô\textquoteright{}s} commutator theorem）的 \(SU(n)\) 情形。见 M. Gotô，\emph{J. Math. Soc. Japan} 1（1949），270–272。}
-\BookMarginNoteText{32}{\textbf{瑞利商}（Rayleigh quotient）。二次型在单位球面取值，等价于考察非零向量上的 \(q(\mathbf{x})/\|\mathbf{x}\|^2\)。其驻值是特征值。}
-\BookMarginNoteText{33}{同一实特征值、同一尺寸的块须成对出现，令复结构将每对块互相交换，其中一个方向带负号。非实共轭的块可直接用复坐标。必要性来自 \(\mathcal A-\lambda\mathcal E\) 的各次幂的核均为偶数维，核维数的差分给出各尺寸的块数。}
-\BookMarginNoteText{34}{对 \(f^{\mathbb C}\) 交换两个变量并取负号，所得复双线性型在实向量上仍等于 \(f\)。实向量在复化后仍张成全空间，故两个延拓相同。}
-\BookMarginNoteText{35}{周期条件使分部积分的边界项消失，于是 \(\lambda\|f\|^2=-\|f'\|^2\)。零特征值给出常数，负特征值写作 \(-k^2\) 时，只有 \(k\) 为正整数，非零的正弦、余弦组合才满足周期条件。}
-\BookMarginNoteText{36}{\textbf{罗德里格斯公式}（Rodrigues formula）的勒让德多项式版本。另见 NIST \emph{Digital Library of Mathematical Functions}，§18.5(ii)。}
-\BookMarginNoteText{37}{把式 \eqref{book:equation:3:5:11:1} 代入 \(\int_{-1}^1P_n^2\)，分部积分 \(n\) 次，边界项为零。若 \(c_n\) 为 \(P_n\) 的首项系数，结果是 \(2^{-n}c_n I_n\)，其中 \(I_n=\int_{-1}^1(1-t^2)^n\,dt\)。对 \(t(1-t^2)^n\) 的导数积分，得 \((2n+1)I_n=2nI_{n-1}\)，从 \(I_0=2\) 化简即得 \eqref{book:equation:3:5:13:1}。}
-\BookMarginNoteText{38}{换元 \(t=\cos\theta\)，算子化为 \(-d^2/d\theta^2\)，故余弦式满足特征方程。余弦式代入 \(t=\cos\theta\) 后与低于 \(n\) 次的幂正交，左式分部积分 \(n\) 次也得此性质。两式都是多项式且在 \(t=1\) 取值 \(1\)，左式的值可用乘积求导取极限，故两式相同。}
-\BookMarginNoteText{39}{这是厄米多项式的\textbf{罗德里格斯公式}，与前文勒让德多项式的式 \eqref{book:equation:3:5:11:1} 同类。}
-\BookMarginNoteText{40}{代入厄米多项式的导数公式，对高斯因子分部积分 \(n\) 次，所有边界项都为零。若 \(m<n\)，剩下的 \(H_m^{(n)}\) 为零。若 \(m=n\)，由首项知 \(H_n^{(n)}=2^nn!\)，再用高斯积分。}
-\BookMarginNoteText{41}{记 \(D=d/dt\)，把 \(t\) 看成乘法算子。乘积求导给出 \([D,t]=1\)，进而 \([D^2,t]=2D\)、\([t^2,D]=-2t\)。代入交换子即得 \(-2(D-t)\)。}
-\BookMarginNoteText{42}{取直线 \((s,0,0,0)\) 和平面 \((0,u,v,1)\)。它们的方向合起来张成前三个坐标方向，两者之间的位移添上第四个方向，故任何包含二者的仿射子空间都是四维的。}
-\BookMarginNoteText{43}{\textbf{奇异值分解}（singular value decomposition，SVD）。在证明中将正定因子写成 \(H=V\Sigma V^{\mathsf T}\)，则 \(G=U\Sigma V^{\mathsf T}\)，其中 \(U=DV\)。正的轴向伸缩因子就是可逆实方阵 \(G\) 的奇异值。}
-\BookMarginNoteText{44}{作极分解 \(A=UP\)，则 \(U\in SU(2)\)、\(\det P=1\)。沿 \(UP^s\) 可将 \(A\) 连到 \(U\)，而 \(SU(2)\) 的第一列恰好参数化单位球面 \(S^3\)，故 \(U\) 又能连到单位矩阵。}
-\BookMarginNoteText{45}{任意复矩阵都可写成一个厄米矩阵加 \(i\) 倍的另一个厄米矩阵。与矩阵单位 \(E_{11}\) 可交换迫使 \(A\) 为对角矩阵，再与 \(E_{12}\) 可交换便迫使两个对角元相等。}
-\BookMarginNoteText{46}{把球面上的两点看作单位向量，各自扩充成一组规范正交基。将前一组基逐一映到后一组基得到正交变换，它恰将第一个单位向量送到第二个。}
-\BookMarginNoteText{47}{在式 \eqref{book:equation:5:1:7:1} 中逐一取 \(\mathbf y=\mathbf e_i\)，得到线性方程组 \(Fx=-\varphi\)。有一解 \(x_0\) 时，全部中心由 \(x_0+\ker F\) 给出，坐标原点为 \(\dot o\)。}
-\BookMarginNoteText{48}{将 \(Q_1\) 限制到这条直线，得到次数至多为二的非零多项式。它已有两个不同的根，故这两个点就是全部交点。}
-\BookMarginNoteText{49}{每个仿射坐标卡都漏掉一个射影超平面。若至多取 \(n\) 个卡，相应的齐次线性方程在 \(n+1\) 个未知量中有非零公共解，它代表的射影点未被覆盖。}
-\BookMarginNoteText{50}{式 \eqref{book:equation:5:3:15:1} 可写成四个二阶行列式的乘积之比。每个 \(\mathbf a_i\) 在分子与分母中各出现一次，因此缩放因子 \(\lambda_i\) 一一约去。}
-\BookMarginNoteText{51}{复合映射 \(\sigma'\sigma\) 与恒等映射都满足同一个条件 \(u\tau=\tau\)。由泛性质中的唯一性，两者相等，同理可得另一方向。}
-\BookMarginNoteText{52}{只需作用在张成全空间的纯张量 \(\mathbf v\otimes\mathbf w\) 上。复合依次作用于两个因子，分别得到 \(\mathcal{AC}\mathbf v\) 与 \(\mathcal{BD}\mathbf w\)。加法和数乘直接由张量积的双线性得出。}
-\BookMarginNoteText{53}{把式 \eqref{book:equation:6:2:6:1} 代入内积，式 \eqref{book:equation:6:2:7:1} 左右两边分别是 \(\det(\mathbf a,\mathbf b,\mathbf c)\) 和 \(\det(\mathbf b,\mathbf c,\mathbf a)\)。三个列向量作循环置换，行列式的值不变。}
-\BookMarginNoteText{54}{由外积的行列式公式，\(f(\mathbf x)\) 等于 \(\det(\mathbf a,\mathbf b,\mathbf x)\)。在同一定向的规范正交基下，这也是叉积与 \(\mathbf x\) 的内积，因此两者的表示向量相同。}
-\BookMarginNoteText{55}{式 \eqref{book:equation:6:3:23:1} 称为\textbf{普吕克关系}（Plücker relation）。它在五维实射影空间中定义\textbf{克莱因二次曲面}（Klein quadric）。}
-\BookMarginNoteText{56}{将有限和乘以 \(\mathcal E-\mathcal A\)，相邻幂项两两抵消，只剩 \(\mathcal E-\mathcal A^m=\mathcal E\)。由于各项都是 \(\mathcal A\) 的幂，左右乘都得到同一结果。}
-\BookMarginNoteText{57}{平移就是把多项式中的自变量统一替换为 \(t+a\)。对线性组合替换后得到 \(\alpha f(t+a)+\beta g(t+a)\)，所以平移保加法和数乘。}
-\BookMarginNoteText{58}{\textbf{谱映射定理}（spectral mapping theorem）的矩阵指数情形。若不同特征值的指数相同，相应重数相加。}
-\BookMarginNoteText{59}{\textbf{盖尔范德谱半径公式}（\mbox{Gelfand\textquoteright{}s} spectral radius formula）。这里是有限维算子的版本。}
-\BookMarginNoteText{60}{按本例的连续模型，联立发动机和金属冲压的两条紧约束，得 \((125/21,25/7)\)。目标函数是这两条约束左端的正线性组合，故在该可行交点达到最大值。}
-\BookMarginNoteText{61}{\textbf{闵可夫斯基–外尔定理}（Minkowski–Weyl theorem）的有界情形。一般多面体的表示还需允许射线方向。}
-\BookMarginNoteText{62}{把弦的两端坐标记为 \(l<r\)，令 \(g(t)=(t-l)/(r-t)\)。对 \(t_i<t_j\)，交比为 \(g(t_j)/g(t_i)\)，相乘时，中间点的因子约去。}
-\BookMarginNoteText{63}{取自然对数，式 \eqref{book:equation:7:5:9:2} 给出的距离 \(\rho\) 是单位双曲面距离的两倍。把 \((a,b)\) 与轴上点 \((t,0)\) 提升到双曲面，只需最小化 \((1-at)/\sqrt{1-t^2}\)，其导数与 \(t-a\) 同号。代入垂足 \((a,0)\) 得 \(\rho=2\operatorname{artanh}r\)，其中 \(r=|b|/\sqrt{1-a^2}\)，故等距曲线为 \(b^2=r^2(1-a^2)\)。}
-\BookMarginNoteText{64}{每层要递归进行 \(7\) 次块乘法。若 \(S_k\) 是加法次数，则 \(S_k=7S_{k-1}+18\cdot4^{k-1}\)，且 \(S_0=0\)。展开递推并求几何级数即得书中的结果。}
-\BookMarginNoteText{65}{\textbf{小熊维尼猜想}（Winnie-the-Pooh conjecture）。昵称源于米尔恩原著俄译本中的双关。见 A. Bondal 与 I. Zhdanovskiy，\emph{Orthogonal Pairs and Mutually Unbiased Bases}，§2.1。}
-\BookMarginNoteText{66}{按原基编号标记每次出现的向量，并以线性无关定义这九个元素的独立性。所得秩三向量拟阵中的三组基彼此不交，由 Chan 的秩三定理可将它们重排成三组基，每组从三个原基各取一个元素。见 \emph{Discrete Math.}\ 146 (1995)，299--302。}
+\BookMarginNoteText{19}{目标是只留下第 \(i\) 个广义特征分量。令 \(q_j=(t-\lambda_j)^{n_j}\)。\(\chi_i\) 含有其余各 \(q_j\)，代入算子便消去那些分量。贝祖等式又使 \(\chi_i f_i\) 模 \(q_i\) 等于 \(1\)，从而在第 \(i\) 个分量上保留原向量。}
+\BookMarginNoteText{20}{换成 \(\mathbf v'\) 是为去掉 \(\mathcal B\mathbf v\) 中落在 \(\mathcal B(U)\) 的部分，只留下各链首。将较短或等长的链首并入有贡献的最长链，逐级作可逆换基，再把 \(\mathbf v'\) 接到这条链前面。}
+\BookMarginNoteText{21}{把两个循环向量相加。零化其和的多项式须分别零化两个分量，故其极小多项式是两个互素多项式的乘积。次数等于直和的维数，所以该向量生成整个直和。}
+\BookMarginNoteText{22}{\textbf{加性若尔当–谢瓦莱分解}（Jordan–Chevalley decomposition）。半单分量和幂零分量可交换，并且均为原算子的多项式。}
+\BookMarginNoteText{23}{\textbf{Wagner–Hall 恒等式}，也称 Hall 恒等式。二阶交换子的平方是标量矩阵。参见 V. Drensky，\emph{Commun. Math.} 29（2021），第 293 页。}
+\BookMarginNoteText{24}{在实内积空间中展开 \((\mathbf x+\mathbf y\mid\mathbf x-\mathbf y)\)，由对称性抵消两个交叉项，只剩 \(\|\mathbf x\|^2-\|\mathbf y\|^2=0\)。}
+\BookMarginNoteText{25}{\textbf{里斯表示定理}（Riesz representation theorem）的有限维实情形。第 2 节给出复情形。}
+\BookMarginNoteText{26}{同构 \(\Phi\) 的逆将两个泛函送回原向量，故双线性与对称性直接继承。非零泛函的原像也非零，故其与自身的内积为正。}
+\BookMarginNoteText{27}{把 \({}^t\!(AB)J_0AB\) 展开，依次代入 \(A\) 和 \(B\) 的保辛条件，就得到 \(J_0\)。在 \({}^t\!AJ_0A=J_0\) 左右乘以 \(A^{-1}\) 的转置和 \(A^{-1}\)，即得逆矩阵的保辛条件。}
+\BookMarginNoteText{28}{\textbf{QR 分解}（QR factorization）。题中的正交矩阵 \(B\) 和上三角矩阵 \(C\) 分别记为 \(Q\) 和 \(R\)，即实可逆方阵的 \(A=QR\)。}
+\BookMarginNoteText{29}{将 \(\mathbf x\) 按基展开为 \(\sum_i x_i\mathbf e_i\)，与 \(\mathbf e_j\) 作内积即得 \(x_j=(\mathbf x\mid\mathbf e_j)\)。把坐标展开代入内积的第一个变量就得 ii)，再取 \(\mathbf y=\mathbf x\) 并用共轭对称性即得 iii)。}
+\BookMarginNoteText{30}{这是\textbf{里斯表示定理}的有限维复情形。书中约定内积对第二个变量共轭线性，因此这里的对应为共轭线性。}
+\BookMarginNoteText{31}{坐标差的绝对值非负且对称，全部为零时两向量相等。把每个坐标的三角不等式分别取最大值或求和，便得到 \(d_1\)、\(d_2\) 的三角不等式。}
+\BookMarginNoteText{32}{与 \(\mathcal A\) 作若尔当乘积，就是左乘 \(\mathcal A\) 和右乘 \(\mathcal A\) 再取平均。左乘与右乘可交换，同侧乘以 \(\mathcal A\) 或 \(\mathcal A^2\) 也可交换，故先与哪一个作若尔当乘积都一样。}
+\BookMarginNoteText{33}{\textbf{后藤换位子定理}（\mbox{Gotô\textquoteright{}s} commutator theorem）的 \(SU(n)\) 情形。见 M. Gotô，\emph{J. Math. Soc. Japan} 1（1949），270–272。}
+\BookMarginNoteText{34}{\textbf{瑞利商}（Rayleigh quotient）。二次型在单位球面取值，等价于考察非零向量上的 \(q(\mathbf{x})/\|\mathbf{x}\|^2\)。其驻值是特征值。}
+\BookMarginNoteText{35}{同一实特征值、同一尺寸的块须成对出现，令复结构将每对块互相交换，其中一个方向带负号。非实共轭的块可直接用复坐标。必要性来自 \(\mathcal A-\lambda\mathcal E\) 的各次幂的核均为偶数维，核维数的差分给出各尺寸的块数。}
+\BookMarginNoteText{36}{对 \(f^{\mathbb C}\) 交换两个变量并取负号，所得复双线性型在实向量上仍等于 \(f\)。实向量在复化后仍张成全空间，故两个延拓相同。}
+\BookMarginNoteText{37}{周期条件使分部积分的边界项消失，于是 \(\lambda\|f\|^2=-\|f'\|^2\)。零特征值给出常数，负特征值写作 \(-k^2\) 时，只有 \(k\) 为正整数，非零的正弦、余弦组合才满足周期条件。}
+\BookMarginNoteText{38}{\textbf{罗德里格斯公式}（Rodrigues formula）。为与低于 \(n\) 次的多项式正交，分部积分 \(n\) 次，把导数全移到它们身上。\((t^2-1)^n\) 在两端各有 \(n\) 重根，边界项都为零。取 \(P_n(1)=1\) 定下归一化。见 NIST \emph{Digital Library of Mathematical Functions}，§18.5(ii)。}
+\BookMarginNoteText{39}{把式 \eqref{book:equation:3:5:11:1} 代入 \(\int_{-1}^1P_n^2\)，分部积分 \(n\) 次，边界项为零。若 \(c_n\) 为 \(P_n\) 的首项系数，结果是 \(2^{-n}c_n I_n\)，其中 \(I_n=\int_{-1}^1(1-t^2)^n\,dt\)。对 \(t(1-t^2)^n\) 的导数积分，得 \((2n+1)I_n=2nI_{n-1}\)，从 \(I_0=2\) 化简即得 \eqref{book:equation:3:5:13:1}。}
+\BookMarginNoteText{40}{换元 \(t=\cos\theta\)，算子化为 \(-d^2/d\theta^2\)，故余弦式满足特征方程。余弦式代入 \(t=\cos\theta\) 后与低于 \(n\) 次的幂正交，左式分部积分 \(n\) 次也得此性质。两式都是多项式且在 \(t=1\) 取值 \(1\)，左式的值可用乘积求导取极限，故两式相同。}
+\BookMarginNoteText{41}{这是厄米多项式的\textbf{罗德里格斯公式}，与前文勒让德多项式的式 \eqref{book:equation:3:5:11:1} 同类。}
+\BookMarginNoteText{42}{代入厄米多项式的导数公式，对高斯因子分部积分 \(n\) 次，所有边界项都为零。若 \(m<n\)，剩下的 \(H_m^{(n)}\) 为零。若 \(m=n\)，由首项知 \(H_n^{(n)}=2^nn!\)，再用高斯积分。}
+\BookMarginNoteText{43}{记 \(D=d/dt\)，把 \(t\) 看成乘法算子。乘积求导给出 \([D,t]=1\)，进而 \([D^2,t]=2D\)、\([t^2,D]=-2t\)。代入交换子即得 \(-2(D-t)\)。}
+\BookMarginNoteText{44}{取直线 \((s,0,0,0)\) 和平面 \((0,u,v,1)\)。它们的方向合起来张成前三个坐标方向，两者之间的位移添上第四个方向，故任何包含二者的仿射子空间都是四维的。}
+\BookMarginNoteText{45}{\textbf{奇异值分解}（singular value decomposition，SVD）。在证明中将正定因子写成 \(H=V\Sigma V^{\mathsf T}\)，则 \(G=U\Sigma V^{\mathsf T}\)，其中 \(U=DV\)。正的轴向伸缩因子就是可逆实方阵 \(G\) 的奇异值。}
+\BookMarginNoteText{46}{把矩阵写成 \(P=tI+H\)。无迹部分 \(H\) 的两个特征值是空间向量的长度及其相反数，所以 \(\det P\) 就是洛伦兹二次型。用 \(\det A=1\) 的矩阵作 \(P\mapsto APA^*\)，便保持厄米性与这个行列式。}
+\BookMarginNoteText{47}{作极分解 \(A=UP\)，则 \(U\in SU(2)\)、\(\det P=1\)。沿 \(UP^s\) 可将 \(A\) 连到 \(U\)，而 \(SU(2)\) 的第一列恰好参数化单位球面 \(S^3\)，故 \(U\) 又能连到单位矩阵。}
+\BookMarginNoteText{48}{任意复矩阵都可写成一个厄米矩阵加 \(i\) 倍的另一个厄米矩阵。与矩阵单位 \(E_{11}\) 可交换迫使 \(A\) 为对角矩阵，再与 \(E_{12}\) 可交换便迫使两个对角元相等。}
+\BookMarginNoteText{49}{把球面上的两点看作单位向量，各自扩充成一组规范正交基。将前一组基逐一映到后一组基得到正交变换，它恰将第一个单位向量送到第二个。}
+\BookMarginNoteText{50}{在式 \eqref{book:equation:5:1:7:1} 中逐一取 \(\mathbf y=\mathbf e_i\)，得到线性方程组 \(Fx=-\varphi\)。有一解 \(x_0\) 时，全部中心由 \(x_0+\ker F\) 给出，坐标原点为 \(\dot o\)。}
+\BookMarginNoteText{51}{配方只能消去二次型非退化方向的线性项。核空间上的线性项平移后仍在。把核空间的第一根坐标轴沿其系数向量取，剩余线性项便只含一个坐标。}
+\BookMarginNoteText{52}{将 \(Q_1\) 限制到这条直线，得到次数至多为二的非零多项式。它已有两个不同的根，故这两个点就是全部交点。}
+\BookMarginNoteText{53}{每个仿射坐标卡都漏掉一个射影超平面。若至多取 \(n\) 个卡，相应的齐次线性方程在 \(n+1\) 个未知量中有非零公共解，它代表的射影点未被覆盖。}
+\BookMarginNoteText{54}{式 \eqref{book:equation:5:3:15:1} 可写成四个二阶行列式的乘积之比。每个 \(\mathbf a_i\) 在分子与分母中各出现一次，因此缩放因子 \(\lambda_i\) 一一约去。}
+\BookMarginNoteText{55}{双线性映射由它在所有基向量对上的取值决定。先给每对基向量一个独立符号 \(t_{ij}\)，作为新空间的一组基。随后任意双线性映射都可由一个线性映射读出，只须规定各 \(t_{ij}\) 的像。}
+\BookMarginNoteText{56}{复合映射 \(\sigma'\sigma\) 与恒等映射都满足同一个条件 \(u\tau=\tau\)。由泛性质中的唯一性，两者相等，同理可得另一方向。}
+\BookMarginNoteText{57}{只需作用在张成全空间的纯张量 \(\mathbf v\otimes\mathbf w\) 上。复合依次作用于两个因子，分别得到 \(\mathcal{AC}\mathbf v\) 与 \(\mathcal{BD}\mathbf w\)。加法和数乘直接由张量积的双线性得出。}
+\BookMarginNoteText{58}{把式 \eqref{book:equation:6:2:6:1} 代入内积，式 \eqref{book:equation:6:2:7:1} 左右两边分别是 \(\det(\mathbf a,\mathbf b,\mathbf c)\) 和 \(\det(\mathbf b,\mathbf c,\mathbf a)\)。三个列向量作循环置换，行列式的值不变。}
+\BookMarginNoteText{59}{由外积的行列式公式，\(f(\mathbf x)\) 等于 \(\det(\mathbf a,\mathbf b,\mathbf x)\)。在同一定向的规范正交基下，这也是叉积与 \(\mathbf x\) 的内积，因此两者的表示向量相同。}
+\BookMarginNoteText{60}{式 \eqref{book:equation:6:3:23:1} 称为\textbf{普吕克关系}（Plücker relation）。它在五维实射影空间中定义\textbf{克莱因二次曲面}（Klein quadric）。}
+\BookMarginNoteText{61}{将有限和乘以 \(\mathcal E-\mathcal A\)，相邻幂项两两抵消，只剩 \(\mathcal E-\mathcal A^m=\mathcal E\)。由于各项都是 \(\mathcal A\) 的幂，左右乘都得到同一结果。}
+\BookMarginNoteText{62}{平移就是把多项式中的自变量统一替换为 \(t+a\)。对线性组合替换后得到 \(\alpha f(t+a)+\beta g(t+a)\)，所以平移保加法和数乘。}
+\BookMarginNoteText{63}{\textbf{谱映射定理}（spectral mapping theorem）的矩阵指数情形。若不同特征值的指数相同，相应重数相加。}
+\BookMarginNoteText{64}{\textbf{盖尔范德谱半径公式}（\mbox{Gelfand\textquoteright{}s} spectral radius formula）。这里是有限维算子的版本。}
+\BookMarginNoteText{65}{按本例的连续模型，联立发动机和金属冲压的两条紧约束，得 \((125/21,25/7)\)。目标函数是这两条约束左端的正线性组合，故在该可行交点达到最大值。}
+\BookMarginNoteText{66}{\textbf{闵可夫斯基–外尔定理}（Minkowski–Weyl theorem）的有界情形。一般多面体的表示还需允许射线方向。}
+\BookMarginNoteText{67}{运动保持球面边界，又是射影变换，故可用两内点和弦的两端构造交比。沿弦拼接线段时，中间点的因子约去，交比相乘。取对数便把这个乘法变为长度相加。}
+\BookMarginNoteText{68}{取自然对数，式 \eqref{book:equation:7:5:9:2} 给出的距离 \(\rho\) 是单位双曲面距离的两倍。把 \((a,b)\) 与轴上点 \((t,0)\) 提升到双曲面，只需最小化 \((1-at)/\sqrt{1-t^2}\)，其导数与 \(t-a\) 同号。代入垂足 \((a,0)\) 得 \(\rho=2\operatorname{artanh}r\)，其中 \(r=|b|/\sqrt{1-a^2}\)，故等距曲线为 \(b^2=r^2(1-a^2)\)。}
+\BookMarginNoteText{69}{每层要递归进行 \(7\) 次块乘法。若 \(S_k\) 是加法次数，则 \(S_k=7S_{k-1}+18\cdot4^{k-1}\)，且 \(S_0=0\)。展开递推并求几何级数即得书中的结果。}
+\BookMarginNoteText{70}{\textbf{小熊维尼猜想}（Winnie-the-Pooh conjecture）。昵称源于米尔恩原著俄译本中的双关。见 A. Bondal 与 I. Zhdanovskiy，\emph{Orthogonal Pairs and Mutually Unbiased Bases}，§2.1。}
+\BookMarginNoteText{71}{按原基编号标记每次出现的向量，并以线性无关定义这九个元素的独立性。所得秩三向量拟阵中的三组基彼此不交，由 Chan 的秩三定理可将它们重排成三组基，每组从三个原基各取一个元素。见 \emph{Discrete Math.}\ 146 (1995)，299--302。}

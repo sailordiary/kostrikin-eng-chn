@@ -122,7 +122,7 @@ B_n(s,t)=\left(\prod_{i=0}^{n-1}\frac{s+i}{t+i}\right)B_n(s-1,t-1)
 末一步用了该行的 \(n-1\) 个严格不等式。矛盾表明 \(A\) 可逆。
 
 \BookSolution{3.3.6}
-写 \(AB\) 的第 \(i\) 列为 \(\sum_{k=1}^m A^{(k)}b_{ki}\)，按列的多线性展开。含重复列下标的项均为零，因此 \(m<n\) 时行列式为零。设 \(m\geqslant n\)。对一组固定递增下标 \(J=(j_1,\ldots,j_n)\)，所有未消去的项由 \(k_i=j_{\sigma(i)}\) 给出。将所选列恢复为递增次序提出符号 \(\operatorname{sgn}\sigma\)，这一组的和为
+将 \(AB\) 的第 \(i\) 列表示为 \(\sum_{k=1}^m A^{(k)}b_{ki}\)，按列的多线性展开。含重复列下标的项均为零，因此 \(m<n\) 时行列式为零。设 \(m\geqslant n\)。对一组固定递增下标 \(J=(j_1,\ldots,j_n)\)，所有未消去的项由 \(k_i=j_{\sigma(i)}\) 给出。将所选列恢复为递增次序提出符号 \(\operatorname{sgn}\sigma\)，这一组的和为
 \[
 \det A_{:,J}\sum_{\sigma\in S_n}\operatorname{sgn}(\sigma)
        \prod_{i=1}^n b_{j_{\sigma(i)},\,i}

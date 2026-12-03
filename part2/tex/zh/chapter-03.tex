@@ -118,7 +118,7 @@
 \begin{equation*}
 \|\mathbf{x}+\mathbf{y}+\mathbf{z}+\mathbf{u}+\ldots\|^2=\|\mathbf{x}\|^2+\|\mathbf{y}\|^2+\|\mathbf{z}\|^2+\|\mathbf{u}\|^2+\ldots
 \end{equation*}
-作为练习，请验证下式恒成立\BookMarginHint{22}
+作为练习，请验证下式恒成立\BookMarginHint{24}
 \begin{equation*}
 \|\mathbf{x}\|=\|\mathbf{y}\|\implies(\mathbf{x}+\mathbf{y})\perp(\mathbf{x}-\mathbf{y})
 \end{equation*}
@@ -269,7 +269,7 @@ f\colon\mathbf{x}=x_1\mathbf{e}_1+\ldots+x_n\mathbf{e}_n\mapsto\mathbf{x}'=x_1\m
 \end{equation*}
 即 \((\mathbf{v}\mid *)\in V^*\)。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:1:theorem:9}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{设 \(V\) 有限维。映射 \(\Phi\colon\mathbf{v}\mapsto(\mathbf{v}\mid *)=\Phi_{\mathbf{v}}\) 是向量空间 \(V\) 与 \(V^*\) 之间的自然同构。在这一同构下，规范正交基 \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\)（属于欧几里得向量空间 \(V\)）与其对偶基 \(f_1,\ldots,\allowbreak f_n\)（属于空间 \(V^*\)）等同。\BookMarginHint{23}}\footnote{译者注。 原书遗漏了有限维条件。例如，有限支撑序列空间上的线性泛函 \(x\mapsto\sum_jx_j\) 若由标准内积表示，就需要一个每个坐标都等于 \(1\) 的表示向量。}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:1:theorem:9}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{设 \(V\) 有限维。映射 \(\Phi\colon\mathbf{v}\mapsto(\mathbf{v}\mid *)=\Phi_{\mathbf{v}}\) 是向量空间 \(V\) 与 \(V^*\) 之间的自然同构。在这一同构下，规范正交基 \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\)（属于欧几里得向量空间 \(V\)）与其对偶基 \(f_1,\ldots,\allowbreak f_n\)（属于空间 \(V^*\)）等同。\BookMarginHint{25}}\footnote{译者注。 原书遗漏了有限维条件。例如，有限支撑序列空间上的线性泛函 \(x\mapsto\sum_jx_j\) 若由标准内积表示，就需要一个每个坐标都等于 \(1\) 的表示向量。}
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由于内积 \((\mathbf{v}\mid\mathbf{x})\) 关于 \(\mathbf{v}\) 是线性的，映射 \(\Phi\) 也是线性的。
 \begin{equation*}
@@ -296,7 +296,7 @@ a_{ij}=\sum_{k=1}^{n}a_{ik}\delta_{jk}=\sum_{k=1}^{n}a_{ik}e^k(\mathbf{e}_j)=(\m
 \begin{equation*}
 \bigl((\mathbf{u}\mid *)\mid(\mathbf{v}\mid *)\bigr)^*:=(\mathbf{u}\mid\mathbf{v}).
 \end{equation*}
-内积的各条公理都成立（请验证）。\BookMarginHint{24}
+内积的各条公理都成立（请验证）。\BookMarginHint{26}
 
 \subsection[\BookHeading{规范正交基与正交矩阵}{规范正交基与正交矩阵}]{规范正交基与正交矩阵}
 \label{book:subsection:3:1:5}
@@ -380,7 +380,7 @@ x'_i=\sum_j a_{ji}x_j,\qquad i=1,2,\ldots,n.
 \begin{equation*}
 1=\operatorname{Pf}(J_0)=\operatorname{Pf}({}^t A\cdot J_0\cdot A)=(\det A)\operatorname{Pf}(J_0)=\det A.
 \end{equation*}
-直接验证即可看出，集合 \(\mathrm{Sp}(2m)\) 确实是一个群，即它对通常的运算 \((A,B)\mapsto AB\) 和 \(A\mapsto A^{-1}\) 封闭。\BookMarginHint{25}
+直接验证即可看出，集合 \(\mathrm{Sp}(2m)\) 确实是一个群，即它对通常的运算 \((A,B)\mapsto AB\) 和 \(A\mapsto A^{-1}\) 封闭。\BookMarginHint{27}
 
 当 \(m=1\) 时，我们有同构 \(\mathrm{Sp}(2)\cong\mathrm{SL}(2,\mathbb{R})\)。事实上，对于 \(\alpha,\beta,\gamma,\delta\in\mathbb{R}\)，从关系式
 \begin{equation*}
@@ -458,7 +458,7 @@ x'_i=\sum_j a_{ji}x_j,\qquad i=1,2,\ldots,n.
 
 \BookExercisePart{b)}与 \(\mathbf{x}\) 正交的所有向量。
 
-\BookExerciseStart{3}{}{book:statement:3:1:exercise:3}利用格拉姆–施密特正交化证明，任意非奇异矩阵 \(A=(a_{ij})\in M_n(\mathbb{R})\) 都能写成乘积 \(A=BC\)\BookMarginHint{26}，其中 \(B\) 是正交矩阵，\(C\) 是上三角矩阵，且 \(\det C=\pm\det A\)。\footnote{译者注。 原书将 \(\det C\) 误作 \(\det B\)。}
+\BookExerciseStart{3}{}{book:statement:3:1:exercise:3}利用格拉姆–施密特正交化证明，任意非奇异矩阵 \(A=(a_{ij})\in M_n(\mathbb{R})\) 都能写成乘积 \(A=BC\)\BookMarginHint{28}，其中 \(B\) 是正交矩阵，\(C\) 是上三角矩阵，且 \(\det C=\pm\det A\)。\footnote{译者注。 原书将 \(\det C\) 误作 \(\det B\)。}
 
 \BookExerciseStart{4}{}{book:statement:3:1:exercise:4}将集合 \(M_n(\mathbb{R})\) 看成带有标准内积的 \(n^2\) 维欧几里得向量空间。它包含由正交矩阵构成的群 \(O(n)\)，这些矩阵由 \(n(n+1)/2\) 个关系式 \eqref{book:equation:3:1:15:1} 或 \eqref{book:equation:3:1:15-prime:1} 确定（\(O(n)\) 即正交群）。因此，\(O(n)\) 可看成维数为 \(n^2-n(n+1)/2=n(n-1)/2=\dim\mathfrak{o}(n)\) 的“代数簇”，其中 \(\mathfrak{o}(n)\) 是所有 \(n\) 阶反对称矩阵构成的向量空间。我们自然会期待集合 \(O(n)\) 和 \(\mathfrak{o}(n)\) 之间存在某种良好的对应关系。\Term{凯莱变换}{Cayley transform}就是这样的一个例子。\footnote{译者注。 原书误列式 \eqref{book:equation:3:1:18:1} 的逆变换，并写反了 \eqref{book:equation:3:1:19:1} 后的排除条件。由 \eqref{book:equation:3:1:18:1} 解得 \(A=-(E+K)^{-1}(E-K)\)。式 \eqref{book:equation:3:1:19:1} 排除有特征值 \(-1\) 的矩阵。}
 \begin{equation}\label{book:equation:3:1:18:1}
@@ -639,7 +639,7 @@ V=W\oplus W^\perp,\qquad W^{\perp\perp}=W,
 \end{equation}
 对任意向量子空间 \(W\subset V\) 成立。
 
-作为一个小练习，请证明下列命题。\BookMarginHint{27}
+作为一个小练习，请证明下列命题。\BookMarginHint{29}
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:2:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是厄米向量空间（或欧几里得向量空间） \((V,(*\mid *))\) 的一组规范正交基。}
 
@@ -666,7 +666,7 @@ V=W\oplus W^\perp,\qquad W^{\perp\perp}=W,
 \begin{equation*}
 \overline{f}(\mathbf{x}+\mathbf{y})=\overline{f}(\mathbf{x})+\overline{f}(\mathbf{y}),\qquad \overline{f}(\lambda\mathbf{x})=\overline{\lambda}\,\overline{f}(\mathbf{x}).
 \end{equation*}
-若 \((V,(*\mid *))\) 是厄米向量空间，则 \(f\) 可以表示为 \(f(\mathbf{x})=(\mathbf{x}\mid\mathbf{a})\)，其中向量 \(\mathbf{a}\) 唯一确定（比较第 \ref{book:section:3:1} 节定理 \ref{book:statement:3:1:theorem:9}），但 \(f\) 与 \(\mathbf{a}\) 之间的对应不是线性的。\BookMarginHint{28}现在设 \(\overline{f}\) 是共轭线性函数，取 \((\mathbf{e}_i)\) 作为 \(V\) 的一组规范正交基，并令 \(\mathbf{a}=\sum_i\overline{f}(\mathbf{e}_i)\mathbf{e}_i\)，则对任意向量 \(\mathbf{x}=\sum_j x_j\mathbf{e}_j\)，有
+若 \((V,(*\mid *))\) 是厄米向量空间，则 \(f\) 可以表示为 \(f(\mathbf{x})=(\mathbf{x}\mid\mathbf{a})\)，其中向量 \(\mathbf{a}\) 唯一确定（比较第 \ref{book:section:3:1} 节定理 \ref{book:statement:3:1:theorem:9}），但 \(f\) 与 \(\mathbf{a}\) 之间的对应不是线性的。\BookMarginHint{30}现在设 \(\overline{f}\) 是共轭线性函数，取 \((\mathbf{e}_i)\) 作为 \(V\) 的一组规范正交基，并令 \(\mathbf{a}=\sum_i\overline{f}(\mathbf{e}_i)\mathbf{e}_i\)，则对任意向量 \(\mathbf{x}=\sum_j x_j\mathbf{e}_j\)，有
 \begin{equation*}
 (\mathbf{a}\mid\mathbf{x})=\sum_i\overline{f}(\mathbf{e}_i)\left(\mathbf{e}_i\mid\sum_j x_j\mathbf{e}_j\right)=\sum_i\overline{f}(\mathbf{e}_i)\overline{x_i}=\overline{f}(\mathbf{x}).
 \end{equation*}
@@ -759,7 +759,7 @@ d(\mathbf{x},\mathbf{y})=\left(\sum_{i=1}^{n}|x_i-y_i|^2\right)^{1/2},
 \begin{equation*}
 d_1(\mathbf{x},\mathbf{y})=\max(|x_i-y_i|),\qquad d_2(\mathbf{x},\mathbf{y})=\sum_{i=1}^{n}|x_i-y_i|
 \end{equation*}
-都是完备的。（请验证 \(d_1\) 和 \(d_2\) 是度量。对于 \(d\)，这一点可由例 \ref{book:statement:3:2:example:3} 得出。）\BookMarginHint{29}
+都是完备的。（请验证 \(d_1\) 和 \(d_2\) 是度量。对于 \(d\)，这一点可由例 \ref{book:statement:3:2:example:3} 得出。）\BookMarginHint{31}
 
 现在设 \(V\) 是带有度量 \(d\) 的实或复向量空间。下面着重考虑 \(d\) 还满足下列两个条件的情形。
 
@@ -946,7 +946,7 @@ f_{\mathcal{A}}(\mathbf{x},\mathbf{y})=(\mathcal{A}\mathbf{x}\mid\mathbf{y}),\qq
 \begin{equation*}
 \mathcal{A}\circ\mathcal{B}=\frac12(\mathcal{A}\mathcal{B}+\mathcal{B}\mathcal{A}),
 \end{equation*}
-它显然满足交换律，还满足\Term{若尔当恒等式}{Jordan identity} \((\mathcal{A}^2\circ\mathcal{B})\circ\mathcal{A}=\mathcal{A}^2\circ(\mathcal{B}\circ\mathcal{A})\)（请验证！）。\BookMarginHint{30}迄今已发展出丰富的\Term{若尔当代数}{Jordan algebra}理论，其中也包括无限维情形。
+它显然满足交换律，还满足\Term{若尔当恒等式}{Jordan identity} \((\mathcal{A}^2\circ\mathcal{B})\circ\mathcal{A}=\mathcal{A}^2\circ(\mathcal{B}\circ\mathcal{A})\)（请验证！）。\BookMarginHint{32}迄今已发展出丰富的\Term{若尔当代数}{Jordan algebra}理论，其中也包括无限维情形。
 
 \BookStatementStart\BookNumberedStatement{example}{book:statement:3:3:example:2}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。} 以通常的交换子为李括号，反厄米算子构成 \(\mathbb{R}\) 上的李代数（见第 \ref{book:chapter:2} 章 § \ref{book:section:2:2} 的例 \ref{book:statement:2:2:example:6}）。具体来说，若 \(\mathcal{A}\) 和 \(\mathcal{B}\) 都是反厄米算子，它们的交换子 \([\mathcal{A},\mathcal{B}]=\mathcal{A}\mathcal{B}-\mathcal{B}\mathcal{A}\) 也是反厄米算子。
 
@@ -1516,7 +1516,7 @@ A=\begin{pmatrix}
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
 \begin{BookExercises}
-\BookExerciseStart{1}{}{book:statement:3:3:exercise:1}何时能将 \(n\times n\) 酉矩阵 \(A\) 写成换位子 \(A=XYX^{-1}Y^{-1}\)，其中 \(X\)、\(Y\) 都是酉矩阵？条件 \(\det A=1\) 显然是必要的。证明它也是充分的。换言之，群 \(SU(n)\) 的每个元素都是换位子。\BookMarginHint{31}
+\BookExerciseStart{1}{}{book:statement:3:3:exercise:1}何时能将 \(n\times n\) 酉矩阵 \(A\) 写成换位子 \(A=XYX^{-1}Y^{-1}\)，其中 \(X\)、\(Y\) 都是酉矩阵？条件 \(\det A=1\) 显然是必要的。证明它也是充分的。换言之，群 \(SU(n)\) 的每个元素都是换位子。\BookMarginHint{33}
 
 \BookExerciseStart{2}{}{book:statement:3:3:exercise:2}\Term{雅可比矩阵}{Jacobi matrix}是指如下形式的实矩阵
 \begin{equation*}
@@ -1541,7 +1541,7 @@ a_1&-b_1&0&\dots&0&0\\
 
 \BookExerciseStart{7}{}{book:statement:3:3:exercise:7}设 \(\mathcal{A}\) 和 \(\mathcal{B}\) 都是厄米算子（对称算子），其中一个（比如 \(\mathcal{A}\)）是正定的。证明谱 \(\operatorname{Spec}(\mathcal{AB})\) 为实数集。
 
-\BookExerciseStart{8}{}{book:statement:3:3:exercise:8}设 \(q(\mathbf{x})\) 是欧几里得向量空间 \(\mathbb{E}\) 上的二次型，该空间的内积记作 \((*\mid *)\)。在单位球面 \((\mathbf{x}\mid\mathbf{x})=1\) 上的哪些点，\(q\) 取得最大值或最小值？更一般地，在单位球面上的哪些点，\(q\) 取得\Term{驻值}{stationary value}，即在这些点沿单位球面任一切向的导数都为零？\BookMarginHint{32}证明下述结论。
+\BookExerciseStart{8}{}{book:statement:3:3:exercise:8}设 \(q(\mathbf{x})\) 是欧几里得向量空间 \(\mathbb{E}\) 上的二次型，该空间的内积记作 \((*\mid *)\)。在单位球面 \((\mathbf{x}\mid\mathbf{x})=1\) 上的哪些点，\(q\) 取得最大值或最小值？更一般地，在单位球面上的哪些点，\(q\) 取得\Term{驻值}{stationary value}，即在这些点沿单位球面任一切向的导数都为零？\BookMarginHint{34}证明下述结论。
 
 \emph{二次型 \(q(\mathbf{x})\) 恰好在单位球面上与对称算子 \(\mathcal{F}\) 的特征向量相对应的点取得驻值，其中该算子由 \(q(\mathbf{x})=(\mathcal{F}\mathbf{x}\mid\mathbf{x})\) 确定。}
 
@@ -1731,7 +1731,7 @@ J_0=\begin{pmatrix}0&-E\\E&0\end{pmatrix},\qquad E=E_n.
 
 \BookStatementStart\BookNumberedStatement{proposition}{book:statement:3:4:proposition:2}\textbf{\BookStatementHead{result}{命题 \BookStatementValue}。} \emph{子代数 \(\mathcal{L}(U)_{\mathbb{R}}\subset\mathcal{L}(U_{\mathbb{R}})\) 由关于结构 \(\mathcal{J}\) 的实化算子组成，恰好包含所有与 \(\mathcal{J}\) 可交换的算子。}
 
-我们还可以反过来问。设 \(V\) 是偶数维实空间（例如 \(\dim_{\mathbb{R}}V=2n\)），\(\mathcal{A}:V\to V\) 是线性算子。\(V\) 上何时存在复结构 \(\mathcal{J}\) 与 \(\mathcal{A}\) 相容，即 \(\mathcal{A}=\mathcal{B}_{\mathbb{R}}\)，其中 \(\mathcal{B}:U\to U\) 是定义在复 \(n\) 维空间 \(U\) 上的算子？\BookMarginHint{33}先来看一个特例。
+我们还可以反过来问。设 \(V\) 是偶数维实空间（例如 \(\dim_{\mathbb{R}}V=2n\)），\(\mathcal{A}:V\to V\) 是线性算子。\(V\) 上何时存在复结构 \(\mathcal{J}\) 与 \(\mathcal{A}\) 相容，即 \(\mathcal{A}=\mathcal{B}_{\mathbb{R}}\)，其中 \(\mathcal{B}:U\to U\) 是定义在复 \(n\) 维空间 \(U\) 上的算子？\BookMarginHint{35}先来看一个特例。
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:4:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设 \(V=\mathbb{R}^{2}\)，且 \(\mathcal{A}:V\to V\) 是一个 \(\mathbb{R}\)-线性算子，没有特征向量。则可以在 \(V\) 上定义与 \(\mathcal{A}\) 相容的复结构（细节见证明）。}
 
@@ -1842,7 +1842,7 @@ A^{\mathbb{C}}=A.
 f^{\mathbb{C}}(\mathbf{x}+i\mathbf{y},\mathbf{u}+i\mathbf{v})
 =f(\mathbf{x},\mathbf{u})-f(\mathbf{y},\mathbf{v})+i\bigl(f(\mathbf{x},\mathbf{v})+f(\mathbf{y},\mathbf{u})\bigr).
 \end{equation*}
-作为练习，请验证若 \(f\) 是反对称型，则 \(f^{\mathbb{C}}\) 也是反对称型。\BookMarginHint{34}
+作为练习，请验证若 \(f\) 是反对称型，则 \(f^{\mathbb{C}}\) 也是反对称型。\BookMarginHint{36}
 
 现在设 \(V\) 是带有内积 \((*\mid *)\) 的实向量空间。在 \(V^{\mathbb{C}}\) 上也可以定义内积
 \begin{equation*}
@@ -2205,7 +2205,7 @@ s_n(t)=\sum_{k=-n}^n\alpha_ke^{ikt},
 =\int_{-\pi}^\pi f(t)g''(t)\,dt=\bigl(f(t)\mid\mathcal{A} g(t)\bigr).
 \end{aligned}
 \end{equation*}
-这说明在上述假设下，算子 \(\mathcal{A}\) 在 \(\Omega\) 上是对称的。它的特征函数和特征值有什么性质呢？\BookMarginHint{35}设\footnote{译者注。 原书误称所列定义域上的算子自伴。分部积分给出的是对称性。在 \(L^2(-\pi,\pi)\) 中取周期 \(H^2\) 定义域可得到自伴算子，该域在傅里叶坐标中由 \(\sum_k k^4|\widehat f(k)|^2<\infty\) 给出。}
+这说明在上述假设下，算子 \(\mathcal{A}\) 在 \(\Omega\) 上是对称的。它的特征函数和特征值有什么性质呢？\BookMarginHint{37}设\footnote{译者注。 原书误称所列定义域上的算子自伴。分部积分给出的是对称性。在 \(L^2(-\pi,\pi)\) 中取周期 \(H^2\) 定义域可得到自伴算子，该域在傅里叶坐标中由 \(\sum_k k^4|\widehat f(k)|^2<\infty\) 给出。}
 \begin{equation*}
 \frac{d^2f(t)}{dt^2}=\lambda f(t),\qquad f(t)\in\Omega.
 \end{equation*}
@@ -2266,7 +2266,7 @@ f(-\pi)=f(\pi),\qquad f'(-\pi)=f'(\pi),
 \begin{equation}\label{book:equation:3:5:10:1}
 u_0(t)=1,\quad u_1(t)=t,\quad u_2(t)=t^2-\frac{1}{3},\quad u_3(t)=t^3-\frac{3}{5}t,\quad\ldots
 \end{equation}
-两百多年前（1785 年），法国数学家勒让德在研究位势论问题时考察了这组多项式。人们后来得出了它们的一般公式。如今，\Term{勒让德多项式}{Legendre polynomial}指按第二种方式归一化的正交多项式系\BookMarginHint{36}
+两百多年前（1785 年），法国数学家勒让德在研究位势论问题时考察了这组多项式。人们后来得出了它们的一般公式。如今，\Term{勒让德多项式}{Legendre polynomial}指按第二种方式归一化的正交多项式系\BookMarginHint{38}
 \begin{equation}\label{book:equation:3:5:11:1}
 P_0(t)=1,\qquad P_n(t)=\frac{1}{2^n n!}\frac{d^n(t^2-1)^n}{dt^n},\qquad n=1,2,\ldots,
 \end{equation}
@@ -2331,7 +2331,7 @@ u_n(t)=\frac{2^n(n!)^2}{(2n)!}P_n(t),\qquad n=1,2,\ldots
 \OriginalAnchor{167}
 事实上，由前面的一般论证可知，\(u_n(t)\) 与 \(P_n(t)\) 只相差一个常数因子。利用公式 \eqref{book:equation:3:5:12:1} 比较它们的首项系数，便得到所需的关系。
 
-请验证\BookMarginHint{37}
+请验证\BookMarginHint{39}
 \begin{equation}\label{book:equation:3:5:13:1}
 \|P_n(t)\|^2=\int_{-1}^1P_n^2(t)\,dt=\frac{2}{2n+1}.
 \end{equation}
@@ -2454,13 +2454,13 @@ T_3(t)=4t^3-3t,\qquad T_4(t)=8t^4-8t^2+1.
 \OriginalAnchor{170}
 联系第 \ref{book:subsection:3:5:6} 小节末尾的注，\Term{切比雪夫多项式}{Chebyshev polynomial}化为首一多项式后具有以下极小性质。\(\left|\frac{1}{2^{n-1}}T_n(t)\right|\) 在区间 \(-1\leqslant t\leqslant1\) 上的最大值，等于所有 \(n\) 次实系数首一多项式各自最大绝对值中的最小值。
 
-\textbf{练习。} 验证表达式 \eqref{book:equation:3:5:16:1}，并证明切比雪夫多项式 \(T_n(t)\) 是下列微分算子的特征向量，其特征值为 \(n^2\)\BookMarginHint{38}
+\textbf{练习。} 验证表达式 \eqref{book:equation:3:5:16:1}，并证明切比雪夫多项式 \(T_n(t)\) 是下列微分算子的特征向量，其特征值为 \(n^2\)\BookMarginHint{40}
 \begin{equation*}
 (t^2-1)\frac{d^2}{dt^2}+t\frac{d}{dt}.
 \end{equation*}
 \refstepcounter{subsection}\label{book:subsection:3:5:9}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 厄米多项式}{9 厄米多项式}}
-\textbf{\thesubsection\quad 厄米多项式}\quad 简要考察\Term{厄米多项式}{Hermite polynomial} \(H_n(t)\)（更完整的名称是拉普拉斯–切比雪夫–厄米多项式）。取 \(a=-\infty\)、\(b=\infty\)、\(p(t)=e^{-t^2}\)，对由单项式 \(1,t,t^2,\ldots\) 组成的基序列施行正交化过程，便得到这些多项式。显式公式为\BookMarginHint{39}
+\textbf{\thesubsection\quad 厄米多项式}\quad 简要考察\Term{厄米多项式}{Hermite polynomial} \(H_n(t)\)（更完整的名称是拉普拉斯–切比雪夫–厄米多项式）。取 \(a=-\infty\)、\(b=\infty\)、\(p(t)=e^{-t^2}\)，对由单项式 \(1,t,t^2,\ldots\) 组成的基序列施行正交化过程，便得到这些多项式。显式公式为\BookMarginHint{41}
 \begin{equation*}
 H_n(t)=(-1)^n e^{t^2}\frac{d^n}{dt^n}e^{-t^2};
 \end{equation*}
@@ -2475,7 +2475,7 @@ H_0(t)=1,\quad H_1(t)=2t,\quad H_2(t)=4t^2-2,\quad H_3(t)=8t^3-12t,\quad\ldots;
 2^n n!\sqrt{\pi} & \IfLabel\quad m=n.
 \end{cases}
 \end{equation*}
-读者掌握第 \ref{book:subsection:3:5:5} 小节的内容后，可以把这当作一道小练习。\BookMarginHint{40}只需利用反常积分的值
+读者掌握第 \ref{book:subsection:3:5:5} 小节的内容后，可以把这当作一道小练习。\BookMarginHint{42}只需利用反常积分的值
 \begin{equation*}
 \int_{-\infty}^\infty e^{-t^2}\,dt=\sqrt{\pi}
 \end{equation*}
@@ -2502,7 +2502,7 @@ H_0(t)=1,\quad H_1(t)=2t,\quad H_2(t)=4t^2-2,\quad H_3(t)=8t^3-12t,\quad\ldots;
 \begin{equation*}
 \mathcal{M}=\frac{d}{dt}-t.
 \end{equation*}
-容易验证\BookMarginHint{41}
+容易验证\BookMarginHint{43}
 \begin{equation*}
 [\mathcal{H},\mathcal{M}]=\mathcal{HM}-\mathcal{MH}=-2\left(\frac{d}{dt}-t\right)=-2\mathcal{M}.
 \end{equation*}

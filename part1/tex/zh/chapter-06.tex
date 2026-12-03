@@ -116,7 +116,7 @@ f (X) = u _ {0} + u _ {1} \left(X - c _ {0}\right) + \dots + u _ {n} \left(X - c
 
 插值节点如何选取、函数怎样作一般性的近似，都是已有专门数学分支研究的问题。值得一提的是，插值法对超越数理论的发展起过重要作用。关于代数数和超越数的定义，见第 \ref{book:chapter:5} 章第 \ref{book:section:5:2} 节。这里牵涉函数论、数论和代数等多个领域。
 
-最后指出，对每个既约有理分式\(f/g \in P(X)\)，见第 \ref{book:chapter:5} 章第 \ref{book:section:5:4} 节，以及每个无穷扩域\(F \supset P\)，都可以对应一个有理函数\(\widetilde{f/g}: F_{(f/g)} \to F\)。定义域\(F_{(f/g)}\)是从\(F\)中删去分母多项式\(g\)在\(F\)中的零点后所得的集合。在这些条件下，可以证明对应\(f/g \mapsto \widetilde{f/g}\)给出有理分式与它们定义的有理函数之间的双射。这里用不到这个结论，它的道理直观上是清楚的。\BookMarginHint{53}在这个对应中，仍应区分有理函数与有理分式。有理函数\(x \mapsto 1/x\)的定义域不含\(x = 0\)。有理分式\(1/X\)本身是域中的一个元素，不涉及自变量在哪些点可取值。
+最后指出，对每个既约有理分式\(f/g \in P(X)\)，见第 \ref{book:chapter:5} 章第 \ref{book:section:5:4} 节，以及每个无穷扩域\(F \supset P\)，都可以对应一个有理函数\(\widetilde{f/g}: F_{(f/g)} \to F\)。定义域\(F_{(f/g)}\)是从\(F\)中删去分母多项式\(g\)在\(F\)中的零点后所得的集合。在这些条件下，可以证明对应\(f/g \mapsto \widetilde{f/g}\)给出有理分式与它们定义的有理函数之间的双射。这里用不到这个结论，它的道理直观上是清楚的。\BookMarginHint{54}在这个对应中，仍应区分有理函数与有理分式。有理函数\(x \mapsto 1/x\)的定义域不含\(x = 0\)。有理分式\(1/X\)本身是域中的一个元素，不涉及自变量在哪些点可取值。
 
 \setcounter{subsection}{2}
 \par\noindent\refstepcounter{subsection}\label{book:subsection:6:1:3}
@@ -378,7 +378,7 @@ a _ {n} (1 + \sum a _ {i}) \neq 0.
 \begin{equation*}
 X, \quad X + 1, \quad X ^ {2} + X + 1, \quad X ^ {3} + X + 1, \quad X ^ {3} + X ^ {2} + 1.
 \end{equation*}
-\BookExerciseContinue{}写出\(\mathbb{Z}_{2}\)上\(n = 4\)和\(n = 5\)时的所有不可约多项式。它们分别有 3 个和 6 个。
+\BookExerciseContinue{}列出 \(\mathbb{Z}_{2}\) 上\(n = 4\)和\(n = 5\)时的所有不可约多项式。它们分别有 3 个和 6 个。
 
 \BookExerciseStart{11}{}{book:statement:6:1:exercise:11}从同余式
 \begin{equation*}
@@ -474,7 +474,7 @@ h = h \left(X _ {1}, X _ {2}, \dots , X _ {n}\right) = g _ {0} \left(X _ {2}, \d
 \begin{enumerate}
 \setcounter{enumi}{2}
 \item 
-多项式\(g(Y_{1},\ldots,\allowbreak Y_{n})\)的存在性。仍设\(u=aX_{1}^{i_{1}}X_{2}^{i_{2}}\ldots X_{n}^{i_{n}}=\operatorname{LT}(f)\)。按引理 \ref{book:statement:6:2:lemma:2}，有\(i_{k}\geqslant i_{k+1}, 1\leqslant k\leqslant n-1\)。因此，可以考虑下列对称多项式
+多项式\(g(Y_{1},\ldots,\allowbreak Y_{n})\)的存在性。仍设\(u=aX_{1}^{i_{1}}X_{2}^{i_{2}}\ldots X_{n}^{i_{n}}=\operatorname{LT}(f)\)。按引理 \ref{book:statement:6:2:lemma:2}，有\(i_{k}\geqslant i_{k+1}, 1\leqslant k\leqslant n-1\)。因此，可以考虑下列对称多项式\BookMarginHint{55}
 
 \end{enumerate}
 \begin{equation*}
@@ -681,7 +681,7 @@ g (y) = f \left(y - \frac {a _ {1}}{n}\right) = y ^ {n} + a y ^ {n - 2} + \dots 
 \end{equation*}
 是系数在域\(P\)中的两个多项式。这里\(n > 0\)、\(m > 0\)，允许\(a_{0} = 0\)或\(b_{0} = 0\)。
 
-\BookStatementStart\BookStatementLabel{book:statement:6:2:definition:unnumbered:p229}{定义}\textbf{\BookStatementHead{definition}{定义}。}多项式\(f\)与\(g\)的结式\(\operatorname{Res}(f,g)\)是下式给出的齐次多项式，它也是关于两者系数的齐次多项式函数。它关于\(a_{0},\ldots,\allowbreak a_{n}\)的次数为\(m\)，关于\(b_{0},\ldots,\allowbreak b_{m}\)的次数为\(n\)。
+\BookStatementStart\BookStatementLabel{book:statement:6:2:definition:unnumbered:p229}{定义}\textbf{\BookStatementHead{definition}{定义}。}多项式\(f\)与\(g\)的结式\(\operatorname{Res}(f,g)\)是下式给出的齐次多项式\BookMarginHint{56}，它也是关于两者系数的齐次多项式函数。它关于\(a_{0},\ldots,\allowbreak a_{n}\)的次数为\(m\)，关于\(b_{0},\ldots,\allowbreak b_{m}\)的次数为\(n\)。
 \begin{equation*}
 \operatorname{Res} (f, g) = \left| \begin{array}{c c c c c c c} a _ {0} & a _ {1} & \dots & \dots & a _ {n} & & \\ & a _ {0} & a _ {1} & \dots & \dots & a _ {n} & \\ \dots & \dots & \dots & \dots & \dots & \dots & \dots \\ & & & a _ {0} & a _ {1} & \dots & a _ {n} \\ b _ {0} & b _ {1} & \dots & \dots & b _ {m} & & \\ & b _ {0} & b _ {1} & \dots & \dots & b _ {m} & \\ \dots & \dots & \dots & \dots & \dots & \dots & \dots \\ & & & b _ {0} & b _ {1} & \dots & b _ {m} \end{array} \right|
 \end{equation*}
@@ -908,7 +908,7 @@ h (z) = b _ {k} + b _ {k + 1} z + \dots + b _ {n} z ^ {n - k}, \quad h (0) \neq 
 
 暂且不评述上述证明。先给出一个与引理 \ref{book:statement:6:3:lemma:1} 相仿的引理。
 
-\BookStatementStart\BookNumberedStatement{lemma}{book:statement:6:3:lemma:3}\textbf{\BookStatementHead{result}{引理 \BookStatementValue}（首项模的引理）。}设\(f(z)\)是形如 \eqref{book:equation:6:3:1:1} 的多项式，其系数\(a_0,a_1,\ldots,\allowbreak a_n\)可以是任意复数，其中\(a_0\ne0\)，\(n\geqslant1\)。令\(A = \max(|a_{1}|, \ldots, |a_{n}|)\)，\(r = \frac{A}{|a_{0}|} + 1\)。\BookMarginHint{54}
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:6:3:lemma:3}\textbf{\BookStatementHead{result}{引理 \BookStatementValue}（首项模的引理）。}设\(f(z)\)是形如 \eqref{book:equation:6:3:1:1} 的多项式，其系数\(a_0,a_1,\ldots,\allowbreak a_n\)可以是任意复数，其中\(a_0\ne0\)，\(n\geqslant1\)。令\(A = \max(|a_{1}|, \ldots, |a_{n}|)\)，\(r = \frac{A}{|a_{0}|} + 1\)。\BookMarginHint{57}
 
 那么，当\(|z| > r\)时，有
 \begin{equation*}
@@ -957,7 +957,7 @@ h (z) = b _ {k} + b _ {k + 1} z + \dots + b _ {n} z ^ {n - k}, \quad h (0) \neq 
 \end{equation*}
 其中\(n_{0}\)是奇整数。若\(m=0\)，则由引理 \ref{book:statement:6:3:lemma:3} 的推论 \ref{book:statement:6:3:corollary:2}，多项式\(f\)有实根。现在对\(m\)作归纳，假设定理对所有次数形如\(2^{m'} n_{0}'\)的实系数多项式已经成立，其中\(m' \leqslant m - 1\)，对奇因子\(n_{0}'\)不加限制。整个证明只有这个归纳起点用到了分析。
 
-设\(F\)是多项式\((z^{2}+1)f(z)\)在\(\mathbb R\)上的分裂域。由第一部分可知这个分裂域存在。取\(z^2+1\)的一个根，把它在\(\mathbb R\)上生成的域等同于\(\mathbb C\)。设\(u_{1}, u_{2}, \ldots, u_{n}\)是多项式\(f\)在\(F\)中的根。考虑\(F\)中的元素
+设\(F\)是多项式\((z^{2}+1)f(z)\)在\(\mathbb R\)上的分裂域。由第一部分可知这个分裂域存在。取\(z^2+1\)的一个根，把它在\(\mathbb R\)上生成的域等同于\(\mathbb C\)。设\(u_{1}, u_{2}, \ldots, u_{n}\)是多项式\(f\)在\(F\)中的根。考虑\(F\)中的元素\BookMarginHint{58}
 \begin{equation}\label{book:equation:6:3:2:1}
 v _ {i j} = u _ {i} u _ {j} + a (u _ {i} + u _ {j}), \quad 1 \leqslant i <   j \leqslant n,
 \end{equation}
@@ -1187,7 +1187,7 @@ g ^ {\prime} (X) = \sum_ {k = 1} ^ {n} (X - c _ {1}) \dots (X - c _ {k - 1}) (X 
 \begin{equation}\label{book:equation:6:4:3:1}
 f _ {0} (x) = f (x), f _ {1} (x), \dots , f _ {s} (x)
 \end{equation}
-若满足以下条件，就称为多项式\(f(x)\)在区间\([a, b]\)上的\Term{施图姆序列}{Sturm sequence}，也称施图姆系统，其中\(a \leqslant x \leqslant b\)。
+若满足以下条件，就称为多项式\(f(x)\)在区间\([a, b]\)上的\Term{施图姆序列}{Sturm sequence}，也称施图姆系统，其中\(a \leqslant x \leqslant b\)。\BookMarginHint{59}
 
 \BookHangingLabel{0}{i)}最后一个多项式\(f_{s}(x)\)在\([a, b]\)上没有根。
 
@@ -1293,7 +1293,7 @@ f _ {0} (x) = f (x), \quad f _ {1} (x) = f ^ {\prime} (x), \quad f _ {2} (x), \q
 
 \BookStatementStart\BookNumberedStatement{example}{book:statement:6:4:example:6}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}设\(f(x) = 1 + x + \frac{x^{2}}{2!} + \ldots + \frac{x^{n}}{n!}\)，即指数函数的截断多项式。任取足够小的正实数\(\delta\)和足够大的正实数\(M\)。显然，这个多项式的实根如果存在，都落在区间\((-M, -\delta)\)内。在闭区间 \([-M,-\delta]\) 上，可以用以下三个多项式组成一个非标准施图姆序列。取\(f_{0}(x) = f(x)\)、\(f_{1}(x) = f'(x) = 1 + x + \frac{x^{2}}{2!} + \ldots + \frac{x^{n-1}}{(n-1)!}\)以及\(-\frac{x^{n}}{n!} = -f(x) + f'(x)\)。请验证条件 i)–iv)\CJKecglue
 \OriginalAnchor{249}%
-全部成立。\BookMarginHint{55}列出符号表
+全部成立。\BookMarginHint{60}列出符号表
 \begingroup\widowpenalty=10000\par\endgroup
 \begingroup\setlength{\tabcolsep}{3pt}\small\renewcommand{\arraystretch}{1.13}
 \par\nopagebreak[4]\smallskip\noindent\makebox[\linewidth][c]{%
@@ -1463,9 +1463,9 @@ f (z) = (a _ {0} + \delta_ {0}) z ^ {n} + (a _ {1} + \delta_ {1}) z ^ {n - 1} + 
 \OriginalParagraphAnchor{254}%
 \textbf{\thesubsection\quad 多项式根的计算}\quad 完整解决根的定位问题需要相当多的工作，尤其是连复根也一并考虑时，区间就得换成复平面上的区域。这里只简述已定位的根怎样计算到指定的精度。
 
-设已知一个足够窄的区间\((a,b)\)，其中恰有一个实根\(c\)，且它是多项式\(f(x)\)的单根。设两个端点都不是根，则\(f(a)f(b)<0\)。\BookMarginHint{56}把这个区间等分成 10 份。若某个内部分点是根，便已找到\(c\)。否则恰有一段\((a_1,b_1)\)满足\(f(a_1)f(b_1)<0\)，因此\(c\in(a_1,b_1)\)。重复这一步。每次若找到根就停止，否则保留两端符号相反的那一段。经过\(k\)步，剩余区间的两个端点对根的近似误差均小于\((b-a)10^{-k}\)。这种试探法在精度要求不高、计算工具有限时很方便。每次分成 10 份是十进试探法，每次对半分是二分法。\footnote{译者注。若根正好落在内部的分点上，就不会有两端符号相反的一小段，此时计算已经结束。绝对误差取决于初始区间的长度。}
+设已知一个足够窄的区间\((a,b)\)，其中恰有一个实根\(c\)，且它是多项式\(f(x)\)的单根。设两个端点都不是根，则\(f(a)f(b)<0\)。\BookMarginHint{61}把这个区间等分成 10 份。若某个内部分点是根，便已找到\(c\)。否则恰有一段\((a_1,b_1)\)满足\(f(a_1)f(b_1)<0\)，因此\(c\in(a_1,b_1)\)。重复这一步。每次若找到根就停止，否则保留两端符号相反的那一段。经过\(k\)步，剩余区间的两个端点对根的近似误差均小于\((b-a)10^{-k}\)。这种试探法在精度要求不高、计算工具有限时很方便。每次分成 10 份是十进试探法，每次对半分是二分法。\footnote{译者注。若根正好落在内部的分点上，就不会有两端符号相反的一小段，此时计算已经结束。绝对误差取决于初始区间的长度。}
 
-罗巴切夫斯基法适用范围广，计算却颇为费力。它可以同时逼近所有根，包括复根，而且无需先把根逐个分隔开来。反复平方主要给出根的模，区分等模根还需其他步骤。\BookMarginHint{57}
+罗巴切夫斯基法适用范围广，计算却颇为费力。它可以同时逼近所有根，包括复根，而且无需先把根逐个分隔开来。反复平方主要给出根的模，区分等模根还需其他步骤。\BookMarginHint{62}
 
 广泛使用的另一种方法是线性插值法，也叫试位法。用\(c_{(1)}\)作为根的近似值，它把区间\((a, b)\)分成两段，两段的长度分别与\(|f(a)|\)和\(|f(b)|\)成正比。换言之，
 \begin{equation*}
@@ -1488,7 +1488,7 @@ L(x)=f(c_0)+f^{\prime}(c_0)(x-c_0).
 \begin{equation}\label{book:equation:6:4:12:1}
 c _ {k + 1} = c _ {k} - \frac {f (c _ {k})}{f ^ {\prime} (c _ {k})}, \quad k = 0, 1, 2, \dots
 \end{equation}
-假定递推式 \eqref{book:equation:6:4:12:1} 的各项都定义明确，并且\(c_k\to\bar c\)（\(k\to\infty\)）。把式 \eqref{book:equation:6:4:12:1} 改写为\((c_k-c_{k+1})f'(c_k)=f(c_k)\)。两边取极限，由连续性得\(f(\bar c)=0\)。若起始点\(c_0\)选得合适，各项都会留在\(c\)的某个闭邻域内。这个邻域包含在\((a,b)\)中，因此\(\bar c=c\)。图 \ref{book:figure:28} 画出了一阶导数\(f'(x)\)和二阶导数\(f''(x)\)在区间\((a,b)\)上的符号组合所对应的四种典型情形之一。其余情形留给读者自行分析。\BookMarginHint{58}
+假定递推式 \eqref{book:equation:6:4:12:1} 的各项都定义明确，并且\(c_k\to\bar c\)（\(k\to\infty\)）。把式 \eqref{book:equation:6:4:12:1} 改写为\((c_k-c_{k+1})f'(c_k)=f(c_k)\)。两边取极限，由连续性得\(f(\bar c)=0\)。若起始点\(c_0\)选得合适，各项都会留在\(c\)的某个闭邻域内。这个邻域包含在\((a,b)\)中，因此\(\bar c=c\)。图 \ref{book:figure:28} 画出了一阶导数\(f'(x)\)和二阶导数\(f''(x)\)在区间\((a,b)\)上的符号组合所对应的四种典型情形之一。其余情形留给读者自行分析。\BookMarginHint{63}
 
 刚才描述的\Term{牛顿法}{Newton's method}是最常用、收敛最快的方法之一。用分析学的初等方法可以证明，若
 \begin{equation*}
@@ -1508,7 +1508,7 @@ c _ {k + 1} = c _ {k} - \frac {f (c _ {k})}{f ^ {\prime} (c _ {k})}, \quad k = 0
 \OriginalParagraphAnchor{256}%
 \textbf{\thesubsection\quad 整系数多项式的有理根}\quad 第 \ref{book:chapter:5} 章第 \ref{book:section:5:3} 节第 \ref{book:subsection:5:3:4} 小节曾讨论\(\mathbb{Q}\)与\(\mathbb{Z}\)上的多项式，研究如何把给定多项式分解为\(\mathbb{Q}\)上的不可约因子的乘积。现在只考虑一个简单得多的问题，怎样找出多项式\(f \in \mathbb{Q}[X]\)的有理线性因子，实质上就是寻找它的有理根。把\(f\)乘以各系数的公分母，就得到\(\mathbb{Z}[X]\)中的多项式，因此不妨从一开始就只考虑整系数多项式。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:4:theorem:6}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设既约分数\(p/q\)是多项式\(f(X)=a_{0}X^{n}+a_{1}X^{n-1}+\ldots+a_{n}\in\mathbb{Z}[X], a_{0}a_{n}\neq0\)的一个根。\BookMarginHint{59}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:4:theorem:6}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设既约分数\(p/q\)是多项式\(f(X)=a_{0}X^{n}+a_{1}X^{n-1}+\ldots+a_{n}\in\mathbb{Z}[X], a_{0}a_{n}\neq0\)的一个根。\BookMarginHint{64}
 
 那么\(p\mid a_n\)且\(q\mid a_0\)。
 

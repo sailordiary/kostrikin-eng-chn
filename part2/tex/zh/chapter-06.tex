@@ -323,7 +323,7 @@ f_k^{\prime s}=\sum_{i,j} a_k^i f_i^j b_j^s,
 
 \refstepcounter{subsection}\label{book:subsection:6:1:5}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 空间的张量积}{5 空间的张量积}}
-\textbf{\thesubsection\quad 空间的张量积}\quad 张量的张量积运算可以自然推广，在微分几何、群表示论和数学物理中有许多应用。我们大概不会用到最一般的情形（既然如此，何必过早引入它呢？），这里仅讨论本身已颇有意思的向量空间的张量积构造。这一构造将在 [IA~III] 中用到。
+\textbf{\thesubsection\quad 空间的张量积}\quad 张量的张量积运算可以自然推广，在微分几何、群表示论和数学物理中有许多应用。我们大概不会用到最一般的情形（既然如此，何必过早引入它呢？），这里仅讨论本身已颇有意思的向量空间的张量积构造。这一构造将在 [IA~III] 中用到。\BookMarginHint{55}
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:1:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{设 \(V\)、\(W\) 是域 \(\mathfrak{K}\) 上任意维的向量空间。则存在向量空间 \(T\)（定义在域 \(\mathfrak{K}\) 上）和双线性映射 \(\tau:V\times W\to T\)，满足下列条件。}
 
@@ -350,7 +350,7 @@ T=\langle\tau(\mathbf{v},\mathbf{w})\mid\mathbf{v}\in V,\ \mathbf{w}\in W\rangle
 
 \BookHangingLabel{0}{c)}对任意二元组 \((\tau',T')\)，其中的双线性映射为 \(\tau':V\times W\to T'\)，定义线性映射 \(\sigma:T\to T'\)，令 \(\sigma\bigl(\sum\gamma_{ij}\mathbf{t}_{ij}\bigr)=\sum\gamma_{ij}\tau'(\mathbf{e}_i,\mathbf{f}_j)\)，其中 \(\gamma_{ij}\in\mathfrak{K}\)。由 a) 和 b) 可得 \(\tau'(\mathbf{v},\mathbf{w})=\sum\alpha_i\beta_j\tau'(\mathbf{e}_i,\mathbf{f}_j)=\sigma\bigl(\sum\alpha_i\beta_j\mathbf{t}_{ij}\bigr)=\sigma(\tau(\mathbf{v},\mathbf{w}))\)。反过来，若 \(\sigma(\tau(\mathbf{v},\mathbf{w}))=\tau'(\mathbf{v},\mathbf{w})\)，则 \(\sigma(\mathbf{t}_{ij})=\sigma(\tau(\mathbf{e}_i,\mathbf{f}_j))=\tau'(\mathbf{e}_i,\mathbf{f}_j)\)。
 
-\BookHangingLabel{0}{d)}假设有两个具有泛性质的二元组 \((\tau,T)\)、\((\tau',T')\)，不难看出，两个线性映射 \(\sigma:T\to T'\)、\(\sigma':T'\to T\) 是互逆的同构，满足 \(\sigma'\circ\sigma=e_T\) 和 \(\sigma\circ\sigma'=e_{T'}\)。\BookMarginHint{51}因此 \(T\cong T'\)，且同构 \(\sigma:T\to T'\) 具有定理所述的性质。 \BookProofEnd{}
+\BookHangingLabel{0}{d)}假设有两个具有泛性质的二元组 \((\tau,T)\)、\((\tau',T')\)，不难看出，两个线性映射 \(\sigma:T\to T'\)、\(\sigma':T'\to T\) 是互逆的同构，满足 \(\sigma'\circ\sigma=e_T\) 和 \(\sigma\circ\sigma'=e_{T'}\)。\BookMarginHint{56}因此 \(T\cong T'\)，且同构 \(\sigma:T\to T'\) 具有定理所述的性质。 \BookProofEnd{}
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:6:1:definition:5}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}二元组 \((\tau,T)\) 由给定的向量空间 \(V\) 和 \(W\) 唯一确定（在同构意义下），称为这两个空间的张量积。
 
@@ -414,7 +414,7 @@ U\otimes(V\oplus W)\cong(U\otimes V)\oplus(U\otimes W).
 \mathcal{A}\otimes\lambda\mathcal{B}=\lambda\mathcal{A}\otimes\mathcal{B}=\lambda(\mathcal{A}\otimes\mathcal{B}).
 \end{gathered}
 \end{equation*}
-这些关系留给读者验证。\BookMarginHint{52}
+这些关系留给读者验证。\BookMarginHint{57}
 
 仍设 \(V=\langle\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\rangle\)，\(W=\langle\mathbf{f}_1,\ldots,\allowbreak \mathbf{f}_m\rangle\)。要求出矩阵 \(A\otimes B\)，其大小为 \(nm\times nm\)，对应于算子 \(\mathcal{A}\otimes\mathcal{B}\) 在下列基下的表示
 \begin{equation*}
@@ -493,7 +493,7 @@ a(b\otimes\mathbf{x})=(ab)\otimes\mathbf{x},\qquad a,b\in\mathfrak{L},\qquad\mat
 
 \BookExerciseStart{4}{}{book:statement:6:1:exercise:4}设 \(\dim V>1\)，\(\dim W>1\)。证明张量积 \(V\otimes W\) 中存在无法写成 \(\mathbf{v}\otimes\mathbf{w}\) 的元素。
 
-\BookExerciseStart{5}{}{book:statement:6:1:exercise:5}设 \(A\)、\(B\) 为可逆方阵。写出 \(A\otimes B\) 的逆矩阵。
+\BookExerciseStart{5}{}{book:statement:6:1:exercise:5}设 \(A\)、\(B\) 为可逆方阵。求 \(A\otimes B\) 的逆矩阵。
 
 \BookExerciseStart{6}{}{book:statement:6:1:exercise:6}比较
 \begin{equation*}
@@ -684,7 +684,7 @@ f_V(\mathbf{a},\mathbf{b})=\sum_{i,j,s,k}\alpha^i\beta^j\gamma_{jk}^s\gamma_{is}
 \end{equation}
 这种写法与力矩的坐标表达式相同。
 
-利用公式 \eqref{book:equation:6:2:6:1}，可以直接验证内积 \eqref{book:equation:6:2:5:1} 具有“结合性”\BookMarginHint{53}
+利用公式 \eqref{book:equation:6:2:6:1}，可以直接验证内积 \eqref{book:equation:6:2:5:1} 具有“结合性”\BookMarginHint{58}
 \begin{equation}\label{book:equation:6:2:7:1}
 \bigl([\mathbf{a},\mathbf{b}]\mid\mathbf{c}\bigr)
 =\bigl(\mathbf{a}\mid[\mathbf{b},\mathbf{c}]\bigr).
@@ -1560,7 +1560,7 @@ P\wedge\mathbf{x}=f(\mathbf{x})\cdot\mathbf{e}_1\wedge\ldots\wedge\mathbf{e}_n,\
 \begin{equation*}
 \mathbf{a}\wedge\mathbf{b}\wedge\mathbf{x}=(\mathbf{c}\mid\mathbf{x})\cdot\mathbf{e}_1\wedge\mathbf{e}_2\wedge\mathbf{e}_3,
 \end{equation*}
-其中 \((\mathbf{c}\mid\mathbf{x})=f(\mathbf{x})\)。可以验证，\(\mathbf{c}=[\mathbf{a},\mathbf{b}]\) 就是向量 \(\mathbf{a}\) 与 \(\mathbf{b}\) 的叉积。\BookMarginHint{54}
+其中 \((\mathbf{c}\mid\mathbf{x})=f(\mathbf{x})\)。可以验证，\(\mathbf{c}=[\mathbf{a},\mathbf{b}]\) 就是向量 \(\mathbf{a}\) 与 \(\mathbf{b}\) 的叉积。\BookMarginHint{59}
 
 显然，\(P\wedge P=0\) 对任何次数 \(p\geqslant1\) 的可分解 \(p\)-向量 \(P\) 都成立。对于双向量 \((p=2)\)，条件 \(P\wedge P=0\) 也足以保证其可分解。
 
@@ -1612,7 +1612,7 @@ P=\mathbf{e}_1\wedge\mathbf{a}+Q=\mathbf{e}_1\wedge\mathbf{a}+\alpha\mathbf{b}\w
 &\qquad\qquad{}+P^{23}\mathbf{e}_2\wedge\mathbf{e}_3+P^{24}\mathbf{e}_2\wedge\mathbf{e}_4+P^{34}\mathbf{e}_3\wedge\mathbf{e}_4
 \end{aligned}
 \end{equation*}
-\emph{可分解，当且仅当它的坐标 \(P^{ij}\) 满足关系式\BookMarginHint{55}}
+\emph{可分解，当且仅当它的坐标 \(P^{ij}\) 满足关系式\BookMarginHint{60}}
 \begin{equation}\label{book:equation:6:3:23:1}
 P^{12}P^{34}-P^{13}P^{24}+P^{14}P^{23}=0.
 \end{equation}

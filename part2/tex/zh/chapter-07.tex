@@ -176,7 +176,7 @@
 \begin{equation*}
 (\mathcal{E}-\mathcal{A})^{-1}=\mathcal{E}+\mathcal{A}+\cdots+\mathcal{A}^{m-1},
 \end{equation*}
-直接验证即可。\BookMarginHint{56}现在设 \(V\) 是任意巴拿赫空间，\(\mathcal{A}\colon V\to V\) 是范数满足 \(\|\mathcal{A}\|<1\) 的线性算子。此时算子 \(\mathcal{E}-\mathcal{A}\) 在 \(\mathcal{B}(V)\) 中仍然可逆，且 \((\mathcal{E}-\mathcal{A})^{-1}=\sum_{i\geqslant0}\mathcal{A}^i\)。事实上，级数 \(\sum_{i\geqslant0}\mathcal{A}^i\) 的收敛性来自几何级数 \(\sum_{i\geqslant0}\|\mathcal{A}\|^i\) 的收敛性。这里 \(\mathcal{A}^0\) 表示单位算子 \(\mathcal{E}\)。这个几何级数的各项分别给出级数 \(\sum_{i\geqslant0}\|\mathcal{A}^i\|\) 各项的上界。设 \(\mathcal{B}\) 是级数 \(\sum_{i\geqslant0}\mathcal{A}^i\) 的和。那么 \(\mathcal{BA}=\mathcal{AB}\) 是级数 \(\sum_{i\geqslant1}\mathcal{A}^i\) 的和。这意味着
+直接验证即可。\BookMarginHint{61}现在设 \(V\) 是任意巴拿赫空间，\(\mathcal{A}\colon V\to V\) 是范数满足 \(\|\mathcal{A}\|<1\) 的线性算子。此时算子 \(\mathcal{E}-\mathcal{A}\) 在 \(\mathcal{B}(V)\) 中仍然可逆，且 \((\mathcal{E}-\mathcal{A})^{-1}=\sum_{i\geqslant0}\mathcal{A}^i\)。事实上，级数 \(\sum_{i\geqslant0}\mathcal{A}^i\) 的收敛性来自几何级数 \(\sum_{i\geqslant0}\|\mathcal{A}\|^i\) 的收敛性。这里 \(\mathcal{A}^0\) 表示单位算子 \(\mathcal{E}\)。这个几何级数的各项分别给出级数 \(\sum_{i\geqslant0}\|\mathcal{A}^i\|\) 各项的上界。设 \(\mathcal{B}\) 是级数 \(\sum_{i\geqslant0}\mathcal{A}^i\) 的和。那么 \(\mathcal{BA}=\mathcal{AB}\) 是级数 \(\sum_{i\geqslant1}\mathcal{A}^i\) 的和。这意味着
 \begin{equation*}
 \mathcal{B}(\mathcal{E}-\mathcal{A})=(\mathcal{E}-\mathcal{A})\mathcal{B}=\mathcal{E},
 \end{equation*}
@@ -224,7 +224,7 @@ f(t+a)&=\left\{\mathcal{E}+\frac{1}{1!}a\mathcal{D}_{t}+\frac{1}{2!}(a\mathcal{D
 &=(\exp a\mathcal{D}_{t})f(t).
 \end{aligned}
 \end{equation*}
-由于 \(a\mathcal{D}_{t}\) 在 \(V\) 上幂零，\(\exp a\mathcal{D}_{t}\) 的级数在有限项后终止，可写成有限和。这是幂零算子的一般性质。这里 \(\exp a\mathcal{D}_{t}=\mathcal{H}_{a}\) 是平移量为 \(a\in\mathbb{R}\) 的\Term{平移算子}{shift operator}，将 \(f(t)\) 变为 \(f(t+a)\)。它的线性性可直接验证。\BookMarginHint{57}
+由于 \(a\mathcal{D}_{t}\) 在 \(V\) 上幂零，\(\exp a\mathcal{D}_{t}\) 的级数在有限项后终止，可写成有限和。这是幂零算子的一般性质。这里 \(\exp a\mathcal{D}_{t}=\mathcal{H}_{a}\) 是平移量为 \(a\in\mathbb{R}\) 的\Term{平移算子}{shift operator}，将 \(f(t)\) 变为 \(f(t+a)\)。它的线性性可直接验证。\BookMarginHint{62}
 
 我们已经知道，在基\footnote{译者注。 原书将基向量误作 \(t^i/(n-i)!\)。修正后的基满足 \(D_te_1=0\)，且当 \(i\geqslant2\) 时有 \(D_te_i=e_{i-1}\)。}
 \begin{equation*}
@@ -355,7 +355,7 @@ A=\begin{pmatrix}x&-y\\y&x\end{pmatrix}.
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:1:theorem:6}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{设 \(\lambda_1,\lambda_2,\ldots,\allowbreak \lambda_n\) 是矩阵 \(A\in M_n(\mathbb{C})\) 的特征根，各根按其代数重数计入（即 \(\lambda_i\) 可以有重复）。}
 
-\emph{那么矩阵 \(\exp A\) 的特征根为\BookMarginHint{58}}
+\emph{那么矩阵 \(\exp A\) 的特征根为\BookMarginHint{63}}
 \begin{equation*}
 \exp\lambda_1,\ \exp\lambda_2,\ \ldots,\ \exp\lambda_n.
 \end{equation*}
@@ -552,7 +552,7 @@ J_n(\lambda)^k=\lambda^k\sum_{j=0}^{\min(k,n-1)}\binom{k}{j}\lambda^{-j}N^j.
 \begin{enumerate}
 \renewcommand{\labelenumi}{\theenumi)}
 \item 
-\(r(\mathcal{A})=\lim_{k\to\infty}\|\mathcal{A}^k\|^{1/k}\)。\BookMarginHint{59}
+\(r(\mathcal{A})=\lim_{k\to\infty}\|\mathcal{A}^k\|^{1/k}\)。\BookMarginHint{64}
 
 \item 
 \(r(\mathcal{A})\leqslant\|\mathcal{A}^k\|^{1/k}\leqslant\|\mathcal{A}\|\)（见定理 \ref{book:statement:7:1:theorem:3} 的\hyperref[book:statement:7:1:corollary:unnumbered:p301]{推论}）。
@@ -794,7 +794,7 @@ f(x_1,\ldots,x_n)=\sum_{j=1}^{n}\pi_jx_j.
 
 在进一步讨论一般线性规划问题的几何解释之前，先来看一个具体的经济实例。
 
-\BookStatementStart\BookStatementLabel{book:statement:7:3:example:unnumbered}{例}\textbf{\BookStatementHead{neutral}{例}。} 假设有一家名为 MBRB 的公司，生产机动艇和水上巴士两类产品，分别简称 MB 和 RB。公司有四类设备，产能各自固定，分别用于组装 MB、组装 RB、组装发动机及冲压金属板材。问题是，公司应当生产多少艘机动艇和多少艘水上巴士？\BookMarginHint{60}MB 或 RB 带来的利润取决于相应产品的市场价格以及公司的固定\CJKglue
+\BookStatementStart\BookStatementLabel{book:statement:7:3:example:unnumbered}{例}\textbf{\BookStatementHead{neutral}{例}。} 假设有一家名为 MBRB 的公司，生产机动艇和水上巴士两类产品，分别简称 MB 和 RB。公司有四类设备，产能各自固定，分别用于组装 MB、组装 RB、组装发动机及冲压金属板材。问题是，公司应当生产多少艘机动艇和多少艘水上巴士？\BookMarginHint{65}MB 或 RB 带来的利润取决于相应产品的市场价格以及公司的固定\CJKglue
 \OriginalAnchor{317}%
 成本。假设在合理的产量范围内，市场价格和平均可变生产成本（经济学中的两个常见概念）都不随产量变动。具体来说，设一艘机动艇的市场价格为 70 000 卢布，一艘水上巴士的市场价格为 125 000 卢布。MB 的平均可变生产成本为 65 500 卢布，RB 的平均可变生产成本为 120 000 卢布。
 
@@ -898,7 +898,7 @@ S=\{\dot{a}\mid f_i(\dot{a})\geqslant0;\;1\leqslant i\leqslant m\}
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
 \begin{BookExercises}
-\BookExerciseStart{1}{}{book:statement:7:3:exercise:1}证明每个有界多面体都是其顶点集的凸包。\BookMarginHint{61}
+\BookExerciseStart{1}{}{book:statement:7:3:exercise:1}证明每个有界多面体都是其顶点集的凸包。\BookMarginHint{66}
 
 \BookExerciseStart{2}{}{book:statement:7:3:exercise:2}利用习题 1 和第 \ref{book:chapter:4} 章第 \ref{book:section:4:3} 节的定理 \ref{book:statement:4:3:theorem:13}，证明非空有界多面体上的线性泛函在该多面体的某个顶点取到最大值。\footnote{译者注。 本节定义允许空多面体，空多面体没有顶点。}
 
@@ -1315,7 +1315,7 @@ S^{n-1}\colon y_1^2+y_2^2+\cdots+y_n^2=1
 \end{equation}
 闭球全部包含在仿射坐标卡内，射影运动将闭弦连续且双射地映到像弦。沿 \(\widetilde{\mathbf b}_1\) 的像指向 \(\widetilde{\mathbf b}_2\) 的像给像弦定向。这样，运动在闭弦上的限制严格递增，两个内点和两个边界点的顺序正好是 \eqref{book:equation:7:5:7:1} 所要求的顺序。因此 (8) 左边就是两个像点的 \(\Delta\) 值。\BookProofEnd{}\footnote{译者注。 原书在讨论反序时只调换了两个边界点。若固定仿射坐标的方向，反序会同时颠倒四个点的次序。}
 
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:5:definition:3}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} \Term{罗巴切夫斯基距离}{Lobachevsky distance}是对两点 \(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2\in\widetilde{\Lambda}\) 定义的如下量
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:5:definition:3}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} \Term{罗巴切夫斯基距离}{Lobachevsky distance}是对两点 \(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2\in\widetilde{\Lambda}\) 定义的如下量\BookMarginHint{67}
 \begin{equation}\label{book:equation:7:5:9:1}
 \rho(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)
 =\log\Delta(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2),
@@ -1333,7 +1333,7 @@ S^{n-1}\colon y_1^2+y_2^2+\cdots+y_n^2=1
 
 \BookHangingLabel{0}{4)}\(\rho(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_3)=\rho(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)+\rho(\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3)\)，条件是 \(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3\) 共线，且 \(\Phi_0(\widetilde{\mathbf{a}}_2)\) 位于 \(\Phi_0(\widetilde{\mathbf{a}}_1)\) 和 \(\Phi_0(\widetilde{\mathbf{a}}_3)\) 之间。
 
-证明最后一条，只需验证等式\BookMarginHint{62}
+证明最后一条，只需验证等式
 \begin{equation*}
 \Delta(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_3)=
 \Delta(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)\cdot
@@ -1345,7 +1345,7 @@ S^{n-1}\colon y_1^2+y_2^2+\cdots+y_n^2=1
 \renewcommand{\labelenumi}{\theenumi)}
 \setcounter{enumi}{4}
 \item 
-对任意三点 \(a,b,c\)，均有三角不等式 \(\rho(a,c)\leqslant\rho(a,b)+\rho(b,c)\)。\footnote{译者注。 原书此处遗漏了一般的三角不等式。取自然对数，令 \(d=\rho/2\)。选双曲面同一支 \(q(u)=-1\)、\(u_0>0\) 上的代表，则 \(\cosh d(u,v)=-f(u,v)\)。事实上，可把 \(v\) 移到 \(e_0\)，再写 \(u=(1,x)/\sqrt{1-t^2}\)，其中 \(t=\|x\|<1\)。这一径向交比为 \((1+t)/(1-t)\)，而 \(-f(u,e_0)=1/\sqrt{1-t^2}\)。对第三点 \(w\)，令 \(a=d(u,v)\)、\(b=d(v,w)\)。写 \(u=\cosh(a)v+u'\)、\(w=\cosh(b)v+w'\)，其中 \(u',w'\in v^\perp\)。两向量在 \(v^\perp\) 上正定型诱导的范数分别为 \(\sinh(a)\)、\(\sinh(b)\)。由柯西–施瓦茨不等式，\(-f(u,w)\leqslant\cosh(a)\cosh(b)+\sinh(a)\sinh(b)=\cosh(a+b)\)。双曲余弦在 \([0,\infty)\) 上递增，故三角不等式成立。}
+对任意三点 \(a,b,c\)，均有三角不等式 \(\rho(a,c)\leqslant\rho(a,b)+\rho(b,c)\)。\footnote{译者注。 原书此处遗漏了一般的三角不等式。取自然对数，令 \(d=\rho/2\)。选双曲面同一支 \(q(u)=-1\)、\(u_0>0\) 上的代表，则 \(\cosh d(u,v)=-f(u,v)\)。事实上，可把 \(v\) 移到 \(e_0\)，此时 \(u=(1,x)/\sqrt{1-t^2}\)，其中 \(t=\|x\|<1\)。这一径向交比为 \((1+t)/(1-t)\)，而 \(-f(u,e_0)=1/\sqrt{1-t^2}\)。对第三点 \(w\)，令 \(a=d(u,v)\)、\(b=d(v,w)\)。分别取平行于 \(v\) 和垂直于 \(v\) 的分量，得 \(u=\cosh(a)v+u'\)、\(w=\cosh(b)v+w'\)，其中 \(u',w'\in v^\perp\)。两向量在 \(v^\perp\) 上正定型诱导的范数分别为 \(\sinh(a)\)、\(\sinh(b)\)。由柯西–施瓦茨不等式，\(-f(u,w)\leqslant\cosh(a)\cosh(b)+\sinh(a)\sinh(b)=\cosh(a+b)\)。双曲余弦在 \([0,\infty)\) 上递增，故三角不等式成立。}
 
 \end{enumerate}
 值得注意的是，罗巴切夫斯基空间虽然「容纳」于一个球内，本身却是无界的。
@@ -1400,7 +1400,7 @@ f(x)=\log\frac{1-x}{1+x}
 
 与欧几里得几何中一样，垂线的唯一性由第 \hyperref[ref:lobachevsky-exterior-angle]{3} 条性质得出。\BookProofEnd{}
 
-由 6) 不难看出，垂线段比斜线段短。作为练习，请在 \(\widetilde{\Lambda}\) 中求点 \((a,b)\)（位于圆盘 \(x^2+y^2<1\) 内）到 \(x\) 轴的距离，再写出到 \(x\) 轴距离相同的点的轨迹方程。\BookMarginHint{63}
+由 6) 不难看出，垂线段比斜线段短。作为练习，请在 \(\widetilde{\Lambda}\) 中求点 \((a,b)\)（位于圆盘 \(x^2+y^2<1\) 内）到 \(x\) 轴的距离，再写出到 \(x\) 轴距离相同的点的轨迹方程。\BookMarginHint{68}
 
 因此，二维欧几里得几何中的许多定理，在二维罗巴切夫斯基几何中也成立。欧几里得平面上关于图形构形的所有定理，都由少数几条公理推出。这些公理表述点和直线最简单的性质，例如过任意两点有且仅有一条直线，直线上任取三点，有且仅有一点位于另外两点之间。可以逐条考察其中哪些公理在罗巴切夫斯基几何中依然成立。若每条公理都成立，由它们逻辑地推出的欧几里得几何中的所有定理，在罗巴切夫斯基几何中便也都成立。然而，罗巴切夫斯基几何遵循欧几里得几何的所有公理，只有平行公理例外。平行公理说，过一点 \(\dot{e}\)，若该点不在直线 \(\ell\) 上，至多能作一条不与 \(\ell\) 相交的直线。但从图 \ref{book:figure:26} 可以看到，平行公理在罗巴切夫斯基几何中不成立。因此，通常的证明依赖这条公理的定理，在罗巴切夫斯基几何中可能不成立。罗巴切夫斯基几何的存在及其无矛盾性，说明平行公理无法从欧几里得几何的其余公理推出。
 
@@ -1572,7 +1572,7 @@ cA+dC=(c-d)A+d(A+C),\\
 cB+dD=(a-d)(A-D)-(a-c)(A+B)+a(B+D)-(c-d)A
 \end{gathered}
 \end{equation*}
-可以看出，两个 \(2\times2\) 矩阵相乘时，元素任意（元素本身也可以是矩阵），只做 \(7\) 次乘法即可（通常需 \(8\) 次），代价是加法增至 \(18\) 次（通常为 \(4\) 次）。把 \(n=2^k\) 阶矩阵各分为四个 \(2^{k-1}\times 2^{k-1}\) 的块，应用同一方法，再对 \(k\) 作简单归纳，不难证明乘积可用 \(7^k\) 次乘法和 \(6(7^k-4^k)\) 次加法求出。\BookMarginHint{64}现在令 \(n\) 为任意大的自然数。在 \(n\) 阶矩阵中补零，把阶数向上补到最小的 \(2^k\)，可知两矩阵相乘只需 \(O(n^{\log_2 7})\) 次运算，其中 \(\log_2 7\approx 2.81\)（V. Strassen，1969 年）。
+可以看出，两个 \(2\times2\) 矩阵相乘时，元素任意（元素本身也可以是矩阵），只做 \(7\) 次乘法即可（通常需 \(8\) 次），代价是加法增至 \(18\) 次（通常为 \(4\) 次）。把 \(n=2^k\) 阶矩阵各分为四个 \(2^{k-1}\times 2^{k-1}\) 的块，应用同一方法，再对 \(k\) 作简单归纳，不难证明乘积可用 \(7^k\) 次乘法和 \(6(7^k-4^k)\) 次加法求出。\BookMarginHint{69}现在令 \(n\) 为任意大的自然数。在 \(n\) 阶矩阵中补零，把阶数向上补到最小的 \(2^k\)，可知两矩阵相乘只需 \(O(n^{\log_2 7})\) 次运算，其中 \(\log_2 7\approx 2.81\)（V. Strassen，1969 年）。
 
 后来，科珀史密斯（Don Coppersmith）和维诺格拉德（Shmuel Winograd，1982 年）证明，只需 \(O(n^{2.50})\) 次运算。以下猜想仍未解决。
 
@@ -1625,7 +1625,7 @@ cB+dD=(a-d)(A-D)-(a-c)(A+B)+a(B+D)-(c-d)A
 
 若能做到，就称李代数 \(\mathcal{L}\) 有一个\textbf{正交分解}（orthogonal decomposition，简称 OD）。OD 的存在性关系到有限群和整格等理论中的应用。参见 Kostrikin A I, Tiep P H. Orthogonal decompositions and integral lattices[M]. Berlin: Walter de Gruyter, 1994.
 
-\BookStatementStart\BookStatementLabel{book:statement:7:6:conjecture:unnumbered:p341}{猜想}\textbf{\BookStatementHead{neutral}{猜想}。}\emph{李代数 \(\mathcal{L}=\mathfrak{sl}(n,\mathbb{C})\) 存在 OD，当且仅当 \(n=p^k\) 是某个素数 \(p\) 的幂。\BookMarginHint{65}}
+\BookStatementStart\BookStatementLabel{book:statement:7:6:conjecture:unnumbered:p341}{猜想}\textbf{\BookStatementHead{neutral}{猜想}。}\emph{李代数 \(\mathcal{L}=\mathfrak{sl}(n,\mathbb{C})\) 存在 OD，当且仅当 \(n=p^k\) 是某个素数 \(p\) 的幂。\BookMarginHint{70}}
 
 猜想的一个方向已经证明。对每个 \(n=p^k\) 都已经构造出 OD。尚需证明，当 \(n\neq p^k\) 时无法构造 OD。显然，\(n=6\) 是仍需证明或否定该猜想的最小整数。那么，是否存在 7 个两两正交的 5 维向量子空间 \(\mathcal{H}_i\)，使它们在 \(\mathfrak{sl}(6,\mathbb{C})\) 中满足条件 \eqref{book:equation:7:6:1:1}？这个问题看起来相当具体，却至今未能解决。
 
@@ -1688,7 +1688,7 @@ P3. \emph{存在四个点，其中任意三点均不共线。}
 
 \emph{每组基 \(B_i\) 都可以重排，记为 \(B_i=(\mathbf{b}_{i1},\mathbf{b}_{i2},\ldots,\allowbreak \mathbf{b}_{in})\)，使向量组 \(C_j=(\mathbf{b}_{1j},\mathbf{b}_{2j},\ldots,\allowbreak \mathbf{b}_{nj})\)（\(1\leqslant j\leqslant n\)）也都是 \(V\) 的基。}
 
-换句话说，适当重排以后，矩阵 \(B=(\mathbf{b}_{ij})\) 的每一行和每一列都由一组基向量组成。只取 \(n=3\) 就得到一道小习题。\BookMarginHint{66}对任意 \(n\)，这个与不变量理论有关的猜想\CJKglue
+换句话说，适当重排以后，矩阵 \(B=(\mathbf{b}_{ij})\) 的每一行和每一列都由一组基向量组成。只取 \(n=3\) 就得到一道小习题。\BookMarginHint{71}对任意 \(n\)，这个与不变量理论有关的猜想\CJKglue
 \OriginalAnchor{343}%
 仍未得到证明。不过已经知道，在特征零的域上，对每个偶数 \(n\)，均可由下面的猜想 \ref{book:statement:7:6:conjecture:2} 推出猜想 \ref{book:statement:7:6:conjecture:1}。猜想 \ref{book:statement:7:6:conjecture:2} 涉及另一种由来已久的组合对象。\footnote{译者注。 原书遗漏了这个推论的域特征条件。在正特征下，同一论证要求拉丁方的符号和在基域中仍非零。}
 

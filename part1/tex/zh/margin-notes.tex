@@ -1,4 +1,4 @@
-\BookMarginNoteText{1}{令 \(s=3x\)。利用 \(\varepsilon^3=1\) 和 \(1+\varepsilon+\varepsilon^2=0\)，将式 (3) 中三个和对应的一次因式相乘，得 \(s^3-3uvs-u^3-v^3\)。代入 \(uv=-3p\) 和 \(u^3+v^3=-27q\)，所得为 \(27(x^3+px+q)\)，所以三式也正确计入重根。}
+\BookMarginNoteText{1}{令 \(s=3x=u+v\)。由 \(s^3=u^3+v^3+3uvs\)，取 \(uv=-3p\) 就能消去一次项，剩下 \(u^3+v^3=-27q\)。于是 \(u^3,v^3\) 可由和与积确定。用三次单位根成对选取立方根，保持 \(uv\) 不变，就得到式 (3) 的三根，计入重数。}
 \BookMarginNoteText{2}{\textbf{阿贝尔–鲁菲尼定理}（Abel–Ruffini theorem）。这里讨论的是系数作为参数的一般方程。}
 \BookMarginNoteText{3}{先把边界温度取为零。若一个内点的温度绝对值非零且最大，平均关系迫使四邻与它同温。沿一个方向把同一温度传到边界，便得矛盾。故齐次系统只有零解，而系数矩阵是方阵，所以给定边界温度时解存在且唯一。}
 \BookMarginNoteText{4}{\textbf{LU 分解}（LU factorization）。方阵消元时若无须换行，将消元乘子存入单位下三角矩阵 \(L\)，即可将所得上三角矩阵 \(U\) 与 \(L\) 合成 \(A=LU\)。有换行时则写成 \(PA=LU\)，其中 \(P\) 是行置换矩阵。}
@@ -20,7 +20,7 @@
 \BookMarginNoteText{20}{把第 \((i,j)\) 项 \(\sum_k d_{ik}(a_{kj}+b_{kj})\) 按实数的分配律拆成两和，分别是 \(DA\) 与 \(DB\) 的第 \((i,j)\) 项。}
 \BookMarginNoteText{21}{矩阵积的第 \((i,j)\) 项是 \(\sum_k a_{ik}b_{kj}\)。标量 \(\lambda\) 可以乘在求和号外，也可以借助分配律和交换律乘在每项的 \(a_{ik}\) 或 \(b_{kj}\) 上。}
 \BookMarginNoteText{22}{当 \(m=1\) 时，式 (16) 由 \(f_0=0\)、\(f_1=f_2=1\) 得到。右乘 \(A\) 会把第二列移作第一列，并把两列之和作为新第二列，斐波那契递推式便给出下一次幂。}
-\BookMarginNoteText{23}{因 \(\det B=1\)，交换对角元并令非对角元变号即得 \(B^{-1}\)。由 \(\lambda_1+\lambda_2=1\) 和 \(\lambda_1\lambda_2=-1\) 验得 \(BA\) 的第 \(i\) 行为 \(B\) 同一行的 \(\lambda_i\) 倍，左乘 \(B^{-1}\) 即得所示分解。}
+\BookMarginNoteText{23}{要把 \(A^m\) 化为对角元取幂，先找行向量 \(w\) 满足 \(wA=\lambda w\)。取 \(w=(1,\lambda)\)，条件便是 \(\lambda^2=\lambda+1\)。两根各给一行，书中的 \(B\) 只是把这两行重新缩放。}
 \BookMarginNoteText{24}{\textbf{比内公式}（\mbox{Binet\textquoteright{}s} formula）。它用两个特征值的幂写出斐波那契数的通项。}
 \BookMarginNoteText{25}{左乘 \(F\) 后，第 \(i\) 行是 \(A\) 各行的线性组合，系数为 \(F\) 第 \(i\) 行的元素。将单位矩阵的两行交换、在 \((s,t)\) 处添上 \(\lambda\) 或把第 \(s\) 个对角元换成 \(\lambda\)，分别实现换行、加行与乘行。}
 \BookMarginNoteText{26}{记原来两行为 \(R,S\)。按所列两种顺序，所得行对分别为 \((R+S,R+2S)\) 与 \((2R+S,R+S)\)。若各自都使用原来的行，则得到 \((R+S,R+S)\)。}
@@ -49,14 +49,19 @@
 \BookMarginNoteText{49}{\textbf{贝祖等式}（\mbox{Bézout\textquoteright{}s} identity）。最大公因子可写成原来两个元素的线性组合。}
 \BookMarginNoteText{50}{先取前两个元素的最大公因子，再与下一个元素求最大公因子，依次做下去，保留的恰是全部元素的公因子。最小公倍数照样迭代。逐次代回二元贝祖等式，可将最后的最大公因子写成原元素的线性组合。}
 \BookMarginNoteText{51}{按绝对值或次数归纳，得到非零非可逆元的不可约分解。两类环的带余除法都给出贝祖等式，所以不可约元若整除乘积且不整除一个因子，就整除另一个。逐次消去相伴因子，便得唯一性。}
-\BookMarginNoteText{52}{当 \(A\) 为域时，令 \([a,b]\mapsto ab^{-1}\)。交叉相乘说明它定义明确，直接代入可见它保持加法、乘法，逆映射是 \(a\mapsto[a,1]\)。}
-\BookMarginNoteText{53}{同一分式的两种既约表示可由分子分母同乘非零常数相互得到，所以定义域和取值都相同。若两个有理函数相等，交叉相乘得差多项式在无穷多个点为零，故它是零多项式，原分式也相等。}
-\BookMarginNoteText{54}{\textbf{柯西根界}（\mbox{Cauchy\textquoteright{}s} root bound）。在这个半径之外，首项支配其余项，故所有根都在闭圆盘内。}
-\BookMarginNoteText{55}{区间不含 \(0\)，所以 \(f_2=-x^n/n!\) 无根，且按选取两端都不是 \(f_0\) 的根。若 \(f_1(c)=0\)，则 \(f_2(c)=-f_0(c)\ne0\)。若 \(f_0(c)=0\)，则 \(f_1(c)=f_2(c)\ne0\)，此时 \(f_0(x)f_1(x)/(x-c)\) 趋于 \(f_1(c)^2>0\)，得 iv)。}
-\BookMarginNoteText{56}{写成 \(f(x)=(x-c)g(x)\)。由于 \(c\) 是单根且区间内没有其他根，\(g\) 在闭区间上没有零点，保持同号，而 \(x-c\) 在两端异号。}
-\BookMarginNoteText{57}{书中的罗巴切夫斯基法在数值分析文献中也称\textbf{格雷费迭代}（Graeffe iteration）。其基本步骤是将各根平方。}
-\BookMarginNoteText{58}{记 \(N(x)\) 为牛顿迭代的下一点。若 \(x\ne c\)，泰勒公式给出 \(N(x)-c\) 与 \(f''(\xi)/f'(x)\) 同号，其中 \(\xi\) 在 \(x,c\) 之间。故两阶导数同号时下一点在根右侧，异号时在左侧。}
-\BookMarginNoteText{59}{\textbf{有理根定理}（rational root theorem）。根写成既约分数时，分子整除常数项，分母整除首项系数。}
-\BookMarginNoteText{60}{这是雅可比猜想的\textbf{三次齐次降阶}，见 Bass、Connell 与 Wright，\emph{Bull. Amer. Math. Soc.} 7（1982），287–330。 Yagzhev 也独立得到此归约。}
-\BookMarginNoteText{61}{这是\textbf{高斯–卢卡斯定理}（Gauss–Lucas theorem）的圆盘推论。一般而言，导数的零点位于原多项式零点的凸包内。}
-\BookMarginNoteText{62}{\textbf{斯梅尔中值猜想}（\mbox{Smale\textquoteright{}s} mean value conjecture）的精确常数版本。现状见本节第（b）项译者注。}
+\BookMarginNoteText{52}{模 \(p\) 有 \(X^p-1=(X-1)^p\)，所以原式模 \(p\) 是 \((X-1)^{p-1}\)。用 \(X+1\) 代替 \(X\)，便把这个根移到零，得到艾森斯坦判别法所需的系数，而常数项恰为 \(f(1)=p\)。}
+\BookMarginNoteText{53}{当 \(A\) 为域时，令 \([a,b]\mapsto ab^{-1}\)。交叉相乘说明它定义明确，直接代入可见它保持加法、乘法，逆映射是 \(a\mapsto[a,1]\)。}
+\BookMarginNoteText{54}{同一分式的两种既约表示可由分子分母同乘非零常数相互得到，所以定义域和取值都相同。若两个有理函数相等，交叉相乘得差多项式在无穷多个点为零，故它是零多项式，原分式也相等。}
+\BookMarginNoteText{55}{先求出能消掉首项的乘积。\(\mathbf{s}_k\) 的首项是 \(X_1\cdots X_k\)，故取其 \(b_k\) 次幂时，乘积中 \(X_j\) 的首项指数为 \(b_j+\cdots+b_n\)。令这个和等于 \(i_j\)，相减就得 \(b_j=i_j-i_{j+1}\)，其中 \(i_{n+1}=0\)。}
+\BookMarginNoteText{56}{先寻找低次乘子 \(u,v\)，使 \(uf+vg=0\)。将乘子系数视为未知数，乘以 \(X^j\) 只会移位原多项式的系数。把这些移位的系数排成方阵，行列式为零就表示这组齐次方程有非零解。}
+\BookMarginNoteText{57}{\textbf{柯西根界}（\mbox{Cauchy\textquoteright{}s} root bound）。在这个半径之外，首项支配其余项，故所有根都在闭圆盘内。}
+\BookMarginNoteText{58}{配对是为了让新次数 \(\binom n2\) 比偶数 \(n\) 少含一个因子 \(2\)，从而适用归纳。换两个参数，若复根来自同一对指标，两条一次方程便能恢复这对原根的和与积。}
+\BookMarginNoteText{59}{要让符号变化数只在经过 \(f\) 的根时减一。后面的负余式构造使辅助项过零时两邻项异号，变化数不动。在 \(f\) 的单根附近，\(ff'\) 由负变正，所以用导数作第二项恰好少计一次变号。}
+\BookMarginNoteText{60}{区间不含 \(0\)，所以 \(f_2=-x^n/n!\) 无根，且按选取两端都不是 \(f_0\) 的根。若 \(f_1(c)=0\)，则 \(f_2(c)=-f_0(c)\ne0\)。若 \(f_0(c)=0\)，则 \(f_1(c)=f_2(c)\ne0\)，此时 \(f_0(x)f_1(x)/(x-c)\) 趋于 \(f_1(c)^2>0\)，得 iv)。}
+\BookMarginNoteText{61}{写成 \(f(x)=(x-c)g(x)\)。由于 \(c\) 是单根且区间内没有其他根，\(g\) 在闭区间上没有零点，保持同号，而 \(x-c\) 在两端异号。}
+\BookMarginNoteText{62}{书中的罗巴切夫斯基法在数值分析文献中也称\textbf{格雷费迭代}（Graeffe iteration）。其基本步骤是将各根平方。}
+\BookMarginNoteText{63}{记 \(N(x)\) 为牛顿迭代的下一点。若 \(x\ne c\)，泰勒公式给出 \(N(x)-c\) 与 \(f''(\xi)/f'(x)\) 同号，其中 \(\xi\) 在 \(x,c\) 之间。故两阶导数同号时下一点在根右侧，异号时在左侧。}
+\BookMarginNoteText{64}{\textbf{有理根定理}（rational root theorem）。根写成既约分数时，分子整除常数项，分母整除首项系数。}
+\BookMarginNoteText{65}{这是雅可比猜想的\textbf{三次齐次降阶}，见 Bass、Connell 与 Wright，\emph{Bull. Amer. Math. Soc.} 7（1982），287–330。 Yagzhev 也独立得到此归约。}
+\BookMarginNoteText{66}{这是\textbf{高斯–卢卡斯定理}（Gauss–Lucas theorem）的圆盘推论。一般而言，导数的零点位于原多项式零点的凸包内。}
+\BookMarginNoteText{67}{\textbf{斯梅尔中值猜想}（\mbox{Smale\textquoteright{}s} mean value conjecture）的精确常数版本。现状见本节第（b）项译者注。}

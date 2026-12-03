@@ -104,7 +104,7 @@ f_C(X)f_C(Y)=C^{-1}X(CC^{-1})YC=C^{-1}(XY)C=f_C(XY).
 若多项式 \(f\) 零化 \(\mathbf v\)，将 \(f\) 除以 \(\mu_{\mathcal A,\mathbf v}\)。余式也零化 \(\mathbf v\)，而次数比极小多项式低，故只能为零。取 \(f=\mu_{\mathcal A}\)，得所求整除关系。
 
 \BookHangingLabel{1}{b)}
-零空间中取 \(\mathbf a=0\)，此时两个极小多项式均为 \(1\)。其余情形下，写 \(\mu_{\mathcal A}=\mu=\prod_j q_j\)，其中 \(q_j=p_j^{e_j}\)，各 \(p_j\) 为互异的首一不可约多项式。令 \(m_j=\mu/q_j\)。由于 \((\mu/p_j)(\mathcal A)\ne0\)，可取 \(w_j\) 使 \((\mu/p_j)(\mathcal A)w_j\ne0\)。置 \(v_j=m_j(\mathcal A)w_j\)，则
+零空间中取 \(\mathbf a=0\)，此时两个极小多项式均为 \(1\)。其余情形下，极小多项式可分解为 \(\mu_{\mathcal A}=\mu=\prod_j q_j\)，其中 \(q_j=p_j^{e_j}\)，各 \(p_j\) 为互异的首一不可约多项式。令 \(m_j=\mu/q_j\)。由于 \((\mu/p_j)(\mathcal A)\ne0\)，可取 \(w_j\) 使 \((\mu/p_j)(\mathcal A)w_j\ne0\)。置 \(v_j=m_j(\mathcal A)w_j\)，则
 \[
 q_j(\mathcal A)v_j=0,\qquad
 (q_j/p_j)(\mathcal A)v_j\ne0.
@@ -118,14 +118,14 @@ q_j(\mathcal A)v_j=0,\qquad
 由第一条等式，\(V_1\subseteq W+U\)。第二条等式给出 \(\mathcal P_2(W+U)=V_2\)。给定 \(v\in V\)，可取 \(y\in W+U\) 使 \(\mathcal P_2y=\mathcal P_2v\)。此时 \(v-y\in V_1\subseteq W+U\)，故 \(v\in W+U\)。
 
 \BookHangingLabel{1}{b)}
-将 \(\mathcal P_2\) 作用于 \(V=W+U\) 即得 \(V_2=W_2+\mathcal P_2(U)\)。若 \(v\in V_1\)，写 \(v=w+u\)，其中 \(w=w_1+w_2\in W_1\oplus W_2\)、\(u\in U\)。则 \(0=w_2+\mathcal P_2u\)。由 \(\mathcal P_2(U)\cap W_2=\{0\}\)，有 \(w_2=0\)、\(u\in V_1\)，故 \(V_1=W_1+(U\cap V_1)\)。同样地，若 \(w\in W\cap U\)，则 \(\mathcal P_2w\in W_2\cap\mathcal P_2(U)=\{0\}\)，故 \(w\in W_1\cap U\)。反向包含显然成立。
+将 \(\mathcal P_2\) 作用于 \(V=W+U\) 即得 \(V_2=W_2+\mathcal P_2(U)\)。若 \(v\in V_1\)，可作分解 \(v=w+u\)，其中 \(w=w_1+w_2\in W_1\oplus W_2\)、\(u\in U\)。于是 \(0=w_2+\mathcal P_2u\)。由 \(\mathcal P_2(U)\cap W_2=\{0\}\)，有 \(w_2=0\)、\(u\in V_1\)，故 \(V_1=W_1+(U\cap V_1)\)。同样地，若 \(w\in W\cap U\)，则 \(\mathcal P_2w\in W_2\cap\mathcal P_2(U)=\{0\}\)，故 \(w\in W_1\cap U\)。反向包含显然成立。
 
 \BookSolution{2.2.11}
 先证明，在任意域上，迹为零的非标量算子均可表示为对角元全为零的矩阵。对维数归纳，维数 \(1\) 时迹零矩阵只能是零矩阵。设 \(A\) 非标量。必有 \(v,Av\) 线性无关，否则每条直线都不变，基向量 \(e_i\) 都是特征向量，而 \(e_i+e_j\) 也为特征向量迫使它们的特征值全相等。
 
 令 \(w_1=Av\)，取含 \(w_1\) 的 \(\mathfrak K v\) 的补空间 \(W\)，并把 \(w_1\) 补成 \(W\) 的一组基。令 \(B\) 为先在 \(W\) 上作用 \(A\)、再沿 \(\mathfrak K v\) 投影回 \(W\) 的算子。因为 \(Av\in W\)，按基 \((v,w_1,\ldots)\) 写出的 \(A\) 的第一个对角元为零，故 \(\operatorname{tr}B=\operatorname{tr}A=0\)。若 \(B=0\)，已经得到所要求的基。若 \(B\) 非标量，可用归纳假设在 \(W\) 中选基，使 \(B\) 的对角元全为零。
 
-余下的情形是 \(B=\lambda E_W\)、\(\lambda\ne0\)。由迹零知 \(\dim W\geqslant2\)。把第二个基向量 \(w_2\) 换成 \(w_2'=w_2+v\)，得到新的补空间 \(W'\)。仍有 \(Av=w_1\in W'\)，故新压缩算子 \(B'\) 的迹为零。写 \(Aw_2=\beta v+\lambda w_2\)，则
+余下的情形是 \(B=\lambda E_W\)、\(\lambda\ne0\)。由迹零知 \(\dim W\geqslant2\)。把第二个基向量 \(w_2\) 换成 \(w_2'=w_2+v\)，得到新的补空间 \(W'\)。仍有 \(Av=w_1\in W'\)，故新压缩算子 \(B'\) 的迹为零。由 \(B=\lambda E_W\) 可知 \(Aw_2=\beta v+\lambda w_2\)，于是
 \[
 A w_2'=(\beta-\lambda)v+\lambda w_2'+w_1.
 \]
@@ -158,7 +158,7 @@ A w_2'=(\beta-\lambda)v+\lambda w_2'+w_1.
 \BookSolution{2.3.4}
 设 \(\mu(t)\) 是 \(\mathcal A\) 的极小多项式。题设的线性无关性排除了次数小于 \(n\) 的非零零化多项式，而凯莱–哈密顿定理给出次数为 \(n\) 的零化多项式，故 \(\deg\mu=n\)。下面在任意基域上构造相对极小多项式恰为 \(\mu\) 的向量。
 
-写 \(\mu=\prod_i q_i\)，\(q_i=p_i^{a_i}\)，其中 \(p_i\) 是互异的首一不可约多项式。因为 \((\mu/p_i)(\mathcal A)\ne0\)，可取 \(w_i\) 使 \((\mu/p_i)(\mathcal A)w_i\ne0\)。置 \(v_i=(\mu/q_i)(\mathcal A)w_i\)，则
+作分解 \(\mu=\prod_i q_i\)，其中 \(q_i=p_i^{a_i}\)，各 \(p_i\) 是互异的首一不可约多项式。因为 \((\mu/p_i)(\mathcal A)\ne0\)，可取 \(w_i\) 使 \((\mu/p_i)(\mathcal A)w_i\ne0\)。置 \(v_i=(\mu/q_i)(\mathcal A)w_i\)，则
 \[
 q_i(\mathcal A)v_i=0,\qquad (q_i/p_i)(\mathcal A)v_i\ne0.
 \]
@@ -194,7 +194,7 @@ AB\mathbf 1=s(A)s(B)\mathbf 1,\qquad
 因此半幻方对乘法封闭，构成子代数。
 
 \BookSolution{2.3.9}
-写 \(D=\operatorname{diag}(\theta_1,\ldots,\theta_n)\)，则 \(D^{-1}=D\)，而 \(1\) 是 \(DA\) 的特征值当且仅当 \(\det(D-A)=0\)。把
+设 \(D=\operatorname{diag}(\theta_1,\ldots,\theta_n)\)，则 \(D^{-1}=D\)，而 \(1\) 是 \(DA\) 的特征值当且仅当 \(\det(D-A)=0\)。把
 \[
 P(x_1,\ldots,x_n)=\det\bigl(\operatorname{diag}(x_1,\ldots,x_n)-A\bigr)
 \]

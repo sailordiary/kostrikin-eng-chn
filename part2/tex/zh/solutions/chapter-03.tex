@@ -1,7 +1,7 @@
 \BookSolutionSection{3}{1}{欧几里得向量空间}
 
 \BookSolution{3.1.1}
-\textbf{a)} 写 \(f(t)=a+bt+ct^2\)。由奇函数在对称区间上的积分为零，
+\textbf{a)} 设 \(f(t)=a+bt+ct^2\)。由奇函数在对称区间上的积分为零，
 \[
 (f\mid 1)=2a+\frac23c,\qquad (f\mid t)=\frac23b.
 \]
@@ -224,7 +224,7 @@ f(x,y)=\varphi(x_1,y_2)-\varphi(x_2,y_1)
 实内积在这个对应下成为标准厄米内积的实部，而 \(A|_{V_j}\) 成为乘以 \(e^{i\theta_j}\)。因此取 \(U=\mathbb C^m\)，\(B=\operatorname{diag}(e^{i\theta_1},\ldots,e^{i\theta_m})\)，便有 \(B\) 酉，且 \(A\) 与 \(B\) 的实化在上述等距同构下对应。
 
 \BookSolution{3.4.2}
-在题给的复基下，写 \(\lambda_j=\alpha_j+i\beta_j\)。对实化空间取实基
+在题给的复基下，设 \(\lambda_j=\alpha_j+i\beta_j\)，其中 \(\alpha_j,\beta_j\) 分别为 \(\lambda_j\) 的实部与虚部。对实化空间取实基
 \((e_1,ie_1,\ldots,e_n,ie_n)\)。因为
 \(A e_j=\lambda_j e_j+\sum_{i<j}a_{ij}e_i\) 且 \(A(ie_j)=iA e_j\)，实化的矩阵为分块上三角矩阵，第 \(j\) 个对角块为
 \[
@@ -294,7 +294,7 @@ F(x,y)=\bigl(x+iy,\ x-iy\bigr)\in U\oplus\overline U,
 这与第 3.5.2 题的勒让德多项式递推式及初值相同，归纳即得 \(a_n(t)=P_n(t)\)。
 
 \BookSolution{3.5.5}
-任取 \(t\in[-1,1]\)，写 \(t=\cos\theta\)，则 \(|T_n(t)|=|\cos(n\theta)|\leqslant1\)。在 \(t=1\) 时取等号，因此乘上 \(2^{1-n}\) 就得到所求的最大值。
+任取 \(t\in[-1,1]\)，选取 \(\theta\in[0,\pi]\) 使 \(t=\cos\theta\)，则 \(|T_n(t)|=|\cos(n\theta)|\leqslant1\)。在 \(t=1\) 时取等号，因此乘上 \(2^{1-n}\) 就得到所求的最大值。
 
 \BookSolution{3.5.6}
 令 \(t=\cos\theta\) 且 \(0<\theta<\pi\)。对 \(T_{n+1}(\cos\theta)=\cos((n+1)\theta)\) 求导，得到

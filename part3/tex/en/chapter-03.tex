@@ -1,0 +1,2244 @@
+\setcounter{chapter}{2}
+\chapter[\BookHeading{Elements of Representation Theory}{Elements of Representation Theory}]{Elements of Representation Theory}
+\label{book:chapter:3}
+\OriginalAnchor{083}
+Before giving the precise definitions for linear representations of groups, we consider two related problems.
+
+\textbf{Problem 1.} In the \((m+1)\)-dimensional space \(V_m\) of real homogeneous polynomials
+
+\begin{equation*}
+f(x,y)=a_0x^m+a_1x^{m-1}y+\ldots+a_{m-1}xy^{m-1}+a_my^m
+\end{equation*}
+(or, more precisely, of polynomial functions \((x,y)\mapsto f(x,y)\)) of degree \(m\geqslant1\), we consider the solutions of the two-dimensional \emph{Laplace equation}\footnote{\label{trnote:harmonic-degree-assumption}Translator’s note. For \(m=0\), the solution space \(H_0\) consists of the constants and has dimension one. The two-dimensional result below concerns positive degrees.}
+
+\begin{equation*}\label{book:equation:3:0:star:1}
+\frac{\partial^2 f}{\partial x^2}+\frac{\partial^2 f}{\partial y^2}=0
+\tag{*}
+\end{equation*}
+(see [IA I, Chapter 6, § 1, Exercise 9]). The \emph{Laplace operator} \(\Delta=\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}\) is linear.
+
+\begin{equation*}
+\Delta(\alpha f+\beta g)=\alpha\Delta f+\beta\Delta g\quad\forall\alpha,\beta\in\mathbb R.
+\end{equation*}
+Thus the solutions of \eqref{book:equation:3:0:star:1} form a subspace \(H_m\) of \(V_m\). Direct calculation gives
+
+\begin{equation*}
+\Delta f=\sum_{k=0}^{m-2}\bigl[(m-k)(m-k-1)a_k+(k+2)(k+1)a_{k+2}\bigr]x^{m-k-2}y^k.
+\end{equation*}
+Consequently,
+
+\begin{equation*}
+\begin{gathered}
+\Delta f=0\\
+\Longleftrightarrow (m-k)(m-k-1)a_k+(k+2)(k+1)a_{k+2}=0,\qquad 0\leqslant k\leqslant m-2,
+\end{gathered}
+\end{equation*}
+and every coefficient \(a_k\) can be expressed in terms of two of them, say \(a_0\) and \(a_1\). Thus \(\dim H_m\leqslant2\).
+
+We can exhibit two linearly independent solutions at once. For \(m=1\), the functions \(x\) and \(y\) are solutions. For \(m\geqslant2\), extending the action of \(\Delta\) linearly to polynomials with complex coefficients gives
+
+\begin{equation*}
+\begin{gathered}
+\Delta(x+iy)^m=m(m-1)(x+iy)^{m-2}+imi(m-1)(x+iy)^{m-2}=0,\\
+i^2=-1.
+\end{gathered}
+\end{equation*}
+Taking real and imaginary parts, we write
+
+\begin{equation*}
+z_m(x,y)=(x+iy)^m=u_m(x,y)+iv_m(x,y),
+\end{equation*}
+whence
+
+\begin{equation*}
+\Delta u_m+i\Delta v_m=\Delta z_m=0\Longrightarrow\Delta u_m=0,\ \Delta v_m=0.
+\end{equation*}
+\OriginalAnchor{084}
+It follows that
+
+\begin{equation*}
+H_m=\langle u_m(x,y),v_m(x,y)\rangle_{\mathbb R}.
+\end{equation*}
+Now interpret \(x,y\) as the coordinates of a vector in the Euclidean plane \(\mathbb R^2\) with a fixed Cartesian coordinate system. Consider an orthogonal change of coordinates given by a rotation of \(\mathbb R^2\) about the origin through an arbitrary angle \(\theta\).
+
+\begin{equation*}
+\begin{aligned}
+x'&=\Phi_\theta(x)=x\cos\theta-y\sin\theta,\\
+y'&=\Phi_\theta(y)=x\sin\theta+y\cos\theta.
+\end{aligned}
+\end{equation*}
+The chain rule from calculus, which is easy to check for polynomials, gives
+
+\begin{equation*}
+\begin{aligned}
+\frac{\partial^2f}{\partial x'^2}&=\frac{\partial^2f}{\partial x^2}\cos^2\theta-2\frac{\partial^2f}{\partial x\partial y}\cos\theta\cdot\sin\theta+\frac{\partial^2f}{\partial y^2}\sin^2\theta,\\
+\frac{\partial^2f}{\partial y'^2}&=\frac{\partial^2f}{\partial x^2}\sin^2\theta+2\frac{\partial^2f}{\partial x\partial y}\cos\theta\cdot\sin\theta+\frac{\partial^2f}{\partial y^2}\cos^2\theta,
+\end{aligned}
+\end{equation*}
+whence
+
+\begin{equation*}
+\frac{\partial^2f}{\partial x'^2}+\frac{\partial^2f}{\partial y'^2}=\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}.
+\end{equation*}
+Thus equation \eqref{book:equation:3:0:star:1} is invariant under orthogonal changes of variables, or, in this case, under the action of the group \(\mathrm{SO}(2)=\{\Phi_\theta\}\). In particular, the polynomials \(u_m(x',y')\), \(v_m(x',y')\) are solutions of \eqref{book:equation:3:0:star:1} and can therefore be expressed as linear combinations of \(u_m(x,y)\), \(v_m(x,y)\). Thus \(\mathrm{SO}(2)\) acts on the solution space of the Laplace equation. We call this a two-dimensional real linear representation
+
+\begin{equation*}
+\Phi^{(m)}:\Phi_\theta\mapsto\Phi^{(m)}(\theta)
+\end{equation*}
+of the group \(\mathrm{SO}(2)\).
+
+Returning to complex polynomials, we observe that
+
+\begin{equation*}
+\begin{gathered}
+x'+iy'=xe^{i\theta}+iye^{i\theta}=e^{i\theta}(x+iy),\\
+(x'+iy')^m=e^{im\theta}(x+iy)^m.
+\end{gathered}
+\end{equation*}
+Keeping the same notation for the complexified linear operator \(\Phi^{(m)}(\theta)\), we have
+
+\begin{equation*}
+\Phi^{(m)}(\theta):z_m\mapsto z_m'=e^{im\theta}z_m.
+\end{equation*}
+The one-dimensional unitary representations \(\Phi^{(m)}:\Phi_\theta\mapsto e^{im\theta}\), \(m\in\mathbb Z\), of \(\mathrm{SO}(2)\) play an important role in analysis.
+
+\OriginalParagraphAnchor{085}%
+Substitution defines an action of \(\mathrm{SO}(2)\) on the whole space \(V_m\). The space \(H_m\) is an invariant subspace of \(V_m\), and \(\Phi^{(m)}\) is the restriction of this action to \(H_m\).
+
+\textbf{Problem 2.} Counting possible organic compounds, for example in the chemistry of cyclic hydrocarbons, leads to a question about necklaces. How many different necklaces of length \(n\) can be made using an unlimited supply of beads of \(q\) different colors?
+
+Following G. Pólya, we first suppose that the necklaces are oriented, so reversing a necklace can give a different necklace.
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{04}{}
+\end{minipage}\end{figure}
+
+The strands of \(n\) beads number \(q^n\), the number of words of length \(n\) in a free semigroup on \(q\) generators. On the set \(\Omega_n\) of these strands, the cyclic group of order \(n\) acts with generator \(\sigma=(12\ldots n)\in S_n\) cyclically permuting the beads on each strand. A necklace can be viewed as the \(\langle\sigma\rangle\)-orbit of a strand, or pictured as a family of concentric circles (Fig. \ref{book:figure:04}). The circles make the rotations easier to see and correspond to the isomorphism
+
+\begin{equation*}
+\Phi:\sigma\mapsto\Phi(\sigma)=\begin{pmatrix}\cos\dfrac{2\pi}{n}&-\sin\dfrac{2\pi}{n}\\\sin\dfrac{2\pi}{n}&\cos\dfrac{2\pi}{n}\end{pmatrix},
+\end{equation*}
+which we have seen before and will later call a two-dimensional real linear representation of \(\langle\sigma\rangle\). The desired number \(r\) of necklaces is given by the formula in Chapter \ref{book:chapter:1}, § \ref{book:section:1:3}, Exercise \ref{book:statement:1:3:exercise:8}. If \(d\mid n\), then the element \(\sigma^d\) of order \(n/d\) has \(d\) cycles of length \(n/d\) on the bead positions. A strand is fixed if its color is constant on each cycle, or equivalently if it is formed by repeating a block of length \(d\) a total of \(n/d\) times (see [IA I, Chapter 4, § 2, Exercises 12 and 13]). Hence \(N(\sigma^d)=q^d\), while \(N(\sigma^k)=q^m\), \(m=\gcd(n,k)\). The terms \(N(\sigma^k)\) with \(\gcd(n,k)=d\) occur in the sum \(\sum_kN(\sigma^k)\) exactly \(\varphi(n/d)\) times, where \(\varphi\) is Euler’s totient function. Therefore
+
+\begin{equation*}\label{book:equation:3:0:starstar:1}
+r=\frac1n\sum_{d\mid n}\varphi\left(\frac nd\right)q^d.
+\tag{**}
+\end{equation*}
+To count physically distinct, unoriented necklaces, identify further elements of \(\Omega_n\) using the usual two-dimensional linear representation of the dihedral group \(D_n\). Try doing this yourself.
+
+\OriginalParagraphAnchor{086}%
+Linear representations of groups arise naturally in these examples and in actual problems in physics, where they express the symmetries of the problem. The ideas and language of representation theory come naturally from this setting. The examples in § \ref{book:section:3:1} are familiar problems and may seem to offer little that is new. Seeing them together nevertheless brings out what they have in common.
+
+Representation theory has both pure and applied aims. It gives mathematicians additional tools for studying groups themselves and has made substantial contributions to fields such as crystallography and quantum mechanics. Neither aim is pursued in depth in this chapter. Its goal is to develop an introduction to representation theory using only the linear algebra and group theory already available to us.
+
+\setcounter{section}{0}
+\section[\BookHeading{Definitions and Examples of Linear Representations}{Definitions and Examples of Linear Representations}]{Definitions and Examples of Linear Representations}
+\BookSectionLabel{book:section:3:1}
+\setcounter{subsection}{0}
+\subsection[\BookHeading{Basic Concepts}{Basic Concepts}]{Basic Concepts}
+\label{book:subsection:3:1:1}
+We already encountered representation theory when we studied group actions on sets in Chapter \ref{book:chapter:1}, § \ref{book:section:1:3}. Now take as our set a vector space \(V\) of dimension \(n\) over a field \(K\). In the group \(S(V)\) of all bijections \(V\longrightarrow V\), consider the subgroup \(\mathrm{GL}(V)\) of invertible linear operators on \(V\), or equivalently the automorphism group of \(V\). Choosing a basis \((e_1,\ldots,\allowbreak e_n)\) of \(V\) identifies \(\mathrm{GL}(V)\) with the usual matrix group \(\mathrm{GL}(n,K)\), which we can regard as the automorphism group of the coordinate space \(K^n\). Every linear operator \(\mathcal A\in\mathrm{GL}(V)\) then has a matrix \(A=(a_{ij})\) such that
+
+\begin{equation*}
+\mathcal A e_j=\sum_{i=1}^n a_{ij}e_i,\qquad a_{ij}\in K,\qquad \det A\ne0.
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:3:1:definition:1}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Let \(G\) be a group. Every homomorphism \(\Phi:G\longrightarrow\mathrm{GL}(V)\) is called a \emph{linear representation} of \(G\) on \(V\). In a faithful representation, the kernel \(\operatorname{Ker}\Phi\) consists only of the identity element of \(G\). In a trivial representation (or \emph{identity representation}), the equality \(\Phi(g)=\mathcal E\) holds for every \(g\in G\), with \(\mathcal E\) the identity operator. The dimension \(\dim_K V\) is also called the \emph{degree of the representation}. For \(K=\mathbb Q\), \(\mathbb R\), or \(\mathbb C\), one speaks of a rational, real, or complex representation of \(G\), respectively.
+
+\OriginalParagraphAnchor{087}%
+Thus a linear representation is a pair \((\Phi,V)\) consisting of a representation space \(V\) (or a \emph{\(G\)-space}) and a homomorphism \(\Phi:G\longrightarrow\mathrm{GL}(V)\). By definition,
+
+\begin{equation*}
+\begin{gathered}
+\Phi(e)=\mathcal E,\\
+\Phi(gh)=\Phi(g)\Phi(h)\quad\forall g,h\in G.
+\end{gathered}
+\end{equation*}
+Here \(\mathcal E\) is the identity operator.
+
+Writing \(g*v\) for the action of the linear operator \(\Phi(g)\) on a vector \(v\in V\), we obtain the relations
+
+\begin{equation}\label{book:equation:3:1:1:1}
+\begin{gathered}
+g*(u+v)=g*u+g*v,\qquad u,v\in V,\\
+g*(\lambda v)=\lambda(g*v),\qquad \lambda\in K,\\
+e*v=v,\\
+(gh)*v=g*(h*v),
+\end{gathered}
+\end{equation}
+which describe the properties of the linear operators. The last two express what we wrote above in terms of \(\Phi\) (compare i) and ii) in Chapter \ref{book:chapter:1}, § \ref{book:section:1:3}). The relations \eqref{book:equation:3:1:1:1} describe the linear representation \((\Phi,V)\) directly through its \(G\)-space \(V\). This is convenient, for example, when \(V\) is given in a concrete form.
+
+Alternatively, we may omit the space \(V\) and regard a linear representation simply as a homomorphism \(\Phi\) from \(G\) to the matrix group \(\mathrm{GL}(n,K)\). We still have \(\Phi_{gh}=\Phi_g\Phi_h\), but now \(\Phi_g\) is a nonsingular matrix and \(\Phi_e=E\) is the identity matrix. The matrix description is better suited to calculation, though it depends on the choice of basis and gives less geometric intuition. It is important to be able to switch freely from \(G\)-spaces to matrix representations and back.
+
+Recall from linear algebra \mbox{[IA II]} that two matrices \(A,B\) representing the same linear operator in different bases are similar, with \(B=CAC^{-1}\), where \(C\) is the change-of-basis matrix. The analogous dependence on the choice of basis for a group of linear operators is expressed as follows.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:3:1:definition:2}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Two linear representations \((\Phi,V)\) and \((\Psi,W)\) of a group \(G\) are \emph{equivalent} (\emph{isomorphic} or \emph{similar}) if there is a vector space isomorphism \(\sigma:V\longrightarrow W\) that makes the diagram
+\OriginalAnchor{088}
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookDiagram{diagram-representations}
+\end{minipage}\end{figure}
+
+commute for all \(g\in G\). In other words,
+
+\begin{equation*}
+\Psi(g)\sigma=\sigma\Phi(g),\qquad g\in G,
+\end{equation*}
+or equivalently
+
+\begin{equation}\label{book:equation:3:1:2:1}
+\Psi(g)=\sigma\Phi(g)\sigma^{-1}
+\end{equation}
+(compare the definition of equivalent group actions on sets in Chapter \ref{book:chapter:1}, § \ref{book:section:1:3}, Exercise \ref{book:statement:1:3:exercise:1}). We sometimes write \(\Phi\approx\Psi\) for equivalent representations and \(\Phi\not\approx\Psi\) for inequivalent representations.
+
+Here are two other formulations of Definition \ref{book:statement:3:1:definition:2}.
+
+\BookHangingLabel{0}{a)}In terms of \(G\)-spaces. Let \(G\) be a group, and let \(V:(g,v)\mapsto g*v\) and \(W:(g,w)\mapsto g\diamond w\) be two \(G\)-spaces with actions \(*,\diamond\) satisfying \eqref{book:equation:3:1:1:1}. A vector space isomorphism \(\sigma:V\longrightarrow W\) is an \emph{isomorphism of \(G\)-spaces} if
+\begin{equation*}\label{book:equation:3:1:2-prime:1}
+g\diamond\sigma(v)=\sigma(g*v)
+\tag{\ensuremath{2^{\prime}}}
+\end{equation*}
+for every \(g\in G\) and \(v\in V\). We also say that \(\sigma\) commutes with the action of \(G\).
+
+\BookHangingLabel{0}{b)}In matrix terms. If \(V=\langle v_1,\ldots,\allowbreak v_n\rangle\), \(W=\langle w_1,\ldots,\allowbreak w_n\rangle\), and \(\Phi_g\), \(\Psi_g\) are the matrices of the linear operators \(\Phi(g)\), \(\Psi(g)\) with respect to the chosen bases, the equivalence condition \eqref{book:equation:3:1:2:1} takes the form
+\begin{equation*}\label{book:equation:3:1:2-prime-prime:1}
+\Psi_g=C\Phi_gC^{-1},
+\tag{\ensuremath{2^{\prime\prime}}}
+\end{equation*}
+where \(C\) is a nonsingular matrix, the same for every \(g\in G\). The entries of all these matrices lie in the same field \(K\).
+
+Similarity of matrices, as expressed by \eqref{book:equation:3:1:2-prime-prime:1}, is an equivalence relation that partitions \(M_n(K)\) into disjoint classes. Accordingly, the representations of \(G\) fall into equivalence classes. We shall see that these classes are the objects of interest in representation theory.
+
+Let us return to linear algebra to get a clearer picture of how the group \(\Phi(G)\) acts on \(V\). For a linear operator \(\mathcal A:V\longrightarrow V\), there may be an invariant subspace in \(V\), say \(U\), so that \(u\in U\Longrightarrow\mathcal Au\in U\). Extend any basis \((e_1,\ldots,\allowbreak e_k)\) of \(U\) to a basis of the whole space \(V=\langle e_1,\ldots,\allowbreak e_k,e_{k+1},\ldots,\allowbreak e_n\rangle\). The matrix
+\OriginalAnchor{089}
+of \(\mathcal A\) in the basis \((e_1,\ldots,\allowbreak e_n)\) then has block triangular form.
+
+\begin{equation*}
+A=\begin{pmatrix}A_1&A_0\\0&A_2\end{pmatrix}.
+\end{equation*}
+The block \(A_1\) corresponds to the invariant subspace \(U\), and \(A_2\) to the quotient space \(V/U\). If \(A_0\) is the zero matrix, then \(A=A_1\dotplus A_2\) is a direct sum of blocks and \(V=U\oplus W\) is a direct sum of invariant subspaces.
+
+If the base field \(K\) is algebraically closed and \(\dim V\geqslant2\), the operator \(\mathcal A\) always has a nonzero proper invariant subspace (see \mbox{[IA II]}). For example, if \(K=\mathbb C\), there is a vector \(v\in V\), \(v\ne0\), with \(\mathcal Av=\lambda v\). Here \(\lambda\) is a root of the characteristic polynomial
+
+\begin{equation*}
+f_{\mathcal A}(t)=|tE-A|=t^n-(\operatorname{tr}A)t^{n-1}+\ldots+(-1)^n\det A
+\end{equation*}
+(where \(A\) is any matrix of the linear operator \(\mathcal A\)). This observation lets us choose a basis of \(V\) with respect to which \(A\) has triangular form,
+
+\begin{equation*}
+A=\begin{pmatrix}\lambda_1&&&*\\&\lambda_2&&\\&&\ddots&\\0&&&\lambda_n\end{pmatrix},
+\end{equation*}
+with the characteristic roots \(\lambda_1,\lambda_2,\ldots,\allowbreak \lambda_n\) on the diagonal. A more detailed analysis reduces \(A\) to its \emph{Jordan canonical form} \(J(A)\) (see \mbox{[IA II]}), a direct sum of \emph{Jordan blocks}
+
+\begin{equation*}
+J_{m,\lambda}=\begin{pmatrix}\lambda&1&0&\ldots&0\\0&\lambda&1&\ldots&0\\\cdots&\cdots&\cdots&\cdots&\cdots\\0&0&0&\ldots&\lambda\end{pmatrix}
+\end{equation*}
+(where \(m\times m\) is the size of the block and \(\lambda\) is one of the characteristic roots). If \(A^q=E\), then \(J_{m,\lambda}^q=E\), the \(m\times m\) identity matrix, for every Jordan block \(J_{m,\lambda}\) of \(A\). This is possible only when \(m=1\) and \(\lambda\) is a \(q\)th root of unity. We are still assuming that \(K=\mathbb C\). Thus
+
+\begin{equation}\label{book:equation:3:1:3:1}
+A^q=E\Longrightarrow CAC^{-1}=\begin{pmatrix}\lambda_1&&&0\\&\lambda_2&&\\&&\ddots&\\0&&&\lambda_n\end{pmatrix},\qquad \lambda_i^q=1,
+\end{equation}
+for some invertible matrix \(C\). The same conclusion follows from a simpler criterion for diagonalizability of the linear operator \(\mathcal A\) with
+\OriginalAnchor{090}
+matrix \(A\): its minimal polynomial divides \(t^q-1\), which has no repeated roots over \(\mathbb C\).\footnote{\label{trnote:finite-order-diagonalizability}Translator’s note. The identity \(A^q=E\) makes \(t^q-1\) an annihilating polynomial. The source identifies it as the characteristic polynomial, which for \(A=E\) is \((t-1)^n\).}
+
+These observations about a single linear operator \(\mathcal A:V\longrightarrow V\) will be useful when we turn to the group \(\{\Phi(g)\mid g\in G\}\) of linear operators.
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:3:1:definition:3}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} Let \((\Phi,V)\) be a linear representation of a group \(G\). A subspace \(U\subset V\) is called \emph{invariant} (or \emph{stable}) \emph{under} \(G\) if \(\Phi(g)u\in U\) for every \(u\in U\) and every \(g\in G\). The zero subspace and the whole representation space \(V\) are called the \emph{trivial} invariant subspaces of \(\Phi\). A nonzero representation with only trivial invariant subspaces is called an \emph{irreducible representation}. A representation is \emph{reducible} if it has at least one nontrivial invariant subspace.\footnote{\label{trnote:part3-irreducible-nonzero-space}Translator’s note. By convention, the space of an irreducible representation is nonzero. In particular the dimensions of irreducible spaces in the applications of Schur’s lemma below are positive.}
+
+As above, if a reducible representation \((\Phi,V)\) has invariant subspace \(U\), the space \(V\) has a basis in which
+
+\begin{equation}\label{book:equation:3:1:4:1}
+\Phi_g=\begin{pmatrix}\Phi_g'&\Phi_g^0\\0&\Phi_g''\end{pmatrix}
+\end{equation}
+for all \(g\in G\). Since \(\Phi_{gh}'=\Phi_g'\Phi_h'\), \(\Phi_e'=E_k\), and \(\Phi_g'(U)\subset U\), the map \(\Phi':g\mapsto\Phi_g'\) defines a representation on \(U\) called a subrepresentation of \(\Phi\). There is also a representation on the quotient space \(V/U\). It is called the quotient representation and is given by the matrices \(\Phi_g''\), \(g\in G\).
+
+If we can choose a basis of \(V\) in which all the matrices \(\Phi_g^0\) in \eqref{book:equation:3:1:4:1} vanish, then the representation \(\Phi\) is said to be \emph{decomposable}. More precisely, we have a \emph{direct sum of representations} \(\Phi=\Phi'\dotplus\Phi''\). The representation \((\Phi,V)\) splits with the chosen nonzero proper invariant subspace \(U\subset V\) as a summand precisely when it has an invariant \emph{complement} \(W\), so that \(V=U\oplus W\) is a direct sum of subspaces and \(\Phi(g)U\subset U\), \(\Phi(g)W\subset W\) (\(g\in G\)). In this case, \(\Phi'=\Phi\big|_U\) and \(\Phi''=\Phi\big|_W\) are the restrictions of \(\Phi\) to \(U\) and \(W\), respectively.
+
+A linear representation \((\Phi,V)\) is called \emph{indecomposable} if it cannot be written as a direct sum of two nonzero subrepresentations. We also speak of the \emph{indecomposable \(G\)-space} \(V\).
+
+By successively splitting \(V\), \(U\), \(W\), and so on into direct sums of invariant subspaces whenever possible, we obtain a direct sum \(V=V_1\oplus\ldots\oplus V_r\) of invariant subspaces and a corresponding direct sum \(\Phi=\Phi^{(1)}\dotplus\ldots\dotplus\Phi^{(r)}\) of representations. With a suitable choice of basis in \(V\), the matrices
+\OriginalAnchor{091}
+of the linear operators have the form
+
+\begin{equation*}
+\Phi_g=\begin{pmatrix}\Phi_g^{(1)}&0&\ldots&0\\0&\Phi_g^{(2)}&\ldots&0\\\cdots&\cdots&\cdots&\cdots\\0&0&\ldots&\Phi_g^{(r)}\end{pmatrix}.
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:3:1:definition:4}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A linear representation \((\Phi,V)\) of a group \(G\) that is a direct sum of irreducible representations is called a completely reducible representation. The same terminology applies to \(G\)-spaces.
+
+Irreducible representations are the basic constituents from which linear representations are constructed. Completely reducible representations are obtained by the simplest such construction, the direct sum. We will see that in many cases this suffices to describe all representations. Some groups important in physics, such as the Lorentz group, have \emph{infinite-dimensional irreducible representations}. These cannot be reduced to finite-dimensional representations and must be studied separately.
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{Examples of Linear Representations}{Examples of Linear Representations}]{Examples of Linear Representations}
+\label{book:subsection:3:1:2}
+We have introduced the main concepts of representation theory. Working through the following examples in detail will give those concepts concrete meaning.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:1:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The defining representation of the general linear group \(\mathrm{GL}(n,K)\) over a field \(K\) is faithful and irreducible. It has degree \(n\) and representation space \(V=K^n\). Every linear group \(H\subset\mathrm{GL}(n,K)\) acts faithfully on the same space, although its representation may be reducible.
+
+Similar remarks apply to the other classical groups listed in Chapter \ref{book:chapter:1}, § \ref{book:section:1:1}. For example, the unitary group \(\mathrm U(n)\) acts irreducibly on a Hermitian space, and the orthogonal group \(\mathrm O(n)\) acts irreducibly on a Euclidean space. This follows immediately from the stronger statement proved in \mbox{[IA II]}, that \(\mathrm U(n)\) and \(\mathrm O(n)\) act transitively on the set of unit vectors (in the sense of Chapter \ref{book:chapter:1}, § \ref{book:section:1:3}, Subsection \ref{book:subsection:1:3:3}, Example \ref{book:statement:1:3:example:3}).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:1:example:2}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let \(\mathrm{GL}(n,K)\) act on the vector space \(M_n(K)\) of matrices of order \(n\) by \(\Psi_A:X\mapsto AX\) (\(A\in\mathrm{GL}(n,K)\), \(X\in M_n(K)\)). We readily see that \(\Psi_A(\alpha X+\beta Y)=\alpha\Psi_A(X)+\beta\Psi_A(Y)\) and \(\Psi_{AB}=\Psi_A\Psi_B\). Thus \((\Psi,M_n(K))\) is a linear representation of degree \(n^2\). Let \(M_n^{(i)}\) be the subspace of matrices
+
+\begin{equation*}
+\begin{pmatrix}0&\ldots&x_{1i}&\ldots&0\\\cdots&\cdots&\cdots&\cdots&\cdots\\0&\ldots&x_{ni}&\ldots&0\end{pmatrix}
+\end{equation*}
+whose only possibly nonzero column is \(X^{(i)}\). This subspace is easily seen to be invariant under \(\Psi_A\), \(A\in\mathrm{GL}(n,K)\), irreducible,
+\OriginalAnchor{092}
+and isomorphic as a \(\mathrm{GL}(n,K)\)-space to the natural space \(K^n\) on which \(\mathrm{GL}(n,K)\) acts. Thus
+
+\begin{equation*}
+M_n(K)=M_n^{(1)}(K)\oplus\ldots\oplus M_n^{(n)}(K)
+\end{equation*}
+is a direct sum of \(n\) isomorphic \(\mathrm{GL}(n,K)\)-subspaces, corresponding to a decomposition
+
+\begin{equation*}
+\Psi=\Psi^{(1)}\dotplus\ldots\dotplus\Psi^{(n)}
+\end{equation*}
+into a direct sum of \(n\) equivalent representations. We write this symbolically as
+
+\begin{equation*}
+M_n(K)\cong n\,M_n^{(1)}(K),\qquad \Psi\approx n\Psi^{(1)}.
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:1:example:3}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Define an action \(\Phi\) of \(\mathrm{GL}(n,K)\) on \(M_{n}(K)\) by \(\Phi_{A}: X \mapsto AXA^{-1}\). Again, \((\Phi, M_{n}(K))\) is a linear representation of degree \(n^{2}\). If \(X = (x_{ij})\), then \(\operatorname{tr}X = \sum_{i=1}^{n} x_{ii}\) is the trace of \(X\). Recall that \(\operatorname{tr}(\alpha X + \beta Y) = \alpha \operatorname{tr}X + \beta \operatorname{tr}Y\) by linearity of \(\operatorname{tr}\), and that \(\operatorname{tr}\Phi_{A}(X) = \operatorname{tr}X\). Hence the set \(M_{n}^{0}(K)\) of matrices of trace zero is invariant under \(\Phi\). Also, \(\Phi_{A}(\lambda E) = \lambda E\) and \(\operatorname{tr}\lambda E = n\lambda\). Thus, if the field \(K\) has characteristic zero, we have a direct sum decomposition into \(\mathrm{GL}(n,K)\)-subspaces
+
+\begin{equation}\label{book:equation:3:1:5:1}
+M_{n} (K) = \langle E \rangle \oplus M_{n}^{0} (K)
+\end{equation}
+of dimensions 1 and \(n^{2} - 1\), respectively. If \(n = p\) and \(K = Z_{p}\), then this direct sum decomposition is unavailable since \(\operatorname{tr}E=0\).
+
+The Jordan canonical form \(J(X)\) of a matrix \(X\) is by definition a convenient and particularly simple representative of the \(\mathrm{GL}(n,\mathbb{C})\)-orbit containing \(X\). Restricting \(\Phi\) to any subgroup \(H \subset \mathrm{GL}(n,K)\) raises the corresponding question of canonical representatives of the \(H\)-orbits.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:1:example:4}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} In the preceding example, take \(K = \mathbb{R}\) and restrict \(\Phi\) to the orthogonal group \(\mathrm{O}(n)\). Since \(A \in \mathrm{O}(n) \Longleftrightarrow {}^t A = A^{-1}\), we have \({}^t (AXA^{-1}) = {}^t A^{-1} \cdot {}^t X \cdot {}^t A = A {}^t X A^{-1}\). Taking \(X\) to be \(Y + {}^t Y\) or \(Y - {}^t Y\), we see that the representation space \(M_n(\mathbb{R})\) of \(\mathrm{O}(n)\) can be written as a sum of \(\mathrm{O}(n)\)-subspaces
+
+\begin{equation*}
+M_{n} (\mathbb {R}) = \langle E \rangle_{\mathbb {R}} \oplus M_{n}^{+} (\mathbb {R}) \oplus M_{n}^{-} (\mathbb {R})
+\end{equation*}
+consisting of the one-dimensional space \(\langle E\rangle_{\mathbb{R}}\) of scalar matrices, the \((n+2)(n-1)/2\)-dimensional space of symmetric matrices of trace zero, and the \(n(n-1)/2\)-dimensional space of skew-symmetric matrices. Recall the bijective correspondence between symmetric or skew-symmetric matrices and symmetric or skew-symmetric bilinear forms, respectively. The action of \(\mathrm{O}(n)\) on \(\langle E_{\mathbb{R}}\rangle \oplus M_{n}^{+}(\mathbb{R})\) and on \(M_{n}^{-}(\mathbb{R})\) transfers to the spaces of the corresponding forms. The principal axes theorem for a quadratic form \(q(x)\) says that we can choose, in the \(\mathrm{O}(n)\)-orbit containing \(q(x)\), a diagonal form \(\sum_{i}\lambda_{i}x_{i}^{2}\) with real \(\lambda_{i}\) uniquely determined up to permutation.
+
+Replacing \(\mathbb{R}\) by \(\mathbb{C}\) and \(\mathrm{O}(n)\) by the unitary group \(\mathrm{U}(n)\) gives a decomposition
+
+\begin{equation*}
+M_{n} (\mathbb {C}) = \langle E \rangle_{\mathbb {R}} \oplus M_{n}^{+} (\mathbb {C}) \oplus M_{n}^{-} (\mathbb {C})
+\end{equation*}
+into a direct sum of real \(\mathrm{U}(n)\)-invariant subspaces of real scalar, traceless Hermitian, and skew-Hermitian matrices. We examined the case \(n=2\) in detail in Chapter \ref{book:chapter:1}, § \ref{book:section:1:1}.
+
+\BookStatementStart\OriginalAnchor{093}\BookNumberedStatement{example}{book:statement:3:1:example:5}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let \(G\) be a permutation group acting on a set \(\Omega\) of cardinality \(|\Omega| = n > 1\), so \(G \subset S_n\). Take the vector space
+
+\begin{equation*}
+V = \langle e_{i} | i \in \Omega \rangle_{K}
+\end{equation*}
+over a field \(K\) of characteristic zero with basis indexed by \(\Omega\). We make it a \(G\)-space by setting
+
+\begin{equation*}
+\Phi (g) \bigg (\sum_{i \in \Omega} \lambda_{i} e_{i} \bigg) = \sum_{i \in \Omega} \lambda_{i} \Phi (g) e_{i} = \sum_{i \in \Omega} \lambda_{i} e_{g (i)}
+\end{equation*}
+(where \(i\mapsto g(i)\) is the action of the permutation \(g\in G\) on \(i\in\Omega\)). Since \((gh)(i)=g(h(i))\), this defines a linear representation of degree \(n\) of \(G\). It is always reducible, since
+
+\begin{equation}\label{book:equation:3:1:6:1}
+V = \left\langle \sum_{i \in \Omega} e_{i} \right\rangle \oplus \left\{\sum_{i\in\Omega}\lambda_i e_i\;\middle|\; \lambda_i\in K,\quad\sum_{i\in\Omega}\lambda_i=0 \right\}
+\end{equation}
+is a direct sum of invariant subspaces of dimensions one and \((n-1)\) (if \(\operatorname{char}K=p>0\) and \(p\mid n\), the sum is no longer direct). We single out two cases.
+
+\BookHangingLabel{0}{a)}\(G = S_{n}\). The monomorphism \(S_{n} \longrightarrow \mathrm{GL}(n, \mathbb{R})\) constructed in Chapter \ref{book:chapter:1}, § \ref{book:section:1:4}, Exercise \ref{book:statement:1:4:exercise:13} agrees with our linear representation \(\Phi\) if we take \(e_{i}\) to be the \(i\)th coordinate column \(E^{(i)}\). Decomposition \eqref{book:equation:3:1:6:1} gives, for \(S_{n}\), an embedding in smaller dimension, \(S_{n} \longrightarrow \mathrm{GL}(n-1, \mathbb{Q})\). We will later show that this representation of degree \(n-1\) is irreducible, even over \(\mathbb{C}\).
+
+\BookHangingLabel{0}{b)}\emph{The regular representation.} Let \(G\) be any finite group. Setting \(\Omega = G\) gives the regular \(G\)-space \(V = \langle e_g \mid g \in G \rangle\) and the corresponding \emph{regular representation} \((\rho, V)\) of \(G: \rho(a)e_g = e_{ag}\) for all \(a, g \in G\). This representation appeared in different notation in the proof of Cayley’s theorem [IA I, Chapter 4]. At that point we considered the space \(V\) only through its set \(\{e_g\}\) of basis vectors. The importance of the regular representation of a finite group \(G\) is that it contains, up to equivalence, all irreducible representations of \(G\) (see § \ref{book:section:3:5}).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:1:example:6}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} A representation of degree 1 is simply a homomorphism \(\Phi: G \longrightarrow K^{*}\) from a group \(G\) to the multiplicative group of the field \(K\), where \(K\) is regarded as a one-dimensional vector space over itself. The multiplicative group of a field is abelian, so \(\operatorname{Ker}\Phi \supset G'\), where \(G'\) is the derived subgroup of \(G\) (Theorem \ref{book:statement:1:4:theorem:5} of Chapter \ref{book:chapter:1}, § \ref{book:section:1:4}). Two one-dimensional representations \(\Phi'\), \(\Phi''\) on the same representation space are equivalent exactly when they coincide, since
+
+\begin{equation*}
+a \Phi^{\prime} (g) a^{- 1} = \Phi^{\prime \prime} (g) \Longrightarrow \Phi^{\prime} (g) = \Phi^{\prime \prime} (g) \Longrightarrow \Phi^{\prime} = \Phi^{\prime \prime}.
+\end{equation*}
+Suppose \(g^{n}=e\). Then \(\Phi(g)^{n}=\Phi(g^{n})=\Phi(e)=1\), so \(\Phi(g)\) is a root of unity. A one-dimensional representation may have nontrivial kernel even for a cyclic group \(G\). For example, if \(G=Z_{4}\) and \(K=Z_{11}\), then \(\operatorname{Ker}\Phi\supset2Z_{4}\). Over \(K=\mathbb{C}\), however, every cyclic group has a faithful one-dimensional representation.
+
+\BookHangingLabel{0}{a)}\(G = (\mathbb{Z}, +)\). The representation \(k \mapsto \lambda^k\) is faithful if \(|\lambda| \neq 1\). If \(|\lambda| = 1\), Euler’s formula gives \(\lambda = e^{2\pi i\theta}\), \(\theta \in \mathbb{R}\), and the kernel of \(k \mapsto e^{2\pi i\theta k}\) is nonzero only if \(\theta \in \mathbb{Q}\).
+
+\OriginalParagraphAnchor{094}%
+The group \(\mathbb Z\) has indecomposable complex representations of arbitrarily large degree that are reducible. To see this, use the theorem on Jordan canonical form and consider the map
+
+\begin{equation*}
+k \mapsto J_{m, 1}^{k} = \begin{pmatrix} 1 & 1 & 0 & \dots & 0 & 0 \\ 0 & 1 & 1 & \dots & 0 & 0 \\ \cdots & \cdots & \cdots & \cdots & \cdots & \cdots \\ 0 & 0 & 0 & \dots & 1 & 1 \\ 0 & 0 & 0 & \dots & 0 & 1 \end{pmatrix}^{k}.
+\end{equation*}
+\BookHangingLabel{0}{b)}\(G = \langle a \mid a^n = e \rangle\). Let \(\varepsilon = \exp(2\pi i/n)\) be a primitive \(n\)th root of unity. Of the \(n\) one-dimensional representations
+\begin{equation}\label{book:equation:3:1:7:1}
+\Phi^{(m)} \colon a^{k} \mapsto \varepsilon^{m k}, \quad m = 0, 1, \dots, n - 1,
+\end{equation}
+exactly \(\varphi(n)\) are faithful. \emph{The cyclic group of order \(n\) has exactly \(n\) pairwise inequivalent irreducible representations over \(\mathbb C\). They are all one-dimensional and given by \eqref{book:equation:3:1:7:1}.}
+
+We need only show that a finite cyclic group has no irreducible representations over \(\mathbb C\) of dimension \(>1\). Before Definition \ref{book:statement:3:1:definition:3} we observed that every linear operator \(\Phi(g)\) of finite order is diagonalizable over \(\mathbb C\). In this case, this is equivalent to complete reducibility of \(\Phi\). If \(\dim \Phi = r\), then \(\Phi\) splits as a direct sum of \(r\) one-dimensional representations.
+
+This essentially classifies all complex linear representations of a finite cyclic group. Up to equivalence, their matrices have the form
+
+\begin{equation*}
+\Phi_{g} = \begin{pmatrix} \Phi_{g}^{(i_{1})} & & 0 \\ & \ddots & \\ 0 & & \Phi_{g}^{(i_{r})} \end{pmatrix},
+\end{equation*}
+where \(\Phi^{(m)}\) runs through the representations in \eqref{book:equation:3:1:7:1}.
+
+Our aim is to establish similar results more generally.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:1:example:7}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The preceding examples already showed how strongly the properties of a linear representation \(\Phi\) of a group \(G\) depend on the base field \(K\). We make that dependence more explicit.
+
+Let \(G = \langle a \mid a^{p} = e \rangle\) be cyclic of prime order \(p\), and let it act on the two-dimensional vector space \(V = \langle v_{1}, v_{2} \rangle\) over a field \(K\) of characteristic \(p\) by \(a * v_{1} = v_{1}\), \(a * v_{2} = v_{1} + v_{2}\). This gives an indecomposable representation \((\Phi, V)\).
+
+\begin{equation*}
+a^{k} \mapsto \Phi_{a}^{k} = \begin{pmatrix} 1 & k \\ 0 & 1 \end{pmatrix}, \qquad 0 \leqslant k \leqslant p - 1.
+\end{equation*}
+Indeed, the matrix \(\Phi_{a}\) has eigenvalue 1 of multiplicity 2. If \(\Phi\) split into a direct sum of two one-dimensional representations, there would be an invertible matrix \(C\) such that \(C\Phi_{a}C^{-1}=\begin{pmatrix}1 & 0 \\ 0 & 1\end{pmatrix}\). This would give \(\Phi_{a}=C^{-1}EC=E\), which is impossible.
+
+Now let \(G = \langle a \mid a^{3} = e \rangle\) be cyclic of order 3 and let \(K = \mathbb{R}\). The two-dimensional representation \((\Phi, V)\), \(V = \langle v_{1}, v_{2} \rangle\), given in the indicated basis by
+
+\begin{equation*}
+\Phi_{a} = \begin{pmatrix} - 1 & - 1 \\ 1 & 0 \end{pmatrix},
+\end{equation*}
+\OriginalAnchor{095}
+is irreducible because the characteristic polynomial \(t^2+t+1\) of this matrix has no real roots. If we regard \(V\) over \(\mathbb C\), however, it decomposes into one-dimensional \(G\)-subspaces.
+
+\begin{equation*}
+V = \left\langle v_{1} + \varepsilon^{- 1} v_{2} \right\rangle \oplus \left\langle v_{1} + \varepsilon v_{2} \right\rangle
+\end{equation*}
+and
+
+\begin{equation*}
+C \Phi_{a} C^{- 1} = \begin{pmatrix} \varepsilon & 0 \\ 0 & \varepsilon^{- 1} \end{pmatrix}, \qquad \varepsilon = \frac {- 1 + \sqrt {- 3}}{2}, \qquad C = \begin{pmatrix} 1 & - \varepsilon^{- 1} \\ 1 & - \varepsilon \end{pmatrix}.
+\end{equation*}
+Thus a representation can lose irreducibility when the base field is extended.
+
+From now on, with rare exceptions, the base field \(K\) will be the field of complex numbers, the most important case for applications, or an arbitrary algebraically closed field of characteristic zero.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:3:1:exercise:1}The group \(\mathrm{SO}(2)\) has the natural two-dimensional representation
+
+\begin{equation*}
+\Phi^{\prime} (\theta) = \begin{pmatrix} \cos \theta & - \sin \theta \\ \sin \theta & \cos \theta \end{pmatrix},
+\end{equation*}
+\BookExerciseContinue{}which is irreducible over \(\mathbb R\). Check that for \(A = \frac {1}{\sqrt {2}} \begin{pmatrix} 1 & i \\ i & 1 \end{pmatrix} \in \mathrm{GL} (2, \mathbb {C})\),
+
+\begin{equation*}
+A \Phi^{\prime} (\theta) A^{- 1} = \begin{pmatrix} e^{i \theta} & 0 \\ 0 & e^{- i \theta} \end{pmatrix}.
+\end{equation*}
+\BookExerciseContinue{}Thus \(\Phi^{\prime}\) is the direct sum of two inequivalent (here, simply distinct) one-dimensional representations.
+
+\BookExerciseStart{2}{}{book:statement:3:1:exercise:2}For \(n = 2\) and \(n = 3\), is the \(\mathrm{GL}(n,\mathbb{C})\)-space \(M_{n}^{0}(\mathbb{C})\) in decomposition \eqref{book:equation:3:1:5:1} irreducible?
+
+\BookExerciseStart{3}{}{book:statement:3:1:exercise:3}Let \(\Phi\) and \(\Psi\) be irreducible complex representations of the cyclic group \(\langle a \mid a^{n} = e \rangle\) of order \(n\). Show that
+
+\begin{equation*}
+\frac {1}{n} \sum_{k = 0}^{n - 1} \Phi (a^{k}) \overline {{\Psi (a^{k})}} = \begin{cases}
+1,&\text{if }\Phi \approx \Psi,\\
+0,&\text{if }\Phi \not \approx \Psi.
+\end{cases}
+\end{equation*}
+\BookExerciseStart{4}{}{book:statement:3:1:exercise:4}Use Exercise \ref{book:statement:3:1:exercise:3} to establish the following. Every complex-valued function \(f\) on the finite cyclic group \(\langle a \mid a^{n} = e \rangle\) can be expanded in elementary harmonics as
+
+\begin{equation*}
+f (a^{k}) = \sum_{m = 0}^{n - 1} c_{m} \varepsilon^{m k}, \qquad \varepsilon = \exp \Bigl (\frac {2 \pi i}{n} \Bigr).
+\end{equation*}
+\BookExerciseContinue{}Each \emph{Fourier coefficient} \(c_{m}\) is given by
+
+\begin{equation*}
+c_{m} = \frac {1}{n} \sum_{k = 0}^{n - 1} f (a^{k}) \varepsilon^{- m k}.
+\end{equation*}
+\BookExerciseStart{5}{}{book:statement:3:1:exercise:5}Deduce the following elementary consequences from the formula for the number of necklaces at the beginning of the chapter.
+
+\BookHangingLabel{2}{a)}If \(p\) is prime, then \(q^{p} - q \equiv 0 \pmod{p}\) (Fermat’s little theorem; compare Euler’s theorem in Chapter \ref{book:chapter:4}, § \ref{book:section:4:2}).
+
+\BookHangingLabel{2}{b)}\(\sum_{d\mid n}\varphi(d)=n\).
+
+\setcounter{section}{1}
+\section[\BookHeading{Unitarity and Reducibility}{Unitarity and Reducibility}]{Unitarity and Reducibility}
+\BookSectionLabel{book:section:3:2}
+\OriginalAnchor{096}
+\setcounter{subsection}{0}
+\subsection[\BookHeading{Unitary Representations}{Unitary Representations}]{Unitary Representations}
+\label{book:subsection:3:2:1}
+Recall from linear algebra (see \mbox{[IA II]}) that a nondegenerate form \((u, v) \mapsto (u|v)\) on a vector space \(V\) over \(\mathbb C\) is called \emph{Hermitian} if
+
+\begin{equation}\label{book:equation:3:2:1:1}
+\begin{array}{c} (u | v) = \overline {{(v | u)}}, \\ (\alpha u + \beta v | w) = \alpha (u | w) + \beta (v | w), \\ (v | v) > 0 \quad\forall v \neq 0 \end{array}
+\end{equation}
+(as usual, \(z \mapsto \overline{z}\) is the complex conjugation automorphism). The space \(V\) equipped with the nondegenerate Hermitian form \((u|v)\) is called a Hermitian vector space. Its real counterpart is a Euclidean space with an inner product given by a positive-definite symmetric bilinear form. Choose a basis \(e_1, \ldots, e_n\) of \(V\). We can write the form \((u|v)\) for \(u = \sum_i u_i e_i\) and \(v = \sum_j v_j e_j\) as
+
+\begin{equation*}
+(u | v) = \sum_{i, j} h_{i j} u_{i} \overline{v_j}.
+\end{equation*}
+The matrix \(H = (h_{ij})\) satisfies \(\overline{h_{ij}} = h_{ji}\) and is also called Hermitian.
+
+There exists an orthonormal basis (that is, a basis satisfying \((e_{i}|e_{j}) = \delta_{ij}\)) in which
+
+\begin{equation*}
+(u | v) = \sum_{i = 1}^{n} u_{i} \overline{v_i}.
+\end{equation*}
+A linear operator \(\mathcal A:V\longrightarrow V\) that preserves this form, so that \((\mathcal A u|\mathcal A v) = (u|v)\), is called a \emph{unitary operator}. Its real counterpart is an \emph{orthogonal operator}. We already encountered the unitarity condition in Chapter \ref{book:chapter:1} in matrix form, \(A \cdot {}^{t}\overline{A} = E\), where \(A = (a_{ij})\) and \({}^{t}\overline{A} = A^* = (\overline{a_{ji}})\). As in \mbox{[IA II]}, denote by \(\mathcal{A}^*\) the linear operator with matrix \({}^t\overline A=A^*\). We can then write the unitarity condition as \(\mathcal{A} \cdot \mathcal{A}^* = \mathcal{E} = \mathcal{A}^* \cdot \mathcal{A}\). The group of all unitary matrices (or all unitary operators), called the unitary group, is denoted by \(\mathrm U(n)\). By definition \(\mathrm U(n)\subset\mathrm{GL}(n,\mathbb C)\). If a representation \(\Phi:G\longrightarrow\mathrm{GL}(n,\mathbb C)\) satisfies \(\operatorname{Im}\Phi\subset\mathrm U(n)\), then \((\Phi,V)\) is called a \emph{unitary representation}.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:2:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Every linear representation \((\Phi, V)\) over \(\mathbb C\) of a finite group \(G\) is equivalent to a unitary representation.
+
+\BookStatementStart\OriginalAnchor{097}\textbf{\BookStatementHead{proof}{Proof}.} On the representation space \(V\) of \(G\), choose any positive-definite Hermitian form
+
+\begin{equation*}
+H: (u, v) \mapsto H (u, v) = \sum_{i, j} h_{i j} u_{i} \overline{v_j}
+\end{equation*}
+(written with respect to some basis \((f_{1},\ldots,\allowbreak f_{n})\) of \(V\)) and consider the form \((u|v)\) obtained by averaging \(H(u,v)\) over \(G\):
+
+\begin{equation}\label{book:equation:3:2:2:1}
+(u | v) = | G |^{- 1} \sum_{g \in G} H (\Phi (g) u, \Phi (g) v).
+\end{equation}
+The factor \(|G|^{-1}\) is only a normalization. It ensures that if \(\Phi\) is unitary with respect to the original form, then \((u|v) = H(u,v)\). Since
+
+\begin{equation*}
+H (\Phi (g) u, \Phi (g) v) = \overline {{H (\Phi (g) v, \Phi (g) u)}},
+\end{equation*}
+\begin{equation*}
+\begin{array}{c} H (\Phi (g) (\alpha u + \beta v), \Phi (g) w) = H (\alpha \Phi (g) u + \beta \Phi (g) v, \Phi (g) w) = \\ \qquad \qquad \qquad = \alpha H (\Phi (g) u, \Phi (g) w) + \beta H (\Phi (g) v, \Phi (g) w), \\ H (\Phi (g) v, \Phi (g) v) > 0 \end{array}
+\end{equation*}
+for \(v \neq 0\) and every \(g \in G\), the form \eqref{book:equation:3:2:2:1} satisfies \eqref{book:equation:3:2:1:1} and is therefore a positive-definite Hermitian form.
+
+More importantly, we have
+
+\begin{equation*}
+\begin{array}{l} (\Phi (h) u \mid \Phi (h) v) = \frac {1}{| G |} \sum_{g \in G} H (\Phi (g) \Phi (h) u, \Phi (g) \Phi (h) v) = \\ \qquad = \frac {1}{| G |} \sum_{g \in G} H (\Phi (g h) u, \Phi (g h) v) = \frac {1}{| G |} \sum_{t \in G} H (\Phi (t) u, \Phi (t) v) = (u | v), \end{array}
+\end{equation*}
+Thus the operator \(\Phi(g)\) for each \(g \in G\) leaves the form \((u|v)\) invariant. In \(V\) choose a basis orthonormal with respect to \((u|v)\). In this basis the matrices \(\Phi_g\) of the operators \(\Phi(g)\) are unitary. \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:3:2:remark:1}\textbf{\BookStatementHead{neutral}{Remark \BookStatementValue}.} Theorem \ref{book:statement:3:2:theorem:1} does not follow immediately from the fact that each individual matrix \(\Phi_{g}\) with \(g^{m}=e\) is similar to a unitary matrix \(\operatorname{diag}(\lambda_{1},\ldots,\allowbreak \lambda_{n})\) with \(\lambda_{i}^{m}=1\).
+
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:3:2:remark:2}\textbf{\BookStatementHead{neutral}{Remark \BookStatementValue}.} Over the reals, the same argument shows that the representation \((\Phi, V)\) is equivalent to an orthogonal representation.
+
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:3:2:remark:3}\textbf{\BookStatementHead{neutral}{Remark \BookStatementValue}.} Unitary representations are important in applications of representation theory for many reasons. Theorem \ref{book:statement:3:2:theorem:1} also holds for continuous finite-dimensional representations of compact groups such as\footnote{\label{trnote:part3-compact-group-continuous-unitary-representations}Translator’s note. The average uses normalized Haar measure. Continuity in finite dimension gives integrable matrix coefficients, and translation invariance of Haar measure makes the averaged inner product invariant under the group.}
+\OriginalAnchor{098}
+\(\mathrm U(n)\) and \(\mathrm O(n)\). The proof is the same, with the sum over the group replaced by an integral with respect to normalized Haar measure. Recall that the compact group \(\mathrm{SU}(2)\) is geometrically indistinguishable from the three-dimensional sphere \(S^{3}\), so, for example, it makes sense to speak of its volume. There are many parallels between the representation theories of finite and compact groups. We shall leave these aside. Example \ref{book:statement:3:1:example:6}(a) of § \ref{book:section:3:1} shows that representations of noncompact groups such as \(G=\mathbb Z\) need not be unitary.
+
+Although the proof of Theorem \ref{book:statement:3:2:theorem:1} is constructive, it is often impractical as a way of finding a unitary realization of a given representation. For example, if \(G\) is generated by \(a_{1}, \ldots, a_{d}\), it suffices to make the matrices \(\Phi_{a_{1}}, \ldots, \Phi_{a_{d}}\) unitary. The entire group \(\Phi(G)\) will then be unitary.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:2:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The symmetric group \(S_{3}=\langle(1\ 2),(1\ 2\ 3)\rangle\) has a two-dimensional representation \(\Phi\) that occurs as a direct summand of its natural three-dimensional representation (see Example \ref{book:statement:3:1:example:5} of § \ref{book:section:3:1}). Indeed, if
+
+\begin{equation*}
+\Phi (\pi) e_{i} = e_{\pi i}, \quad i = 1, 2, 3, \quad f_{1} = e_{1} - e_{3}, \quad f_{2} = e_{2} - e_{3},
+\end{equation*}
+then
+
+\begin{equation*}
+\begin{array}{c c} \Phi ((1 2)) f_{1} = e_{2} - e_{3} = f_{2}, & \Phi ((1 2)) f_{2} = e_{1} - e_{3} = f_{1}, \\ \Phi ((1 2 3)) f_{1} = e_{2} - e_{1} = - f_{1} + f_{2}, & \Phi ((1 2 3)) f_{2} = e_{3} - e_{1} = - f_{1}. \end{array}
+\end{equation*}
+Since \(\pi = (123)^{i}(12)^{j}\), where \(i=0\), \(1\) or \(2\) and \(j=0\) or \(1\), the matrices \(\Psi_{\pi} = \Phi(\pi) \mid_{\langle f_{1}, f_{2} \rangle}\) are readily computed:
+
+\begin{equation*}
+e \mapsto \begin{pmatrix}1&0\\0&1\end{pmatrix},
+\end{equation*}
+\begin{equation*}
+(1   2) \mapsto \begin{pmatrix}0&1\\1&0\end{pmatrix},
+\end{equation*}
+\begin{equation*}
+(1   3) \mapsto \begin{pmatrix} - 1 & - 1 \\ 0 & 1 \end{pmatrix},
+\end{equation*}
+\begin{equation*}
+(2   3) \mapsto \begin{pmatrix} 1 & 0 \\ - 1 & - 1 \end{pmatrix}, \qquad (1   2   3) \mapsto \begin{pmatrix} - 1 & - 1 \\ 1 & 0 \end{pmatrix},
+\end{equation*}
+\begin{equation*}
+(1   3   2) \mapsto \begin{pmatrix} 0 & 1 \\ - 1 & - 1 \end{pmatrix}.
+\end{equation*}
+The relations \(\det\begin{pmatrix}-1&-1\\1&0\end{pmatrix}=1\) and \((1\,2\,3)^3=e\) imply that
+
+\begin{equation*}
+C \begin{pmatrix} - 1 & - 1 \\ 1 & 0 \end{pmatrix} C^{- 1} = \begin{pmatrix} \varepsilon & 0 \\ 0 & \varepsilon^{- 1} \end{pmatrix}, \qquad \varepsilon = \frac {- 1 + \sqrt {- 3}}{2},
+\end{equation*}
+for some nonsingular matrix \(C\). Conjugation by \(C\) must preserve the unitarity of the matrix \(\begin{pmatrix}0 & 1 \\ 1 & 0\end{pmatrix}\). The linear conditions
+
+\begin{equation*}
+C \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} C, \qquad C \begin{pmatrix} - 1 & - 1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} \varepsilon & 0 \\ 0 & \varepsilon^{- 1} \end{pmatrix} C
+\end{equation*}
+are satisfied by the matrix
+
+\begin{equation*}
+C = \begin{pmatrix} 1 & - \varepsilon^{2} \\ - \varepsilon^{2} & 1 \end{pmatrix}.
+\end{equation*}
+We can now list the unitary representations of \(S_{3}\) that we have obtained: the one-dimensional representations \(\Phi^{(1)}\) (trivial) and \(\Phi^{(2)}\) (sign), with \(\pi \mapsto \operatorname{sgn}(\pi) = \pm 1\) for the latter, and the
+\OriginalAnchor{099}
+two-dimensional representation \(\Phi^{(3)}\approx\Psi\) just obtained. The following table will be convenient for later reference:
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}}
+\textbf{\(S_3\)} & \textbf{\(e\)} & \textbf{\((1\,2)\)} & \textbf{\((1\,3)\)} & \textbf{\((2\,3)\)} & \textbf{\((1\,2\,3)\)} & \textbf{\((1\,3\,2)\)}\\
+\hline
+\(\Phi^{(1)}\) & 1 & 1 & 1 & 1 & 1 & 1\\
+\(\Phi^{(2)}\) & 1 & -1 & -1 & -1 & 1 & 1\\
+\(\Phi^{(3)}\) & \(\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}\) & \(\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\) & \(\begin{pmatrix} 0 & \varepsilon \\ \varepsilon^{-1} & 0 \end{pmatrix}\) & \(\begin{pmatrix} 0 & \varepsilon^{-1} \\ \varepsilon & 0 \end{pmatrix}\) & \(\begin{pmatrix} \varepsilon & 0 \\ 0 & \varepsilon^{-1} \end{pmatrix}\) & \(\begin{pmatrix} \varepsilon^{-1} & 0 \\ 0 & \varepsilon \end{pmatrix}\)\\
+\end{longtable}\endgroup
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:2:example:2}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The infinite group \(\mathrm{SU}(2)\) has a natural orthogonal representation given by the epimorphism \(\Phi:\mathrm{SU}(2)\longrightarrow\mathrm{SO}(3)\) constructed in Chapter \ref{book:chapter:1}, § \ref{book:section:1:1}.
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{Complete Reducibility}{Complete Reducibility}]{Complete Reducibility}
+\label{book:subsection:3:2:2}
+The definitions and observations in § \ref{book:section:3:1} show how fundamental the next result is.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:2:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue} (Maschke's theorem).} Every linear representation of a finite group \(G\) over a field \(K\) of characteristic not dividing \(|G|\) (in particular, of characteristic zero) is completely reducible.
+
+Recall that the conclusion of Theorem \ref{book:statement:3:2:theorem:2} means that \((\Phi, V)\) decomposes as a direct sum of irreducible representations. The classical statement of Maschke's theorem is as follows.
+
+(M) Every \(G\)-invariant subspace \(U \subset V\) has a \(G\)-invariant complement \(W\):
+
+\begin{equation}\label{book:equation:3:2:3:1}
+V = U \oplus W.
+\end{equation}
+We prove this assertion, from which Theorem \ref{book:statement:3:2:theorem:2} follows at once. If \((\Phi, V)\) is irreducible, there is nothing to prove. Otherwise there is a proper nonzero \(G\)-invariant subspace \(U\), and (3) holds for some \(G\)-subspace \(W\). In this case \(\dim U < \dim V\) and \(\dim W < \dim V\). Repeating the argument for \(U\) and \(W\) and using induction on the dimension gives the required decomposition into irreducible components.
+
+We now prove (M). Since the case \(K=\mathbb C\) is of particular interest to us, we give two independent arguments.
+
+First proof (\((K = \mathbb{C})\)). By Theorem \ref{book:statement:3:2:theorem:1} there is a positive-definite Hermitian form \((u|v)\) on the representation space \(V\) invariant under the linear operators \(\Phi(g)\). Every subspace \(U \subset V\) has an orthogonal complement
+
+\begin{equation*}
+U^{\perp} = \{v \in V | (u | v) = 0 \quad \forall u \in U \},
+\end{equation*}
+\OriginalAnchor{100}
+and a familiar theorem of linear algebra gives
+
+\begin{equation*}
+V = U \oplus U^{\perp},
+\end{equation*}
+with \((U^{\perp})^{\perp}=U\). Now suppose \(U\) is a \(G\)-subspace of \(V\), so that \(\Phi(g)U\subset U\) for all \(g\in G\). Since \(\Phi(g)|_{U}\) is an automorphism, every \(u\in U\) can be written as \(u=\Phi(g)u'\) with \(u'\in U\). By invariance of the form we have
+
+\begin{equation*}
+v \in U^{\perp} \Longrightarrow (u | \Phi (g) v) = (\Phi (g) u^{\prime} | \Phi (g) v) = (u^{\prime} | v) = 0.
+\end{equation*}
+Thus \(v \in U^{\perp} \Longrightarrow \Phi(g)v \in U^{\perp}\). Taking \(W = U^{\perp}\) gives the decomposition \eqref{book:equation:3:2:3:1}. \BookProofEnd{}
+
+\textbf{Second proof.} As before, let \(U\) be a subspace invariant under the action of \(G\) on \(V\). Consider the direct sum
+
+\begin{equation*}
+V = U \oplus U^{\prime},
+\end{equation*}
+where \(U'\) is an arbitrary complement to \(U\). In general, \(U'\) need not be \(G\)-invariant. Let \(\mathcal{P}: V \longrightarrow U'\) be the projection operator defined by
+
+\begin{equation*}
+\mathcal P v = u^{\prime}
+\end{equation*}
+for every vector \(v = u + u'\). Then
+
+\begin{equation}\label{book:equation:3:2:4:1}
+v - \mathcal P v \in U, \qquad \mathcal P (U) = 0, \qquad \mathcal P^{2} = \mathcal P.
+\end{equation}
+Now define the averaged linear operator
+
+\begin{equation*}
+\mathcal P_{G} = | G |^{- 1} \sum_{h \in G} \Phi (h) \mathcal P \Phi (h^{- 1})
+\end{equation*}
+(the hypothesis allows us to divide by \(|G|\)). We have
+
+\begin{equation}\label{book:equation:3:2:5:1}
+\Phi (g) \mathcal P_{G} = \mathcal P_{G} \Phi (g) \quad \forall g \in G.
+\end{equation}
+Indeed,
+
+\begin{equation*}
+\begin{array}{c} \Phi (g) \mathcal P_{G} \Phi (g^{- 1}) = | G |^{- 1} \sum_{h \in G} \Phi (g) \Phi (h) \mathcal P \Phi (h^{- 1}) \Phi (g^{- 1}) = \\ = | G |^{- 1} \sum_{h \in G} \Phi (g h) \mathcal P \Phi ((g h)^{- 1}) = | G |^{- 1} \sum_{t \in G} \Phi (t) \mathcal P \Phi (t^{- 1}) = \mathcal P_{G}, \end{array}
+\end{equation*}
+which gives \eqref{book:equation:3:2:5:1}. Set
+
+\begin{equation*}
+W = \mathcal P_{G} (V) = \{\mathcal P_{G} v | v \in V \}.
+\end{equation*}
+By \eqref{book:equation:3:2:5:1},
+
+\begin{equation*}
+\Phi (g) w = \Phi (g) \mathcal P_{G} v = \mathcal P_{G} \Phi (g) v = \mathcal P_{G} v^{\prime} = w^{\prime} \in W
+\end{equation*}
+for every \(w \in W\), so the vector subspace \(W \subset V\) is a \(G\)-subspace.
+
+\OriginalParagraphAnchor{101}%
+It remains to show that \(V = U \oplus W\) is a direct sum of \(G\)-subspaces. Since \(\Phi(h^{-1})v - \mathcal{P}\Phi(h^{-1})v \in U\) by \eqref{book:equation:3:2:4:1}, we have
+
+\begin{equation*}
+v - \Phi (h) \mathcal P \Phi (h^{- 1}) v = \Phi (h) \left\{\Phi (h^{- 1}) v - \mathcal P \Phi (h^{- 1}) v \right\} \in \Phi (h) U = U
+\end{equation*}
+by invariance of \(U\). Hence
+
+\begin{equation*}
+v - \mathcal P_{G} v = | G |^{- 1} \sum_{h \in G} \{v - \Phi (h) \mathcal P \Phi (h^{- 1}) v \} = u \in U,
+\end{equation*}
+and we get \(v = u + w\) with \(w=\mathcal P_G v\in W\). This gives \(V=U+W\). We now prove that the sum is direct.
+
+Next,
+
+\begin{equation*}
+\begin{array}{c} \Phi (h^{- 1}) U \subset U \Longrightarrow \mathcal P \Phi (h^{- 1}) U = 0  \Longrightarrow \\ \Longrightarrow \Phi (h) \mathcal P \Phi (h^{- 1}) U = 0 \Longrightarrow \mathcal P_{G} (U) = 0. \end{array}
+\end{equation*}
+Hence
+
+\begin{equation*}
+v - \mathcal P_{G} v = u \in U \Longrightarrow \mathcal P_{G} (v - \mathcal P_{G} v) = 0,
+\end{equation*}
+so \(\mathcal P_G v=\mathcal P_G^2 v\) for every \(v \in V\). Thus \(\mathcal P_G\) is the projection onto \(W\) along \(U\):
+
+\begin{equation}\label{book:equation:3:2:6:1}
+\mathcal P_{G} (U) = 0, \qquad \mathcal P_{G}^{2} = \mathcal P_{G}.
+\end{equation}
+Now \(v \in U \cap W \implies \mathcal{P}_G v = 0\) since \(v \in U\), and \(v = \mathcal{P}_G v'\) since \(v \in \mathcal{P}_G(V) = W\). Using \eqref{book:equation:3:2:6:1}, we obtain
+
+\begin{equation*}
+0 = \mathcal P_{G} v = \mathcal P_{G} (\mathcal P_{G} v^{\prime}) = \mathcal P_{G}^{2} v^{\prime} = \mathcal P_{G} v^{\prime} = v \Longrightarrow U \cap W = 0.\hspace{.3em}\square
+\end{equation*}
+It would be rash to make the stronger claim that the decomposition into irreducible components (irreducible \(G\)-subspaces) is unique:
+
+\begin{equation*}
+V = V_{1} \oplus V_{2} \oplus \dots \oplus V_{r}.
+\end{equation*}
+For example, if \(\Phi(g) = \mathcal{E}\) is the identity operator for every \(g \in G\), then any direct sum decomposition of \(V\) into one-dimensional subspaces is a decomposition into irreducible components, and there are infinitely many such decompositions. The situation changes when we group together isomorphic irreducible components:
+
+\begin{equation*}
+V = U_{1} \oplus \dots \oplus U_{s}.
+\end{equation*}
+Since we identify isomorphic \(G\)-spaces, we may write
+
+\begin{equation*}
+U_{1} = V_{1} \oplus V_{1} \oplus \dots \oplus V_{1} = n_{1} V_{1},
+\end{equation*}
+\begin{equation*}
+U_{s} = V_{s} \oplus V_{s} \oplus \dots \oplus V_{s} = n_{s} V_{s},
+\end{equation*}
+where \(n_{i}\) is the multiplicity of the irreducible component \(V_{i}\) in the decomposition of \(V\). We shall see that these multiplicities are uniquely determined.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\OriginalAnchor{102}
+\BookExerciseStart{1}{}{book:statement:3:2:exercise:1}Every continuous one-dimensional representation of \((\mathbb{R}, +)\) (so nearby numbers correspond to nearby operators) has the form \(\Phi^{(\alpha)}\colon t \mapsto e^{i\alpha t}\), where \(\alpha\) is a complex number. Show that \(\Phi^{(\alpha)}\) is unitary if and only if \(\alpha\in\mathbb R\).
+
+\BookExerciseStart{2}{}{book:statement:3:2:exercise:2}The kernel of the homomorphism \(f: t \mapsto \begin{pmatrix}\cos t & -\sin t \\ \sin t & \cos t \end{pmatrix}\) from \((\mathbb{R}, +)\) onto \(\mathrm{SO}(2)\) consists of the numbers \(t = 2\pi m\), \(m \in \mathbb{Z}\). Thus \(\mathrm{SO}(2)\cong\mathbb R/(2\pi\mathbb Z)\), and to every continuous irreducible unitary representation \(\Phi\) of \(\mathrm{SO}(2)\), necessarily one-dimensional by the results of § \ref{book:section:3:4}, there corresponds an irreducible unitary representation
+
+\begin{equation*}
+\widetilde\Phi(t)=\Phi(f(t)),\qquad t\in\mathbb R,
+\end{equation*}
+\BookExerciseContinue{}of \(\mathbb R\) for which \(\widetilde\Phi(2\pi)=\Phi(f(0))=1\). Deduce from Exercise \ref{book:statement:3:2:exercise:1} that \(\widetilde{\Phi}=\Phi^{(n)}\) with \(n\in\mathbb Z\). Together with Remark \ref{book:statement:3:2:remark:3} in Subsection \ref{book:subsection:3:2:1}, this means that every continuous irreducible representation of \(\mathrm{SO}(2)\) has the form \(\Phi^{(n)}(t)=e^{int}\), \(n\in\mathbb Z\). Verify that\footnote{\label{trnote:part3-circle-continuous-character-classification}Translator’s note. Continuity is needed to apply Exercise \ref{book:statement:3:2:exercise:1} to the one-dimensional representation pulled back along the epimorphism.}
+
+\begin{equation*}
+\frac {1}{2 \pi} \int_{0}^{2 \pi} e^{i k t} \cdot \overline {{e^{i l t}}} d t = \delta^{k l}
+\end{equation*}
+\BookExerciseContinue{}(compare this with the relation in Exercise \ref{book:statement:3:1:exercise:3} of § \ref{book:section:3:1}, where the order \(n\) is replaced here by the “volume” \(2\pi\) of \(\mathrm{SO}(2)\)). In analysis, the system of functions \(\{e^{int}\}\) is a classical example of a complete orthonormal system of periodic functions, or functions on the circle \(S^{1} \sim \mathrm{SO}(2)\) (see, for instance, \mbox{[IA II]}). This is the starting point for the theory of Fourier series.
+
+\BookExerciseStart{3}{}{book:statement:3:2:exercise:3}Use Maschke's theorem to prove that every faithful two-dimensional complex representation of a finite nonabelian group is irreducible.
+
+\setcounter{section}{2}
+\section[\BookHeading{Finite Rotation Groups}{Finite Rotation Groups}]{Finite Rotation Groups}
+\BookSectionLabel{book:section:3:3}
+From antiquity to the present, objects with rich symmetry have continually drawn the attention of scientists. The five celebrated Platonic solids are the best known and most striking examples. Their beauty can be appreciated directly, through the senses. In different ages it has inspired philosophers, mathematicians, astronomers, and physicists to create mystical as well as scientific systems whose order and completeness echo the regular polyhedra. In \emph{Symmetry}, a series of lectures by the great twentieth-century mathematician Hermann Weyl [8] published in Russian translation in 1968, Weyl shows how the study of symmetry in its many aspects helped shape scientific thought generally and mathematics in particular. Even in this short book for a general audience, two complementary aspects of the mathematical description of symmetric objects are already clear. One is to find necessary conditions for their existence (in the simplest cases, one or more Diophantine equations
+\OriginalAnchor{103}
+in the main parameters, as in \eqref{book:equation:3:3:1:1} below). The other is to describe them constructively in geometric terms, by explicitly constructing the objects that exist (below, we give drawings of the Platonic solids). As group theory and the representation theory of groups developed, the study of symmetry broadened considerably, reaching many branches of mathematics, physics, chemistry, biology, and other sciences.
+
+This section concerns the finite subgroups of \(\mathrm{SO}(3)\). Knowing them will also give us orthogonal irreducible representations of groups such as \(A_{4}\), \(S_{4}\), and \(A_{5}\) in an easily remembered geometric form. On a first reading, one can skip Subsection \ref{book:subsection:3:3:1} and the rather compressed proof of Theorem \ref{book:statement:3:3:theorem:2}. Readers who want to test their grasp of the general idea of a group action (Chapter \ref{book:chapter:1}, § \ref{book:section:1:3}) will find it useful to read the entire section.
+
+\setcounter{subsection}{0}
+\subsection[\BookHeading{Orders of Finite Subgroups of \(\mathrm{SO}(3)\)}{Orders of Finite Subgroups of SO(3)}]{Orders of Finite Subgroups of \(\mathrm{SO}(3)\)}
+\label{book:subsection:3:3:1}
+By Euler's theorem from linear algebra \mbox{[IA II]}, every \(\mathcal{A} \in \mathrm{SO}(3)\) with \(\mathcal{A} \neq \mathcal{E}\) is a rotation of Euclidean space \(\mathbb{R}^{3}\) about some axis. In other words, exactly two points on the unit two-sphere \(S^{2}\) are fixed by \(\mathcal{A}\), namely the intersections of the sphere with the rotation axis. These two points are called the poles of the rotation \(\mathcal{A}\).
+
+Now let \(G\) be a finite subgroup of \(\mathrm{SO}(3)\), and let \(S\) be the set of poles of all nonidentity rotations in \(G\). Clearly \(G\) acts by permutations on \(S\). If \(x\) is a pole of a rotation \(\mathcal{A} \neq \mathcal{E}\) with \(\mathcal{A} \in G\), then for every \(\mathcal{B}\in G\) we have
+
+\begin{equation*}
+\left(\mathcal {B} \mathcal {A} \mathcal {B}^{- 1}\right) \mathcal {B} x = \mathcal {B} \cdot \mathcal {A} x = \mathcal {B} x,
+\end{equation*}
+Thus \(\mathcal{B}x\) is a pole of \(\mathcal B\mathcal A\mathcal B^{-1}\), and hence \(\mathcal{B}x \in S\). Let \(\Omega\) denote the set of all ordered pairs \((\mathcal{A}, x)\) with \(\mathcal{A} \in G\), \(\mathcal{A} \neq \mathcal{E}\), and \(x\) a pole of \(\mathcal{A}\). Let \(G_x\) be the stabilizer of \(x\), that is, the subgroup of \(G\) consisting of all elements that fix \(x\). If
+
+\begin{equation*}
+G = G_{x} \cup g_{2} G_{x} \cup \dots \cup g_{m_{x}} G_{x}
+\end{equation*}
+is the decomposition of \(G\) into left cosets of \(G_{x}\), then the \(G\)-orbit of the point \(x\) is the set
+
+\begin{equation*}
+G (x) = \{x, g_{2} x, \dots, g_{m_{x}} x \}
+\end{equation*}
+with \(|G(x)| = m_x\) elements. By Lagrange's theorem, \(N = m_x n_x\), where \(N = |G|\) and \(n_x = |G_x|\) (the notation differs slightly from that of Chapter \ref{book:chapter:1}, § \ref{book:section:1:3}). Note that \(n_x\) is the order of the cyclic subgroup of \(G\) consisting of rotations about the axis through \(x\). We call \(n_x\) the multiplicity of the pole \(x\), or say that \(x\) is an \(n_x\)-pole.
+
+\OriginalParagraphAnchor{104}%
+Each element \(A \neq E\) of the group has two poles, so \(|\Omega| = 2(N - 1)\). On the other hand, for each pole \(x\) there are \(n_{x} - 1\) elements of \(G\) other than \(e\) that fix \(x\). Hence the number of pairs \((\mathcal{A}, x)\) is the sum
+
+\begin{equation*}
+| \Omega | = \sum_{x \in S} (n_{x} - 1).
+\end{equation*}
+Take \(\{x_{1},\ldots,\allowbreak x_{k}\}\) to be a set containing one pole from each orbit and put \(n_{i}:=n_{x_{i}}\) and \(m_{i}:=m_{x_{i}}\). Since \(n_{x}=n_{x_{i}}=n_{i}\) for all \(x\in G(x_{i})\), we obtain
+
+\begin{equation*}
+| \Omega | = \sum_{x \in S} (n_{x} - 1) = \sum_{i = 1}^{k} m_{i} (n_{i} - 1) = \sum_{i = 1}^{k} (N - m_{i}).
+\end{equation*}
+Thus
+
+\begin{equation*}
+2 N - 2 = \sum_{i = 1}^{k} (N - m_{i}).
+\end{equation*}
+Dividing both sides by \(N\), we obtain
+
+\begin{equation}\label{book:equation:3:3:1:1}
+2 - \frac {2}{N} = \sum_{i = 1}^{k} \Big (1 - \frac {1}{n_{i}} \Big).
+\end{equation}
+Assume \(N>1\), so \(1 \leqslant 2 - 2/N < 2\). Since \(n_{i} \geqslant 2\), we have \(1/2 \leqslant 1 - 1/n_{i} < 1\), and therefore \(k\) must be 2 or 3.
+
+\textbf{Case 1.} \(k=2\). Then
+
+\begin{equation*}
+2 - \frac {2}{N} = \Big (1 - \frac {1}{n_{1}} \Big) + \Big (1 - \frac {1}{n_{2}} \Big),
+\end{equation*}
+or equivalently,
+
+\begin{equation*}
+2 = \frac {N}{n_{1}} + \frac {N}{n_{2}} = m_{1} + m_{2},
+\end{equation*}
+which gives \(m_{1}=m_{2}=1,\quad n_{1}=n_{2}=N\). Thus \(G\) has exactly one rotation axis, and \(G=C_{N}\) is a cyclic group of order \(N\).
+
+\textbf{Case 2.} \(k=3\). Arrange the indices so that \(n_{1} \leqslant n_{2} \leqslant n_{3}\). If \(n_{1} \geqslant 3\), we would have
+
+\begin{equation*}
+\sum_{i = 1}^{3} \Big (1 - \frac {1}{n_{i}} \Big) \geqslant \sum_{i = 1}^{3} \Big (1 - \frac {1}{3} \Big) = 2,
+\end{equation*}
+which is impossible. Thus \(n_{1}=2\), and (1) becomes \(1/2+2/N=1/n_{2}+1/n_{3}\). But \(n_{2}\geqslant4\Longrightarrow1/n_{2}+1/n_{3}\leqslant1/2\), a contradiction. Hence \(n_{2}=2\) or \(n_{2}=3\).
+
+If \(n_{2}=2\), then \(n_{3}=N/2=m\) (so \(N\) must be even) and \(m_{1}=m_{2}=m\), \(m_{3}=2\). These data correspond to the dihedral group
+\OriginalAnchor{105}
+\(D_{m}\) (see Chapter \ref{book:chapter:1}, § \ref{book:section:1:4}, Subsection \ref{book:subsection:1:4:5}, Example \ref{book:statement:1:4:example:1:p43}).\footnote{\label{trnote:finite-rotation-dihedral-axis-normal-form}Translator’s note. Take one pole \(p\) in the two-point orbit. Its stabilizer is the cyclic group of order \(m\) about the axis \(\mathbb Rp\). The stabilizer fixes the other pole of this orbit, which must therefore be \(-p\). A rotation taking \(p\) to \(-p\) is a half-turn about a perpendicular axis. This half-turn together with the stabilizer generates the group, giving the dihedral group. Aligning the main axes, then rotating about the common axis to align the half-turn axes, establishes conjugacy for these groups of the same order. For cyclic groups, only the common rotation axis needs to be aligned.}
+
+If \(n_{2}=3\), then \(1/6+2/N=1/n_{3}\), which leaves only three possibilities:
+
+\begin{equation*}
+2^{\prime}) n_{3} = 3, N = 12, m_{1} = 6, m_{2} = 4, m_{3} = 4;
+\end{equation*}
+\begin{equation*}
+2^{\prime \prime}) n_{3} = 4, N = 24, m_{1} = 12, m_{2} = 8, m_{3} = 6;
+\end{equation*}
+\begin{equation*}
+2^{\prime\prime\prime}) n_{3} = 5, N = 60, m_{1} = 30, m_{2} = 20, m_{3} = 12.
+\end{equation*}
+Table 1 collects these data.
+
+Table 1
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}}
+\textbf{\(N\)} & \textbf{Number of orbits} & \textbf{\(\lvert S\rvert\)} & \textbf{Orders of stabilizers} & \textbf{} & \textbf{}\\
+\hline
+\(n\) & 2 & 2 & \(n\) & \(n\) & —\\
+\(2m\) & 3 & \(2m+2\) & 2 & 2 & \(m\)\\
+12 & 3 & 14 & 2 & 3 & 3\\
+24 & 3 & 26 & 2 & 3 & 4\\
+60 & 3 & 62 & 2 & 3 & 5\\
+\end{longtable}\endgroup
+We have proved the following result.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:3:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Let \(G\) be a finite subgroup of \(\mathrm{SO}(3)\) that is neither cyclic nor dihedral. Then its order \(N\) has only three possible values, namely \(N=12,24,60\). Table 1 gives further restrictions on \(G\).
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{Rotation Groups of Regular Polyhedra}{Rotation Groups of Regular Polyhedra}]{Rotation Groups of Regular Polyhedra}
+\label{book:subsection:3:3:2}
+The existence of subgroups of orders 12, 24, and 60 in \(\mathrm{SO}(3)\) is easy to establish. Up to similarity there are only five regular convex polyhedra in Euclidean space \(\mathbb{R}^{3}\), all known from antiquity (see Fig. \ref{book:figure:05}): the tetrahedron \(\triangle_{4}\), cube \(\square_{6}\), octahedron \(\triangle_{8}\), dodecahedron \(\diamond_{12}\), and icosahedron \(\triangle_{20}\):
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{05}{}
+\end{minipage}\end{figure}
+
+Place the center of a regular polyhedron \(M\) at the origin of \(\mathbb R^3\). The rotations in \(\mathrm{SO}(3)\) that carry
+\OriginalAnchor{106}
+\(M\) onto itself form a finite subgroup. There are only three distinct rotation groups up to isomorphism, since the cube and octahedron have the same group, as do the dodecahedron and icosahedron. This is easily explained geometrically. The segments joining the centers of adjacent faces of a cube are the edges of an inscribed octahedron. Every rotation in \(\mathbb{R}^{3}\) preserving the cube also preserves the inscribed octahedron, and conversely. The same observation applies to the dodecahedron and icosahedron.
+
+In Table 2, \(N_{0}\) is the number of vertices of the polyhedron, \(N_{1}\) the number of edges, \(N_{2}\) the number of faces, \(\mu\) the number of sides (edges) of each face, and \(\nu\) the number of faces meeting at a vertex. As before, \(N\) is the order of the corresponding group.
+
+Table 2
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.24000\linewidth}>{\raggedright\arraybackslash}p{0.10500\linewidth}>{\raggedright\arraybackslash}p{0.10500\linewidth}>{\raggedright\arraybackslash}p{0.10500\linewidth}>{\raggedright\arraybackslash}p{0.10500\linewidth}>{\raggedright\arraybackslash}p{0.10500\linewidth}>{\raggedright\arraybackslash}p{0.10500\linewidth}}
+\textbf{} & \textbf{\(N_0\)} & \textbf{\(N_1\)} & \textbf{\(N_2\)} & \textbf{\(\mu\)} & \textbf{\(\nu\)} & \textbf{\(N\)}\\
+\hline
+Tetrahedron & 4 & 6 & 4 & 3 & 3 & 12\\
+Cube & 8 & 12 & 6 & 4 & 3 & 24\\
+Octahedron & 6 & 12 & 8 & 3 & 4 & 24\\
+Dodecahedron & 20 & 30 & 12 & 5 & 3 & 60\\
+Icosahedron & 12 & 30 & 20 & 3 & 5 & 60\\
+\end{longtable}\endgroup
+By Euler's theorem on polyhedra,
+
+\begin{equation*}
+N_{0} - N_{1} + N_{2} = 2.
+\end{equation*}
+The total number of poles is
+
+\begin{equation*}
+N_{0} + N_{1} + N_{2} = 2 N_{1} + 2.
+\end{equation*}
+For each directed edge there is exactly one rotation preserving the polyhedron that takes a given directed edge \(a_{1}b_{1}\) to it, whether the target is \(a_{i}b_{i}\) or \(b_{i}a_{i}\). Thus \(N = 2N_{1}\). Note also that \(\{\mu, \nu\} = \{n_{2}, n_{3}\}\), where \(n_{2}, n_{3}\) are the pole multiplicities introduced in Subsection \ref{book:subsection:3:3:1}.
+
+Let \(\mathbf T\) be the tetrahedral group, \(\mathbf O\) the rotation group of the cube (or octahedron), and \(\mathbf I\) the rotation group of the icosahedron (or dodecahedron).
+
+The elements of \(\mathbf T\) are rotations through the angles \(2\pi/3\) and \(4\pi/3\) about each of the four axes joining a vertex to the center of the opposite face, rotations through \(\pi\) about each of the three axes joining the midpoints of opposite edges, and the identity.
+
+Besides the identity, \(\mathbf O\) contains rotations through \(\pi/2\), \(\pi\), and \(3\pi/2\) about each of the three axes joining the centers of opposite faces of the cube, rotations through \(2\pi/3\) and \(4\pi/3\) about each of the four body diagonals, and rotations through \(\pi\) about each of the six axes joining the midpoints of diagonally opposite edges.
+
+\OriginalParagraphAnchor{107}%
+A regular tetrahedron can be inscribed in a cube, and it is preserved by certain rotations of \(\mathbf{O}\) of orders 3 and 2. These rotations together with the identity give exactly the 12 elements of \(\mathbf{T}\). Hence \(\mathbf{T} \subset \mathbf{O}\), and since \(|\mathbf{O}: \mathbf{T}| = 2\), we have \(\mathbf{T} \triangleleft \mathbf{O}\).
+
+Every element of \(\mathbf{O}\) induces a permutation of the four body diagonals of the cube. A rotation fixing each diagonal acts on it by a sign. Any two body diagonals are nonorthogonal, so preservation of their inner product forces the signs to agree. Reversing all four would give central inversion, of determinant \(-1\). Thus only the identity fixes all four diagonals, and the action is faithful. Since \(|\mathbf{O}| = |S_4| = 24\), the groups are isomorphic: \(\mathbf{O} \cong S_4\).
+
+Correspondingly, \(\mathbf{T} \cong A_{4}\).
+
+Exercise \ref{book:statement:3:3:exercise:2} shows that \(\mathbf{I} \cong A_{5}\).
+
+Returning to the proof of Theorem \ref{book:statement:3:3:theorem:1}, we note that when \(n_{1} = 2\) and \(n_{2} = n_{3} = 3\), there are two four-element orbits
+
+\begin{equation*}
+\begin{array}{c} G (p_{1}) = \{p_{1}, p_{2}, p_{3}, p_{4} \}, \\ G (q_{1}) = \{q_{1}, q_{2}, q_{3}, q_{4} \} \end{array}
+\end{equation*}
+of poles, where \(p_{i}\) and \(q_{i}\) are antipodal points of \(S^{2}\). An order-three rotation fixing \(p_1\) has axis \(p_1q_1\) and cycles the other three \(p_i\). Since \(G\) acts transitively on the four \(p_i\), all their pairwise distances are equal. They form a regular tetrahedron \(\triangle_4^0\), whose rotation group \(\mathbf T^0\) contains \(G\). Comparison of orders gives \(\mathbf T^0=G\cong\mathbf T\).
+
+If \(n_{2}=3\) and \(n_{3}=4\), take the six-element orbit \(G(p_{1})=\{p_{1},\ldots,\allowbreak p_{6}\}\) of poles. They occur in antipodal pairs, since \(i\neq 3\implies n_{i}\neq 4\). An order-four rotation about the axis through \(p_1\) cycles the four remaining points, which form a square at a common height. These four points occur in antipodal pairs, so the square lies in the equatorial plane perpendicular to the axis. Thus the six poles form a regular octahedron \(\triangle_8^0\). Comparison of orders gives its rotation group \(\mathbf O^0=G\cong\mathbf O\).
+
+Finally, if \(n_{1}=2\), \(n_{2}=3\), and \(n_{3}=5\), take the orbit \(G(p_1)=\{p_1,\ldots,\allowbreak p_{12}\}\) of the poles of multiplicity 5 and use its points as vertices of the icosahedron \(\triangle_{20}^{0}\). The twelve points form a regular icosahedron. Since \(|G|=60\), its rotation group is exactly \(\mathbf I^0=G\cong\mathbf I\).\footnote{\label{trnote:part3-icosahedral-vertex-orbit}Translator’s note. The source mistakenly uses twenty vertices for the icosahedron. Table 1 gives the orbit length \(60/5=12\) for the poles of multiplicity five. The twenty poles of multiplicity three can be used for the dual dodecahedron. Fix a pole \(p\) of multiplicity five. Its stabilizer divides the ten points other than \(\pm p\) into two antipodal regular pentagons. If their heights are \(\pm a\), set \(S=\sum_v vv^t\) over the twelve unit vectors. This real symmetric operator commutes with the group. The three-dimensional action is irreducible because order-five rotations about two different axes share no invariant line, and the orthogonal complement of an invariant plane would be an invariant line. Taking traces gives \(S=4I\) and hence \(p^tSp=2+10a^2=4\), so \(|a|=1/\sqrt5\). The two antipodal pentagons are offset by half the central angle of a pentagon. These are the vertices of a regular icosahedron.}
+
+It remains to note that two regular polyhedra of the same type inscribed in \(S^{2}\) are related by a rotation, corresponding to a change of coordinates. This proves that isomorphic subgroups are conjugate in \(\mathrm{SO}(3)\).
+
+We collect these results in a theorem.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:3:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Up to isomorphism the finite subgroups of \(\mathrm{SO}(3)\) are exactly the groups
+
+\begin{equation*}
+C_{n}, D_{n}, \quad n \in \mathbb {N};
+\end{equation*}
+\begin{equation*}
+\mathbf {T} \cong A_{4}, \quad \mathbf {O} \cong S_{4} \qquad \mathbf {I} \cong A_{5}.
+\end{equation*}
+Any two isomorphic finite subgroups are conjugate in \(\mathrm{SO}(3)\).
+
+\BookStatementStart\BookStatementLabel{book:statement:3:3:corollary:unnumbered}{Corollary}\textbf{\BookStatementHead{result}{Corollary.}} The isomorphisms in Theorem \ref{book:statement:3:3:theorem:2} give irreducible three-dimensional orthogonal representations of \(A_{4}\), \(S_{4}\), and \(A_{5}\).
+
+Using Theorem \ref{book:statement:3:3:theorem:2} and the epimorphism \(\Phi:\mathrm{SU}(2)\longrightarrow\mathrm{SO}(3)\) (Chapter \ref{book:chapter:1}, § \ref{book:section:1:1}, Theorem \ref{book:statement:1:1:theorem:1}), we can readily describe all finite
+\OriginalAnchor{108}
+subgroups of \(\mathrm{SU}(2)\). One can also proceed in the opposite order. Any noncyclic subgroup \(G^{*}\) of this kind is the full inverse image of a finite subgroup \(G \subset \mathrm{SO}(3)\). This gives the so-called binary groups
+
+\begin{equation*}
+D_{n}^{*} = \Phi^{- 1} (D_{n}), \quad \mathbf {T}^{*} = \Phi^{- 1} (\mathbf {T}),
+\end{equation*}
+\begin{equation*}
+\mathbf {O}^{*} = \Phi^{- 1} (\mathbf {O}), \qquad \mathbf {I}^{*} = \Phi^{- 1} (\mathbf {I})
+\end{equation*}
+called the binary dihedral, binary tetrahedral, binary octahedral, and binary icosahedral groups. Binary groups, as well as orthogonal representations
+
+\begin{equation*}
+\Phi \colon \mathrm{SU} (2) \longrightarrow \mathrm{SO} (3)
+\end{equation*}
+more generally, arise naturally in describing states of physical systems of particles with spin.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:3:3:exercise:1}Besides the trivial subgroup, the icosahedral group \(\mathbf I\) has 15 conjugate cyclic subgroups of order 2, 10 conjugate cyclic subgroups of order 3, and 6 conjugate cyclic subgroups of order 5. Prove that \(\mathbf I\) is simple.
+
+\BookExerciseStart{2}{}{book:statement:3:3:exercise:2}Establish an isomorphism between \(\mathbf I\) and \(A_5\).
+
+\BookExerciseStart{3}{}{book:statement:3:3:exercise:3}Show that if \(H\) is a finite subgroup of odd order in \(\mathrm{SU}(2)\) or \(\mathrm{SO}(3)\), then \(H\) is cyclic.
+
+\BookExerciseStart{4}{}{book:statement:3:3:exercise:4}Verify that if a finite subgroup \(H \subset \mathrm{SU}(2)\) is not the full inverse image of any subgroup \(G \subset \mathrm{SO}(3)\), then \(|H| \equiv 1 \pmod{2}\).
+
+\BookExerciseStart{5}{}{book:statement:3:3:exercise:5}Show that, up to conjugacy,
+
+\begin{equation*}
+D_{3}^{*} = \left\langle\begin{pmatrix}0&1\\- 1&0\end{pmatrix}, \quad \begin{pmatrix}\varepsilon&0\\0&\varepsilon^{- 1}\end{pmatrix}; \quad \varepsilon^{2} + \varepsilon + 1 = 0 \right\rangle.
+\end{equation*}
+\BookExerciseStart{6}{}{book:statement:3:3:exercise:6}How are the binary icosahedral group \(\mathbf{I}^{*}\) and the following group related?
+
+\begin{equation*}
+\mathrm{SL} (2, Z_{5}) = \left\{\begin{pmatrix} a & b \\ c & d \end{pmatrix} \mid a d - b c = 1; a, b, c, d \in Z_{5} \right\}?
+\end{equation*}
+\BookExerciseStart{7}{}{book:statement:3:3:exercise:7}Place atoms of \(q\) different kinds (\(q<200\)) in all possible ways at the vertices of a regular polyhedron \(M\), ignoring chemical bonds. Regard two “molecules” as the same if one can be obtained from the other by a rotation about an axis. Let \(f(M, q)\) be the number of different molecules. Derive the formulas
+
+\begin{equation*}
+f (\triangle_{4}, q) = \frac{q^2}{12}(q^2+11),
+\end{equation*}
+\begin{equation*}
+f (\square_6, q) = \frac{q^2}{24}(q^6+17q^2+6),
+\end{equation*}
+\begin{equation*}
+f (\triangle_{8}, q) = \frac{q^2}{24}(q^4+3q^2+12q+8).
+\end{equation*}
+\BookExerciseStart{8}{}{book:statement:3:3:exercise:8}Show that counting the distinct colorings of the faces of \(M\) with \(q\) colors gives the same formula as in Exercise \ref{book:statement:3:3:exercise:7} for the tetrahedron \(\triangle_{4}\), while the formulas for the cube and octahedron are interchanged.
+
+\setcounter{section}{3}
+\section[\BookHeading{Characters of Linear Representations}{Characters of Linear Representations}]{Characters of Linear Representations}
+\BookSectionLabel{book:section:3:4}
+\OriginalAnchor{109}
+\setcounter{subsection}{0}
+\subsection[\BookHeading{Schur's Lemma and Its Corollary}{Schur's Lemma and Its Corollary}]{Schur's Lemma and Its Corollary}
+\label{book:subsection:3:4:1}
+Every substantial mathematical theory usually rests on a few relatively simple but subtle observations. The following result is a cornerstone of representation theory.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:4:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue} (Schur's lemma).} Let \((\Phi, V)\) and \((\Psi, W)\) be irreducible complex representations of a group \(G\), and let \(\sigma: V \longrightarrow W\) be a linear map such that
+
+\begin{equation}\label{book:equation:3:4:1:1}
+\Psi (g) \sigma = \sigma \Phi (g) \quad \forall g \in G.
+\end{equation}
+Then:
+
+\BookHangingLabel{0}{i)}If the representations \(\Phi,\Psi\) are inequivalent, then \(\sigma=0\).
+
+\BookHangingLabel{0}{ii)}If \(V=W\) and \(\Phi=\Psi\), then \(\sigma=\lambda\mathcal E\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} If \(\sigma = 0\), there is nothing to prove. Assume therefore that \(\sigma \neq 0\) and set \(V_{0} = \operatorname{Ker}\, \sigma \subset V\).
+
+Since \(\sigma\Phi(g)v_{0}=\Psi(g)\sigma v_{0}\) for every \(v_{0}\in V_{0}\), we have \(\Phi(g)V_{0}=V_{0}\), so \(V_{0}\) is invariant under \(G\). By irreducibility of \((\Phi,V)\), either \(V_{0}=0\) or \(V_{0}=V\). The equality \(V_{0}=V\) is impossible because \(\sigma\neq 0\). Thus \(\operatorname{Ker}\,\sigma=0\).
+
+Similarly, setting \(W_{1} = \operatorname{Im} \sigma \subset W\) gives
+
+\begin{equation*}
+w_{1} \in W_{1} \Longrightarrow \Psi (g) w_{1} = \Psi (g) \sigma (v_{1}) = \sigma (\Phi (g) v_{1}) = w_{1}^{\prime} \in W_{1},
+\end{equation*}
+so \(W_{1}\) is an invariant subspace of \(W\). Again, \(\sigma \neq 0 \Longrightarrow W_{1} \neq 0\). Since \((\Psi, W)\) is irreducible, the only remaining possibility is \(W_{1} = W\).
+
+\BookHangingLabel{0}{i)}Since \(\operatorname{Ker}\sigma = 0\) and \(\operatorname{Im}\sigma = W\), the map \(\sigma: V \longrightarrow W\) is an isomorphism, and (1) gives the condition for equivalence of \(\Phi\) and \(\Psi\) (see § \ref{book:section:3:1}, Definition \ref{book:statement:3:1:definition:2}). This proves i).
+
+\BookHangingLabel{0}{ii)}In this case \(\sigma\): \(V \longrightarrow V\) is a linear operator on \(V\). Let \(\lambda\) be an eigenvalue, which exists because the base field \(\mathbb{C}\) is algebraically closed. The linear operator \(\sigma_0 = \sigma - \lambda \mathcal{E}\) has a nontrivial kernel, since it contains an eigenvector, and satisfies \(\Psi(g)\sigma_0 = \sigma_0 \Phi(g)\). By the preceding argument, \(\sigma_0 = 0\), that is, \(\sigma = \lambda \mathcal{E}\). \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:3:4:corollary:unnumbered:p109}{Corollary}\textbf{\BookStatementHead{result}{Corollary.}} Let \((\Phi, V)\) and \((\Psi, W)\) be irreducible representations over \(\mathbb C\) of a finite group \(G\) of order \(|G|\), and let \(\sigma\colon V \longrightarrow W\) be any linear map.
+
+Then the averaged map
+
+\begin{equation*}
+\widetilde {\sigma} = \frac {1}{| G |} \sum_{g \in G} \Psi (g) \sigma \Phi (g)^{- 1}
+\end{equation*}
+has the following properties:
+
+\BookHangingLabel{0}{i)}\(\Phi \not\approx \Psi \Longrightarrow \widetilde{\sigma} = 0;\)
+\OriginalAnchor{110}
+\BookHangingLabel{0}{ii)}\(V = W\), \(\Phi = \Psi \Longrightarrow \widetilde{\sigma} = \lambda \mathcal{E}\), \(\lambda = \frac{\operatorname{tr} \sigma}{\dim V}\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} We have
+
+\begin{equation*}
+\begin{array}{c} \Psi (g) \widetilde {\sigma} \Phi (g)^{- 1} = | G |^{- 1} \sum_{h \in G} \Psi (g) \Psi (h) \sigma \Phi (h)^{- 1} \Phi (g)^{- 1} = \\ = | G |^{- 1} \sum_{h} \Psi (g h) \sigma \Phi (g h)^{- 1} = | G |^{- 1} \sum_{t \in G} \Psi (t) \sigma \Phi (t)^{- 1} = \widetilde {\sigma}, \end{array}
+\end{equation*}
+so \(\Psi(g)\widetilde{\sigma}=\widetilde{\sigma}\Phi(g)\quad\forall g\in G.\) Both assertions now follow from Schur's lemma. The formula for the constant \(\lambda\) follows from
+
+\begin{equation*}
+\begin{array}{c} (\dim V) \lambda = \operatorname{tr} \lambda \mathcal {E} = \operatorname{tr} \widetilde {\sigma} = | G |^{- 1} \sum_{g \in G} \operatorname{tr} \Phi (g) \sigma \Phi (g)^{- 1} = \\ \qquad \qquad \qquad \qquad \qquad \qquad = | G |^{- 1} \sum_{g \in G} \operatorname{tr} \sigma = \operatorname{tr} \sigma. \end{array}
+\end{equation*}
+Here we used the familiar identity for the trace:
+\(\operatorname{tr}CAC^{-1}=\operatorname{tr}A\). \BookProofEnd{}
+
+We shall need a matrix form of the corollary. To obtain it, choose bases of \(V\) and \(W\):
+
+\begin{equation*}
+V = \langle e_{i} | i \in I \rangle, \quad W = \langle f_{j} | j \in J \rangle.
+\end{equation*}
+Write our maps in these bases, identifying them with their matrices:
+
+\begin{equation*}
+\begin{array}{r l} \Phi_{g} = (\varphi_{i i^{\prime}} (g)), & \Psi_{g} = (\psi_{j j^{\prime}} (g)), \\ \sigma = (\sigma_{j i}), \widetilde {\sigma} = (\widetilde {\sigma}_{j i}); & i, i^{\prime} \in I, j, j^{\prime} \in J. \end{array}
+\end{equation*}
+The definition of \(\widetilde{\sigma}\) gives
+
+\begin{equation}\label{book:equation:3:4:2:1}
+\widetilde {\sigma_{j i}} = | G |^{- 1} \sum_{g \in G, i^{\prime} \in I, j^{\prime} \in J} \psi_{j j^{\prime}} (g) \sigma_{j^{\prime} i^{\prime}} \varphi_{i^{\prime} i} (g^{- 1}).
+\end{equation}
+The map \(\sigma\colon V\longrightarrow W\) is arbitrary. We may take
+
+\begin{equation}\label{book:equation:3:4:3:1}
+\sigma_{j i} = 0 \quad \forall (j, i) \neq (j_{0}, i_{0}); \quad \sigma_{j_{0} i_{0}} = 1.
+\end{equation}
+Then part i) of the corollary becomes
+
+\begin{equation}\label{book:equation:3:4:4:1}
+| G |^{- 1} \sum_{g \in G} \psi_{j j_{0}} (g) \cdot \varphi_{i_{0} i} (g^{- 1}) = 0 \quad \forall i, i_{0}, j, j_{0}
+\end{equation}
+(where \(\Phi\) and \(\Psi\) are inequivalent representations).
+
+Now suppose that \(V = W\) and \(\Phi = \Psi\), and use the same basis in the domain and codomain. Then
+
+\begin{equation*}
+\operatorname{tr} \sigma = \sum_{i} \sigma_{i i} = \sum_{i^{\prime}, j^{\prime}} \delta_{j^{\prime} i^{\prime}} \sigma_{j^{\prime} i^{\prime}},
+\end{equation*}
+\begin{equation*}
+\OriginalDisplayAnchor{111}
+\widetilde {\sigma} = \frac {\operatorname{tr} \sigma}{\dim V} \mathcal {E} \Longrightarrow \widetilde {\sigma}_{j i} = \delta_{j i} \frac {\operatorname{tr} \sigma}{\dim V} = \frac {\delta_{j i}}{\dim V} \sum_{i^{\prime}, j^{\prime}} \delta_{j^{\prime} i^{\prime}} \sigma_{j^{\prime} i^{\prime}}.
+\end{equation*}
+Comparing this expression with \eqref{book:equation:3:4:2:1} gives
+
+\begin{equation*}
+| G |^{- 1} \sum_{g \in G, i^{\prime}, j^{\prime}} \varphi_{j j^{\prime}} (g) \sigma_{j^{\prime} i^{\prime}} \varphi_{i^{\prime} i} (g^{- 1}) = \frac {1}{\dim V} \sum_{i^{\prime}, j^{\prime}} \delta_{j i} \delta_{j^{\prime} i^{\prime}} \sigma_{j^{\prime} i^{\prime}},
+\end{equation*}
+Since \(\sigma\) is arbitrary (see \eqref{book:equation:3:4:3:1}), part ii) of the corollary becomes
+
+\begin{equation}\label{book:equation:3:4:5:1}
+| G |^{- 1} \sum_{g \in G} \varphi_{j j_{0}} (g) \varphi_{i_{0} i} (g^{- 1}) = \begin{cases}\frac{\delta_{ji}}{\dim V},&\text{if }j_0=i_0,\\0,&\text{if }j_0\ne i_0.\end{cases}
+\end{equation}
+Equations \eqref{book:equation:3:4:4:1} and \eqref{book:equation:3:4:5:1} contain all the information we need. \BookProofEnd{}
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{Characters of Representations}{Characters of Representations}]{Characters of Representations}
+\label{book:subsection:3:4:2}
+With each finite-dimensional complex linear representation \((\Phi, V)\) of a group \(G\) we associate a function
+
+\begin{equation*}
+\chi_{\Phi}: G \longrightarrow \mathbb {C},
+\end{equation*}
+defined by
+
+\begin{equation*}
+\chi_{\Phi} (g) = \operatorname{tr} \Phi (g), \quad g \in G,
+\end{equation*}
+and called the \emph{character of the representation}. We also denote it by \(\chi_{V}\) or simply by \(\chi\) when the representation is clear from context.
+
+Let \(\Phi_{g} = (\varphi_{ij}(g))\) be the matrix of \(\Phi(g)\) in some basis of \(V\), and let \(\lambda_{1}, \ldots, \lambda_{n}\) (\(n = \dim V\)) be its characteristic roots, counted with multiplicity. By definition,
+
+\begin{equation*}
+\chi_{\Phi} (g) = \chi_{V} (g) = \sum_{i = 1}^{n} \varphi_{i i} (g) = \sum_{i = 1}^{n} \lambda_{i}.
+\end{equation*}
+For any invertible matrix \(C\),
+
+\begin{equation*}
+\operatorname{tr} C \Phi_{g} C^{- 1} = \operatorname{tr} \Phi_{g}.
+\end{equation*}
+We know that every representation \(\Psi\) equivalent to \(\Phi\) has the form \(g \mapsto C\Phi_{g}C^{-1}\). Thus isomorphic (equivalent) representations have the same character, so the character is well defined on equivalence classes of representations.
+
+Here are some more elementary properties of characters.
+
+\BookStatementStart\BookStatementLabel{book:statement:3:4:proposition:unnumbered}{Proposition}\textbf{\BookStatementHead{result}{Proposition.}} Let \(\chi_{\Phi}\) be the character of a complex linear representation \((\Phi, V)\) of a group \(G\). Then:
+
+\BookHangingLabel{0}{i)}\(\chi_{\Phi}(e)=\dim V;\)
+
+\BookHangingLabel{0}{ii)}\(\chi_{\Phi}(hgh^{-1})=\chi_{\Phi}(g)\) for every \(g,h\in G\), so \(\chi_{\Phi}\) is constant on the conjugacy classes of \(G\).
+
+\BookHangingLabel{0}{iii)}\OriginalAnchor{112}\(\chi_{\Phi}(g^{-1}) = \overline{\chi_{\Phi}(g)}\) for every element \(g \in G\) of finite order (the bar denotes complex conjugation).
+
+\BookHangingLabel{0}{iv)}The direct sum \(\Phi=\Phi'\dotplus\Phi''\) has character \(\chi_{\Phi}=\chi_{\Phi'}+\chi_{\Phi''}\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Indeed, \(\chi_{\Phi}(e) = \operatorname{tr}\Phi(e) = \operatorname{tr}\mathcal{E} = \dim V\) Next,
+
+\begin{equation*}
+\chi_{\Phi} (h g h^{- 1}) = \operatorname{tr} \Phi (h g h^{- 1}) = \operatorname{tr} \Phi (h) \Phi (g) \Phi (h)^{- 1} = \operatorname{tr} \Phi (g) = \chi_{\Phi} (g).
+\end{equation*}
+To prove iii), note that
+
+\begin{equation*}
+g^{m} = e \Longrightarrow \Phi (g)^{m} = \mathcal {E},
+\end{equation*}
+and if \(\lambda_{1},\ldots,\allowbreak \lambda_{n}\) are the characteristic roots of \(\Phi(g)\), then \(\lambda_{1}^{k},\ldots,\allowbreak \lambda_{n}^{k}\) are the characteristic roots of \(\Phi(g)^{k}\). In particular, \(\lambda_{i}^{m}=1\) for \(1\leqslant i\leqslant n\), so \(|\lambda_{i}|=1\) and \(\overline{\lambda}_{i}=\lambda_{i}^{-1}\). Thus
+
+\begin{equation*}
+\chi_{\Phi} (g^{- 1}) = \operatorname{tr} \Phi (g^{- 1}) = \sum_{i} \lambda_{i}^{- 1} = \sum_{i} \overline {{\lambda}}_{i} = \overline {{\sum_{i} \lambda_{i}}} = \overline {{\chi_{\Phi} (g)}}.
+\end{equation*}
+Finally, for \(\Phi=\Phi'\dotplus\Phi''\), a suitable choice of basis of the representation space \(V\) puts all the matrices \(\Phi_g\), \(g \in G\), into the form
+
+\begin{equation*}
+\Phi_{g} = \begin{pmatrix} \Phi_{g}^{\prime} & 0 \\ 0 & \Phi_{g}^{\prime \prime} \end{pmatrix},
+\end{equation*}
+so \(\operatorname{tr}\Phi_{g}=\operatorname{tr}\Phi_{g}^{\prime}+\operatorname{tr}\Phi_{g}^{\prime\prime}.\) This is precisely \(\chi_{\Phi}(g)=\chi_{\Phi^{\prime}}(g)+\chi_{\Phi^{\prime\prime}}(g).\) \BookProofEnd{}
+
+Note that if \(n = \dim V = 1\), then \(\chi_{\Phi}(g) = \Phi(g)\). If \(n > 1\), the character \(\chi_{\Phi}\) is not a homomorphism from \(G\) to \(\mathbb{C}^*\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:4:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Consider \(\mathrm{SU}(2)\) in its natural two-dimensional representation. Let \(\chi\) be its character. By \eqref{book:equation:1:1:5:1} in Chapter \ref{book:chapter:1}, § \ref{book:section:1:1}, every matrix \(g \in \mathrm{SU}(2)\) is conjugate to a matrix of the form
+
+\begin{equation*}
+b_{\varphi} = \begin{pmatrix} e^{i \varphi / 2} & 0 \\ 0 & e^{- i \varphi / 2} \end{pmatrix}, \qquad 0\leqslant\varphi\leqslant 2\pi,
+\end{equation*}
+Thus the conjugacy classes of \(\mathrm{SU}(2)\) are parametrized by the real numbers \(\varphi\) in this range, with the upper endpoint included to account for the negative identity. By property ii) of characters,
+
+\begin{equation*}
+\chi (g) = \chi (h b_{\varphi} h^{- 1}) = \chi (b_{\varphi}) = e^{i \varphi / 2} + e^{- i \varphi / 2} = 2 \cos \frac {\varphi}{2}.
+\end{equation*}
+Under the canonical representation \(\Phi:\mathrm{SU}(2)\longrightarrow\mathrm{SO}(3)\), the matrix \(b_{\varphi}\) maps to
+
+\begin{equation*}
+B_{\varphi} = \begin{pmatrix} \cos \varphi & - \sin \varphi & 0 \\ \sin \varphi & \cos \varphi & 0 \\ 0 & 0 & 1 \end{pmatrix},
+\end{equation*}
+The matrix \(B_{\varphi}\) also represents the corresponding conjugacy class in \(\mathrm{SO}(3)\). Taking its trace gives
+
+\begin{equation}\label{book:equation:3:4:6:1}
+\chi_\Phi(b_\varphi)=\operatorname{tr}B_\varphi=1+2\cos\varphi.
+\end{equation}
+We shall use formula \eqref{book:equation:3:4:6:1} later.
+
+\OriginalParagraphAnchor{113}%
+The set \(\mathbb{C}^{G} = \{G \longrightarrow \mathbb{C}\}\) of all functions from \(G\) to \(\mathbb{C}\) is naturally a vector space over \(\mathbb{C}\). For \(\alpha_{1}, \alpha_{2} \in \mathbb{C}\) and \(\chi_{1}, \chi_{2} \in \mathbb{C}^{G}\), the function \(\alpha_{1}\chi_{1} + \alpha_{2}\chi_{2}\) is defined by
+
+\begin{equation*}
+(\alpha_{1} \chi_{1} + \alpha_{2} \chi_{2}) (g) = \alpha_{1} \chi_{1} (g) + \alpha_{2} \chi_{2} (g).
+\end{equation*}
+A function in \(\mathbb C^G\) is called a \emph{class function} if it is constant on the conjugacy classes of \(G\). The class functions clearly form a vector subspace of \(\mathbb C^G\), which we denote by \(X_{\mathbb{C}}(G)\). In general, \(X_{\mathbb{C}}(G)\) may be infinite-dimensional. If the group \(G\) has only finitely many conjugacy classes \(\mathcal K_1,\mathcal K_2,\ldots,\allowbreak \mathcal K_r\), as is always the case for a finite group \(G\), then \(X_{\mathbb{C}}(G)\) is finite-dimensional. For example,
+
+\begin{equation*}
+X_{\mathbb {C}} (G) = \langle \Gamma_{1}, \Gamma_{2}, \dots, \Gamma_{r} \rangle_{\mathbb {C}},
+\end{equation*}
+where
+
+\begin{equation}\label{book:equation:3:4:7:1}
+\Gamma_{i} (g) = \begin{cases}1,&\text{if }g\in\mathcal K_i,\\0,&\text{if }g\notin\mathcal K_i.\end{cases}
+\end{equation}
+By property ii) of the proposition, the characters of \(G\) belong to \(X_{\mathbb{C}}(G)\). We shall see that they span \(X_{\mathbb{C}}(G)\), at least when \(G\) is finite.
+
+From now on assume that \(G\) is finite. Equip \(\mathbb C^G\) with the inner product
+
+\begin{equation}\label{book:equation:3:4:8:1}
+(\sigma, \tau)_{G} = \frac {1}{| G |} \sum_{g \in G} \sigma (g) \overline {{\tau (g)}}, \qquad \sigma, \tau \in \mathbb {C}^{G}.
+\end{equation}
+One readily checks that the form \((\sigma,\tau)\mapsto(\sigma,\tau)_{G}\) is a nondegenerate Hermitian form. Its restriction to \(X_{\mathbb{C}}(G)\subset\mathbb{C}^{G}\) is especially useful when studying the characters of linear representations.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:4:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Let \(\Phi,\Psi\) be irreducible complex representations of a finite group \(G\). Then
+
+\begin{equation}\label{book:equation:3:4:9:1}
+(\chi_{\Phi}, \chi_{\Psi})_{G} = \begin{cases}1,&\text{if }\Phi\approx\Psi,\\0,&\text{if }\Phi\not\approx\Psi.\end{cases}
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} In matrix notation, with each sum running up to the dimension of its own representation, we have
+
+\begin{equation*}
+\chi_\Phi(g)=\sum_{i=1}^{\dim V}\varphi_{ii}(g),\qquad \chi_\Psi(g)=\sum_{j=1}^{\dim W}\psi_{jj}(g).
+\end{equation*}
+Set \(i_{0}=i\) and \(j_{0}=j\) in \eqref{book:equation:3:4:4:1}, then sum over \(i\) and \(j\)
+\OriginalAnchor{114}
+(within the ranges for \(i\) and \(j\)). This gives
+
+\begin{equation*}
+\begin{array}{c} 0 = | G |^{- 1} \sum_{g, i, j} \psi_{j j} (g) \varphi_{ii}(g^{-1})=|G|^{-1}\sum_g \Bigl (\sum_{j} \psi_{j j} (g) \Bigr) \Bigl (\sum_{i} \varphi_{i i} (g^{- 1}) \Bigr) = \\ = | G |^{- 1} \sum_{g \in G} \chi_{\Psi} (g) \chi_{\Phi} (g^{- 1}) = | G |^{- 1} \sum_{g \in G} \chi_{\Psi} (g) \overline {{\chi_{\Phi} (g)}} = (\chi_{\Psi}, \chi_{\Phi})_{G} \end{array}
+\end{equation*}
+for any inequivalent irreducible representations \(\Phi\) and \(\Psi\) of \(G\).
+
+Now use \eqref{book:equation:3:4:5:1}, again with \(i_{0}=i,j_{0}=j\):
+
+\begin{equation*}
+\begin{array}{c} 1 = \frac {\sum_{j, i} \delta_{j i}}{\dim V} = \frac {1}{| G |} \sum_{g \in G} \Bigl (\sum_{j} \varphi_{j j} (g) \Bigr) \Bigl (\sum_{i} \varphi_{i i} (g^{- 1}) \Bigr) = \\ \qquad \qquad \qquad = | G |^{- 1} \sum_{g \in G} \chi_{\Phi} (g) \chi_{\Phi} (g^{- 1}) = (\chi_{\Phi}, \chi_{\Phi})_{G}. \end{array}
+\end{equation*}
+Since isomorphic representations have the same character, \((\chi_{\Phi},\chi_{\Psi})_G=1\) when \(\Phi\approx\Psi\). \BookProofEnd{}
+
+Equation \eqref{book:equation:3:4:9:1} is the (first) \emph{orthogonality relation} for characters.
+
+\BookStatementStart\BookStatementLabel{book:statement:3:4:corollary:unnumbered:p114}{Corollary}\textbf{\BookStatementHead{result}{Corollary.}} Let
+
+\begin{equation}\label{book:equation:3:4:10:1}
+V = V_{1} \oplus \dots \oplus V_{k}
+\end{equation}
+be a decomposition of the complex \(G\)-space \(V\) into a direct sum of irreducible \(G\)-subspaces \(V_{i}\). If \(W\) is an irreducible \(G\)-space with character \(\chi_{W}\), the number of summands \(V_{i}\) in \eqref{book:equation:3:4:10:1} isomorphic to \(W\) is \((\chi_{V}, \chi_{W})_{G}\) and is independent of the decomposition. This number is the multiplicity of \(W\) in the \(G\)-space \(V\). Two representations (two \(G\)-spaces) with the same character are isomorphic.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By property iv) of the proposition, \(\chi_{V} = \chi_{V_{1}} + \ldots + \chi_{V_{k}}\), so
+
+\begin{equation*}
+(\chi_{V}, \chi_{W})_{G} = (\chi_{V_{1}}, \chi_{W})_{G} + \ldots + (\chi_{V_{k}}, \chi_{W})_{G}.
+\end{equation*}
+By Theorem \ref{book:statement:3:4:theorem:2}, the right-hand side is a sum of \(k\) zeros and ones, with a one for each \(G\)-subspace \(V_{i}\) isomorphic to \(W\). The inner product \((\chi_{V}, \chi_{W})_{G}\) is independent of the decomposition by its definition \eqref{book:equation:3:4:8:1}. This proves that the multiplicity of \(W\) in the \(G\)-space \(V\) is independent of the decomposition.
+
+For two \(G\)-spaces \(V\) and \(V'\) with the same character \(\chi = \chi_{V} = \chi_{V'}\), any summand isomorphic to a given irreducible \(G\)-space \(W\) occurs with the same multiplicity in each decomposition,
+\OriginalAnchor{115}
+namely \((\chi, \chi_{W})_{G}\). Hence in the decompositions
+
+\begin{equation*}
+V = \bigoplus_{i = 1}^{k} V_{i}, \qquad V^{\prime} = \bigoplus_{j = 1}^{l} V_{j}^{\prime}
+\end{equation*}
+into irreducible direct summands we may assume \(l = k\) and \(V_{i}^{\prime} \cong V_{i}\) for \(1 \leqslant i \leqslant k\). Therefore the \(G\)-spaces \(V, V^{\prime}\) are themselves isomorphic. \BookProofEnd{}
+
+The remarks following the proof of Maschke's theorem and the \hyperref[book:statement:3:4:corollary:unnumbered:p114]{corollary} of Theorem \ref{book:statement:3:4:theorem:2} allow us to express the character \(\chi_{\Phi}\) of any complex linear representation \((\Phi, V)\) of a finite group \(G\) as an integer linear combination
+
+\begin{equation*}
+\chi_{\Phi} = \sum_{i = 1}^{s} m_{i} \chi_{i}.
+\end{equation*}
+Here \(m_{i}\) is the multiplicity with which the irreducible representation \((\Phi_{i}, V_{i})\) occurs in the decomposition of \((\Phi, V)\). We take \(\Phi_{i} \not\cong \Phi_{j}\) for \(i \neq j\), with \(\chi_{i} = \chi_{\Phi_{i}}\) for \(i = 1, \ldots, s\). The orthogonality relation \eqref{book:equation:3:4:9:1} gives
+
+\begin{equation}\label{book:equation:3:4:11:1}
+(\chi_{\Phi}, \chi_{\Phi})_{G} = \sum_{i = 1}^{s} m_{i}^{2}.
+\end{equation}
+Thus the squared norm \((\chi_{\Phi}, \chi_{\Phi})_{G}\) of the character \(\chi_{\Phi}\) of a complex representation \(\Phi\) of a finite group is always an integer and equals 1 precisely when \(\Phi\) is irreducible. \BookProofEnd{}
+
+This is a striking result. Characters, the “traces of representations,” tell us little about any individual linear operator \(\Phi(g)\), yet they encode essential properties of the entire family \(\{\Phi(g) \mid g \in G\}\), and hence of the representation \(\Phi\) itself.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:4:example:2}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let us check that the representations over \(\mathbb C\) of \(A_{4}, S_{4}\) and \(A_{5}\) by rotations of three-dimensional space are irreducible. We return to the \hyperref[book:statement:3:3:corollary:unnumbered]{corollary} of Theorem \ref{book:statement:3:3:theorem:2} in § \ref{book:section:3:3} and use formulas \eqref{book:equation:3:4:6:1} and \eqref{book:equation:3:4:11:1}. The representation \(\Phi\) described in § \ref{book:section:3:3} shows that if \(\pi\) is a permutation of order \(q\), then \(\Phi(\pi)\) is a rotation about some axis through an angle \(k \cdot 2\pi/q\), with \(\gcd(k,q) = 1\). Thus the character values \(\chi = \chi_{\Phi}\) follow directly from \eqref{book:equation:3:4:6:1}:
+
+\begin{equation*}
+\chi (\pi) = 1 + 2 \cos k \frac {2 \pi}{q} = 3, - 1, 0, 1, \frac {1 + \sqrt {5}}{2}, \frac {1 - \sqrt {5}}{2},
+\end{equation*}
+for \(q = 1, 2, 3, 4, 5 (k = \pm 1), 5 (k = \pm 2)\), respectively. Note that
+
+\begin{equation*}
+\frac {1 + \sqrt {5}}{2} = \operatorname{tr} \begin{pmatrix} \varepsilon & 0 & 0 \\ 0 & \varepsilon^{- 1} & 0 \\ 0 & 0 & 1 \end{pmatrix} = \varepsilon + \varepsilon^{- 1} + 1, \qquad \frac {1 - \sqrt {5}}{2} = \varepsilon^{2} + \varepsilon^{- 2} + 1,
+\end{equation*}
+\begin{equation*}
+\varepsilon = \exp \Bigl (\frac {2 \pi i}{5} \Bigr).
+\end{equation*}
+\OriginalParagraphAnchor{116}%
+See [IA I, Chapter 4, § 2, Exercise 13] for how to find the order of a permutation \(\pi\) from its disjoint cycle decomposition. The conjugacy classes were tabulated earlier. Here are the same tables with the values of \(\chi\) added:
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}}
+\textbf{12} & \textbf{1} & \textbf{3} & \textbf{4} & \textbf{4}\\
+\hline
+\(A_4\) & \(e\) & \((1\,2)(3\,4)\) & \((1\,2\,3)\) & \((1\,3\,2)\)\\
+\(\chi\) & 3 & -1 & 0 & 0\\
+\end{longtable}\endgroup
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}}
+\textbf{24} & \textbf{1} & \textbf{3} & \textbf{6} & \textbf{8} & \textbf{6}\\
+\hline
+\(S_4\) & \(e\) & \((1\,2)(3\,4)\) & \((1\,2)\) & \((1\,2\,3)\) & \((1\,2\,3\,4)\)\\
+\(\chi\) & 3 & -1 & -1 & 0 & 1\\
+\end{longtable}\endgroup
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}}
+\textbf{60} & \textbf{1} & \textbf{15} & \textbf{20} & \textbf{12} & \textbf{12}\\
+\hline
+\(A_5\) & \(e\) & \((1\,2)(3\,4)\) & \((1\,2\,3)\) & \((1\,2\,3\,4\,5)\) & \((1\,2\,3\,5\,4)\)\\
+\(\chi\) & 3 & -1 & 0 & \((1 + \sqrt{5})/2\) & \((1 - \sqrt{5})/2\)\\
+\end{longtable}\endgroup
+The identities
+
+\begin{equation*}
+(\chi, \chi)_{A_{4}} = \frac1{12} \left\{1 \cdot 3^{2} + 3 (- 1)^{2} + 4 \cdot 0^{2} + 4 \cdot 0^{2} \right\} = 1,
+\end{equation*}
+\begin{equation*}
+(\chi,\chi)_{S_4} = \frac1{24} \left\{1 \cdot 3^{2} + 3 (- 1)^{2} + 6 (- 1)^{2} + 8 \cdot 0^{2} + 6 \cdot 1^{2} \right\} = 1,
+\end{equation*}
+\begin{equation*}
+\begin{aligned}(\chi, \chi)_{A_{5}} &= \frac1{60} \biggl\{1 \cdot 3^{2} + 15(-1)^{2} + 20\cdot 0^{2}\\
+&\qquad + 12\left(\frac {1 + \sqrt {5}}{2}\right)^{2} + 12\left(\frac {1 - \sqrt {5}}{2}\right)^{2} \biggr\} = 1\end{aligned}
+\end{equation*}
+show that the representation \(\Phi\) with character \(\chi\) is irreducible over \(\mathbb{C}\) (see \eqref{book:equation:3:4:11:1}).
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:3:4:exercise:1}Let \(\Phi,\Psi\) be irreducible complex representations of a finite group \(G\). Derive the following generalization of Theorem \ref{book:statement:3:4:theorem:2}:
+
+\begin{equation*}
+| G |^{- 1} \sum_{g} \chi_{\Psi} (h g) \overline {{\chi_{\Phi} (g)}} = \delta_{\Phi, \Psi} \frac {\chi_{\Phi} (h)}{\chi_{\Phi} (e)}.
+\end{equation*}
+\BookExerciseContinue{}Here \(h\) is any element of \(G\), and \(\delta_{\Phi,\Psi}=1\) or \(\delta_{\Phi,\Psi}=0\) according as \(\Phi\) and \(\Psi\) are equivalent or inequivalent.
+
+\BookExerciseStart{2}{}{book:statement:3:4:exercise:2}Apply the character criterion for irreducibility to the representation \(\Phi^{(3)}\) of \(S_{3}\) from § \ref{book:section:3:2}, Subsection \ref{book:subsection:3:2:1}, Example \ref{book:statement:3:2:example:1}.
+
+\BookExerciseStart{3}{}{book:statement:3:4:exercise:3}Use Schur's lemma to show that every irreducible representation over \(\mathbb C\) of an abelian group \(G\) is one-dimensional.
+
+\BookExerciseStart{4}{}{book:statement:3:4:exercise:4}If a group G has an automorphism \(\tau\), then to each linear representation \((\Phi,V)\) of the group we associate another representation \((\Phi^{\tau},V)\) given by \(\Phi^{\tau}(g)=\Phi(\tau(g))\). Verify that this is a representation and show that irreducibility of \(\Phi\) implies irreducibility of \(\Phi^{\tau}\). Often \(\Phi^{\tau}\approx\Phi\), but sometimes the resulting representation is new. What should one expect for an inner automorphism?
+
+\BookExerciseContinue{}Let \(G = A_{5}\) and let \(\Phi\) be the representation in Example \ref{book:statement:3:4:example:2}. The map \(\tau: \pi \mapsto (12)\pi(12)^{-1}\) is an (outer) automorphism of \(A_{5}\) interchanging the classes with representatives \((1\,2\,3\,4\,5)\) and \((1\,2\,3\,5\,4)\). The lists of values of the
+\OriginalAnchor{117}
+characters \(\chi\) and \(\chi^{\tau}\) differ by interchanging \((1+\sqrt{5})/2\) and \((1-\sqrt{5})/2\) on these classes. Show that the two representations with characters \(\chi^{\tau}\) and \(\chi\) are inequivalent.
+
+\BookExerciseStart{5}{}{book:statement:3:4:exercise:5}Let \(\Phi:G\longrightarrow\mathrm U(n)\) and \(\Psi: G \longrightarrow \mathrm{U}(n)\) be equivalent irreducible unitary representations of a finite group \(G\). Prove that there is a unitary matrix \(C\) for which \(C\Phi_{g}C^{-1} = \Psi_{g} \forall g \in G\).
+
+\BookExerciseStart{6}{}{book:statement:3:4:exercise:6}Prove that the center \(Z(G)\) of a finite group \(G\) admitting a faithful irreducible representation over \(\mathbb C\) is trivial or cyclic.
+
+\BookExerciseStart{7}{}{book:statement:3:4:exercise:7}Let \(g \mapsto \Phi_g\) and \(g \mapsto \Psi_g\) be complex matrix representations of a finite group \(G\). Suppose that for each \(g \in G\) there is a nonsingular matrix \(C_g\) such that \(C_g \Phi_g C_g^{-1} = \Psi_g\). Prove that there is a nonsingular matrix \(C\), independent of \(g\), for which \(C \Phi_g C^{-1} = \Psi_g\).
+
+\setcounter{section}{4}
+\section[\BookHeading{Irreducible Representations of Finite Groups}{Irreducible Representations of Finite Groups}]{Irreducible Representations of Finite Groups}
+\BookSectionLabel{book:section:3:5}
+\setcounter{subsection}{0}
+\subsection[\BookHeading{The Number of Irreducible Representations}{The Number of Irreducible Representations}]{The Number of Irreducible Representations}
+\label{book:subsection:3:5:1}
+In the case of finite groups, the preceding results let us answer some fundamental questions of representation theory. The following theorem answers one of them.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:5:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} The number of pairwise inequivalent irreducible representations of a finite group \(G\) over \(\mathbb C\) equals the number of its conjugacy classes.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The proof is contained in Lemmas \ref{book:statement:3:5:lemma:1} and \ref{book:statement:3:5:lemma:2}. Interpret the number \(r\) of conjugacy classes of \(G\) as the dimension of the space \(X_{\mathbb{C}}(G)\) of complex-valued class functions on \(G\) (see \eqref{book:equation:3:4:7:1} in § \ref{book:section:3:4}). The characters of linear representations are class functions, so they span a vector subspace of \(X_{\mathbb{C}}(G)\) of dimension \(s\leqslant r\). By Theorem \ref{book:statement:3:4:theorem:2} of § \ref{book:section:3:4}, the irreducible characters form an orthonormal basis of this subspace for the inner product \((*,*)_{G}\). The number we seek is therefore \(s\), which is at most \(r\). It remains to prove that \(s\) equals \(r\).
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:3:5:lemma:1}\textbf{\BookStatementHead{result}{Lemma \BookStatementValue.}} Let \(\Gamma\) be a class function on a finite group \(G\) and let \((\Phi,V)\) be an irreducible representation over \(\mathbb C\) with character \(\chi_\Phi\).
+
+Then the linear operator
+
+\begin{equation*}
+\Phi_\Gamma=\sum_{h\in G}\overline\Gamma(h)\Phi(h):V\longrightarrow V
+\end{equation*}
+satisfies \(\Phi_\Gamma=\lambda\mathcal E\), where
+
+\begin{equation*}
+\lambda = \frac {| G |}{\chi_{\Phi} (e)} (\chi_{\Phi}, \Gamma)_{G}
+\end{equation*}
+and \(\overline\Gamma\) is the class function defined by \(\overline\Gamma(g)=\overline{\Gamma(g)}\).
+
+\BookStatementStart\OriginalAnchor{118}\textbf{\BookStatementHead{proof}{Proof}.} Since \(\Gamma\) is a class function,
+
+\begin{equation*}
+\begin{array}{c} \Phi (g) \Phi_{\Gamma} \Phi (g)^{- 1} = \sum_{h \in G} \overline {{\Gamma}} (h) \Phi (g) \Phi (h) \Phi (g^{- 1}) = \\ \qquad \qquad \qquad = \sum_{h \in G} \overline {{\Gamma (g h g^{- 1})}} \Phi (g h g^{- 1}) = \sum_{t \in G} \overline {{\Gamma}} (t) \Phi (t) = \Phi_{\Gamma}. \end{array}
+\end{equation*}
+Thus \(\Phi_{\Gamma}\Phi(g) = \Phi(g)\Phi_{\Gamma} \forall g \in G\). Schur's lemma (Theorem \ref{book:statement:3:4:theorem:1} of § \ref{book:section:3:4}), applied with \(\sigma = \Phi_{\Gamma}\), gives \(\Phi_{\Gamma} = \lambda \mathcal{E}\). Taking the trace of both sides gives
+
+\begin{equation*}
+\begin{array}{c} \lambda \chi_{\Phi} (e) = \lambda \dim V = \operatorname{tr} \lambda \mathcal {E} = \operatorname{tr} \Phi_{\Gamma} = \sum_{h \in G} \overline {{\Gamma}} (h) \operatorname{tr} \Phi (h) = \\ = | G | \Bigl \{| G |^{- 1} \sum_{h \in G} \chi_{\Phi} (h) \overline {{\Gamma (h)}} \Bigr \} = | G | (\chi_{\Phi}, \Gamma)_{G}. \end{array}
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:3:5:lemma:2}\textbf{\BookStatementHead{result}{Lemma \BookStatementValue.}} The characters \(\chi_{1},\ldots,\allowbreak \chi_{s}\) of all pairwise inequivalent irreducible representations of \(G\) over \(\mathbb{C}\) form an orthonormal basis of \(X_{\mathbb{C}}(G)\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By Theorem \ref{book:statement:3:4:theorem:2} of § \ref{book:section:3:4}, \(\chi_{1},\ldots,\allowbreak \chi_{s}\) form an orthonormal system and can be extended to an orthonormal basis of \(X_{\mathbb{C}}(G)\). Let \(\Gamma\) be any class function orthogonal to every \(\chi_{i}\colon(\chi_{i},\Gamma)_{G}=0\). Then by Lemma \ref{book:statement:3:5:lemma:1} the linear operator \(\Phi_{\Gamma}^{(i)}\) associated with the representation \(\Phi^{(i)}\) with character \(\chi_{i}\) is zero.
+
+By Maschke's theorem, every complex representation \(\Phi\) is a direct sum
+
+\begin{equation*}
+\Phi=m_1\Phi^{(1)}\dotplus\ldots\dotplus m_s\Phi^{(s)}
+\end{equation*}
+with certain multiplicities \(m_{1}, \ldots, m_{s}\). In terms of this decomposition the operator \(\Phi_{\Gamma}\) defined by
+
+\begin{equation*}
+\Phi_{\Gamma} = \sum_{h \in G} \overline {{\Gamma}} (h) \Phi (h),
+\end{equation*}
+satisfies
+
+\begin{equation*}
+\Phi_{\Gamma} = m_{1} \Phi_{\Gamma}^{(1)} \dotplus \dots \dotplus m_{s} \Phi_{\Gamma}^{(s)} = 0.
+\end{equation*}
+In particular, this applies to \(\rho_{\Gamma}\), where \(\rho\) is the regular representation (see Example \ref{book:statement:3:1:example:5} in § \ref{book:section:3:1}). In that case we have the following, using 1 temporarily for the identity of \(G\) to avoid the notation \(e_{e}\):
+
+\begin{equation*}
+0 = \rho_{\Gamma} (e_{1}) = \sum_{h \in G} \overline {{\Gamma}} (h) \rho (h) e_{1} = \sum_{h \in G} \overline {{\Gamma}} (h) e_{h} \Longrightarrow \overline {{\Gamma}} (h) = 0.
+\end{equation*}
+This holds for every \(h \in G\). Thus \(\overline\Gamma=0\) and hence \(\Gamma=0\). \BookProofEnd{}
+
+\BookStatementStart\OriginalAnchor{119}\BookNumberedStatement{example}{book:statement:3:5:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Applied to the symmetric group \(S_{3}\), Theorem \ref{book:statement:3:5:theorem:1} tells us that it has exactly three irreducible complex representations. They are already given in the table at the end of § \ref{book:section:3:2}, Subsection \ref{book:subsection:3:2:1}. Notice that the squares of the degrees of \(\Phi^{(1)}, \Phi^{(2)}, \Phi^{(3)}\) satisfy \(1^{2} + 1^{2} + 2^{2} = 6 = |S_{3}|\). We shall now see that the analogous equality holds generally.
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{Degrees of Irreducible Representations}{Degrees of Irreducible Representations}]{Degrees of Irreducible Representations}
+\label{book:subsection:3:5:2}
+Consider the regular representation \((\rho, \langle e_{g} \mid g \in G \rangle_{\mathbb{C}})\) more closely. Let \(R_{h}\) be the matrix of the operator \(\rho(h)\) in the given basis \(\{e_{g} \mid g \in G\}\). Since \(\rho(h)e_{g} = e_{hg}\), every diagonal entry of \(R_{h}\) for \(h \neq e\) is zero and \(\operatorname{tr} R_{h} = 0\). Thus
+
+\begin{equation}\label{book:equation:3:5:1:1}
+\chi_{\rho} (e) = | G |, \qquad \chi_{\rho} (h) = 0 \qquad \forall h \neq e.
+\end{equation}
+Now let \((\Phi, V)\) be any irreducible representation of \(G\) over \(\mathbb C\). The \hyperref[book:statement:3:4:corollary:unnumbered:p114]{corollary} to Theorem \ref{book:statement:3:4:theorem:2} of § \ref{book:section:3:4} shows that the multiplicity of \(\Phi\) in \(\rho\) is the inner product \((\chi_{\rho}, \chi_{\Phi})_{G}\). By \eqref{book:equation:3:5:1:1},
+
+\begin{equation}\label{book:equation:3:5:2:1}
+\begin{array}{c} (\chi_{\rho}, \chi_{\Phi})_{G} = | G |^{- 1} \sum_{h \in G} \chi_{\rho} (h) \overline {{\chi_{\Phi} (h)}} = \\ \qquad = | G |^{- 1} \chi_{\rho} (e) \overline {{\chi_{\Phi} (e)}} = | G |^{- 1} | G | \chi_{\Phi} (e) = \dim V. \end{array}
+\end{equation}
+Thus each irreducible representation, considered up to equivalence, occurs in the regular representation with multiplicity equal to its degree. By Theorem \ref{book:statement:3:5:theorem:1}, there are \(r\) pairwise inequivalent irreducible representations
+
+\begin{equation*}
+\Phi^{(1)}, \Phi^{(2)}, \ldots, \Phi^{(r)}
+\end{equation*}
+(where \(r\) is the number of conjugacy classes of \(G\)), with characters
+
+\begin{equation*}
+\chi_{1}, \chi_{2}, \dots, \chi_{r}, \quad \chi_i=\chi_{\Phi^{(i)}},
+\end{equation*}
+of degrees
+
+\begin{equation*}
+n_{1}, n_{2}, \dots, n_{r}, \qquad n_{i} = \chi_{i} (e).
+\end{equation*}
+We usually take \(\Phi^{(1)}\) to be the trivial representation, so that \(\chi_1(g)=1\) for all \(g\in G\). Equation \eqref{book:equation:3:5:2:1} gives
+
+\begin{equation*}
+\rho = n_{1} \Phi^{(1)} \dotplus \dots \dotplus n_{r} \Phi^{(r)},
+\end{equation*}
+and hence
+
+\begin{equation*}
+\chi_{\rho} = n_{1} \chi_{1} + \dots + n_{r} \chi_{r}.
+\end{equation*}
+In particular,
+
+\begin{equation*}
+| G | = \chi_{\rho} (e) = n_{1} \chi_{1} (e) + \dots + n_{r} \chi_{r} (e) = n_{1}^{2} + \dots + n_{r}^{2}.
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:5:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Each irreducible representation \(\Phi^{(i)}\) occurs in the decomposition of the regular representation \(\rho\) with multiplicity equal to
+\OriginalAnchor{120}
+its degree \(n_i\). The order \(|G|\) of a finite group \(G\) and the degrees \(n_1, \ldots, n_r\) of all its irreducible representations satisfy
+
+\begin{equation}\label{book:equation:3:5:3:1}
+\sum_{i = 1}^{r} n_{i}^{2} = | G |.
+\end{equation}
+For groups of small order, the elegant identity \eqref{book:equation:3:5:3:1} suffices to determine all the degrees \(n_{1}, \ldots, n_{r}\). In general, further information is needed.
+
+It is convenient to record the characters of the irreducible representations, or irreducible characters for short, in a table
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}}
+\textbf{\(G\)} & \textbf{\(e\)} & \textbf{\(g_2\)} & \textbf{\(g_3\)} & \textbf{\(\cdots\)} & \textbf{\(g_r\)}\\
+\hline
+\(\chi_1\) & \(n_1\) & \(\chi_1(g_2)\) & \(\chi_1(g_3)\) & \(\cdots\) & \(\chi_1(g_r)\)\\
+\(\chi_2\) & \(n_2\) & \(\chi_2(g_2)\) & \(\chi_2(g_3)\) & \(\cdots\) & \(\chi_2(g_r)\)\\
+\(\cdots\) & \(\cdots\) & \(\cdots\) & \(\cdots\) & \(\cdots\) & \(\cdots\)\\
+\(\chi_r\) & \(n_r\) & \(\chi_r(g_2)\) & \(\chi_r(g_3)\) & \(\cdots\) & \(\chi_r(g_r)\)\\
+\end{longtable}\endgroup
+called the \emph{character table}. Its top row lists representatives of all \(r\) conjugacy classes \(\mathcal K_i=g_i^G\) of \(G\). For instance, the character table of \(S_{3}\) is
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.21750\linewidth}>{\raggedright\arraybackslash}p{0.21750\linewidth}>{\raggedright\arraybackslash}p{0.21750\linewidth}>{\raggedright\arraybackslash}p{0.21750\linewidth}}
+\textbf{\(S_3\)} & \textbf{\(e\)} & \textbf{\((1\,2)\)} & \textbf{\((1\,2\,3)\)}\\
+\hline
+\(\chi_1\) & 1 & 1 & 1\\
+\(\chi_2\) & 1 & -1 & 1\\
+\(\chi_3\) & 2 & 0 & -1\\
+\end{longtable}\endgroup
+(compare the table at the end of § \ref{book:section:3:2}, Subsection \ref{book:subsection:3:2:1}). As usual, let \(C(g) = C_G(g)\) denote the centralizer in \(G\) of \(g \in G\). We know that \(|C(g)| |g^G| = |G|\) (see Chapter \ref{book:chapter:1}, § \ref{book:section:1:3}, Subsection \ref{book:subsection:1:3:2}). We can therefore rewrite \eqref{book:equation:3:4:9:1} of § \ref{book:section:3:4}, the first orthogonality relation, as follows, with the size of the conjugacy class indexed by the summation variable:
+
+\begin{equation*}
+\begin{array}{c} \sum_{j = 1}^{r} \frac {\chi_{i} (g_{j})}{\sqrt {| C (g_{j}) |}} \frac {\overline {{\chi_{k} (g_{j})}}}{\sqrt {| C (g_{j}) |}} = \frac {1}{| G |} \sum_{j = 1}^{r} \frac {| G |}{| C (g_{j}) |} \chi_{i} (g_{j}) \overline {{\chi_{k} (g_{j})}} = \\ = \frac {1}{| G |} \sum_{j = 1}^{r} |g_j^G|\chi_i(g_j) \overline {{\chi_{k} (g_{j})}} = \frac {1}{| G |} \sum_{g \in G} \chi_{i} (g) \overline {{\chi_{k} (g)}} = \\ = (\chi_{i}, \chi_{k})_{G} = \delta_{i k}, \end{array}
+\end{equation*}
+This means that the rows of the \(r\times r\) matrix
+
+\begin{equation*}
+M = \left(\frac {\chi_{i} (g_{j})}{\sqrt {| C (g_{j}) |}}\right)
+\end{equation*}
+are orthonormal. The rows are orthonormal if and only if the columns are orthonormal \((M \cdot {}^{t}\overline{M} = E = {}^{t}\overline{M} \cdot M)\), so
+
+\begin{equation*}
+\sum_{i} \frac {\chi_{i} (g_{j})}{\sqrt {| C (g_{j}) |}} \frac {\overline {{\chi_{i} (g_{k})}}}{\sqrt {| C (g_{k}) |}} = \delta_{j k},
+\end{equation*}
+\OriginalAnchor{121}
+or, written out explicitly,
+
+\begin{equation}\label{book:equation:3:5:4:1}
+\sum_{i = 1}^{r} \chi_{i} (g) \overline {{\chi_{i} (h)}} = \begin{cases}0,&\text{if }h\notin g^G,\\|C_G(g)|,&\text{if }h\in g^G.\end{cases}\quad\square
+\end{equation}
+Equation \eqref{book:equation:3:5:4:1} is the \emph{second orthogonality relation} for characters.
+
+\setcounter{subsection}{2}
+\subsection[\BookHeading{Representations of Abelian Groups}{Representations of Abelian Groups}]{Representations of Abelian Groups}
+\label{book:subsection:3:5:3}
+The description of irreducible representations of cyclic groups in Example \ref{book:statement:3:1:example:6} of § \ref{book:section:3:1} has the following natural extension.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:5:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Every irreducible representation of a finite abelian group \(A\) over \(\mathbb C\) has degree 1. The number of these representations up to equivalence is the order \(|A|\). Conversely, if every irreducible representation of a finite group \(A\) has degree 1, then \(A\) is abelian.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The number \(r\) of conjugacy classes of an abelian group \(A\) is its order, so the first two assertions follow from Theorem \ref{book:statement:3:5:theorem:2} (see also Exercise \ref{book:statement:3:4:exercise:3} of § \ref{book:section:3:4}). Conversely, setting all \(n_{i}\) equal to 1 in \eqref{book:equation:3:5:3:1} gives \(r = |A|\), which is equivalent to the group being abelian. \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:3:5:definition:unnumbered}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} Let \(A\) be an abelian group. The set
+
+\begin{equation*}
+\hat {A} = \operatorname{Hom} (A, \mathbb {C}^{*})
+\end{equation*}
+of homomorphisms from \(A\) to the multiplicative group \(\mathbb C^*\) of the complex field, equipped with pointwise multiplication
+
+\begin{equation*}
+(\chi_{1} \chi_{2}) (a) = \chi_{1} (a) \chi_{2} (a)
+\end{equation*}
+\((\chi_{i} \in \hat{A}, a \in A)\), is called the \emph{character group} of \(A\) over \(\mathbb{C}\). In the finite case the characters have modulus one, so
+\((\chi^{-1} = \overline{\chi})\).\footnote{\label{trnote:part3-character-inverse-conjugate-finite}Translator’s note. The source omits the finiteness qualifier here. For an arbitrary abelian group a homomorphism to \(\mathbb C^*\) need not take values of modulus one.}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:5:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} A finite abelian group \(A\) and its character group \(\hat A\) are isomorphic.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} We know from Theorem \ref{book:statement:3:5:theorem:3} that \(|A| = |\hat{A}|\). By Chapter \ref{book:chapter:2}, § \ref{book:section:2:3}, the group \(A\) decomposes
+
+\begin{equation*}
+A = A_{1} \times A_{2} \times \dots \times A_{k}
+\end{equation*}
+as a direct product of cyclic groups \(A_{i} = \langle a_{i}\rangle\) (which may or may not be primary, and for which we use multiplicative notation in \(A\)). If \(|A_{i}| = s_{i}\) and \(\varepsilon_{i}\) is a primitive \(s_{i}\)-th root of unity, then each element \(a = a_{1}^{t_{1}}a_{2}^{t_{2}}\ldots a_{k}^{t_{k}}\) of \(A\) has an associated character \(\chi_{a} \in \hat{A}\) defined by
+
+\begin{equation*}
+\chi_{a} (a_{1}^{r_{1}} a_{2}^{r_{2}} \dots a_{k}^{r_{k}}) = \varepsilon_{1}^{r_{1} t_{1}} \varepsilon_{2}^{r_{2} t_{2}} \dots \varepsilon_{k}^{r_{k} t_{k}}.
+\end{equation*}
+By definition, \(\chi_{a}\chi_{a'}=\chi_{aa'}\). If
+
+\begin{equation*}
+a = a_{1}^{t_{1}} a_{2}^{t_{2}} \dots a_{k}^{t_{k}} \neq a_{1}^{t_{1}^{\prime}} a_{2}^{t_{2}^{\prime}} \dots a_{k}^{t_{k}^{\prime}} = a^{\prime},
+\end{equation*}
+\OriginalAnchor{122}
+then there is an index \(i\) for which \(t_i \neq t'_i\). Then
+
+\begin{equation*}
+\chi_{a} (a_{i}) = \varepsilon_{i}^{t_{i}} \neq \varepsilon_{i}^{t_{i}^{\prime}} = \chi_{a^{\prime}} (a_{i}).
+\end{equation*}
+Hence the characters \(\chi_{a}\) are pairwise distinct, and \(a \mapsto \chi_{a}\) gives the desired isomorphism between \(A\) and \(\hat{A}\). \BookProofEnd{}
+
+The proof of Theorem \ref{book:statement:3:5:theorem:4} gives an explicit construction of all irreducible representations of a finite abelian group.
+
+\BookStatementStart\BookStatementLabel{book:statement:3:5:example:unnumbered}{Example}\textbf{\BookStatementHead{neutral}{Example}.} Let \(V_{2^{n}}\) be an elementary abelian group of order \(2^{n}\), and let \(\chi\) be a nontrivial irreducible complex character, so \(\chi(a) \neq 1\) for some \(a \in V_{2^{n}}\). Then \(\operatorname{Ker} \chi = B \cong V_{2^{n-1}}\) and the coset decomposition \(V_{2^{n}} = B \cup aB\) with respect to \(B\) gives
+
+\begin{equation*}
+\chi (a^{i} b) = (- 1)^{i}, \quad i = 0, 1.
+\end{equation*}
+In particular, the Klein four-group \(V_{4}\), whose representations were mentioned in [IA I, Chapter 1, § 2, Problem 2], has the following character table:
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}}
+\textbf{\(V_4\)} & \textbf{\(e\)} & \textbf{a} & \textbf{b} & \textbf{ab}\\
+\hline
+\(\chi_1\) & 1 & 1 & 1 & 1\\
+\(\chi_2\) & 1 & -1 & 1 & -1\\
+\(\chi_3\) & 1 & 1 & -1 & -1\\
+\(\chi_4\) & 1 & -1 & -1 & 1\\
+\end{longtable}\endgroup
+The results about representations of abelian groups also tell us something about representations of arbitrary finite groups.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:5:theorem:5}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} The representations of degree 1 of a finite group \(G\) over \(\mathbb C\) are in bijection with the irreducible representations of the quotient \(G/G'\), where \(G'\) is the derived subgroup of \(G\). Their number equals the index \((G: G')\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} First make a general observation. Let \(G\) be any group and \(K\) a normal subgroup. If \(\Phi\) is a representation of \(G\) with kernel \(\operatorname{Ker}\Phi \supset K\), we can define a representation \(\overline{\Phi}\) of the quotient \(G/K\) by setting
+
+\begin{equation*}
+\overline {{\Phi}} (g K) = \Phi (g), \qquad g \in G.
+\end{equation*}
+The definition is well defined (see the proof of Theorem \ref{book:statement:1:4:theorem:2} in Chapter \ref{book:chapter:1}, § \ref{book:section:1:4}). Furthermore, \(\operatorname{Ker}\overline{\Phi} = (\operatorname{Ker}\Phi)/K\). In particular, with \(K = \operatorname{Ker}\Phi\) the representation \(\overline{\Phi}\) is faithful.
+
+Conversely, a linear representation \(\Psi\) of a group \(H\) gives a representation \(\Phi\) of any group \(G\) with an epimorphism \(\pi: G \longrightarrow H\). Just set
+
+\begin{equation*}
+\Phi (g) = \Psi (\pi (g)).
+\end{equation*}
+Since \(\pi\) is an epimorphism, \(\Phi(G) = \Psi(H)\), and \(\Phi\) and \(\Psi\) are simultaneously reducible or irreducible. By the correspondence theorem (Chapter \ref{book:chapter:1}, § \ref{book:section:1:4}, Theorem \ref{book:statement:1:4:theorem:3}), \(\operatorname{Ker}\,\Phi = \pi^{-1}(\operatorname{Ker}\,\Psi)\). With every one-dimensional representation
+\OriginalAnchor{123}
+\(\Phi\) of the finite group \(G\) we associate the abelian, in fact cyclic, group \(\operatorname{Im}\Phi\), so \(\operatorname{Ker}\Phi \supset G'\). The theorem follows by combining Theorem \ref{book:statement:3:5:theorem:3}, the observation above, and Theorem \ref{book:statement:1:4:theorem:4} of Chapter \ref{book:chapter:1}, § \ref{book:section:1:4}. \BookProofEnd{}
+
+\setcounter{subsection}{3}
+\subsection[\BookHeading{Representations of Some Special Groups}{Representations of Some Special Groups}]{Representations of Some Special Groups}
+\label{book:subsection:3:5:4}
+In principle, decomposing the regular representation of a finite group \(G\) yields all its irreducible representations (Theorem \ref{book:statement:3:5:theorem:2}). In practice this is difficult, so we resort to other methods. It is often easier to construct the character table first and then the representations themselves (see Chapter \ref{book:chapter:4}, § \ref{book:section:4:4}). The fairly simple examples below can be handled directly.
+
+A) Let \(G\) be any doubly transitive permutation group acting on \(\Omega = \{1, 2, \ldots, n\}\) (see Chapter \ref{book:chapter:1}, § \ref{book:section:1:3}, Example \ref{book:statement:1:3:example:3}). Let \(\Phi\) be the natural representation of \(G\) on \(V = \langle e_1, e_2, \ldots, e_n \rangle\) with the action \(\Phi(g)e_i = e_{g(i)}\) (see Example \ref{book:statement:3:1:example:5} of § \ref{book:section:3:1}). The value \(\chi_\Phi(g)\) equals the number \(N(g)\) of points \(i \in \Omega\) (basis vectors \(e_i\)) fixed by \(g\). By Theorem \ref{book:statement:1:3:theorem:3} of Chapter \ref{book:chapter:1}, § \ref{book:section:1:3}, we have
+
+\begin{equation*}
+\sum_{g \in G} \chi_{\Phi} (g) \overline {{\chi_{\Phi} (g)}} = \sum_{g \in G} \chi_{\Phi} (g)^{2} = \sum_{g \in G} N (g)^{2} = 2 | G |,
+\end{equation*}
+which may be written as
+
+\begin{equation}\label{book:equation:3:5:5:1}
+(\chi_{\Phi}, \chi_{\Phi})_{G} = 2.
+\end{equation}
+Comparing \eqref{book:equation:3:5:5:1} with \eqref{book:equation:3:4:11:1} of § \ref{book:section:3:4}, we conclude that \(\Phi\) is a direct sum of two irreducible representations, since \(2 = 1 + 1\) is the only way to write 2 as a sum of squares of positive integers. We already know that \(\Phi=\Phi^{(1)}\dotplus\Psi\), where \((\Phi^{(1)}, U)\) is the trivial representation and \(\Psi\) is the \((n - 1)\)-dimensional representation on \(W = \langle e_1 - e_n, e_2 - e_n, \ldots, e_{n-1} - e_n \rangle\). If the decomposition \(V = U \oplus W\) could be refined by decomposing \(W\), there would be more than two irreducible summands. We have therefore established the following result.
+
+The natural linear representation \((\Phi, V)\) of a doubly transitive permutation group \(G\) over \(\mathbb C\) is the direct sum of the trivial representation and one other irreducible representation.
+
+In particular, each of the groups \(S_{n}\) for \(n > 2\) and \(A_{n}\) for \(n > 3\) has an irreducible representation \(\Psi\) over \(\mathbb{C}\) of degree \(n - 1\) whose character \(\chi_{\Psi}\) is given by
+
+\begin{equation}\label{book:equation:3:5:6:1}
+\chi_{\Psi} (g) = N (g) - 1.\hspace{.3em}\square
+\end{equation}
+\OriginalParagraphAnchor{124}%
+As we showed for \(S_{3}\) (Example \ref{book:statement:3:2:example:1} in § \ref{book:section:3:2}, Subsection \ref{book:subsection:3:2:1}), the matrices \(\Psi_{g}\) are easy to find. To compute \(\chi_{\Psi}(g)\) from \eqref{book:equation:3:5:6:1} it suffices to know the cycle structure of the permutation \(g\). Here are some examples:
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}}
+\textbf{\(A_{4}\)} & \textbf{\(e\)} & \textbf{\((1\,2)(3\,4)\)} & \textbf{\((1\,2\,3)\)} & \textbf{\((1\,3\,2)\)}\\
+\hline
+\(\chi_{\Psi}\) & 3 & -1 & 0 & 0\\
+\end{longtable}\endgroup
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}}
+\textbf{\(S_4\)} & \textbf{\(e\)} & \textbf{\((1\,2)(3\,4)\)} & \textbf{\((1\,2)\)} & \textbf{\((1\,2\,3)\)} & \textbf{\((1\,2\,3\,4)\)}\\
+\hline
+\(\chi_\Psi\) & 3 & -1 & 1 & 0 & -1\\
+\end{longtable}\endgroup
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}}
+\textbf{\(A_{5}\)} & \textbf{\(e\)} & \textbf{\((1\,2)(3\,4)\)} & \textbf{\((1\,2\,3)\)} & \textbf{\((1\,2\,3\,4\,5)\)} & \textbf{\((1\,2\,3\,5\,4)\)}\\
+\hline
+\(\chi_{\Psi}\) & 4 & 0 & 1 & -1 & -1\\
+\end{longtable}\endgroup
+B) Irreducible representations of the alternating group \(A_{4}\). Let us collect the facts we already know. The group \(A_{4}\) has four conjugacy classes. Their representatives and sizes are given in the top two rows of the following table:
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}}
+\textbf{12} & \textbf{1} & \textbf{3} & \textbf{4} & \textbf{4}\\
+\hline
+\(A_4\) & \(e\) & \((1\,2)(3\,4)\) & \((1\,2\,3)\) & \((1\,3\,2)\)\\
+\(\chi_{1}\) & 1 & 1 & 1 & 1\\
+\(\chi_{2}\) & 1 & 1 & \(\varepsilon\) & \(\varepsilon^{-1}\)\\
+\(\chi_{3}\) & 1 & 1 & \(\varepsilon^{-1}\) & \(\varepsilon\)\\
+\(\chi_{4}\) & 3 & -1 & 0 & 0\\
+\end{longtable}\endgroup
+The derived subgroup \(A_{4}^{\prime}=\{e,(12)(34),(13)(24),(14)(23)\}\) has index 3 in \(A_{4}\), so \(A_{4}\) has three one-dimensional representations, \(\Phi^{(1)}=\chi_{1}\), \(\Phi^{(2)}=\chi_{2}\), and \(\Phi^{(3)}=\chi_{3}\). The last two have kernel \(A_{4}^{\prime}\), with \(\varepsilon^{3}=1,\varepsilon\neq1\) specifying the root of unity in the table. There is one three-dimensional representation \(\Phi^{(4)}\) (\(12=1^{2}+1^{2}+1^{2}+3^{2}\)). Comparing the tables for \(A_{4}\) above and in Example \ref{book:statement:3:4:example:2} of § \ref{book:section:3:4}, we see that \(\Phi^{(4)}\) with character \(\chi_{4}\) is equivalent both to the rotation representation \(\Phi\) of \(A_{4}\) (the tetrahedral group) and to the representation \(\Psi\) coming from the double transitivity of \(A_{4}\).
+
+C) Irreducible representations of the symmetric group \(S_{4}\). The first two rows of the table
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}}
+\textbf{24} & \textbf{1} & \textbf{3} & \textbf{6} & \textbf{8} & \textbf{6}\\
+\hline
+\(S_4\) & \(e\) & \((1\,2)(3\,4)\) & \((1\,2)\) & \((1\,2\,3)\) & \((1\,2\,3\,4)\)\\
+\(\chi_1\) & 1 & 1 & 1 & 1 & 1\\
+\(\chi_2\) & 1 & 1 & -1 & 1 & -1\\
+\(\chi_3\) & 2 & 2 & 0 & -1 & 0\\
+\(\chi_4\) & 3 & -1 & -1 & 0 & 1\\
+\(\chi_5\) & 3 & -1 & 1 & 0 & -1\\
+\end{longtable}\endgroup
+are taken from Chapter \ref{book:chapter:1}, § \ref{book:section:1:3}, Exercise \ref{book:statement:1:3:exercise:4}. The representation \(\Phi^{(1)} = \chi_{1}\) is trivial. The representation \(\Phi^{(2)}\) is given by the parity (sign) of permutations in \(S_{4}\). Since
+\OriginalAnchor{125}
+\((S_{4}: S_{4}^{\prime}) = 2\) (see the example in Chapter \ref{book:chapter:1}, § \ref{book:section:1:4}, Subsection \ref{book:subsection:1:4:2}), there are no other one-dimensional representations. The two-dimensional representation \(\Phi^{(3)}\) with character \(\chi_{3}\) and kernel \(V_{4} \triangleleft S_{4}\) is obtained by the method used in the proof of Theorem \ref{book:statement:3:5:theorem:5}. The representation \(\Phi^{(4)}\) with character \(\chi_{4}\) comes from rotations of a cube (see the table for \(S_{4}\) in Example \ref{book:statement:3:4:example:2} of § \ref{book:section:3:4}). The representation \(\Phi^{(5)} = \Psi\) with character \(\chi_{5}\) (see the table above) comes from the double transitivity of \(S_{4}\). It is also equivalent to the representation by all symmetries of the tetrahedron \(\triangle_{4}\), including rotations and reflections. These are the transformations involved in the vibrations of the phosphorus molecule (Problem 2 of Chapter 1, § 2 in \mbox{[IA I]}).
+
+D) Irreducible representations of the quaternion group \(Q_{8}\). The facts about \(Q_{8}\) are given in Chapter \ref{book:chapter:1}, § \ref{book:section:1:4}, Subsection \ref{book:subsection:1:4:5}, Example \ref{book:statement:1:4:example:2:p44}. That example also gives, without naming it as such, the two-dimensional irreducible representation \(\Phi^{(5)}\) with character \(\chi_{5}\):
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}}
+\textbf{8} & \textbf{1} & \textbf{1} & \textbf{2} & \textbf{2} & \textbf{2}\\
+\hline
+\(Q_8\) & \(e\) & \(a^2\) & \(a\) & \(b\) & \(ab\)\\
+\(\chi_{1}\) & 1 & 1 & 1 & 1 & 1\\
+\(\chi_{2}\) & 1 & 1 & -1 & -1 & 1\\
+\(\chi_{3}\) & 1 & 1 & -1 & 1 & -1\\
+\(\chi_{4}\) & 1 & 1 & 1 & -1 & -1\\
+\(\chi_{5}\) & 2 & -2 & 0 & 0 & 0\\
+\end{longtable}\endgroup
+The kernels of all four one-dimensional representations contain the derived subgroup \(\langle a^{2}\rangle\). The representations are obtained from the table in the example of Subsection \ref{book:subsection:3:5:3}.\footnote{\label{trnote:part3-quaternion-linear-character-kernels}Translator’s note. The source says that all four kernels equal the derived subgroup. The trivial character has the whole group as its kernel, while each nontrivial character has a kernel of order four. Their intersection is the derived subgroup.}
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:3:5:exercise:1}Obtain \eqref{book:equation:3:5:4:1} by writing out \(t_{ij} = (\Gamma_i, \chi_j)_G\) for the coefficients of the expansion \(\Gamma_i = \sum_j t_{ij} \chi_j\) of the basis class function \(\Gamma_i\) (see \eqref{book:equation:3:4:7:1} of § \ref{book:section:3:4}) in terms of irreducible characters.
+
+\BookExerciseStart{2}{}{book:statement:3:5:exercise:2}Recall the canonical identification of a finite-dimensional vector space \(V\) with the dual of its dual space \(V^{*}\) of linear functionals. Verify that the map \(\tau:A\longrightarrow\widehat{\widehat A}\) defined by
+
+\begin{equation*}
+a^{\tau} (\chi) = \chi (a),
+\end{equation*}
+\BookExerciseContinue{}is an isomorphism of the finite abelian group \(A\) onto its double character group \(\widehat{\widehat A}\).\footnote{\label{trnote:finite-double-dual-hint-li3-07}Translator’s note. The finiteness assumption is the one used throughout this discussion. The last line of the source drops one hat; the map in the question and the book’s hint both have codomain \(\widehat{\widehat A}\).}
+
+\BookExerciseContinue{}This exercise, together with Theorem \ref{book:statement:3:5:theorem:4}, establishes part of the duality law for finite abelian groups. In the 1930s L. S. Pontryagin established a similar but much deeper duality law for topological abelian groups, with important consequences.
+
+\BookExerciseStart{3}{}{book:statement:3:5:exercise:3}Prove that if a finite abelian group \(A\) admits a faithful irreducible complex representation, then \(A\) is cyclic.
+
+\BookExerciseStart{4}{}{book:statement:3:5:exercise:4}Let \(A\) be a finite abelian group and let \(B\) be a subgroup. Prove that every character of \(B\) extends to a character of \(A\), and that the number of extensions equals the index \((A: B)\).
+
+\BookExerciseStart{5}{}{book:statement:3:5:exercise:5}\OriginalAnchor{126}Justify the assertion in part C) of Subsection \ref{book:subsection:3:5:4} that immediately precedes the discussion of the phosphorus molecule.
+
+\BookExerciseStart{6}{}{book:statement:3:5:exercise:6}What is the average \(\frac{1}{|G|}\sum_{g}\chi(g)\) of the values of a complex character \(\chi\) on the elements of a finite group \(G\)?
+
+\BookExerciseStart{7}{}{book:statement:3:5:exercise:7}Combine the tables for \(A_{5}\) that appear in several places into the following character table:
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}}
+\textbf{60} & \textbf{1} & \textbf{15} & \textbf{20} & \textbf{12} & \textbf{12}\\
+\hline
+\(A_5\) & \(e\) & \((1\,2)(3\,4)\) & \((1\,2\,3)\) & \((1\,2\,3\,4\,5)\) & \((1\,2\,3\,5\,4)\)\\
+\(\chi_1\) & 1 & 1 & 1 & 1 & 1\\
+\(\chi_2\) & 3 & -1 & 0 & \((1 + \sqrt{5})/2\) & \((1 - \sqrt{5})/2\)\\
+\(\chi_3\) & 3 & -1 & 0 & \((1 - \sqrt{5})/2\) & \((1 + \sqrt{5})/2\)\\
+\(\chi_4\) & 4 & 0 & 1 & -1 & -1\\
+\(\chi_5\) & \(\ast\) & \(\ast\) & \(\ast\) & \(\ast\) & \(\ast\)\\
+\end{longtable}\endgroup
+\BookExerciseContinue{}Describe the irreducible representations with characters \(\chi_{1}, \chi_{2}, \chi_{3}, \chi_{4}\). Fill in the last row by using the second orthogonality relation \eqref{book:equation:3:5:4:1}.
+
+\BookExerciseStart{8}{}{book:statement:3:5:exercise:8}Let \(P = \langle A^{i}B^{j}C^{k}; 0 \leqslant i,j,k \leqslant p-1 \rangle\) be the group of order \(p^{3}\) from Chapter \ref{book:chapter:1}, § \ref{book:section:1:3}, Exercise \ref{book:statement:1:3:exercise:3}. Here \(A=I+E_{12}\), \(B=I+E_{23}\), and \(C=I+E_{13}\), where \(E_{ij}\) denotes a matrix unit. Let \(V = \langle e_{0},e_{1},\ldots,\allowbreak e_{p-1}\rangle_{\mathbb{C}}\) be the complex vector space of dimension \(p\) and \(\varepsilon\) a primitive \(p\)-th root of unity. Let \(\mathcal{A},\mathcal{B},\mathcal{C}\) be the linear operators on \(V\) given by
+
+\begin{equation*}
+\mathcal {A} e_{i} = e_{i + 1}, \quad \mathcal {B}^{k} e_{i} = \varepsilon^{- k i} e_{i}, \quad \mathcal {C}^{k} e_{i} = \varepsilon^{k} e_{i}, \quad 0 \leqslant i \leqslant p - 1
+\end{equation*}
+\BookExerciseContinue{}(take the subscripts on basis vectors modulo \(p\)).
+
+\BookExerciseContinue{}Show that the map
+
+\begin{equation*}
+\Phi^{(k)} \colon A \mapsto \mathcal {A}, B \mapsto \mathcal {B}^{k}, C \mapsto \mathcal {C}^{k}
+\end{equation*}
+\BookExerciseContinue{}defines an irreducible representation of \(P\) for each positive index less than \(p\). The representations \(\Phi^{(1)},\ldots,\allowbreak \Phi^{(p-1)}\) are pairwise inequivalent. Together with the \(p^{2}\) one-dimensional representations (\(p^{2}\) is the index of the derived subgroup \(P'=\langle C\rangle\) in \(P\)), they give all the irreducible complex representations of \(P\).
+
+\BookExerciseStart{9}{}{book:statement:3:5:exercise:9}Supply the calculations in the following argument. Let
+
+\begin{equation*}
+D_{n} = \langle a, b | \quad a^{n} = e, b^{2} = e, b a b^{- 1} = a^{n - 1} \rangle
+\end{equation*}
+\BookExerciseContinue{}be the dihedral group of order \emph{2n}. Its properties, including its conjugacy classes, are given in Chapter \ref{book:chapter:1}, § \ref{book:section:1:4}, Subsection \ref{book:subsection:1:4:5}, Example \ref{book:statement:1:4:example:1:p43}. Since \(\langle a\rangle\triangleleft D_{n}\), the maps \(a\mapsto1,b\mapsto1\) and \(a\mapsto1,b\mapsto-1\) give two one-dimensional representations. Let \(\varepsilon\) be a primitive \(n\)-th root of unity. Then the map
+
+\begin{equation*}
+\Phi^{(j)}:\quad a\mapsto\begin{pmatrix}\varepsilon^j&0\\0&\varepsilon^{-j}\end{pmatrix},\qquad b\mapsto\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\end{equation*}
+\BookExerciseContinue{}gives a representation of degree 2. The representation \(\Phi^{(j)}\) is irreducible for \(j = 1,2,\ldots,\allowbreak [(n - 1) / 2]\), where [\(\alpha\)] is the integer part of the real number \(\alpha\). If \(n = 2m\), then \(\Phi^{(m)}\) splits as a direct sum of the one-dimensional representations \(a \mapsto -1, b \mapsto 1\) and \(a \mapsto -1, b \mapsto -1\). This agrees with the fact that the derived subgroup \(D_{2m}'\) has index 4 in \(D_{2m}\) and \(D_{2m} / D_{2m}' \cong Z_2 \times Z_2\). The stated irreducible representations exhaust the irreducible complex representations of the dihedral group. Find a real realization of \(\Phi^{(j)}\). For \(1\leqslant j\leqslant\lfloor(n-1)/2\rfloor\), give an explicit equivalence between \(\Phi^{(j)}\) and \(\Phi^{(n-j)}\).\footnote{\label{trnote:part3-dihedral-exercise-equivalent-indices}Translator’s note. The source gives the image of the generator \(a\) only. We supply the matrix interchanging the two coordinates for the image of \(b\), as in Exercise \ref{book:statement:3:7:exercise:3} of §\ref{book:section:3:7}. It squares to the identity and conjugates the image of \(a\) to its inverse. The same matrix gives the equivalence of the indices \(j\) and \(n-j\).}
+
+\BookExerciseStart{10}{}{book:statement:3:5:exercise:10}\OriginalAnchor{127}Crystallographic groups (see [IA I, Chapter 1, § 2, Problem 2]). Let \(E\) be an \(n\)-dimensional Euclidean space and \(V\) its associated vector space with Euclidean inner product. Every isometry \(d\) of \(E\) corresponds to an orthogonal linear transformation \(\overline d\in\mathrm O(n)\), with \(\overline{d_{1}d_{2}} = \overline{d_{1}}\overline{d_{2}}\). A group \(D\) of isometries is called a \emph{crystallographic group} if every orbit is discrete, with no accumulation points, and there is a compact set \(M \subset E\) for which \(D(M) = \bigcup_{d \in D} d(M) = E\). The Schönflies–Bieberbach theorem states that the translations in \(D\) form the full normal translation subgroup \(L\), generated by \(n\) linearly independent translations and that \(\overline{D} \cong D/L\) is a finite group, its crystallographic point group. For \(n = 3\) there are 32 geometrically distinct crystallographic point groups. Some contain orientation-reversing isometries. In dimension three, every proper rotation in \(\overline{D}\) has a matrix similar to\footnote{\label{trnote:part3-crystallographic-three-dimensional-rotation}Translator’s note. The translation subgroup must consist of all translations: it is the kernel of the linear-part homomorphism. The point group preserves this translation lattice, so in a lattice basis its matrices have integer entries, and their traces are integers.}
+
+\begin{equation*}
+A = \begin{pmatrix} \cos \theta & - \sin \theta & 0 \\ \sin \theta & \cos \theta & 0 \\ 0 & 0 & 1 \end{pmatrix}
+\end{equation*}
+\BookExerciseContinue{}with \(\operatorname{tr}A=1+2\cos\theta\in\mathbb Z\). Use Theorem \ref{book:statement:3:3:theorem:2} of § \ref{book:section:3:3} and this observation to show that, for \(n = 3\), the crystallographic point groups consisting only of proper rotations are the cyclic groups \(C_1, C_2, C_3, C_4, C_6\), the dihedral groups \(D_2, D_3, D_4, D_6\), the tetrahedral group \(\mathbf{T}\), and the rotation group of the cube (or octahedron) \(\mathbf{O}\).
+
+\setcounter{section}{5}
+\section[\BookHeading{Representations of \(\mathrm{SU}(2)\) and \(\mathrm{SO}(3)\)}{Representations of SU(2) and SO(3)}]{Representations of \(\mathrm{SU}(2)\) and \(\mathrm{SO}(3)\)}
+\BookSectionLabel{book:section:3:6}
+Concrete images associated with representations of \(\mathrm{SO}(3)\) are part of physical intuition. The action of \(\mathrm{SO}(3)\) expresses the symmetry of many physical problems. It is also of mathematical interest in that it induces an action on the solution space of \(\Delta f = 0\), where
+
+\begin{equation*}
+\Delta = \frac {\partial^{2}}{\partial x^{2}} + \frac {\partial^{2}}{\partial y^{2}} + \frac {\partial^{2}}{\partial z^{2}}
+\end{equation*}
+is the Laplace differential operator. We considered the two-dimensional analogue at the beginning of the chapter (Problem 1).
+
+Every element of \(\mathrm{SO}(3)\) is a product of operators \(B_{\varphi}\) and \(C_{\theta}\) of the form \eqref{book:equation:1:1:1:1} in Chapter \ref{book:chapter:1}, § \ref{book:section:1:1}. The operator \(B_{\varphi}\) leaves \(z\) fixed, and \(C_{\theta}\) leaves \(x\) fixed. Thus invariance of \(\Delta f = 0\) under \(B_{\varphi}\) and \(C_{\theta}\) follows from the computations in dimension two. It follows that \(\Delta f = 0\) is invariant under all of \(\mathrm{SO}(3)\), or equivalently,
+
+\begin{equation*}
+\Delta f = 0 \Longrightarrow \Delta (\Phi_{g} f) = 0 \quad \forall g \in \mathrm{SO} (3),
+\end{equation*}
+where \(\Phi_g f\) is the function defined by
+
+\begin{equation}\label{book:equation:3:6:1:1}
+(\Phi_{g} f) (x, y, z) = f (g^{- 1} (x), g^{- 1} (y), g^{- 1} (z)).
+\end{equation}
+\OriginalParagraphAnchor{128}%
+For the orthogonal transformation \(g^{-1}\) with matrix \((a_{ij})_{1}^{3}\), the column of new variables is
+
+\begin{equation*}
+\begin{pmatrix} g^{- 1} (x) \\ g^{- 1} (y) \\ g^{- 1} (z) \end{pmatrix} = \begin{pmatrix} a_{1 1} & a_{1 2} & a_{1 3} \\ a_{2 1} & a_{2 2} & a_{2 3} \\ a_{3 1} & a_{3 2} & a_{3 3} \end{pmatrix} \begin{pmatrix} x \\ y \\ z \end{pmatrix}.
+\end{equation*}
+By \eqref{book:equation:3:6:1:1},
+
+\begin{equation*}
+\begin{array}{c} (\Phi_{g} (\Phi_{h} f)) (x, y, z) = (\Phi_{h} f) (g^{- 1} (x), g^{- 1} (y), g^{- 1} (z)) = \\ \qquad = f (h^{- 1} (g^{- 1} (x)), h^{- 1} (g^{- 1} (y)), h^{- 1} (g^{- 1} (z))) = \\ \qquad = f ((g h)^{- 1} (x), (g h)^{- 1} (y), (g h)^{- 1} (z)) = (\Phi_{g h} f) (x, y, z). \end{array}
+\end{equation*}
+Thus
+
+\begin{equation*}
+\Phi_{g} \Phi_{h} = \Phi_{g h},
+\end{equation*}
+so the linear operators \(\Phi_{g}\) with \(g \in \mathrm{SO}(3)\) act on functions in such a way that \(\Phi: g \mapsto \Phi_{g}\) is a representation of \(\mathrm{SO}(3)\). This natural construction of representations, already used for symmetric functions with \(S_{n}\) acting, applies in principle to a wide class of groups. It is typical of functional analysis. One chooses a suitable function space for the problem and then decomposes it into irreducible invariant subspaces, a problem of harmonic analysis.
+
+Every continuous irreducible unitary representation of \(\mathrm{SO}(3)\) is finite-dimensional, as is the case for unitary representations of compact groups on Hilbert spaces generally. We take as our functions homogeneous polynomials
+
+\begin{equation*}
+f (x, y, z) = \sum_{s, t} a_{s, t} x^{s} y^{t} z^{m - s - t}
+\end{equation*}
+of a fixed degree \(m\) (\(m=0,1,2,\ldots\)). They form a space \(P_m\) of dimension \(\binom{m+2}{2}\) (see [IA I, Chapter 5, § 2, Exercise 4]). Since \(\Delta f \in P_{m-2}\), with \(P_k=0\) for \(k<0\), the equation \(\Delta f = 0\) is equivalent to \(\binom{m}{2}\) linear conditions on the coefficients \(a_{s,t}\). The solutions \(f \in P_m\) of \(\Delta f = 0\) are called homogeneous \emph{harmonic polynomials} of degree \(m\). By linearity of \(\Delta\), they form a subspace \(H_m\) of dimension \(\binom{m+2}{2} - \binom{m}{2} = 2m + 1\). Counting conditions gives a lower bound, and the bound \(\geqslant2m+1\) requires an additional argument. As above, \(H_m\) is invariant under the action \(\Phi = \Phi^{(m)}\) of \(\mathrm{SO}(3)\). It turns out that the space \(H_m\) of the representation \(\Phi^{(m)}\) is irreducible over \(\mathbb{C}\), and that every irreducible continuous unitary representation of \(\mathrm{SO}(3)\) is equivalent to one of the representations \((\Phi^{(m)}, H_m)\) of odd dimension \(2m + 1\), including the trivial representation in degree zero. We leave this theorem unproved here and\footnote{\label{trnote:harmonic-dimension-surjectivity}Translator’s note. Counting equations initially gives a lower bound. Give homogeneous polynomials the inner product in which monomials are orthogonal and \(\|x^\alpha\|^2=\alpha!\). The adjoint of the Laplacian is multiplication by \(x^2+y^2+z^2\), which is injective. Thus \(\Delta:P_m\to P_{m-2}\) is surjective for \(m\ge2\), giving the stated dimension. The cases \(m=0,1\) follow directly, and \(m=0\) gives the trivial representation.}
+\OriginalAnchor{129}
+turn to \(\mathrm{SU}(2)\), where a family of irreducible representations is somewhat easier to obtain. The natural epimorphism \(\mathrm{SU}(2)\longrightarrow\mathrm{SO}(3)\) has kernel consisting of \(\pm E\) (see Chapter \ref{book:chapter:1}, § \ref{book:section:1:1}). Thus every representation \(\Psi\) of \(\mathrm{SO}(3)\) can also be viewed as a representation of \(\mathrm{SU}(2)\) (see the proof of Theorem \ref{book:statement:3:5:theorem:5} of § \ref{book:section:3:5}) satisfying the \emph{parity condition} \(\Psi_{-e}=\Psi_e\). In that case \(\Psi_{-g}=\Psi_g\) also holds for every \(g\in\mathrm{SU}(2)\). Conversely, if the parity condition holds, the representation \(\Psi\) of \(\mathrm{SU}(2)\) also defines a representation of \(\mathrm{SO}(3)\). The “double-valued” representations of \(\mathrm{SO}(3)\), arising from representations of \(\mathrm{SU}(2)\) with \(\Psi_{-e}=-I_V\), also have a physical meaning. The usual two-dimensional spinor representation is one example.
+
+Every nontrivial irreducible representation of \(\mathrm{SO}(3)\) is faithful, as follows immediately from the simplicity of \(\mathrm{SO}(3)\) (Chapter \ref{book:chapter:2}, § \ref{book:section:2:1}, Theorem \ref{book:statement:2:1:theorem:3}).
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:6:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Let \(V_{n} = \langle x^{k} y^{n-k} \mid k = 0, 1, \ldots, n \rangle_{\mathbb{C}}\) be the space of homogeneous polynomials of degree \(n\) in two complex variables. Let the action \(\Psi^{(n)}\) of the group \(\mathrm{SU}(2)\) on it be defined by
+
+\begin{equation*}
+(\Psi_{g}^{(n)} f) (x, y) = f (\overline {{\alpha}} x - \beta y, \overline {{\beta}} x + \alpha y)
+\end{equation*}
+for every element
+
+\begin{equation*}
+g = \begin{pmatrix} \alpha & \beta \\ - \overline {{\beta}} & \overline {{\alpha}} \end{pmatrix}, \qquad | \alpha |^{2} + | \beta |^{2} = 1.
+\end{equation*}
+Then \((\Psi^{(n)},V_n)\) is an irreducible representation of \(\mathrm{SU}(2)\) of dimension \(n+1\). When \(n\) is even, \((\Psi^{(n)},V_n)\) is also an irreducible representation of \(\mathrm{SO}(3)\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Suppose the polynomial
+
+\begin{equation*}
+f (x, y) = \sum_{k = 0}^{n} a_{k} x^{k} y^{n - k} \neq 0
+\end{equation*}
+belongs to some invariant subspace \(U \subset V_{n}\). Then
+
+\begin{equation*}
+\sum_{k = 0}^{n} (e^{- i \varphi})^{k} a_{k} x^{k} y^{n - k} = e^{- i n \varphi / 2} \big (\Psi_{b_{\varphi}}^{(n)} f \big) (x, y) \in U,
+\end{equation*}
+where \(b_{\varphi}\) is the element of \(\mathrm{SU}(2)\) of the form \eqref{book:equation:1:1:4:1} in Chapter \ref{book:chapter:1}, § \ref{book:section:1:1}. Varying the real parameter \(\varphi\) in the interval \((0, 2\pi)\) gives a system of linear equations with a Vandermonde determinant. It follows that
+
+\begin{equation}\label{book:equation:3:6:2:1}
+f (x, y) \in U \Longrightarrow x^{k} y^{n - k} \in U
+\end{equation}
+\OriginalAnchor{130}
+for each monomial with coefficient \(a_{k} \neq 0\). If \(x^{k}y^{n-k} \in U\) for any \(k\), then also
+
+\begin{equation*}
+\overline {{\alpha}}^{k} \overline {{\beta}}^{n - k} x^n+\cdots=(\overline\alpha x - \beta y)^{k} (\overline {{\beta}} x + \alpha y)^{n - k} = \Psi_{g}^{(n)} (x^{k} y^{n - k}) \in U.
+\end{equation*}
+Choose \(g\) with \(\alpha\beta\neq0\). By \eqref{book:equation:3:6:2:1}, \(x^{n}\in U\), which in turn gives
+
+\begin{equation*}
+\sum_{s = 0}^{n} \binom {n} {s} \overline {{\alpha}}^{s} (- \beta)^{n - s} x^{s} y^{n - s} \in U.
+\end{equation*}
+Since \(\binom{n}{s}\overline{\alpha}^{s}(-\beta)^{n-s} \neq 0\), we have \(x^{s}y^{n-s} \in U\) for \(s = 0,1,\ldots,\allowbreak n\). Thus \(U = V_{n}\), proving the irreducibility of \((\Psi^{(n)}, V_{n})\).
+
+Next,
+
+\begin{equation*}
+\Psi_{- e}^{(n)} (x^{k} y^{n - k}) = (- x)^{k} (-y)^{n-k} = (- 1)^{n} x^{k} y^{n - k},
+\end{equation*}
+so when \(n=2m\) the parity condition holds (see above) and \((\Psi^{(2m)}, V_{2m})\) can be viewed as an irreducible representation of the rotation group. Its dimension is one more than the degree of the polynomials (the source prints \(n+1=2m+1\)). \BookProofEnd{}
+
+In fact, \(\Psi^{(2m)}\) is equivalent to the representation \(\Phi^{(m)}\) of \(\mathrm{SO}(3)\) on the space of homogeneous harmonic polynomials of degree \(m\). We shall leave this claim unproved here. A basis of \(V_{n}\) making \(\Psi^{(n)}\) unitary also exists. Borrowing the terminology of tensor analysis, one can realize the representation \(\Psi^{(n)}\) of \(\mathrm{SU}(2)\) on the space of symmetric covariant tensors of rank \(n\). A full and reasonably transparent theory of the representations of compact groups, including \(\mathrm{SU}(2)\) and \(\mathrm{SO}(3)\), is usually developed by the infinitesimal method based on the correspondence between Lie groups and Lie algebras. We discussed this briefly in Chapter \ref{book:chapter:2}.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:3:6:exercise:1}Construct \(2m + 1\) linearly independent homogeneous harmonic polynomials of degree \(m\).
+
+\BookExerciseStart{2}{}{book:statement:3:6:exercise:2}Show that every homogeneous polynomial \(f \in P_{m}\) can be written, with coefficients depending on \(x^{2} + y^{2} + z^{2}\), as a linear combination of harmonic polynomials of degrees \(m,m-2,m-4,\ldots\).
+
+\BookExerciseStart{3}{}{book:statement:3:6:exercise:3}Deduce from Exercise \ref{book:statement:3:6:exercise:2} that every polynomial function \(\widetilde{g}: (X, Y, Z) \mapsto g(x, y, z)\) on the sphere \(S^2: x^2 + y^2 + z^2 = 1\) can be expanded in spherical harmonics, the restrictions of harmonic polynomials to \(S^2\).
+
+\BookExerciseStart{4}{}{book:statement:3:6:exercise:4}Show, without using the full classification of irreducible representations of \(\mathrm{SO}(3)\), that the homomorphism \(\tau\colon\mathrm{SO}(3)\longrightarrow\mathrm{SU}(2)\) must be trivial.
+
+\setcounter{section}{6}
+\section[\BookHeading{Tensor Products of Representations}{Tensor Products of Representations}]{Tensor Products of Representations}
+\BookSectionLabel{book:section:3:7}
+\OriginalAnchor{131}
+\setcounter{subsection}{0}
+\subsection[\BookHeading{The Contragredient Representation}{The Contragredient Representation}]{The Contragredient Representation}
+\label{book:subsection:3:7:1}
+Let \((\Phi,V)\) be a representation of a group \(G\) over \(\mathbb C\). Consider the dual space \(V^{*}\), the space of linear functionals on \(V\), and put
+
+\begin{equation}\label{book:equation:3:7:1:1}
+(\Phi^{*}(g) f) (v) = f (\Phi (g^{- 1}) v), \quad f \in V^{*}, \quad v \in V.
+\end{equation}
+The linearity of \(\Phi^{*}(g)\) is immediate. Next choose dual bases in \(V\) and \(V^{*}\):
+
+\begin{equation*}
+V = \langle e_{1}, \dots, e_{n} \rangle, \quad V^{*} = \langle f_{1}, \dots, f_{n} \rangle, \quad f_{i} (e_{j}) = \delta_{i j}.
+\end{equation*}
+The matrix of \(\Phi^{*}(g)\) in the basis \((f_{1},\ldots,\allowbreak f_{n})\) is the transpose of the matrix of \(\Phi(g^{-1})\) in the basis \((e_{1},\ldots,\allowbreak e_{n})\):
+
+\begin{equation}\label{book:equation:3:7:2:1}
+\Phi_{g}^{*} = {}^t\Phi_{g^{-1}}.
+\end{equation}
+Since
+
+\begin{equation*}
+\Phi_{g h}^{*} ={}^t \Phi_{(g h)^{- 1}} ={}^t \Phi_{h^{- 1} g^{- 1}} ={}^t (\Phi_{h^{- 1}} \Phi_{g^{- 1}}) ={}^t \Phi_{g^{-1}}\,{}^t\Phi_{h^{-1}} = \Phi_{g}^{*} \Phi_{h}^{*},
+\end{equation*}
+formula \eqref{book:equation:3:7:2:1}, or equivalently (1), generally defines a new linear representation \((\Phi^{*}, V^{*})\) of \(G\), called the \emph{contragredient} or \emph{dual} of \((\Phi, V)\). Such representations arise whenever a group acting on vectors (contravariant tensors) is made to act on the coordinates of vectors (covariant tensors), as we did in effect in § \ref{book:section:3:6}. Formula \eqref{book:equation:3:7:2:1} readily gives \((\Phi^{*})^{*} \approx \Phi\). Mutually contragredient representations can be identical or equivalent. For example, if \((\Phi, V)\) denotes a real orthogonal representation, then \(\Phi_{g}^{*} = {}^{t}\Phi_{g}^{-1} = \Phi_{g}\). In general, however, \(\Phi^{*}\) and \(\Phi\) are inequivalent, as the following simple example shows:
+
+\begin{equation*}
+C_{3} = \langle a | a^{3} = e \rangle; \quad \Phi (a) = \varepsilon, \quad \Phi^{*} (a) = \varepsilon^{- 1} \quad (\varepsilon^{2} + \varepsilon + 1 = 0).
+\end{equation*}
+For a finite group \(G\) we obtain a precise criterion for equivalence of contragredient representations in terms of characters. Since \(A\) and \(^t A\) have the same characteristic polynomial, the elementary properties of characters (the proposition in § \ref{book:section:3:4}) imply that
+
+\begin{equation*}
+\chi_{\Phi^{*}} (g) = \overline {{\chi_{\Phi} (g)}}.
+\end{equation*}
+In particular, a representation \(\Phi\) with real-valued character is equivalent to \(\Phi^{*}\). We always have
+
+\begin{equation*}
+\left(\chi_{\Phi^{*}}, \chi_{\Phi^{*}}\right)_{G} = \left(\chi_{\Phi}, \chi_{\Phi}\right)_{G},
+\end{equation*}
+so \(\Phi^{*}\) and \(\Phi\) are simultaneously reducible or irreducible.
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{The Tensor Product of Representations}{The Tensor Product of Representations}]{The Tensor Product of Representations}
+\label{book:subsection:3:7:2}
+\OriginalAnchor{132}
+In \mbox{[IA II]} we defined and constructed the tensor product \(T = V \otimes W\) of arbitrary vector spaces \(V\) and \(W\) over a field \(P\). We also defined the tensor product
+
+\begin{equation*}
+\mathcal {A} \otimes \mathcal {B}: V \otimes W \longrightarrow V \otimes W
+\end{equation*}
+of the linear operators \(\mathcal{A}:V\longrightarrow V,\quad\mathcal{B}:W\longrightarrow W.\) Specifically,
+
+\begin{equation}\label{book:equation:3:7:3:1}
+(\mathcal {A} \otimes \mathcal {B}) (v \otimes w) = \mathcal {A} v \otimes \mathcal {B} w,
+\end{equation}
+and then by linearity,
+
+\begin{equation*}
+(\mathcal A\otimes\mathcal B)\left(\sum_i v_i\otimes w_i\right)=\sum_i\mathcal A v_i\otimes\mathcal B w_i.
+\end{equation*}
+The following identities follow directly from \eqref{book:equation:3:7:3:1}:
+
+\begin{equation*}
+\begin{array}{c} (\mathcal {A} \otimes \mathcal {B}) (\mathcal {C} \otimes \mathcal {D}) = \mathcal A\mathcal C \otimes \mathcal B\mathcal D, \\ (\mathcal {A} + \mathcal {C}) \otimes \mathcal {B} = \mathcal {A} \otimes \mathcal {B} + \mathcal {C} \otimes \mathcal {B}, \\ \mathcal {A} \otimes (\mathcal {B} + \mathcal {D}) = \mathcal {A} \otimes \mathcal {B} + \mathcal {A} \otimes \mathcal {D}, \\ \mathcal A\otimes(\lambda\mathcal B)=(\lambda\mathcal A)\otimes\mathcal B=\lambda(\mathcal A\otimes\mathcal B), \end{array}
+\end{equation*}
+as does the trace formula
+
+\begin{equation}\label{book:equation:3:7:4:1}
+\operatorname{tr} \mathcal {A} \otimes \mathcal {B} = \operatorname{tr} \mathcal {A} \cdot \operatorname{tr} \mathcal {B}.
+\end{equation}
+Now let \((\Phi, V)\) and \((\Psi, W)\) be linear representations of a group \(G\) with characters \(\chi_{\Phi}\) and \(\chi_{\Psi}\), respectively. Define the representation \((\Phi \otimes \Psi, V \otimes W)\) in the natural way by setting
+
+\begin{equation*}
+(\Phi \otimes \Psi) (g) = \Phi (g) \otimes \Psi (g) \quad \forall g \in G.
+\end{equation*}
+The general properties of tensor products of linear operators and (4) show that \(\Phi\otimes\Psi\) indeed defines a representation of \(G\) on \(V\otimes W\) with character
+
+\begin{equation}\label{book:equation:3:7:5:1}
+\chi_{\Phi \otimes \Psi} = \chi_{\Phi} \chi_{\Psi}.
+\end{equation}
+We call \((\Phi \otimes \Psi, V \otimes W)\) the tensor product of \((\Phi, V)\) and \((\Psi, W)\). When \(\Psi = \Phi, W = V\), we speak of the tensor square. The right-hand side of \eqref{book:equation:3:7:5:1} is the usual pointwise product of the class functions \(\chi_{\Phi}\) and \(\chi_{\Psi}\).
+
+If \(U\) is a \(G\)-invariant subspace of \(V\), then clearly \(U \otimes W\) is a \(G\)-invariant subspace of \(V \otimes W\). The same applies to \(G\)-invariant subspaces of \(W\). However, irreducibility of \(V\) and \(W\) does not imply irreducibility of \(V \otimes W\). For example, consider the tensor square \(\Phi^{(3)} \otimes \Phi^{(3)}\) of the two-dimensional representation of \(S_3\) (see the table in
+\OriginalAnchor{133}
+§ \ref{book:section:3:5}, Subsection \ref{book:subsection:3:5:2}). Indeed, \(\dim_{\mathbb{C}} \Phi^{(3)} \otimes \Phi^{(3)} = 4\), whereas the maximum degree of an irreducible representation of \(S_3\) is 2.
+
+The problem of effectively describing the irreducible representations contained in \(\Phi \otimes \Psi\), and more generally in a tensor product
+
+\begin{equation*}
+\Phi^{(1)} \otimes \Phi^{(2)} \otimes \dots \otimes \Phi^{(p)}
+\end{equation*}
+of several linear representations, is fundamental, since many important natural representations of groups arise as tensor products. This is the right perspective on the representations of \(\mathrm{SU}(2)\) and \(\mathrm{SO}(3)\) in § \ref{book:section:3:6} and on Examples \ref{book:statement:3:1:example:3} and \ref{book:statement:3:1:example:4} in § \ref{book:section:3:1}, Subsection \ref{book:subsection:3:1:2}. Invariant subspaces of symmetric and alternating covariant or contravariant tensors repeatedly occur in geometric applications. The problem is especially attractive when complete reducibility holds.
+
+\setcounter{subsection}{2}
+\subsection[\BookHeading{The Character Ring}{The Character Ring}]{The Character Ring}
+\label{book:subsection:3:7:3}
+For simplicity assume that \(G\) is finite and the field is \(\mathbb C\). Let \(\Phi^{(1)}, \Phi^{(2)}, \ldots, \Phi^{(r)}\) be a complete set of pairwise inequivalent irreducible representations of \(G\) over \(\mathbb C\), and let \(\chi_{1}, \chi_{2}, \ldots, \chi_{r}\) be their characters (\(r\) is the number of conjugacy classes in \(G\)). We know that
+
+\begin{equation*}
+\Phi \otimes \Psi \approx m_{1} \Phi^{(1)} + \dots + m_{r} \Phi^{(r)},
+\end{equation*}
+where the multiplicities \(m_{i}\) depend only on \(\Phi\) and \(\Psi\). By \eqref{book:equation:3:7:5:1},
+
+\begin{equation*}
+\chi_{\Phi} \chi_{\Psi} = m_{1} \chi_{1} + \dots + m_{r} \chi_{r}.
+\end{equation*}
+Let \(X_{\mathbb{Z}}(G)\) consist of all integer linear combinations of the characters \(\chi_1, \ldots, \chi_r\). We proved earlier that \((\chi_1, \ldots, \chi_r)\) is an orthonormal basis of \(X_{\mathbb{C}}(G)\), so \(X_{\mathbb{Z}}(G) \subset X_{\mathbb{C}}(G)\) is a free abelian group \(\cong \mathbb{Z}^r\) with generators \(\chi_1, \ldots, \chi_r\). Its elements are called \emph{generalized characters} of \(G\). The ordinary characters are precisely the combinations \(\sum m_i \chi_i\) with \(m_i \geqslant 0\).
+
+The preceding argument shows that tensor product induces a commutative and associative multiplication on \(X_{\mathbb{Z}}(G)\) satisfying the distributive laws. We have proved the following.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:7:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Generalized characters form a commutative associative ring \(X_{\mathbb{Z}}(G)\) with identity given by the trivial character \(\chi_1\).
+
+Similarly, \(X_{\mathbb{C}}(G)\) is a commutative associative algebra of dimension \(r\) over \(\mathbb C\). The structure of the ring \(X_{\mathbb{Z}}(G)\) (or the algebra \(X_{\mathbb{C}}(G)\)) is completely determined by the integer structure constants
+\OriginalAnchor{134}
+\(m_{ij}^{k}\) in the relations
+
+\begin{equation}\label{book:equation:3:7:6:1}
+\chi_{i} \chi_{j} = \sum_{k} m_{i j}^{k} \chi_{k}.
+\end{equation}
+In particular, \(m_{ij}^{k} = m_{ji}^{k}\) and \(m_{1j}^{k} = \delta_{kj}\) express the commutativity of \(X_{\mathbb{Z}}(G)\) and the identity property of \(\chi_{1}\). By \eqref{book:equation:3:7:6:1},
+
+\begin{equation*}
+\chi_{i} (g) \chi_{j} (g) = \sum_{k} m_{i j}^{k} \chi_{k} (g) \quad \forall g \in G.
+\end{equation*}
+Multiplying both sides by \(\frac{1}{|G|}\overline{\chi_{s}(g)}\), summing over \(g \in G\), and using the first orthogonality relation for characters gives
+
+\begin{equation}\label{book:equation:3:7:7:1}
+m_{i j}^{s} = \frac {1}{| G |} \sum_{g \in G} \chi_{i} (g) \chi_{j} (g) \overline {{\chi_{s} (g)}}.
+\end{equation}
+Thus the structure constants are expressed in terms of the characters themselves.
+
+Equation \eqref{book:equation:3:7:7:1} gives the following consequence:
+
+\begin{equation*}
+\begin{array}{c} m_{i j}^{1} = \frac {1}{| G |} \sum_{g} \chi_{i} (g) \chi_{j} (g) \overline {{\chi_{1} (g)}} = \frac {1}{| G |} \sum_{g} \chi_{i} (g) \chi_{j} (g) = \\ \qquad \qquad \qquad = \frac {1}{| G |} \sum_{g} \chi_{i} (g) \overline {{\overline {{\chi_{j} (g)}}}} = (\chi_{i}, \chi_{j}^{*})_{G}, \end{array}
+\end{equation*}
+where \(\chi_{j}^{*} = \chi_{\Psi}\), with \(\Psi = \Phi^{(j)*}\) the representation contragredient to \(\Phi^{(j)}\) (see Subsection \ref{book:subsection:3:7:1}). Thus the trivial representation occurs in the decomposition of \(\Phi^{(i)} \otimes \Phi^{(j)}\) if and only if \(\Phi^{(i)}\) is equivalent to \(\Phi^{(j')} = \Phi^{(j)*}\). Otherwise \(m_{ij}^{1} = (\chi_{i}, \chi_{j}^{*})_{G} = 0\). Also, the tensor product of a one-dimensional representation \(\Phi^{(i)}\) with any irreducible representation \(\Phi^{(j)}\) is irreducible of the same dimension as \(\Phi^{(j)}\). This is quite intuitive, and it follows formally from the character criterion for irreducibility. If
+
+\begin{equation*}
+\chi = \chi_{\Phi^{(i)} \otimes \Phi^{(j)}} = \chi_{i} \chi_{j},
+\end{equation*}
+then \(\chi_{i}(g)\) is a complex root of unity, so \(\chi_i(g)\overline{\chi_i(g)}=1\) and hence
+
+\begin{equation*}
+\begin{array}{c} (\chi, \chi)_{G} = \frac {1}{| G |} \sum_{g} \chi_{i} (g) \chi_{j} (g) \overline {{\chi_{i} (g) \chi_{j} (g)}} = \\ \qquad \qquad \qquad = \frac {1}{| G |} \sum_{g} \chi_{j} (g) \overline {{\chi_{j} (g)}} = (\chi_{j}, \chi_{j})_{G} = 1. \end{array}
+\end{equation*}
+\BookStatementStart\OriginalAnchor{135}\BookNumberedStatement{example}{book:statement:3:7:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} \(G = S_{3}\) (see the tables in § \ref{book:section:3:2}, Subsection \ref{book:subsection:3:2:1} and § \ref{book:section:3:5}, Subsection \ref{book:subsection:3:5:2}):
+
+\begin{equation*}
+\Phi^{(1)} \otimes \Phi^{(3)} \approx \Phi^{(2)} \otimes \Phi^{(3)} \approx \Phi^{(3)}.
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:7:example:2}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} \(G = S_{4}\) (see § \ref{book:section:3:5}, Subsection \ref{book:subsection:3:5:4}, part C):
+
+\begin{equation*}
+\Phi^{(2)} \otimes \Phi^{(4)} \approx \Phi^{(5)}, \quad \Phi^{(2)} \otimes \Phi^{(5)} \approx \Phi^{(4)}.
+\end{equation*}
+Finally we prove a theorem generalizing Theorem \ref{book:statement:3:5:theorem:2} of § \ref{book:section:3:5} on the decomposition of the regular representation.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:7:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} Let \(\chi=\chi_\Phi\) be the character of a faithful representation \((\Phi,V)\) of a finite group \(G\) over \(\mathbb{C}\), and suppose it takes on \(G\) precisely \(m\) distinct values.
+
+Then each irreducible character \(\chi_{k}\) has a nonzero coefficient in the decomposition of at least one of the characters \(\chi^{0} = \chi_{1}, \chi, \chi^{2}, \ldots, \chi^{m-1}\). In other words, every irreducible representation occurs in the decomposition of some tensor power \(\Phi^{\otimes i} = \Phi \otimes \ldots \otimes \Phi, 0 \leqslant i \leqslant m - 1\) of the given faithful representation \(\Phi\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Let \(\omega_{j} = \chi(g_{j})\) for \(j = 0,1,\ldots,\allowbreak m-1\) be the distinct values of \(\chi\) on \(G\), where \(\omega_{0} = \deg\Phi\). Put
+
+\begin{equation*}
+G_{j} = \{g \in G | \chi (g) = \chi (g_{j}) = \omega_{j} \}.
+\end{equation*}
+Since \(\Phi\) is faithful, any group element on which the character equals the degree must be the identity. Indeed, the eigenvalues of the corresponding linear operator are roots of unity, and their sum can equal the dimension only if all are 1. Since the operator has finite order, it is diagonalizable and hence is the identity. Thus
+
+\begin{equation*}
+G_{0} = \operatorname{Ker}   \Phi = \{e \}.
+\end{equation*}
+Suppose \(\chi_{k}\) is an irreducible character of \(G\) that occurs in none of the decompositions of \(\chi^{i}\). Then
+
+\begin{equation*}
+\begin{array}{l} 0 = | G | (\chi^{i}, \chi_{k})_{G} = \\ \qquad \qquad = \sum_{j = 0}^{m - 1} (\chi (g_{j}))^{i} \sum_{g \in G_{j}} \overline {{\chi_{k} (g)}} = \sum \omega_{j}^{i} T_{j}, \qquad 0 \leqslant i \leqslant m - 1, \end{array}
+\end{equation*}
+is a homogeneous linear system in the unknowns
+
+\begin{equation*}
+T_{j} = \sum_{g \in G_{j}} \overline {{\chi_{k} (g)}}
+\end{equation*}
+with determinant
+
+\begin{equation*}
+\det(\omega_j^i)=\begin{vmatrix} 1 & 1 & \dots & 1 \\ \omega_{0} & \omega_{1} & \dots & \omega_{m - 1} \\\cdots&\cdots&\cdots&\cdots\\\omega_0^{m - 1} & \omega_{1}^{m - 1} & \dots & \omega_{m-1}^{m-1}\end{vmatrix},
+\end{equation*}
+which, being a Vandermonde determinant, is nonzero. Hence \(T_{j}=0\) for \(j=0,1,\ldots,\allowbreak m-1\), that is,
+
+\begin{equation*}
+\sum_{g \in G_{j}} \chi_{k} (g^{- 1}) = 0, \qquad j = 0, 1, \dots, m - 1.
+\end{equation*}
+\OriginalAnchor{136}
+In particular,
+
+\begin{equation*}
+0 = \sum_{g \in G_{0}} \chi_{k} (g^{- 1}) = \chi_{k} (e)
+\end{equation*}
+which is a contradiction. \BookProofEnd{}
+
+For the regular representation \(\rho\) of a nontrivial group, clearly \(m=2\).
+
+\setcounter{subsection}{3}
+\subsection[\BookHeading{Invariants of Linear Groups}{Invariants of Linear Groups}]{Invariants of Linear Groups}
+\label{book:subsection:3:7:4}
+As usual, a linear group of degree \(n\) is a subgroup of \(\mathrm{GL}(n,P)\) for a field \(P\). We may take \(P=\mathbb R\) or \(P=\mathbb C\) below. If \(G\) is an abstract group and \(\Phi: G \longrightarrow \mathrm{GL}(n, \mathbb{C})\) a linear representation of it, we also call the pair \((G, \Phi)\) a linear group. The linear transformations \(\Phi_{g}\) act on columns of variables \(x_{1}, \ldots, x_{n}\):
+
+\begin{equation*}
+\begin{pmatrix} \Phi_{g} (x_{1}) \\ \vdots \\ \Phi_{g} (x_{n}) \end{pmatrix} = \Phi_{g} \begin{pmatrix} x_{1} \\ \vdots \\ x_{n} \end{pmatrix}.
+\end{equation*}
+They take each form (homogeneous polynomial) \(f\) of degree \(m\) to another form of degree \(m\):
+
+\begin{equation*}
+(\widetilde {\Phi}_{g} f) (x_{1}, \dots, x_{n}) = f (\Phi_{g^{- 1}} (x_{1}), \dots, \Phi_{g^{- 1}} (x_{n})).
+\end{equation*}
+We have already seen special cases of this action in § \ref{book:section:3:6}. The map \(\widetilde{\Phi}\) defines a representation of \(G\) on the space \(P_{m}\) of forms over \(\mathbb{C}\) of degree \(m\), or symmetric covariant tensors of rank \(m\).
+
+\BookStatementStart\BookStatementLabel{book:statement:3:7:definition:unnumbered}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} A form \(f \in P_m\) fixed by \(\widetilde{\Phi}_g\) (that is, satisfying \(\widetilde{\Phi}_g f = f \quad \forall g \in G\)) is called a (polynomial) invariant of degree \(m\) of the linear group \((G, \Phi)\).
+
+In general invariant theory one considers a polynomial in the coefficients of a general form, fixed under the action of \(\widetilde{\Phi}(G)\) on forms of degree \(m\). The present definition suffices for our purposes. Taking \(f\) to be a rational function leads to rational invariants. Another important notion is that of a \emph{relative invariant}, a nonzero polynomial \(f\) that satisfies
+
+\begin{equation*}
+\widetilde {\Phi}_{g} f = \omega_{g} f,
+\end{equation*}
+where \(\omega_g\in\mathbb C^\times\) is a scalar depending on \(g\in G\).
+
+Clearly any set \(\{f_{1}, f_{2}, \ldots\}\) of invariants of the linear group \((G, \Phi)\) generates in \(\mathbb{C}[x_{1}, \ldots, x_{n}]\) the invariant subring \(\mathbb{C}[f_{1}, f_{2}, \ldots]\).
+
+Consider a few examples.
+
+\BookStatementStart\OriginalAnchor{137}\BookNumberedStatement{example}{book:statement:3:7:example:3}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The quadratic form \(x_{1}^{2} + x_{2}^{2} + \ldots + x_{n}^{2}\) and all polynomials in it are polynomial invariants of the orthogonal group \(\mathrm{O}(n)\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:7:example:4}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The elementary symmetric polynomials \(\mathbf{s}_{1}(x_{1},\ldots,\allowbreak x_{n}),\ldots,\allowbreak \mathbf{s}_{n}(x_{1},\ldots,\allowbreak x_{n})\) are polynomial invariants of the symmetric group \(S_{n}\) with the canonical monomorphism \(\Phi\colon S_{n}\longrightarrow\mathrm{GL}(n,\mathbb{R})\). The fundamental theorem of symmetric polynomials states that the invariants \(s_{1},\ldots,\allowbreak s_{n}\) of degrees \(1,2,\ldots,\allowbreak n\) are algebraically independent, and the polynomial and rational functions of these invariants give all polynomial and rational invariants, respectively, of \((S_{n},\Phi)\).
+
+Alternating polynomials are relative invariants of the linear group \((S_{n},\Phi)\), with \(\Phi_{\pi}f=(\det\Phi_{\pi})f=\epsilon_{\pi}f\). We saw in [IA I, Chapter 6, § 2, Exercise 4] that every alternating polynomial \(f\) has the form \(f=\Delta_{n}\cdot g\), where \(\Delta_{n}=\prod_{j<i}(x_{i}-x_{j})\) and \(g\) is any symmetric polynomial, hence an absolute invariant.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:7:example:5}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} For the representation \(\Phi_{A}: X \mapsto AXA^{-1}\) of degree \(n^{2}\) of the general linear group \(\mathrm{GL}(n, K)\) on \(M_{n}(K)\) (see Example \ref{book:statement:3:1:example:3} in § \ref{book:section:3:1}), the \(n\) coefficients of the characteristic polynomial of \(X = (x_{ij})\) are algebraically independent invariants. In particular, these include the familiar invariants \(\operatorname{tr} X = \sum_{i} x_{ii}\) and \(\det X\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:7:example:6}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} On the quadratic form
+
+\begin{equation*}
+f (x_{1}, \dots, x_{n}) = \sum a_{i j} x_{i} x_{j},
+\end{equation*}
+written in matrix notation as
+
+\begin{equation*}
+f (x_{1}, \dots, x_{n}) ={}^t X A X, \quad A = (a_{i j}) ={}^t A, X=(x_1,\ldots,x_n)^t,
+\end{equation*}
+the orthogonal group \(\mathrm{O}(n)\) acts as follows:
+
+\begin{equation*}
+\begin{aligned} C\in\mathrm O(n) &\Longrightarrow (C^{-1}f)(x_1,\ldots,x_n)=(CX)^tA(CX)\\ &\hphantom{\Longrightarrow}\quad=X^t C^t A C X=X^t(C^{-1}AC)X.\end{aligned}
+\end{equation*}
+Here we speak of the invariants of the quadratic form \(f\) under \(\mathrm{O}(n)\), namely \(\operatorname{tr}A,\ldots,\allowbreak \det A\). For a binary quadratic form \(ax^2 + 2bxy + cy^2\), the invariants \(a + c\) and \(ac - b^2\) that distinguish the metric classes of conics are familiar from analytic geometry.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:7:example:7}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Regard the symmetric group \(S_{3}\) as a linear group of degree 2 through the representation \(\Gamma\), equivalent to \(\Phi^{(3)}\) in the table at the end of § \ref{book:section:3:2}, Subsection \ref{book:subsection:3:2:1}:
+
+\begin{equation*}
+\begin{array}{c} \Gamma_{(1\,2\,3)} = \begin{pmatrix} \varepsilon & 0 \\ 0 & \varepsilon^{- 1} \end{pmatrix}, \qquad \Gamma_{(2\,3)} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \\ \varepsilon^{2} + \varepsilon + 1 = 0. \end{array}
+\end{equation*}
+The equivalence is given by conjugation:
+
+\begin{equation*}
+\begin{pmatrix}\varepsilon&0\\0&1\end{pmatrix}\Phi_\sigma^{(3)}\begin{pmatrix}\varepsilon^{-1}&0\\0&1\end{pmatrix} = \Gamma_{\sigma}.
+\end{equation*}
+Let \(u, v\) be independent variables transformed linearly by \(\Gamma_{\sigma}\):
+
+\begin{equation*}
+\Gamma_{(1\,2\,3)} (u) = \varepsilon u, \quad \Gamma_{(1\,2\,3)} (v) = \varepsilon^{- 1} v;
+\end{equation*}
+\begin{equation*}
+\Gamma_{(2\,3)} (u) = v, \quad \Gamma_{(2\,3)} (v) = u.
+\end{equation*}
+\OriginalAnchor{138}
+Since
+
+\begin{equation*}
+\begin{array}{c} \widetilde {\Gamma}_{(1\,2\,3)} (u v) = \Gamma_{(1\,2\,3)}^{- 1} (u) \Gamma_{(1\,2\,3)}^{- 1} (v) = \varepsilon^{- 1} u \cdot \varepsilon v = u v, \\ \widetilde {\Gamma}_{(2\,3)} (u v) = v u = u v, \\ \widetilde {\Gamma}_{(1\,2\,3)} (u^{3} + v^{3}) = (\varepsilon^{- 1} u)^{3} + (\varepsilon v)^{3} = u^{3} + v^{3}, \\ \widetilde {\Gamma}_{(2\,3)} (u^{3} + v^{3}) = v^{3} + u^{3} = u^{3} + v^{3}, \end{array}
+\end{equation*}
+the group \((S_{3}, \Gamma)\) has the forms
+
+\setcounter{equation}{6}\begin{equation}\label{book:equation:3:7:7:2}
+I_{1} = u v, \quad I_{2} = u^{3} + v^{3}
+\end{equation}
+of degrees 2 and 3 as invariants.
+
+Next, \(S_{3}\) acts naturally on polynomials \(f(x_{1}, x_{2}, x_{3})\) in three independent variables:
+
+\begin{equation*}
+(\sigma f) (x_{1}, x_{2}, x_{3}) = f (x_{\sigma 1}, x_{\sigma 2}, x_{\sigma 3}).
+\end{equation*}
+Set
+
+\begin{equation}\label{book:equation:3:7:8:1}
+\begin{array}{l} u = x_{1} + \varepsilon^{2} x_{2} + \varepsilon x_{3}, \\ v = x_{1} + \varepsilon x_{2} + \varepsilon^{2} x_{3}, \end{array}
+\end{equation}
+and we find
+
+\begin{equation*}
+\Gamma_{\sigma} (u) = x_{\sigma 1} + \varepsilon^{2} x_{\sigma 2} + \varepsilon x_{\sigma 3}.
+\end{equation*}
+In particular,
+
+\begin{equation*}
+\begin{array}{r l} & {\Gamma_{(1\,2\,3)} (u) = x_{2} + \varepsilon^{2} x_{3} + \varepsilon x_{1} = \varepsilon u,} \\ & {\quad \Gamma_{(2\,3)} (u) = x_{1} + \varepsilon^{2} x_{3} + \varepsilon x_{2} = v,} \\ & {\Gamma_{(1\,2\,3)} (v) = x_{2} + \varepsilon x_{3} + \varepsilon^{2} x_{1} = \varepsilon^{- 1} v,} \\ & {\quad \Gamma_{(2\,3)} (v) = x_{1} + \varepsilon x_{3} + \varepsilon^{2} x_{2} = u,} \end{array}
+\end{equation*}
+so the actions of \(\Gamma_{\sigma}\) on \(u,v\) and of \(\sigma\) on \(x_{1},x_{2},x_{3}\) are compatible. Substituting \eqref{book:equation:3:7:8:1} into the invariants (7) gives symmetric functions of \(x_{1},x_{2},x_{3}\). By Theorem 1 in [IA I, Chapter 6, § 2], these can be expressed in terms of the elementary symmetric functions \(\mathbf{s}_{i}=\mathbf{s}_{i}(x_{1},x_{2},x_{3})\). A short calculation gives
+
+\begin{equation*}
+I_{1} = x_{1}^{2} + x_{2}^{2} + x_{3}^{2} + (\varepsilon + \varepsilon^{2}) (x_{1} x_{2} + x_{1} x_{3} + x_{2} x_{3}) = \mathbf {s}_{1}^{2} - 3 \mathbf {s}_{2},
+\end{equation*}
+\begin{equation*}
+\begin{aligned}I_{2} &= 2 (x_{1}^{3} + x_{2}^{3} + x_{3}^{3})\\
+&\quad - 3 (x_{1}^{2} x_{2} + x_{1}^{2} x_{3} + x_{1} x_{2}^{2} + x_{1} x_{3}^{2} + x_{2}^{2} x_{3} + x_{2} x_{3}^{2}) + 12x_1x_2x_3\\
+&= 2 \mathbf {s}_{1}^{3} - 9 \mathbf {s}_{1} \mathbf {s}_{2} + 27\mathbf s_3.\end{aligned}
+\end{equation*}
+Specialize \(I_{1}, I_{2}\) by taking \(x_{1}, x_{2}, x_{3}\) to be the three roots of the depressed cubic equation
+
+\begin{equation*}
+x^{3} + p x + q = 0.
+\end{equation*}
+Then \(s_{1}=0\), \(s_{2}=p\), and \(s_{3}=-q\), so
+
+\begin{equation}\label{book:equation:3:7:9:1}
+I_{1} = - 3 p, \quad I_{2} = -27q.
+\end{equation}
+If the first linear combination of the roots is nonzero, (7) gives
+
+\begin{equation*}
+u^3+v^3=I_2,\qquad u^3v^3=I_1^3,\qquad
+\{u^3,v^3\}=\left\{\frac{I_2}{2}\pm\sqrt{\frac{I_2^2}{4}-I_1^3}\right\}.
+\end{equation*}
+\OriginalAnchor{139}
+Choose the radicals compatibly so that substitution from \eqref{book:equation:3:7:9:1} gives\footnote{\label{trnote:part3-cardano-compatible-zero-branch}Translator’s note. The source eliminates \(v\) by setting \(v=I_1/u\), but \(u\) can vanish. Solving the quadratic for \(u^3,v^3\) avoids division by zero. The cube roots must still be chosen so that \(uv=I_1\). If \(I_1=0\), at least one radicand is zero and the product condition holds automatically.}
+
+\begin{equation*}
+u = \sqrt [ 3 ]{- \frac{27}{2} q + \frac {3}{2} \sqrt {- 3 D}},
+\end{equation*}
+\begin{equation*}
+v = \sqrt [ 3 ]{- \frac{27}{2} q - \frac {3}{2} \sqrt {- 3 D}},
+\end{equation*}
+\begin{equation*}
+u v = - 3 p,
+\end{equation*}
+with \(D = -4p^{3} - 27q^{2}\) the discriminant of the cubic (see (16) in [IA I, Chapter 6, § 2]). With \(u\) and \(v\) now known, the linear system
+
+\begin{equation*}
+\begin{array}{c} {x_{1} + \varepsilon^{2} x_{2} + \varepsilon x_{3} = u,} \\ {x_{1} + \varepsilon x_{2} + \varepsilon^{2} x_{3} = v,} \\ {x_{1} + x_{2} + x_{3} = 0} \end{array}
+\end{equation*}
+yields the roots. This gives a natural route to Cardano's formulas, mentioned in [IA I, Chapter 1, § 2, Problem 1].
+
+This example's link between the invariants of \(S_{3}\), the Galois group of the general cubic, and Cardano's formulas is no accident. Much of Galois theory concerns invariants of the fields generated by roots of algebraic equations and of the associated groups.
+
+Here are some facts about generators of the invariant ring. Let \(w\) be a form in \(n\) independent variables \(x_{1}, \ldots, x_{n}\). A finite group \(G\) with a linear representation \(\Phi\) of degree \(n\) acts by permutations on the set
+
+\begin{equation*}
+\Omega=\{\widetilde\Phi_g(w)\mid g\in G\}.
+\end{equation*}
+The size of the orbit \(\Omega\) divides \(|G|\). Since \(G\) permutes the elements of this orbit, substituting them into any homogeneous symmetric polynomial gives an invariant of the linear group \((G,\Phi)\). If we take \(w\) to be the variable \(x_i\), then \(x_i\) is a root of the algebraic equation
+
+\begin{equation*}
+\prod_{g \in G} (X - \Phi_{g} (x_{i})) = 0,
+\end{equation*}
+whose coefficients are invariants of \((G, \Phi)\). Thus each variable \(x_{i}\) is an algebraic function of the invariants. If there were fewer than \(n\) algebraically independent invariants, we could express \(x_{1}, \ldots, x_{n}\) algebraically in terms of fewer independent variables, which is impossible. This proves, if we allow ourselves to reason so freely about algebraic dependence, a major theorem of invariant theory.
+
+\BookStatementStart\OriginalAnchor{140}\BookNumberedStatement{theorem}{book:statement:3:7:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} A finite linear group of degree \(n\) always has a set of \(n\) algebraically independent invariants.
+
+For the group \((S_{3}, \Gamma)\), the forms \eqref{book:equation:3:7:7:2} give such invariants. Theorem \ref{book:statement:3:7:theorem:3} can be supplemented by the fact that the ring of polynomial invariants of a finite linear group is finitely generated. In fact, let \(B\) be the algebra generated by the coefficients of the orbit equations for the variables. Each variable is integral over \(B\), so the polynomial ring is a finitely generated \(B\)-module. Since \(B\) is Noetherian, its submodule of polynomial invariants is a finitely generated \(B\)-module and hence a finitely generated algebra.\footnote{\label{trnote:invariant-ring-generator-count}Translator’s note. The source claims that the polynomial invariant ring of a finite linear group of degree \(n\) can be generated by at most \(n+1\) elements. This bound fails in general. For the action of \(\{I,-I\}\) on \(\mathbb C^3\), the invariant ring consists of polynomials of even total degree. The square of the positive-degree ideal has no quadratic component. The six quadratic monomials therefore give independent classes modulo that square, so every algebra generating set has at least six elements.}
+
+General invariant theory was developed in the middle of the nineteenth century by Cayley, Sylvester, Jacobi, Hermite, Clebsch, Gordan, and others. It was revived in several foundational papers by D. Hilbert and is now part of algebraic geometry and the theory of algebraic groups. Invariant theory also attracts continuing interest because of its applications in many areas of mechanics and physics.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:3:7:exercise:1}Use \eqref{book:equation:3:7:6:1} and the tables in § \ref{book:section:3:2}, Subsection \ref{book:subsection:3:2:1} and § \ref{book:section:3:5}, Subsections \ref{book:subsection:3:5:2} and \ref{book:subsection:3:5:4}, to verify the decompositions
+
+\begin{equation*}
+\Phi^{(3)} \otimes \Phi^{(3)} \approx \Phi^{(1)} \dotplus \Phi^{(2)} \dotplus \Phi^{(3)}
+\end{equation*}
+\BookExerciseContinue{}for the tensor square of the two-dimensional representation \(\Phi^{(3)}\) of the symmetric group \(S_{3}\), and
+
+\begin{equation*}
+\Phi^{(5)} \otimes \Phi^{(5)} \approx \Phi^{(1)} \dotplus \Phi^{(2)} \dotplus \Phi^{(3)} \dotplus \Phi^{(4)}
+\end{equation*}
+\BookExerciseContinue{}for the tensor square of the two-dimensional representation \(\Phi^{(5)}\) of the quaternion group \(Q_{8}\).
+
+\BookExerciseStart{2}{}{book:statement:3:7:exercise:2}Representations of a direct product. Let \(G\) and \(H\) be finite groups, with complex linear representations \((\Phi, V)\) and \((\Psi, W)\). By setting
+
+\begin{equation*}
+\left(\Phi \otimes \Psi\right) (g \cdot h) = \Phi (g) \otimes \Psi (h),
+\end{equation*}
+\BookExerciseContinue{}where \(g \cdot h\) is an element of the direct product \(G \times H\) of \(G, H\), we let \(G \times H\) act on the tensor product \(V \otimes_{\mathbb{C}} W\) in the usual way:
+
+\begin{equation*}
+(\Phi (g) \otimes \Psi (h)) (v \otimes w) = \Phi (g) v \otimes \Psi (h) w.
+\end{equation*}
+\BookExerciseContinue{}Verify that the resulting map
+
+\begin{equation*}
+\Phi \otimes \Psi: G \times H \longrightarrow \mathrm{GL} (V \otimes W)
+\end{equation*}
+\BookExerciseContinue{}is a representation of \(G \times H\) with character \(\chi_{\Phi \otimes \Psi} = \chi_{\Phi} \chi_{\Psi}\). Prove the following. Let \(\Phi^{(1)}, \ldots, \Phi^{(r)}\) (respectively \(\Psi^{(1)}, \ldots, \Psi^{(s)}\)) be all the irreducible representations up to equivalence of \(G\) (respectively \(H\)). Then the representations \(\Phi^{(i)} \otimes \Psi^{(j)}\) of \(G \times H\) are irreducible, and the irreducible representations of \(G \times H\) are exactly
+
+\begin{equation*}
+\Phi^{(i)} \otimes \Psi^{(j)}, \quad 1 \leqslant i \leqslant r, 1 \leqslant j \leqslant s.
+\end{equation*}
+\BookExerciseStart{3}{}{book:statement:3:7:exercise:3}\OriginalAnchor{141}The forms \(xy, x^{n} + y^{n}\) are invariants of the two-dimensional dihedral linear group
+
+\begin{equation*}
+(D_{n}, \Phi) = \left\langle \begin{pmatrix} \varepsilon & 0 \\ 0 & \varepsilon^{- 1} \end{pmatrix}, \quad \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \right\rangle,
+\end{equation*}
+\begin{equation*}
+\varepsilon^{n} = 1
+\end{equation*}
+\BookExerciseContinue{}where the indicated root of unity is primitive (see Exercise \ref{book:statement:3:5:exercise:9} of § \ref{book:section:3:5}). Show that every other polynomial invariant of \((D_n,\Phi)\) is a polynomial in \(xy\) and \(x^n + y^n\).
+
+\BookExerciseStart{4}{}{book:statement:3:7:exercise:4}Verify that the quaternion group in its two-dimensional irreducible representation has no quadratic or cubic invariants. What can be said about the forms \(x^{2}y^{2}\) and \(x^{4} + y^{4}\)?

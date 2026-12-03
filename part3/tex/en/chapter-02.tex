@@ -1,0 +1,1433 @@
+\setcounter{chapter}{1}
+\chapter[\BookHeading{The Structure of Groups}{The Structure of Groups}]{The Structure of Groups}
+\label{book:chapter:2}
+\OriginalAnchor{048}
+Algebraic objects become more interesting when we can describe their properties in terms of objects and operations that are elementary in some sense, such as cyclic groups, direct products, and semidirect products, and when they turn out to be closely connected with other areas of mathematics, either from the outset or as the theory develops. In Chapter \ref{book:chapter:1} we saw that even groups as small as \(Q_8\), \(S_4\) admit further decompositions that are useful in many ways. The once prevalent naïve idea that finite groups could be enumerated using results such as Cayley’s theorem is now a thing of the past. The most powerful computers of the late twentieth century could not prove the existence of the Monster group \(M\), the simple group of order\footnote{\label{trnote:monster-order-source}Translator’s note. The source omits the factor \(7^6\) from the order of the Monster. The correction follows R. A. Wilson et al., \emph{ATLAS of Finite Group Representations}, version 3 (Queen Mary University of London), entry “Monster group \(M\).”}
+
+\begin{equation*}
+|M|=2^{46}\cdot3^{20}\cdot5^9\cdot7^6\cdot11^2\cdot13^3\cdot17\cdot19\cdot23\cdot29\cdot31\cdot41\cdot47\cdot59\cdot71.
+\end{equation*}
+That proof was the work of a human being. At the same time, enumerating up to isomorphism the groups of the comparatively small order \(4096=2^{12}\) poses considerable difficulties for humans and computers alike.
+
+In this chapter we will focus on a few classes of groups that every mathematician should know.
+
+\setcounter{section}{0}
+\section[\BookHeading{Solvable and Simple Groups}{Solvable and Simple Groups}]{Solvable and Simple Groups}
+\BookSectionLabel{book:section:2:1}
+\setcounter{subsection}{0}
+\subsection[\BookHeading{Solvable Groups}{Solvable Groups}]{Solvable Groups}
+\label{book:subsection:2:1:1}
+The notion of the derived subgroup, introduced in Chapter \ref{book:chapter:1}, leads to an important and very broad class of groups. As before, let \(G'\) be the derived subgroup of \(G\). We can take the derived subgroup of \(G'\) in turn, obtaining \((G')'=G''\), called the \emph{second derived subgroup (second commutator subgroup)} of \(G\). Continuing in this way, we define the \(k\)th derived subgroup \(G^{(k)}=(G^{(k-1)})'\). By implication \eqref{book:equation:1:4:1:1} in Chapter \ref{book:chapter:1}, § \ref{book:section:1:4}, we have \(G^{(k)}\triangleleft G\) and hence \(G^{(k)}\triangleleft G^{(k-1)}\). This gives a series of normal subgroups, the derived series,
+
+\begin{equation}\label{book:equation:2:1:1:1}
+G\unrhd G^{(1)}\unrhd G^{(2)}\unrhd\dots\unrhd G^{(k)}\unrhd G^{(k+1)}\unrhd\dots
+\end{equation}
+with abelian quotient groups \(G^{(k)}/G^{(k+1)}\).
+
+\BookStatementStart\BookStatementLabel{book:statement:2:1:definition:unnumbered}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} A group \(G\) is called \emph{solvable} if the series (1) terminates at the trivial subgroup, that is, if \(G^{(m)}=e\) for some smallest index \(m\), called the \emph{derived length} of \(G\).
+
+\OriginalParagraphAnchor{049}%
+Every nontrivial abelian group, including every nontrivial cyclic group, is solvable of derived length 1. Moreover, every nontrivial solvable group \(G\) of derived length \(m\) has an abelian normal subgroup \(\ne e\), namely \(G^{(m-1)}\). The examples in Chapter \ref{book:chapter:1} show that \(S_4'=A_4\), \(A_4'=V_4\), \(V_4'=e\). Thus the alternating group \(A_4\) is solvable of derived length 2, and the symmetric group \(S_4\) is solvable of derived length 3. Here is a more general example.
+
+\BookStatementStart\BookStatementLabel{book:statement:2:1:example:unnumbered}{Example}\textbf{\BookStatementHead{neutral}{Example}.} Let
+
+\begin{equation*}
+T:=\mathrm{T}(n,\mathfrak K)=\{A=(a_{ij})\in\mathrm{GL}(n,\mathfrak K)\mid a_{ij}=0\ \forall i>j\}
+\end{equation*}
+be the group of upper triangular matrices over an arbitrary field \(\mathfrak K\). A direct calculation shows that \(T^{(n+1)}=E\), so \(\mathrm{T}(n,\mathfrak K)\) is a solvable group for every \(n\). In fact, the group \(\mathrm{UT}(n,\mathfrak K)\) (the group of upper triangular matrices with ones on the main diagonal) contains \(T'\) and has a stronger property than solvability. If for an arbitrary group \(G\) we set\footnote{\label{trnote:triangular-derived-subgroup}Translator’s note. For \(|\mathfrak K|>2\), commutators of diagonal matrices with elementary unitriangular matrices generate \(\mathrm{UT}(n,\mathfrak K)\). In general one has the inclusion. When \(n=2\) and \(\mathfrak K=\mathbb F_2\), \(T\) is abelian of order two and hence \(T'=\{E\}\).}
+
+\begin{equation*}
+G_1:=G,\quad G_2=G',\quad G_{k+1}=(G_k,G)=\langle(u,v)\mid u\in G_k,\ v\in G\rangle,
+\end{equation*}
+we obtain the lower central series of \(G\):
+
+\begin{equation}\label{book:equation:2:1:2:1}
+G=G_1\unrhd G_2\unrhd G_3\unrhd\dots\unrhd G_k\unrhd G_{k+1}\dots
+\end{equation}
+A group \(G\) is called \emph{nilpotent of class} \(c\) if \(G_c\ne e\) but \(G_{c+1}=e\). The group \(\mathrm{UT}(n,\mathfrak K)\) is nilpotent of class \(n-1\) for \(n\geqslant2\).\footnote{\label{trnote:unitriangular-nilpotency-class}Translator’s note. The source gives class \(n\). Entries above the diagonal in the \(j\)th lower central subgroup occur at least \(j\) places above it, and iterated commutators of adjacent elementary matrices give \(I+E_{1n}\). For \(n=1\) the group is trivial.}
+
+We have the following elementary result.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:1:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{A group \(G\) with a normal subgroup \(K\) is solvable if and only if both \(K\) and \(G/K\) are solvable.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} If \(H\subset G\), then \(H'\subset G',\ldots,\allowbreak H^{(k)}\subset G^{(k)}\). It follows immediately that every subgroup \(H\) of a solvable group \(G\) is solvable.
+
+Now let \(K\) be a normal subgroup of a solvable group \(G\), and let \(\overline G=G/K\) be the corresponding quotient group. The natural homomorphism \(\pi:G\longrightarrow\overline G\) induces an epimorphism from \(G'\) onto \(\overline G'\), since \(\varphi((g_1,g_2))=(\varphi(g_1),\varphi(g_2))\) for any homomorphism \(\varphi:G\longrightarrow\overline G\). It thus induces an epimorphism from \(G^{(k)}\) onto \(\overline G^{(k)}\). It follows that \(\overline G\) is solvable.
+
+For the converse, replace \(\varphi\) with \(\pi\) in the identity just noted to obtain
+
+\begin{equation}\label{book:equation:2:1:3:1}
+(\overline{g_1},\overline{g_2})=\overline{(g_1,g_2)},
+\end{equation}
+that is, \((g_1K,g_2K)=(g_1,g_2)K\) (formally, we must distinguish commutators in \(G\) from those in \(\overline G\)). Let \(s\) be the derived length of the quotient group \(\overline G\) and \(t\) the derived length of the subgroup \(K\). Repeated application of \eqref{book:equation:2:1:3:1} gives \(\overline{G^{(i)}}=(\overline G)^{(i)}\) for every \(i\). In particular, \(\overline{G^{(s)}}=(\overline G)^{(s)}=\overline e=K\). We therefore have the inclusion
+\OriginalAnchor{050}
+\(G^{(s)}\subset K\), which gives \(G^{(s+t)}\subset K^{(t)}=e\). Thus \(G\) is solvable. \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:2:1:corollary:unnumbered}{Corollary}\textbf{\BookStatementHead{result}{Corollary.}} \emph{Let \(K_1,K_2\) be solvable normal subgroups of an arbitrary group \(G\). Then \(K_1K_2\) is also a solvable normal subgroup of \(G\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} We already know from Chapter \ref{book:chapter:1} that \(K_1K_2\) is a normal subgroup of \(G\). By the isomorphism theorem,
+
+\begin{equation*}
+K_1K_2/K_2\cong K_1/(K_1\cap K_2).
+\end{equation*}
+It remains to apply Theorem \ref{book:statement:2:1:theorem:1}. \BookProofEnd{}
+
+This corollary gives the following result. \emph{The product of all solvable normal subgroups of a finite group \(G\) is the maximal solvable normal subgroup \(F(G)\) of \(G\), and the quotient group \(G/F(G)\) has no nontrivial solvable normal subgroups.}
+
+Solvable groups owe their name to Galois theory, as we already mentioned in \mbox{[IA I]}. The solvability of \(S_4\) and all its subgroups accounts for the solvability by radicals of algebraic equations of degree \(n\leqslant4\). We will return to these questions in more detail in Chapter \ref{book:chapter:5}, § \ref{book:section:5:5}.
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{Simple Groups}{Simple Groups}]{Simple Groups}
+\label{book:subsection:2:1:2}
+There are groups \(\ne e\) that coincide with their commutator subgroups and are therefore not solvable. We will now establish the existence of nonabelian groups with no nontrivial (\(\ne e\) and \(G\)) normal subgroups at all. A nontrivial group with no nontrivial proper normal subgroups is called a simple group. Cyclic groups of prime order also satisfy this definition.
+
+\BookStatementStart\BookStatementLabel{book:statement:2:1:lemma:unnumbered}{Lemma}\textbf{\BookStatementHead{result}{Lemma.}} \emph{Every normal subgroup \(K\) of a group \(G\) is a union of conjugacy classes of \(G\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} If \(x\in K\triangleleft G\), then \(gxg^{-1}\in K\) for every \(g\in G\). Thus, along with each element \(x\in K\), the subgroup \(K\) contains its entire conjugacy class \(x^G\), and \(K=\bigcup_{i\in I}x_i^G\). \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:1:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{The alternating group \(A_5\) is simple.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} In the group \(A_5\), besides the identity permutation \(e\), there are 15 elements \((i\,j)(k\,l)\) of order 2 (three in the stabilizer subgroup of each of the points \(1,2,3,4,5\)), \(20=2\binom{5}{3}\) elements \((i\,j\,k)\) of order 3, and \(24=4!\) elements \((1\,i_1\,i_2\,i_3\,i_4)\) of order 5. The elements of order 2 are all conjugate. They are clearly conjugate in \(S_5\), and since the stabilizer subgroup of \((12)(34)\) for the conjugation action contains the odd permutation \((12)\), the conjugation can be carried out by even permutations. The same argument applies to the elements of order 3. The elements of order 5, however, are conjugate in \(S_5\) and split into two classes in \(A_5\), with representatives \((12345)\) and \((12354)\). Indeed, \((45)(12345)(45)^{-1}=(12354)\), and the centralizer
+\OriginalAnchor{051}
+(stabilizer subgroup) of \((12345)\) in \(A_5\) is the cyclic group of order 5 generated by this element. We thus obtain the following table.
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}}
+\textbf{1} & \textbf{15} & \textbf{20} & \textbf{12} & \textbf{12}\\
+\hline
+\(e\) & \((1\,2)(3\,4)\) & \((1\,2\,3)\) & \((1\,2\,3\,4\,5)\) & \((1\,2\,3\,5\,4)\)\\
+\end{longtable}\endgroup
+The bottom row gives representatives of the conjugacy classes, and the top row gives their sizes. Now let \(K\) be a normal subgroup of \(A_5\). By the lemma,
+
+\begin{equation*}
+|K|=\delta_1\cdot1+\delta_2\cdot15+\delta_3\cdot20+\delta_4\cdot12+\delta_5\cdot12,
+\end{equation*}
+where \(\delta_1=1\) because \(e\in K\), and \(\delta_i=0\) or \(\delta_i=1\) for \(i=2,3,4,5\). By Lagrange’s theorem, \(|K|\) must divide the order \(|A_5|=60\). It is easy to check that this leaves only two possibilities.
+
+\BookHangingLabel{0}{a)}\(\delta_2=\delta_3=\delta_4=\delta_5=0\), in which case \(K\) is the trivial subgroup.
+
+\BookHangingLabel{0}{b)}\(\delta_2=\delta_3=\delta_4=\delta_5=1\), in which case \(K=A_5\).
+
+This proves that \(A_5\) is a simple group. \BookProofEnd{}
+
+Induction on \(n\) now shows (see Exercise \ref{book:statement:2:1:exercise:3}) that \emph{all the groups} \(A_n\) \emph{with} \(n\geqslant5\) \emph{are simple}, a result of É. Galois. Since subgroups of solvable groups are solvable (Theorem \ref{book:statement:2:1:theorem:1}), Theorem \ref{book:statement:2:1:theorem:2} in any case implies that the symmetric group \(S_n\) is not solvable for \(n\geqslant5\).
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:1:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{The rotation group} \(\mathrm{SO}(3)\) \emph{is simple.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By Theorem \ref{book:statement:1:1:theorem:1} in Chapter \ref{book:chapter:1}, § \ref{book:section:1:1}, it suffices to show that every normal subgroup \(K\) of \(\mathrm{SU}(2)\) that contains the kernel \(\{\pm E\}\) of the epimorphism \(\Phi:\mathrm{SU}(2)\longrightarrow\mathrm{SO}(3)\) and properly contains \(\{\pm E\}\) must equal \(\mathrm{SU}(2)\). We can reinterpret equation \eqref{book:equation:1:1:5:1} in Chapter \ref{book:chapter:1}, § \ref{book:section:1:1} as saying that every conjugacy class of \(\mathrm{SU}(2)\) contains a diagonal matrix \(d_\varphi=b_{2\varphi}=\operatorname{diag}\{e^{i\varphi},e^{-i\varphi}\}\). By the lemma, \(K\) is a union of conjugacy classes of \(\mathrm{SU}(2)\), so we may assume that \(d_\varphi\in K\) for some \(\varphi>0\) with \(\sin\varphi\ne0\).
+
+The subgroup \(K\) must also contain every commutator
+
+\begin{equation*}
+\begin{aligned}
+(d_\varphi,g)&=d_\varphi(gd_\varphi^{-1}g^{-1})\\
+&=\begin{pmatrix}e^{i\varphi}&0\\0&e^{-i\varphi}\end{pmatrix}
+\begin{pmatrix}\alpha&\beta\\-\overline\beta&\overline\alpha\end{pmatrix}
+\begin{pmatrix}e^{-i\varphi}&0\\0&e^{i\varphi}\end{pmatrix}
+\begin{pmatrix}\overline\alpha&-\beta\\\overline\beta&\alpha\end{pmatrix}\\
+&=\begin{pmatrix}|\alpha|^2+|\beta|^2e^{i2\varphi}&\alpha\beta(e^{2i\varphi}-1)\\\overline\alpha\,\overline\beta(1-e^{-2i\varphi})&|\alpha|^2+|\beta|^2e^{-i2\varphi}\end{pmatrix},
+\end{aligned}
+\end{equation*}
+where \(|\alpha|^2+|\beta|^2=1\) (see \eqref{book:equation:1:1:3:1} in Chapter \ref{book:chapter:1}, § \ref{book:section:1:1}). The trace of the matrix \((d_\varphi,g)\) is therefore
+
+\begin{equation*}
+\operatorname{tr}(d_\varphi,g)=2|\alpha|^2+|\beta|^2(e^{i2\varphi}+e^{-i2\varphi})=2(1-2|\beta|^2\sin^2\varphi).
+\end{equation*}
+\OriginalParagraphAnchor{052}%
+Here \(|\beta|\) can take any value in the interval \([0,1]\), and \(\sin\varphi\ne0\). Again, by \eqref{book:equation:1:1:5:1} in Chapter \ref{book:chapter:1}, § \ref{book:section:1:1}, there is a unitary matrix \(h\in\mathrm{SU}(2)\) such that \(h(d_\varphi,g)h^{-1}=d_\psi=\operatorname{diag}\{e^{i\psi},e^{-i\psi}\}\), with \(d_\psi\in K\). Since \(e^{i\psi},e^{-i\psi}\) are the roots of the characteristic equation
+
+\begin{equation*}
+\lambda^2+(4|\beta|^2\sin^2\varphi-2)\lambda+1=0
+\end{equation*}
+of the matrix \((d_\varphi,g)\), letting \(|\beta|\) vary from 0 to 1 allows \(\psi\) to take any value in the interval \([0,2\varphi]\). Thus \(K\) contains every element \(d_\psi\) and its conjugacy class, indexed by \(\psi\), for \(0\leqslant\psi\leqslant2\varphi\). For any \(\sigma>0\), we can find a natural number \(n\) satisfying \(0<\psi:=\sigma/n\leqslant2\varphi\), so \(K\) contains any prescribed element \(d_\sigma=d_\psi^n\). \BookProofEnd{}\footnote{\label{trnote:rotation-conjugacy-angles}Translator’s note. One can first take \(0<\varphi\leqslant\pi/2\). For a positive eigenangle above \(\pi/2\), use \(-E\in K\) and normality to replace \(d_\varphi\) by \(d_{\pi-\varphi}\), which is conjugate to \(-d_\varphi\).}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:1:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} The projective special linear group \(\mathrm{PSL}(2,F)\) \emph{over a field with} \(|F|>3\) \emph{elements is simple.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.}\par\nopagebreak
+\BookHangingLabel{0}{1)}We single out some subgroups and elements:
+
+\begin{equation*}
+U=\left\{u(\alpha)=\begin{pmatrix}1&\alpha\\0&1\end{pmatrix}\,\middle|\,\alpha\in F\right\},
+\end{equation*}
+\begin{equation*}
+\overline U=\left\{\overline u(\alpha)=\begin{pmatrix}1&0\\\alpha&1\end{pmatrix}\,\middle|\,\alpha\in F\right\},
+\end{equation*}
+\begin{equation*}
+D=\left\{d(\lambda)=\begin{pmatrix}\lambda&0\\0&\lambda^{-1}\end{pmatrix}\,\middle|\,\lambda\in F^*\right\};
+\end{equation*}
+\begin{equation*}
+B=DU=UD=\left\{\begin{pmatrix}\alpha&\beta\\0&\alpha^{-1}\end{pmatrix}\right\}
+\end{equation*}
+is the standard Borel subgroup. Notice that
+
+\begin{equation*}
+d(\lambda)=u(\lambda-1)\overline u(1)u(\lambda^{-1}-1)\overline u(-\lambda),
+\end{equation*}
+so the Borel subgroup \(B\) is contained in the subgroup generated by the \emph{unipotent subgroups} \(U\) and \(\overline U\). We also single out the element\footnote{\label{trnote:borel-subgroup-containment}Translator’s note. The source says that the two subgroups generate \(B\). The displayed identity gives the inclusion, and \(\overline U\) itself lies outside \(B\). Together with the decomposition in the next step, this shows that the two subgroups generate \(G\).}
+
+\begin{equation*}
+w=u(1)\overline u(-1)u(1)=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\end{equation*}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{1}
+\item 
+The group \(G=\mathrm{SL}(2,F)\) has the decomposition
+
+\end{enumerate}
+\begin{equation}\label{book:equation:2:1:4:1}
+G=B\cup BwB,\qquad B\cap BwB=\varnothing.
+\end{equation}
+To see this, consider the natural left action of \(G\) on column vectors. The stabilizer subgroup of the column \(e^1=[1,0]\) is clearly \(U\). The orbit \(Be^1\) consists of all columns \([\lambda,0]\) with \(\lambda\ne0\). On the other hand, \(we^1=[0,-1]\), so the orbit \(Bwe^1\) consists of all columns \([\beta,\lambda^{-1}]\) with second component \(\ne0\). These two orbits cover the orbit \(Ge^1\), so \(B\cup BwB=G\) because the stabilizer subgroup \(U\) is contained in \(B\).
+
+\OriginalParagraphAnchor{053}%
+The decomposition \eqref{book:equation:2:1:4:1} is called the Bruhat decomposition. It admits a far-reaching generalization that we do not pursue here.
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{2}
+\item 
+The Borel subgroup \(B\) is maximal in \(G\).
+
+\end{enumerate}
+Indeed, let \(G\supset H\supset B\) with \(H\ne B\). By the decomposition \eqref{book:equation:2:1:4:1}, every element \(h\in H\) outside \(B\) lies in \(BwB\). Thus \(h=b_1wb_2\), and consequently \(w\in H\) and \(H=G\).
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{3}
+\item 
+If \(|F|\geqslant4\), then \(G=\mathrm{SL}(2,F)=G'\).
+
+\end{enumerate}
+Choose \(0\ne\lambda\in F\) with \(\lambda^2\ne1\), which is possible when \(|F|>3\). The commutation relation
+
+\begin{equation*}
+d(\lambda)u(\alpha)d(\lambda)^{-1}u(\alpha)^{-1}=u(\alpha(\lambda^2-1))
+\end{equation*}
+then gives \(B'=U\) and \(G'\supset U\). Since \(G'\triangleleft G\), it follows that \(G'\supset wUw^{-1}=\overline U\). But by 1) and 2), the subgroups \(U\) and \(\overline U\) generate \(G\). Thus \(G'=G\).
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{4}
+\item 
+For \(|F|\geqslant4\), the group \(\mathrm{PSL}(2,F)=\mathrm{SL}(2,F)/Z\) is simple, where \(Z=\{\pm E\}\) is the center.
+
+\end{enumerate}
+We use the readily verified equality
+
+\begin{equation*}
+\bigcap_{x\in G}xBx^{-1}=Z.
+\end{equation*}
+We must show that if \(H\triangleleft G=\mathrm{SL}(2,F)\), then either \(H\subset Z\) or \(H\supset G'\). Since \(B\) is maximal (see 3)), we have \(HB=B\) or \(HB=G\). If \(HB=B\), then \(H\subset B\). Since \(H\triangleleft G\), we have \(H=xHx^{-1}\subset xBx^{-1}\) \(\forall x\in G\), and therefore \(H\subset Z\).
+
+On the other hand,
+
+\begin{equation*}
+HB=G\Longrightarrow w=hb,\qquad h\in H,\quad b\in B.
+\end{equation*}
+In this case,
+
+\begin{equation*}
+\overline U=wUw^{-1}=hbUb^{-1}h^{-1}=hUh^{-1}\subset HU,
+\end{equation*}
+because \(H\triangleleft G\). Since \(U\subset HU\) and \(U,\overline U\) generate \(G\), it follows that \(HU=G\). Consequently,
+
+\begin{equation*}
+G/H=HU/H\cong U/(U\cap H)
+\end{equation*}
+is abelian, so \(H\supset G'\). The simplicity of \(\mathrm{PSL}(2,F)\) now follows. \BookProofEnd{}
+
+É. Galois first proved Theorem \ref{book:statement:2:1:theorem:4} by other means. Theorems \ref{book:statement:2:1:theorem:2}–\ref{book:statement:2:1:theorem:4} already show that simple groups include both finite and infinite groups important for applications. It may seem surprising that even a reasonably concise description of all finite simple groups would take several hundred pages.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\OriginalAnchor{054}
+\BookExerciseStart{1}{}{book:statement:2:1:exercise:1}A chain of subgroups
+
+\begin{equation*}\label{book:equation:2:1:star:1}
+e=G_0\subset G_1\subset\dots\subset G_n\subset G_{n+1}=G,
+\tag{*}
+\end{equation*}
+\BookExerciseContinue{}where \(G_{i-1}\triangleleft G_i\), \(1\leqslant i\leqslant n+1\), is called a subnormal series of \(G\). A descending chain of subgroups
+
+\begin{equation*}
+G=G_0\supset G_1\supset\dots\supset G_n\supset G_{n+1}=e,
+\end{equation*}
+\BookExerciseContinue{}where \(G_{i+1}\triangleleft G_i\), is also called a subnormal series.
+
+\BookExerciseContinue{}If all the terms of the series (*) are distinct and \(G_{i-1}\triangleleft H\triangleleft G_i\Longrightarrow H=G_{i-1}\) or \(H=G_i\) for every \(i\), the series is called a composition series of \(G\). The quotient groups \(F_i=G_i/G_{i-1}\) in this case are called the composition factors.
+
+\BookExerciseContinue{}Show the following.
+
+\BookHangingLabel{2}{1)}Every subnormal series of a finite group can be refined to a composition series by removing repeated terms and then inserting additional terms as long as possible.\footnote{\label{trnote:composition-series-repeated-terms}Translator’s note. The definition of a subnormal series allows repeated terms, whereas that of a composition series requires distinct terms.}
+
+\BookHangingLabel{2}{2)}The factors \(F_i\) are simple groups, a class that includes cyclic groups of prime order.
+
+\BookHangingLabel{2}{3)}Assume that \(G\) has a composition series, as every finite group does. Then \(G\) is solvable precisely when all its composition factors are cyclic of prime order.\footnote{\label{trnote:solvable-composition-factor-hypothesis}Translator’s note. A composition series must exist: the infinite cyclic group is solvable but has none. When a composition series exists, apply Theorem \ref{book:statement:2:1:theorem:1} repeatedly and use that a solvable simple group is cyclic of prime order.}
+
+\BookExerciseContinue{3)}We mention without proof the Jordan–Hölder theorem, which states that the composition factors of a group \(G\) are independent of the choice of composition series, up to isomorphism and reordering.
+
+\BookExerciseStart{2}{}{book:statement:2:1:exercise:2}Prove that every finite \(p\)-group is solvable.
+
+\BookExerciseStart{3}{}{book:statement:2:1:exercise:3}Prove that the alternating group \(A_n\), \(n\geqslant5\), is simple, following the outline below.
+
+\BookHangingLabel{2}{a)}In a normal subgroup \(K\triangleleft A_n\), \(K\ne e\), choose a permutation \(\pi\ne e\) that fixes the largest possible number \(m\) of symbols in \(\Omega=\{1,2,\ldots,\allowbreak n\}\). If \(m=n-3\), then \(\pi=(i\,j\,k)\) and \(K=A_n\) (see [IA I, Chapter 4, § 2, Exercise 11]), so assume \(m<n-3\).
+
+\BookHangingLabel{2}{b)}Decompose \(\pi\) into disjoint cycles and distinguish three cases by the length of its longest cycle. For length at least 4, \(m\leqslant n-5\). For length 3, \(m\leqslant n-6\). For length 2, \(\pi\) is a product of an even number of disjoint transpositions. Verify these claims using the parity of \(\pi\) and \(m<n-3\).\footnote{\label{trnote:alternating-group-exercise-bound}Translator’s note. The strict inequality in the source excludes a 5-cycle. The original two-case split also leaves out the separate estimate for permutations whose longest cycle has length 3.}
+
+\BookHangingLabel{2}{c)}In each case, use the cycle decomposition of \(\pi\) to choose a 3-cycle \(\sigma\) for which the commutator \((\pi,\sigma)=\pi\sigma\pi^{-1}\sigma^{-1}\) is nonidentity and fixes more than \(m\) points. This contradicts the choice of \(m\) and proves the claim.
+
+\BookExerciseStart{4}{}{book:statement:2:1:exercise:4}Show that the alternating group \(A_5\) has no subgroups of orders 15 and 20.
+
+\setcounter{section}{1}
+\section[\BookHeading{Sylow Theorems}{Sylow Theorems}]{Sylow Theorems}
+\BookSectionLabel{book:section:2:2}
+We have already noted that a finite group \(G\) of order \(|G|\) may have no subgroup of order \(d\) dividing \(|G|\). The smallest such example is \(G=A_4\), \(d=6\).
+
+A nonabelian simple group cannot have a subgroup of index 2, because every such subgroup is normal. Thus by Theorem \ref{book:statement:2:1:theorem:2} of § \ref{book:section:2:1} the alternating group \(A_5\) of order 60 has no subgroup of order 30 (see also Exercise \ref{book:statement:2:1:exercise:4} in § \ref{book:section:2:1}). Against this background, the general results established more than 125 years ago by the Norwegian
+\OriginalAnchor{055}
+mathematician Sylow are particularly striking. They concern the \(p\)-groups (which we encountered in Chapter \ref{book:chapter:1}, § \ref{book:section:1:3}) that occur as subgroups of \(G\). A. Cauchy had already observed that an abelian group has an element of order \(p\) if its order is divisible by \(p\).
+
+Let \(|G|=p^nm\), where \(p\) is prime and \(m\) is an integer relatively prime to \(p\). A subgroup \(P\subset G\) of order \(|P|=p^n\), if one exists, is called a \emph{Sylow} \(p\)-\emph{subgroup} of \(G\). As in Chapter \ref{book:chapter:1}, § \ref{book:section:1:3}, we write \(N(P)\) for the normalizer of \(P\) in \(G\).
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:2:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue} (First Sylow theorem).} \emph{Sylow} \(p\)-\emph{subgroups exist.}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:2:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue} (Second Sylow theorem).} \emph{Let} \(P\) \emph{and} \(P_1\) \emph{be any two Sylow} \(p\)-\emph{subgroups of} \(G\). \emph{Then there is an element} \(a\in G\) \emph{such that} \(P_1=aPa^{-1}\). \emph{In other words, all Sylow} \(p\)-\emph{subgroups are conjugate.}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:2:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue} (Third Sylow theorem).} \emph{The number} \(N_p\) \emph{of Sylow} \(p\)-\emph{subgroups of} \(G\) \emph{satisfies the equality} \(N_p=(G:N(P))\) \emph{and the congruence} \(N_p\equiv1\pmod p\).
+
+The proofs of Theorems \ref{book:statement:2:2:theorem:1}–\ref{book:statement:2:2:theorem:3} illustrate the general methods and ideas of Chapter \ref{book:chapter:1}, § \ref{book:section:1:3}. We begin with Theorem \ref{book:statement:2:2:theorem:2}.
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof} (Theorem \ref{book:statement:2:2:theorem:2}).} Suppose that Sylow \(p\)-subgroups of \(G\) exist and that \(P\) is one of them. Let \(P_1\) be any \(p\)-subgroup of \(G\), whether or not it is a Sylow subgroup. Let \(P_1\) act by left translations on the set \(G/P=\bigcup_i g_iP\) of left cosets of \(G\) by \(P\). This is the restriction of the action of \(G\) on \(G/P\) described in Chapter \ref{book:chapter:1}, § \ref{book:section:1:3}. By the results of Chapter \ref{book:chapter:1}, the size of each orbit under \(P_1\) divides its order \(|P_1|=p^k\), \(k\leqslant n\). Thus
+
+\begin{equation*}
+m=\frac{p^nm}{p^n}=\frac{|G|}{|P|}=|G/P|=p^{k_1}+p^{k_2}+\dots,
+\end{equation*}
+where \(p^{k_1},p^{k_2},\ldots\) are the orbit sizes. Since \(\gcd(m,p)=1\), at least one orbit has size \(p^{k_i}=1\), so that
+
+\begin{equation}\label{book:equation:2:2:1:1}
+P_1\cdot aP=aP
+\end{equation}
+for some element \(a=g_i\in G\). This argument is similar to the proof of Theorem \ref{book:statement:1:3:theorem:2} in Chapter \ref{book:chapter:1}, § \ref{book:section:1:3}. Rewriting \eqref{book:equation:2:2:1:1} as \(P_1\cdot aPa^{-1}=aPa^{-1}\), we conclude that
+
+\begin{equation}\label{book:equation:2:2:2:1}
+P_1\subset aPa^{-1}
+\end{equation}
+because \(aPa^{-1}\) is a group. In particular, if \(P_1\) is a Sylow \(p\)-subgroup, then \(|P_1|=|P|\), so (2) gives \(P_1=aPa^{-1}\). \BookProofEnd{}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof} (Theorems \ref{book:statement:2:2:theorem:1} and \ref{book:statement:2:2:theorem:3}).} Theorem \ref{book:statement:2:2:theorem:1} can be viewed as a consequence of Theorem \ref{book:statement:2:2:theorem:3}, since \(N_p\equiv1\pmod p\) and \(N_p\ne0\Longleftrightarrow S\ne\varnothing\), where \(S\) is the set of all Sylow \(p\)-subgroups of \(G\).
+
+\OriginalParagraphAnchor{056}%
+As for Theorem \ref{book:statement:2:2:theorem:3}, the equality \(N_p=(G:N(P))\) follows directly from the conjugacy of the Sylow \(p\)-subgroups (Theorem \ref{book:statement:2:2:theorem:2}) and the general result on the size of the orbit \(H^G\) in Chapter \ref{book:chapter:1}, § \ref{book:section:1:3}. We will obtain the congruence \(N_p\equiv1\pmod p\) by considering a slightly more general situation. Let \(|G|=p^st\), where \(s\leqslant n\) and \(t\) may be divisible by \(p\), and let \(N_p(s)\) be the number of subgroups of order \(p^s\) in \(G\). It turns out that \(N_p(s)\equiv1\pmod p\). In particular, \(G\) has subgroups of every order \(p^s\), \(s=1,2,\ldots,\allowbreak n\), and \(N_p(n)=N_p\).
+
+We argue as follows. As noted in the remark at the end of Chapter \ref{book:chapter:1}, § \ref{book:section:1:3}, Subsection \ref{book:subsection:1:3:1}, the action of \(G\) on itself by left translations induces an action of \(G\) on the set
+
+\begin{equation*}
+\Omega=\{M\subset G\mid |M|=p^s\}
+\end{equation*}
+of all \(p^s\)-element subsets \(\{g_1,\ldots,\allowbreak g_{p^s}\}\). Recall that \(g\cdot\{g_1,\ldots,\allowbreak g_{p^s}\}=\{gg_1,\ldots,\allowbreak gg_{p^s}\}\). The set \(\Omega\) splits into \(G\)-orbits \(\Omega_i:\Omega=\bigcup_i\Omega_i\), so
+
+\begin{equation*}
+|\Omega|=\sum_i|\Omega_i|,\qquad |\Omega_i|=(G:G_i),
+\end{equation*}
+where \(G_i=\{g\in G\mid gM_i=M_i\}\) is the stabilizer subgroup of a representative \(M_i\in\Omega_i\).
+
+Since \(G_iM_i=M_i\), the set \(M_i=\bigcup_{j=1}^{\nu_i}G_ig_{ij}\) is a union of right cosets of \(G\) by \(G_i\). Thus \(p^s=|M_i|=\nu_i|G_i|\), so \(|G_i|=p^{s_i}\leqslant p^s\). If \(|G_i|<p^s\), then \(|\Omega_i|=p^{s-s_i}t\equiv0\pmod{pt}\). The equalities \(|G_i|=p^s\) and \(|\Omega_i|=t\) are equivalent. We obtain
+
+\begin{equation}\label{book:equation:2:2:3:1}
+\binom{|G|}{p^s}=|\Omega|\equiv\sum_{|\Omega_i|=t}|\Omega_i|\pmod{pt}.
+\end{equation}
+By the preceding argument, \(|\Omega_i|=t\Longrightarrow |G_i|=p^s\Longrightarrow M_i=G_ia_i\), where \(a_i=g_{ij}\) is some element of \(G\). Consequently \(a_i^{-1}M_i=a_i^{-1}G_ia_i=P_i\) is a subgroup of order \(p^s\). The orbit \(\Omega_i\) consists of left cosets \(gP_i\) of \(G\) by \(P_i\).
+
+Conversely, every subgroup \(H\subset G\) of order \(|H|=p^s\) gives an orbit \(\Omega'=\{gH\mid g\in G\}\) of size \(t\). Distinct subgroups \(H_i\) with \(|H_i|=p^s\) give distinct orbits \(\Omega_i'\), since \(H_i=gH_j\) implies \(e=gh_j\), whence \(g=h_j^{-1}\in H_j\) and \(H_i=H_j\). Thus there is a bijection between subgroups of order \(p^s\) and orbits \(\Omega_i\) of size \(t\). We can rewrite the congruence (3) as
+
+\begin{equation}\label{book:equation:2:2:4:1}
+\binom{|G|}{p^s}\equiv\sum_{|\Omega_i|=t}|\Omega_i|\equiv tN_p(s)\pmod{pt},
+\end{equation}
+where we should write \(N_p(s,G)\) to make the dependence of \(N_p(s)\) on \(G\) explicit.
+
+\OriginalParagraphAnchor{057}%
+So far, no special property of the group \(G\) has played a role. If we take \(G\) to be a cyclic group of order \(p^st\), then \(N_p(s,G)=1\) (Theorem \ref{book:statement:1:2:theorem:3} in Chapter \ref{book:chapter:1}, § \ref{book:section:1:2}), and hence
+
+\begin{equation}\label{book:equation:2:2:5:1}
+\binom{|G|}{p^s}\equiv t\cdot1\pmod{pt}.
+\end{equation}
+Since congruences (4) and (5) have the same left-hand side and the same modulus \(pt\), we have
+
+\begin{equation*}
+t\equiv tN_p(s)\pmod{pt},
+\end{equation*}
+which yields the desired congruence \(N_p(s)\equiv1\pmod p\). \BookProofEnd{}
+
+The argument in fact proves more than needed. We will not use the stronger result here and refer interested readers to the specialized literature.
+
+\BookStatementStart\BookStatementLabel{book:statement:2:2:example:unnumbered}{Example}\textbf{\BookStatementHead{neutral}{Example}.} Let \(G=\mathrm{SL}(2,Z_p)\) be the group of all \(2\times2\) matrices of determinant 1 over the field \(Z_p\) of \(p\) elements. The decomposition
+
+\begin{equation*}
+\mathrm{GL}(2,Z_p)=\bigcup_{i=1}^{p-1}\begin{pmatrix}i&0\\0&1\end{pmatrix}\mathrm{SL}(2,Z_p)
+\end{equation*}
+of the general linear group \(\mathrm{GL}(2,Z_p)\) into cosets of \(\mathrm{SL}(2,Z_p)\) gives
+
+\begin{equation}\label{book:equation:2:2:6:1}
+|\mathrm{GL}(2,Z_p)|=(p-1)|\mathrm{SL}(2,Z_p)|.
+\end{equation}
+Viewing \(\mathrm{GL}(2,Z_p)\) as the automorphism group of a two-dimensional vector space \(V\) over \(Z_p\) makes it easy to find the order \(|\mathrm{GL}(2,Z_p)|\). Indeed, \(\mathrm{GL}(2,Z_p)\) acts on the set of ordered pairs \((\mathbf v_1,\mathbf v_2)\) of basis vectors. The image of \(\mathbf v_1\) can be any nonzero vector \(\mathbf f_1\in V\) (there are \(p^2-1\) choices). For each choice of \(\mathbf f_1\), the image of \(\mathbf v_2\) can be any vector \(\mathbf f_2\) in \(V\setminus\langle\mathbf f_1\rangle\) (there are \(p^2-p\) choices). Thus \(|\mathrm{GL}(2,Z_p)|=(p^2-1)(p^2-p)\), which together with \eqref{book:equation:2:2:6:1} gives
+
+\begin{equation*}
+|\mathrm{SL}(2,Z_p)|=p(p^2-1).
+\end{equation*}
+We can immediately identify at least two Sylow \(p\)-subgroups of \(\mathrm{SL}(2,Z_p)\):
+
+\begin{equation*}
+P=\left\{\begin{pmatrix}1&\alpha\\0&1\end{pmatrix}\,\middle|\,\alpha\in Z_p\right\},\qquad
+\overline P=\left\{\begin{pmatrix}1&0\\\alpha&1\end{pmatrix}\,\middle|\,\alpha\in Z_p\right\}.
+\end{equation*}
+By Theorem \ref{book:statement:2:2:theorem:3},
+
+\begin{equation*}
+N_p=(G:N(P))=1+kp>1,
+\end{equation*}
+and since
+
+\begin{equation*}
+\begin{pmatrix}\lambda&0\\0&\lambda^{-1}\end{pmatrix}
+\begin{pmatrix}1&\alpha\\0&1\end{pmatrix}
+\begin{pmatrix}\lambda^{-1}&0\\0&\lambda\end{pmatrix}
+=\begin{pmatrix}1&\lambda^2\alpha\\0&1\end{pmatrix}
+\end{equation*}
+and hence the normalizer \(N(P)\) contains the subgroup
+
+\begin{equation*}
+H=\left\{\begin{pmatrix}\lambda&\alpha\\0&\lambda^{-1}\end{pmatrix}\,\middle|\,\alpha,\lambda\in Z_p,\ \lambda\ne0\right\}
+\end{equation*}
+of order \(p(p-1)\), the only possibility is
+
+\begin{equation*}
+N(P)=H,\qquad N_p=1+p.
+\end{equation*}
+\OriginalParagraphAnchor{058}%
+The group
+
+\begin{equation*}
+\mathrm{SL}(2,Z_2)=\left\{\begin{gathered}
+\begin{pmatrix}1&0\\0&1\end{pmatrix},\quad\begin{pmatrix}1&1\\1&0\end{pmatrix},\quad
+\begin{pmatrix}0&1\\1&1\end{pmatrix},\quad\begin{pmatrix}0&1\\1&0\end{pmatrix},\\
+\begin{pmatrix}1&0\\1&1\end{pmatrix},\quad\begin{pmatrix}1&1\\0&1\end{pmatrix}
+\end{gathered}\right\}
+\end{equation*}
+is directly seen to be isomorphic to the symmetric group \(S_3\) by the correspondence
+
+\begin{equation*}
+(1\,2\,3)\mapsto\begin{pmatrix}1&1\\1&0\end{pmatrix},\qquad
+(1\,2)\mapsto\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\end{equation*}
+(the two groups have the same presentation by generators and relations). For \(p>2\), the group \(G=\mathrm{SL}(2,Z_p)\) has center \(Z(G)=\{\pm E\}\) of order 2. The quotient group \(\mathrm{PSL}(2,Z_p)=G/Z(G)\) is naturally called the \emph{projective special linear group}, as in \mbox{[IA II]} (it acts as a group of transformations of the projective line
+
+\begin{equation*}
+Z_p\mathbb P^1=\mathbb P(V)=\{0,1,\ldots,p-1\}\cup\{\infty\}
+\end{equation*}
+) and has played an important role in algebra since the time of Galois. For \(p>3\) the group \(\mathrm{PSL}(2,Z_p)\) is simple, making it, along with \(A_n\), one of the earliest examples of a finite simple group.
+
+Let us return to the general case and derive a useful consequence of the Sylow theorems.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:2:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{The following assertions hold:}
+
+\BookHangingLabel{0}{i)}\emph{A Sylow} \(p\)-\emph{subgroup} \(P\) \emph{of a group} \(G\) \emph{is normal in} \(G\) \emph{if and only if} \(N_p=1\).
+
+\BookHangingLabel{0}{ii)}\emph{A finite group} \(G\) \emph{of order} \(|G|=p_1^{n_1}\ldots p_k^{n_k}\) \emph{is the direct product of its Sylow} \(p_i\)-\emph{subgroups} \(P_1,\ldots,\allowbreak P_k\) \emph{if and only if all these subgroups are normal in} \(G\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.}\par\nopagebreak
+\BookHangingLabel{0}{i)}By the second Sylow theorem, all Sylow subgroups corresponding to a given prime divisor \(p\) of the order \(|G|\) are conjugate. If \(P\) is one of them, then
+
+\begin{equation*}
+N_p=1\Longleftrightarrow xPx^{-1}=P\quad\forall x\in G\Longleftrightarrow P\triangleleft G.
+\end{equation*}
+\BookHangingLabel{0}{ii)}If \(G=P_1\times\ldots\times P_k\) is the direct product of its Sylow subgroups, then \(P_i\triangleleft G\) because every direct factor is normal. Thus the normality condition is necessary.
+
+Now suppose that \(P_i\triangleleft G\) for \(1\leqslant i\leqslant k\), so \(N_{p_i}=1\). First observe that
+
+\begin{equation*}
+x\in P_i\cap P_j,\ i\ne j\Longrightarrow x^{p_i^s}=e,\ x^{p_j^t}=e\Longrightarrow x=e.
+\end{equation*}
+Therefore \(P_i\cap P_j=e\), and for any \(x_i\in P_i\) and \(x_j\in P_j\) we have
+
+\begin{equation*}
+(x_i,x_j)=\begin{cases}
+(x_ix_jx_i^{-1})x_j^{-1}=x_j'x_j^{-1}\in P_j\\
+x_i(x_jx_i^{-1}x_j^{-1})=x_ix_i'\in P_i
+\end{cases}\Longrightarrow (x_i,x_j)=e,
+\end{equation*}
+so \(x_i\) and \(x_j\) commute.
+
+\OriginalParagraphAnchor{059}%
+Suppose for a moment that the identity \(e\in G\) is written as \(e=y_1y_2\ldots y_k\), where \(y_i\in P_i\) has order \(a_i=p_i^{b_i}\). Set \(a=\prod_{i\ne j}a_i\). Since \(y_1,\ldots,\allowbreak y_k\) commute, we obtain
+
+\begin{equation*}
+e=(y_1y_2\ldots y_k)^a=y_1^ay_2^a\ldots y_k^a=y_j^a.
+\end{equation*}
+But \(a\) and \(a_j\) are relatively prime, so \(y_j^{a_j}=y_j^a=e\Longrightarrow y_j=e\). This holds for every \(j\). Thus the equality \(e=y_1y_2\ldots y_k\) is possible only if \(y_1=y_2=\ldots=y_k=e\).
+
+On the other hand, every element \(x\in G\) of order \(r=r_1r_2\ldots r_k\), with \(r_i=p_i^{s_i}\), can be written in the form
+
+\begin{equation}\label{book:equation:2:2:7:1}
+x=x_1x_2\ldots x_k,\qquad |\langle x_i\rangle|=r_i,\quad 1\leqslant i\leqslant k.
+\end{equation}
+It suffices to put \(x_i=x^{t_ir_i'}\), with the exponents determined by the conditions
+
+\begin{equation*}
+r_i'=\frac r{r_i},\qquad 1=\sum_{i=1}^k t_ir_i'.
+\end{equation*}
+If \(x=x_1'x_2'\ldots x_k'\) is another expression for \(x\) as a product of \(p_i\)-elements, then \(x_i\) and \(x_i'\) with different subscripts commute, giving
+
+\begin{equation*}
+e=(x_1'x_2'\ldots x_k')(x_1x_2\ldots x_k)^{-1}=x_1'x_1^{-1}\cdot x_2'x_2^{-1}\ldots x_k'x_k^{-1},
+\end{equation*}
+which, as shown above, implies \(x_1'x_1^{-1}=x_2'x_2^{-1}=\ldots=x_k'x_k^{-1}=e\). Thus \(x_1'=x_1\), \(x_2'=x_2\), \(\ldots\), \(x_k'=x_k\).
+
+Thus every element of \(G\) has a unique expression of the form \eqref{book:equation:2:2:7:1}, so (see Chapter \ref{book:chapter:1}, § \ref{book:section:1:4}, subsection \ref{book:subsection:1:4:4}) \(G=P_1\times\ldots\times P_k\). \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:2:2:remark:unnumbered}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} A normal Sylow \(p\)-subgroup \(P\) of a group \(G\) is \emph{characteristic} in \(G\), that is, invariant under every automorphism \(\varphi\in\operatorname{Aut}(G)\). Indeed, \(|\varphi(P)|=|P|\), so \(\varphi(P)\) is a Sylow \(p\)-subgroup and consequently \(\varphi(P)=P\) if \(N_p=1\). Analogues of Sylow subgroups can also be found in algebraic structures far removed from finite groups.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:2:2:exercise:1}Find the number of Sylow 5-subgroups of \(A_5\).
+
+\BookExerciseStart{2}{}{book:statement:2:2:exercise:2}Verify that the set \(P\) of matrices
+
+\begin{equation*}
+\pm\begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad
+\pm\begin{pmatrix}1&-1\\-1&-1\end{pmatrix},\qquad
+\pm\begin{pmatrix}-1&-1\\-1&1\end{pmatrix},\qquad
+\pm\begin{pmatrix}0&1\\-1&0\end{pmatrix}
+\end{equation*}
+\BookExerciseContinue{}over \(Z_3\) is a group isomorphic to the quaternion group \(Q_8\) and a Sylow 2-subgroup of \(\mathrm{SL}(2,Z_3)\). Show that \(P\triangleleft\mathrm{SL}(2,Z_3)\).
+
+\BookExerciseStart{3}{}{book:statement:2:2:exercise:3}Show that the groups \(S_4\) and \(\mathrm{SL}(2,Z_3)\) are not isomorphic. Are the groups \(\mathrm{PSL}(2,Z_3)\) and \(A_4\) isomorphic?
+
+\BookExerciseStart{4}{}{book:statement:2:2:exercise:4}\OriginalAnchor{060}Prove that every group \(G\) of order \(pq\), with \(p<q\) prime, is either cyclic or nonabelian with a normal Sylow \(q\)-subgroup, and that nonabelian groups of order \(pq\) exist if and only if \(p\mid q-1\). In particular, all groups of order 15 are cyclic.
+
+\BookExerciseStart{5}{}{book:statement:2:2:exercise:5}Derive the congruence \((p-1)!+1\equiv0\pmod p\) for a prime \(p\) again (see the example in [IA I, Chapter 6, § 1]) by directly counting the number \(N_p\) of Sylow \(p\)-subgroups of the symmetric group \(S_p\).
+
+\BookExerciseStart{6}{}{book:statement:2:2:exercise:6}Verify that a group \(G\) of order \(|G|\leqslant30\) cannot be nonabelian simple.\footnote{\label{trnote:small-nonabelian-simple-groups}Translator’s note. Cyclic groups of prime order are simple, so the assertion concerns nonabelian simple groups.}
+
+\setcounter{section}{2}
+\section[\BookHeading{Finitely Generated Abelian Groups}{Finitely Generated Abelian Groups}]{Finitely Generated Abelian Groups}
+\BookSectionLabel{book:section:2:3}
+This section requires very little of the rest of the chapter.
+
+\setcounter{subsection}{0}
+\subsection[\BookHeading{Examples and Preliminary Results}{Examples and Preliminary Results}]{Examples and Preliminary Results}
+\label{book:subsection:2:3:1}
+As we have mentioned several times, it is sometimes convenient to write abelian groups additively, using \(+\) as the group operation. Thus, if \((A,+)\) is an additive abelian group, we have the following.
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+\(a+a'=a'+a\) for any elements \(a,a'\in A\).
+
+\item 
+\(na:=\underbrace{a+a+\ldots+a}_{n}\) for any \(n>0\), \(n\in\mathbb Z\).
+
+\item 
+\(0\cdot a=0\), where \(0\in\mathbb Z\) on the left and \(0\) is the identity element of the group on the right.
+
+\item 
+\((-n)a=\underbrace{(-a)+(-a)+\ldots+(-a)}_{n}\) for any \(n>0\), \(n\in\mathbb Z\).
+
+\end{enumerate}
+These definitions give the identities
+
+\begin{equation*}
+m(na)=(mn)a,\qquad (m+n)a=ma+na,\qquad n(a+a')=na+na'.
+\end{equation*}
+Thus, for any collection of elements \(a_1,\ldots,\allowbreak a_m\in A\) we can form \emph{integer linear combinations}
+
+\begin{equation*}
+n_1a_1+n_2a_2+\ldots+n_ma_m\in A
+\end{equation*}
+with coefficients \(n_i\in\mathbb Z\).
+
+\BookStatementStart\BookStatementLabel{book:statement:2:3:definition:unnumbered:p60}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} A collection of elements \(a_1,\ldots,\allowbreak a_m\) in an additive abelian group \(A\) is called a \emph{generating set} if
+
+\begin{equation*}
+\{n_1a_1+\ldots+n_ma_m\mid n_i\in\mathbb Z\}=A,
+\end{equation*}
+that is, if every element \(a'\in A\) can be written, possibly in several ways, in the form \(a'=n_1a_1+\ldots+n_ma_m\). In this case we write \(A=\langle a_1,a_2,\ldots,\allowbreak a_m\rangle\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:3:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The integer \(1\) generates \((\mathbb Z,+)\). The integer \(-1\) also generates this group, whereas an integer \(n\ne\pm1\) does not.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:3:example:2}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The abelian group \(\mathbb Z^n\) of integer vectors (vectors with integer coordinates) in the coordinate space \(\mathbb Q^n\) has the generating set
+
+\begin{equation*}
+\varepsilon_1=(1,0,\ldots,0),\quad \varepsilon_2=(0,1,\ldots,0),\quad\ldots,\quad\varepsilon_n=(0,0,\ldots,1).
+\end{equation*}
+\BookStatementStart\OriginalAnchor{061}\BookNumberedStatement{example}{book:statement:2:3:example:3}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The group \(\mathbb Z^2\) also has other generating sets. For example, take
+
+\begin{equation*}
+b_1=(1,1),\quad b_2=(1,-1),\quad b_3=(4,1).
+\end{equation*}
+Since \(\varepsilon_1=3b_1+2b_2-b_3\) and \(\varepsilon_2=-2b_1-2b_2+b_3\), these vectors do generate \(\mathbb Z^2\). However, no pair of elements from \(\{b_1,b_2,b_3\}\) generates \(\mathbb Z^2\). Check this.
+
+It is easy to give examples of groups with no finite generating set. Two such groups are \(\mathbb R^{(+)}=(\mathbb R,+)\) and \(U=\{\alpha\in\mathbb C\mid|\alpha|=1\}\) (with multiplication as its operation). Both are uncountable, whereas a group with finitely many generators is always countable. Other examples include \(\mathbb Q^{(+)}\) and \(\mathbb Q^*\), as is easy to check.
+
+\BookStatementStart\BookNumberedStatement{proposition}{book:statement:2:3:proposition:1}\textbf{\BookStatementHead{result}{Proposition \BookStatementValue.}} \emph{The direct sum}
+
+\begin{equation*}
+A=A_1\oplus\ldots\oplus A_n
+\end{equation*}
+\emph{of finitely many cyclic groups \(A_i\) is finitely generated.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Indeed, if \(A_i=\langle a_i\rangle\), then the elements
+
+\begin{equation*}
+(a_1,0,\ldots,0),\quad (0,a_2,\ldots,0),\quad\ldots,\quad (0,0,\ldots,a_n)
+\end{equation*}
+generate \(A\). \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{proposition}{book:statement:2:3:proposition:2}\textbf{\BookStatementHead{result}{Proposition \BookStatementValue.}} \emph{The direct sum \(A=C_m\oplus C_n\) of two finite cyclic groups of relatively prime orders \(m,n\) is cyclic of order \(mn\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} See [IA I, Chapter 4, § 2, Exercise 3]. \BookProofEnd{}
+
+We thus have the implication
+
+\begin{equation}\label{book:equation:2:3:1:1}
+\gcd(m,n)=1\Longrightarrow C_m\oplus C_n\cong C_{mn}.
+\end{equation}
+Finitely generated abelian groups can have quite varied properties. They deserve a detailed study, if only because they arise naturally in geometry, topology, and homological algebra. Finitely generated groups in general form a broad class. For any such group \(G\), Theorem \ref{book:statement:1:4:theorem:5} of Chapter \ref{book:chapter:1}, § \ref{book:section:1:4} shows that the quotient by its derived subgroup, \(G/G'\), is a finitely generated abelian group.
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{Torsion-Free Abelian Groups}{Torsion-Free Abelian Groups}]{Torsion-Free Abelian Groups}
+\label{book:subsection:2:3:2}
+By definition, a group \(A\) is \emph{torsion-free} if it has no nonzero elements of finite order. In other words, \(na=0\), \(n\ne0\Longrightarrow a=0\). As we shall see, such groups closely resemble vector spaces.
+
+\BookStatementStart\BookStatementLabel{book:statement:2:3:definition:unnumbered:p61}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} A collection of elements \(a_1,\ldots,\allowbreak a_k\in A\) is called \emph{independent} if the equality \(n_1a_1+\ldots+n_ka_k=0\), with \(n_i\in\mathbb Z\), implies \(n_1=\ldots=n_k=0\).
+
+\OriginalParagraphAnchor{062}%
+A collection of elements \(a_1,\ldots,\allowbreak a_n\in A\) is called a \emph{basis} if it satisfies both of the following conditions.
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+It is independent.
+
+\item 
+It is a generating set of \(A\).
+
+\end{enumerate}
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:2:3:lemma:1}\textbf{\BookStatementHead{result}{Lemma \BookStatementValue.}} \emph{If \(A=\langle a_1,\ldots,\allowbreak a_m\rangle\) and the elements \(b_1,\ldots,\allowbreak b_n\in A\) form an independent set, then \(n\leqslant m\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Express \(b_i\) in terms of \(a_1,\ldots,\allowbreak a_m\):
+
+\begin{equation*}
+b_i=\sum_{j=1}^m\beta_{ij}a_j,\qquad \beta_{ij}\in\mathbb Z,
+\end{equation*}
+and consider the integer row vectors \(B_i=(\beta_{i1},\ldots,\allowbreak \beta_{im})\in\mathbb Q^m\), in the coordinate vector space over \(\mathbb Q\). Suppose for a contradiction that \(n>m\). Then the set \(\{B_1,\ldots,\allowbreak B_n\}\) is linearly dependent. Hence there are \(r_i\in\mathbb Q\), not all zero, such that
+
+\begin{equation}\label{book:equation:2:3:2:1}
+r_1B_1+r_2B_2+\ldots+r_nB_n=0.
+\end{equation}
+Let \(d\) be a common denominator of the rational numbers \(r_i\), so \(r_i=s_i/d\), \(s_i\in\mathbb Z\). Multiplying both sides of \eqref{book:equation:2:3:2:1} by \(d\), we obtain the relation
+
+\begin{equation*}
+s_1B_1+s_2B_2+\ldots+s_nB_n=0
+\end{equation*}
+with integer coefficients. Reading this relation coordinate by coordinate gives the linear system
+
+\begin{equation*}
+s_1\beta_{1j}+s_2\beta_{2j}+\ldots+s_n\beta_{nj}=0,\qquad 1\leqslant j\leqslant m.
+\end{equation*}
+It follows that
+
+\begin{equation*}
+\sum_{i=1}^n s_i b_i=\sum_{i=1}^n s_i\left(\sum_{j=1}^m\beta_{ij}a_j\right)
+=\sum_{j=1}^m\left(\sum_{i=1}^n s_i\beta_{ij}\right)a_j=0
+\end{equation*}
+which is a contradiction. \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{The following statements hold.}
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+\emph{Every finitely generated torsion-free abelian group \(A\) has a basis.}
+
+\item 
+\emph{All bases of \(A\) have the same cardinality (contain the same number of elements).}
+
+\end{enumerate}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.}\par\nopagebreak
+\BookHangingLabel{0}{1)}The idea is to reduce the number of elements in a generating set until it becomes independent. Let \(\{a_1,\ldots,\allowbreak a_m\}\) be a generating set of \(A\). It is natural to call an expression of the form \(s_1a_1+\ldots+s_ma_m=0\) a \emph{relation} on \(a_1,\ldots,\allowbreak a_m\). We call \(\min_{i:\,s_i\ne0}|s_i|\) the \emph{height of the relation}, and call a relation on \(a_1,\ldots,\allowbreak a_m\) with the smallest possible height a \emph{minimal relation}. When the generators are dependent, a relation of minimum height exists and need not be unique. The proof breaks down into a series of simple steps.\footnote{\label{trnote:relation-height}Translator’s note. A relation here has at least one nonzero coefficient, and its height is the least absolute value among its nonzero coefficients. If the generators are independent they already form a basis. With a dependence relation the heights are positive integers and attain a minimum.}
+
+\BookHangingLabel{0}{a)}\OriginalAnchor{063}\emph{If \(s_1a_1+\ldots+s_ma_m=0\) is a minimal relation, then \(\gcd(s_1,\ldots,\allowbreak s_m)=1\).}
+
+Indeed, if \(s_i=ds_i'\), \(1\leqslant i\leqslant m\), then
+
+\begin{equation*}
+d(s_1'a_1+\ldots+s_m'a_m)=0\Longrightarrow s_1'a_1+\ldots+s_m'a_m=0,
+\end{equation*}
+because \(A\) is torsion-free. If \(d>1\), we obtain a relation of smaller height, contradicting minimality.
+
+\BookHangingLabel{0}{b)}\emph{If \(s_1a_1+\ldots+s_ma_m=0\) is a relation of height \(1\) and, say, \(|s_k|=1\), then the set of \(m-1\) elements \(\{a_1,\ldots,\allowbreak a_{k-1},a_{k+1},\ldots,\allowbreak a_m\}\) is a generating set.}
+
+This is immediate from the hypothesis \(\sum_{i\ne k}s_i a_i\pm a_k=0\). Indeed, \(a_k=\sum_{i\ne k}s_i'a_i\), with \(s_i'=\pm s_i\), so the remaining elements generate \(A\).
+
+\BookHangingLabel{0}{c)}\emph{If the height of a minimal relation on} \(\{a_1,\ldots,\allowbreak a_m\}\) \emph{is} \(h>1\), \emph{then we can construct a new generating set} \(\{a_1',\ldots,\allowbreak a_m'\}\) \emph{whose minimal relation has height strictly less than} \(h\).
+
+Indeed, we can relabel the generators so that \(|s_1|=\min_{i:\,s_i\ne0}|s_i|=h\). Multiplying the relation by \(-1\) if necessary, we may assume \(s_1=h\). By a), at least one of the \(s_i\) is not divisible by \(h\). Relabeling again, we may assume \(h\nmid s_2\), so \(s_2=qh+r\), \(0<r<h\). Our relation now takes the form
+
+\begin{equation*}
+ha_1'+ra_2'+s_3a_3'+\ldots+s_ma_m'=0,
+\end{equation*}
+where \(a_1'=a_1+qa_2\), \(a_i'=a_i\), \(i>1\). Clearly \(\{a_1',a_2',\ldots,\allowbreak a_m'\}\) is a generating set satisfying a relation of height \(r<h\). The height of its minimal relation is \(\leqslant r\).
+
+We can now prove statement 1) of the theorem. Let \(n\) be the minimum number of generators of \(A\), and let \(\{a_1,\ldots,\allowbreak a_n\}\) be a generating set of that size. We also assume that it satisfies a relation of minimum height \(h\), taken over all generating sets of cardinality \(n\).
+
+If \(h=1\), then by b) the number of generators drops to at most \(n-1\), contrary to our choice. If \(h>1\), then by c) the set \(\{a_1,\ldots,\allowbreak a_n\}\) can no longer have a minimal relation of the smallest height among all generating sets of cardinality \(n\). Hence \(\{a_1,\ldots,\allowbreak a_n\}\) is independent, and is therefore a basis of \(A\).
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{1}
+\item 
+Suppose \(\{a_1,\ldots,\allowbreak a_m\}\) and \(\{b_1,\ldots,\allowbreak b_n\}\) are two bases of \(A\). Applying Lemma \ref{book:statement:2:3:lemma:1} twice gives \(n\leqslant m\) and \(m\leqslant n\), hence \(m=n\). \BookProofEnd{}
+
+\end{enumerate}
+\BookStatementStart\OriginalAnchor{064}\BookStatementLabel{book:statement:2:3:definition:unnumbered:p64}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} A finitely generated abelian group \(A\) is called \emph{free of rank} \(n\), and is denoted by \(F_n^{ab}\), if
+
+\begin{equation*}
+A=F_n^{ab}\cong\mathbb Z^n=\mathbb Z\oplus\ldots\oplus\mathbb Z.
+\end{equation*}
+The group consisting only of zero is regarded as having rank zero. Any basis of a free abelian group \(A\) is also called a \emph{free generating set} of the group.
+
+Theorem \ref{book:statement:2:3:theorem:1}, which we have just proved, in fact says that \emph{every finitely generated torsion-free abelian group \(A\) is free of some rank \(n\).}
+
+Indeed, if \(\{a_1,\ldots,\allowbreak a_n\}\) is a basis of the group \(A\), then every element \(a\in A\) has a unique expression \(a=\alpha_1a_1+\ldots+\alpha_na_n\), with \(\alpha_i\in\mathbb Z\). If we had another expression \(a=\alpha_1'a_1+\ldots+\alpha_n'a_n\), then we would have the relation \(0=a-a=(\alpha_1-\alpha_1')a_1+\ldots+(\alpha_n-\alpha_n')a_n\), whence \(\alpha_1'=\alpha_1,\ldots,\allowbreak \alpha_n'=\alpha_n\). The map \(a\mapsto(\alpha_1,\ldots,\allowbreak \alpha_n)\) clearly gives an isomorphism from \(A\) to the group \(\mathbb Z^n\) of integer vectors. This means that \(A\) is free abelian of rank \(n\).
+
+\setcounter{subsection}{2}
+\subsection[\BookHeading{Free Abelian Groups of Finite Rank}{Free Abelian Groups of Finite Rank}]{Free Abelian Groups of Finite Rank}
+\label{book:subsection:2:3:3}
+The following technical result greatly simplifies the study of subgroups and quotient groups of a free abelian group.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{Let \(B\) be a nonzero subgroup of a free abelian group \(A\) of finite rank \(n\). Then we can choose bases for \(A\) and \(B\), respectively \(\{a_1,\ldots,\allowbreak a_n\}\) and \(\{b_1,\ldots,\allowbreak b_k\}\), such that \(b_i=m_ia_i\), where \(m_i>0\) for \(1\leqslant i\leqslant k\) and \(m_{i-1}\mid m_i\) for \(i=2,3,\ldots,\allowbreak k\), with \(k\leqslant n\) (we may have \(m_{k+1}=\ldots=m_n=0\)).}\footnote{\label{trnote:compatible-basis-positive-coefficients}Translator’s note. The source gives nonnegative integers. As the \(b_i\) are basis elements, the first \(k\) coefficients are positive.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Choose a basis of \(A\), say \(\{v_1,\ldots,\allowbreak v_n\}\), with the following extremal property. The subgroup \(B\) contains an element
+
+\begin{equation*}
+b_1=m_1v_1+s_2v_2+\ldots+s_nv_n
+\end{equation*}
+whose first coefficient \(m_1\) is positive and as small as possible. That is, if we reorder the \(v_i\), choose any other basis of \(A\), or take another element \(b\in B\), a positive first coefficient cannot be smaller than \(m_1\).
+
+We claim that \(m_1\mid s_i\), \(i=2,\ldots,\allowbreak n\). Indeed, if \(s_i=q_i m_1+r_i\), \(0\leqslant r_i<m_1\), then
+
+\begin{equation*}
+b_1=m_1a_1+r_2v_2+\ldots+r_nv_n,
+\end{equation*}
+where \(a_1=v_1+q_2v_2+\ldots+q_nv_n\). Clearly \(\{a_1;v_2,\ldots,\allowbreak v_n\}\) is a basis of \(A\). The extremal property of \(\{v_1,\ldots,\allowbreak v_n\}\) implies that \(r_2=\ldots=r_n=0\). Thus \(b_1=m_1a_1\).
+
+For the same reason,
+
+\begin{equation*}
+b'=m_1'a_1+s_2'v_2+\ldots+s_n'v_n\in B\Longrightarrow m_1\mid m_1',
+\end{equation*}
+and if \(m_1'=qm_1\), then
+
+\begin{equation*}
+b''=b'-qb_1\in\langle v_2,\ldots,v_n\rangle,
+\end{equation*}
+\OriginalAnchor{065}
+so
+
+\begin{equation*}
+A=\langle a_1\rangle\oplus A_1,\qquad B=\langle b_1\rangle+B_1,
+\end{equation*}
+where \(b_1=m_1a_1\) and \(B_1\subseteq A_1:=\langle v_2,\ldots,\allowbreak v_n\rangle\).
+
+If \(B_1=0\), the result follows with \(k=1\). Now suppose \(B_1\ne0\). Thus \(B_1\) is a subgroup of the free abelian group \(A_1\) of rank \(n-1\). By a straightforward induction on rank, the theorem holds for the pair \((A_1,B_1)\). In other words, \(A_1\) contains elements \(a_2,\ldots,\allowbreak a_n\) such that
+
+\begin{equation*}
+A_1=\langle a_2,\ldots,a_n\rangle,\quad B_1=\langle b_2,\ldots,b_k\rangle,\quad
+b_i=m_ia_i,\quad m_{i-1}\mid m_i,\quad i>2.
+\end{equation*}
+Zeros may occur from some point onward, giving \(m_{k+1}=m_{k+2}=\ldots=m_n=0\).
+
+It remains to prove that \(m_1\mid m_2\). Write \(m_2=qm_1+r\), with \(0\leqslant r<m_1\), and temporarily replace \(a_1\) by \(a_1'=a_1+qa_2\). With respect to the basis \(\{a_1',a_2,\ldots,\allowbreak a_n\}\) of \(A\), the element \(b_1+b_2\in B\) has the expression
+
+\begin{equation*}
+b_1+b_2=m_1a_1+(qm_1+r)a_2=m_1a_1'+ra_2.
+\end{equation*}
+If \(r>0\), this contradicts the extremal property of the original basis, or equivalently our choice of \(m_1\). Hence \(r=0\), completing the proof. \BookProofEnd{}
+
+Under the conditions of Theorem \ref{book:statement:2:3:theorem:2} we say that the bases of \(A\) and \(B\) are \emph{compatible}.
+
+\BookStatementStart\BookNumberedStatement{corollary}{book:statement:2:3:corollary:1}\textbf{\BookStatementHead{result}{Corollary \BookStatementValue.}} \emph{Every subgroup \(B\) of a free abelian group \(A\) of rank \(n\) is free of rank \(k\leqslant n\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} If \(B=0\), its rank is zero. If \(B\ne0\), Theorem \ref{book:statement:2:3:theorem:2} gives compatible bases for \(A\) and \(B\).
+
+\begin{equation*}
+A=\langle a_1,\ldots,a_n\rangle,\quad B=\langle b_1,\ldots,b_k\rangle,\quad
+b_i=m_i a_i,\quad 1\leqslant i\leqslant k\leqslant n,
+\end{equation*}
+where \(m_1\mid m_2\), \(m_2\mid m_3\), \(\ldots\), \(m_{k-1}\mid m_k\) (\(m_{k+1}=\ldots=m_n=0\)). Thus every element \(b\in B\) can be written in the form
+
+\begin{equation*}
+b=s_1m_1a_1+s_2m_2a_2+\ldots+s_km_ka_k.
+\end{equation*}
+If for some \(s_1,s_2,\ldots,\allowbreak s_k\in\mathbb Z\), not all zero, we had \(b=0\), this would give a nontrivial linear dependence among the elements of \(\{a_1,\ldots,\allowbreak a_k\}\) with coefficients \(s_1m_1,s_2m_2,\ldots,\allowbreak s_km_k\). This is impossible because \(\{a_1,\ldots,\allowbreak a_k\}\) is part of a basis of \(A\). Hence the generating set \(\{b_1,\ldots,\allowbreak b_k\}\) of \(B\) is independent (or free), and \(B\) is free abelian of rank \(k\leqslant n\). \BookProofEnd{}
+
+We are already familiar with Corollary \ref{book:statement:2:3:corollary:1} for \(n=1\). In \((\mathbb Z,+)\) every nonzero subgroup has the form \(m\mathbb Z\) and is infinite cyclic, hence free of rank 1.
+
+\BookStatementStart\BookNumberedStatement{corollary}{book:statement:2:3:corollary:2}\textbf{\BookStatementHead{result}{Corollary \BookStatementValue.}} \emph{Every homomorphic image \(\varphi(A)\) of a free abelian group \(A\) of rank \(n\) is isomorphic to a group of the form}
+
+\begin{equation*}
+\mathbb Z^{n-k}\oplus Z_{m_1}\oplus\ldots\oplus Z_{m_k},\qquad 0\leqslant k\leqslant n,
+\end{equation*}
+\emph{where \(m_{i-1}\mid m_i\), \(2\leqslant i\leqslant k\).}
+
+\BookStatementStart\OriginalAnchor{066}\textbf{\BookStatementHead{proof}{Proof}.} Let \(B=\operatorname{Ker}\varphi\) be the kernel of the homomorphism \(\varphi\). By the fundamental theorem on homomorphisms (Theorem \ref{book:statement:1:4:theorem:2} in Chapter \ref{book:chapter:1}, § \ref{book:section:1:4}), \(\varphi(A)\cong A/B\). If \(B=0\), the result holds with \(k=0\). If \(B\ne0\), choose compatible bases for \(A\) and \(B\) as in Theorem \ref{book:statement:2:3:theorem:2}. Let
+
+\begin{equation*}
+A=A_1\oplus\ldots\oplus A_n,\qquad B=B_1\oplus\ldots\oplus B_n,
+\end{equation*}
+where
+
+\begin{equation*}
+A_i=\mathbb Za_i,\qquad B_i=B\cap A_i=
+\begin{cases}
+m_i\mathbb Za_i & \text{if } i\leqslant k,\\
+0 & \text{if } i>k.
+\end{cases}
+\end{equation*}
+Taking the quotient of the infinite cyclic group \(\langle a_i\rangle=\mathbb Za_i\) by the subgroup \(m_i a_i\mathbb Z\) gives either the same group \(\langle a_i\rangle\) for \(i>k\), or the cyclic group \(\langle\overline a_i\mid m_i\overline a_i=0\rangle\) of order \(m_i\), isomorphic to \(Z_{m_i}\), for \(i\leqslant k\).
+
+By Theorem \ref{book:statement:1:4:theorem:7} in Chapter \ref{book:chapter:1}, § \ref{book:section:1:4} we have
+
+\begin{equation*}
+\begin{aligned}
+A/B &\cong A_1/B_1\oplus\ldots\oplus A_k/B_k\oplus A_{k+1}/B_{k+1}\oplus\ldots\oplus A_n/B_n\\
+&\cong Z_{m_1}\oplus\ldots\oplus Z_{m_k}\oplus\underbrace{\mathbb Z\oplus\ldots\oplus\mathbb Z}_{n-k}.\hspace{.3em}\square
+\end{aligned}
+\end{equation*}
+\setcounter{subsection}{3}
+\subsection[\BookHeading{The Structure of Finitely Generated Abelian Groups}{The Structure of Finitely Generated Abelian Groups}]{The Structure of Finitely Generated Abelian Groups}
+\label{book:subsection:2:3:4}
+The last corollary of Theorem \ref{book:statement:2:3:theorem:2} essentially answers the main question about finitely generated abelian groups. First we prove a universal property of the free abelian group.
+
+\BookStatementStart\setcounter{booklemma}{2}\BookNumberedStatement{lemma}{book:statement:2:3:lemma:3}\textbf{\BookStatementHead{result}{Lemma \BookStatementValue.}} \emph{Let \(X\) be a generating set of an abelian group \(F\), with \(|X|=n\). The following statements are equivalent.}
+
+\BookHangingLabel{0}{i)}\emph{\(F=F_n^{ab}\) is free abelian, and \(X\) is a set of free generators.}
+
+\BookHangingLabel{0}{ii)}\emph{Every map \(\varphi\) from \(X\) to any abelian group \(A\) induces a homomorphism \(\widetilde\varphi:F\longrightarrow A\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} i) \(\Longrightarrow\) ii). We have \(X=\{x_1,\ldots,\allowbreak x_n\}\) and \(\varphi:X\to A\). Since every element of \(F\) can be written uniquely as \(\sum_i s_i x_i\), the map
+
+\begin{equation*}
+\widetilde\varphi:\sum_i s_i x_i\mapsto\sum_i s_i\varphi(x_i)
+\end{equation*}
+is clearly a homomorphism from \(F\) to \(A\).
+
+\BookHangingLabel{0}{ii)}\(\Longrightarrow\) i). For this implication, take \(A\) to be a free abelian group on a set of generators \(\{a_1,\ldots,\allowbreak a_n\}\) of the same cardinality as \(X\). By hypothesis, the map \(\varphi:x_i\mapsto a_i\) extends to a homomorphism \(\widetilde\varphi:F\to A\). Hence
+\begin{equation*}
+\sum_i s_i x_i=0\Longrightarrow\sum_i s_i a_i=0\Longrightarrow s_i=0,
+\end{equation*}
+so \(x_1,\ldots,\allowbreak x_n\) are free generators and \(F=F_n^{ab}\). \BookProofEnd{}
+
+\OriginalParagraphAnchor{067}%
+The finiteness of \(X\) plays no role in Lemma \ref{book:statement:2:3:lemma:3}, but we have no need to consider infinite sets here.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{Every abelian group on \(n\) generators is a homomorphic image of the free abelian group \(F_n^{ab}\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} This follows immediately from Lemma \ref{book:statement:2:3:lemma:3}. \BookProofEnd{}
+
+Combining Corollary \ref{book:statement:2:3:corollary:2} to Theorem \ref{book:statement:2:3:theorem:2} with Theorem \ref{book:statement:2:3:theorem:3} gives the main result of this section.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} 1) \emph{Every finitely generated abelian group \(A\) is the direct sum of a free abelian group \(F_r^{ab}\) of some rank \(r\geqslant0\) and a finite abelian group.}
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{1}
+\item 
+\emph{Every finite abelian group is the direct sum of some number \(k\) of cyclic groups of orders \(m_1,\ldots,\allowbreak m_k\), where \(m_{i-1}\mid m_i\) for \(1<i\leqslant k\).}
+
+\end{enumerate}
+\setcounter{subsection}{4}
+\subsection[\BookHeading{Other Approaches to the Classification Problem}{Other Approaches to the Classification Problem}]{Other Approaches to the Classification Problem}
+\label{book:subsection:2:3:5}
+Free abelian groups also arise in other settings, which we discuss briefly.
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:2:3:lemma:4}\textbf{\BookStatementHead{result}{Lemma \BookStatementValue.}} \emph{Suppose that the quotient group}
+
+\begin{equation*}
+A/B=\bigoplus_{i=1}^n(A_i/B)
+\end{equation*}
+\emph{is a direct sum and that \(B\) is a direct summand of each subgroup \(A_i\), so \(A_i=B\oplus J_i\). Then \(B\) is a direct summand of \(A\), and}
+
+\begin{equation*}
+A=B\oplus\left(\bigoplus_{i=1}^n J_i\right).
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Clearly \(B\) and all the subgroups \(J_i\) generate \(A\). Suppose \(b+x_1+\ldots+x_n=0\) for some \(b\in B\) and \(x_i\in J_i\). Passing to the quotient modulo \(B\) gives the relation
+
+\begin{equation*}
+\overline x_1+\ldots+\overline x_n=0\qquad (\overline x=x+B).
+\end{equation*}
+By hypothesis, \(A_i/B\) is a direct summand of \(A/B\), so \(\overline x_i=\overline 0\). Thus \(x_i\in B\), that is, \(x_i\in(B\cap J_i)=0\). Hence \(b=0\), so the relation \(b+x_1+\ldots+x_n=0\) can only be trivial. \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:5}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{Let \(A\) be an abelian group and \(B\) a subgroup. If the quotient group \(A/B\) is free abelian, then \(A\) is the direct sum of \(B\) and a free abelian group \(F^{ab}\), so \(A=B\oplus F^{ab}\).}
+
+\BookStatementStart\OriginalAnchor{068}\textbf{\BookStatementHead{proof}{Proof}.} Since \(A/B\) is a direct sum of infinite cyclic groups, Lemma \ref{book:statement:2:3:lemma:4} reduces the proof to the case \(A/B\cong\mathbb Z\). Thus
+
+\begin{equation*}
+A/B=\langle\overline a\rangle\cong\mathbb Z.
+\end{equation*}
+Choose \(0\ne a\in\overline a\), a representative of the coset \(\overline a\) lying outside \(B\). The elements \(ka\) then represent the cosets \(k\overline a\), \(k=0,\pm1,\pm2,\ldots\), so \(A=B\oplus\langle a\rangle\). \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:2:3:definition:unnumbered:p68}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} The torsion subgroup, also called its periodic part, of an abelian group \(A\) is the subgroup \(T(A)\) of all elements of finite order in \(A\).
+
+It is easy to check directly that \(T(A)\) is a subgroup. If \(sa=0\) and \(tb=0\) for \(a,b\in T(A)\), then \(st(\nu a+\mu b)=\nu t(sa)+\mu s(tb)=0\), so \(\nu a+\mu b\in T(A)\).
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:2:3:lemma:5}\textbf{\BookStatementHead{result}{Lemma \BookStatementValue.}} \emph{The quotient group \(A/T(A)\) is torsion-free.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Suppose \(\overline a=a+T(A)\) has finite order in \(A/T(A)\). For some positive integer \(m\) we have \(m\overline a=ma+T(A)=\overline 0\), or equivalently \(ma\in T(A)\). Thus \(n(ma)=0\) for some positive integer \(n\). Since \((nm)a=0\), the definition of the periodic part gives \(a\in T(A)\) and \(\overline a=\overline 0\). \BookProofEnd{}
+
+Now let \(A\) be an abelian group on \(n\) generators. The lemma shows that \(A/T(A)\) is torsion-free. It can clearly be generated by at most \(n\) elements. By Theorem \ref{book:statement:2:3:theorem:1}, \(A/T(A)\cong F_r^{ab}\), \(r\leqslant n\), so it is free abelian. Theorem \ref{book:statement:2:3:theorem:5} gives the decomposition
+
+\begin{equation*}
+A=T(A)\oplus F_r^{ab}.
+\end{equation*}
+We now see that \(T(A)\cong A/F_r^{ab}\), so \(T(A)\) can also be generated by at most \(n\) elements. If \(a_1,\ldots,\allowbreak a_s\) are generators and \(m_1a_1=\ldots=m_sa_s=0\), then \(T(A)\) is clearly a finite group of order \(\leqslant m_1\ldots m_s\). We have proved the following result.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:6}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{Every finitely generated abelian group \(A\) is the direct sum of a finite abelian group \(T(A)\) and a free abelian group \(F_r^{ab}\) of some rank \(r\).}
+
+From Theorem \ref{book:statement:2:3:theorem:4} we already know that \(T(A)\) is a direct sum of cyclic groups. We will now give another approach.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:7}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{Every torsion abelian group \(A\) can be written as a direct sum of \(p\)-groups \(A(p)\) corresponding to distinct primes \(p\). The direct summands \(A(p)\) are uniquely determined by \(A\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Let \(A(p)\) consist of all elements \(x\in A\) whose orders are powers of the prime \(p\) (
+\OriginalAnchor{069}
+possibly \(A(p)=0\)). Then \(A(p)\) is a subgroup of \(A\), since
+
+\begin{equation*}
+\begin{gathered}
+p^kx=0=p^ly,\quad x,y\in A,\quad m=\max(k,l)\\
+\Longrightarrow p^m(x-y)=0\Longrightarrow x-y\in A(p).
+\end{gathered}
+\end{equation*}
+The order of any element of \(A(p_1)+\ldots+A(p_s)\) is not divisible by any prime \(q\) distinct from \(p_1,\ldots,\allowbreak p_s\). Consequently,
+
+\begin{equation*}
+A(q)\cap(A(p_1)+\ldots+A(p_s))=0.
+\end{equation*}
+Thus the subgroups \(A(p)\) generate the direct sum \(\bigoplus_p A(p)\), where the sum ranges over all primes \(p\).
+
+It remains to show that \(A\) is generated by its \(p\)-primary components \(A(p)\). Let \(a\in A\), and let \(|\langle a\rangle|=n=p_1^{k_1}\ldots p_r^{k_r}\) with distinct primes \(p_i\). The integers \(n_i\) defined by \(n=n_ip_i^{k_i}\), \(i=1,\ldots,\allowbreak r\), have greatest common divisor 1, so
+
+\begin{equation*}
+t_1n_1+\ldots+t_rn_r=1
+\end{equation*}
+for some \(t_i\in\mathbb Z\). Thus
+
+\begin{equation*}
+a=\sum_{i=1}^r t_i(n_ia),
+\end{equation*}
+where \(n_ia\in A(p_i)\) because \(p_i^{k_i}(n_ia)=na=0\). We conclude that \(a\in A(p_1)+\ldots+A(p_r)\).
+
+The uniqueness of \(A(p)\) follows immediately from the fact that in any direct sum decomposition \(A=\bigoplus_p A'(p)\), an element outside \(A'(p)\) cannot have order \(p^t\). Thus \(A'(p)\supseteq A(p)\). The reverse inclusion is clear. \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:8}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue} (Frobenius–Stickelberger).} \emph{Every finite abelian group is a direct sum of finitely many cyclic groups of prime-power order.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By Theorem \ref{book:statement:2:3:theorem:7} it suffices to consider finite \(p\)-groups. We prove a claim that is of interest in its own right.
+
+\emph{Let \(A\) be a finite abelian \(p\)-group and let \(a\in A\) be an element of maximal order \(p^k\). Then the cyclic group \(\langle a\rangle\) is a direct summand of \(A\).}
+
+Let \(B\) be maximal among the subgroups of \(A\) satisfying \(B\cap\langle a\rangle=\{0\}\). Then clearly
+
+\begin{equation*}
+H:=\langle B,a\rangle=B\oplus\langle a\rangle.
+\end{equation*}
+Suppose \(H\) is a proper subgroup of \(A\). We can then find an element \(x\in A\) such that \(x\notin H\) but \(px\in H\). Indeed, if \(p^ix\in H\) and \(p^{i-1}x\notin H\), replace \(x\) by \(p^{i-1}x\). We have
+
+\begin{equation*}
+px=b+la\qquad (b\in B,\ l\in\mathbb Z)
+\end{equation*}
+\OriginalAnchor{070}
+and, by maximality of the order \(p^k\),
+
+\begin{equation*}
+p^{k-1}b+p^{k-1}la=p^kx=0.
+\end{equation*}
+The two terms lie in different direct summands of the group, so \(p^{k-1}la=0\). Hence \(p^{k-1}l\) is divisible by \(p^k\), that is, \(l=pj\) for some \(j\in\mathbb Z\). Now put \(y=x-ja\). Then \(py=b\in B\) and \(y\notin H\), so the group \(\langle B,y\rangle\) contains, by maximality of \(B\), a nonzero element \(ra\in\langle a\rangle\).
+
+Write \(ra=b'+sy\), where \(b'\in B\) and \(s\in\mathbb Z\). It follows that \(sy\in B+\langle a\rangle=H\). If \(p\mid s\), then \(sy\in B\) and \(b'+sy=b''\in B\). Hence \(0\ne ra=b''\Longrightarrow B\cap\langle a\rangle\ne0\), a contradiction. Thus \((s,p)=1\). Since \(sy\in H\) and \(py\in H\), it follows that \(y\in H\), another contradiction. Therefore \(A=H\) and \(A=\langle a\rangle\oplus B\), proving the claim.
+
+The proof of Theorem \ref{book:statement:2:3:theorem:8} now follows by choosing an element in \(A\) of maximal order \(p^k\) and writing \(A=\langle a\rangle\oplus B\). Applying the same procedure to \(B\), with \(|B|<|A|\), completes the proof. \BookProofEnd{}
+
+The following uniqueness result complements Theorem \ref{book:statement:2:3:theorem:8}.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:9}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{Suppose a finite abelian \(p\)-group \(A\) is written in two ways as a direct sum of nontrivial cyclic subgroups}\footnote{\label{trnote:primary-decomposition-nontrivial-factors}Translator’s note. Uniqueness counts nontrivial summands. Adjoining a zero subgroup to either sum would change the number of summands.}
+
+\begin{equation*}
+A_1\oplus\ldots\oplus A_r=A=B_1\oplus\ldots\oplus B_s,
+\end{equation*}
+\emph{Then \(r=s\), and the orders \(|A_i|\) agree with the orders \(|B_j|\) after a suitable reordering of the latter.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The theorem is clear when \(|A|=1\) or \(|A|=p\). We use induction on \(|A|\). It is convenient to arrange the components \(A_i\) and \(B_j\) so that their orders are nonincreasing from the outset. Write
+
+\begin{equation}\label{book:equation:2:3:3:1}
+\begin{gathered}
+A_i=\langle a_i\rangle,\qquad |\langle a_i\rangle|=p^{\mu_i},\\
+\mu_1\geqslant\mu_2\geqslant\ldots\geqslant\mu_q>\mu_{q+1}=\ldots=\mu_r=1;
+\end{gathered}
+\end{equation}
+\begin{equation}\label{book:equation:2:3:4:1}
+\begin{gathered}
+B_j=\langle b_j\rangle,\qquad |\langle b_j\rangle|=p^{\nu_j},\\
+\nu_1\geqslant\nu_2\geqslant\ldots\geqslant\nu_t>\nu_{t+1}=\ldots=\nu_s=1.
+\end{gathered}
+\end{equation}
+The set \(pA=\{px\mid x\in A\}\) is a subgroup of \(A\) independent of the choice of decomposition. If
+
+\begin{equation*}
+i_1a_1+\ldots+i_qa_q+\ldots+i_ra_r=x=j_1b_1+\ldots+j_tb_t+\ldots+j_sb_s,
+\end{equation*}
+then (3) and (4) give
+
+\begin{equation*}
+i_1(pa_1)+\ldots+i_q(pa_q)=px=j_1(pb_1)+\ldots+j_t(pb_t).
+\end{equation*}
+Thus we have the two direct sum decompositions
+
+\begin{equation*}
+\langle\tilde a_1\rangle+\ldots+\langle\tilde a_q\rangle=pA=\langle\tilde b_1\rangle+\ldots+\langle\tilde b_t\rangle,
+\end{equation*}
+where \(\tilde a_i=pa_i\) and \(\tilde b_j=pb_j\) are elements of orders \(p^{\mu_i-1}\) and \(p^{\nu_j-1}\), respectively. Since \(|pA|<|A|\), the induction hypothesis gives \(q=t\)
+\OriginalAnchor{071}
+and \(\mu_1-1=\nu_1-1,\ldots,\allowbreak \mu_q-1=\nu_q-1\), whence \(\mu_1=\nu_1,\ldots,\allowbreak \mu_q=\nu_q\). Since
+
+\begin{equation*}
+|A_{q+1}+\ldots+A_r|=p^{r-q},\qquad |B_{t+1}+\ldots+B_s|=p^{s-t},\qquad q=t,
+\end{equation*}
+we obtain
+
+\begin{equation*}
+p^{\mu_1+\ldots+\mu_q}p^{r-q}=|A|=p^{\mu_1+\ldots+\mu_q}p^{s-q}.
+\end{equation*}
+Therefore \(s=r\), completing the proof. \BookProofEnd{}
+
+\setcounter{subsection}{5}
+\subsection[\BookHeading{The Fundamental Theorem of Finite Abelian Groups}{The Fundamental Theorem of Finite Abelian Groups}]{The Fundamental Theorem of Finite Abelian Groups}
+\label{book:subsection:2:3:6}
+For a change, we switch to multiplicative notation, writing products in place of sums and factors in place of summands. Theorems \ref{book:statement:2:3:theorem:7}–\ref{book:statement:2:3:theorem:9} then give the following fundamental result.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:10}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{Every finite abelian group \(A\) is a direct product of cyclic subgroups of prime-power order. Any two such decompositions have the same number of factors of each order.}
+
+Borrowing terminology from the theory of vector spaces, we say that elements \(a_1,\ldots,\allowbreak a_r\) of orders \(d_1,\ldots,\allowbreak d_r\) form a \emph{basis} of an abelian group \(A\) if every element \(x\in A\) can be written uniquely in the form
+
+\begin{equation*}
+x=a_1^{i_1}a_2^{i_2}\ldots a_r^{i_r},\qquad 0\leqslant i_k<d_k,\qquad k=1,\ldots,r.
+\end{equation*}
+In that case we have
+
+\begin{equation}\label{book:equation:2:3:5:1}
+A=\langle a_1\rangle\times\langle a_2\rangle\times\ldots\times\langle a_r\rangle,\qquad |A|=d_1d_2\ldots d_r,
+\end{equation}
+so Theorem \ref{book:statement:2:3:theorem:10} is equivalent to saying that every finite abelian group \(A\) has a basis whose elements have prime-power order, that is, their orders \(d_i\) are powers of primes \(p\) dividing \(|A|\). Moreover, the multiset \(\{d_1,d_2,\ldots,\allowbreak d_r\}\) is independent of the choice of basis of this kind. For this reason the numbers \(d_1,\ldots,\allowbreak d_r\) are called the \emph{invariants}, or elementary divisors, of \(A\). The multiset \(\{d_1,\ldots,\allowbreak d_r\}\) is also called the \emph{type} of the finite abelian group \(A\).
+
+List the invariants in rows corresponding to the distinct prime divisors of \(|A|\).
+
+\begin{equation*}
+\begin{aligned}
+p_1^{m_{11}},\ p_1^{m_{12}},\ \ldots,\ p_1^{m_{1k}};\qquad &m_{11}\leqslant m_{12}\leqslant\ldots\leqslant m_{1k};\\
+p_2^{m_{21}},\ p_2^{m_{22}},\ \ldots,\ p_2^{m_{2k}};\qquad &m_{21}\leqslant m_{22}\leqslant\ldots\leqslant m_{2k};\\
+\cdots\qquad\cdots\qquad\cdots\qquad &\cdots\qquad\cdots\qquad\cdots\\
+p_s^{m_{s1}},\ p_s^{m_{s2}},\ \ldots,\ p_s^{m_{sk}};\qquad &m_{s1}\leqslant m_{s2}\leqslant\ldots\leqslant m_{sk};
+\end{aligned}
+\end{equation*}
+Let \(k\) be the length of the longest row. Pad each shorter row with leading ones to make every row have length \(k\).\footnote{\label{trnote:invariant-factor-padding}Translator’s note. Leading ones keep each row’s exponents in nondecreasing order, so the invariant factors obtained by multiplying each column satisfy \(m_{i-1}\mid m_i\). Example \ref{book:statement:2:3:example:5} uses this convention.}
+
+The integers
+
+\begin{equation*}
+m_i=p_1^{m_{1i}}p_2^{m_{2i}}\ldots p_s^{m_{si}},\qquad i=1,2,\ldots,k,
+\end{equation*}
+\OriginalAnchor{072}
+are called the invariant factors (or \emph{invariant multipliers}) of the abelian group \(A\). By construction,
+
+\begin{equation}\label{book:equation:2:3:6:1}
+|A|=m_1m_2\ldots m_k,\qquad m_{i-1}\mid m_i;\qquad 1<i\leqslant k.
+\end{equation}
+Looking back at Corollary \ref{book:statement:2:3:corollary:2} to Theorem \ref{book:statement:2:3:theorem:2}, we see that we have already encountered invariant factors. We rewrite the decomposition \eqref{book:equation:2:3:5:1} in the form
+
+\begin{equation*}
+A=\bigl(\langle a_{11}\rangle\times\ldots\times\langle a_{s1}\rangle\bigr)\times\ldots\times\bigl(\langle a_{1k}\rangle\times\ldots\times\langle a_{sk}\rangle\bigr),
+\end{equation*}
+and pass to the decomposition
+
+\setcounter{equation}{5}\begin{equation}\label{book:equation:2:3:6:2}
+A=\langle u_1\rangle\times\langle u_2\rangle\times\ldots\times\langle u_k\rangle
+\end{equation}
+with cyclic direct factors of orders \(m_1,m_2,\ldots,\allowbreak m_k\). To do this, set
+
+\begin{equation*}
+u_i=a_{1i}a_{2i}\ldots a_{si},\qquad 1\leqslant i\leqslant k,
+\end{equation*}
+and apply Proposition \ref{book:statement:2:3:proposition:2} or implication (1).
+
+If \(A\) is a primary group, the direct decompositions \eqref{book:equation:2:3:5:1} and \eqref{book:equation:2:3:6:2} clearly coincide. In general, decomposition \eqref{book:equation:2:3:6:2} uses at most as many factors as \eqref{book:equation:2:3:5:1} (\(k\leqslant r\leqslant sk\)). It also exhibits an element \(u_k\) of greatest order \(m:=m_k\). The orders of all other elements of \(A\) divide \(m\). The integer \(m\) is called the \emph{exponent} of \(A\). \emph{A finite abelian group \(A\) is cyclic if and only if its exponent equals its order \(|A|\).}
+
+The last statement is the key to the following result about fields.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:11}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{Let \(F\) be any field and let \(A\) be a finite subgroup of the multiplicative group \(F^*\). Then \(A\) is cyclic.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} If \(A\) were not cyclic, the preceding result would give \(m<|A|\), where \(m\) is its exponent, so \(a^m=1\quad\forall a\in A\). The polynomial \(X^m-1\) would then have, in \(F\), more than \(m\) roots, which is impossible. Hence \(A\) is cyclic. \BookProofEnd{}
+
+An abelian group \(A\) with given invariant factors \(m_1,m_2,\ldots,\allowbreak m_k\) is easy to construct. In additive notation, take the direct sum of the cyclic groups \(Z_{m_1},\ldots,\allowbreak Z_{m_k}\) as before. The number of pairwise nonisomorphic abelian groups of a given order \(N\) can be determined quite explicitly. For example, \emph{the number of nonisomorphic abelian groups of order} \(N=p^n\) (\emph{with \(p\) prime}) \emph{is the number} \(p(n)\) \emph{of partitions written in nonincreasing order},
+
+\begin{equation*}
+n=n_1+n_2+\ldots+n_l,\qquad n_1\geqslant n_2\geqslant\ldots\geqslant n_l,\qquad 1\leqslant l\leqslant n.
+\end{equation*}
+We met the integer-valued function \(p(n)\) when describing conjugacy classes in the symmetric group \(S_n\) (see Exercise \ref{book:statement:1:3:exercise:4} in Chapter \ref{book:chapter:1}, § \ref{book:section:1:3}).
+\OriginalAnchor{073}
+An abelian group of order \(p^n\) and exponent \(p\) (that is, with invariants \(p,\ldots,\allowbreak p\)) is usually called an \emph{elementary abelian group}. Returning to additive notation, we observe that an abelian group \(A\) with \(pA=0\) (\(p\) prime) is a vector space over the finite field \(\mathbb F_p\) of \(p\) elements. Indeed, identify the elements of \(\mathbb F_p\) with the residue classes \(\overline k\) modulo \(p\) (\(\mathbb F_p=Z_p\)) and set \(\overline ka:=ka\), \(a\in A\). This gives an action of \(\mathbb F_p\) on \(A\) that makes \(A\) a vector space over \(\mathbb F_p\). The action is well defined because \(\overline k=\overline{k'}\) implies \((k-k')a=l(pa)=0\). A decomposition of \(A\) as a direct sum of cyclic subgroups corresponds to a direct sum decomposition of the vector space into one-dimensional subspaces [IA II, Chapter 1, basis theorem]. Thus
+
+\begin{equation*}
+A\cong Z_p^n=Z_p\oplus\ldots\oplus Z_p.
+\end{equation*}
+The example in Chapter \ref{book:chapter:1} shows how many choices of one-dimensional summands there are even when \(n=2\). The group \(Z_p^2\) has \(p(p+1)\) distinct ordered decompositions.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:3:example:4}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} We list all abelian groups of orders 16 and 36.
+
+\begin{equation*}
+\begin{gathered}
+|A|=16=2^4,\qquad p(4)=5,\\
+Z_{16},\quad Z_8\oplus Z_2,\quad Z_4\oplus Z_4,\quad Z_4\oplus Z_2\oplus Z_2,\quad Z_2^4=Z_2\oplus Z_2\oplus Z_2\oplus Z_2,
+\end{gathered}
+\end{equation*}
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.29000\linewidth}>{\raggedright\arraybackslash}p{0.29000\linewidth}>{\raggedright\arraybackslash}p{0.29000\linewidth}}
+\textbf{\(\lvert A\rvert=36=2^2\cdot3^2\)} & \textbf{Elementary divisors} & \textbf{Invariant factors}\\
+\hline
+\(Z_4\oplus Z_9\cong Z_{36}\) & 4, 9 & 36\\
+\(Z_2\oplus Z_2\oplus Z_9\cong Z_2\oplus Z_{18}\) & 2, 2, 9 & 18, 2\\
+\(Z_4\oplus Z_3\oplus Z_3\cong Z_3\oplus Z_{12}\) & 4, 3, 3 & 12, 3\\
+\(Z_2\oplus Z_2\oplus Z_3\oplus Z_3\cong Z_6\oplus Z_6\) & 2, 2, 3, 3 & 6, 6\\
+\end{longtable}\endgroup
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:3:example:5}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let us express the group \(Z_{72}\oplus Z_{84}\) in terms of invariant factors. First decompose each cyclic summand into its cyclic primary components.
+
+\begin{equation*}
+Z_{72}=Z_8\oplus Z_9,\qquad Z_{84}=Z_4\oplus Z_3\oplus Z_7.
+\end{equation*}
+Next, collect the primary components for each prime \(p\).
+
+\begin{equation*}
+Z_{72}\oplus Z_{84}=(Z_4\oplus Z_8)\oplus(Z_3\oplus Z_9)\oplus Z_7
+\end{equation*}
+(a direct sum of Sylow \(p\)-subgroups). It remains to pad the 7-primary component on the left with the trivial summand \(Z_1\) and then take one cyclic summand of smallest order from each primary component and repeat with the remaining summands.
+
+\begin{equation*}
+Z_{72}\oplus Z_{84}=(Z_4\oplus Z_3)\oplus(Z_8\oplus Z_9\oplus Z_7)=Z_{12}\oplus Z_{504}.
+\end{equation*}
+The same procedure applied to the group \(Z_{36}\oplus Z_{168}\) gives the same result. Thus
+
+\begin{equation*}
+Z_{72}\oplus Z_{84}=Z_{36}\oplus Z_{168}
+\end{equation*}
+\OriginalAnchor{074}
+(strictly speaking, all the equalities above should be written using \(\cong\)). In particular, both groups have exponent 504.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:2:3:exercise:1}Show that in a finite abelian group \(A\), for every \(d\mid|A|\) there is at least one subgroup of order \(d\) (the converse of Lagrange’s theorem).
+
+\BookExerciseStart{2}{}{book:statement:2:3:exercise:2}Show that, when suitably ordered, the invariants of any subgroup divide the corresponding invariants of the abelian group.
+
+\BookExerciseStart{3}{}{book:statement:2:3:exercise:3}If \(A\oplus A\cong B\oplus B\), where \(A\) and \(B\) are finite abelian groups, then \(A\cong B\).
+
+\BookExerciseStart{4}{}{book:statement:2:3:exercise:4}If \(A,B,C\) are finite abelian groups and \(A\oplus C\cong B\oplus C\), then \(A\cong B\).
+
+\BookExerciseStart{5}{}{book:statement:2:3:exercise:5}Every finite abelian group whose order \(n\) is divisible by no square of an integer \(>1\) is cyclic.
+
+\BookExerciseStart{6}{}{book:statement:2:3:exercise:6}List all nonisomorphic abelian groups of order 72.
+
+\BookExerciseStart{7}{}{book:statement:2:3:exercise:7}Are the groups \(Z_{12}\oplus Z_{72}\) and \(Z_{18}\oplus Z_{48}\) isomorphic?
+
+\BookExerciseStart{8}{}{book:statement:2:3:exercise:8}State and prove the theorem on finitely generated abelian groups in terms of integer matrices (matrices with entries in \(\mathbb Z\)). Use appropriate elementary operations on these matrices.
+
+\BookExerciseStart{9}{}{book:statement:2:3:exercise:9}Prove that the index of a subgroup \(A\subseteq F_n^{ab}\) in the free abelian group \(F_n^{ab}\) of rank \(n\) is finite if and only if \(\operatorname{rank} A=n\).
+
+\setcounter{section}{3}
+\section[\BookHeading{Linear Lie Groups}{Linear Lie Groups}]{Linear Lie Groups}
+\BookSectionLabel{book:section:2:4}
+\setcounter{subsection}{0}
+\subsection[\BookHeading{Definitions and Examples}{Definitions and Examples}]{Definitions and Examples}
+\label{book:subsection:2:4:1}
+Formally, a \emph{Lie group} \(G\) is a \emph{differentiable manifold} (of class \(C^2\), or even of class \(C^\infty\), in which case it is \emph{smooth}) with a group structure for which multiplication \((x,y)\mapsto xy\) and inversion \(x\mapsto x^{-1}\) are smooth.
+
+A \emph{homomorphism} \(\Phi:G\to H\) from a Lie group \(G\) to a Lie group \(H\) must also be a smooth map between the underlying manifolds. The same requirement applies to the more specific notions of an \emph{isomorphism} of Lie groups and an \emph{automorphism} of a Lie group. The manifolds in question are most often real or complex, giving \emph{real} or \emph{complex} Lie groups, respectively.
+
+A manifold structure includes a topology, so Lie groups are \emph{topological groups}. In other words, multiplication \(gh\) and inversion \(g^{-1}\) are continuous in this topology. We assume familiarity with connectedness, local connectedness, and compactness of topological spaces. In particular, a topological group is called \emph{compact} if its underlying space has the Borel–Lebesgue finite-subcover property.
+
+A rigorous definition of a Lie group is fairly involved, as it combines the notions of a group, a topological space, and a differentiable
+\OriginalAnchor{075}
+manifold. Moreover, the definition of a \emph{Lie subgroup} \(H\subset G\) requires \(H\) to be a \emph{submanifold}, a new notion here. Near the identity (the element \(e\in H\)), it is given by the local coordinates \(x_1,\ldots,\allowbreak x_n\) on \(G\) that satisfy the system
+
+\begin{equation}\label{book:equation:2:4:1:1}
+f_i(x_1,\ldots,x_n)=0,\qquad 1\leqslant i\leqslant m.
+\end{equation}
+We assume that
+
+\begin{equation*}
+\operatorname{rank}\left.\left\|\frac{\partial f_i}{\partial x_j}\right\|\right|_e=m.
+\end{equation*}
+Transporting this condition on (1) by left translations to any point \(h\in H\) gives \(H\) the structure of an \((n-m)\)-dimensional manifold. A Lie group \(G\) is often studied locally in a suitable neighborhood of the identity \(e\in G\). The full definition would take us too far afield. Since our interest is in the classical linear groups, we can regard these groups as Lie groups from the outset and set aside much of the general theory.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:4:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} \((\mathbb R^n,+)\) is a Lie group.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:4:example:2}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let \(V\) be a finite-dimensional vector space over \(\mathfrak K\) (\(\mathfrak K=\mathbb R\) or \(\mathfrak K=\mathbb C\)). The familiar group \(\operatorname{Aut}V\) of automorphisms of \(V\) is the open subset of \(\operatorname{Hom}(V,V)\) determined by \(\det\ne0\). Thus \(\operatorname{Aut}V\) is a smooth manifold. Composition of automorphisms is smooth. If \(A=(a_{ij})\) and \(B=(b_{jk})\), then \(AB=C=(c_{ik})\), where \(c_{ik}=\sum_j a_{ij}b_{jk}\). Likewise, Cramer’s formulas show that \(x\mapsto x^{-1}\) is smooth. Hence \(\operatorname{Aut}V\) is a Lie group of dimension \(n^2\) over \(\mathfrak K\). We denote its matrix realization over \(\mathfrak K\) by \(\mathrm{GL}(n,\mathfrak K)\) or \(\mathrm{GL}_n(\mathfrak K)\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:4:example:3}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} For the group \(\mathrm{SL}(n,\mathfrak K)\), the system \eqref{book:equation:2:4:1:1} reduces to a single equation
+
+\begin{equation*}
+\det X=1,\qquad X=(x_{ij})\in\mathrm{GL}(n,\mathfrak K),
+\end{equation*}
+where the condition \(\partial(\det X)/\partial x_{11}|_{X=E}=1\) is clearly satisfied. Thus \(\mathrm{SL}(n,\mathfrak K)\) is a Lie group of dimension \(n^2-1\) over \(\mathfrak K\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:4:example:4}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} We know from [IA II, Chapter 3] that the orthogonal group \(\mathrm O(n)\subset\mathrm{GL}(n,\mathbb R)\) is defined by the bilinear relations
+
+\begin{equation*}
+f_{ij}(X)=\sum_k x_{ik}x_{jk}=\delta_{ij}
+\end{equation*}
+of which there are \(m=n(n+1)/2\). One easily checks that the minor of order \(m\) of the matrix \(\|\partial f_{ij}/\partial x_{st}\|\) corresponding to the variables \(x_{st}\) with \(s\leqslant t\) is nonzero at \(E\). Thus \(\mathrm O(n)\) is a Lie group of dimension \(n^2-m=n(n-1)/2\).
+
+The subgroup \(\mathrm{SO}(n)\) has the same dimension, since near the identity it coincides with \(\mathrm O(n)\). More precisely, as a topological space \(\mathrm O(n)\) splits into two connected components. One contains \(E\) and the other contains \(\operatorname{diag}(-1,1,\ldots,\allowbreak 1)\). By continuity of the determinant, any \(X\in\mathrm O(n)\) sufficiently close to \(E\) satisfies \(\det X=1\).\footnote{\label{trnote:orthogonal-group-components}Translator’s note. The source identifies the second component by \(-E\). Since \(\det(-E)=(-1)^n\), this choice works for odd \(n\).}
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:4:example:5}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} The definition of the unitary group \(\mathrm U(n)\subset\mathrm{GL}(n,\mathbb C)\) in [IA II, Chapter 3] is analogous to that of \(\mathrm O(n)\) if we regard \(\mathrm{GL}(n,\mathbb C)\) as a real group depending on \(2n^2\) parameters. Separating the real and imaginary parts of the \(n(n+1)/2\) sesquilinear relations gives \(2n(n-1)/2+n=n^2\) smooth functions. At \(X=E\), the corresponding matrix also has rank \(n^2\). Hence \(\mathrm U(n)\) is a Lie group of dimension \(2n^2-n^2=n^2\).
+
+\OriginalParagraphAnchor{076}%
+Since \(\det X=e^{i\varphi}\) for \(X\in\mathrm U(n)\), with \(\varphi\in\mathbb R\), the group \(\mathrm{SU}(n)\) is a Lie group of dimension \(n^2-1\).
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{Curves in Matrix Groups}{Curves in Matrix Groups}]{Curves in Matrix Groups}
+\label{book:subsection:2:4:2}
+Curves, tangent vectors, and related notions can be considered in topological vector spaces. For example, in analysis and geometry a \emph{curve} in a finite-dimensional real vector space \(V\) is a continuous map \(\Gamma:(\alpha,\beta)\to V\), where \((\alpha,\beta)\) is an interval in \(\mathbb R\). The unit circle \(S^1\) centered at the origin of Cartesian coordinates, for instance, is the curve \(\varphi\mapsto(\cos\varphi,\sin\varphi)\), \(\varphi\in[0,2\pi)\). The space \(V\) is usually given the structure of an affine or Euclidean space. Let \(V=\langle\mathbf e_1,\ldots,\allowbreak \mathbf e_n\rangle\). Write the curve in parametric form as \(\Gamma_t=(\gamma_1(t),\ldots,\allowbreak \gamma_n(t))\), where \(\gamma_i(t)\) is a real-valued function for each \(i=1,\ldots,\allowbreak n\). The curve \(\Gamma\) is \emph{differentiable} at \(t\in(\alpha,\beta)\) if all the functions \(\gamma_i(t)\) are differentiable there. In that case the derivatives \(\gamma_1'(t),\ldots,\allowbreak \gamma_n'(t)\) exist, and
+
+\begin{equation*}
+\Gamma_t':=\frac{d\Gamma_t}{dt}=(\gamma_1'(t),\ldots,\gamma_n'(t))
+\end{equation*}
+is a uniquely determined vector in \(V\), called the \emph{tangent vector} to \(\Gamma\) at \(\Gamma_t\), or the \emph{velocity vector} at time \(t\). To simplify the notation, we will speak of a smooth curve \(\Gamma_t\), identifying the function with its value.
+
+Now let \(V=M_n(\mathbb R)\) or \(M_n(\mathbb C)\), viewed as vector spaces of dimensions \(n^2\) and \(2n^2\), respectively. Suppose the curve \(\Gamma_t\) in \(M_n(\mathfrak K)\), where \(\mathfrak K=\mathbb R\) or \(\mathfrak K=\mathbb C\), lies entirely in a matrix group \(G\subset M_n(\mathfrak K)\). In other words, \(\Gamma_t\in G\quad\forall t\in(\alpha,\beta)\). It is then natural to speak of a \emph{curve in} or \emph{on the group} \(G\). At any \(t=t_0\), the value \(\Gamma_{t_0}\) is a point of the curve in \(M_n(\mathfrak K)\), represented by a matrix. Given two parametrized curves \(A_t=(a_{ik}(t))\), \(B_t=(b_{kj}(t)):(\alpha,\beta)\to G\) in the group \(G\), define their product \(C_t=A_tB_t\) by
+
+\begin{equation}\label{book:equation:2:4:2:1}
+C_t=(c_{ij}(t)),\qquad c_{ij}(t):=\sum_{k=1}^n a_{ik}(t)b_{kj}(t),\qquad t\in(\alpha,\beta).
+\end{equation}
+We will examine all differentiable curves in the classical matrix groups that pass through the identity \(E\), and all their tangent vectors at that point. We regard \(M_n(\mathbb C)\) as a real vector space of dimension \(2n^2\).
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:4:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{Let \(G\subset\mathrm{GL}(n,\mathfrak K)\) be a matrix group. The following statements hold.}
+
+\BookHangingLabel{0}{i)}\OriginalAnchor{077}\emph{If \(A_t\), \(B_t:(\alpha,\beta)\to G\) are two differentiable curves in \(G\), their product \(C_t=A_tB_t\) is also differentiable, and}
+\begin{equation*}
+\frac{dC_t}{dt}=(A_tB_t)'=A_t'B_t+A_tB_t'.
+\end{equation*}
+\BookHangingLabel{0}{ii)}\emph{Let \(T=L(G)\) be the set of all tangent vectors \(A_0'\) to curves \(A_t\) in \(G\), defined near the parameter value \(t=0\), with \(A_0=E\). Then \(L(G)\) is a real vector subspace of \(M_n(\mathfrak K)\).}\footnote{\label{trnote:matrix-group-real-tangent-space}Translator’s note. The real parameter gives the tangent space its real linear structure. For example, the tangent space of \(\mathrm U(1)\) is \(i\mathbb R\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The first statement follows by differentiating the defining relation \eqref{book:equation:2:4:2:1}.
+
+\BookHangingLabel{0}{ii)}Let \(A_0',B_0'\in T\). Then \((AB)_0=A_0B_0=EE=E\), and by i) the set \(T\) contains the vector
+\begin{equation*}
+(AB)_0'=A_0'B_0+A_0B_0'=A_0'E+EB_0'=A_0'+B_0'.
+\end{equation*}
+Thus \(T\) is an additive group.
+
+Now let \(\lambda\) be any real scalar and let \(A_0'\in T\). Consider the curve \(B_t=A_{\lambda t}\) near \(t=0\). Clearly \(B_0=A_0=E\), and \(B_t\) is differentiable with \(B_0'=\lambda A_0'\). Since \(B_0'\in T\) by construction, we have \(\lambda A_0'\in T\). \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:2:4:definition:unnumbered:p77}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} The vector space \(T=L(G)\) is called the \emph{tangent space to the group \(G\) at \(E\)}.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:4:example:6}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let \(G=\mathrm{GL}(n,\mathbb R)\). Since \(\det:M_n(\mathbb R)\to\mathbb R\) is continuous and \(\det E=1\), we can choose \(\varepsilon>0\) small enough that the ball of radius \(\varepsilon\) centered at \(E\) has the following property. Every matrix \(A\) in the ball satisfies \(\det A\ne0\), that is, \(A\in G\). Now take any matrix \(B\in M_n(\mathbb R)\) (that is, any vector in a real vector space of dimension \(n^2\)). Define a curve \(B_t\) in \(M_n(\mathbb R)\) by
+
+\begin{equation*}
+B_t=tB+E.
+\end{equation*}
+We have \(B_0=E\), \(B_0'=B\), and for small \(t\) the matrices \(B_t\) lie in \(G\). Thus the tangent space \(L(\mathrm{GL}(n,\mathbb R))\) is \(M_n(\mathbb R)\) and has dimension \(n^2\). Similarly, the tangent space \(L(\mathrm{GL}(n,\mathbb C))\) has dimension over \(\mathbb R\) equal to \(2n^2\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:4:example:7}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} For the group \(\mathrm{SL}(n,\mathbb R)\), we must choose in the \(\varepsilon\)-ball centered at \(E\) only matrices \(A\) with \(\det A=1\). For any matrix \(B\in M_n(\mathbb R)\) of trace zero and a small parameter \(t\), we define a curve \(B_t\) using the matrix exponential [IA II, Chapter 7, § 1].
+
+\begin{equation*}
+B_t=\exp(tB).
+\end{equation*}
+Then \(B_0=E\), \(B_t'=B\exp(tB)\), \(B_0'=B\), and \(\det B_t=\exp(\operatorname{tr}(tB))=1\). Conversely, if \(X_t\) is a curve in \(\mathrm{SL}(n,\mathbb R)\) with \(X_0=E\), differentiating \(\det X_t=1\) at \(t=0\) gives \(\operatorname{tr}X'_0=0\). The tangent space therefore consists of the trace-zero matrices and has dimension \(n^2-1\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:4:example:8}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Example \ref{book:statement:2:4:example:4} shows that the tangent spaces to the manifolds, or Lie groups, \(\mathrm O(n)\) and \(\mathrm{SO}(n)\) agree at \(E\). Let \(B_t\) be any curve in \(\mathrm{SO}(n)\) with tangent vector \(B_0'\) at \(E\). By definition, \(B_s\,{}^tB_s=E\). Differentiating gives \(B_0'+{}^tB_0'=0\), which shows that every tangent vector is skew-symmetric.
+
+Conversely, if \(A\) is any skew-symmetric matrix, the curve \(A_s=\exp(sA)\) issuing from \(E\) (\(A_0=E\)) has, at \(E\), tangent vector \(A_0'=A\). Every point of the curve \(A_s\) is an orthogonal matrix of determinant 1 [IA II,
+\OriginalAnchor{078}
+Chapter 7]. Thus \(L(\mathrm{SO}(n))=\mathfrak{so}(n)\) is the space of all skew-symmetric matrices, of dimension \(n(n-1)/2\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:4:example:9}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} For the unitary group \(\mathrm U(n)\), replace \(\mathfrak{so}(n)\) by the space \(\mathfrak u(n)\) of skew-Hermitian matrices (over \(\mathbb R\)). The reasoning used in Example \ref{book:statement:2:4:example:8} then shows that \(L(\mathrm U(n))\) has real dimension \(n^2\). For \(\mathrm{SU}(n)\) the additional tracelessness condition gives the tangent space \(\mathfrak{su}(n)\) of real dimension \(n^2-1\).
+
+We previously defined the dimension of a linear Lie group by the number of independent parameters specifying the underlying differentiable manifold. We now have the following result.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:4:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{Let \(G\) be one of the classical linear Lie groups \(\mathrm{GL}(n,\mathfrak K)\), \(\mathrm{SL}(n,\mathfrak K)\), \(\mathrm O(n)\), \(\mathrm{SO}(n)\), \(\mathrm U(n)\), \(\mathrm{SU}(n)\), with \(\mathfrak K=\mathbb R\) or \(\mathfrak K=\mathbb C\). Let \(L(G)\) be its tangent space at \(E\).}
+
+\emph{Then \(\dim_{\mathbb R}G=\dim_{\mathbb R}L(G)\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Compare Examples \ref{book:statement:2:4:example:2}–\ref{book:statement:2:4:example:5} with Examples \ref{book:statement:2:4:example:6}–\ref{book:statement:2:4:example:9}. \BookProofEnd{}
+
+The symplectic group would also belong on this list. We have agreed to omit it for simplicity.
+
+\setcounter{subsection}{2}
+\subsection[\BookHeading{The Differential of a Homomorphism}{The Differential of a Homomorphism}]{The Differential of a Homomorphism}
+\label{book:subsection:2:4:3}
+For any homomorphism \(\Phi:G\to H\) of matrix groups \(G\), \(H\) and any smooth curve \(\Gamma_t\) in \(G\), we have a corresponding curve \((\Phi\circ\Gamma)_t=\Phi(\Gamma_t)\) in \(H\). It is natural to call \(\Phi\) \emph{smooth} if all the curves \(\Phi\circ\Gamma_t\) are smooth.
+
+\BookStatementStart\BookStatementLabel{book:statement:2:4:definition:unnumbered:p78}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} Given a smooth homomorphism \(\Phi:G\to H\) of matrix Lie groups and a tangent vector \(\Gamma_0'\) to \(G\) at \(E\), we assign a tangent vector \(d\Phi(\Gamma_0')\) to \(H\) at \(E\) by setting
+
+\begin{equation}\label{book:equation:2:4:3:1}
+d\Phi(\Gamma_0')=(\Phi\circ\Gamma)_0'.
+\end{equation}
+The map \(d\Phi:L(G)\to L(H)\) defined by \eqref{book:equation:2:4:3:1} is called the \emph{differential}, or \emph{tangent map}, of the homomorphism \(\Phi\).\footnote{\label{trnote:lie-differential-definition-independence}Translator’s note. In local coordinates at the identity, the chain rule makes \((\Phi\circ\Gamma)'_0\) depend only on \(\Gamma'_0\). The source proof forms linear combinations of group curves and treats the homomorphism as linear. The proof below uses a product of curves within the group.}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:4:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{The following statements hold for matrix groups.}
+
+\BookHangingLabel{0}{i)}\emph{The differential of a group homomorphism is a linear map between the tangent spaces.}
+
+\BookHangingLabel{0}{ii)}\emph{If \(\Phi:G\to H\) and \(\Psi:H\to K\) are smooth homomorphisms, then}
+\begin{equation*}
+d(\Psi\Phi)=d\Psi\cdot d\Phi.
+\end{equation*}
+\BookHangingLabel{0}{iii)}\emph{A smooth isomorphism \(\Phi:G\to H\) induces a linear isomorphism \(d\Phi:L(G)\to L(H)\), and \(\dim G=\dim H\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Let \(A_0',B_0'\in L(G)\) and \(\mu,\nu\in\mathbb R\). Put \(C_t=A_{\mu t}B_{\nu t}\). The product rule gives \(C'_0=\mu A'_0+\nu B'_0\). Differentiating \(\Phi(C_t)=\Phi(A_{\mu t})\Phi(B_{\nu t})\) at zero gives
+
+\begin{equation*}
+\begin{aligned}
+d\Phi(\mu A_0'+\nu B_0')&=(\Phi\circ C)_0'\\
+&=\mu(\Phi\circ A)_0'+\nu(\Phi\circ B)_0'\\
+&=\mu d\Phi(A_0')+\nu d\Phi(B_0').
+\end{aligned}
+\end{equation*}
+\OriginalAnchor{079}
+This proves i).
+
+For ii), first note that the composition \(\Psi\Phi\) is a smooth homomorphism, so \(d(\Psi\Phi)\) is defined. We have
+
+\begin{equation*}
+d(\Psi\Phi)(A_0')=((\Psi\Phi)\circ A)_0'=d\Psi(\Phi\circ A)_0'=d\Psi\cdot d\Phi(A_0').
+\end{equation*}
+Finally, to see why \(d\Phi\) is an isomorphism, note that \(\Phi^{-1}\Phi\) is the identity map. By ii), \(d\Phi^{-1}\cdot d\Phi:L(G)\to L(G)\) is the identity map, so \(d\Phi\) is injective and \(d\Phi^{-1}\) is surjective. Since \(\Phi\Phi^{-1}\) is also the identity map, \(d\Phi^{-1}\) is injective and \(d\Phi\) is surjective. This completes the proof. \BookProofEnd{}
+
+We state the following theorem about Lie groups without proof. See [34] for details.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:4:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{A homomorphism from a connected Lie group to any Lie group is uniquely determined by its differential.}
+
+\setcounter{subsection}{3}
+\subsection[\BookHeading{The Lie Algebra of a Lie Group}{The Lie Algebra of a Lie Group}]{The Lie Algebra of a Lie Group}
+\label{book:subsection:2:4:4}
+We know from \mbox{[IA II]} what a Lie algebra \(\mathcal L\) is. Since the product of elements \(\mathbf x,\mathbf y\in\mathcal L\) is conventionally written \([\mathbf x,\mathbf y]\), we use the usual notation for the commutator of elements \(g,h\in G\) of a Lie group, namely \((g,h)=ghg^{-1}h^{-1}\). Recall that the Lie bracket is linear in each argument, skew-symmetric, and satisfies the Jacobi identity
+
+\begin{equation}\label{book:equation:2:4:4:1}
+[[\mathbf x,\mathbf y],\mathbf z]+[[\mathbf y,\mathbf z],\mathbf x]+[[\mathbf z,\mathbf x],\mathbf y]=0.
+\end{equation}
+Examples \ref{book:statement:2:4:example:6}–\ref{book:statement:2:4:example:9} and [IA II, Chapter 7] show that the tangent spaces of the classical linear Lie groups carry Lie algebra structures. We now examine how multiplication in the group is related to the Lie bracket in its Lie algebra, in the more general setting of arbitrary connected Lie groups.
+
+Let \(G\) be a connected Lie group with identity \(e\), and let \(L(G)\) be its tangent space at \(e\). We define the bracket \([g_0',h_0']\) of the tangent vectors \(g_0',h_0'\in L(G)\) to the curves \(g_t,h_s\), \(0\leqslant s,t\leqslant1\), in \(G\) issuing from \(e:g_0=e=h_0\) by
+
+\begin{equation}\label{book:equation:2:4:5:1}
+[g_0',h_0']:=\left.\frac{\partial^2}{\partial t\,\partial s}(g_t,h_s)\right|_{t=s=0}.
+\end{equation}
+Setting
+
+\begin{equation*}
+f(t,s)=(g_t,h_s),
+\end{equation*}
+we see that \(f(t,0)=e\) and that
+
+\begin{equation*}
+q_t'=\left.\frac{\partial}{\partial s}f(t,s)\right|_{s=0}\in L(G)
+\end{equation*}
+is the tangent vector to the curve \(q:s\to f(t,s)\), while
+
+\begin{equation*}
+\left.\frac{\partial^2}{\partial t\,\partial s}f(t,s)\right|_{t=s=0}
+\end{equation*}
+\OriginalAnchor{080}
+is the tangent vector to the curve \(q_t'\) in \(L(G)\). The commutator \((\Gamma_t,\Delta_s)\) of elements of an \(n\)-dimensional group \(G\) with coordinates \((x_1,\ldots,\allowbreak x_n)\) and \((y_1,\ldots,\allowbreak y_n)\) is expressed by differentiable functions \(f_i(x_1,\ldots,\allowbreak x_n,y_1,\ldots,\allowbreak y_n)\), \(1\leqslant i\leqslant n\). These functions \(f_i\) are determined by the group and apply to any pair of elements. Thus the bracket \([g_0',h_0']\) has the explicit expression
+
+\begin{equation}\label{book:equation:2:4:6:1}
+[g_0',h_0']_i=\left.\sum_{j,k}\frac{\partial^2 f_i}{\partial x_j\,\partial y_k}\right|_{(e,e)}(g_0')_j(h_0')_k.
+\end{equation}
+It follows from \eqref{book:equation:2:4:6:1} that the partial derivative in \eqref{book:equation:2:4:5:1} is independent of the coordinates chosen and that the bracket is linear in each argument.\footnote{\label{trnote:lie-bracket-coordinate-independence}Translator’s note. Since \(f(t,0)=f(0,s)=e\), both first partial derivatives vanish at the origin. The terms involving them in the second-order chain rule then vanish, and the mixed partial derivative transforms as a tangent vector.}
+
+The relation \((a,b)=(b,a)^{-1}\) is easy to check and shows that the bracket (5) is skew-symmetric. The Jacobi identity \eqref{book:equation:2:4:4:1} is somewhat harder to prove, but the argument simplifies for linear Lie groups, including ones outside the classical family. Let \(L(G)\subset M_n(\mathfrak K)\), where \(\mathfrak K=\mathbb R\) or \(\mathfrak K=\mathbb C\). For any two matrices \(X,Y\in L(G)\), which are tangent vectors to the curves \(\exp(tX),\exp(sY)\in G\), a direct calculation with power series gives, up to terms of degree \(\geqslant3\),\footnote{\label{trnote:matrix-exponential-in-the-lie-group}Translator’s note. For \(X\in L(G)\), the left-invariant vector field \(g\mapsto gX\) has an integral curve through \(E\). In the ambient matrix space it solves \(g'(t)=g(t)X\), \(g(0)=E\), so it equals \(\exp(tX)\) near zero.}
+
+\begin{equation*}
+\exp(tX)\exp(sY)=E+tX+sY+tsXY+\frac{t^2}{2}X^2+\frac{s^2}{2}Y^2+\ldots\in G,
+\end{equation*}
+and hence
+
+\begin{equation*}
+\begin{aligned}
+(\exp(tX),\exp(sY))&=\bigl(E+tX+sY+tsXY+\tfrac{t^2}{2}X^2+\tfrac{s^2}{2}Y^2+\ldots\bigr)\\
+&\quad\times\bigl(E-tX-sY+tsXY+\tfrac{t^2}{2}X^2+\tfrac{s^2}{2}Y^2+\ldots\bigr)\\
+&=E+ts(XY-YX)+t^2sU(X,Y,t,s)+ts^2V(X,Y,t,s),
+\end{aligned}
+\end{equation*}
+where \(\deg_{X,Y}U(X,Y,t,s)\geqslant3\) and \(\deg_{X,Y}V(X,Y,t,s)\geqslant3\). Formula \eqref{book:equation:2:4:5:1} now gives
+
+\begin{equation*}
+\begin{aligned}
+[X,Y]&=\left.\frac{\partial^2}{\partial t\,\partial s}\bigl(E+ts(XY-YX)+t^2sU(X,Y,t,s)+ts^2V(X,Y,t,s)\bigr)\right|_{t=s=0}\\
+&=XY-YX,
+\end{aligned}
+\end{equation*}
+so the abstractly defined bracket \([X,Y]\) agrees with the familiar formula \([X,Y]=XY-YX\). The Jacobi identity clearly holds for this bracket. We have therefore proved the following result.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:4:theorem:5}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{The tangent algebra of every linear Lie group carries the structure of a Lie algebra with bracket}
+\OriginalAnchor{081}
+\emph{\([X,Y]=XY-YX\).}
+
+\setcounter{subsection}{4}
+\subsection[\BookHeading{The Logarithm}{The Logarithm}]{The Logarithm}
+\label{book:subsection:2:4:5}
+For matrix groups, the exponential map \(\exp:L(G)\to G\) has a counterpart, the \emph{logarithm map}
+
+\begin{equation}\label{book:equation:2:4:7:1}
+\log X=(X-E)-\frac{(X-E)^2}{2}+\frac{(X-E)^3}{3}-\frac{(X-E)^4}{4}+\ldots,
+\end{equation}
+defined for any real \(n\times n\) matrix \(X\) sufficiently close to \(E\). To see this, set \(Y:=X-E=(y_{ij})\), assuming \(|y_{ij}|<\varepsilon\). A simple induction on \(k\) gives the estimate \(|(Y^k)_{ij}|\leqslant n^{k-1}\varepsilon^k\). For \(\varepsilon<1/n\), each entry of \eqref{book:equation:2:4:7:1} satisfies the bound\footnote{\label{trnote:matrix-log-series-proof}Translator’s note. The source attempts a ratio test. Separate upper bounds on the terms give no bound on their ratio. The estimates here instead give a convergent majorant.}
+
+\begin{equation*}
+\sum_{k\geqslant1}\frac{|(Y^k)_{ij}|}{k}
+\leqslant\frac{1}{n}\sum_{k\geqslant1}\frac{(n\varepsilon)^k}{k}<\infty.
+\end{equation*}
+Thus the series (7) converges for any matrix \(X\) with \(|(X-E)_{ij}|<1/n\).
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:4:theorem:6}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{In \(M_n(\mathbb R)\), take sufficiently small neighborhoods \(U_E\) of \(E\) and \(U_0\) of zero, with \(\log\) defined on \(U_E\) and \(\exp(U_0)\subset U_E\). The following statements hold.}
+
+\BookHangingLabel{0}{i)}\(\exp\log X=X\), \(X\in U_E\), and \(\log\exp Y=Y\), \(Y\in U_0\).
+
+\BookHangingLabel{0}{ii)}\emph{If \(A\) and \(B\) commute and are close to \(E\), then}
+\begin{equation*}
+\log(AB)=\log A+\log B.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The proof of i) is the same as in the scalar case. For ii), \(\log A\) and \(\log B\) commute because they are power series in the commuting matrices \(A-E\) and \(B-E\). Taking \(A,B\) sufficiently close to \(E\), we have \(\exp(\log(AB))=AB=(\exp(\log A))(\exp(\log B))=\exp(\log A+\log B)\). It remains to use the fact that \(\exp\) is bijective near 0. \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:2:4:remark:unnumbered}{Remarks}\textbf{\BookStatementHead{neutral}{Remarks}.} 1) A \emph{one-parameter subgroup} of a linear Lie group \(G\) is a smooth homomorphism \(\sigma:\mathbb R\to G\). Since \(\sigma(t)=(\sigma(t/n))^n\), the map \(\sigma\) is determined by its values near \(0\in\mathbb R\). The example in [IA II, Chapter 7] of a one-parameter group \(\sigma:t\mapsto\exp(tA)\) defined by a square matrix \(A\) is in a sense general, since \(G\) is locally generated by the curves \(\exp(tA)\), \(A\in L(G)\).
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{1}
+\item 
+A \emph{linear representation} of a Lie group \(G\) is a differentiable homomorphism \(\Phi:G\to\mathrm{GL}(V)\), where \(V\) is a vector space over \(\mathbb R\) or \(\mathbb C\). By definition, the entries of the matrices \(\Phi_g\) are differentiable functions of \(g\in G\). The real or complex structures on \(G\) and \(V\) allow several variants (see, for example, [1]). A linear representation of a connected compact Lie group is uniquely determined by its differential. The irreducible representations of \(\mathrm{SU}(2)\) in Chapter \ref{book:chapter:3} and of its Lie algebra \(\mathfrak{su}(2)\) in Chapter \ref{book:chapter:4} illustrate this.\footnote{\label{trnote:connected-lie-representation-differential}Translator’s note. Theorem \ref{book:statement:2:4:theorem:4} requires connectedness. For example, the trivial and sign representations of \(C_2\) are distinct and both have zero differential. Uniqueness also leaves open which Lie algebra representations integrate to the given group.}
+
+\end{enumerate}
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\OriginalAnchor{082}
+\BookExerciseStart{1}{}{book:statement:2:4:exercise:1}Show that for every one-parameter subgroup \(\sigma\) of \(\mathrm{GL}(n,\mathbb R)\) there is a matrix \(A\in M_n(\mathbb R)\) such that \(\sigma(t)=\exp(tA)\).
+
+\BookExerciseStart{2}{}{book:statement:2:4:exercise:2}The automorphisms of the Lie algebra \(L(G)\) of a given linear Lie group \(G\) themselves form a linear Lie group \(\operatorname{Aut}(L(G))\). If \(\Gamma_t\) is a curve in \(\operatorname{Aut}(L(G))\), then \(\Gamma_t[\mathbf a,\mathbf b]=[\Gamma_t\mathbf a,\Gamma_t\mathbf b]\). Differentiating at \(t=0\) and setting \(\mathcal D=\left(\frac{d}{dt}\Gamma_t\right)_{t=0}\), with \(\Gamma_0=E\), gives
+
+\begin{equation*}
+\mathcal D[\mathbf a,\mathbf b]=[\mathcal D\mathbf a,\mathbf b]+[\mathbf a,\mathcal D\mathbf b],
+\end{equation*}
+\BookExerciseContinue{}which is why \(\mathcal D\) is called a \emph{derivation} of the Lie algebra \(L(G)\). We have already encountered this notion in \mbox{[IA II]}.
+
+\BookExerciseContinue{}Prove that if \(\mathcal D\) is a derivation of the Lie algebra \(L(G)\), then \(\exp\mathcal D\) is an automorphism of it.

@@ -1,0 +1,337 @@
+\chapter[\BookHeading{习题解答与提示}{习题解答与提示}]{习题解答与提示}
+\OriginalAnchor{254}
+编号 \textbf{\(p\)。\(q\)。\(r\)} 对应第 \textbf{\(p\)} 章第 \textbf{\(q\)} 节的第 \textbf{\(r\)} 题。
+
+\BookExerciseAnswer{book:statement:1:1:exercise:3}{1.1.3.} 这些矩阵构成的群同构于 \(Q_8\)。
+
+\BookExerciseAnswer{book:statement:1:1:exercise:4}{1.1.4.} 否。
+
+\BookExerciseAnswer{book:statement:1:2:exercise:1}{1.2.1.} 取 \(g\in G\setminus H\)。由于指数为 \(2\)，左陪集 \(gH\) 与右陪集 \(Hg\) 都等于 \(G\setminus H\)。
+
+\BookExerciseAnswer{book:statement:1:3:exercise:1}{1.3.1.} 取 \(H\) 为稳定子 \(G_1\)，它固定点 \(1\in\Omega\)。利用分解式 (3)，令 \(\sigma(i)=g_iG_1\)。
+
+\BookExerciseAnswer{book:statement:1:3:exercise:3}{1.3.3.} 注意，群 \(P\) 中的所有元素都具有形式 \(g=A^iB^jC^k\)，其中
+\begin{equation*}
+A=\begin{pmatrix}1&1&0\\0&1&0\\0&0&1\end{pmatrix},\qquad
+B=\begin{pmatrix}1&0&0\\0&1&1\\0&0&1\end{pmatrix},\qquad
+C=\begin{pmatrix}1&0&1\\0&1&0\\0&0&1\end{pmatrix};
+\end{equation*}
+如果 \(g\notin Z(P)\)，则 \(C_P(g)=\langle g\rangle Z(P)\)，\(|C_P(g)|=p^2\)。
+
+\BookExerciseAnswer{book:statement:1:3:exercise:4}{1.3.4.} 若 \(\sigma\in S_n\)，且 \(\pi=\pi_1\ldots\pi_m\)，则
+\begin{equation*}
+\sigma\pi\sigma^{-1}=\sigma\pi_1\sigma^{-1}\ldots\sigma\pi_m\sigma^{-1};
+\end{equation*}
+此外，对每个轮换有
+\begin{equation*}
+\sigma(i_1i_2\ldots i_k)\sigma^{-1}=\bigl(\sigma(i_1)\sigma(i_2)\ldots\sigma(i_k)\bigr)
+\end{equation*}
+其中 \((i_1,i_2,\ldots,\allowbreak i_k)\) 是任意长为 \(k\) 的轮换。
+
+\BookExerciseAnswer{book:statement:1:3:exercise:8}{1.3.8.} 在和式 \(\sum N(g)\) 中，每个元素 \(x\in\Omega\) 被计数 \(|\operatorname{St}(x)|\) 次。因此，含有 \(x\) 的整条轨道对 \(\sum N(g)\) 的总贡献为
+\begin{equation*}
+(G:\operatorname{St}(x))\times|\operatorname{St}(x)|=|G|.
+\end{equation*}
+\noindent \BookExerciseAnswer{book:statement:1:3:exercise:9}{1.3.9.}\par\nopagebreak
+\BookHangingLabel{0}{1)}如果 \(D(a)\) 是群，那么 \(e\in D(a)\)，因此 \(ea=a^{-1}e\)，即 \(a^2=e\) 和 \(D(a)=C(a)\)。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{1}
+\item 
+如果 \(D(a)\) 为空集，则 \(E(a)=C(a)\cup D(a)\) 就是群，所以以下只考虑 \(D(a)\) 非空的情形。注意 \(xa=a^{-1}x\Longrightarrow a^{-1}x^{-1}=x^{-1}a\)。因此
+
+\end{enumerate}
+\begin{equation*}
+x\in D(a)\Longleftrightarrow x^{-1}\in D(a),\qquad xa=a^{-1}x\Longleftrightarrow ax=xa^{-1}.
+\end{equation*}
+由于 \(C(a)\) 和 \(D(a)\) 对取逆封闭，\(E(a)\) 也对取逆封闭。
+
+如果 \(x,y\in C(a)\)，那么 \(xy\in C(a)\)。如果 \(x,y\in D(a)\)，那么
+\begin{equation*}
+axy=xa^{-1}y=xya,
+\end{equation*}
+即 \(xy\in C(a)\subset E(a)\)。若 \(x\in D(a)\)，\(y\in C(a)\)，则
+\begin{equation*}
+axy=xa^{-1}y=xya^{-1},
+\end{equation*}
+\OriginalParagraphAnchor{255}%
+因此 \(xy\in D(a)\subset E(a)\)。交换两类所属的次序时，对逆元应用以上结论即可。又有 \(e\in C(a)\subset E(a)\)，故结论成立。
+
+\BookExerciseAnswer{book:statement:1:4:exercise:9}{1.4.9.} 计算阶数为 2 的元素个数，或参考习题 \ref{book:statement:1:4:exercise:8} 的结果。
+
+\BookExerciseAnswer{book:statement:1:4:exercise:12}{1.4.12.} \(aba=ba^2b=ba^{-1}b\Longrightarrow ab^2=aba\cdot a^{-1}b=ba^{-1}b\cdot a^{-1}b=ba^{-1}\cdot aba=b^2a\)。 由此可得出 \(ab=ba\)，进而结合其他关系得到 \(b=e\)。
+
+\BookExerciseAnswer{book:statement:1:4:exercise:13}{1.4.13.} 任意矩阵 \(A=(a_{ij})\)（大小为 \(n\times n\)）按列可写成 \((a_{ij})=(A^{(1)},\ldots,\allowbreak A^{(n)})\)。定义映射 \(f:S_n\longrightarrow GL(n)\) 如下。
+\begin{equation*}\label{book:equation:0:0:star:2}
+\pi\mapsto f(\pi)=(E^{(\pi 1)},\ldots,E^{(\pi n)}),
+\tag{*}
+\end{equation*}
+其中 \(E^{(i)}\) 是第 \(i\) 列，此处取 \(E\) 为单位矩阵。因此，\(f(\pi)\) 是 \(n\times n\) 置换矩阵，即每一行和每一列中恰好有一个 1，其余位置均为 0。显然，\(f(\pi)\in\mathrm{GL}(n)\)。
+
+设 \(\sigma,\tau\) 为任意置换，\(\pi=\sigma\tau\) 为其乘积。根据定义，第 \(i\) 行（矩阵 \(f(\sigma)=(a_{is})\)）与第 \(j\) 列（矩阵 \(f(\tau)=(b_{kl})\)）的唯一非零项分别为 \(a_{i,\sigma^{-1}i}=1\) 和 \(b_{\tau j,j}=1\)。因此，对于矩阵 \(f(\sigma)f(\tau)=(c_{ij})\)，条件 \(c_{ij}\ne0\) 等价于条件 \(\sigma^{-1}i=\tau j\)，即 \(i=\sigma\tau j=\pi j\)，而这正是 \(f(\sigma)f(\tau)=f(\sigma\tau)\) 的含义。由此可知，\(f\) 为同态映射。
+
+由 \eqref{book:equation:0:0:star:2} 可知 \(\operatorname{Ker}f=e\)，因为 \(f(\pi)=E\Longrightarrow\pi=e\)。因此，\(f\) 是单同态。
+
+最后，把行列式写作列向量的交错函数 \(g(A^{(1)},\ldots,\allowbreak A^{(n)})=\det A\)。把 \(E^{(1)},\ldots,\allowbreak E^{(n)}\) 按 \eqref{book:equation:0:0:star:2} 重排，再利用置换符号 \(\varepsilon_\pi\) 的定义和 \(S_n\) 在 \(g\) 上的作用，得到
+\begin{equation*}
+\begin{aligned}
+\det f(\pi)&=g(E^{(\pi 1)},\ldots,E^{(\pi n)})\\
+&=\varepsilon_\pi\,g(E^{(1)},\ldots,E^{(n)})=\varepsilon_\pi\det E=\varepsilon_\pi.
+\end{aligned}
+\end{equation*}
+因此，\(\det f(\pi)=\varepsilon_\pi\)。
+
+以 \(n=3\) 为例：
+\begin{equation*}
+\begin{aligned}
+e&\mapsto\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix},&
+(12)&\mapsto\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix},&
+(13)&\mapsto\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix},\\
+(23)&\mapsto\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix},&
+(123)&\mapsto\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix},&
+(132)&\mapsto\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}.
+\end{aligned}
+\end{equation*}
+\BookExerciseAnswer{book:statement:2:2:exercise:3}{2.2.3.} 群 \(S_4\) 的中心平凡，\(\mathrm{SL}(2,3)\) 的中心阶为 2。群 \(A_4\) 与 \(\mathrm{PSL}(2,3)\) 同构。
+
+\BookExerciseAnswer{book:statement:2:2:exercise:4}{2.2.4.} 群 \(G\) 的阶为 \(pq\)，其中 \(p<q\)。它必有正规西洛 \(q\)-子群，因为 \(N_q=1+kq\) 必整除 \(G\) 的阶。
+
+\OriginalParagraphAnchor{256}%
+这迫使 \(k=0\)。若 \(N_p=1\)，两个西洛子群都正规且交集平凡，故 \(G\cong C_p\times C_q\cong C_{pq}\)。若 \(N_p=1+lp=q\)，则西洛 \(p\)-子群不正规，故该群非阿贝尔。反过来，若 \(p\mid(q-1)\)，取 \(C_p\) 在 \(C_q\) 上的非平凡作用，就得到非阿贝尔半直积 \(C_q\rtimes C_p\)。
+
+\BookExerciseAnswer{book:statement:2:2:exercise:6}{2.2.6.} 最值得注意的是 \(|G|=30\)。由西洛定理，至少有一个西洛子群 \(G_p\) 正规。否则 \(N_5=6\)、\(N_3=10\)，群中便有 24 个五阶元素和 20 个三阶元素，超过群的阶。
+
+\BookExerciseAnswer{book:statement:2:3:exercise:9}{2.3.9.} 应用相容基定理。两群秩相同时，还可证明 \((F_n^{ab}:A)=|\det C|\)，其中 \(C\) 是从 \(F_n^{ab}\) 的基到 \(A\) 的基的过渡矩阵。
+
+\BookExerciseAnswer{book:statement:2:4:exercise:1}{2.4.1.} 在零点附近取局部矩阵对数，令 \(\Gamma_t=\log\sigma(t)\)。于是 \(\Gamma_t\) 是 \(M_n(\mathbb R)\) 中的一段曲线，满足 \(\sigma(t)=\exp(\Gamma_t)\)。若 \(\Gamma_0'=A\)，要证明 \(\Gamma_t\) 是 \(M_n(\mathbb R)\) 中通过原点的一段直线，即 \(\Gamma_t=tA\)。固定 \(t\)，有\footnote{\label{trnote:one-parameter-subgroup-local-logarithm}译者注。矩阵对数只需在单位矩阵附近取局部分支。当 \(t\)、\(s\) 都充分接近零时，\(\sigma(t)\) 与 \(\sigma(s)\) 彼此交换，乘积的局部对数等于两者局部对数之和。得到 \(\sigma(t)=\exp(tA)\) 的局部等式后，对任意实数 \(t\) 取充分大的正整数 \(m\)，再用 \(\sigma(t)=\sigma(t/m)^m\)，即得全局等式。}
+\begin{equation*}
+\begin{aligned}
+\Gamma_t'&=\lim_{s\to0}\frac{\Gamma_{t+s}-\Gamma_t}{s}=\lim_{s\to0}\frac{\log\sigma(t+s)-\log\sigma(t)}{s}\\
+&=\lim_{s\to0}\frac{\log(\sigma(t)\sigma(s))-\log\sigma(t)}{s},
+\end{aligned}
+\end{equation*}
+由于 \(\sigma\) 是单参数子群，\(t+s=s+t\) 说明两矩阵可交换。在上述局部范围内，可交换矩阵乘积的对数等于两者对数之和。因而
+\begin{equation*}
+\Gamma_t'=\lim_{s\to0}\frac{\log\sigma(s)}{s}=\Gamma_0'.
+\end{equation*}
+可见导数 \(\Gamma_t'\) 在 \(t\) 接近零时恒定，故这段曲线是直线。单参数子群的性质把局部表达式延伸到所有参数值。反过来，对 \(\mathrm{GL}(n,\mathbb R)\) 在单位元处的任意给定切向量取相应的矩阵指数，即得以它为初速度的单参数子群。
+
+\BookExerciseAnswer{book:statement:2:4:exercise:2}{2.4.2.} 设 \(\mathcal D\) 是李代数 \(L(G)\) 的导子。令 \(c_t=[(\exp(t\mathcal D))\mathbf a,(\exp(t\mathcal D))\mathbf b]\)，则
+\begin{equation*}
+\begin{aligned}
+\frac{d}{dt}c_t&=[\mathcal D(\exp(t\mathcal D))\mathbf a,(\exp(t\mathcal D))\mathbf b]
++[(\exp(t\mathcal D))\mathbf a,\mathcal D(\exp(t\mathcal D))\mathbf b]\\
+&=\mathcal D[(\exp(t\mathcal D))\mathbf a,(\exp(t\mathcal D))\mathbf b]=\mathcal Dc_t.
+\end{aligned}
+\end{equation*}
+微分方程
+\begin{equation*}
+\frac{d}{dt}c_t=\mathcal Dc_t
+\end{equation*}
+在初始条件 \(c_0=[\mathbf a,\mathbf b]\) 下，唯一解为
+\begin{equation*}
+c_t=(\exp(t\mathcal D))[\mathbf a,\mathbf b].
+\end{equation*}
+可见 \(\exp(t\mathcal D)\) 保持李括号，因此是李代数自同构。
+
+\BookExerciseAnswer{book:statement:3:1:exercise:2}{3.1.2.} 是的。
+
+\BookExerciseAnswer{book:statement:3:2:exercise:1}{3.2.1.} 将等式 \(e^{i\alpha t}\overline{e^{i\alpha t}}=1\) 两边对 \(t\) 求导，再取 \(t=0\)。
+
+\BookExerciseAnswer{book:statement:3:3:exercise:1}{3.3.1.} 参看第 \ref{book:chapter:1} 章第 \ref{book:section:1:2} 节定理 \ref{book:statement:1:2:theorem:2} 的证明。
+
+\BookExerciseAnswer{book:statement:3:3:exercise:2}{3.3.2.} 二阶元素构成一个含 \(15\) 个元素的共轭类，故每个二阶元素的中心化子阶为 \(60/15=4\)。又因 \(\mathbf I\) 没有四阶元素，每个西洛 \(2\)-子群都是克莱因四元群，并等于任一非单位元的中心化子。故每个二阶元素恰在一个西洛 \(2\)-子群中，共有 \(15/3=5\) 个这样的子群，见图 \ref{book:figure:06}。
+
+\OriginalAnchor{257}
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{06}{}
+\end{minipage}\end{figure}
+
+这五个西洛子群都是四阶群，任意两个的交集只有 \(e\)。群 \(\mathbf I\) 以共轭作用置换这五个子群。由于 \(\mathbf I\) 是单群，这个非平凡作用必忠实（见习题 \ref{book:statement:3:3:exercise:1}）。
+
+\BookExerciseAnswer{book:statement:3:3:exercise:3}{3.3.3.} 对同态 \(\Phi:\mathrm{SU}(2)\longrightarrow\mathrm{SO}(3)\) 应用同态定理。
+
+\BookExerciseAnswer{book:statement:3:3:exercise:7}{3.3.7.} 用本章开头问题 2 中计算项链数的思路。
+
+\BookExerciseAnswer{book:statement:3:4:exercise:1}{3.4.1.} 若 \(\Phi\) 与 \(\Psi\) 等价，先取相互对应的基，使两个表示的矩阵相同。特征标与基的选取无关。将关系式 (4) 和 (5) 改写为
+\begin{equation*}
+|G|^{-1}\sum_g\psi_{jj_0}(g)\varphi_{i_0i}(g^{-1})
+=\delta_{\Phi,\Psi}\frac{\delta_{ji}\delta_{j_0i_0}}{\chi_\Phi(e)}.
+\end{equation*}
+将上述等式两边同时乘以 \(\psi_{kj}(h)\)，并对 \(j\) 求和。利用 \(\sum_j\psi_{kj}(h)\psi_{jj_0}(g)=\psi_{kj_0}(hg)\)，得到
+\begin{equation*}
+|G|^{-1}\sum_g\psi_{kj_0}(hg)\varphi_{i_0i}(g^{-1})
+=\delta_{\Phi,\Psi}\frac{\psi_{ki}(h)\delta_{j_0i_0}}{\chi_\Phi(e)}
+\end{equation*}
+令 \(j_0=k\)、\(i_0=i\)，再对 \(i\) 和 \(k\) 求和，即得特征标的关系式。
+
+\BookExerciseAnswer{book:statement:3:4:exercise:3}{3.4.3.} 设 \(\Phi\) 是不可约表示，\(h\) 是 \(G\) 的元素。由群的交换性，\(\Phi(g)\Phi(h)=\Phi(h)\Phi(g)\quad\forall g\in G\)。在舒尔引理中取 \(\sigma=\Phi(h)\)，得到 \(\Phi(h)=\lambda_h\mathcal E\)。任意 \(h\in G\) 均如此，所以不可约表示 \(\Phi\) 只能是一维的。
+
+\BookExerciseAnswer{book:statement:3:4:exercise:5}{3.4.5.} 由题设，\(B\Phi_gB^{-1}=\Psi_g\) 对某个矩阵 \(B=(b_{ij})\in\mathrm{GL}(n,\mathbb C)\) 成立。将运算 \(A\mapsto A^*={}^t\overline A\) 用于 \(B\Phi_g=\Psi_gB\)，得到 \(\Phi_g^{-1}B^*=B^*\Psi_g^{-1}\)，从而 \(\Phi_g^{-1}B^*B=B^*B\Phi_g^{-1}\)。由舒尔引理，\(B^*B=\lambda\mathcal E\)。由于 \(B\) 可逆，\(\lambda=\sum_{k=1}^n|b_{ki}|^2=\mu\overline\mu\) 为正，因而可取非零的 \(\mu\in\mathbb C\)。此时 \(C=\mu^{-1}B\) 就是所求的酉矩阵。
+
+\BookExerciseAnswer{book:statement:3:4:exercise:6}{3.4.6.} 不妨把 \(G\) 视为矩阵群 \(G\subset\mathrm{GL}(n,\mathbb C)\)，其中 \(n\) 是表示的维数。设
+\begin{equation*}
+C(G)=\{M\in M_n(\mathbb C)\mid MX=XM\quad\forall X\in G\}
+\end{equation*}
+\OriginalParagraphAnchor{258}%
+是群 \(G\) 在 \(M_n(\mathbb C)\) 中的中心化子。由复数域上的舒尔引理，\(C(G)\) 只含标量矩阵，故 \(Z(G)\) 同构于 \(\mathbb C^\times\) 的一个有限子群。由 \mbox{[IA I]} 知，这样的子群总是循环群。
+
+\BookExerciseAnswer{book:statement:3:4:exercise:7}{3.4.7.} 解答比题面更短。只须注意
+\begin{equation*}
+\chi_\Phi(g)=\operatorname{tr}\Phi_g=\operatorname{tr}C_g\Phi_gC_g^{-1}=\operatorname{tr}\Psi_g=\chi_\Psi(g)\quad\forall g\in G,
+\end{equation*}
+即表示 \(\Phi\) 与 \(\Psi\) 的特征标相同。现在只需应用定理 \ref{book:statement:3:4:theorem:2} 的\hyperref[book:statement:3:4:corollary:unnumbered:p114]{推论}。
+
+\BookExerciseAnswer{book:statement:3:5:exercise:2}{3.5.2.} 由 \(a^\tau(\chi_1\chi_2)=a^\tau(\chi_1)a^\tau(\chi_2)\) 可知，\(a^\tau\) 是群 \(\widehat A\) 的特征标。又因 \((aa')^\tau=a^\tau(a')^\tau\)，所以 \(\tau\) 是从 \(A\) 到 \(\widehat{\widehat A}\) 的同态。注意到
+\begin{equation*}
+\operatorname{Ker}\tau=\{a\in A\mid a^\tau(\chi)=\chi(a)=1\quad\forall\chi\in\widehat A\}\Longrightarrow\operatorname{Ker}\tau=e,
+\end{equation*}
+这里用到有限阿贝尔群的特征标能分离各点。又有 \(|\widehat{\widehat A}|=|\widehat A|=|A|\Longrightarrow\tau\) 是同构。
+
+\BookExerciseAnswer{book:statement:3:5:exercise:7}{3.5.7.} 5, 1, \(-1\), 0, 0.
+
+\BookExerciseAnswer{book:statement:3:6:exercise:2}{3.6.2.} 记 \(R=x^2+y^2+z^2\)。乘以 \(R^j\) 给出 \(H_{m-2j}\) 到 \(R^jH_{m-2j}\) 的 \(\mathrm{SO}(3)\)-等变同构。这些子空间不可约，且维数各异，故其和是直和。再比较总维数，即得
+\begin{equation*}
+P_m=H_m\oplus(x^2+y^2+z^2)H_{m-2}\oplus(x^2+y^2+z^2)^2H_{m-4}\oplus\ldots
+\end{equation*}
+\BookExerciseAnswer{book:statement:3:6:exercise:4}{3.6.4.} 由 \(\mathrm{SO}(3)\) 的单性，若 \(\tau\) 非平凡，则 \(\tau\) 是二维忠实表示。但 \(\mathbf O\cong S_4\) 有多个二阶元素，而 \(\mathrm{SU}(2)\) 中唯一的二阶元素是 \(-E\)。所以 \(\tau|_{\mathbf O}\) 不可能忠实。
+
+\BookExerciseAnswer{book:statement:4:1:exercise:1}{4.1.1.} 显然，\(J\) 是 \(Q_M(\mathbb Z)\) 的真理想。若 \(c/d\in L\setminus J\)，则 \(c\notin p\mathbb Z\)，从而 \(d/c\in Q_M(\mathbb Z)\)。凡含有 \(J\) 之外元素的理想 \(L\) 都含有 \(1=(c/d)\odot(d/c)\)，因而等于整个环 \(Q_M(\mathbb Z)\)。所以每个真理想都包含于 \(J\)，即 \(J\) 是唯一极大理想。\footnote{\label{trnote:localization-answer-unique-maximal}译者注。解答用到的可逆性适用于 \(J\) 外的所有元素，因此可直接排除任何不包含于 \(J\) 的真理想。}
+
+\BookExerciseAnswer{book:statement:4:2:exercise:8}{4.2.8.} 取八次本原单位根 \(\alpha\)，它在代数闭包 \(\Omega_p\) 中，底域是 \(\mathbb F_p\)。由于 \(\alpha^4=-1\)，故 \(\alpha^2+\alpha^{-2}=0\)；此外，\(\alpha^5=-\alpha\)，\(\alpha^{-5}=-\alpha^{-1}\)，从而 \(\alpha^5+\alpha^{-5}=-(\alpha+\alpha^{-1})\)。令 \(\beta=\alpha+\alpha^{-1}\)，则有 \(\beta^2=\alpha^2+\alpha^{-2}+2=2\)，因此
+\begin{equation*}
+\begin{aligned}
+p\equiv\pm1\pmod8&\Longrightarrow\beta^p=\alpha^p+\alpha^{-p}=\alpha+\alpha^{-1}=\beta\\
+&\Longrightarrow1=\beta^{p-1}=(\beta^2)^{(p-1)/2}=2^{(p-1)/2}\Longrightarrow\left(\frac2p\right)=1.
+\end{aligned}
+\end{equation*}
+类似地，
+\begin{equation*}
+\begin{aligned}
+p\equiv\pm5\pmod8&\Longrightarrow\beta^p=\alpha^p+\alpha^{-p}=\alpha^5+\alpha^{-5}\\
+&=-(\alpha+\alpha^{-1})=-\beta\Longrightarrow-1=\beta^{p-1}=2^{(p-1)/2}\Longrightarrow\left(\frac2p\right)=-1.
+\end{aligned}
+\end{equation*}
+\OriginalAnchor{259}
+\BookExerciseAnswer{book:statement:4:2:exercise:9}{4.2.9.} 先设 \(n=1\)，且 \(f(x)=\sum_{i=0}^m a_ix^i\)、\(a_m\ne0\)，则\footnote{\label{trnote:multiplicative-polynomial-hint-constant-case}译者注。从 \(i=0\) 起求和，以涵盖常数解 \(f=1\)。由乘性及 \(f\) 非零可知 \(f(E)=1\)，所以限制到标量矩阵所得的 \(g\) 也非零。乘性应理解为形式多项式恒等式，或在无限底域上逐点验证，见本题的李文威提示。}
+\begin{equation*}
+f(xy)=\sum_{i=0}^m a_ix^iy^i=f(x)f(y)=f(x)\left(\sum_{i=0}^m a_iy^i\right),
+\end{equation*}
+其中 \(x,y\) 是独立变量。比较 \(y^m\) 的系数，有 \(a_mx^m=f(x)a_m\)，从而 \(f(x)=x^m\)。在一般情形令 \(g(x)=f(x\cdot E)\)，则 \(g(xy)=g(x)g(y)\)。由此可应用 \(n=1\) 的情形，得到 \(g(x)=x^s\)。由于 \(X\cdot X^\vee=(\det X)\cdot E\)，故
+\begin{equation*}
+f(X)f(X^\vee)=f((\det X)E)=g(\det X)=(\det X)^s.
+\end{equation*}
+但 \(f(X)\), \(f(X^\vee)\) 和 \(\det X\) 是关于 \(x_{ij}\), \(1\leqslant i,j\leqslant n\) 的多项式，而 \(\det X\) 是不可约的（参见 [IA I, 第 5 章 § 3, 习题 7]）。由定理 \ref{book:statement:4:2:theorem:4}，任意有限多个变量的多项式环都是唯一因子分解整环，故 \(f(X)=c(\det X)^m\)，其中 \(c\) 是常数。又由 \(f(XY)=f(X)f(Y)\Longrightarrow c^2=c\)，又因 \(c\ne0\)，故 \(c=1\)。
+
+\BookExerciseAnswer{book:statement:4:4:exercise:2}{4.4.2.} 显然，\((1,0)\) 是 \(A\oplus A\) 中的双边单位元。设 \(e=(0,1)\)。根据定义，\(e^2=-1\)。由于 \((x,0)e=(0,x)\)，将元素 \(x\in A\) 与 \((x,0)\in A\oplus A\) 等同，就可写成 \((x,y)=x+ye\)。在 \(A\oplus A\) 中，把共轭定义为 \(\overline{(x,y)}=(\overline x,-y)\) 给出，即 \(\overline{x+ye}=\overline x-ye\)。若 \(a=x+ye\)，\(b=u+ve\)，则
+\begin{equation*}
+\overline{ab}=\overline{xu}+\overline{(ye)u}+\overline{x(ve)}+\overline{(ye)(ve)}
+=\overline u\,\overline x-\overline u(ye)-(ve)\overline x+(ve)(ye)=\overline b\,\overline a.
+\end{equation*}
+可见上述定义保持共轭对乘积的反序性质。再直接验证下列等式。
+\begin{equation*}
+ea=\overline a e,\qquad a(be)=(ba)e.
+\end{equation*}
+可见，只要 \(A\) 的共轭运算不恒等于原元素，倍化所得的代数便不交换。若原代数 \(A\) 不交换，其倍化就不结合。若 \(A\) 是交换结合代数，则 \(A\) 的倍化仍满足结合律。特别地，八维凯莱代数 \(\mathbb Ca\) 非结合。
+
+\BookExerciseAnswer{book:statement:4:4:exercise:5}{4.4.5.} 否。由定理 \ref{book:statement:4:4:theorem:4}，任意两个同阶阿贝尔群在 \(\mathbb C\) 上的群代数同构。整系数群环的同构 \(\mathbb Z[G]\cong\mathbb Z[H]\) 涉及更细致的问题。
+
+\BookExerciseAnswer{book:statement:4:4:exercise:6}{4.4.6.} 用定理 \ref{book:statement:4:4:theorem:4} 的\hyperref[book:statement:4:4:corollary:unnumbered:p177]{推论} \(\langle\Phi_g\mid g\in G\rangle=M_n(\mathbb C)\)，得 \(\operatorname{tr}(CX)=0\) 对任意矩阵 \(X\in M_n(\mathbb C)\) 都成立，于是 \(C=0\)。
+
+\BookExerciseAnswer{book:statement:5:1:exercise:4}{5.1.4.} 取分裂域 \(F\)，所考虑的是多项式 \(X^p-a\)。设 \(\theta\in F\) 是其中一个根，则 \(a=\theta^p\) 且 \(X^p-a=(X-\theta)^p\)。若 \(X^p-a=u(X)v(X)\)，其中 \(u(X)\) 是 \(P\) 上的首一多项式，次数 \(m<p\) 且 \(m>0\)，则由 \(F[X]\) 的唯一分解性质，有 \(u(X)=(X-\theta)^m\)。比较 \(X^{m-1}\) 项系数得 \(-m\theta\in P\)。因为 \(0<m<p\)，所以 \(m\ne0\) 在 \(P\) 中成立，从而 \(\theta\in P\)。
+
+\BookExerciseAnswer{book:statement:5:1:exercise:5}{5.1.5.} 由上一题，只须证明
+
+\OriginalParagraphAnchor{260}%
+等式
+\begin{equation*}
+X^p-Y=\left(X-\frac{g(Y)}{h(Y)}\right)^p
+\end{equation*}
+对任何 \(g,h\in Z_p[Y]\)（分母非零）都不可能成立。否则 \(g(Y)^p=Yh(Y)^p\)。两边非零，但左边因子 \(Y\) 的重数是 \(p\) 的倍数，右边的重数模 \(p\) 余 \(1\)。
+
+\BookExerciseAnswer{book:statement:5:2:exercise:1}{5.2.1.} 根据公式 (8) \(X^d-1=\prod_{e\mid d}\Phi_e(X)\)。因此
+\begin{equation*}
+X^n-1=(X^d-1)\prod_{s\mid n,\ s\nmid d}\Phi_s(X)
+=(X^d-1)\Phi_n(X)\prod_{s\mid n,\ s\nmid d,\ s\ne n}\Phi_s(X).
+\end{equation*}
+最后应用式 (10)。
+
+\BookExerciseAnswer{book:statement:5:2:exercise:2}{5.2.2.} 由于 \(\Phi_n(X)=\prod(X-\varepsilon)\)，其中 \(\varepsilon\) 遍历全体本原 \(n\) 次单位根。当 \(n>1\) 时，没有一个 \(\varepsilon\) 等于 1，故复平面上从 \(q\) 到任一 \(\varepsilon\) 的距离都大于从 \(q\) 到 1 的距离。于是\(|\Phi_n(q)|=\prod|q-\varepsilon|>q-1\)，所以 \(q-1\) 不能被 \(\Phi_n(q)\) 整除。
+
+\BookExerciseAnswer{book:statement:5:2:exercise:7}{5.2.7.} 考虑方程 \(x^2+y^2-z^2=0\)，其中 \(x,y,z\in\mathbb F_p\)。按谢瓦莱定理（见第一部分第 6 章第 1 节习题 4），该方程的解数 \(N\) 能被 \(p\) 整除。假设不存在满足 \(xyz\ne0\) 的解。分两种情形计算 \(N\)。若不存在 \(a\in\mathbb F_p\) 使 \(a^2+1=0\)，则只有下列解。
+\begin{equation*}
+(0,0,0),\ (0,n,\pm n),\ (n,0,\pm n),\qquad n=1,2,\ldots,p-1,
+\end{equation*}
+因此 \(N=4p-3\equiv0\pmod p\Longrightarrow p=3\)。若 \(a^2+1=0\) 在 \(a\in\mathbb F_p\) 时有解，还要计入第三坐标为零的非零解。这时 \(N=6p-5\equiv0\pmod p\Longrightarrow p=5\)。这两种结果都与题设 \(p>5\) 矛盾。故存在三个坐标均非零的解，同除以第三个坐标就得到所求的圆上点。
+
+\BookExerciseAnswer{book:statement:5:2:exercise:8}{5.2.8.} 一般不能。例如，取 \(u^2=-1\) 得到 \(\mathbb F_9=\mathbb F_3(u)\)，因为 \(X^2+1\) 在 \(\mathbb F_3\) 中无根。但 \(u\) 的乘法阶为 \(4\)，小于 \(|\mathbb F_9^*|=8\)。
+
+\BookExerciseAnswer{book:statement:5:3:exercise:2}{5.3.2.} （a）\(A_3\)；（b）\(S_3\)；（c）\(S_3\)；（d）\(Z_4\)；（e）\(D_4\)。
+
+\BookExerciseAnswer{book:statement:5:3:exercise:1}{5.3.1.} 令 \(K=P(\zeta)\)，其中 \(\zeta\) 为本原 \(p\) 次单位根。对 \(X^p-a\) 的任一根 \(u\)，扩张 \(K(u)/K\) 是分裂域扩张。自同构由它把 \(u\) 送到哪个 \(u\zeta^j\) 决定，故扩张次数为 \(1\) 或 \(p\)。因此 \(X^p-a\) 在 \(K\) 上或不可约，或完全分裂。若它完全分裂，则对任一根 \(u\)，有 \(P\subset P(u)\subset K\)。由定理 \ref{book:statement:5:3:theorem:4}，\(K/P\) 的伽罗瓦群是阿贝尔群，故 \(P(u)/P\) 是伽罗瓦扩张。因为 \(u\notin P\)，其极小多项式在 \(P(u)\) 中还有一个根 \(v\ne u\)。商 \(u/v\) 是本原 \(p\) 次单位根，于是 \(P(u)=K\)。每个不可约因子因而都具有次数 \([K:P]\)，所以 \([K:P]\mid p\)。因 \(K/P\) 的次数至多为 \(p-1\)，必有 \(K=P\)；但完全分裂时 \(u\) 已在 \(K\) 中，与 \(P\) 中无根矛盾。
+
+\BookExerciseAnswer{book:statement:5:4:exercise:1}{5.4.1.} 取正规基生成元 \(u=\theta+1\)。它与两个弗罗贝尼乌斯共轭元组成 \((\theta+1,\theta^2+1,\theta^2+\theta+1)\)。若它们的线性组合为零，分别比较 \(1,\theta,\theta^2\) 的系数即知三个系数全为零。
+
+\BookExerciseAnswer{book:statement:5:5:exercise:3}{5.5.3.} 若根 \(\alpha\) 可用实根式表示，其余两个实根 \(\beta,\gamma\) 也可用实根式表示，因为它们满足系数在 \(P(\alpha)\) 中的二次方程。由定理 \ref{book:statement:5:5:theorem:13}，该多项式的分裂域的伽罗瓦群之阶应为 2 的幂。但是三次不可约多项式的伽罗瓦群之阶可被 3 整除，矛盾。
+
+\noindent\OriginalAnchor{261} \BookExerciseAnswer{book:statement:5:5:exercise:4}{5.5.4.}\par\nopagebreak
+\BookHangingLabel{0}{a)}显然。
+
+\BookHangingLabel{0}{b)}\(\sigma((\mathcal L(v))^n)=(\sigma(\mathcal L(v)))^n=(\zeta\mathcal L(v))^n=\mathcal L(v)^n\Longrightarrow\mathcal L(v)^n\in P\)。
+
+\BookHangingLabel{0}{c)}为 \(F\) 在 \(P\) 上选取基 \((1,u,u^2,\ldots,\allowbreak u^{n-1})\)。令 \(u_j=\sigma^j(u)\)，并暂且假设
+\begin{equation*}
+\mathcal L(u^i)=u_0^i+\zeta^{-1}u_1^i+\ldots+\zeta^{-(n-1)}u_{n-1}^i=0
+\end{equation*}
+对于 \(i=0,1,\ldots,\allowbreak n-1\)。在这种情况下，矩阵的行 \((u_j^i)\)、\(0\leqslant i,j\leqslant n-1\) 将是线性相关的，其行列式 \(\det(u_j^i)=\prod_{k>l}(u_k-u_l)\) 将等于零。然而 \(u_0,u_1,\ldots,\allowbreak u_{n-1}\) 两两不同，范德蒙德行列式非零。
+
+\BookExerciseAnswer{book:statement:5:6:exercise:2}{5.6.2.} 反设结论不成立。那么 \((g_1,\ldots,\allowbreak g_m)\in S\Longrightarrow(\sigma g_1,\ldots,\allowbreak \sigma g_m)\in S\)。由于 \(G\) 的内共轭在 \(S\) 上给出传递作用，存在 \(g\in G\)，使得 \(\sigma g_i=gg_ig^{-1}\quad\forall i\)。而 \(\langle g_1,\ldots,\allowbreak g_m\rangle=G\)，所以 \(\sigma\) 必为内自同构，矛盾。
+
+\BookExerciseAnswer{book:statement:5:6:exercise:3}{5.6.3.} 要证明这些三元组具有强刚性，可用式 (5) 和已知的不可约复特征标表分别计算 \(|\widetilde S|\)。
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}}
+\textbf{\(\cdot\)} & \textbf{\(1A\)} & \textbf{\(2A\)} & \textbf{\(3A\)} & \textbf{\(5A\)} & \textbf{\(5B\)}\\
+\hline
+\(\chi_1\) & 1 & 1 & 1 & 1 & 1\\
+\(\chi_2\) & 3 & \(-1\) & 0 & \(\lambda\) & \(\lambda'\)\\
+\(\chi_3\) & 3 & \(-1\) & 0 & \(\lambda'\) & \(\lambda\)\\
+\(\chi_4\) & 4 & 0 & 1 & \(-1\) & \(-1\)\\
+\(\chi_5\) & 5 & 1 & \(-1\) & 0 & 0\\
+\end{longtable}\endgroup
+这里 \(\lambda=(1+\sqrt5)/2\), \(\lambda'=(1-\sqrt5)/2\)。计算结果：
+\begin{equation*}
+\begin{aligned}
+|\widetilde S(2A,3A,5A)|&=\frac{60^2}{4\cdot3\cdot5}\left(1+0+0+0+0\right)=60,\\
+|\widetilde S(2A,5A,5B)|&=\frac{60^2}{4\cdot5\cdot5}\left(1+\frac13+\frac13+0+0\right)=60,\\
+|\widetilde S(3A,5A,5B)|&=\frac{60^2}{3\cdot5\cdot5}\left(1+0+0+\frac14+0\right)=60.
+\end{aligned}
+\end{equation*}
+此外，\(\widetilde S\) 中的任一个三元组都生成 \(A_5\)。\footnote{\label{trnote:rigidity-hint-generation-a5}译者注。含有五阶元的真子群只能是五阶或十阶。十五阶群必为循环群，而 \(A_5\) 无十五阶元。二十阶或三十阶子群会给出指数为 3 或 2 的陪集作用，与 \(A_5\) 的单性矛盾。五阶或十阶子群不含三阶元，故排除含三阶元的两类三元组。十阶子群的五阶元都在同一个五阶西洛子群中，两个五阶元的乘积不可能是二阶元，因此其余一类也被排除。}
+
+\BookExerciseAnswer{book:statement:5:6:exercise:4}{5.6.4.} \(K_1(z)\) 为整数，所以 \(\overline{K_1(z)}=K_1(z)\)。此外，\(K_1\) 是中心函数。沿用正文的思路，由舒尔引理可得
+\begin{equation*}
+\frac1{|G|}\sum_{x\in G}\Psi_i(xyx^{-1})=\lambda_iE,
+\end{equation*}
+其中 \(\Psi_i\) 是特征标为 \(\chi_i\) 的表示，且 \(\lambda_i=\chi_i(y)/\chi_i(e)\)。对等式
+\begin{equation*}
+\frac1{|G|}\sum_{x\in G}\Psi_i(xyx^{-1}y^{-1})=\lambda_i\Psi_i(y^{-1})
+\end{equation*}
+\OriginalParagraphAnchor{262}%
+取迹，再对 \(y\) 求和，应用正交关系可得
+\begin{equation*}
+\frac1{|G|}\sum_{s=1}^r K_1(g_s)|g_s^G|\chi_i(g_s)
+=\frac1{\chi_i(e)}\sum_y\chi_i(y)\overline{\chi_i(y)}
+=\frac{|G|}{\chi_i(e)}
+\end{equation*}
+这里 \(g_s\) 遍历共轭类代表元，其中不能写成换位子的代表元对和式的贡献为零。两边乘以 \(\overline{\chi_i(z)}\)，再对 \(i\) 求和，得到
+\begin{equation*}
+\frac1{|G|}\sum_{s=1}^rK_1(g_s)|g_s^G|\sum_{i=1}^r\chi_i(g_s)\overline{\chi_i(z)}
+=|G|\sum_i\frac{\overline{\chi_i(z)}}{\chi_i(e)}.
+\end{equation*}
+左侧化为 \(K_1(z)\)。列正交关系表明 \(\sum_{i=1}^r\chi_i(g_s)\overline{\chi_i(z)}=0\) 在 \(g_s^G\ne z^G\) 时成立，在同一共轭类中则为 \(|C(z)|\)。因此
+\begin{equation*}
+K_1(z)=\overline{K_1(z)}=|G|\sum_i\frac{\chi_i(z)}{\chi_i(e)}.
+\end{equation*}
+令 \(T=\sum_{z\in G}K_1(z)z\in\mathbb C[G]\)。上式取共轭之前的正交计算给出 \(\operatorname{tr}\Psi_i(T)=|G|^2/\chi_i(e)\)。因此中心元 \(T\) 在 \(\Psi_i\) 上作用为标量 \(|G|^2/\chi_i(e)^2\)。\(K_m(z)\) 是 \(T^m\) 中 \(z\) 的系数，将该标量取 \(m\) 次幂，再按同样的列正交关系反演，即得题面公式。

@@ -1,0 +1,16 @@
+\documentclass[tikz,border=3pt]{standalone}
+\begin{document}
+\begin{tikzpicture}[line width=.45pt]
+  \newcommand{\KostrikinOrbitRing}[3]{%
+    \draw (0,0) circle[radius=#1];
+    \foreach \angle in {#2}
+      \fill (\angle:#1) circle[radius=1.65pt];
+    \foreach \angle in {#3}
+      \filldraw[fill=white] (\angle:#1) circle[radius=1.45pt];
+  }
+  \KostrikinOrbitRing{1.17}{0,45,135,180,225,315}{90,270}
+  \KostrikinOrbitRing{1.49}{0,45,180,225,270}{90,135,315}
+  \KostrikinOrbitRing{1.81}{45,90,225,270,315}{0,135,180}
+  \KostrikinOrbitRing{2.17}{0,90,135,270,315}{45,180,225}
+\end{tikzpicture}
+\end{document}

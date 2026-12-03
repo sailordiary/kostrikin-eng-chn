@@ -458,7 +458,7 @@ X\mapsto{}^tX,\qquad X\mapsto X^*,\qquad X\mapsto\operatorname{tr}X,
 再列出几类常见的经典群及其记号。
 
 \BookHangingLabel{0}{1\ensuremath{{}^{\prime}})}\(GL(n,\mathfrak{K})=GL_n(\mathfrak{K})\) 表示次数为 \(n\) 的一般线性群，定义在 \(\mathfrak{K}=\mathbb{R}\) 或 \(\mathfrak{K}=\mathbb{C}\) 上。
-\BookHangingLabel{0}{2\ensuremath{{}^{\prime}})}\(SL(n,\mathfrak{K})=SL_n(\mathfrak{K})\) 表示由 \(M_n(\mathfrak{K})\) 中行列式为 \(1\) 的矩阵构成的特殊线性群。
+\BookHangingLabel{0}{2\ensuremath{{}^{\prime}})}\(\mathrm{SL}(n,\mathfrak{K})=\mathrm{SL}_n(\mathfrak{K})\) 表示由 \(M_n(\mathfrak{K})\) 中行列式为 \(1\) 的矩阵构成的特殊线性群。
 \BookHangingLabel{0}{3\ensuremath{{}^{\prime}})}\(SO(n)=SO(n,\mathbb{R})=SO_n(\mathbb{R})\)（或 \(SO(n,\mathbb{C})\)）表示由行列式为 \(1\) 的实或复正交矩阵构成的群。
 \BookHangingLabel{0}{4\ensuremath{{}^{\prime}})}\(U(n)=U_n\) 表示由 \(n\) 阶酉矩阵构成的酉群。
 
@@ -505,11 +505,11 @@ J_2(-1)=\begin{pmatrix}
 0 & -1
 \end{pmatrix}
 \end{equation*}
-是群 \(SL(2,\mathbb{C})\) 的一个元素。假设 \(J_2(-1)=\exp A\)，其中 \(A\in\mathfrak{sl}(2,\mathbb{C})\)。由于 \(J_2(-1)\) 不能化为对角形，矩阵 \(A\) 也不具有可对角化性（见习题 7.1.5）。因此，特征根 \(\lambda_1\)、\(\lambda_2\)（属于矩阵 \(A\)）必相等，即\footnote{译者注。 原书将习题 7.1.5 误作习题 7.1.1。}
+是群 \(\mathrm{SL}(2,\mathbb{C})\) 的一个元素。假设 \(J_2(-1)=\exp A\)，其中 \(A\in\mathfrak{sl}(2,\mathbb{C})\)。由于 \(J_2(-1)\) 不能化为对角形，矩阵 \(A\) 也不具有可对角化性（见习题 7.1.5）。因此，特征根 \(\lambda_1\)、\(\lambda_2\)（属于矩阵 \(A\)）必相等，即\footnote{译者注。 原书将习题 7.1.5 误作习题 7.1.1。}
 \begin{equation*}
 \lambda_1=\lambda_2,\ \lambda_1+\lambda_2=0\Longrightarrow\lambda_i=0,\quad i=1,2.
 \end{equation*}
-然而，\(\mu_i:=\exp\lambda_i=\exp 0=1\) 是矩阵 \(J_2(-1)\) 的特征根（定理 \ref{book:statement:7:1:theorem:6}），但实际却有 \(\mu_i=-1\)。这就说明矩阵 \(A\) 不存在。换句话说，群 \(SL(2,\mathbb{C})\) 的元素并非都属于某个单参数子群。
+然而，\(\mu_i:=\exp\lambda_i=\exp 0=1\) 是矩阵 \(J_2(-1)\) 的特征根（定理 \ref{book:statement:7:1:theorem:6}），但实际却有 \(\mu_i=-1\)。这就说明矩阵 \(A\) 不存在。换句话说，群 \(\mathrm{SL}(2,\mathbb{C})\) 的元素并非都属于某个单参数子群。
 
 \refstepcounter{subsection}\label{book:subsection:7:1:5}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 谱半径}{5 谱半径}}
@@ -612,9 +612,9 @@ A=\begin{pmatrix}1&1\\1&1\end{pmatrix}.
 \end{equation*}
 \BookExerciseStart{7}{}{book:statement:7:1:exercise:7}证明每个酉算子 \(\mathcal{A}\) 都可以表示为 \(\mathcal{A}=e^{i\mathcal{B}}\)，其中 \(\mathcal{B}\) 是厄米算子。
 
-\BookExerciseStart{8}{}{book:statement:7:1:exercise:8}证明 \(\|\mathcal{AB}\|=\|\mathcal{B}\|\)，其中 \(\mathcal{A}\) 是酉算子，\(\mathcal{B}\) 是任意线性算子。
+\BookExerciseStart{8}{}{book:statement:7:1:exercise:8}取由内积诱导的算子范数。证明 \(\|\mathcal{AB}\|=\|\mathcal{B}\|\)，其中 \(\mathcal{A}\) 是酉算子，\(\mathcal{B}\) 是任意线性算子。
 
-\BookExerciseStart{9}{}{book:statement:7:1:exercise:9}证明等式 \(\|\mathcal{A}^k\|=\|\mathcal{A}\|^k\)（\(k=1,2,3,\ldots\)）对每个正规算子 \(\mathcal{A}\) 都成立。
+\BookExerciseStart{9}{}{book:statement:7:1:exercise:9}在有限维内积空间上取由内积诱导的算子范数。证明等式 \(\|\mathcal{A}^k\|=\|\mathcal{A}\|^k\)（\(k=1,2,3,\ldots\)）对每个正规算子 \(\mathcal{A}\) 都成立。
 
 \BookExerciseStart{10}{}{book:statement:7:1:exercise:10}证明 \(\lim_{k\to\infty}\mathcal{A}^k=\mathcal{O}\iff r(\mathcal{A})<1\)。
 
@@ -900,7 +900,7 @@ S=\{\dot{a}\mid f_i(\dot{a})\geqslant0;\;1\leqslant i\leqslant m\}
 \begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:7:3:exercise:1}证明每个有界多面体都是其顶点集的凸包。\BookMarginHint{61}
 
-\BookExerciseStart{2}{}{book:statement:7:3:exercise:2}利用习题 1 和第 \ref{book:chapter:4} 章第 \ref{book:section:4:3} 节的定理 \ref{book:statement:4:3:theorem:13}，证明有界多面体上的线性泛函在该多面体的某个顶点取到最大值。
+\BookExerciseStart{2}{}{book:statement:7:3:exercise:2}利用习题 1 和第 \ref{book:chapter:4} 章第 \ref{book:section:4:3} 节的定理 \ref{book:statement:4:3:theorem:13}，证明非空有界多面体上的线性泛函在该多面体的某个顶点取到最大值。\footnote{译者注。 本节定义允许空多面体，空多面体没有顶点。}
 
 \OriginalAnchor{321}%
 \end{BookExercises}

@@ -516,7 +516,7 @@ In case 5) the additional condition \(\operatorname{tr}X=0\) is preserved by tak
 We also recall the notation for the classical groups we have encountered several times.
 
 \BookHangingLabel{0}{1′)}\(GL(n,\mathfrak{K})=GL_n(\mathfrak{K})\) is the general linear group of degree \(n\) over \(\mathfrak{K}=\mathbb{R}\) or \(\mathfrak{K}=\mathbb{C}\).
-\BookHangingLabel{0}{2′)}\(SL(n,\mathfrak{K})=SL_n(\mathfrak{K})\) is the special linear group of matrices in \(M_n(\mathfrak{K})\) with determinant \(1\).
+\BookHangingLabel{0}{2′)}\(\mathrm{SL}(n,\mathfrak{K})=\mathrm{SL}_n(\mathfrak{K})\) is the special linear group of matrices in \(M_n(\mathfrak{K})\) with determinant \(1\).
 \BookHangingLabel{0}{3′)}\(SO(n)=SO(n,\mathbb{R})=SO_n(\mathbb{R})\) (or \(SO(n,\mathbb{C})\)) is the group of real (or complex) orthogonal matrices with determinant \(1\).
 \BookHangingLabel{0}{4′)}\(U(n)=U_n\) is the unitary group of matrices of order \(n\).
 
@@ -567,12 +567,12 @@ J_2(-1)=\begin{pmatrix}
 0 & -1
 \end{pmatrix}
 \end{equation*}
-belongs to the group \(SL(2,\mathbb{C})\). Suppose \(J_2(-1)=\exp A\), where \(A\in\mathfrak{sl}(2,\mathbb{C})\). Since \(J_2(-1)\) cannot be diagonalized, the matrix \(A\) cannot be diagonalized either (see Exercise \hyperref[book:statement:7:1:exercise:5]{7.1.5}). Thus the characteristic roots \(\lambda_1\) and \(\lambda_2\) of \(A\) must coincide, so\footnote{Translator’s note. The original cited Exercise \hyperref[book:statement:7:1:exercise:1]{7.1.1} in place of Exercise \hyperref[book:statement:7:1:exercise:5]{7.1.5}.}
+belongs to the group \(\mathrm{SL}(2,\mathbb{C})\). Suppose \(J_2(-1)=\exp A\), where \(A\in\mathfrak{sl}(2,\mathbb{C})\). Since \(J_2(-1)\) cannot be diagonalized, the matrix \(A\) cannot be diagonalized either (see Exercise \hyperref[book:statement:7:1:exercise:5]{7.1.5}). Thus the characteristic roots \(\lambda_1\) and \(\lambda_2\) of \(A\) must coincide, so\footnote{Translator’s note. The original cited Exercise \hyperref[book:statement:7:1:exercise:1]{7.1.1} in place of Exercise \hyperref[book:statement:7:1:exercise:5]{7.1.5}.}
 
 \begin{equation*}
 \lambda_1=\lambda_2,\ \lambda_1+\lambda_2=0\Longrightarrow\lambda_i=0,\quad i=1,2.
 \end{equation*}
-But \(\mu_i:=\exp\lambda_i=\exp 0=1\) would then be the characteristic roots of \(J_2(-1)\) (Theorem \ref{book:statement:7:1:theorem:6}), whereas in fact \(\mu_i=-1\). Thus no such matrix \(A\) exists. In other words, some elements of the group \(SL(2,\mathbb{C})\) lie in no one-parameter subgroup.
+But \(\mu_i:=\exp\lambda_i=\exp 0=1\) would then be the characteristic roots of \(J_2(-1)\) (Theorem \ref{book:statement:7:1:theorem:6}), whereas in fact \(\mu_i=-1\). Thus no such matrix \(A\) exists. In other words, some elements of the group \(\mathrm{SL}(2,\mathbb{C})\) lie in no one-parameter subgroup.
 
 \refstepcounter{subsection}\label{book:subsection:7:1:5}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Spectral radius.}{5. Spectral radius.}}
@@ -688,9 +688,9 @@ A=\begin{pmatrix}1&1\\1&1\end{pmatrix}.
 \end{equation*}
 \BookExerciseStart{7}{}{book:statement:7:1:exercise:7}Prove that every unitary operator \(\mathcal{A}\) can be written as \(\mathcal{A}=e^{i\mathcal{B}}\), where \(\mathcal{B}\) is a Hermitian operator.
 
-\BookExerciseStart{8}{}{book:statement:7:1:exercise:8}Prove that \(\|\mathcal{AB}\|=\|\mathcal{B}\|\) when \(\mathcal{A}\) is unitary and \(\mathcal{B}\) is an arbitrary linear operator.
+\BookExerciseStart{8}{}{book:statement:7:1:exercise:8}Use the operator norm induced by the inner product. Prove that \(\|\mathcal{AB}\|=\|\mathcal{B}\|\) when \(\mathcal{A}\) is unitary and \(\mathcal{B}\) is an arbitrary linear operator.
 
-\BookExerciseStart{9}{}{book:statement:7:1:exercise:9}Prove that \(\|\mathcal{A}^k\|=\|\mathcal{A}\|^k\), \(k=1,2,3,\ldots\), for every normal operator \(\mathcal{A}\).
+\BookExerciseStart{9}{}{book:statement:7:1:exercise:9}Use the operator norm induced by the inner product on a finite-dimensional inner product space. Prove that \(\|\mathcal{A}^k\|=\|\mathcal{A}\|^k\), \(k=1,2,3,\ldots\), for every normal operator \(\mathcal{A}\).
 
 \BookExerciseStart{10}{}{book:statement:7:1:exercise:10}Prove that \(\lim_{k\to\infty}\mathcal{A}^k=\mathcal{O}\iff r(\mathcal{A})<1\).
 
@@ -1012,7 +1012,7 @@ If \(S\) is bounded, \(T\) is compact. Maximize the coordinates successively on 
 \begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:7:3:exercise:1}Prove that every bounded polyhedron is the convex hull of its set of vertices.
 
-\BookExerciseStart{2}{}{book:statement:7:3:exercise:2}Using Exercise \ref{book:statement:7:3:exercise:1} and Theorem \ref{book:statement:4:3:theorem:13} in Chapter \ref{book:chapter:4}, § \ref{book:section:4:3}, prove that a linear function on a bounded polyhedron attains its maximum at one of its vertices.
+\BookExerciseStart{2}{}{book:statement:7:3:exercise:2}Using Exercise \ref{book:statement:7:3:exercise:1} and Theorem \ref{book:statement:4:3:theorem:13} in Chapter \ref{book:chapter:4}, § \ref{book:section:4:3}, prove that a linear function on a nonempty bounded polyhedron attains its maximum at one of its vertices.\footnote{Translator’s note. The definition in this section allows the empty polyhedron, which has no vertices.}
 
 \OriginalAnchor{321}%
 \end{BookExercises}

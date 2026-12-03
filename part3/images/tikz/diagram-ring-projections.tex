@@ -1,0 +1,12 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>={Stealth[length=3pt]},line width=.45pt]
+  \node (k) at (0,1.1) {$K$};
+  \node (ki) at (2.55,1.1) {$K_i$};
+  \node (s) at (1.28,0) {$S$};
+  \draw[->] (k)--node[above] {$\varphi_i$} (ki);
+  \draw[->] (k)--node[below left] {$\varphi$} (s);
+  \draw[->] (s)--node[below right] {$\pi_i$} (ki);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,1299 @@
+\setcounter{chapter}{1}
+\chapter[\BookHeading{群的结构}{群的结构}]{群的结构}
+\label{book:chapter:2}
+\OriginalAnchor{048}
+如果可以用一些较基本的对象和运算来描述代数对象的性质，例如用循环群、直积和半直积描述群，那么这些对象就更值得研究。若还能在研究之初或随后的过程中看出它们与数学其他领域的密切联系，这种研究就更有吸引力。我们在第 \ref{book:chapter:1} 章已经看到，即使是 \(Q_8\)、\(S_4\) 这样小的群，也能进一步分解，这在许多方面都有用处。曾有一种朴素的想法，以为凭借凯莱定理之类的结论就能枚举有限群。如今这种想法早已过时。二十世纪末最强大的计算机也未能证明\textbf{怪兽群}（Monster group，又称魔群） \(M\)的存在。它是一个单群，阶为\footnote{\label{trnote:monster-order-source}译者注。底本所列的怪兽群阶漏去因子 \(7^6\)，据 R. A. Wilson 等编 \emph{ATLAS of Finite Group Representations} 第 3 版（伦敦玛丽王后大学）的\textquotedblleft{}Monster group \(M\)\textquotedblright{}条补入。}
+\begin{equation*}
+|M|=2^{46}\cdot3^{20}\cdot5^9\cdot7^6\cdot11^2\cdot13^3\cdot17\cdot19\cdot23\cdot29\cdot31\cdot41\cdot47\cdot59\cdot71.
+\end{equation*}
+这个存在性证明最终由人给出。另一方面，即使只想在同构意义下列出相对不大的 \(4096=2^{12}\) 阶群，无论借助计算机还是依靠人工，也都相当困难。
+
+本章集中讨论少数几类群，了解它们对每位数学家都有帮助。
+
+\setcounter{section}{0}
+\section[\BookHeading{可解群与单群}{可解群与单群}]{可解群与单群}
+\BookSectionLabel{book:section:2:1}
+\setcounter{subsection}{0}
+\subsection[\BookHeading{可解群}{可解群}]{可解群}
+\label{book:subsection:2:1:1}
+第 \ref{book:chapter:1} 章引入的换位子群概念引出了一类重要而广泛的群。仍以 \(G'\) 表示群 \(G\) 的换位子群。还可以取 \(G'\) 的换位子群 \((G')'=G''\)，称为 \(G\) 的\emph{第二换位子群}。依此继续，定义第 \(k\) 换位子群 \(G^{(k)}=(G^{(k-1)})'\)。根据第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节的蕴含式 \eqref{book:equation:1:4:1:1}，有 \(G^{(k)}\triangleleft G\)，从而 \(G^{(k)}\triangleleft G^{(k-1)}\)。这样得到一列正规子群，称为\textbf{导出列}（derived series，又称导列），
+\begin{equation}\label{book:equation:2:1:1:1}
+G\unrhd G^{(1)}\unrhd G^{(2)}\unrhd\dots\unrhd G^{(k)}\unrhd G^{(k+1)}\unrhd\dots
+\end{equation}
+其中各商群 \(G^{(k)}/G^{(k+1)}\) 都是阿贝尔群。
+
+\BookStatementStart\BookStatementLabel{book:statement:2:1:definition:unnumbered}{定义}\textbf{\BookStatementHead{definition}{定义}。}若群 \(G\) 的导出列 (1) 在有限步内到达单位子群，就称它为\Term{可解群}{solvable group}。也就是存在 \(G^{(m)}=e\)；其中最小的指标 \(m\) 称为 \(G\) 的\emph{可解长度}。
+
+\OriginalParagraphAnchor{049}%
+显然，每个非平凡阿贝尔群都是可解长度为 1 的群，其中包括非平凡循环群。此外，任意非平凡可解群 \(G\) 若可解长度为 \(m\)，就有一个阿贝尔正规子群 \(\ne e\)，即 \(G^{(m-1)}\)。第 \ref{book:chapter:1} 章的例子表明，\(S_4'=A_4\)，\(A_4'=V_4\)，\(V_4'=e\)。因此，交错群 \(A_4\) 的可解长度为 2，对称群 \(S_4\) 的可解长度为 3。下面是一个更一般的例子。
+
+\BookStatementStart\BookStatementLabel{book:statement:2:1:example:unnumbered}{例}\textbf{\BookStatementHead{neutral}{例}。}设
+\begin{equation*}
+T:=\mathrm{T}(n,\mathfrak K)=\{A=(a_{ij})\in\mathrm{GL}(n,\mathfrak K)\mid a_{ij}=0\ \forall i>j\}
+\end{equation*}
+为系数取自任意域 \(\mathfrak K\) 的上三角矩阵群。直接验证可知 \(T^{(n+1)}=E\)，所以 \(\mathrm{T}(n,\mathfrak K)\) 对任意 \(n\) 都是可解群。顺便指出，群 \(\mathrm{UT}(n,\mathfrak K)\)（主对角线上的元素皆为 1 的上三角矩阵群）包含 \(T\) 的换位子群，并具有比可解性更强的性质。对任意群 \(G\)，令\footnote{\label{trnote:triangular-derived-subgroup}译者注。当 \(|\mathfrak K|>2\) 时，对角矩阵与初等上三角幺矩阵的换位子生成 \(\mathrm{UT}(n,\mathfrak K)\)。一般只有包含关系。当 \(n=2\) 且 \(\mathfrak K=\mathbb F_2\) 时，\(T\) 本身是二阶阿贝尔群，故 \(T'=\{E\}\)。}
+\begin{equation*}
+G_1:=G,\quad G_2=G',\quad G_{k+1}=(G_k,G)=\langle(u,v)\mid u\in G_k,\ v\in G\rangle,
+\end{equation*}
+便得到 \(G\) 的\Term{下中心列}{lower central series}，
+\begin{equation}\label{book:equation:2:1:2:1}
+G=G_1\unrhd G_2\unrhd G_3\unrhd\dots\unrhd G_k\unrhd G_{k+1}\dots
+\end{equation}
+称群 \(G\) 为\emph{幂零类为} \(c\) \emph{的幂零群}，条件是 \(G_c\ne e\)，但 \(G_{c+1}=e\)。群 \(\mathrm{UT}(n,\mathfrak K)\) 在 \(n\geqslant2\) 时的幂零类为 \(n-1\)。\footnote{\label{trnote:unitriangular-nilpotency-class}译者注。底本把幂零类写作 \(n\)。第 \(j\) 项下中心子群的非零非对角元至少位于第 \(j\) 条超对角线上；相邻初等矩阵的迭代换位子可产生 \(I+E_{1n}\)。\(n=1\) 时为单位群。}
+
+下面的定理易于证明。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:1:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{设群 \(G\) 有正规子群 \(K\)。则该群可解，当且仅当 \(K\) 和 \(G/K\) 都可解。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}若 \(H\subset G\)，则 \(H'\subset G',\ldots,\allowbreak H^{(k)}\subset G^{(k)}\)。由此立刻可知，子群 \(H\) 在 \(G\) 可解时也可解。
+
+现在设 \(K\) 是可解群 \(G\) 的正规子群，\(\overline G=G/K\) 是相应的商群。自然同态 \(\pi:G\longrightarrow\overline G\) 诱导出从 \(G'\) 到 \(\overline G'\) 的满同态（显然，等式 \(\varphi((g_1,g_2))=(\varphi(g_1),\varphi(g_2))\) 对任意同态 \(\varphi:G\longrightarrow\overline G\) 都成立），从而也诱导出从 \(G^{(k)}\) 到 \(\overline G^{(k)}\) 的满同态。由此可知 \(\overline G\) 可解。
+
+为证明逆命题，在上述等式中把 \(\varphi\) 换成 \(\pi\)，便得到
+\begin{equation}\label{book:equation:2:1:3:1}
+(\overline{g_1},\overline{g_2})=\overline{(g_1,g_2)},
+\end{equation}
+也就是 \((g_1K,g_2K)=(g_1,g_2)K\)（形式上应区分 \(G\) 中的换位子与 \(\overline G\) 中的换位子）。设 \(s\) 为商群 \(\overline G\) 的可解长度，\(t\) 为子群 \(K\) 的可解长度。反复利用 \eqref{book:equation:2:1:3:1}，得 \(\overline{G^{(i)}}=(\overline G)^{(i)}\)，对任意 \(i\) 都成立。特别地，\(\overline{G^{(s)}}=(\overline G)^{(s)}=\overline e=K\)。因此有包含关系\CJKecglue
+\OriginalAnchor{050}%
+\(G^{(s)}\subset K\)，从而 \(G^{(s+t)}\subset K^{(t)}=e\)，所以 \(G\) 是可解群。 \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:2:1:corollary:unnumbered}{推论}\textbf{\BookStatementHead{result}{推论}。}\emph{设 \(K_1,K_2\) 是任意群 \(G\) 的可解正规子群，则 \(K_1K_2\) 也是 \(G\) 的可解正规子群。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由第 \ref{book:chapter:1} 章已知，\(K_1K_2\) 是群 \(G\) 的正规子群。再由同构定理可知
+\begin{equation*}
+K_1K_2/K_2\cong K_1/(K_1\cap K_2).
+\end{equation*}
+接下来只需应用定理 \ref{book:statement:2:1:theorem:1}。 \BookProofEnd{}
+
+由这一推论可得以下结论。\emph{有限群 \(G\) 的所有可解正规子群的乘积记为 \(F(G)\)。它是 \(G\) 的最大可解正规子群，而商群 \(G/F(G)\) 没有非平凡的可解正规子群。}\BookMarginHint{7}
+
+可解群的名称来自伽罗瓦理论，这在 \mbox{[IA I]} 中已经提及。群 \(S_4\) 及其所有子群的可解性，正是 \(n\leqslant4\) 次代数方程可以用根式求解的原因。关于这些问题的详细讨论，见第 \ref{book:chapter:5} 章第 \ref{book:section:5:5} 节。
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{单群}{单群}]{单群}
+\label{book:subsection:2:1:2}
+有些非平凡群（\(\ne e\)）等于自身的换位子群，因而不可解。我们还将证明，有些非阿贝尔群没有既非平凡（\(\ne e\)）又不等于 \(G\) 的正规子群。没有非平凡真正规子群的非平凡群称为\Term{单群}{simple group}。素数阶循环群也符合这个定义。
+
+\BookStatementStart\BookStatementLabel{book:statement:2:1:lemma:unnumbered}{引理}\textbf{\BookStatementHead{result}{引理}。}\emph{设 \(K\) 是 \(G\) 的正规子群，则它是 \(G\) 的若干共轭类的并。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}若 \(x\in K\triangleleft G\)，则 \(gxg^{-1}\in K\) 对所有 \(g\in G\) 成立。因此，对每个元素 \(x\in K\)，\(K\) 都包含它的整个共轭类 \(x^G\)，于是 \(K=\bigcup_{i\in I}x_i^G\)。 \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:1:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{交错群 \(A_5\) 是单群。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}事实上，群 \(A_5\) 除了单位置换 \(e\)，还有 15 个形如 \((i\,j)(k\,l)\) 的 2 阶元素（点 \(1,2,3,4,5\) 各自的稳定子群中都有 3 个这样的元素）、\(20=2\binom{5}{3}\) 个形如 \((i\,j\,k)\) 的 3 阶元素，以及 \(24=4!\) 个形如 \((1\,i_1\,i_2\,i_3\,i_4)\) 的 5 阶元素。所有 2 阶元素彼此共轭。它们在 \(S_5\) 中显然彼此共轭，而元素 \((12)(34)\) 在共轭作用下的稳定子群包含奇置换 \((12)\)，因此若所用的共轭置换是奇置换，乘上这个交换的奇置换就能把它改为偶置换。3 阶元素同样可以用偶置换彼此共轭：只需把一个 3-轮换固定的另外两点对换。然而，在 \(S_5\) 中彼此共轭的 5 阶元素在群 \(A_5\) 中分裂为两个共轭类，代表元分别为 \((12345)\) 和 \((12354)\)。事实上，\((45)(12345)(45)^{-1}=(12354)\)，而\CJKglue
+\OriginalAnchor{051}%
+元素 \((12345)\) 在 \(A_5\) 中的中心化子（即共轭作用下的稳定子群）是由该元素生成的 5 阶循环群。这也是它在五字母对称群中的中心化子：与该轮换交换的置换只要确定一点的像，就能确定其余四点的像，因而至多有五个。任取两个将第一个代表元共轭为第二个的置换，它们相差一个中心化子中的元素。中心化子只含偶置换，故这两个代表元只能由奇置换共轭。于是得到下表。
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}}
+\textbf{1} & \textbf{15} & \textbf{20} & \textbf{12} & \textbf{12}\\
+\hline
+\(e\) & \((1\,2)(3\,4)\) & \((1\,2\,3)\) & \((1\,2\,3\,4\,5)\) & \((1\,2\,3\,5\,4)\)\\
+\end{longtable}\endgroup
+下行给出各共轭类的代表元，上行给出各类的元素个数。设 \(K\) 是 \(A_5\) 的正规子群。由引理，
+\begin{equation*}
+|K|=\delta_1\cdot1+\delta_2\cdot15+\delta_3\cdot20+\delta_4\cdot12+\delta_5\cdot12,
+\end{equation*}
+其中 \(\delta_1=1\)（因为 \(e\in K\)），且 \(\delta_i=0\) 或 \(\delta_i=1\)，这里 \(i=2,3,4,5\)。根据拉格朗日定理，\(|K|\) 必须是群的阶 \(|A_5|=60\) 的因数。容易验证，满足这一条件的只有两种可能。
+
+\BookHangingLabel{0}{a)}\(\delta_2=\delta_3=\delta_4=\delta_5=0\)，此时 \(K\) 是单位子群。
+
+\BookHangingLabel{0}{b)}\(\delta_2=\delta_3=\delta_4=\delta_5=1\)，此时 \(K=A_5\)。
+
+这就证明了 \(A_5\) 是单群。 \BookProofEnd{}
+
+现在对 \(n\) 作归纳（见习题 \ref{book:statement:2:1:exercise:3}），可知所有群 \(A_n\)（\(n\geqslant5\)）\emph{都是单群}。这是埃瓦里斯特·伽罗瓦的结果。可解群的子群都是可解的（定理 \ref{book:statement:2:1:theorem:1}），所以仅凭定理 \ref{book:statement:2:1:theorem:2} 就能推出，对称群 \(S_n\) 在 \(n\geqslant5\) 时不可解。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:1:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{旋转群} \(\mathrm{SO}(3)\) \emph{是单群。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}根据第 \ref{book:chapter:1} 章第 \ref{book:section:1:1} 节的定理 \ref{book:statement:1:1:theorem:1}，只需验证如下结论。若正规子群 \(K\) 取自群 \(\mathrm{SU}(2)\)，包含子群 \(\{\pm E\}\)（它是满同态 \(\Phi:\mathrm{SU}(2)\longrightarrow\mathrm{SO}(3)\) 的核），并且严格包含 \(\{\pm E\}\)，则 \(K=\mathrm{SU}(2)\)。第 \ref{book:chapter:1} 章第 \ref{book:section:1:1} 节中的关系式 \eqref{book:equation:1:1:5:1} 也可以这样解释：群 \(\mathrm{SU}(2)\) 的每个共轭类都包含一个对角矩阵 \(d_\varphi=b_{2\varphi}=\operatorname{diag}\{e^{i\varphi},e^{-i\varphi}\}\)。由引理，\(K\) 是群 \(\mathrm{SU}(2)\) 的一些共轭类的并，因此不妨设 \(d_\varphi\in K\)，其中 \(\varphi>0\) 且 \(\sin\varphi\ne0\)。
+
+\(K\) 还必定包含任意换位子
+\begin{equation*}
+\begin{aligned}
+(d_\varphi,g)&=d_\varphi(gd_\varphi^{-1}g^{-1})\\
+&=\begin{pmatrix}e^{i\varphi}&0\\0&e^{-i\varphi}\end{pmatrix}
+\begin{pmatrix}\alpha&\beta\\-\overline\beta&\overline\alpha\end{pmatrix}
+\begin{pmatrix}e^{-i\varphi}&0\\0&e^{i\varphi}\end{pmatrix}
+\begin{pmatrix}\overline\alpha&-\beta\\\overline\beta&\alpha\end{pmatrix}\\
+&=\begin{pmatrix}|\alpha|^2+|\beta|^2e^{i2\varphi}&\alpha\beta(e^{2i\varphi}-1)\\\overline\alpha\,\overline\beta(1-e^{-2i\varphi})&|\alpha|^2+|\beta|^2e^{-i2\varphi}\end{pmatrix},
+\end{aligned}
+\end{equation*}
+其中 \(|\alpha|^2+|\beta|^2=1\)（见第 \ref{book:chapter:1} 章第 \ref{book:section:1:1} 节的式 \eqref{book:equation:1:1:3:1}）。取矩阵 \((d_\varphi,g)\) 的迹，得
+\begin{equation*}
+\operatorname{tr}(d_\varphi,g)=2|\alpha|^2+|\beta|^2(e^{i2\varphi}+e^{-i2\varphi})=2(1-2|\beta|^2\sin^2\varphi).
+\end{equation*}
+\OriginalParagraphAnchor{052}%
+这里 \(|\beta|\) 可以取区间 \([0,1]\) 内的任意值，并且 \(\sin\varphi\ne0\)。同样，由第 \ref{book:chapter:1} 章第 \ref{book:section:1:1} 节的式 \eqref{book:equation:1:1:5:1}，存在酉矩阵 \(h\in\mathrm{SU}(2)\)，使 \(h(d_\varphi,g)h^{-1}=d_\psi=\operatorname{diag}\{e^{i\psi},e^{-i\psi}\}\)，并且 \(d_\psi\in K\)。这里 \(e^{i\psi},e^{-i\psi}\) 是特征方程
+\begin{equation*}
+\lambda^2+(4|\beta|^2\sin^2\varphi-2)\lambda+1=0
+\end{equation*}
+的根，这就是矩阵 \((d_\varphi,g)\) 的特征方程。让 \(|\beta|\) 从 0 变到 1，就能使 \(\psi\) 取区间 \([0,2\varphi]\) 上的任意值。这样，\(K\) 包含所有元素 \(d_\psi\) 及参数 \(\psi\) 所确定的共轭类，其中 \(0\leqslant\psi\leqslant2\varphi\)。给定任意 \(\sigma>0\)，总存在自然数 \(n\) 满足 \(0<\psi:=\sigma/n\leqslant2\varphi\)，所以 \(K\) 包含预先给定的元素 \(d_\sigma=d_\psi^n\)。 \BookProofEnd{}\footnote{\label{trnote:rotation-conjugacy-angles}译者注。此处可先取 \(0<\varphi\leqslant\pi/2\)。若正特征角大于 \(\pi/2\)，因为 \(-E\in K\) 且 \(K\) 正规，可把 \(d_\varphi\) 换成与 \(-d_\varphi\) 共轭的 \(d_{\pi-\varphi}\)。}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:1:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\Term{射影特殊线性群}{projective special linear group} \(\mathrm{PSL}(2,F)\) \emph{在域的元素个数满足} \(|F|>3\) \emph{时是单群。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}\par\nopagebreak
+\BookHangingLabel{0}{1)}考察以下子群和元素。
+\begin{equation*}
+U=\left\{u(\alpha)=\begin{pmatrix}1&\alpha\\0&1\end{pmatrix}\,\middle|\,\alpha\in F\right\},
+\end{equation*}
+\begin{equation*}
+\overline U=\left\{\overline u(\alpha)=\begin{pmatrix}1&0\\\alpha&1\end{pmatrix}\,\middle|\,\alpha\in F\right\},
+\end{equation*}
+\begin{equation*}
+D=\left\{d(\lambda)=\begin{pmatrix}\lambda&0\\0&\lambda^{-1}\end{pmatrix}\,\middle|\,\lambda\in F^*\right\};
+\end{equation*}
+\begin{equation*}
+B=DU=UD=\left\{\begin{pmatrix}\alpha&\beta\\0&\alpha^{-1}\end{pmatrix}\right\}
+\end{equation*}
+是标准的\Term{博雷尔子群}{Borel subgroup}。注意到
+\begin{equation*}
+d(\lambda)=u(\lambda-1)\overline u(1)u(\lambda^{-1}-1)\overline u(-\lambda),
+\end{equation*}
+所以博雷尔子群 \(B\) 包含在由\emph{幺幂子群} \(U\) 和 \(\overline U\) 生成的子群中。再取元素\footnote{\label{trnote:borel-subgroup-containment}译者注。此处底本称 \(B\) 由这两个子群生成。上式给出包含关系，而 \(\overline U\) 本身并不包含在 \(B\) 中。结合下一步的分解可见，这两个子群生成的是 \(G\)。}
+\begin{equation*}
+w=u(1)\overline u(-1)u(1)=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\end{equation*}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{1}
+\item 
+群 \(G=\mathrm{SL}(2,F)\) 有如下分解。
+
+\end{enumerate}
+\begin{equation}\label{book:equation:2:1:4:1}
+G=B\cup BwB,\qquad B\cap BwB=\varnothing.
+\end{equation}
+为验证这一点，考察 \(G\) 在列向量上的自然左作用。列向量 \(e^1=[1,0]\) 的稳定子群显然恰好是 \(U\)。轨道 \(Be^1\) 由所有列向量 \([\lambda,0]\)（\(\lambda\ne0\)）组成。另一方面，\(we^1=[0,-1]\)，因此轨道 \(Bwe^1\) 由所有形如 \([\beta,\lambda^{-1}]\) 的列向量组成，它们的第二个分量均 \(\ne0\)。因为这两个轨道覆盖了轨道 \(Ge^1\)，所以 \(B\cup BwB=G\)，这里用到了稳定子群 \(U\) 包含于 \(B\)。
+
+\OriginalParagraphAnchor{053}%
+分解 \eqref{book:equation:2:1:4:1} 称为\Term{布吕阿分解}{Bruhat decomposition}。它还有更广泛的推广，这里从略。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{2}
+\item 
+博雷尔子群 \(B\) 是 \(G\) 的极大子群。
+
+\end{enumerate}
+事实上，设 \(G\supset H\supset B\)，且 \(H\ne B\)。由分解 \eqref{book:equation:2:1:4:1} 可知，任意元素 \(h\in H\) 若不在 \(B\) 中，就一定在 \(BwB\) 中，即 \(h=b_1wb_2\)。由此得到 \(w\in H\)，从而 \(H=G\)。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{3}
+\item 
+若 \(|F|\geqslant4\)，则 \(G=\mathrm{SL}(2,F)=G'\)。
+
+\end{enumerate}
+取 \(0\ne\lambda\in F\)，使 \(\lambda^2\ne1\)。当 \(|F|>3\) 时可以做到。由交换关系
+\begin{equation*}
+d(\lambda)u(\alpha)d(\lambda)^{-1}u(\alpha)^{-1}=u(\alpha(\lambda^2-1))
+\end{equation*}
+可知 \(B'=U\) 且 \(G'\supset U\)。又因 \(G'\triangleleft G\)，得到 \(G'\supset wUw^{-1}=\overline U\)。由 1) 和 2) 可知，\(U\) 与 \(\overline U\) 生成 \(G\)。因此 \(G'=G\)。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{4}
+\item 
+当 \(|F|\geqslant4\) 时，群 \(\mathrm{PSL}(2,F)=\mathrm{SL}(2,F)/Z\) 是单群（\(Z=\{\pm E\}\) 为中心）。
+
+\end{enumerate}
+利用下列易于验证的等式，\BookMarginHint{8}
+\begin{equation*}
+\bigcap_{x\in G}xBx^{-1}=Z.
+\end{equation*}
+我们要证明，若 \(H\triangleleft G=\mathrm{SL}(2,F)\)，则 \(H\subset Z\) 或 \(H\supset G'\)。由 \(B\) 的极大性（见第 3 点），可知 \(HB=B\) 或 \(HB=G\)。若 \(HB=B\)，便有 \(H\subset B\)。由于 \(H\triangleleft G\)，有 \(H=xHx^{-1}\subset xBx^{-1}\)（\(\forall x\in G\)），即 \(H\subset Z\)。
+
+另一方面，
+\begin{equation*}
+HB=G\Longrightarrow w=hb,\qquad h\in H,\quad b\in B.
+\end{equation*}
+在这种情况下，
+\begin{equation*}
+\overline U=wUw^{-1}=hbUb^{-1}h^{-1}=hUh^{-1}\subset HU,
+\end{equation*}
+因为 \(H\triangleleft G\)。又由于 \(U\subset HU\) 且 \(U,\overline U\) 生成 \(G\)，所以 \(HU=G\)。因此
+\begin{equation*}
+G/H=HU/H\cong U/(U\cap H)
+\end{equation*}
+是阿贝尔群，从而 \(H\supset G'\)。这就证明了群 \(\mathrm{PSL}(2,F)\) 是单群。 \BookProofEnd{}
+
+定理 \ref{book:statement:2:1:theorem:4} 最早由埃瓦里斯特·伽罗瓦用别的方法证明。从定理 \ref{book:statement:2:1:theorem:2}–\ref{book:statement:2:1:theorem:4} 已可看出，单群中有一些在应用中很重要的群，既有有限群，也有无限群。也许令人意外的是，要对所有有限单群给出一份像样的描述，篇幅就要达到几百页。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\OriginalAnchor{054}
+\BookExerciseStart{1}{}{book:statement:2:1:exercise:1}子群链
+\begin{equation*}\label{book:equation:2:1:star:1}
+e=G_0\subset G_1\subset\dots\subset G_n\subset G_{n+1}=G,
+\tag{*}
+\end{equation*}
+\BookExerciseContinue{}若满足 \(G_{i-1}\triangleleft G_i\)，\(1\leqslant i\leqslant n+1\)，就称为群 \(G\) 的\Term{次正规列}{subnormal series}。子群递降列
+\begin{equation*}
+G=G_0\supset G_1\supset\dots\supset G_n\supset G_{n+1}=e,
+\end{equation*}
+\BookExerciseContinue{}若满足 \(G_{i+1}\triangleleft G_i\)，也称为次正规列。
+
+\BookExerciseContinue{}若列 (*) 中各项互不相同，且 \(G_{i-1}\triangleleft H\triangleleft G_i\Longrightarrow H=G_{i-1}\) 或 \(H=G_i\) 对所有 \(i\) 都成立，就称这个列为群 \(G\) 的\Term{合成列}{composition series}。这时，商群 \(F_i=G_i/G_{i-1}\) 称为\Term{合成因子}{composition factor}。
+
+\BookExerciseContinue{}证明以下各项。
+
+\BookHangingLabel{3}{1)}有限群的任一次正规列都可以细化为合成列，先删去重复项，再不断插入新项，直到无法再插入为止。\footnote{\label{trnote:composition-series-repeated-terms}译者注。底本的次正规列允许重复项，合成列则要求各项互不相同。}
+
+\BookHangingLabel{3}{2)}各因子 \(F_i\) 都是单群，其中包括素数阶循环群。
+
+\BookHangingLabel{3}{3)}设群 \(G\) 有合成列，例如 \(G\) 是有限群。则 \(G\) 可解，当且仅当其合成因子全是素数阶循环群。\footnote{\label{trnote:solvable-composition-factor-hypothesis}译者注。此处须有合成列。无限循环群可解，但没有合成列。若有合成列，反复使用定理 \ref{book:statement:2:1:theorem:1} 即可；可解单群必为素数阶循环群。}
+
+\BookExerciseContinue{3)}若尔当–赫尔德定理\BookOriginalName{Camille Jordan、Otto Hölder}指出，任取群 \(G\) 的两条合成列，两列的合成因子在适当重排后逐项同构。这里省略证明。
+
+\BookExerciseStart{2}{}{book:statement:2:1:exercise:2}证明，任何有限 \(p\)-群都是可解群。
+
+\BookExerciseStart{3}{}{book:statement:2:1:exercise:3}依照下面的思路证明，交错群 \(A_n\) 在 \(n\geqslant5\) 时是单群。
+
+\BookHangingLabel{3}{a)}在正规子群 \(K\triangleleft A_n\)（\(K\ne e\)）中，取一个置换 \(\pi\ne e\)，使它固定的点数 \(m\) 尽可能大，所有点组成集合 \(\Omega=\{1,2,\ldots,\allowbreak n\}\)。若 \(m=n-3\)，则 \(\pi=(i\,j\,k)\) 且 \(K=A_n\)（见 [IA I，第 4 章第 2 节习题 11]），所以只须考虑 \(m<n-3\) 的情形。
+
+\BookHangingLabel{3}{b)}将 \(\pi\) 分解为不相交轮换，按最长轮换的长度分三种情形。若长度至少为 4，则 \(m\leqslant n-5\)；若长度为 3，则 \(m\leqslant n-6\)；若长度为 2，则 \(\pi\) 是偶数个互不相交的对换的乘积。请用 \(\pi\) 的奇偶性和 \(m<n-3\) 验证这些断言。\footnote{\label{trnote:alternating-group-exercise-bound}译者注。底本的严格不等号漏掉了五轮换，两种情形的划分也没有单独处理最长轮换长度为 3 时的估计。}
+
+\BookHangingLabel{3}{c)}在每种情形下，按 \(\pi\) 的轮换分解选取一个三轮换 \(\sigma\)，使换位子 \((\pi,\sigma)=\pi\sigma\pi^{-1}\sigma^{-1}\) 不等于 \(e\)，且固定的点数超过 \(m\)。这与 \(m\) 的选取矛盾，命题得证。
+
+\BookExerciseStart{4}{}{book:statement:2:1:exercise:4}证明交错群 \(A_5\) 没有阶为 15 或 20 的子群。
+
+\setcounter{section}{1}
+\section[\BookHeading{西洛定理}{西洛定理}]{西洛定理}
+\BookSectionLabel{book:section:2:2}
+前面已经指出，对有限群 \(G\) 而言，即使 \(|G|\) 有一个因子 \(d\)，仅凭它整除 \(|G|\) 也不能保证有这个阶的子群。最小的例子是 \(G=A_4\)，\(d=6\)。
+
+非阿贝尔单群没有指数为 2 的子群，因为这种子群是正规的。由第 \ref{book:section:2:1} 节定理 \ref{book:statement:2:1:theorem:2}，阶为 60 的交错群 \(A_5\) 没有 30 阶子群（另见第 \ref{book:section:2:1} 节习题 \ref{book:statement:2:1:exercise:4}）。在这种背景下，125 多年前由挪威\CJKglue
+\OriginalAnchor{055}%
+数学家西洛\BookOriginalName{Ludvig Sylow}发现的普遍规律尤其值得注意。这些规律描述了 \(p\)-群如何作为子群出现（第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节介绍过这类群），这里所考虑的母群是 \(G\)。柯西\BookOriginalName{Augustin-Louis Cauchy}早已注意到，阿贝尔群中存在阶为 \(p\) 的元素，只要群的阶可以被 \(p\) 整除。
+
+设 \(|G|=p^nm\)，其中 \(p\) 为素数，\(m\) 为与 \(p\) 互素的整数。若有子群 \(P\subset G\) 的阶为 \(|P|=p^n\)，则称它为\emph{西洛 \(p\)-子群}，所指的群是 \(G\)。沿用第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节的记号，以 \(N(P)\) 表示子群 \(P\) 在 \(G\) 中的正规化子。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:2:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}（西洛第一定理）。}\emph{西洛 \(p\)-子群存在。}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:2:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}（西洛第二定理）。}\emph{设 \(P\) 和 \(P_1\) 是群的任意两个西洛 \(p\)-子群，所考虑的群为 \(G\)。则存在元素 \(a\in G\)，使得 \(P_1=aPa^{-1}\)。也就是说，所有西洛 \(p\)-子群都彼此共轭。}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:2:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}（西洛第三定理）。}\emph{若以 \(N_p\) 表示西洛 \(p\)-子群在群 \(G\) 中的个数，则有等式 \(N_p=(G:N(P))\) 和同余式 \(N_p\equiv1\pmod p\)。}
+
+定理 \ref{book:statement:2:2:theorem:1}–\ref{book:statement:2:2:theorem:3} 的证明展示了第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节介绍的一般方法和思路。先证明定理 \ref{book:statement:2:2:theorem:2}。\BookMarginHint{9}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}（定理 \ref{book:statement:2:2:theorem:2}）。}假设西洛 \(p\)-子群在 \(G\) 中存在，取其中一个记为 \(P\)。再取 \(P_1\) 为任意一个 \(p\)-子群，只要求它包含在 \(G\) 中。令 \(P_1\) 以左平移作用于集合 \(G/P=\bigcup_i g_iP\)，该集合由群 \(G\) 关于 \(P\) 的左陪集组成。这个作用是第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节所述 \(G\) 在 \(G/P\) 上的作用的限制。由第 \ref{book:chapter:1} 章的结果，\(P_1\) 的每条轨道的长度都整除群的阶 \(|P_1|=p^k\)，\(k\leqslant n\)。于是
+\begin{equation*}
+m=\frac{p^nm}{p^n}=\frac{|G|}{|P|}=|G/P|=p^{k_1}+p^{k_2}+\dots,
+\end{equation*}
+其中 \(p^{k_1},p^{k_2},\ldots\) 为各条轨道的长度。由于 \(\gcd(m,p)=1\)，至少有一条轨道的长度为 \(p^{k_i}=1\)，即
+\begin{equation}\label{book:equation:2:2:1:1}
+P_1\cdot aP=aP
+\end{equation}
+对某个元素 \(a=g_i\in G\) 成立。这与第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节定理 \ref{book:statement:1:3:theorem:2} 的证明类似。把 \eqref{book:equation:2:2:1:1} 写成 \(P_1\cdot aPa^{-1}=aPa^{-1}\)，便得到
+\begin{equation}\label{book:equation:2:2:2:1}
+P_1\subset aPa^{-1}
+\end{equation}
+因为 \(aPa^{-1}\) 是群。特别地，若 \(P_1\) 是西洛 \(p\)-子群，则 \(|P_1|=|P|\)，由 \eqref{book:equation:2:2:2:1} 得 \(P_1=aPa^{-1}\)。\BookProofEnd{}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}（定理 \ref{book:statement:2:2:theorem:1} 和 \ref{book:statement:2:2:theorem:3}）。}定理 \ref{book:statement:2:2:theorem:1} 可视为定理 \ref{book:statement:2:2:theorem:3} 的推论，因为 \(N_p\equiv1\pmod p\)，因此 \(N_p\ne0\Longleftrightarrow S\ne\varnothing\) 的左端成立，右端随即成立。这里 \(S\) 由所有西洛 \(p\)-子群组成，所指的母群是 \(G\)。
+
+\OriginalParagraphAnchor{056}%
+对于定理 \ref{book:statement:2:2:theorem:3}，等式 \(N_p=(G:N(P))\) 直接来自西洛 \(p\)-子群的共轭性（定理 \ref{book:statement:2:2:theorem:2}），以及第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节关于轨道 \(H^G\) 长度的一般结论。为证明同余式 \(N_p\equiv1\pmod p\)，我们考察稍一般的情形。设 \(|G|=p^st\)，其中 \(s\leqslant n\)，这里允许 \(t\) 被 \(p\) 整除，并用 \(N_p(s)\) 记阶为 \(p^s\) 的子群在 \(G\) 中的总数。有同余式 \(N_p(s)\equiv1\pmod p\)。特别地，\(G\) 有阶为 \(p^s\) 的子群，其中 \(s=1,2,\ldots,\allowbreak n\)，且 \(N_p(n)=N_p\)。
+
+论证如下。根据第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节第 \ref{book:subsection:1:3:1} 小节末尾的注记，群 \(G\) 在自身上的左平移作用诱导出 \(G\) 在下列集合上的作用，
+\begin{equation*}
+\Omega=\{M\subset G\mid |M|=p^s\}
+\end{equation*}
+即所有含 \(p^s\) 个元素的子集 \(\{g_1,\ldots,\allowbreak g_{p^s}\}\)。回想 \(g\cdot\{g_1,\ldots,\allowbreak g_{p^s}\}=\{gg_1,\ldots,\allowbreak gg_{p^s}\}\)。集合 \(\Omega\) 分成若干条 \(G\)-轨道 \(\Omega_i:\Omega=\bigcup_i\Omega_i\)，因此
+\begin{equation*}
+|\Omega|=\sum_i|\Omega_i|,\qquad |\Omega_i|=(G:G_i),
+\end{equation*}
+其中 \(G_i=\{g\in G\mid gM_i=M_i\}\) 是代表元 \(M_i\in\Omega_i\) 的稳定子群。
+
+由于 \(G_iM_i=M_i\)，所以 \(M_i=\bigcup_{j=1}^{\nu_i}G_ig_{ij}\) 是群 \(G\) 关于 \(G_i\) 的若干右陪集的并。于是 \(p^s=|M_i|=\nu_i|G_i|\)，从而 \(|G_i|=p^{s_i}\leqslant p^s\)。若 \(|G_i|<p^s\)，则 \(|\Omega_i|=p^{s-s_i}t\equiv0\pmod{pt}\)。等式 \(|G_i|=p^s\) 与 \(|\Omega_i|=t\) 等价。由此得到
+\begin{equation}\label{book:equation:2:2:3:1}
+\binom{|G|}{p^s}=|\Omega|\equiv\sum_{|\Omega_i|=t}|\Omega_i|\pmod{pt}.
+\end{equation}
+由上面的论证，\(|\Omega_i|=t\Longrightarrow |G_i|=p^s\Longrightarrow M_i=G_ia_i\)，其中 \(a_i=g_{ij}\) 是 \(G\) 中的某个元素，于是 \(a_i^{-1}M_i=a_i^{-1}G_ia_i=P_i\) 是一个阶为 \(p^s\) 的子群。轨道 \(\Omega_i\) 由若干左陪集 \(gP_i\) 组成，也就是群 \(G\) 关于 \(P_i\) 的所有左陪集。
+
+反过来，每个子群 \(H\subset G\)，若其阶为 \(|H|=p^s\)，便给出一条轨道 \(\Omega'=\{gH\mid g\in G\}\)，长度为 \(t\)。不同的子群 \(H_i\) 若满足 \(|H_i|=p^s\)，便给出不同的轨道 \(\Omega_i'\)，因为由 \(H_i=gH_j\) 得 \(e=gh_j\)，从而 \(g=h_j^{-1}\in H_j\) 且 \(H_i=H_j\)。可见，阶为 \(p^s\) 的子群与轨道 \(\Omega_i\) 一一对应，轨道的选取以长度为 \(t\) 为限。同余式 \eqref{book:equation:2:2:3:1} 可改写为
+\begin{equation}\label{book:equation:2:2:4:1}
+\binom{|G|}{p^s}\equiv\sum_{|\Omega_i|=t}|\Omega_i|\equiv tN_p(s)\pmod{pt},
+\end{equation}
+其中其实可以写作 \(N_p(s,G)\)，以强调 \(N_p(s)\) 对群 \(G\) 的依赖。
+
+\OriginalParagraphAnchor{057}%
+到这里为止，论证并没有用到群 \(G\) 的具体结构。若取 \(G\) 为阶为 \(p^st\) 的循环群，则 \(N_p(s,G)=1\)（第 \ref{book:chapter:1} 章第 \ref{book:section:1:2} 节定理 \ref{book:statement:1:2:theorem:3}），于是
+\begin{equation}\label{book:equation:2:2:5:1}
+\binom{|G|}{p^s}\equiv t\cdot1\pmod{pt}.
+\end{equation}
+因为同余式 \eqref{book:equation:2:2:4:1} 和 \eqref{book:equation:2:2:5:1} 的左边相同，且都以 \(pt\) 为模，所以
+\begin{equation*}
+t\equiv tN_p(s)\pmod{pt},
+\end{equation*}
+这就得到了所求的同余式 \(N_p(s)\equiv1\pmod p\)。 \BookProofEnd{}
+
+实际上，我们证明的结论比所需的更强。这里无须用到较强的结论，有兴趣的读者可参阅专门文献。
+
+\BookStatementStart\BookStatementLabel{book:statement:2:2:example:unnumbered}{例}\textbf{\BookStatementHead{neutral}{例}。}设 \(G=\mathrm{SL}(2,Z_p)\) 为所有行列式等于 1 的 \(2\times2\) 矩阵组成的群，矩阵系数取自域 \(Z_p\)；该域有 \(p\) 个元素。下面的分解式
+\begin{equation*}
+\mathrm{GL}(2,Z_p)=\bigcup_{i=1}^{p-1}\begin{pmatrix}i&0\\0&1\end{pmatrix}\mathrm{SL}(2,Z_p)
+\end{equation*}
+给出了一般线性群 \(\mathrm{GL}(2,Z_p)\) 对子群 \(\mathrm{SL}(2,Z_p)\) 的陪集分解，因而可得
+\begin{equation}\label{book:equation:2:2:6:1}
+|\mathrm{GL}(2,Z_p)|=(p-1)|\mathrm{SL}(2,Z_p)|.
+\end{equation}
+把 \(\mathrm{GL}(2,Z_p)\) 看作二维向量空间 \(V\) 的自同构群，底域为 \(Z_p\)，就容易求出它的阶 \(|\mathrm{GL}(2,Z_p)|\)。事实上，\(\mathrm{GL}(2,Z_p)\) 作用在有序基向量对 \((\mathbf v_1,\mathbf v_2)\) 所成的集合上。向量 \(\mathbf v_1\) 的像可以是任一非零向量 \(\mathbf f_1\in V\)（共有 \(p^2-1\) 个选择）。每选定一个 \(\mathbf f_1\)，向量 \(\mathbf v_2\) 的像可取为任一向量 \(\mathbf f_2\)，条件是它属于 \(V\setminus\langle\mathbf f_1\rangle\)（共有 \(p^2-p\) 个选择）。因此 \(|\mathrm{GL}(2,Z_p)|=(p^2-1)(p^2-p)\)，再结合 \eqref{book:equation:2:2:6:1}，即得
+\begin{equation*}
+|\mathrm{SL}(2,Z_p)|=p(p^2-1).
+\end{equation*}
+可以直接写出两个西洛 \(p\)-子群，都是群 \(\mathrm{SL}(2,Z_p)\) 的子群：
+\begin{equation*}
+P=\left\{\begin{pmatrix}1&\alpha\\0&1\end{pmatrix}\,\middle|\,\alpha\in Z_p\right\},\qquad
+\overline P=\left\{\begin{pmatrix}1&0\\\alpha&1\end{pmatrix}\,\middle|\,\alpha\in Z_p\right\}.
+\end{equation*}
+由定理 \ref{book:statement:2:2:theorem:3} 得
+\begin{equation*}
+N_p=(G:N(P))=1+kp>1,
+\end{equation*}
+而等式
+\begin{equation*}
+\begin{pmatrix}\lambda&0\\0&\lambda^{-1}\end{pmatrix}
+\begin{pmatrix}1&\alpha\\0&1\end{pmatrix}
+\begin{pmatrix}\lambda^{-1}&0\\0&\lambda\end{pmatrix}
+=\begin{pmatrix}1&\lambda^2\alpha\\0&1\end{pmatrix}
+\end{equation*}
+说明正规化子 \(N(P)\) 包含子群
+\begin{equation*}
+H=\left\{\begin{pmatrix}\lambda&\alpha\\0&\lambda^{-1}\end{pmatrix}\,\middle|\,\alpha,\lambda\in Z_p,\ \lambda\ne0\right\}
+\end{equation*}
+其阶为 \(p(p-1)\)。因此只剩下一种可能：
+\begin{equation*}
+N(P)=H,\qquad N_p=1+p.
+\end{equation*}
+\OriginalParagraphAnchor{058}%
+群
+\begin{equation*}
+\mathrm{SL}(2,Z_2)=\left\{\begin{gathered}
+\begin{pmatrix}1&0\\0&1\end{pmatrix},\quad\begin{pmatrix}1&1\\1&0\end{pmatrix},\quad
+\begin{pmatrix}0&1\\1&1\end{pmatrix},\quad\begin{pmatrix}0&1\\1&0\end{pmatrix},\\
+\begin{pmatrix}1&0\\1&1\end{pmatrix},\quad\begin{pmatrix}1&1\\0&1\end{pmatrix}
+\end{gathered}\right\}
+\end{equation*}
+与对称群 \(S_3\) 之间的同构可以直接写出：
+\begin{equation*}
+(1\,2\,3)\mapsto\begin{pmatrix}1&1\\1&0\end{pmatrix},\qquad
+(1\,2)\mapsto\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\end{equation*}
+（这两个群可以用相同的生成元与关系给出）。当 \(p>2\) 时，群 \(G=\mathrm{SL}(2,Z_p)\) 的中心是 \(Z(G)=\{\pm E\}\)，其阶为 2。商群 \(\mathrm{PSL}(2,Z_p)=G/Z(G)\) 和 \mbox{[IA II]} 中一样，自然称为\emph{射影特殊线性群}（它是射影直线
+\begin{equation*}
+Z_p\mathbb P^1=\mathbb P(V)=\{0,1,\ldots,p-1\}\cup\{\infty\}
+\end{equation*}
+上的变换群），自伽罗瓦以来在代数中一直发挥着重要作用。当 \(p>3\) 时，\(\mathrm{PSL}(2,Z_p)\) 是单群，它和 \(A_n\) 一样，是最早发现的有限单群的例子之一。
+
+现在回到一般情形，由西洛定理推出一个有用的结论。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:2:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{下列结论成立。}
+
+\BookHangingLabel{0}{i)}\emph{西洛} \(p\)-\emph{子群} \(P\)\emph{若是群} \(G\) \emph{的西洛子群，则它在} \(G\) \emph{中正规，当且仅当} \(N_p=1\)。
+
+\BookHangingLabel{0}{ii)}\emph{有限群} \(G\)（\emph{其阶为} \(|G|=p_1^{n_1}\ldots p_k^{n_k}\)）\emph{是其各个西洛} \(p_i\)-\emph{子群} \(P_1,\ldots,\allowbreak P_k\) \emph{的直积，当且仅当这些子群在} \(G\) \emph{中都正规。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}\par\nopagebreak
+\BookHangingLabel{0}{i)}由西洛第二定理，对任何整除群阶的素数 \(p\)，也就是整除 \(|G|\) 的素数，相应的西洛子群都彼此共轭。若 \(P\) 是其中之一，则
+\begin{equation*}
+N_p=1\Longleftrightarrow xPx^{-1}=P\quad\forall x\in G\Longleftrightarrow P\triangleleft G.
+\end{equation*}
+\BookHangingLabel{0}{ii)}若 \(G=P_1\times\ldots\times P_k\) 是其各西洛子群的直积，则 \(P_i\triangleleft G\)，因为任一直因子都是正规子群。因此正规性是必要条件。
+
+反过来，设 \(P_i\triangleleft G\)，其中 \(1\leqslant i\leqslant k\)，也就是说 \(N_{p_i}=1\)。首先注意到
+\begin{equation*}
+x\in P_i\cap P_j,\ i\ne j\Longrightarrow x^{p_i^s}=e,\ x^{p_j^t}=e\Longrightarrow x=e.
+\end{equation*}
+因此 \(P_i\cap P_j=e\)，从而对任意 \(x_i\in P_i\)、\(x_j\in P_j\)，都有
+\begin{equation*}
+(x_i,x_j)=\begin{cases}
+(x_ix_jx_i^{-1})x_j^{-1}=x_j'x_j^{-1}\in P_j\\
+x_i(x_jx_i^{-1}x_j^{-1})=x_ix_i'\in P_i
+\end{cases}\Longrightarrow (x_i,x_j)=e,
+\end{equation*}
+即 \(x_i\) 与 \(x_j\) 可交换。
+
+\OriginalParagraphAnchor{059}%
+假设单位元 \(e\in G\) 写成 \(e=y_1y_2\ldots y_k\)，其中 \(y_i\in P_i\) 的阶为 \(a_i=p_i^{b_i}\)。令 \(a=\prod_{i\ne j}a_i\)。由于 \(y_1,\ldots,\allowbreak y_k\) 两两可交换，得到
+\begin{equation*}
+e=(y_1y_2\ldots y_k)^a=y_1^ay_2^a\ldots y_k^a=y_j^a.
+\end{equation*}
+由于 \(a\) 与 \(a_j\) 互素，可得 \(y_j^{a_j}=y_j^a=e\Longrightarrow y_j=e\)。既然这对任意 \(j\) 都成立，等式 \(e=y_1y_2\ldots y_k\) 就只能在 \(y_1=y_2=\ldots=y_k=e\) 时成立。
+
+另一方面，每个 \(x\in G\)，若其阶为 \(r=r_1r_2\ldots r_k\)，其中 \(r_i=p_i^{s_i}\)，就可以写成
+\begin{equation}\label{book:equation:2:2:7:1}
+x=x_1x_2\ldots x_k,\qquad |\langle x_i\rangle|=r_i,\quad 1\leqslant i\leqslant k.
+\end{equation}
+只需令 \(x_i=x^{t_ir_i'}\)，指数由以下条件确定。\BookMarginHint{10}
+\begin{equation*}
+r_i'=\frac r{r_i},\qquad 1=\sum_{i=1}^k t_ir_i'.
+\end{equation*}
+若 \(x=x_1'x_2'\ldots x_k'\) 是 \(x\) 的另一种 \(p_i\)-元素乘积分解，则可利用 \(x_i\)、\(x_i'\) 中不同下标的元素彼此可交换这一点，得到
+\begin{equation*}
+e=(x_1'x_2'\ldots x_k')(x_1x_2\ldots x_k)^{-1}=x_1'x_1^{-1}\cdot x_2'x_2^{-1}\ldots x_k'x_k^{-1},
+\end{equation*}
+由上面的论证，这又推出 \(x_1'x_1^{-1}=x_2'x_2^{-1}=\ldots=x_k'x_k^{-1}=e\)，即 \(x_1'=x_1\)、\(x_2'=x_2\)、\(\ldots\)、\(x_k'=x_k\)。
+
+这样，群 \(G\) 的每个元素都能唯一地写成 \eqref{book:equation:2:2:7:1} 的形式。因此（见第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节第 \ref{book:subsection:1:4:4} 小节）\(G=P_1\times\ldots\times P_k\)。 \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:2:2:remark:unnumbered}{注记}\textbf{\BookStatementHead{neutral}{注记}。}正规西洛 \(p\)-子群 \(P\) 在 \(G\) 中是\emph{特征子群}，即它在 \(G\) 的任意自同构 \(\varphi\in\operatorname{Aut}(G)\) 的作用下保持不变。事实上，\(|\varphi(P)|=|P|\)，所以 \(\varphi(P)\) 是西洛 \(p\)-子群。于是 \(\varphi(P)=P\)，因为 \(N_p=1\)。还值得指出的是，在与有限群相去甚远的代数结构中，也能找到西洛子群的类似物。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:2:2:exercise:1}求 \(A_5\) 中西洛 5-子群的个数。
+
+\BookExerciseStart{2}{}{book:statement:2:2:exercise:2}验证由下列矩阵组成的集合 \(P\)
+\begin{equation*}
+\pm\begin{pmatrix}1&0\\0&1\end{pmatrix},\qquad
+\pm\begin{pmatrix}1&-1\\-1&-1\end{pmatrix},\qquad
+\pm\begin{pmatrix}-1&-1\\-1&1\end{pmatrix},\qquad
+\pm\begin{pmatrix}0&1\\-1&0\end{pmatrix}
+\end{equation*}
+\BookExerciseContinue{}在 \(Z_3\) 上构成一个群，它与四元数群 \(Q_8\) 同构，且是 \(\mathrm{SL}(2,Z_3)\) 的一个西洛 2-子群。证明 \(P\triangleleft\mathrm{SL}(2,Z_3)\)。
+
+\BookExerciseStart{3}{}{book:statement:2:2:exercise:3}证明群 \(S_4\) 与 \(\mathrm{SL}(2,Z_3)\) 不同构。群 \(\mathrm{PSL}(2,Z_3)\) 与 \(A_4\) 同构吗？
+
+\BookExerciseStart{4}{}{book:statement:2:2:exercise:4}\OriginalAnchor{060}证明任意群 \(G\)，若其阶为 \(pq\)（\(p<q\) 为素数），则它或者是循环群，或者是具有正规西洛 \(q\)-子群的非阿贝尔群。阶为 \(pq\) 的非阿贝尔群存在，当且仅当 \(p\mid q-1\)。特别地，所有 15 阶群都是循环群。
+
+\BookExerciseStart{5}{}{book:statement:2:2:exercise:5}重新推出同余式 \((p-1)!+1\equiv0\pmod p\)（见 [IA I，第 6 章第 1 节的例子]），其中 \(p\) 为素数。为此，直接计算西洛子群的个数 \(N_p\)，所计的是西洛 \(p\)-子群，所在的对称群为 \(S_p\)。
+
+\BookExerciseStart{6}{}{book:statement:2:2:exercise:6}验证群 \(G\) 在其阶满足 \(|G|\leqslant30\) 时不可能是非阿贝尔单群。\footnote{\label{trnote:small-nonabelian-simple-groups}译者注。素数阶循环群是单群，因此此处须限定为非阿贝尔单群。}
+
+\setcounter{section}{2}
+\section[\BookHeading{有限生成阿贝尔群}{有限生成阿贝尔群}]{有限生成阿贝尔群}
+\BookSectionLabel{book:section:2:3}
+本节尽量少用本章其他部分的材料。
+
+\setcounter{subsection}{0}
+\subsection[\BookHeading{例子与预备结果}{例子与预备结果}]{例子与预备结果}
+\label{book:subsection:2:3:1}
+前面多次提到，阿贝尔群有时用加法记号表示更方便，这时以 \(+\) 表示群运算。设 \((A,+)\) 是用加法记号表示的阿贝尔群，则有以下规则。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+\(a+a'=a'+a\) 对任意元素 \(a,a'\in A\) 成立。
+
+\item 
+\(na:=\underbrace{a+a+\ldots+a}_{n}\)，其中 \(n>0\)，\(n\in\mathbb Z\)。
+
+\item 
+\(0\cdot a=0\)（左边的 \(0\in\mathbb Z\)，右边的 \(0\) 是群的单位元）。
+
+\item 
+\((-n)a=\underbrace{(-a)+(-a)+\ldots+(-a)}_{n}\)，其中 \(n>0\)，\(n\in\mathbb Z\)。
+
+\end{enumerate}
+显然，这样定义的运算满足
+\begin{equation*}
+m(na)=(mn)a,\qquad (m+n)a=ma+na,\qquad n(a+a')=na+na'.
+\end{equation*}
+因此，对任意一组元素 \(a_1,\ldots,\allowbreak a_m\in A\)，都可以考虑它们的\emph{整数线性组合}
+\begin{equation*}
+n_1a_1+n_2a_2+\ldots+n_ma_m\in A
+\end{equation*}
+其中系数 \(n_i\in\mathbb Z\)。
+
+\BookStatementStart\BookStatementLabel{book:statement:2:3:definition:unnumbered:p60}{定义}\textbf{\BookStatementHead{definition}{定义}。}设 \(a_1,\ldots,\allowbreak a_m\) 是加法阿贝尔群 \(A\) 中的一组元素。若
+\begin{equation*}
+\{n_1a_1+\ldots+n_ma_m\mid n_i\in\mathbb Z\}=A,
+\end{equation*}
+即每个元素 \(a'\in A\) 都可以写成 \(a'=n_1a_1+\ldots+n_ma_m\)，且写法可能不唯一，就称这一组元素是生成集，并记作 \(A=\langle a_1,a_2,\ldots,\allowbreak a_m\rangle\)。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:3:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}整数 \(1\) 生成加法群 \((\mathbb Z,+)\)，\(-1\) 也生成这个群；若 \(n\ne\pm1\)，这个整数就不能生成该群。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:3:example:2}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}所有坐标都是整数的向量组成阿贝尔群 \(\mathbb Z^n\)；所考虑的坐标空间是 \(\mathbb Q^n\)。这个群的一组生成元为
+\begin{equation*}
+\varepsilon_1=(1,0,\ldots,0),\quad \varepsilon_2=(0,1,\ldots,0),\quad\ldots,\quad\varepsilon_n=(0,0,\ldots,1).
+\end{equation*}
+\BookStatementStart\OriginalAnchor{061}\BookNumberedStatement{example}{book:statement:2:3:example:3}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}在群 \(\mathbb Z^2\) 中也可以选取别的生成集，例如
+\begin{equation*}
+b_1=(1,1),\quad b_2=(1,-1),\quad b_3=(4,1).
+\end{equation*}
+由于 \(\varepsilon_1=3b_1+2b_2-b_3\)、\(\varepsilon_2=-2b_1-2b_2+b_3\)，这三个元素确实生成群 \(\mathbb Z^2\)。然而，从集合 \(\{b_1,b_2,b_3\}\) 中任取两个元素都不能生成群 \(\mathbb Z^2\)。请验证这一点。
+
+不难举出没有有限生成集的群。例如，\(\mathbb R^{(+)}=(\mathbb R,+)\) 和 \(U=\{\alpha\in\mathbb C\mid|\alpha|=1\}\)（运算为乘法）都是这样的群。事实上，这两个群都是不可数集，而有限生成的群至多可数。其他例子还有 \(\mathbb Q^{(+)}\) 和 \(\mathbb Q^*\)，也不难验证。
+
+\BookStatementStart\BookNumberedStatement{proposition}{book:statement:2:3:proposition:1}\textbf{\BookStatementHead{result}{命题 \BookStatementValue}。}\emph{有限多个循环群的直和}
+\begin{equation*}
+A=A_1\oplus\ldots\oplus A_n
+\end{equation*}
+\emph{是有限生成的，其中每个 \(A_i\) 都是循环群。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}事实上，若 \(A_i=\langle a_i\rangle\)，则以下元素
+\begin{equation*}
+(a_1,0,\ldots,0),\quad (0,a_2,\ldots,0),\quad\ldots,\quad (0,0,\ldots,a_n)
+\end{equation*}
+就是群 \(A\) 的一组生成元。 \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{proposition}{book:statement:2:3:proposition:2}\textbf{\BookStatementHead{result}{命题 \BookStatementValue}。}\emph{两个有限循环群的直和 \(A=C_m\oplus C_n\)，若两群的阶 \(m,n\) 互素，则是一个 \(mn\) 阶循环群。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}见 [IA I，第 4 章第 2 节习题 3]。 \BookProofEnd{}
+
+因此有
+\begin{equation}\label{book:equation:2:3:1:1}
+\gcd(m,n)=1\Longrightarrow C_m\oplus C_n\cong C_{mn}.
+\end{equation}
+可见，有限生成阿贝尔群的性质相当多样。这类群在几何、拓扑和同调代数中自然出现，仅这一点就值得仔细研究。此外，若 \(G\) 是任意有限生成群，由第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节定理 \ref{book:statement:1:4:theorem:5} 可知，它模换位子群所得的商群 \(G/G'\) 是有限生成阿贝尔群。
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{无挠阿贝尔群}{无挠阿贝尔群}]{无挠阿贝尔群}
+\label{book:subsection:2:3:2}
+若群 \(A\) 中除了零元以外，没有任何有限阶元素，就称它为\emph{无挠群}。也就是说，若 \(na=0\) 且 \(n\ne0\Longrightarrow a=0\)，则该群无挠。下面将看到，这类群与向量空间十分相似。
+
+\BookStatementStart\BookStatementLabel{book:statement:2:3:definition:unnumbered:p61}{定义}\textbf{\BookStatementHead{definition}{定义}。}称一组元素 \(a_1,\ldots,\allowbreak a_k\in A\) \emph{线性无关}，如果关系式 \(n_1a_1+\ldots+n_ka_k=0\) 的整数系数若满足 \(n_i\in\mathbb Z\)，就必有 \(n_1=\ldots=n_k=0\)。
+
+\OriginalParagraphAnchor{062}%
+若一组元素 \(a_1,\ldots,\allowbreak a_n\in A\) 满足下列两个条件，就称它为一个\emph{基}。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+这组元素线性无关。
+
+\item 
+这组元素是群 \(A\) 的生成集。
+
+\end{enumerate}
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:2:3:lemma:1}\textbf{\BookStatementHead{result}{引理 \BookStatementValue}。}\emph{若 \(A=\langle a_1,\ldots,\allowbreak a_m\rangle\)，且一组元素 \(b_1,\ldots,\allowbreak b_n\in A\) 线性无关，则 \(n\leqslant m\)。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}将 \(b_i\) 写成 \(a_1,\ldots,\allowbreak a_m\) 的整数线性组合，
+\begin{equation*}
+b_i=\sum_{j=1}^m\beta_{ij}a_j,\qquad \beta_{ij}\in\mathbb Z,
+\end{equation*}
+并考虑整数行向量 \(B_i=(\beta_{i1},\ldots,\allowbreak \beta_{im})\in\mathbb Q^m\)（这是 \(\mathbb Q\) 上的坐标向量空间）。反设 \(n>m\)，则向量组 \(\{B_1,\ldots,\allowbreak B_n\}\) 线性相关。因此，存在不全为零的 \(r_i\in\mathbb Q\)，使得
+\begin{equation}\label{book:equation:2:3:2:1}
+r_1B_1+r_2B_2+\ldots+r_nB_n=0.
+\end{equation}
+设 \(d\) 是有理数 \(r_i\) 的公分母，写作 \(r_i=s_i/d\)，其中 \(s_i\in\mathbb Z\)。等式 \eqref{book:equation:2:3:2:1} 两边同乘 \(d\)，得到关系式
+\begin{equation*}
+s_1B_1+s_2B_2+\ldots+s_nB_n=0
+\end{equation*}
+其系数都是整数。将这个关系式逐坐标写开，得到线性方程组
+\begin{equation*}
+s_1\beta_{1j}+s_2\beta_{2j}+\ldots+s_n\beta_{nj}=0,\qquad 1\leqslant j\leqslant m.
+\end{equation*}
+于是
+\begin{equation*}
+\sum_{i=1}^n s_i b_i=\sum_{i=1}^n s_i\left(\sum_{j=1}^m\beta_{ij}a_j\right)
+=\sum_{j=1}^m\left(\sum_{i=1}^n s_i\beta_{ij}\right)a_j=0
+\end{equation*}
+这就得到了矛盾。 \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{以下结论成立。}
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+\emph{任意有限生成阿贝尔群 \(A\) 若无挠，就有一个基。}
+
+\item 
+\emph{群 \(A\) 的所有基所含的元素个数都相同。}
+
+\end{enumerate}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}\par\nopagebreak
+\BookHangingLabel{0}{1)}基本思路是逐步减少生成元，直到剩下的生成元线性无关。设 \(\{a_1,\ldots,\allowbreak a_m\}\) 是群 \(A\) 的一个生成集。把形如 \(s_1a_1+\ldots+s_ma_m=0\) 的等式称为 \(a_1,\ldots,\allowbreak a_m\) 之间的一个\emph{关系式}。称数 \(\min_{i:\,s_i\ne0}|s_i|\) 为这个\emph{关系式的高度}，并将 \(a_1,\ldots,\allowbreak a_m\) 之间高度最小的关系式称为\emph{最小关系式}。若生成元线性相关，高度最小的关系式一定存在，但未必唯一。下面把证明分成几个简单的步骤。\footnote{\label{trnote:relation-height}译者注。这里的关系要求至少一个系数非零，且高度只在非零系数中取最小值。若生成元独立，它们已经是一组基；若有依赖关系，则所有高度都是正整数，最小值必存在。}
+
+\BookHangingLabel{0}{a)}\OriginalAnchor{063}\emph{若 \(s_1a_1+\ldots+s_ma_m=0\) 是最小关系式，则 \(\gcd(s_1,\ldots,\allowbreak s_m)=1\)。}
+
+事实上，若 \(s_i=ds_i'\)，\(1\leqslant i\leqslant m\)，则
+\begin{equation*}
+d(s_1'a_1+\ldots+s_m'a_m)=0\Longrightarrow s_1'a_1+\ldots+s_m'a_m=0,
+\end{equation*}
+因为 \(A\) 是无挠群。若 \(d>1\)，就得到一个高度更小的关系式，与原关系式的极小性矛盾。
+
+\BookHangingLabel{0}{b)}\emph{若 \(s_1a_1+\ldots+s_ma_m=0\) 的高度为 \(1\)，譬如 \(|s_k|=1\)，则由 \(m-1\) 个元素组成的集合 \(\{a_1,\ldots,\allowbreak a_{k-1},a_{k+1},\ldots,\allowbreak a_m\}\) 就是一个生成集。}
+
+这一点很容易看出。由条件 \(\sum_{i\ne k}s_i a_i\pm a_k=0\)，可得 \(a_k=\sum_{i\ne k}s_i'a_i\)，其中 \(s_i'=\pm s_i\)，所以剩下的元素就能生成 \(A\)。
+
+\BookHangingLabel{0}{c)}\emph{若生成集 \(\{a_1,\ldots,\allowbreak a_m\}\) 的最小关系式的高度为 \(h>1\)，则可以构造另一个生成集 \(\{a_1',\ldots,\allowbreak a_m'\}\)，使其最小关系式的高度严格小于 \(h\)。}
+
+事实上，可以给生成元重新编号，使 \(|s_1|=\min_{i:\,s_i\ne0}|s_i|=h\)。必要时把关系式乘以 \(-1\)，即可令 \(s_1=h\)。由 a) 可知，\(s_i\) 中至少有一个不能被 \(h\) 整除。把其余生成元重新编号，可设 \(h\nmid s_2\)，于是 \(s_2=qh+r\)，其中 \(0<r<h\)。现在，原关系式可改写为
+\begin{equation*}
+ha_1'+ra_2'+s_3a_3'+\ldots+s_ma_m'=0,
+\end{equation*}
+其中 \(a_1'=a_1+qa_2\)，\(a_i'=a_i\)，\(i>1\)。显然，\(\{a_1',a_2',\ldots,\allowbreak a_m'\}\) 是一个生成集，它满足一个高度为 \(r<h\) 的关系式（其中最小关系式的高度 \(\leqslant r\)）。
+
+现在证明第 1 项。设 \(n\) 是群 \(A\) 的生成元的最小个数，\(\{a_1,\ldots,\allowbreak a_n\}\) 是一个这样的生成集。若这种生成集全都线性无关，结论已得证。否则再要求它满足高度为 \(h\) 的关系式，其中高度应在所有含同样多元素的生成集中取到最小值（每个生成集的基数均为 \(n\)）。
+
+若 \(h=1\)，则由 b) 可将生成元的个数减至 \(n-1\) 或更少，与选取矛盾。若 \(h>1\)，则由 c) 可知，\(\{a_1,\ldots,\allowbreak a_n\}\) 的最小关系式并未达到所有含 \(n\) 个元素的生成集中的最小高度。因此，\(\{a_1,\ldots,\allowbreak a_n\}\) 必线性无关，即为群 \(A\) 的一个基。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{1}
+\item 
+设 \(\{a_1,\ldots,\allowbreak a_m\}\)、\(\{b_1,\ldots,\allowbreak b_n\}\) 是群 \(A\) 的任意两个基。应用引理 \ref{book:statement:2:3:lemma:1} 两次，得到 \(n\leqslant m\) 和 \(m\leqslant n\)，故 \(m=n\)。 \BookProofEnd{}
+
+\end{enumerate}
+\BookStatementStart\OriginalAnchor{064}\BookStatementLabel{book:statement:2:3:definition:unnumbered:p64}{定义}\textbf{\BookStatementHead{definition}{定义}。}有限生成阿贝尔群 \(A\) 称为秩为 \(n\) 的\Term{自由阿贝尔群}{free abelian group}，记作 \(F_n^{ab}\)，如果
+\begin{equation*}
+A=F_n^{ab}\cong\mathbb Z^n=\mathbb Z\oplus\ldots\oplus\mathbb Z.
+\end{equation*}
+只含零元的群，其秩约定为零。自由阿贝尔群 \(A\) 的任意一个基也称为它的一个\emph{自由生成集}。
+
+刚刚证明的定理 \ref{book:statement:2:3:theorem:1} 实际上断言，\emph{任意有限生成阿贝尔群 \(A\) 若无挠，就是某个秩 \(n\) 的自由阿贝尔群。}
+
+事实上，若 \(\{a_1,\ldots,\allowbreak a_n\}\) 是群 \(A\) 的一个基，则任意元素 \(a\in A\) 都可唯一地写成 \(a=\alpha_1a_1+\ldots+\alpha_na_n\)，其中 \(\alpha_i\in\mathbb Z\)（若另有写法 \(a=\alpha_1'a_1+\ldots+\alpha_n'a_n\)，就会得到关系式 \(0=a-a=(\alpha_1-\alpha_1')a_1+\ldots+(\alpha_n-\alpha_n')a_n\)，从而 \(\alpha_1'=\alpha_1,\ldots,\allowbreak \alpha_n'=\alpha_n\)）。对应 \(a\mapsto(\alpha_1,\ldots,\allowbreak \alpha_n)\) 显然给出了 \(A\) 到整数向量群 \(\mathbb Z^n\) 的同构。这正表示 \(A\) 是秩为 \(n\) 的自由阿贝尔群。
+
+\setcounter{subsection}{2}
+\subsection[\BookHeading{有限秩自由阿贝尔群}{有限秩自由阿贝尔群}]{有限秩自由阿贝尔群}
+\label{book:subsection:2:3:3}
+下面的技术性结论大大简化了对自由阿贝尔群的子群和商群的研究。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{设 \(B\) 是有限秩自由阿贝尔群 \(A\) 的非零子群，后者的秩为 \(n\)。则可在 \(A\) 和 \(B\) 中分别选取基 \(\{a_1,\ldots,\allowbreak a_n\}\) 和 \(\{b_1,\ldots,\allowbreak b_k\}\)，使 \(b_i=m_ia_i\)，其中 \(m_i>0\) 对 \(1\leqslant i\leqslant k\) 成立，且 \(m_{i-1}\mid m_i\)，这里 \(i=2,3,\ldots,\allowbreak k\)，并且 \(k\leqslant n\)（可能有 \(m_{k+1}=\ldots=m_n=0\)）。}\footnote{\label{trnote:compatible-basis-positive-coefficients}译者注。底本给出非负整数。由于 \(b_i\) 为基元素，前 \(k\) 个系数实际都为正。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}在 \(A\) 中选取一个基 \(\{v_1,\ldots,\allowbreak v_n\}\)，使下面的极小性条件成立。群 \(B\) 含有元素
+\begin{equation*}
+b_1=m_1v_1+s_2v_2+\ldots+s_nv_n
+\end{equation*}
+使它的第一个坐标是可能取到的最小正整数 \(m_1\)。也就是说，无论如何调整 \(v_i\) 的次序、另取 \(A\) 的基，或者另取元素 \(b\in B\)，只要它的第一个坐标为正，它就不会小于 \(m_1\)。
+
+断言此时 \(m_1\mid s_i\)，\(i=2,\ldots,\allowbreak n\)。事实上，若 \(s_i=q_i m_1+r_i\)，\(0\leqslant r_i<m_1\)，则
+\begin{equation*}
+b_1=m_1a_1+r_2v_2+\ldots+r_nv_n,
+\end{equation*}
+其中 \(a_1=v_1+q_2v_2+\ldots+q_nv_n\)。显然，\(\{a_1;v_2,\ldots,\allowbreak v_n\}\) 是群 \(A\) 的一个基。由 \(\{v_1,\ldots,\allowbreak v_n\}\) 的极小性条件可知，\(r_2=\ldots=r_n=0\)。因此 \(b_1=m_1a_1\)。
+
+同理，\BookMarginHint{11}
+\begin{equation*}
+b'=m_1'a_1+s_2'v_2+\ldots+s_n'v_n\in B\Longrightarrow m_1\mid m_1',
+\end{equation*}
+若 \(m_1'=qm_1\)，则
+\begin{equation*}
+b''=b'-qb_1\in\langle v_2,\ldots,v_n\rangle,
+\end{equation*}
+\OriginalAnchor{065}
+也就是说，
+\begin{equation*}
+A=\langle a_1\rangle\oplus A_1,\qquad B=\langle b_1\rangle+B_1,
+\end{equation*}
+其中 \(b_1=m_1a_1\)，\(B_1\subseteq A_1:=\langle v_2,\ldots,\allowbreak v_n\rangle\)。
+
+若 \(B_1=0\)，取 \(k=1\) 即得结论。以下设 \(B_1\ne0\)。于是，\(B_1\) 是自由阿贝尔群 \(A_1\) 的子群，后者的秩为 \(n-1\)。对秩作归纳容易得出，定理的结论对 \((A_1,B_1)\) 成立，即在 \(A_1\) 中存在元素 \(a_2,\ldots,\allowbreak a_n\)，使得
+\begin{equation*}
+A_1=\langle a_2,\ldots,a_n\rangle,\quad B_1=\langle b_2,\ldots,b_k\rangle,\quad
+b_i=m_ia_i,\quad m_{i-1}\mid m_i,\quad i>2.
+\end{equation*}
+从某一项起，系数可能全为零，即 \(m_{k+1}=m_{k+2}=\ldots=m_n=0\)。
+
+最后还要证明 \(m_1\mid m_2\)。设 \(m_2=qm_1+r\)，\(0\leqslant r<m_1\)，并暂且将 \(a_1\) 换成 \(a_1'=a_1+qa_2\)。相对于基 \(\{a_1',a_2,\ldots,\allowbreak a_n\}\)（这是群 \(A\) 的一个基），元素 \(b_1+b_2\in B\) 写作
+\begin{equation*}
+b_1+b_2=m_1a_1+(qm_1+r)a_2=m_1a_1'+ra_2.
+\end{equation*}
+由此可见，若 \(r>0\)，就会与原先的基满足的极小性条件矛盾，也就是与 \(m_1\) 的选取矛盾。所以 \(r=0\)，结论得证。 \BookProofEnd{}
+
+当定理 \ref{book:statement:2:3:theorem:2} 的条件成立时，就称 \(A\) 与 \(B\) 的这两组基\emph{相容}。
+
+\BookStatementStart\BookNumberedStatement{corollary}{book:statement:2:3:corollary:1}\textbf{\BookStatementHead{result}{推论 \BookStatementValue}。}\emph{自由阿贝尔群的任意子群 \(B\) 都是自由阿贝尔群。若原群 \(A\) 的秩为 \(n\)，则子群的秩为 \(k\leqslant n\)。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}若 \(B=0\)，其秩为 0。若 \(B\ne0\)，由定理 \ref{book:statement:2:3:theorem:2} 可在群 \(A\) 和 \(B\) 中选取相容基
+\begin{equation*}
+A=\langle a_1,\ldots,a_n\rangle,\quad B=\langle b_1,\ldots,b_k\rangle,\quad
+b_i=m_i a_i,\quad 1\leqslant i\leqslant k\leqslant n,
+\end{equation*}
+其中 \(m_1\mid m_2\)、\(m_2\mid m_3\)、\(\ldots\)、\(m_{k-1}\mid m_k\)（\(m_{k+1}=\ldots=m_n=0\)）。因此对任意 \(b\in B\)，都可以写成
+\begin{equation*}
+b=s_1m_1a_1+s_2m_2a_2+\ldots+s_km_ka_k.
+\end{equation*}
+若某些不全为零的 \(s_1,s_2,\ldots,\allowbreak s_k\in\mathbb Z\) 使 \(b=0\)，便得到元素组 \(\{a_1,\ldots,\allowbreak a_k\}\) 的一个非平凡线性关系，系数为 \(s_1m_1,s_2m_2,\ldots,\allowbreak s_km_k\)。然而，\(\{a_1,\ldots,\allowbreak a_k\}\) 是群 \(A\) 的一个基的一部分，所以这不可能。由此可知，生成集 \(\{b_1,\ldots,\allowbreak b_k\}\) 在群 \(B\) 中线性无关，亦称自由。因此 \(B\) 是秩为 \(k\leqslant n\) 的自由阿贝尔群。 \BookProofEnd{}
+
+当 \(n=1\) 时，推论 \ref{book:statement:2:3:corollary:1} 我们已经很熟悉。群 \((\mathbb Z,+)\) 的任意非零子群都形如 \(m\mathbb Z\)，是无限循环群，也就是秩为 1 的自由阿贝尔群。
+
+\BookStatementStart\BookNumberedStatement{corollary}{book:statement:2:3:corollary:2}\textbf{\BookStatementHead{result}{推论 \BookStatementValue}。}\emph{任一同态像 \(\varphi(A)\)，在 \(A\) 为秩为 \(n\) 的自由阿贝尔群时，都同构于下述群}
+\begin{equation*}
+\mathbb Z^{n-k}\oplus Z_{m_1}\oplus\ldots\oplus Z_{m_k},\qquad 0\leqslant k\leqslant n,
+\end{equation*}
+\emph{且 \(m_{i-1}\mid m_i\)，\(2\leqslant i\leqslant k\)。}
+
+\BookStatementStart\OriginalAnchor{066}\textbf{\BookStatementHead{proof}{证明}。}设 \(B=\operatorname{Ker}\varphi\) 为同态 \(\varphi\) 的核。由同态基本定理（第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节定理 \ref{book:statement:1:4:theorem:2}），有 \(\varphi(A)\cong A/B\)。若 \(B=0\)，结论在 \(k=0\) 时成立。若 \(B\ne0\)，按定理 \ref{book:statement:2:3:theorem:2} 在 \(A\) 和 \(B\) 中选取相容基。设
+\begin{equation*}
+A=A_1\oplus\ldots\oplus A_n,\qquad B=B_1\oplus\ldots\oplus B_n,
+\end{equation*}
+其中
+\begin{equation*}
+A_i=\mathbb Za_i,\qquad B_i=B\cap A_i=
+\begin{cases}
+m_i\mathbb Za_i & \text{若 } i\leqslant k,\\
+0 & \text{若 } i>k.
+\end{cases}
+\end{equation*}
+将无限循环群 \(\langle a_i\rangle=\mathbb Za_i\) 按子群 \(m_i a_i\mathbb Z\) 取商。若所得仍是群 \(\langle a_i\rangle\)，就是 \(i>k\) 的情形。否则，所得为循环群 \(\langle\overline a_i\mid m_i\overline a_i=0\rangle\)，其阶为 \(m_i\)，并与 \(Z_{m_i}\) 同构，这时 \(i\leqslant k\)。
+
+由第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节定理 \ref{book:statement:1:4:theorem:7} 可得
+\begin{equation*}
+\begin{aligned}
+A/B &\cong A_1/B_1\oplus\ldots\oplus A_k/B_k\oplus A_{k+1}/B_{k+1}\oplus\ldots\oplus A_n/B_n\\
+&\cong Z_{m_1}\oplus\ldots\oplus Z_{m_k}\oplus\underbrace{\mathbb Z\oplus\ldots\oplus\mathbb Z}_{n-k}.\hspace{.3em}\square
+\end{aligned}
+\end{equation*}
+\setcounter{subsection}{3}
+\subsection[\BookHeading{有限生成阿贝尔群的结构}{有限生成阿贝尔群的结构}]{有限生成阿贝尔群的结构}
+\label{book:subsection:2:3:4}
+定理 \ref{book:statement:2:3:theorem:2} 的第二个推论实际上已解决有限生成阿贝尔群的基本结构问题。为说明这一点，先证明自由阿贝尔群的一个泛性质。
+
+\BookStatementStart\setcounter{booklemma}{2}\BookNumberedStatement{lemma}{book:statement:2:3:lemma:3}\textbf{\BookStatementHead{result}{引理 \BookStatementValue}。}\emph{设 \(X\) 是阿贝尔群 \(F\) 的生成集，且 \(|X|=n\)。下列两个断言等价。}
+
+\BookHangingLabel{0}{i)}\emph{\(F=F_n^{ab}\) 是自由阿贝尔群，且 \(X\) 是它的自由生成集。}
+
+\BookHangingLabel{0}{ii)}\emph{任一映射 \(\varphi\)，只要从集合 \(X\) 到任意给定的阿贝尔群 \(A\)，就诱导一个同态 \(\widetilde\varphi:F\longrightarrow A\)。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} i) \(\Longrightarrow\) ii)。这里 \(X=\{x_1,\ldots,\allowbreak x_n\}\)，\(\varphi:X\to A\)。由于 \(F\) 的每个元素都可唯一地写成 \(\sum_i s_i x_i\)，显然，映射
+\begin{equation*}
+\widetilde\varphi:\sum_i s_i x_i\mapsto\sum_i s_i\varphi(x_i)
+\end{equation*}
+是从 \(F\) 到 \(A\) 的同态。
+
+\BookHangingLabel{0}{ii)}\(\Longrightarrow\) i)。取自由阿贝尔群 \(A\)，自由生成集为 \(\{a_1,\ldots,\allowbreak a_n\}\)，使其基数与 \(X\) 相同。由条件，映射 \(\varphi:x_i\mapsto a_i\) 可延拓为同态 \(\widetilde\varphi:F\to A\)，因此
+\begin{equation*}
+\sum_i s_i x_i=0\Longrightarrow\sum_i s_i a_i=0\Longrightarrow s_i=0,
+\end{equation*}
+所以 \(x_1,\ldots,\allowbreak x_n\) 是自由生成元，且 \(F=F_n^{ab}\)。 \BookProofEnd{}
+
+\OriginalParagraphAnchor{067}%
+显然，引理 \ref{book:statement:2:3:lemma:3} 中集合 \(X\) 的有限性无关紧要，不过我们无需考虑无限集。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{任一有 \(n\) 个生成元的阿贝尔群都是自由阿贝尔群 \(F_n^{ab}\) 的同态像。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}这是引理 \ref{book:statement:2:3:lemma:3} 的直接推论。 \BookProofEnd{}
+
+结合定理 \ref{book:statement:2:3:theorem:2} 的推论 \ref{book:statement:2:3:corollary:2} 和定理 \ref{book:statement:2:3:theorem:3}，就得到本节的主要结果。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\par\nopagebreak
+\BookHangingLabel{0}{1)}\emph{任一有限生成阿贝尔群 \(A\) 都可分解为自由阿贝尔群 \(F_r^{ab}\) 与一个有限阿贝尔群的直和，其中自由阿贝尔群的秩为 \(r\geqslant0\)。}
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{1}
+\item 
+\emph{任一有限阿贝尔群都可写成 \(k\) 个循环群的直和，各循环群的阶为 \(m_1,\ldots,\allowbreak m_k\)，其中 \(m_{i-1}\mid m_i\)，\(1<i\leqslant k\)。}
+
+\end{enumerate}
+\setcounter{subsection}{4}
+\subsection[\BookHeading{分类问题的其他方法}{分类问题的其他方法}]{分类问题的其他方法}
+\label{book:subsection:2:3:5}
+下面略述自由阿贝尔群在这个分类问题中的另一种用法。
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:2:3:lemma:4}\textbf{\BookStatementHead{result}{引理 \BookStatementValue}。}\emph{设商群}
+\begin{equation*}
+A/B=\bigoplus_{i=1}^n(A_i/B)
+\end{equation*}
+\emph{是直和，且 \(B\) 是每个子群 \(A_i\) 的直和项，即 \(A_i=B\oplus J_i\)。那么 \(B\) 也是 \(A\) 的直和项，且}
+\begin{equation*}
+A=B\oplus\left(\bigoplus_{i=1}^n J_i\right).
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}显然，\(B\) 与所有子群 \(J_i\) 共同生成 \(A\)。设 \(b+x_1+\ldots+x_n=0\)，其中 \(b\in B\)，\(x_i\in J_i\)。模 \(B\) 取商，得到关系式
+\begin{equation*}
+\overline x_1+\ldots+\overline x_n=0\qquad (\overline x=x+B).
+\end{equation*}
+按假设，\(A_i/B\) 是 \(A/B\) 的直和项，因而 \(\overline x_i=\overline 0\)。所以 \(x_i\in B\)，即 \(x_i\in(B\cap J_i)=0\)，进而 \(b=0\)。于是关系式 \(b+x_1+\ldots+x_n=0\) 只能是平凡的。 \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:5}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{设 \(A\) 是阿贝尔群，\(B\) 是它的子群。若商群 \(A/B\) 是自由阿贝尔群，则 \(A\) 是 \(B\) 与某个自由阿贝尔群 \(F^{ab}\) 的直和，即 \(A=B\oplus F^{ab}\)。}
+
+\BookStatementStart\OriginalAnchor{068}\textbf{\BookStatementHead{proof}{证明}。}由于 \(A/B\) 是无限循环群的直和，由引理 \ref{book:statement:2:3:lemma:4}，只需考虑 \(A/B\cong\mathbb Z\) 的情形。即使直和有无限多项，每个元素也只涉及有限多项，因此引理 \ref{book:statement:2:3:lemma:4} 的论证仍适用。于是
+\begin{equation*}
+A/B=\langle\overline a\rangle\cong\mathbb Z.
+\end{equation*}
+取 \(0\ne a\in\overline a\)（即陪集 \(\overline a\) 中不属于 \(B\) 的一个元素）。则各元素 \(ka\) 恰好给出各陪集的代表元，这些陪集为 \(k\overline a\)，其中 \(k=0,\pm1,\pm2,\ldots\)。因此 \(A=B\oplus\langle a\rangle\)。 \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:2:3:definition:unnumbered:p68}{定义}\textbf{\BookStatementHead{definition}{定义}。}阿贝尔群 \(A\) 的\Term{挠子群}{torsion subgroup}，也称为周期部分，是子群 \(T(A)\)，由 \(A\) 的所有有限阶元素组成。
+
+不难直接验证 \(T(A)\) 是子群。若 \(sa=0\)、\(tb=0\)，其中 \(a,b\in T(A)\)，则 \(st(\nu a+\mu b)=\nu t(sa)+\mu s(tb)=0\)，所以 \(\nu a+\mu b\in T(A)\)。
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:2:3:lemma:5}\textbf{\BookStatementHead{result}{引理 \BookStatementValue}。}\emph{商群 \(A/T(A)\) 是无挠群。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(\overline a=a+T(A)\) 是 \(A/T(A)\) 中的有限阶元素，故可取一个正整数 \(m\)，使 \(m\overline a=ma+T(A)=\overline 0\)，也就是 \(ma\in T(A)\)。因此 \(n(ma)=0\) 对某个正整数 \(n\) 成立。然而，若 \((nm)a=0\)，则按周期部分的定义，\(a\in T(A)\)，从而 \(\overline a=\overline 0\)。 \BookProofEnd{}
+
+现在设 \(A\) 是有 \(n\) 个生成元的阿贝尔群。引理表明，\(A/T(A)\) 无挠。显然，它可由至多 \(n\) 个元素生成。由定理 \ref{book:statement:2:3:theorem:1}，\(A/T(A)\cong F_r^{ab}\)，其中 \(r\leqslant n\)，所以它是自由阿贝尔群。由定理 \ref{book:statement:2:3:theorem:5} 得到分解
+\begin{equation*}
+A=T(A)\oplus F_r^{ab}.
+\end{equation*}
+现在可知，\(T(A)\cong A/F_r^{ab}\)，所以子群 \(T(A)\) 也可由至多 \(n\) 个元素生成。若 \(a_1,\ldots,\allowbreak a_s\) 是它的一组生成元，且 \(m_1a_1=\ldots=m_sa_s=0\)，显然 \(T(A)\) 是有限群，其阶 \(\leqslant m_1\ldots m_s\)。这样便得到下面的结论。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:6}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{每个有限生成阿贝尔群 \(A\) 都是有限阿贝尔群 \(T(A)\) 和自由阿贝尔群 \(F_r^{ab}\) 的直和，其中后者的秩为 \(r\)。}
+
+其实由定理 \ref{book:statement:2:3:theorem:4} 已知 \(T(A)\) 是循环群的直和，下面我们改用另一种方法来证明。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:7}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{任何周期阿贝尔群 \(A\) 都可以写成 \(p\)-群 \(A(p)\) 的直和，各项对应不同的素数 \(p\)。直和项 \(A(p)\) 由群 \(A\) 唯一确定。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(A(p)\) 由所有阶是指定素数的幂的元素 \(x\in A\) 组成，其中指定的素数是 \(p\)（
+\OriginalAnchor{069}
+可能有 \(A(p)=0\)）。那么 \(A(p)\) 是 \(A\) 的子群，因为
+\begin{equation*}
+\begin{gathered}
+p^kx=0=p^ly,\quad x,y\in A,\quad m=\max(k,l)\\
+\Longrightarrow p^m(x-y)=0\Longrightarrow x-y\in A(p).
+\end{gathered}
+\end{equation*}
+\(A(p_1)+\ldots+A(p_s)\) 中任一元素的阶都不能被素数 \(q\) 整除，只要它不同于 \(p_1,\ldots,\allowbreak p_s\)。因此
+\begin{equation*}
+A(q)\cap(A(p_1)+\ldots+A(p_s))=0.
+\end{equation*}
+这说明各子群 \(A(p)\) 生成一个直和 \(\bigoplus_p A(p)\)，其中 \(p\) 遍取所有素数。
+
+只需证明群 \(A\) 由它的各个 \(p\)-分量 \(A(p)\) 生成。设 \(a\in A\)，且 \(|\langle a\rangle|=n=p_1^{k_1}\ldots p_r^{k_r}\)，其中各素数 \(p_i\) 彼此不同。令整数 \(n_i\) 由等式 \(n=n_ip_i^{k_i}\) 确定，其中 \(i=1,\ldots,\allowbreak r\)。这些整数的最大公因数为 1，因此有
+\begin{equation*}
+t_1n_1+\ldots+t_rn_r=1
+\end{equation*}
+对某组 \(t_i\in\mathbb Z\) 成立。于是
+\begin{equation*}
+a=\sum_{i=1}^r t_i(n_ia),
+\end{equation*}
+其中 \(n_ia\in A(p_i)\)（因为 \(p_i^{k_i}(n_ia)=na=0\)）。所以 \(a\in A(p_1)+\ldots+A(p_r)\)。
+
+各 \(A(p)\) 的唯一性由下述观察得出。在任意这样的直和分解 \(A=\bigoplus_p A'(p)\) 中，不属于 \(A'(p)\) 的元素不可能有阶 \(p^t\)。因此 \(A'(p)\supseteq A(p)\)，而反向包含显然成立。 \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:8}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}（弗罗贝尼乌斯–施蒂克尔贝格\textnormal{，Ferdinand Georg Frobenius 与 Ludwig Stickelberger}）。}\emph{任意有限阿贝尔群都是有限多个素数幂阶循环群的直和。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由定理 \ref{book:statement:2:3:theorem:7}，只需考虑有限 \(p\)-群。先证明一个也可独立使用的结论。
+
+\emph{设 \(A\) 是有限阿贝尔 \(p\)-群，\(a\in A\) 是一个阶最大的元素，其阶为 \(p^k\)。则循环群 \(\langle a\rangle\) 是 \(A\) 的直和项。}
+
+事实上，取子群 \(B\)，使它在 \(A\) 的所有满足 \(B\cap\langle a\rangle=\{0\}\) 的子群中极大。显然，
+\begin{equation*}
+H:=\langle B,a\rangle=B\oplus\langle a\rangle.
+\end{equation*}
+假设 \(H\) 是 \(A\) 的真子群，则可以找到元素 \(x\in A\)，使 \(x\notin H\) 而 \(px\in H\)（从群外任取一个元素，若 \(p^ix\in H\) 而 \(p^{i-1}x\notin H\)，就把 \(x\) 换成 \(p^{i-1}x\)）。于是有
+\begin{equation*}
+px=b+la\qquad (b\in B,\ l\in\mathbb Z)
+\end{equation*}
+\OriginalAnchor{070}
+而由 \(p^k\) 是最大元素阶可得
+\begin{equation*}
+p^{k-1}b+p^{k-1}la=p^kx=0.
+\end{equation*}
+因此 \(p^{k-1}la=0\)。这说明 \(p^{k-1}l\) 是 \(p^k\) 的倍数，因而可以写成 \(l=pj\)，其中 \(j\in\mathbb Z\)。现在对 \(y=x-ja\) 有 \(py=b\in B\)。又由于 \(y\notin H\)，子群 \(\langle B,y\rangle\) 严格包含 \(B\)，由后者的极大性，必含一个非零元素 \(ra\in\langle a\rangle\)。
+
+于是 \(ra=b'+sy\)，其中 \(b'\in B\)，\(s\in\mathbb Z\)。由此得到 \(sy\in B+\langle a\rangle=H\)。若 \(p\mid s\)，则 \(sy\in B\)，\(b'+sy=b''\in B\)，于是 \(0\ne ra=b''\Longrightarrow B\cap\langle a\rangle\ne0\)，矛盾。所以 \((s,p)=1\)，而 \(sy\in H\) 且 \(py\in H\)，从而 \(y\in H\)，又得矛盾。因此 \(A=H\)，\(A=\langle a\rangle\oplus B\)，所述结论得证。
+
+至此，定理 \ref{book:statement:2:3:theorem:8} 的证明便很直接。在 \(A\) 中选取一个阶最大的元素，其阶为 \(p^k\)，写成 \(A=\langle a\rangle\oplus B\)。对 \(B\) 重复这一过程。因为 \(|B|<|A|\)，这样反复分解终将结束。 \BookProofEnd{}
+
+下面的定理是定理 \ref{book:statement:2:3:theorem:8} 的重要补充。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:9}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{设有限阿贝尔 \(p\)-群 \(A\) 有两种分解为非平凡循环子群直和的方式，}\footnote{\label{trnote:primary-decomposition-nontrivial-factors}译者注。唯一性只比较非平凡的直和项。任意分解都可以添上零子群，改变直和项数目。}
+\begin{equation*}
+A_1\oplus\ldots\oplus A_r=A=B_1\oplus\ldots\oplus B_s,
+\end{equation*}
+\emph{则 \(r=s\)，而且将后一种分解的直和项适当重排后，各项的阶 \(|A_i|\) 与对应项的阶 \(|B_j|\) 分别相等。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}当 \(|A|=1\) 或 \(|A|=p\) 时，定理显然成立。我们对 \(|A|\) 作归纳。先将直和项 \(A_i\) 和 \(B_j\) 分别按阶从大到小排列，\BookMarginHint{12}
+\begin{equation}\label{book:equation:2:3:3:1}
+\begin{gathered}
+A_i=\langle a_i\rangle,\qquad |\langle a_i\rangle|=p^{\mu_i},\\
+\mu_1\geqslant\mu_2\geqslant\ldots\geqslant\mu_q>\mu_{q+1}=\ldots=\mu_r=1;
+\end{gathered}
+\end{equation}
+\begin{equation}\label{book:equation:2:3:4:1}
+\begin{gathered}
+B_j=\langle b_j\rangle,\qquad |\langle b_j\rangle|=p^{\nu_j},\\
+\nu_1\geqslant\nu_2\geqslant\ldots\geqslant\nu_t>\nu_{t+1}=\ldots=\nu_s=1.
+\end{gathered}
+\end{equation}
+集合 \(pA=\{px\mid x\in A\}\) 是 \(A\) 的子群，其定义与所选的分解无关。另一方面，若
+\begin{equation*}
+i_1a_1+\ldots+i_qa_q+\ldots+i_ra_r=x=j_1b_1+\ldots+j_tb_t+\ldots+j_sb_s,
+\end{equation*}
+则由 \eqref{book:equation:2:3:3:1} 和 \eqref{book:equation:2:3:4:1} 得
+\begin{equation*}
+i_1(pa_1)+\ldots+i_q(pa_q)=px=j_1(pb_1)+\ldots+j_t(pb_t).
+\end{equation*}
+因此，
+\begin{equation*}
+\langle\tilde a_1\rangle+\ldots+\langle\tilde a_q\rangle=pA=\langle\tilde b_1\rangle+\ldots+\langle\tilde b_t\rangle,
+\end{equation*}
+其中 \(\tilde a_i=pa_i\)、\(\tilde b_j=pb_j\) 的阶分别为 \(p^{\mu_i-1}\) 和 \(p^{\nu_j-1}\)。由于 \(|pA|<|A|\)，由归纳假设有 \(q=t\)，\allowbreak
+\OriginalAnchor{071}%
+且 \(\mu_1-1=\nu_1-1,\ldots,\allowbreak \mu_q-1=\nu_q-1\)，从而 \(\mu_1=\nu_1,\ldots,\allowbreak \mu_q=\nu_q\)。再注意到
+\begin{equation*}
+|A_{q+1}+\ldots+A_r|=p^{r-q},\qquad |B_{t+1}+\ldots+B_s|=p^{s-t},\qquad q=t,
+\end{equation*}
+就得到
+\begin{equation*}
+p^{\mu_1+\ldots+\mu_q}p^{r-q}=|A|=p^{\mu_1+\ldots+\mu_q}p^{s-q}.
+\end{equation*}
+所以 \(s=r\)，由此也证明了直和项数目相同。 \BookProofEnd{}
+
+\setcounter{subsection}{5}
+\subsection[\BookHeading{有限阿贝尔群的基本定理}{有限阿贝尔群的基本定理}]{有限阿贝尔群的基本定理}
+\label{book:subsection:2:3:6}
+这里改用乘法记号，相应地把和写成积，把加项写成因子。由定理 \ref{book:statement:2:3:theorem:7}–\ref{book:statement:2:3:theorem:9} 可以直接得到以下基本结论。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:10}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{任意有限阿贝尔群 \(A\) 都是素数幂阶循环子群的直积。在任意两种这样的分解中，同阶因子的数目都相同。}
+
+借用向量空间理论的术语，称元素 \(a_1,\ldots,\allowbreak a_r\)（其阶分别为 \(d_1,\ldots,\allowbreak d_r\)）构成阿贝尔群 \(A\) 的一个\emph{基}，如果每个元素 \(x\in A\) 都能唯一地写成
+\begin{equation*}
+x=a_1^{i_1}a_2^{i_2}\ldots a_r^{i_r},\qquad 0\leqslant i_k<d_k,\qquad k=1,\ldots,r.
+\end{equation*}
+此时自然有
+\begin{equation}\label{book:equation:2:3:5:1}
+A=\langle a_1\rangle\times\langle a_2\rangle\times\ldots\times\langle a_r\rangle,\qquad |A|=d_1d_2\ldots d_r,
+\end{equation}
+于是，定理 \ref{book:statement:2:3:theorem:10} 等价于如下陈述。每个有限阿贝尔群 \(A\) 都有一个基，其中各元素的阶都是素数的幂（也就是说，各阶 \(d_i\) 都是某个素数 \(p\) 的幂，且该素数整除 \(|A|\)），而这些阶组成的清单 \(\{d_1,d_2,\ldots,\allowbreak d_r\}\)，连同各阶出现的次数，与这类基的选取无关。因此，称数 \(d_1,\ldots,\allowbreak d_r\) 为群 \(A\) 的初等因子，也称\emph{不变除子}。有时也称 \(\{d_1,\ldots,\allowbreak d_r\}\) 为有限阿贝尔群 \(A\) 的\emph{型}。
+
+将所有这些不变量按素数分行列出，每一行对应群的阶 \(|A|\) 的一个不同的素因子。
+\begin{equation*}
+\begin{aligned}
+p_1^{m_{11}},\ p_1^{m_{12}},\ \ldots,\ p_1^{m_{1k}};\qquad &m_{11}\leqslant m_{12}\leqslant\ldots\leqslant m_{1k};\\
+p_2^{m_{21}},\ p_2^{m_{22}},\ \ldots,\ p_2^{m_{2k}};\qquad &m_{21}\leqslant m_{22}\leqslant\ldots\leqslant m_{2k};\\
+\cdots\qquad\cdots\qquad\cdots\qquad &\cdots\qquad\cdots\qquad\cdots\\
+p_s^{m_{s1}},\ p_s^{m_{s2}},\ \ldots,\ p_s^{m_{sk}};\qquad &m_{s1}\leqslant m_{s2}\leqslant\ldots\leqslant m_{sk};
+\end{aligned}
+\end{equation*}
+以最长的一行为准，记其长度为 \(k\)，在较短各行的左端补 1，使各行都达到长度 \(k\)。\footnote{\label{trnote:invariant-factor-padding}译者注。在左端补 1 可以保持每行的指数按非递减次序排列，因而逐列相乘所得的不变因子满足 \(m_{i-1}\mid m_i\)。例 \ref{book:statement:2:3:example:5} 也采用这一约定。}
+
+整数
+\begin{equation*}
+m_i=p_1^{m_{1i}}p_2^{m_{2i}}\ldots p_s^{m_{si}},\qquad i=1,2,\ldots,k,
+\end{equation*}
+\OriginalAnchor{072}
+称为阿贝尔群 \(A\) 的不变因子。按构造有
+\begin{equation}\label{book:equation:2:3:6:1}
+|A|=m_1m_2\ldots m_k,\qquad m_{i-1}\mid m_i;\qquad 1<i\leqslant k.
+\end{equation}
+回看定理 \ref{book:statement:2:3:theorem:2} 的推论 \ref{book:statement:2:3:corollary:2}，就会发现我们已经遇到过不变因子。把分解 \eqref{book:equation:2:3:5:1} 改写为
+\begin{equation*}
+A=\bigl(\langle a_{11}\rangle\times\ldots\times\langle a_{s1}\rangle\bigr)\times\ldots\times\bigl(\langle a_{1k}\rangle\times\ldots\times\langle a_{sk}\rangle\bigr),
+\end{equation*}
+就可以得到分解
+\setcounter{equation}{5}\begin{equation}\label{book:equation:2:3:6:2}
+A=\langle u_1\rangle\times\langle u_2\rangle\times\ldots\times\langle u_k\rangle
+\end{equation}
+其循环直因子的阶分别为 \(m_1,m_2,\ldots,\allowbreak m_k\)。为此只需取
+\begin{equation*}
+u_i=a_{1i}a_{2i}\ldots a_{si},\qquad 1\leqslant i\leqslant k,
+\end{equation*}
+再应用命题 \ref{book:statement:2:3:proposition:2} 或蕴含式 \eqref{book:equation:2:3:1:1}。
+
+对于素数幂阶群 \(A\)，直积分解 \eqref{book:equation:2:3:5:1} 和 \eqref{book:equation:2:3:6:2} 显然相同。一般而言，分解 \eqref{book:equation:2:3:6:2} 所需的项数至多与 \eqref{book:equation:2:3:5:1} 相同（\(k\leqslant r\leqslant sk\)），并且在 \eqref{book:equation:2:3:6:2} 中，元素 \(u_k\) 的阶 \(m:=m_k\) 达到了最大值，群 \(A\) 的其余元素的阶都整除 \(m\)。整数 \(m\) 也称为群 \(A\) 的\emph{指数}。\emph{阿贝尔群 \(A\) 是循环群，当且仅当它的指数等于它的阶 \(|A|\)。}
+
+利用最后这个结论，可以证明一个关于域的定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:11}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{设 \(F\) 是任意域，\(A\) 是乘法群 \(F^*\) 的有限子群，则 \(A\) 是循环群。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}若群 \(A\) 不是循环群，则由上面的结论可得 \(m<|A|\)，其中 \(m\) 是它的指数，即 \(a^m=1\quad\forall a\in A\)。于是多项式 \(X^m-1\) 在域 \(F\) 中就有多于 \(m\) 个根，这是不可能的。因此，群 \(A\) 是循环群。 \BookProofEnd{}
+
+最后补充一点。给定不变因子，不难构造相应的阿贝尔群 \(A\)。若指定的不变因子为 \(m_1,m_2,\ldots,\allowbreak m_k\)，仍只需用加法记号取循环群 \(Z_{m_1},\ldots,\allowbreak Z_{m_k}\) 的直和。对于给定的阶 \(N\)，也可以较直接地算出阿贝尔群的同构类个数。例如，\emph{阶为} \(N=p^n\)（\emph{\(p\) 为素数}）\emph{的互不同构的阿贝尔群的个数，等于下列按非增次序写出的分拆的数目} \(p(n)\)。
+\begin{equation*}
+n=n_1+n_2+\ldots+n_l,\qquad n_1\geqslant n_2\geqslant\ldots\geqslant n_l,\qquad 1\leqslant l\leqslant n.
+\end{equation*}
+我们在描述对称群的共轭类时已经遇到过整数值函数 \(p(n)\)，当时考虑的群是 \(S_n\)（见第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节的习题 \ref{book:statement:1:3:exercise:4}%
+\OriginalAnchor{073}%
+）。阶为 \(p^n\)、指数为 \(p\) 的阿贝尔群（即不变量为 \(p,\ldots,\allowbreak p\) 的群）通常称为\emph{初等阿贝尔群}。再改用加法记号，可以看到，若阿贝尔群 \(A\) 满足 \(pA=0\)（\(p\) 是素数），则它是有限域 \(\mathbb F_p\) 上的向量空间，这个域有 \(p\) 个元素。事实上，把 \(\mathbb F_p\) 的元素与剩余类 \(\overline k\) 等同起来（模数为 \(p\)，即 \(\mathbb F_p=Z_p\)），再令 \(\overline ka:=ka\)，其中 \(a\in A\)，便规定了 \(\mathbb F_p\) 在 \(A\) 上的作用，使 \(A\) 成为 \(\mathbb F_p\) 上的向量空间。这个作用定义明确，因为由 \(\overline k=\overline{k'}\) 得 \((k-k')a=l(pa)=0\)。将 \(A\) 分解为循环子群的直和，对应于将向量空间分解为一维子空间的直和 [IA II，第 1 章基定理]。因此
+\begin{equation*}
+A\cong Z_p^n=Z_p\oplus\ldots\oplus Z_p.
+\end{equation*}
+第 \ref{book:chapter:1} 章的例子表明，即使在 \(n=2\) 时，也有许多办法选择作直和项的一维子空间。\(Z_p^2\) 有 \(p(p+1)\) 种不同的有序直和分解。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:3:example:4}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}下面列出阶为 16 和 36 的所有阿贝尔群。
+\begin{equation*}
+\begin{gathered}
+|A|=16=2^4,\qquad p(4)=5,\\
+Z_{16},\quad Z_8\oplus Z_2,\quad Z_4\oplus Z_4,\quad Z_4\oplus Z_2\oplus Z_2,\quad Z_2^4=Z_2\oplus Z_2\oplus Z_2\oplus Z_2,
+\end{gathered}
+\end{equation*}
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.29000\linewidth}>{\raggedright\arraybackslash}p{0.29000\linewidth}>{\raggedright\arraybackslash}p{0.29000\linewidth}}
+\textbf{\(\lvert A\rvert=36=2^2\cdot3^2\)} & \textbf{初等因子} & \textbf{不变因子}\\
+\hline
+\(Z_4\oplus Z_9\cong Z_{36}\) & 4, 9 & 36\\
+\(Z_2\oplus Z_2\oplus Z_9\cong Z_2\oplus Z_{18}\) & 2, 2, 9 & 18, 2\\
+\(Z_4\oplus Z_3\oplus Z_3\cong Z_3\oplus Z_{12}\) & 4, 3, 3 & 12, 3\\
+\(Z_2\oplus Z_2\oplus Z_3\oplus Z_3\cong Z_6\oplus Z_6\) & 2, 2, 3, 3 & 6, 6\\
+\end{longtable}\endgroup
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:3:example:5}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}用不变因子表示群 \(Z_{72}\oplus Z_{84}\)。首先，将每个循环直和项分解成素数幂阶循环分量。
+\begin{equation*}
+Z_{72}=Z_8\oplus Z_9,\qquad Z_{84}=Z_4\oplus Z_3\oplus Z_7.
+\end{equation*}
+再把对应于同一素数 \(p\) 的所有素数幂阶分量放在一起，
+\begin{equation*}
+Z_{72}\oplus Z_{84}=(Z_4\oplus Z_8)\oplus(Z_3\oplus Z_9)\oplus Z_7
+\end{equation*}
+这就是各西洛 \(p\)-子群的直和。接下来，先在 7-分量的左端补入一个平凡的循环直和项 \(Z_1\)，然后从每个分量中各取出一个阶最小的循环直和项，再对剩下的直和项重复这一过程。
+\begin{equation*}
+Z_{72}\oplus Z_{84}=(Z_4\oplus Z_3)\oplus(Z_8\oplus Z_9\oplus Z_7)=Z_{12}\oplus Z_{504}.
+\end{equation*}
+若对群 \(Z_{36}\oplus Z_{168}\) 作同样的处理，就得到相同的结果。因此
+\begin{equation*}
+Z_{72}\oplus Z_{84}=Z_{36}\oplus Z_{168}
+\end{equation*}
+\OriginalAnchor{074}
+（严格地说，这些等号都应写作 \(\cong\)。）注意，这两个群的指数都是 504。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:2:3:exercise:1}证明，在有限阿贝尔群 \(A\) 中，对每个 \(d\mid|A|\)，至少存在一个 \(d\) 阶子群（拉格朗日定理的逆命题）。
+
+\BookExerciseStart{2}{}{book:statement:2:3:exercise:2}证明，适当排列任意子群与原阿贝尔群的不变量后，前者的每个不变量都整除后者相应的不变量。
+
+\BookExerciseStart{3}{}{book:statement:2:3:exercise:3}若 \(A\oplus A\cong B\oplus B\)，其中 \(A\) 和 \(B\) 是有限阿贝尔群，则 \(A\cong B\)。
+
+\BookExerciseStart{4}{}{book:statement:2:3:exercise:4}若 \(A,B,C\) 都是有限阿贝尔群，且 \(A\oplus C\cong B\oplus C\)，则 \(A\cong B\)。
+
+\BookExerciseStart{5}{}{book:statement:2:3:exercise:5}任意有限阿贝尔群，如果它的阶 \(n\) 不被任何整数 \(>1\) 的平方整除，那么它就是循环群。
+
+\BookExerciseStart{6}{}{book:statement:2:3:exercise:6}列出所有互不同构的 72 阶阿贝尔群。
+
+\BookExerciseStart{7}{}{book:statement:2:3:exercise:7}群 \(Z_{12}\oplus Z_{72}\) 和 \(Z_{18}\oplus Z_{48}\) 是否同构？
+
+\BookExerciseStart{8}{}{book:statement:2:3:exercise:8}用整数矩阵（即系数属于 \(\mathbb Z\) 的矩阵）表述并证明有限生成阿贝尔群的结构定理。适当利用这类矩阵的初等变换。\BookMarginHint{13}
+
+\BookExerciseStart{9}{}{book:statement:2:3:exercise:9}证明，自由阿贝尔群的子群 \(A\subseteq F_n^{ab}\) 在 \(F_n^{ab}\) 中的指数有限（该自由阿贝尔群的秩为 \(n\)），当且仅当 \(\operatorname{rank} A=n\)。
+
+\setcounter{section}{3}
+\section[\BookHeading{线性李群}{线性李群}]{线性李群}
+\BookSectionLabel{book:section:2:4}
+\setcounter{subsection}{0}
+\subsection[\BookHeading{定义与例子}{定义与例子}]{定义与例子}
+\label{book:subsection:2:4:1}
+严格地说，\Term{李群}{Lie group} \(G\) 是一个带有群结构的\emph{可微}流形（\(C^2\) 类，甚至可以是 \(C^\infty\) 类，即\emph{光滑}流形），其乘法 \((x,y)\mapsto xy\) 和取逆 \(x\mapsto x^{-1}\) 都是光滑映射。
+
+李群之间的\emph{同态} \(\Phi:G\to H\) 还须是从流形 \(G\) 到流形 \(H\) 的光滑映射。李群的\emph{同构}和\emph{自同构}也有相应的光滑性要求。最常讨论的是实流形或复流形，对应的群分别称为\emph{实李群}或\emph{复李群}。
+
+流形本身带有拓扑，因此李群也是\emph{拓扑群}。这表示，在给定的拓扑下，乘法 \(gh\) 和取逆 \(g^{-1}\) 都是连续运算。我们假定读者已经熟悉拓扑空间的连通性、局部连通性和紧性。特别地，如果群的拓扑空间满足博雷尔–勒贝格定理，即每个开覆盖都有有限子覆盖，就称这个群是\emph{紧群}。
+
+李群的严格定义结合了通常的群、拓扑空间以及可微\CJKglue
+\OriginalAnchor{075}%
+流形这几个概念，相当复杂。此外，定义\emph{李子群} \(H\subset G\) 要求 \(H\) 是一个\emph{子流形}，也就是在单位元 \(e\in H\) 的邻域内，用局部坐标 \(x_1,\ldots,\allowbreak x_n\) 描述。所用的是 \(G\) 的局部坐标，子流形由下列方程组给出
+\begin{equation}\label{book:equation:2:4:1:1}
+f_i(x_1,\ldots,x_n)=0,\qquad 1\leqslant i\leqslant m.
+\end{equation}
+并且要求
+\begin{equation*}
+\operatorname{rank}\left.\left\|\frac{\partial f_i}{\partial x_j}\right\|\right|_e=m.
+\end{equation*}
+借助左平移，可把方程组 \eqref{book:equation:2:4:1:1} 在单位元附近的描述移到任一点 \(h\in H\)，从而赋予 \(H\) 一个 \((n-m)\) 维流形结构。还要注意，李群 \(G\) 往往只需在单位元 \(e\in G\) 的适当邻域内作局部考察。深入细节需要另作准备。这里研究的是经典线性群，可以先把它们看作李群，暂且略过不少一般定义。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:4:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。} \((\mathbb R^n,+)\) 是李群。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:4:example:2}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}设 \(V\) 是 \(\mathfrak K\) 上的有限维向量空间（\(\mathfrak K=\mathbb R\) 或 \(\mathfrak K=\mathbb C\)）。自同构群 \(\operatorname{Aut}V\) 由空间 \(V\) 的全部自同构组成，也就是 \(\operatorname{Hom}(V,V)\) 中由条件 \(\det\ne0\) 给出的开子集。因此 \(\operatorname{Aut}V\) 是光滑流形。自同构的自然复合是光滑映射。若 \(A=(a_{ij})\)、\(B=(b_{jk})\)，则 \(AB=C=(c_{ik})\)，其中 \(c_{ik}=\sum_j a_{ij}b_{jk}\)。同样，映射 \(x\mapsto x^{-1}\) 也是光滑的，这由克拉默公式即可看出。因此，\(\operatorname{Aut}V\) 是在 \(\mathfrak K\) 上维数为 \(n^2\) 的李群。我们约定，它在 \(\mathfrak K\) 上的矩阵实现记为 \(\mathrm{GL}(n,\mathfrak K)\) 或 \(\mathrm{GL}_n(\mathfrak K)\)。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:4:example:3}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}对群 \(\mathrm{SL}(n,\mathfrak K)\)，方程组 \eqref{book:equation:2:4:1:1} 化为单个方程
+\begin{equation*}
+\det X=1,\qquad X=(x_{ij})\in\mathrm{GL}(n,\mathfrak K),
+\end{equation*}
+并且显然满足条件 \(\partial(\det X)/\partial x_{11}|_{X=E}=1\)。因此 \(\mathrm{SL}(n,\mathfrak K)\) 是在 \(\mathfrak K\) 上维数为 \(n^2-1\) 的李群。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:4:example:4}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}由 [IA II，第 3 章] 可知，正交群 \(\mathrm O(n)\subset\mathrm{GL}(n,\mathbb R)\) 由双线性关系式
+\begin{equation*}
+f_{ij}(X)=\sum_k x_{ik}x_{jk}=\delta_{ij}
+\end{equation*}
+给出，共有 \(m=n(n+1)/2\) 个。取一个 \(m\) 阶子式，选用矩阵 \(\|\partial f_{ij}/\partial x_{st}\|\) 中对应于变量 \(x_{st}\)（\(s\leqslant t\)）的列，容易验证该子式在点 \(E\) 不为零。所以 \(\mathrm O(n)\) 是维数为 \(n^2-m=n(n-1)/2\) 的李群。
+
+子群 \(\mathrm{SO}(n)\) 的维数相同，它在单位元附近与 \(\mathrm O(n)\) 一致。更确切地说，作为拓扑空间，\(\mathrm O(n)\) 分成两个连通分支，一个含 \(E\)，另一个含 \(\operatorname{diag}(-1,1,\ldots,\allowbreak 1)\)。由行列式的连续性，充分接近 \(E\) 的矩阵 \(X\in\mathrm O(n)\) 均满足 \(\det X=1\)。\footnote{\label{trnote:orthogonal-group-components}译者注。底本用 \(-E\) 指认第二个分支。因为 \(\det(-E)=(-1)^n\)，这个选取只在 \(n\) 为奇数时可用。}
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:4:example:5}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。} [IA II，第 3 章] 对酉群 \(\mathrm U(n)\subset\mathrm{GL}(n,\mathbb C)\) 的定义，与群 \(\mathrm O(n)\) 的定义相仿。这里把 \(\mathrm{GL}(n,\mathbb C)\) 看成依赖于 \(2n^2\) 个参数的实李群。把 \(n(n+1)/2\) 个半双线性关系分别写成实部和虚部的方程，得到 \(2n(n-1)/2+n=n^2\) 个光滑函数。在点 \(X=E\)，这些函数所对应的矩阵的秩也是 \(n^2\)。所以，\(\mathrm U(n)\) 是维数为 \(2n^2-n^2=n^2\) 的李群。\BookMarginHint{14}
+
+\OriginalParagraphAnchor{076}%
+由于 \(\det X=e^{i\varphi}\)，其中 \(X\in\mathrm U(n)\)、\(\varphi\in\mathbb R\)，所以 \(\mathrm{SU}(n)\) 是维数为 \(n^2-1\) 的李群。\BookMarginHint{15}
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{矩阵群中的曲线}{矩阵群中的曲线}]{矩阵群中的曲线}
+\label{book:subsection:2:4:2}
+在拓扑向量空间中，可以讨论曲线、切向量等概念。在分析和几何中，有限维实向量空间 \(V\) 中的\emph{曲线}是指连续映射\(\Gamma:(\alpha,\beta)\to V\)，其中 \((\alpha,\beta)\) 是 \(\mathbb R\) 中的一个区间。例如，直角坐标系中以原点为圆心、半径为 1 的圆周 \(S^1\)，就是曲线 \(\varphi\mapsto(\cos\varphi,\sin\varphi)\)，其中 \(\varphi\in[0,2\pi)\)。通常还给 \(V\) 赋予仿射空间或欧几里得空间的结构。设 \(V=\langle\mathbf e_1,\ldots,\allowbreak \mathbf e_n\rangle\)，用参数形式 \(\Gamma_t=(\gamma_1(t),\ldots,\allowbreak \gamma_n(t))\) 给出曲线，其中 \(\gamma_i(t)\) 是实值函数，这里 \(i=1,\ldots,\allowbreak n\)。如果曲线 \(\Gamma\) 的各分量函数在参数 \(t\in(\alpha,\beta)\) 处都可微，也就是各 \(\gamma_i(t)\) 的导数 \(\gamma_1'(t),\ldots,\allowbreak \gamma_n'(t)\) 都存在，就说曲线在该处\emph{可微}。此时
+\begin{equation*}
+\Gamma_t':=\frac{d\Gamma_t}{dt}=(\gamma_1'(t),\ldots,\gamma_n'(t))
+\end{equation*}
+是 \(V\) 中的一个确定的向量，称为 \(\Gamma\) 在点 \(\Gamma_t\) 的\emph{切向量}，或时刻 \(t\) 的\emph{速度向量}。为简便起见，下文用同一个记号表示曲线及其随参数变化的取值，简称光滑曲线 \(\Gamma_t\)。
+
+现在设 \(V=M_n(\mathbb R)\) 或 \(M_n(\mathbb C)\)，把它们看成维数分别为 \(n^2\) 和 \(2n^2\) 的向量空间。设曲线 \(\Gamma_t\) 位于空间 \(M_n(\mathfrak K)\) 中，其中 \(\mathfrak K=\mathbb R\) 或 \(\mathfrak K=\mathbb C\)，并且整条曲线都在矩阵群 \(G\subset M_n(\mathfrak K)\) 中，即 \(\Gamma_t\in G\quad\forall t\in(\alpha,\beta)\)。此时自然称它为群 \(G\) \emph{中的曲线}或\emph{上的曲线}。对任意 \(t=t_0\)，要清楚 \(\Gamma_{t_0}\) 是曲线在 \(M_n(\mathfrak K)\) 中的一点，以矩阵的形式给出。若 \(A_t=(a_{ik}(t))\)、\(B_t=(b_{kj}(t)):(\alpha,\beta)\to G\) 是群 \(G\) 中的两条参数曲线，就可以定义它们的乘积 \(C_t=A_tB_t\)，令
+\begin{equation}\label{book:equation:2:4:2:1}
+C_t=(c_{ij}(t)),\qquad c_{ij}(t):=\sum_{k=1}^n a_{ik}(t)b_{kj}(t),\qquad t\in(\alpha,\beta).
+\end{equation}
+接下来考察经典矩阵群中所有通过单位元 \(E\) 的可微曲线，并求出这些曲线在单位元处的所有切向量。这里把 \(M_n(\mathbb C)\) 看成维数为 \(2n^2\) 的实向量空间。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:4:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{设 \(G\subset\mathrm{GL}(n,\mathfrak K)\) 是矩阵群。下列断言成立。}
+
+\BookHangingLabel{0}{i)}\OriginalAnchor{077}\emph{若 \(A_t\)、\(B_t:(\alpha,\beta)\to G\) 是 \(G\) 中的两条可微曲线，则它们的乘积 \(C_t=A_tB_t\) 也可微，并且}
+\begin{equation*}
+\frac{dC_t}{dt}=(A_tB_t)'=A_t'B_t+A_tB_t'.
+\end{equation*}
+\BookHangingLabel{0}{ii)}\emph{令 \(T=L(G)\) 为全体切向量 \(A_0'\) 组成的集合，曲线 \(A_t\) 取在 \(G\) 中，参数在 \(t=0\) 的某个邻域内，且 \(A_0=E\)。则 \(L(G)\) 是 \(M_n(\mathfrak K)\) 的实向量子空间。}\footnote{\label{trnote:matrix-group-real-tangent-space}译者注。曲线参数取实数，所以切空间自然具有实线性结构。例如，\(\mathrm U(1)\) 的切空间为 \(i\mathbb R\)。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}直接对定义式 \eqref{book:equation:2:4:2:1} 求导，就得到 i)。
+
+\BookHangingLabel{0}{ii)}设 \(A_0',B_0'\in T\)。则 \((AB)_0=A_0B_0=EE=E\)，并且由 i) 可知 \(T\) 含有向量
+\begin{equation*}
+(AB)_0'=A_0'B_0+A_0B_0'=A_0'E+EB_0'=A_0'+B_0'.
+\end{equation*}
+因此 \(T\) 对加法封闭。
+
+现在任取实标量 \(\lambda\)，设 \(A_0'\in T\)。考察曲线 \(B_t=A_{\lambda t}\) 在参数 \(t=0\) 附近的取值。这里 \(B_0=A_0=E\)，而且 \(B_t\) 可微，导数为 \(B_0'=\lambda A_0'\)。按定义 \(B_0'\in T\)，也就是 \(\lambda A_0'\in T\)。 \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:2:4:definition:unnumbered:p77}{定义}\textbf{\BookStatementHead{definition}{定义}。}向量空间 \(T=L(G)\) 称为\emph{群 \(G\) 在点 \(E\) 的切空间}。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:4:example:6}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}设 \(G=\mathrm{GL}(n,\mathbb R)\)。由于 \(\det:M_n(\mathbb R)\to\mathbb R\) 是连续函数，且 \(\det E=1\)，因此可以取足够小的 \(\varepsilon>0\)，使半径为 \(\varepsilon\)、球心为 \(E\) 的球内，每个矩阵 \(A\) 都满足 \(\det A\ne0\)，即 \(A\in G\)。现对任意矩阵 \(B\in M_n(\mathbb R)\)（也就是实向量空间中任意一个向量，该空间维数为 \(n^2\)），定义曲线 \(B_t\) 在 \(M_n(\mathbb R)\) 中满足
+\begin{equation*}
+B_t=tB+E.
+\end{equation*}
+于是 \(B_0=E\)，\(B_0'=B\)。只要 \(t\) 充分接近零，\(B_t\) 就属于 \(G\)。因此，切空间 \(L(\mathrm{GL}(n,\mathbb R))\) 就是 \(M_n(\mathbb R)\)，维数为 \(n^2\)。同理，切空间 \(L(\mathrm{GL}(n,\mathbb C))\) 在 \(\mathbb R\) 上的维数为 \(2n^2\)。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:4:example:7}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}对群 \(\mathrm{SL}(n,\mathbb R)\)，需在 \(\varepsilon\) 球内（球心为 \(E\)）取满足相应条件的矩阵 \(A\)，即 \(\det A=1\)。对任意迹为零的矩阵 \(B\in M_n(\mathbb R)\) 及足够小的参数 \(t\)，利用矩阵指数 [IA II，第 7 章第 1 节] 定义曲线 \(B_t\)，
+\begin{equation*}
+B_t=\exp(tB).
+\end{equation*}
+于是 \(B_0=E\)，\(B_t'=B\exp(tB)\)，\(B_0'=B\)，\(\det B_t=\exp(\operatorname{tr}(tB))=1\)。反过来，若曲线 \(X_t\) 位于 \(\mathrm{SL}(n,\mathbb R)\) 且 \(X_0=E\)，则在 \(t=0\) 对 \(\det X_t=1\) 求导，得到 \(\operatorname{tr}X'_0=0\)。所以切空间恰为迹零矩阵空间，维数为 \(n^2-1\)。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:4:example:8}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}由例 \ref{book:statement:2:4:example:4} 可知，流形（李群）\(\mathrm O(n)\) 和 \(\mathrm{SO}(n)\) 在点 \(E\) 的切空间重合。设 \(B_t\) 是 \(\mathrm{SO}(n)\) 中任意一条曲线，取其切向量 \(B_0'\)，切点为 \(E\)。按定义 \(B_s\,{}^tB_s=E\)，对其求导得到 \(B_0'+{}^tB_0'=0\)，这表明每个切向量都是反对称矩阵。
+
+另一方面，设 \(A\) 是任意反对称矩阵，则曲线 \(A_s=\exp(sA)\) 从 \(E\) 出发（\(A_0=E\)），在 \(E\) 的切向量为 \(A_0'=A\)。曲线 \(A_s\) 的每一点都是行列式为 1 的正交矩阵 [IA II，\allowbreak
+\OriginalAnchor{078}%
+第 7 章]。因此，\(L(\mathrm{SO}(n))=\mathfrak{so}(n)\) 是由所有反对称矩阵组成的空间，维数为 \(n(n-1)/2\)。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:4:example:9}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}对酉群 \(\mathrm U(n)\)，将 \(\mathfrak{so}(n)\) 换成由反厄米矩阵组成的空间 \(\mathfrak u(n)\)（在 \(\mathbb R\) 上），再按照例 \ref{book:statement:2:4:example:8} 的思路处理，就能得到 \(L(\mathrm U(n))\) 的实维数为 \(n^2\)。对于 \(\mathrm{SU}(n)\)，再加上迹零条件，即得切空间 \(\mathfrak{su}(n)\)，其实维数为 \(n^2-1\)。
+
+前面根据描述底层可微流形所需的独立参数个数，确定了线性李群的维数。现在可以得到下面的定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:4:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{设 \(G\) 是经典线性李群 \(\mathrm{GL}(n,\mathfrak K)\)、\(\mathrm{SL}(n,\mathfrak K)\)、\(\mathrm O(n)\)、\(\mathrm{SO}(n)\)、\(\mathrm U(n)\)、\(\mathrm{SU}(n)\) 之一，其中 \(\mathfrak K=\mathbb R\) 或 \(\mathfrak K=\mathbb C\)，\(L(G)\) 为其在 \(E\) 的切空间。}
+
+\emph{则 \(\dim_{\mathbb R}G=\dim_{\mathbb R}L(G)\)。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}对照例 \ref{book:statement:2:4:example:2}–\ref{book:statement:2:4:example:5} 与例 \ref{book:statement:2:4:example:6}–\ref{book:statement:2:4:example:9} 即得。 \BookProofEnd{}
+
+定理所列的群原本还可以包括辛群，为了简化叙述，我们约定略去它。
+
+\setcounter{subsection}{2}
+\subsection[\BookHeading{同态的微分}{同态的微分}]{同态的微分}
+\label{book:subsection:2:4:3}
+设 \(\Phi:G\to H\) 是从矩阵群 \(G\) 到矩阵群 \(H\) 的同态。任一光滑曲线 \(\Gamma_t\) 若取在 \(G\) 中，就得到曲线 \((\Phi\circ\Gamma)_t=\Phi(\Gamma_t)\)，它取值于 \(H\)。若同态 \(\Phi\) 所给出的这些曲线 \(\Phi\circ\Gamma_t\) 全都光滑，就自然称这个同态是\emph{光滑的}。
+
+\BookStatementStart\BookStatementLabel{book:statement:2:4:definition:unnumbered:p78}{定义}\textbf{\BookStatementHead{definition}{定义}。}给定矩阵李群之间的光滑同态 \(\Phi:G\to H\)。对切向量 \(\Gamma_0'\)，若它是群 \(G\) 在点 \(E\) 的切向量，可用下式定义其像 \(d\Phi(\Gamma_0')\)，它是群 \(H\) 在 \(E\) 的切向量。
+\begin{equation}\label{book:equation:2:4:3:1}
+d\Phi(\Gamma_0')=(\Phi\circ\Gamma)_0'.
+\end{equation}
+等式 \eqref{book:equation:2:4:3:1} 给出的映射 \(d\Phi:L(G)\to L(H)\) 称为同态 \(\Phi\) 的\emph{微分}或\emph{切映射}。\footnote{\label{trnote:lie-differential-definition-independence}译者注。在单位元附近取局部坐标，通常的链式法则表明 \((\Phi\circ\Gamma)'_0\) 仅由 \(\Gamma'_0\) 决定。底本证明直接对曲线作线性组合并把群同态当作线性映射。下面改用群内的乘积曲线。}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:4:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{对于矩阵群，下列断言成立。}
+
+\BookHangingLabel{0}{i)}\emph{群同态的微分是切空间之间的线性映射。}
+
+\BookHangingLabel{0}{ii)}\emph{若 \(\Phi:G\to H\)、\(\Psi:H\to K\) 是光滑同态，则}
+\begin{equation*}
+d(\Psi\Phi)=d\Psi\cdot d\Phi.
+\end{equation*}
+\BookHangingLabel{0}{iii)}\emph{光滑同构 \(\Phi:G\to H\) 对应一个线性同构 \(d\Phi:L(G)\to L(H)\)，且 \(\dim G=\dim H\)。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(A_0',B_0'\in L(G)\)，\(\mu,\nu\in\mathbb R\)。令 \(C_t=A_{\mu t}B_{\nu t}\)。乘积法则给出 \(C'_0=\mu A'_0+\nu B'_0\)。对等式 \(\Phi(C_t)=\Phi(A_{\mu t})\Phi(B_{\nu t})\) 求导，得到
+\begin{equation*}
+\begin{aligned}
+d\Phi(\mu A_0'+\nu B_0')&=(\Phi\circ C)_0'\\
+&=\mu(\Phi\circ A)_0'+\nu(\Phi\circ B)_0'\\
+&=\mu d\Phi(A_0')+\nu d\Phi(B_0').
+\end{aligned}
+\end{equation*}
+\OriginalAnchor{079}
+这就证明了 i)。
+
+为证明 ii)，首先注意到复合 \(\Psi\Phi\) 是光滑同态，因而 \(d(\Psi\Phi)\) 有意义。进一步有
+\begin{equation*}
+d(\Psi\Phi)(A_0')=((\Psi\Phi)\circ A)_0'=d\Psi(\Phi\circ A)_0'=d\Psi\cdot d\Phi(A_0').
+\end{equation*}
+最后证明 \(d\Phi\) 是同构。因为 \(\Phi^{-1}\Phi\) 是恒等映射，由 ii) 得到恒等映射 \(d\Phi^{-1}\cdot d\Phi:L(G)\to L(G)\)，所以 \(d\Phi\) 是单射，\(d\Phi^{-1}\) 是满射。同时，\(\Phi\Phi^{-1}\) 也是恒等映射，因而 \(d\Phi^{-1}\) 是单射，\(d\Phi\) 是满射。所需结论由此得到。 \BookProofEnd{}
+
+以下李群定理的证明从略，详情见 [34]。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:4:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{从连通李群到任意李群的同态由其微分唯一确定。}\BookMarginHint{16}
+
+\setcounter{subsection}{3}
+\subsection[\BookHeading{李群的李代数}{李群的李代数}]{李群的李代数}
+\label{book:subsection:2:4:4}
+\mbox{[IA II]} 已经介绍过李代数 \(\mathcal L\)。因为元素 \(\mathbf x,\mathbf y\in\mathcal L\) 的乘积习惯记为 \([\mathbf x,\mathbf y]\)，所以李群中元素 \(g,h\in G\) 的换位子仍沿用通常的记号 \((g,h)=ghg^{-1}h^{-1}\)。回顾一下，李代数的交换子运算是双线性且反对称的，并满足雅可比恒等式
+\begin{equation}\label{book:equation:2:4:4:1}
+[[\mathbf x,\mathbf y],\mathbf z]+[[\mathbf y,\mathbf z],\mathbf x]+[[\mathbf z,\mathbf x],\mathbf y]=0.
+\end{equation}
+由例 \ref{book:statement:2:4:example:6}–\ref{book:statement:2:4:example:9} 和 [IA II，第 7 章] 可知，经典线性李群的切空间具有李代数结构。接下来在任意连通李群的情形下，考察群乘法与相应李代数的交换子运算之间的关系。
+
+设 \(G\) 是单位元为 \(e\) 的连通李群，\(L(G)\) 是它在 \(e\) 的切空间。下面定义交换子 \([g_0',h_0']\)。设 \(g_0',h_0'\in L(G)\) 分别是曲线 \(g_t,h_s\) 在起点的切向量，其中 \(0\leqslant s,t\leqslant1\)。这两条曲线取值于群 \(G\)，都从单位元出发，即 \(e:g_0=e=h_0\)。定义
+\begin{equation}\label{book:equation:2:4:5:1}
+[g_0',h_0']:=\left.\frac{\partial^2}{\partial t\,\partial s}(g_t,h_s)\right|_{t=s=0}.
+\end{equation}
+令
+\begin{equation*}
+f(t,s)=(g_t,h_s),
+\end{equation*}
+可见 \(f(t,0)=e\)，并且
+\begin{equation*}
+q_t'=\left.\frac{\partial}{\partial s}f(t,s)\right|_{s=0}\in L(G)
+\end{equation*}
+是曲线 \(q:s\to f(t,s)\) 的切向量，而
+\begin{equation*}
+\left.\frac{\partial^2}{\partial t\,\partial s}f(t,s)\right|_{t=s=0}
+\end{equation*}
+\OriginalAnchor{080}
+是曲线 \(q_t'\) 在空间 \(L(G)\) 中的切向量。把换位子 \((\Gamma_t,\Delta_s)\) 写在局部坐标中。所取的两个元素都属于 \(n\) 维群 \(G\)，坐标分别为 \((x_1,\ldots,\allowbreak x_n)\) 和 \((y_1,\ldots,\allowbreak y_n)\)。其坐标可用可微函数 \(f_i(x_1,\ldots,\allowbreak x_n,y_1,\ldots,\allowbreak y_n)\) 表示，其中 \(1\leqslant i\leqslant n\)。固定群和坐标后，函数 \(f_i\) 的形式也就确定了，与变量取哪些具体值无关。因此，交换子 \([g_0',h_0']\) 可以显式写成
+\begin{equation}\label{book:equation:2:4:6:1}
+[g_0',h_0']_i=\left.\sum_{j,k}\frac{\partial^2 f_i}{\partial x_j\,\partial y_k}\right|_{(e,e)}(g_0')_j(h_0')_k.
+\end{equation}
+由 \eqref{book:equation:2:4:6:1} 可见，(5) 中的偏导数与坐标选择无关，并且交换子对每一个变量都线性。\footnote{\label{trnote:lie-bracket-coordinate-independence}译者注。因为 \(f(t,0)=f(0,s)=e\)，两个一阶偏导数在原点都为零。故在坐标变换的二阶链式法则中，涉及这些一阶偏导数的项消失，混合偏导数按切向量的变换规律变换。}
+
+利用容易验证的关系式 \((a,b)=(b,a)^{-1}\)，可以看出交换子 (5) 是反对称的。恒等式 \eqref{book:equation:2:4:4:1} 的证明稍难一些，但对于线性李群，证明就简单了，群也可以不限于经典类型。具体地，设 \(L(G)\subset M_n(\mathfrak K)\)，其中 \(\mathfrak K=\mathbb R\) 或 \(\mathfrak K=\mathbb C\)。任取两个矩阵 \(X,Y\in L(G)\)，分别作为曲线 \(\exp(tX),\exp(sY)\in G\) 的切向量，直接计算幂级数可知，略去次数 \(\geqslant3\) 的项，有\footnote{\label{trnote:matrix-exponential-in-the-lie-group}译者注。对 \(X\in L(G)\)，群上的左不变向量场 \(g\mapsto gX\) 给出通过 \(E\) 的积分曲线。它在矩阵空间内满足 \(g'(t)=g(t)X\)、\(g(0)=E\)，故在零点附近等于 \(\exp(tX)\)。}
+\begin{equation*}
+\exp(tX)\exp(sY)=E+tX+sY+tsXY+\frac{t^2}{2}X^2+\frac{s^2}{2}Y^2+\ldots\in G,
+\end{equation*}
+因而
+\begin{equation*}
+\begin{aligned}
+(\exp(tX),\exp(sY))&=\bigl(E+tX+sY+tsXY+\tfrac{t^2}{2}X^2+\tfrac{s^2}{2}Y^2+\ldots\bigr)\\
+&\quad\times\bigl(E-tX-sY+tsXY+\tfrac{t^2}{2}X^2+\tfrac{s^2}{2}Y^2+\ldots\bigr)\\
+&=E+ts(XY-YX)+t^2sU(X,Y,t,s)+ts^2V(X,Y,t,s),
+\end{aligned}
+\end{equation*}
+其中 \(\deg_{X,Y}U(X,Y,t,s)\geqslant3\)，\(\deg_{X,Y}V(X,Y,t,s)\geqslant3\)。现在由公式 \eqref{book:equation:2:4:5:1} 得
+\begin{equation*}
+\begin{aligned}
+[X,Y]&=\left.\frac{\partial^2}{\partial t\,\partial s}\bigl(E+ts(XY-YX)+t^2sU(X,Y,t,s)+ts^2V(X,Y,t,s)\bigr)\right|_{t=s=0}\\
+&=XY-YX,
+\end{aligned}
+\end{equation*}
+也就是说，抽象定义的交换子 \([X,Y]\) 正好是前面用过的自然表达式 \([X,Y]=XY-YX\)。这种交换子运算满足雅可比恒等式，展开三个二重交换子即可验证。这样便得到下面的定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:4:theorem:5}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{任意线性李群的切代数都具有李代数结构，交换子运算为}\CJKecglue
+\OriginalAnchor{081}%
+\emph{\([X,Y]=XY-YX\)。}
+
+\setcounter{subsection}{4}
+\subsection[\BookHeading{对数}{对数}]{对数}
+\label{book:subsection:2:4:5}
+对于矩阵群，矩阵指数映射 \(\exp:L(G)\to G\) 的局部逆映射是\emph{对数映射}，
+\begin{equation}\label{book:equation:2:4:7:1}
+\log X=(X-E)-\frac{(X-E)^2}{2}+\frac{(X-E)^3}{3}-\frac{(X-E)^4}{4}+\ldots,
+\end{equation}
+对于实 \(n\times n\) 矩阵 \(X\)，只要它充分接近 \(E\)，这个映射就有定义。为验证这一点，令 \(Y:=X-E=(y_{ij})\)，并设 \(|y_{ij}|<\varepsilon\)。对 \(k\) 作简单归纳，得到估计 \(|(Y^k)_{ij}|\leqslant n^{k-1}\varepsilon^k\)。若 \(\varepsilon<1/n\)，则 (7) 的每个矩阵元级数都满足估计\footnote{\label{trnote:matrix-log-series-proof}译者注。底本尝试对相邻项用比值判别法。单项上界不足以控制该比值。这里直接用绝对收敛的数项级数作比较。}
+\begin{equation*}
+\sum_{k\geqslant1}\frac{|(Y^k)_{ij}|}{k}
+\leqslant\frac{1}{n}\sum_{k\geqslant1}\frac{(n\varepsilon)^k}{k}<\infty.
+\end{equation*}
+因此，只要矩阵 \(X\) 满足 \(|(X-E)_{ij}|<1/n\)，级数 (7) 就收敛。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:4:theorem:6}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{在 \(M_n(\mathbb R)\) 中取 \(E\) 的充分小邻域 \(U_E\) 和零的充分小邻域 \(U_0\)，使 \(\log\) 在 \(U_E\) 上有定义，且 \(\exp(U_0)\subset U_E\)。则有以下结论。}
+
+\BookHangingLabel{0}{i)}\(\exp\log X=X\)，\(X\in U_E\)。\(\log\exp Y=Y\)，\(Y\in U_0\)。
+
+\BookHangingLabel{0}{ii)}\emph{若 \(A\) 和 \(B\) 可交换且都接近 \(E\)，则}
+\begin{equation*}
+\log(AB)=\log A+\log B.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}\par\nopagebreak
+\BookHangingLabel{0}{i)}的证明与数的情形相同。\BookMarginHint{17}对于 ii)，\(\log A\) 和 \(\log B\) 分别是可交换矩阵 \(A-E\) 和 \(B-E\) 的幂级数，因而可交换。把 \(A,B\) 取在 \(E\) 的充分小邻域内，有 \(\exp(\log(AB))=AB=(\exp(\log A))(\exp(\log B))=\exp(\log A+\log B)\)。最后只需利用 \(\exp\) 在 0 附近为双射。 \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:2:4:remark:unnumbered}{注记}\textbf{\BookStatementHead{neutral}{注记}。} 1) 线性李群 \(G\) 的单参数子群是光滑同态 \(\sigma:\mathbb R\to G\)。由于 \(\sigma(t)=(\sigma(t/n))^n\)，所以 \(\sigma\) 由它在 \(0\in\mathbb R\) 附近的值确定。[IA II，第 7 章] 介绍的单参数群 \(\sigma:t\mapsto\exp(tA)\) 由方阵 \(A\) 定义。这个例子在一定意义下具有一般性，因为在局部，\(G\) 由曲线 \(\exp(tA)\) 生成，其中 \(A\in L(G)\)。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{1}
+\item 
+李群 \(G\) 的线性表示是可微同态 \(\Phi:G\to\mathrm{GL}(V)\)，其中 \(V\) 是定义在 \(\mathbb R\) 或 \(\mathbb C\) 上的向量空间。按定义，矩阵 \(\Phi_g\) 的各个系数是 \(g\in G\) 的可微函数。根据 \(G\) 与 \(V\) 上的结构是实的还是复的，可得到几种不同的情形（例如见 [1]）。连通紧李群的线性表示由其微分唯一确定。第 \ref{book:chapter:3} 章对群 \(\mathrm{SU}(2)\) 的不可约表示的描述，以及第 \ref{book:chapter:4} 章对它的李代数 \(\mathfrak{su}(2)\) 的不可约表示的描述，就是这一结论的例证。\footnote{\label{trnote:connected-lie-representation-differential}译者注。连通性是定理 \ref{book:statement:2:4:theorem:4} 的前提。例如 \(C_2\) 的平凡表示和符号表示不同，微分却同为零。唯一性也不保证李代数表示都能积分为给定群的表示。}
+
+\end{enumerate}
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\OriginalAnchor{082}
+\BookExerciseStart{1}{}{book:statement:2:4:exercise:1}证明，每个单参数子群 \(\sigma\) 若属于 \(\mathrm{GL}(n,\mathbb R)\)，就存在一个矩阵 \(A\in M_n(\mathbb R)\)，使 \(\sigma(t)=\exp(tA)\)。
+
+\BookExerciseStart{2}{}{book:statement:2:4:exercise:2}李代数 \(L(G)\) 取自给定的线性李群 \(G\)。它的全体自同构也组成一个线性李群 \(\operatorname{Aut}(L(G))\)。若 \(\Gamma_t\) 是 \(\operatorname{Aut}(L(G))\) 中的一条曲线，则 \(\Gamma_t[\mathbf a,\mathbf b]=[\Gamma_t\mathbf a,\Gamma_t\mathbf b]\)。在 \(t=0\) 处求导，记 \(\mathcal D=\left(\frac{d}{dt}\Gamma_t\right)_{t=0}\)（取 \(\Gamma_0=E\)），得到关系式
+\begin{equation*}
+\mathcal D[\mathbf a,\mathbf b]=[\mathcal D\mathbf a,\mathbf b]+[\mathbf a,\mathcal D\mathbf b],
+\end{equation*}
+\BookExerciseContinue{}因此可称 \(\mathcal D\) 为李代数 \(L(G)\) 的一个\emph{导子}。这个概念在 \mbox{[IA II]} 中已经出现过。
+
+\BookExerciseContinue{}证明，若 \(\mathcal D\) 是李代数 \(L(G)\) 的导子，则 \(\exp\mathcal D\) 是这个李代数的一个自同构。

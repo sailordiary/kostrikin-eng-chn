@@ -1,0 +1,176 @@
+\chapter[\BookHeading{附录\enspace 未决问题}{附录\space 未决问题}]{附录\enspace 未决问题}
+\OriginalAnchor{248}
+\section*{1. 有限单群的分类}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{1. 有限单群的分类}{1. 有限单群的分类}}
+\BookAnchor{open-problem:1}
+一般认为，这个经典问题已经解决。分类结论如下：除素数阶循环群外，每个有限单群都同构于交错群、李型群或散在单群之一。这里略去各类群的定义。散在单群共 26 个，包括第 \ref{book:chapter:2} 章开篇提到的怪兽群 \(M\)（亦记作 \(M=F_1\)，以诺顿\textnormal{，Simon P. Norton}和菲舍尔\textnormal{，Bernd Fischer}命名）。戈伦斯坦\BookOriginalName{Daniel Gorenstein}的《有限单群：分类导论》（莫斯科，和平出版社，1985 年）对当时的情况有很好的介绍。那篇预告将长达数千页的证明尚未完整刊出，相关研究仍在积极进行。即使证明中没有发现严重漏洞，广大数学工作者也很难通览。数学的力量在于它的统一性。也许将来会有简明而有说服力的论证，使人们能够核验这些历经多年研究才得出的结论。
+
+汤普森和费特\BookOriginalName{Walter Feit}于 1962 年得到的著名定理断言，每个有限奇数阶群都可解。这一定理确定了有限单群研究的大方向。证明在期刊上占了 255 页。后来几位数学家的工作使证明更加明晰（例如本德尔\textnormal{，Helmut Bender}、格劳伯曼\textnormal{，George Glauberman}，《奇数阶定理的局部分析》，剑桥大学出版社，1994 年），但篇幅仍未缩到 100 页以内。这个问题有一种看似简单、实则棘手的改述。\BookMarginHint{76}假定存在不可解的有限奇数阶群，就可得到一个与其换位子群相等的非平凡奇数阶群 \(G\)。若 \(G=G'\)，由第 \ref{book:chapter:4} 章第 \ref{book:section:4:4} 节定理 \ref{book:statement:4:4:theorem:7} 的\hyperref[book:statement:4:4:corollary:unnumbered:p181]{推论}可得
+\begin{equation*}\label{book:equation:0:0:star:1}
+|G|\cdot\prod_{i=1}^r K_i=\left(\prod_{i=1}^r|\mathcal K_i|\right)\sum_{j=1}^rK_j.
+\tag{*}
+\end{equation*}
+关系式 \eqref{book:equation:0:0:star:1} 由特征标理论得出。若群的阶为奇数，便可将它模 2 约化，在特征为 2 的域上得到更简洁的形式。
+\begin{equation*}\label{book:equation:0:0:starstar:1}
+\prod_{i=1}^r K_i=\sum_{j=1}^r K_j.
+\tag{**}
+\end{equation*}
+\OriginalParagraphAnchor{249}%
+“只须”证明非平凡的有限奇数阶群绝不会同时满足关系式 \eqref{book:equation:0:0:star:1} 和 \eqref{book:equation:0:0:starstar:1}。仅靠特征标理论无法做到这一点。
+
+\leavevmode\BookAnchor{open-note:1}\textbf{译者注（2026 年 12 月 3 日）。}有限单群分类已完成。 Aschbacher 与 Smith 于 2004 年出版的两卷专著补齐了第一代证明中准薄群一案。费特–汤普森的奇数阶定理发表于 1963 年，Gonthier 等人的完整 Coq 形式化发表于 2013 年。2026 年 10 月，Axiom Math 发布了有限单群分类定理的 Lean 4 形式化证明，主要沿用第一代分类证明的路线。原文的式（\ref{book:equation:0:0:star:1}）和（\ref{book:equation:0:0:starstar:1}）事实上都不成立于非平凡的有限奇数阶群。由奇数阶定理，这种群有奇素数阶的循环商。取该商在相应特征下的非平凡一维特征标，等式左侧的每个类和取值均非零，全群元素之和在右侧取值为零。平凡群满足两式。
+
+\textbf{参考文献。} M. Aschbacher, S. D. Smith, \emph{The Classification of Quasithin Groups}, vols. I–II, Mathematical Surveys and Monographs 111–112, American Mathematical Society, 2004。 W. Feit, J. G. Thompson, \textquotedblleft{}Solvability of groups of odd order,\textquotedblright{} \emph{Pacific Journal of Mathematics} 13 (1963), 775–1029。 G. Gonthier et al., \textquotedblleft{}A Machine-Checked Proof of the Odd Order Theorem,\textquotedblright{} \emph{Interactive Theorem Proving} (ITP 2013), Lecture Notes in Computer Science 7998, Springer, 2013, 163–179。 Axiom Math, \textquotedblleft{}Formalizing the Enormous Theorem,\textquotedblright{} 2026 年 10 月 26 日。 Lean 定理见 GitHub 仓库 AxiomMath/CFSG，提交 69cb972f，文件 Comparator/Solution.lean，第 9–13 行。
+
+\section*{2. 无不动点自同构}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{2. 无不动点自同构}{2. 无不动点自同构}}
+\BookAnchor{open-problem:2}
+如本书第一部分第 4 章第 2 节所述，自同构群 \(\operatorname{Aut}(G)\)，甚至单个元素 \(\varphi\in\operatorname{Aut}(G)\)，都能提供关于群 \(G\) 的重要信息。如果
+\begin{equation*}
+a\ne e\Longrightarrow\varphi(a)\ne a,
+\end{equation*}
+就称 \(\varphi\) 为\emph{无不动点自同构}。汤普森的重要定理表明，有限群 \(G\) 若具有素数阶 \(p\) 的无不动点自同构，就是幂零群。这一定理有许多推论，也促使人们进一步追问：幂零类 \(n\) 随 \(G\) 的变化能够有多大？当 \(p=2\) 时，\(G\) 是阿贝尔群。设 \(n(p)\) 为这类群的最大幂零类。柯斯特利金和克列克宁\BookOriginalName{\BookOriginalScript{В. А. Крекнин}}证明 \(n(p)<p^p\)。源自希格曼\BookOriginalName{Graham Higman}的猜想断言，当 \(p\) 为奇素数时，
+\begin{equation*}
+n(p)=\frac{p^2-1}{4}.
+\end{equation*}
+这个猜想在 \(p=3,5\) 时成立。据计算机计算，\(p=7\) 似乎也成立。这些计算有待核实，一般上界也值得改进。还有一个重要得多的猜想，断言具有任意阶的无不动点自同构的有限群可解。\BookMarginHint{77}目前尚无直接证明这一猜想的方法。
+
+\leavevmode\BookAnchor{open-note:2}\textbf{译者注（2026 年 12 月 3 日）。} Rowley 于 1995 年证明，只要有限群有一个仅固定单位元的自同构，该群就可解。自同构的阶可以任意，且无需假设它与群阶互素。素数阶情形的最优幂零类上界是另一问题。 Khukhro 的讲义记载了相应李环的 Higman 函数在 \(p=7,11\) 的值分别为 \(12,30\)。对一般奇素数 \(p\)，等式 \(h(p)=(p^2-1)/4\) 仍是未决问题。 Burde 与 Moens 对克列克宁–柯斯特利金结果所列的通用上界是 \((p-1)^{2^{p-1}}\)。
+
+\textbf{参考文献。} P. Rowley, \textquotedblleft{}Finite groups admitting a fixed-point-free automorphism group,\textquotedblright{} \emph{Journal of Algebra} 174 (1995), 724–727。 E. I. Khukhro, \emph{Linear Methods in the Study of Automorphisms}, University of Manchester, 2012, \textquotedblleft{}Open problems: Higman function\textquotedblright{}。 D. Burde, W. A. Moens, \textquotedblleft{}Finite groups with a fixed-point-free automorphism satisfying an irreducible identity,\textquotedblright{} arXiv:2611.25886（2026），引言。
+
+\section*{3. 奇异李代数}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{3. 奇异李代数}{3. 奇异李代数}}
+\BookAnchor{open-problem:3}
+是否存在一个无限维李代数 \(L\)，它的每个非零真子代数都是一维的？如果存在，则任意两个不成比例的元素都生成 \(L\)，即
+\begin{equation*}
+\dim\langle a,b\rangle_F=2\Longrightarrow L=\operatorname{Lie}(a,b).
+\end{equation*}
+底域 \(F\) 可以任意选取，例如可取 \(\mathbb C\)。群论中已有与之类似的构造。对充分大的素数 \(p\)，奥尔尚斯基\BookOriginalName{\BookOriginalScript{А. Ю. Ольшанский}}曾构造了一个无限 \(p\)-群，它的每个非平凡真子群都是 \(p\) 阶循环群。\BookMarginHint{78}
+
+\leavevmode\BookAnchor{open-note:3}\textbf{译者注（2026 年 12 月 3 日）。}原问题要求存在无限维李代数，使每个非零真李子代数的维数都恰为一。任意两个线性无关的元素必须生成整个代数。这类代数必为单代数，因为若有非零真理想 \(Fa\)，则它与任何 \(b\notin Fa\) 张成二维真子代数。这种无限维李代数的存在性仍是未决问题。 Zusmanovich 证明，代数闭域上维数大于一的限制李代数含有二维李子代数，并猜想任意域上的无限维限制李代数都有二维李子代数。
+
+\textbf{参考文献。} P. Zusmanovich, \textquotedblleft{}On Lie \(p\)-algebras of cohomological dimension one,\textquotedblright{} \emph{Indagationes Mathematicae} 30 (2019), 288–299。详见 arXiv:1601.00352v4 的引理 1.6、猜想 2.4 及其后的讨论。
+
+\section*{4. 伯恩赛德问题}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{4. 伯恩赛德问题}{4. 伯恩赛德问题}}
+\BookAnchor{open-problem:4}
+设 \(F_2=\operatorname{Gr}(x,y)\) 为以 \(x,y\) 为生成元的自由群，\(F_2^n\) 为由所有 \(n\) 次幂 \(w^n\)（\(w\in F_2\)）生成的正规子群。“自由”伯恩赛德群 \(B(n)=F_2/F_2^n\) 是有限群还是无限群？当 \(n=2,3,4,6\) 时，它是有限的；当 \(n\) 充分大时，它是无限的。结论仍未知的最小值是 \(n=5\)。这个问题的一部分可改述如下。
+
+\OriginalParagraphAnchor{250}%
+令
+\begin{equation*}
+\begin{gathered}
+(x,y;1):=(x,y)=xyx^{-1}y^{-1},\\
+(x,y;s+1):=((x,y;s),y).
+\end{gathered}
+\end{equation*}
+是否存在元素 \(w_i(x,y)\) 与整数 \(m\)，使下面的等式在 \(F_2\) 中成立？
+\begin{equation*}
+(x,y;6)=\prod_{i=1}^m w_i(x,y)^5\ ?
+\end{equation*}
+若不存在，伯恩赛德群 \(B(5)\) 就是无限群。若存在，\(B(5)\) 就具有一种有趣的恩格尔性质。
+
+为说明可能的幂表示，先回顾以下等式。
+\begin{equation*}
+\begin{gathered}
+(x,y;1)=(xy)^2(y^{-1}x^{-1}y)^2(y^{-1})^2,\\
+(x,y;2)=(xyx^{-1}y^{-1}x^{-1})^3(xyx)^3(x^{-1}y^{-1})^3.
+\end{gathered}
+\end{equation*}
+在自由群 \(F_2\) 中有如下幂表示：
+\begin{equation*}
+(x,y;5)=\prod_{i=1}^m w_i(x,y)^4.
+\end{equation*}
+1981 年，哈瓦斯\BookOriginalName{George Havas}借助计算机找到了 \(m=250\) 的等式。后来，科尔柳科夫\BookOriginalName{\BookOriginalScript{А. В. Корлюков}}结合计算机和手工运算，得到了 \(m=28\) 的等式，而且无需计算机即可验证。最小值 \(m=m(4)\) 是多少？当 \(n=5\) 时，相应的问题又会有什么结果？
+
+\leavevmode\BookAnchor{open-note:4}\textbf{译者注（2026 年 12 月 3 日）。}两个生成元、指数 \(5\) 的自由伯恩赛德群 \(B(2,5)\) 是否有限，仍是未决问题。阶为 \(5^{34}\) 的已知结果适用于最大的有限商 \(B_0(2,5)\)。原题所问的第六恩格尔字能否在自由群中写成第五幂的乘积同样是未决问题。 Barmak 的推论 9 排除了两个第五幂的表示，其命题 66 在自由亚交换群中给出了三个第五幂的表示。对于原文所问的最少第四幂个数，推论 9 同样排除两个第四幂，因而连同原文所引的 Korlyukov 构造，有 \(3\leq m(4)\leq 28\)。这里的等式是在自由群中检验。作为大指数进展，Judin 与 Rocca 的 2026 年预印本报告将已知无限性的奇数指数范围推进至 \(n\geq 491\)，适用于至少两个生成元。
+
+\textbf{参考文献。} A. A. Kuznetsov, A. S. Kuznetsova, \textquotedblleft{}Computation of the center of the Burnside group \(B_0(2,5)\),\textquotedblright{} \emph{Prikl. Diskr. Mat. Suppl.}, no. 18 (2025), 270–273。 J. A. Barmak, \textquotedblleft{}The winding invariant,\textquotedblright{} arXiv:1904.10072v2（2019），推论 9、命题 66。 E. Judin, S. Rocca, \textquotedblleft{}Free Burnside groups of odd exponent: from 557 to 491,\textquotedblright{} arXiv:2611.40101v1（2026）。
+
+\section*{5. 有限多项式自同构群}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{5. 有限多项式自同构群}{5. 有限多项式自同构群}}
+\BookAnchor{open-problem:5}
+设 \(G\) 是全体多项式自同构组成的群 \(\operatorname{Aut}(\mathbb C^n)\) 的一个有限子群。问 \(G\) 是否在 \(\operatorname{Aut}(\mathbb C^n)\) 中与 \(\mathrm{GL}(n,\mathbb C)\) 的某个有限子群共轭？当 \(n=2\) 时，吉扎图林\BookOriginalName{\BookOriginalScript{М. Х. Гизатуллин}}和达尼洛夫\BookOriginalName{\BookOriginalScript{В. И. Данилов}}的定理给出了肯定答案。原书写作时，当 \(n\geqslant3\)，问题仍未解决（Furushima Mikio，\emph{Tôhoku Math. J.} 35(3)，1983 年，415–424 页）。
+
+\leavevmode\BookAnchor{open-note:5}\textbf{译者注（2026 年 12 月 3 日）。}二维的肯定结论仍成立。 Freudenburg 与 Moser-Jauslin 构造了 \(S_3\) 在 \(\mathbb C^4\) 上的多项式作用，任何多项式坐标变换都不能使它线性化。这给出了原问题的四维反例。有限群在 \(\mathbb C^3\) 上的多项式作用能否都线性化，仍是未决问题。 Kraft 与 Russell 已证明，\(\mathbb C^3\) 上非有限约化代数群的忠实正则作用可以线性化。
+
+\textbf{参考文献。} M. Furushima, \textquotedblleft{}Finite groups of polynomial automorphisms in \(\mathbb C^n\),\textquotedblright{} \emph{Tohoku Mathematical Journal} 35 (1983), 415–424。 G. Freudenburg, L. Moser-Jauslin, \textquotedblleft{}A nonlinearizable action of \(S_3\) on \(\mathbb C^4\),\textquotedblright{} \emph{Annales de l\textquoteright{}Institut Fourier} 52 (2002), 133–143。 H. Kraft, P. Russell, \textquotedblleft{}Families of group actions, generic isotriviality, and linearization,\textquotedblright{} \emph{Transformation Groups} 19 (2014), 779–792，定理 A。
+
+\section*{6. 简单可约群}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{6. 简单可约群}{6. 简单可约群}}
+\BookAnchor{open-problem:6}
+维格纳\BookOriginalName{Eugene Wigner}称之为 \(SR\)-群。有限群 \(G\) 称为 \emph{\(SR\)-群}，如果
+\begin{equation*}
+\sum_{g\in G}f(g)^3=\sum_{g\in G}|C_G(g)|^2,
+\end{equation*}
+其中
+\begin{equation*}
+f(g)=\operatorname{Card}\{x\in G\mid x^2=g\}.
+\end{equation*}
+对一个 \(SR\)-群，任意两个不可约表示的张量积分解中，每个不可约表示的重数只能为 0 或 1。\BookMarginHint{79}这一点对解释某些物理问题很重要（哈默梅什\textnormal{，Morton Hamermesh}，《群论及其在物理问题中的应用》，莫斯科，和平出版社，1966 年）。这样的 \(SR\)-群确实存在。
+
+\OriginalParagraphAnchor{251}%
+例子包括任意初等阿贝尔 2-群、广义四元数群 \(Q_{2^n}\) 和任意二面体群。下面略作说明。按定义，
+\begin{equation*}
+Q_{2^n}=\langle a,b\mid a^{2^{(n-1)}}=e,\ b^2=a^{2^{(n-2)}},\ ba^i=a^{-i}b\rangle,\qquad n\geqslant3.
+\end{equation*}
+注意
+\begin{equation*}
+Z(Q_{2^n})=\{e,a^{2^{(n-2)}}\}.
+\end{equation*}
+\(n=3\) 给出通常的四元数群。在 \(G=Q_{2^n}\) 中直接计算得
+\begin{equation*}
+\begin{aligned}
+\sum_g f(g)^3&=(2^{n-1}+2)^3+(2^{n-2}-1)\cdot2^3\\
+&=(2^{n-1}-2)(2^{n-1})^2+2(2^n)^2+2^{n-1}\cdot4^2=\sum_g|C_G(g)|^2.
+\end{aligned}
+\end{equation*}
+类似地，若 \(G=D_{2n+1}\)，则
+\begin{equation*}
+\begin{aligned}
+\sum_g f(g)^3&=(2n+2)^3+2n\cdot1^3\\
+&=2^2(2n+1)^2+2n(2n+1)^2+(2n+1)2^2=\sum_g|C_G(g)|^2.
+\end{aligned}
+\end{equation*}
+若 \(G=D_{2n}\)，则
+\begin{equation*}
+\begin{aligned}
+\sum_g f(g)^3&=(2n+2)^3+(n-1)\cdot8\\
+&=2(2\cdot2n)^2+(2n-2)(2n)^2+2n\cdot4^2=\sum_g|C_G(g)|^2.
+\end{aligned}
+\end{equation*}
+容易验证，对称群 \(S_4\) 是 \(SR\)-群，而 \(S_5\) 不是。一般而言，一个群 \(G\) 是否属于 \(SR\) 类，可以用 \(G\) 的哪些结构性质来判定？
+
+\leavevmode\BookAnchor{open-note:6}\textbf{译者注（2026 年 12 月 3 日）。}原书的平方根计数等式等价于 Wigner 的定义，其中要求每个元素与其逆元共轭，且任意两个复不可约表示的张量积分解无重数。 Kazarin 和 Chankov 证明了有限简单可约群都可解。 Luan 的 2026 年预印本给出了阶不超过 \(2000\) 的计算机辅助分类，共有 \(7889\) 个非平凡同构类型。无阶数上限的结构分类仍是未决问题。
+
+\textbf{参考文献。} L. S. Kazarin, E. I. Chankov, \textquotedblleft{}Finite simply reducible groups are soluble,\textquotedblright{} \emph{Sbornik: Mathematics} 201 (2010), 655–668。 Yongzhi Luan, \textquotedblleft{}A classification of finite simply reducible groups of order at most 2000,\textquotedblright{} arXiv:2609.17215v1（2026），定理 1.3 及 2.4。
+
+\section*{7. 逆伽罗瓦问题}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{7. 逆伽罗瓦问题}{7. 逆伽罗瓦问题}}
+\BookAnchor{open-problem:7}
+所谓逆伽罗瓦问题，是要在有理数域 \(\mathbb Q\) 上构造扩张，使其伽罗瓦群为指定的群。先驱者是希尔伯特。他的不可约性定理表明，只需将给定群 \(G\) 实现为函数域 \(\mathbb Q(x)\) 上某个扩张的伽罗瓦群。这样就可以采用黎曼曲面和代数几何的方法。此后的一个重要转折是下面的定理。
+
+\BookStatementStart\BookStatementLabel{book:statement:0:0:theorem:unnumbered}{定理}\textbf{\BookStatementHead{result}{定理}（沙法列维奇，1954 年）。}\emph{任意有限可解群都能实现为某个正规扩张 \(F/\mathbb Q\) 的伽罗瓦群。}
+
+\OriginalParagraphAnchor{252}%
+他的证明主要采用数论方法。
+
+近年来发展出第 \ref{book:chapter:5} 章简述的刚性方法，主要适用于单群和接近单群的群。别雷最先有效运用了刚性，虽然他未使用这个术语。他把大部分线性群和射影线性群实现为形如 \(\operatorname{Gal}(E/L)\) 的群，其中 \(L\) 是 \(\mathbb Q\) 的阿贝尔扩张（《苏联科学院通报·数学》，43(2)，1979 年，267–276 页）。汤普森引入并阐明了刚性和有理性的概念，并证明怪兽群满足 \(M=\operatorname{Gal}(F/\mathbb Q)\)，其中 \(F/\mathbb Q\) 是某个伽罗瓦扩张（\emph{J. Algebra} 89(2)，1984 年，337–499 页）。由于其复不可约特征标具有惊人的性质，怪兽群 \(M\) 当时已经在模形式理论中占有一席之地，甚至进入了物理学的弦理论。已有多次专题会议以怪兽群为题，例如 Ch. Dong 和 G. Mason 编 \emph{Moonshine, the Monster, and Related Topics}（1994 年 6 月研讨会，\emph{Contemp. Math.} 193，1996 年），以及 K. Harada、L. Solomon 等编 \emph{Groups, Difference Sets, and the Monster}（de Gruyter，1996 年）。文献 [37–39, 41] 详述了有理强刚性的性质。越来越多的经典单群已实现为 \(\mathbb Q\) 上的伽罗瓦群。并非每个单群都具有有理刚性。例如，\(\mathrm{PSL}(2,29^2)\) 没有这种性质，却已知能实现为 \(\mathbb Q\) 上的伽罗瓦群。铃木群 \(\operatorname{Sz}(q)\) 的阶数为
+\begin{equation*}
+q^2(q-1)(q^2+1),\qquad q=2^{2n+1},
+\end{equation*}
+它们也没有有理刚性。原书写作时，尚不清楚它们能否实现为 \(\mathbb Q\) 上的伽罗瓦群，至少 \(n\) 很大时如此。在非阿贝尔有限单群中，只有 \(\operatorname{Sz}(q)\) 的阶不被 3 整除。
+
+伽罗瓦正问题和逆问题都相当费力。求 \(\operatorname{Gal}(f)\)，即计算已知多项式 \(f\in\mathbb Q[X]\) 的伽罗瓦群，或者反过来找出伽罗瓦群为指定的 \(G\) 的多项式，即使 \(\deg f\) 和 \(|G|\) 都不大，借助计算机也仍需花费不少工夫。文献 [37] 反映了这方面的工作。不妨尝试用直接计算证明
+\begin{equation*}
+\operatorname{Gal}(X^7-7X+3)\cong\mathrm{PSL}(2,7).
+\end{equation*}
+困难部分来自范德瓦尔登\BookOriginalName{B. L. van der Waerden}于 1933 年证明的事实：次数为 \(n\) 的多项式中，“几乎所有”多项式都以 \(S_n\) 为其在 \(\mathbb Q\) 上的伽罗瓦群。
+
+\OriginalParagraphAnchor{253}%
+逆伽罗瓦问题在通常的框架内以及其他数学理论中，都有更广泛的表述。例如，在微分伽罗瓦理论中，可以把代数方程 \(f(x)=0\) 换成系数在 \(\mathbb C(z)\) 中的常微分方程。有关问题的详细介绍见 M. van der Put 在布尔巴基讨论班的报告\textquotedblleft{}Recent Work on Differential Galois Theory\textquotedblright{}（1998 年 6 月，第 849 号报告）。
+
+\leavevmode\BookAnchor{open-note:7}\textbf{译者注（2026 年 12 月 3 日）。}对任意有限群，\(\mathbb Q\) 上的逆伽罗瓦问题仍未解决。 Huang、Jackson、Lee、Poonen、Pries 和 Zhang 的 2026 年预印本给出了 \(M_{23}\) 在 \(\mathbb Q(t)\) 上的正则实现，并给出一个可在 \(\mathbb Q\) 上实现它的 23 次多项式。按该预印本的推论，26 个散在单群均已有在 \(\mathbb Q\) 上的实现。 Zywina 的清单把铃木群 \(\operatorname{Sz}(8)\) 和 \(\operatorname{Sz}(32)\) 列作未实现的实例。 Chen 对 \(\operatorname{Sz}(8)\) 给出了依赖三项数论猜想的条件性结果。
+
+\textbf{参考文献。} X. Huang 等，\textquotedblleft{}The Mathieu group \(M_{23}\) is a Galois group over \(\mathbb Q\),\textquotedblright{} arXiv:2608.08538v2（2026），定理 1.1、1.3 及推论 1.5。 D. Zywina, \emph{Inverse Galois Problem for Small Simple Groups}，2025 年 8 月修订版。 W. Y. Chen, \textquotedblleft{}Noncongruence modular curves as Hurwitz spaces,\textquotedblright{} arXiv:2510.12003（2025），第 5.4 节，定理 5.7。

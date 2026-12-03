@@ -1,0 +1,1336 @@
+\setcounter{chapter}{0}
+\chapter[\BookHeading{群论构造}{群论构造}]{群论构造}
+\label{book:chapter:1}
+\OriginalAnchor{009}
+本章进一步讨论 [IA I, 第4章] 引入的群。抽象群已有许多专著讲述，这里着重考察各种自然的群作用。群的具体实现推动了一般群论的发展，也使它成为数学研究中一项公认的工具。这些具体而重要的例子也使我们更有必要考察群的同态、满同态和同构，并借助群论构造，把复杂对象的研究化归为对较简单对象的研究。
+
+\setcounter{section}{0}
+\section[\BookHeading{低维经典群}{低维经典群}]{低维经典群}
+\BookSectionLabel{book:section:1:1}
+\setcounter{subsection}{0}
+\subsection[\BookHeading{一般定义}{一般定义}]{一般定义}
+\label{book:subsection:1:1:1}
+线性代数和几何课程为我们提供了一些值得仔细考察的群。从仿射空间、欧几里得空间、厄米向量空间和辛空间的变换群中，取固定某一点（如坐标原点）的子群，便得到所谓的\Term{经典群}{classical group} \(\mathrm{GL}(n)\)、\(\mathrm{SL}(n)\)、\(\mathrm O(n)\)、\(\mathrm{SO}(n)\)、\(\mathrm U(n)\)、\(\mathrm{SU}(n)\)、\(\mathrm{Sp}(n)\)。这些群宜放在李群的框架中考察。\mbox{[IA II]} 已经提过李群，第 \ref{book:chapter:2} 章还将简要介绍。
+
+其他著作已经比较全面地讨论了经典群的性质，本书只介绍其中一部分。当 \(n\) 较小时，我们称之为低维经典群。此前已经遇到过群 \(\mathrm{GL}(n)\)、\(\mathrm{SL}(n)\)（见 \mbox{[IA I]}）。为了尽量少借助几何，先回顾一下相应的矩阵定义。在空间中选定一组规范正交基（又称标准正交基），就得到正交群和酉群的等价矩阵定义。
+\begin{equation*}
+\begin{gathered}
+\mathrm O(n)=\{A\in M_n(\mathbb R)\mid {}^t\!A\cdot A=A\cdot{}^t\!A=E\},\\
+\mathrm{SO}(n)=\{A\in\mathrm O(n)\mid\det A=1\},\\
+\mathrm U(n)=\{A\in M_n(\mathbb C)\mid A^*\cdot A=A\cdot A^*=E\},\\
+\mathrm{SU}(n)=\{A\in\mathrm U(n)\mid\det A=1\}.
+\end{gathered}
+\end{equation*}
+这里 \(A^*={}^t\!\overline A\) 是将 \(A=(a_{ij})\) 转置，并把系数 \(a_{ij}\) 换成与之\CJKglue
+\OriginalAnchor{010}%
+复共轭的数 \(\overline{a}_{ij}\) 所得到的矩阵。群 \(\mathrm{SL}(n)\)、\(\mathrm{SO}(n)\)、\(\mathrm{SU}(n)\) 分别称为\emph{特殊线性群、特殊正交群和特殊酉群}。特别地，
+\begin{equation*}
+\begin{gathered}
+\mathrm O(1)=\{\pm1\},\qquad \mathrm{SO}(1)=1:=\{1\},\\
+\mathrm U(1)=\{e^{i\varphi}\mid 0\leqslant\varphi<2\pi\},\quad \mathrm{SU}(1)=1,\\
+\mathrm{SO}(2)=\left\{\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix}\ \middle|\ 0\leqslant\varphi<2\pi\right\}\cong\mathrm U(1).
+\end{gathered}
+\end{equation*}
+群 \(\mathrm{SO}(2)\) 与 \(\mathrm U(1)\) 之间的同构由如下自然对应给出。
+\begin{equation*}
+\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix}\longmapsto e^{i\varphi}.
+\end{equation*}
+复数 \(e^{i\varphi}\)（\(0\leqslant\varphi<2\pi\)）恰好组成单位圆 \(S^1\)，这个单位圆位于 \(\mathbb R^2\) 中。因此也说群 \(\mathrm{SO}(2)\) 与圆 \(S^1\) \emph{拓扑等价}。几何课程会说明这一术语的准确含义。
+
+群 \(\mathrm{SU}(2)\) 与 \(\mathrm{SO}(3)\) 之间还有一种颇为特别且不那么显然的联系。我们先考察群 \(\mathrm{SU}(2)\) 的几何图像，再借此得到群 \(\mathrm{SO}(3)\) 的几何图像。
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{群 \(\mathrm{SU}(2)\)、\(\mathrm{SO}(3)\) 的参数化}{群 SU(2)、SO(3) 的参数化}]{群 \(\mathrm{SU}(2)\)、\(\mathrm{SO}(3)\) 的参数化}
+\label{book:subsection:1:1:2}
+根据欧拉\BookOriginalName{Leonhard Euler}的著名定理，群 \(\mathrm{SO}(3)\) 的每个元素，即三维欧几里得空间 \(\mathbb R^3\) 的每个保向旋转，都是绕某条固定轴的旋转。例如，矩阵
+\begin{equation}\label{book:equation:1:1:1:1}
+B_\varphi=\begin{pmatrix}\cos\varphi&-\sin\varphi&0\\\sin\varphi&\cos\varphi&0\\0&0&1\end{pmatrix},\qquad
+C_\theta=\begin{pmatrix}1&0&0\\0&\cos\theta&-\sin\theta\\0&\sin\theta&\cos\theta\end{pmatrix}
+\end{equation}
+分别对应绕 \(Oz\) 和 \(Ox\) 两轴的旋转，转角依次为 \(\varphi\) 和 \(\theta\)。借助欧拉角 \(\varphi\)、\(\theta\)、\(\psi\)（\(0\leqslant\varphi,\psi<2\pi\)，\(0\leqslant\theta\leqslant\pi\)）来描述旋转，便能把任意矩阵 \(A\in\mathrm{SO}(3)\) 写成下式。欧拉角的几何意义暂且不谈。\footnote{\label{trnote:euler-angle-endpoint}译者注。底本写作 \(\theta<\pi\)。为覆盖把 \(Oz\) 正向变为负向的旋转，例如 \(C_\pi\)，须包含端点 \(\theta=\pi\)。}
+\begin{equation}\label{book:equation:1:1:2:1}
+A=B_\varphi C_\theta B_\psi,
+\end{equation}
+其中 \(B_\varphi\)、\(C_\theta\)、\(B_\psi\) 是上式 \eqref{book:equation:1:1:1:1} 中所示的矩阵。
+
+再设
+\begin{equation*}
+g=\begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix}\in\mathrm{SU}(2).
+\end{equation*}
+则有
+\begin{equation*}
+g^*={}^t\!\overline g=\begin{pmatrix}\overline\alpha&\overline\gamma\\\overline\beta&\overline\delta\end{pmatrix},\qquad
+g^{-1}=\begin{pmatrix}\delta&-\beta\\-\gamma&\alpha\end{pmatrix}.
+\end{equation*}
+\OriginalParagraphAnchor{011}%
+由 \(g\in\mathrm U(2)\Longleftrightarrow g^*=g^{-1}\) 可知 \(\delta=\overline\alpha\)，\(\gamma=-\overline\beta\)。因此，任一矩阵 \(g\) 只要属于 \(\mathrm{SU}(2)\)，就可以写成
+\begin{equation}\label{book:equation:1:1:3:1}
+g=\begin{pmatrix}\alpha&\beta\\-\overline\beta&\overline\alpha\end{pmatrix},\qquad |\alpha|^2+|\beta|^2=1.
+\end{equation}
+反过来，若 \(g\) 是形如 \eqref{book:equation:1:1:3:1} 的矩阵，则显然 \(g\in\mathrm{SU}(2)\)。所以，群 \(\mathrm{SU}(2)\) 的每个元素都由一对复数 \(\alpha\)、\(\beta\) 唯一确定，且 \(|\alpha|^2+|\beta|^2=1\)。令 \(\alpha=\alpha_1+i\alpha_2\)、\(\beta=\beta_1+i\beta_2\)，其中 \(\alpha_k,\beta_k\in\mathbb R\)，\(i=\sqrt{-1}\)，则条件 \(|\alpha|^2+|\beta|^2=1\) 可改写为
+\begin{equation*}
+\alpha_1^2+\alpha_2^2+\beta_1^2+\beta_2^2=1,
+\end{equation*}
+由此可见，\emph{群 \(\mathrm{SU}(2)\) 与球面 \(S^3\) 拓扑等价（同胚）；这里的球面位于四维实空间 \(\mathbb R^4\) 中}。
+
+请看下面两个酉矩阵。
+\begin{equation}\label{book:equation:1:1:4:1}
+b_\varphi=\begin{pmatrix}e^{i\varphi/2}&0\\0&e^{-i\varphi/2}\end{pmatrix},\qquad
+c_\theta=\begin{pmatrix}\cos(\theta/2)&i\sin(\theta/2)\\i\sin(\theta/2)&\cos(\theta/2)\end{pmatrix}.
+\end{equation}
+由线性代数课上学过的结论，对形如 \eqref{book:equation:1:1:3:1} 的酉矩阵 \(g\)，总能找到酉矩阵 \(u\)，使
+\begin{equation}\label{book:equation:1:1:5:1}
+g=ub_\varphi u^{-1}
+\end{equation}
+其中 \(\varphi\) 由方程 \(\alpha_1=\cos(\varphi/2)\) 确定。在这里也可直接验证这一点。再注意，若 \(\alpha\beta\ne0\)，则任何形如 \eqref{book:equation:1:1:3:1} 的矩阵都可写成
+\begin{equation}\label{book:equation:1:1:6:1}
+a(\varphi,\theta,\psi)=b_\varphi c_\theta b_\psi
+=\begin{pmatrix}
+\cos\dfrac{\theta}{2}\cdot e^{i(\varphi+\psi)/2}&i\sin\dfrac{\theta}{2}\cdot e^{i(\varphi-\psi)/2}\\
+i\sin\dfrac{\theta}{2}\cdot e^{i(\psi-\varphi)/2}&\cos\dfrac{\theta}{2}\cdot e^{-i(\varphi+\psi)/2}
+\end{pmatrix},
+\end{equation}
+其中\footnote{后文会看到，\(\varphi\)、\(\theta\)、\(\psi\) 正是前面的欧拉角。酉矩阵 \(\pm g\) 对应于 \(\mathbb R^3\) 中的同一个旋转，所以 \(\psi\) 的取值范围缩为半开区间 \([0,2\pi)\)。译者注。底本脚注写作 \(\mathbb R^2\)。这里的旋转属于 \(\mathrm{SO}(3)\)，作用空间为 \(\mathbb R^3\)。}
+\begin{equation*}
+0\leqslant\varphi<2\pi,\qquad 0\leqslant\theta<\pi,\qquad -2\pi\leqslant\psi<2\pi.
+\end{equation*}
+只需令
+\begin{equation*}
+\begin{aligned}
+|\alpha|&=\cos\frac{\theta}{2}, & \operatorname{Arg}\alpha&=\frac{\varphi+\psi}{2},\\
+|\beta|&=\sin\frac{\theta}{2}, & \operatorname{Arg}\beta&=\frac{\varphi-\psi+\pi}{2},
+\end{aligned}
+\end{equation*}
+这里用到，每个复数 \(z\) 都由两个实参数 \(|z|\) 和 \(\arg z\) 确定（\(\operatorname{Arg} z\) 是辐角 \(\arg z\) 的主值）。\footnote{\label{trnote:euler-principal-arguments}译者注。为满足所列的欧拉角范围，上面两个辐角等式应按模 \(2\pi\) 理解。可先为两个辐角选取合适的代表，再求 \(\varphi\) 和 \(\psi\)。}
+
+\OriginalParagraphAnchor{012}%
+现在可以着手解决本节的主要问题了。
+
+\setcounter{subsection}{2}
+\subsection[\BookHeading{满同态 \(\mathrm{SU}(2)\longrightarrow\mathrm{SO}(3)\)}{满同态 SU(2) \texorpdfstring{\ensuremath{\to}}{→} SO(3)}]{满同态 \(\mathrm{SU}(2)\longrightarrow\mathrm{SO}(3)\)}
+\label{book:subsection:1:1:3}
+取三维欧几里得空间中的任一向量 \(\mathbf x=x_1\mathbf e_1+x_2\mathbf e_2+x_3\mathbf e_3\)。在 \(\mathbb R^3\) 中，它的范数平方为 \((\mathbf x\mid\mathbf x)=x_1^2+x_2^2+x_3^2\)。把这个向量与下列二阶复矩阵对应起来。
+\begin{equation}\label{book:equation:1:1:7:1}
+H_{\mathbf x}=\begin{pmatrix}x_3&x_1+ix_2\\x_1-ix_2&-x_3\end{pmatrix}.
+\end{equation}
+式 \eqref{book:equation:1:1:7:1} 中的矩阵组成空间 \(M_2^+\)，它恰由全体迹为零的厄米矩阵构成（\(\mathord{}^t\!\overline H_{\mathbf x}=H_{\mathbf x}\)，\(\operatorname{tr}H_{\mathbf x}=0\)）。显然，向量 \(\mathbf x\in\mathbb R^3\) 与矩阵 \(H_{\mathbf x}\in M_2^+\) 一一对应。特别地，基向量 \(\mathbf e_1,\mathbf e_2,\mathbf e_3\in\mathbb R^3\) 对应于基矩阵 \(h_k=H_{\mathbf e_k}\)，\(k=1,2,3\)。
+\begin{equation}\label{book:equation:1:1:8:1}
+\begin{gathered}
+h_1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+h_2=\begin{pmatrix}0&i\\-i&0\end{pmatrix},\qquad
+h_3=\begin{pmatrix}1&0\\0&-1\end{pmatrix};\\
+H_{\mathbf x}=x_1h_1+x_2h_2+x_3h_3,\qquad
+M_2^+=\langle h_1,h_2,h_3\rangle_{\mathbb R}.
+\end{gathered}
+\end{equation}
+注意，对每个线性算子 \(\mathcal A^+:H_{\mathbf x}\mapsto H_{\mathbf y}\)，若它作用于 \(M_2^+\)，且在基 (8) 下的矩阵为 \(A\)，则它对应于唯一确定的线性算子 \(\mathcal A:\mathbf x\mapsto\mathbf y\)。后者作用于 \(\mathbb R^3\)，矩阵仍为 \(A\)，所用的基为 \(\mathbf e_1,\mathbf e_2,\mathbf e_3\)，因为 \(H_{\alpha\mathbf x}=\alpha H_{\mathbf x}\)，\(H_{\mathbf x+\mathbf x'}=H_{\mathbf x}+H_{\mathbf x'}\)。以下只用这两组基，所以有时我们会将算子与其对应的矩阵等同起来。
+
+现在固定元素 \(g\)，设它属于群 \(\mathrm{SU}(2)\)。考虑映射
+\begin{equation}\label{book:equation:1:1:9:1}
+\Phi_g^+:H_{\mathbf x}\mapsto gH_{\mathbf x}g^{-1}.
+\end{equation}
+由于相似矩阵的迹相同，有 \(\operatorname{tr}\Phi_g^+(H_{\mathbf x})=\operatorname{tr}H_{\mathbf x}=0\)。又因 \(g^*={}^t\!\overline g=g^{-1}\)，所以
+\begin{equation*}
+(gH_{\mathbf x}g^{-1})^*=(g^{-1})^*H_{\mathbf x}^*g^*=gH_{\mathbf x}g^{-1}
+\end{equation*}
+从而 \(\Phi_g^+(H_{\mathbf x})\in M_2^+\)，即
+\begin{equation*}
+\Phi_g^+(H_{\mathbf x})=\begin{pmatrix}y_3&y_1+iy_2\\y_1-iy_2&-y_3\end{pmatrix}=H_{\mathbf y},
+\end{equation*}
+这里 \(\mathbf y=(y_1,y_2,y_3)\in\mathbb R^3\)。由定义式 \eqref{book:equation:1:1:7:1} 和 \eqref{book:equation:1:1:9:1} 可见
+\begin{equation*}
+\Phi_g^+(H_{\alpha\mathbf x+\alpha'\mathbf x'})
+=\alpha\Phi_g^+(H_{\mathbf x})+\alpha'\Phi_g^+(H_{\mathbf x'}).
+\end{equation*}
+所以映射 \(\Phi_g^+\) 与 \(\Phi_g\) 分别是 \(M_2^+\) 与 \(\mathbb R^3\) 上的线性算子。
+
+\OriginalParagraphAnchor{013}%
+下面证明 \(\Phi_g:\mathbb R^3\to\mathbb R^3\) 是正交算子。事实上，
+\begin{equation*}
+\begin{aligned}
+(\Phi_g(\mathbf x)\mid\Phi_g(\mathbf x))
+&=(\mathbf y\mid\mathbf y)=-\det H_{\mathbf y}=-\det\Phi_g^+(H_{\mathbf x})\\
+&=-\det gH_{\mathbf x}g^{-1}=-\det H_{\mathbf x}
+=x_1^2+x_2^2+x_3^2=(\mathbf x\mid\mathbf x),
+\end{aligned}
+\end{equation*}
+也就是说，\(\Phi_g\) 保持范数，因而也保持内积。至于 \(\Phi_g\) 是否改变空间 \(\mathbb R^3\) 的定向，还要看 \(\det\Phi_g\) 的符号。目前只知道 \(\det\Phi_g=\pm1\)。由定义可得
+\begin{equation*}
+\Phi_g^+(\Phi_{g'}^+H_{\mathbf x})=g(g'H_{\mathbf x}g'^{-1})g^{-1}
+=(gg')H_{\mathbf x}(gg')^{-1}=\Phi_{gg'}^+(H_{\mathbf x}),
+\end{equation*}
+其中 \(\Phi_E^+\) 的矩阵既是三阶正交矩阵，也是三阶单位矩阵。这里 \(E=\begin{pmatrix}1&0\\0&1\end{pmatrix}\in\mathrm{SU}(2)\)。因此，对应
+\begin{equation*}
+\Phi:g\mapsto\Phi_g\qquad (\text{或 }\Phi^+:g\mapsto\Phi_g^+)
+\end{equation*}
+是从 \(\mathrm{SU}(2)\) 到 \(\mathrm O(3)\) 的同态。其核由那些使下式成立的酉矩阵 \(g\) 组成：\(\Phi_g^+=\Phi_E^+\)。换句话说，
+\begin{equation*}
+\begin{aligned}
+\operatorname{Ker}\Phi
+&=\{g\in\mathrm{SU}(2)\mid gH=Hg\;\forall H\in M_2^+\}\\
+&=\{g\in\mathrm{SU}(2)\mid gh_j=h_jg,\ j=1,2,3\},
+\end{aligned}
+\end{equation*}
+其中 \(h_1,h_2,h_3\) 是式 \eqref{book:equation:1:1:8:1} 给出的空间 \(M_2^+\) 的一组基。直接验证可得
+\begin{equation*}
+\begin{gathered}
+g=\begin{pmatrix}\alpha&\beta\\-\overline\beta&\overline\alpha\end{pmatrix},\qquad gh_j=h_jg,\quad 1\leqslant j\leqslant3\\
+\Longrightarrow g=\pm E\Longrightarrow \operatorname{Ker}\Phi=\{\pm E\}.
+\end{gathered}
+\end{equation*}
+现在考察式 \eqref{book:equation:1:1:4:1} 中的酉矩阵在同态 \(\Phi\) 下的像。在式 \eqref{book:equation:1:1:8:1} 给出的基下计算 \(\Phi^+\)，得到
+\begin{equation*}
+\begin{aligned}
+b_\varphi h_1b_\varphi^{-1}&=(\cos\varphi)h_1+(\sin\varphi)h_2,\\
+b_\varphi h_2b_\varphi^{-1}&=(-\sin\varphi)h_1+(\cos\varphi)h_2,\\
+b_\varphi h_3b_\varphi^{-1}&=h_3.
+\end{aligned}
+\end{equation*}
+因此，把 \(\Phi^+\) 换成 \(\Phi\)，再把矩阵看作算子，可知 \(\Phi_{b_\varphi}=B_\varphi\)（见式 \eqref{book:equation:1:1:1:1}）是在三维欧几里得空间 \(\mathbb R^3\) 中转角为 \(\varphi\)，轴为 \(Ox_3\)（或 \(h_3\)）的旋转。选取 \(\varphi\) 和 \(u\) 使式 \eqref{book:equation:1:1:5:1} 成立。由于 \(\Phi\) 是同态，便有\footnote{\label{trnote:unitary-conjugator-determinant}译者注。式 \eqref{book:equation:1:1:5:1} 中的 \(u\) 可以取为特殊酉矩阵。将任意酉共轭矩阵乘以单位模标量 \(\lambda\)，使 \(\lambda^2\det u=1\)，共轭作用保持不变。}
+\begin{equation*}
+\Phi_g=\Phi_u\Phi_{b_\varphi}\Phi_u^{-1},\qquad
+\det\Phi_g=\det\Phi_u\cdot1\cdot(\det\Phi_u)^{-1}=1.
+\end{equation*}
+\OriginalParagraphAnchor{014}%
+这表明 \(\Phi\) 实际上是从 \(\mathrm{SU}(2)\) 到 \(\mathrm{SO}(3)\) 的同态。同理可以验证，\(\Phi_{c_\theta}\) 是转角为 \(\theta\)，轴为 \(Ox_1\)的旋转。现在，对任意矩阵 \(A\in\mathrm{SO}(3)\)，有
+\begin{equation*}
+A=B_\varphi C_\theta B_\psi
+=\Phi_{b_\varphi}\Phi_{c_\theta}\Phi_{b_\psi}
+=\Phi_{b_\varphi c_\theta b_\psi}=\Phi_{a(\varphi,\theta,\psi)}.
+\end{equation*}
+所以像 \(\operatorname{Im}\Phi\) 包含整个群 \(\mathrm{SO}(3)\)。至此我们证明了如下定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:1:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{群 \(\mathrm{SO}(3)\) 是群 \(\mathrm{SU}(2)\) 在同态 \(\Phi:g\mapsto\Phi_g\) 下的像，其核为 \(\operatorname{Ker}\Phi=\{\pm E\}\)。\(\mathrm{SO}(3)\) 中每个旋转恰对应两个酉算子 \(g\) 和 \(-g\)，二者都属于 \(\mathrm{SU}(2)\)。}
+
+\setcounter{subsection}{3}
+\subsection[\BookHeading{群 \(\mathrm{SO}(3)\) 的几何图像}{群 SO(3) 的几何图像}]{群 \(\mathrm{SO}(3)\) 的几何图像}
+\label{book:subsection:1:1:4}
+由定理 \ref{book:statement:1:1:theorem:1} 立即得到以下推论。
+
+\BookStatementStart\BookStatementLabel{book:statement:1:1:corollary:unnumbered}{推论}\textbf{\BookStatementHead{result}{推论}。}\emph{群 \(\mathrm{SO}(3)\) 与三维实射影空间 \(\mathbb{RP}^3\) 拓扑等价（同胚）。}
+
+事实上，第 \ref{book:subsection:1:1:2} 小节已说明，\(\mathrm{SU}(2)\) 的元素与球面 \(S^3\) 上的点一一对应，该球面位于四维实空间 \(\mathbb R^4\) 中。线性算子 \(\pm g\in\mathrm{SU}(2)\) 对应 \(S^3\) 上的一对对径点，同态 \(\Phi\) 将这两点粘合（即视为同一点）。由此得到射影空间 \(\mathbb{RP}^3\) 的一个模型。\BookMarginHint{1} \BookProofEnd{}
+
+在线性代数和几何课程中（见 [IA II, 第5章第3节]），射影空间 \(\mathbb{RP}^n\) 定义为在空间 \(\mathbb R^{n+1}\) 中经过坐标原点 \(O\) 的所有直线组成的集合。每条这样的直线都与单位球面 \(S^n\) 相交，交点恰是在以 \(O\) 为中心的球面上互为对径的一对点。给出其中任一点，就能唯一确定这条直线。因此，空间 \(\mathbb{RP}^n\) 可以定义为单位球面 \(S^n\)（它位于 \(\mathbb R^{n+1}\) 中）的商空间，把球面 \(S^n\) 上的对径点视为等价。这里暂不构造 \(\mathbb{RP}^n\) 上的拓扑。
+
+这个结果颇为出人意料。球面 \(S^3\) 和射影空间 \(\mathbb{RP}^3\) 上都可以赋予群结构，前者对应 \(\mathrm{SU}(2)\)，后者对应 \(\mathrm{SO}(3)\)。至于 \(S^2\) 或 \(\mathbb{RP}^2\)，其上不能赋予连续群结构，这一点与本节主题关系不大。
+
+由定理 \ref{book:statement:1:1:theorem:1} 及其推论可知，群 \(\mathrm{SO}(3)\) “只有群 \(\mathrm{SU}(2)\) 的一半大”。既然存在满同态 \(\mathrm{SU}(2)\longrightarrow\mathrm{SO}(3)\)，自然要问是否存在单同态 \(\mathrm{SO}(3)\longrightarrow\mathrm{SU}(2)\)。第 \ref{book:chapter:3} 章将说明答案是否定的。
+
+\setcounter{subsection}{4}
+\subsection[\BookHeading{四元数}{四元数}]{四元数}
+\label{book:subsection:1:1:5}
+为了更直观地实现 \(\mathrm{SU}(2)\)，可以把 \(\mathbb R^4\) 看作一种特殊的四维实空间，赋予它\emph{除环}结构，也就是\CJKglue
+\OriginalAnchor{015}%
+一个满足结合律的非交换\textbf{可除代数}（division algebra，又称除代数），其标量域为 \(\mathbb R\)（每个非零元都可逆）。这就是著名的\Term{四元数代数}{quaternion algebra}，由哈密顿\BookOriginalName{William Rowan Hamilton，1805–1865}于 1843 年构造。为纪念他，通常将它记作 \(\mathbb H\)。按惯例，其基元素记作 \(\mathbf 1\)（单位元）、\(\mathbf i\)（虚数单位）、\(\mathbf j\) 和 \(\mathbf k\)。由于 \(\mathbb H\) 中必须满足分配律，乘法完全由下表确定。\footnote{\label{trnote:hamilton-quaternion-date}译者注。底本写作 1848 年。哈密顿在 1865 年 8 月 5 日致 Archibald H. Hamilton 的信中记载，他于 1843 年 10 月 16 日发现四元数。他于同年 11 月 13 日向爱尔兰皇家科学院报告，见 W. R. Hamilton, \textquotedblleft{}On a new species of imaginary quantities connected with a theory of quaternions,\textquotedblright{} \emph{Proceedings of the Royal Irish Academy} 2 (1844), 424–434。}
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}}
+\textbf{} & \textbf{\(\mathbf 1\)} & \textbf{\(\mathbf i\)} & \textbf{\(\mathbf j\)} & \textbf{\(\mathbf k\)}\\
+\hline
+\(\mathbf 1\) & \(\mathbf 1\) & \(\mathbf i\) & \(\mathbf j\) & \(\mathbf k\)\\
+\(\mathbf i\) & \(\mathbf i\) & \(-\mathbf 1\) & \(\mathbf k\) & \(-\mathbf j\)\\
+\(\mathbf j\) & \(\mathbf j\) & \(-\mathbf k\) & \(-\mathbf 1\) & \(\mathbf i\)\\
+\(\mathbf k\) & \(\mathbf k\) & \(\mathbf j\) & \(-\mathbf i\) & \(-\mathbf 1\)\\
+\end{longtable}\endgroup
+由此表立即可见，\(\mathbb H\) 是满足结合律的非交换代数，中心为 \(Z(\mathbb H)=\mathbb R\)，而 \(\mathbf 1\) 是它的单位元。\BookMarginHint{2}代数 \(\mathbb H\) 的每个元素都可以唯一写成
+\begin{equation}\label{book:equation:1:1:10:1}
+\mathbf q=\alpha+\beta\mathbf i+\gamma\mathbf j+\delta\mathbf k
+:=\alpha\mathbf 1+\beta\mathbf i+\gamma\mathbf j+\delta\mathbf k
+\end{equation}
+其中 \(\alpha,\beta,\gamma,\delta\) 是实系数。因此
+\begin{equation*}
+\mathbb H=\mathbb R\mathbf 1+\mathbb R\mathbf i+\mathbb R\mathbf j+\mathbb R\mathbf k.
+\end{equation*}
+\(\mathbb H\) 的乘法把复数域 \(\mathbb C\) 的乘法自然地推广到了四元数。复数对应于形如 \(\alpha+\beta\mathbf i\) 的\Term{四元数}{quaternion}，其中 \(\mathbf 1\) 与实数单位 \(1\) 等同，\(\mathbf i\) 与 \(i=\sqrt{-1}\) 等同。实际上，以复数的左乘为标量乘法，\(\mathbb H\) 是 \(\mathbb C\) 上的二维向量空间。确实，对 \(c,c'\in\mathbb C\) 和 \(\mathbf q,\mathbf q'\in\mathbb H\)，有\footnote{\label{trnote:quaternions-complex-scalars}译者注。底本称这里的结构为「复代数」。复数左乘给出二维复向量空间，但四元数乘法一般不对复标量双线性，例如 \(\mathbf j i=-i\mathbf j\)。}
+\begin{equation*}
+\begin{gathered}
+c(\mathbf q+\mathbf q')=c\mathbf q+c\mathbf q',\qquad
+(c+c')\mathbf q=c\mathbf q+c'\mathbf q,\\
+(cc')\mathbf q=c(c'\mathbf q)=c'(c\mathbf q).
+\end{gathered}
+\end{equation*}
+由于
+\begin{equation*}
+\alpha\mathbf 1+\beta\mathbf i+\gamma\mathbf j+\delta\mathbf k
+=(\alpha+\beta\sqrt{-1})\mathbf 1+(\gamma+\delta\sqrt{-1})\mathbf j,
+\end{equation*}
+所以 \(\dim_{\mathbb C}\mathbb H=2\)。
+
+仿照 \(\mathbb C\) 中的共轭运算，定义 \(\mathbf q\) 的\emph{共轭}为下式所给的四元数。
+\begin{equation*}
+\mathbf q^*=\alpha-\beta\mathbf i-\gamma\mathbf j-\delta\mathbf k
+\end{equation*}
+如果 \(\mathbf q\) 是\Term{纯四元数}{pure quaternion}，即 \(\alpha=0\)，那么 \(\mathbf q^*=-\mathbf q\)。按上表计算得到的量
+\begin{equation}\label{book:equation:1:1:11:1}
+N(\mathbf q):=\mathbf q\cdot\mathbf q^*
+=\alpha^2+\beta^2+\gamma^2+\delta^2,
+\end{equation}
+称为四元数 \(\mathbf q\) 的\emph{范数}。显然 \(\mathbf q\ne0\Longrightarrow N(\mathbf q)\ne0\)，因此\CJKglue
+\OriginalAnchor{016}%
+每个非零四元数都可逆，
+\begin{equation}\label{book:equation:1:1:12:1}
+\mathbf q^{-1}=\frac{\mathbf q^*}{N(\mathbf q)},\qquad
+\mathbf q\cdot\mathbf q^{-1}=\mathbf 1=\mathbf q^{-1}\cdot\mathbf q.
+\end{equation}
+于是，集合 \(\mathbb H^*:=\mathbb H\setminus\{\mathbf 0\}\) 构成一个群，称为\emph{四元数代数的乘法群}。
+
+直接验证可得
+\begin{equation*}
+\begin{gathered}
+(\mu_1\mathbf q_1+\mu_2\mathbf q_2)^*
+=\mu_1\mathbf q_1^*+\mu_2\mathbf q_2^*,\qquad
+(\mathbf q_1\mathbf q_2)^*=\mathbf q_2^*\mathbf q_1^*;\\
+N(\mathbf q_1\mathbf q_2)=N(\mathbf q_1)N(\mathbf q_2).
+\end{gathered}
+\end{equation*}
+因此，映射 \(\mathbf q\mapsto\mathbf q^*\) 是一个颠倒乘法次序的\Term{反自同构}{antiautomorphism}，它作用在代数 \(\mathbb H\) 上。映射 \(\mathbf q\mapsto N(\mathbf q)\) 则是从乘法群 \(\mathbb H^*\) 到 \(\mathbb R^*\) 的同态，其核为
+\begin{equation}\label{book:equation:1:1:13:1}
+\mathrm{Sp}(1):=\operatorname{Ker}N=\{\mathbf q\in\mathbb H\mid N(\mathbf q)=1\}.
+\end{equation}
+\(\mathrm{Sp}(1)\) 称为辛群。它与线性辛群 \(\mathrm{Sp}(2n,\mathfrak K)\) 直接相关。关于后者，\mbox{[IA II]} 已有简略介绍，这里不再展开。
+
+由式 \eqref{book:equation:1:1:10:1}、\eqref{book:equation:1:1:11:1} 和 \eqref{book:equation:1:1:13:1} 可见，群 \(\mathrm{Sp}(1)\) 与特殊的四维空间 \(\mathbb H\) 中的球面拓扑等价。第 \ref{book:subsection:1:1:2} 小节已经见到群 \(\mathrm{SU}(2)\) 的类似性质。下面把这两个结论联系起来。考虑映射 \(\Gamma:\mathbb H\longrightarrow M_2(\mathbb C)\)，它把形如式 \eqref{book:equation:1:1:10:1} 的四元数 \(\mathbf q=c+c'\mathbf j\) 对应到复矩阵\footnote{\label{trnote:quaternion-complex-coordinate-order}译者注。底本把 \(c'\) 写在 \(\mathbf j\) 右边。按第 15 页和式 \eqref{book:equation:1:1:14:1}，\(c'=\gamma+i\delta\) 应写在左边。本页四元数共轭与 \(\Gamma\) 的线性公式中，标量 \(\mu_1,\mu_2\) 均取实数。}
+\begin{equation}\label{book:equation:1:1:14:1}
+\Gamma(\mathbf q)=\begin{pmatrix}\alpha+i\beta&\gamma+i\delta\\-(\gamma-i\delta)&\alpha-i\beta\end{pmatrix}
+=\begin{pmatrix}c&c'\\-\overline{c'}&\overline c\end{pmatrix}.
+\end{equation}
+显然，
+\begin{equation*}
+\begin{gathered}
+\Gamma(\mu_1\mathbf q_1+\mu_2\mathbf q_2)=\mu_1\Gamma(\mathbf q_1)+\mu_2\Gamma(\mathbf q_2),\\
+\Gamma(\mathbf q_1\mathbf q_2)=\Gamma(\mathbf q_1)\Gamma(\mathbf q_2),\qquad \Gamma(\mathbf 1)=E
+\end{gathered}
+\end{equation*}
+这些是 \(\mathbb C\) 上的线性表示所具备的性质，这个概念的一般含义将在后文说明。这里不妨顺带回顾，[IA I, 第5章] 最初用来表示复数的代数对象是矩阵 \(\begin{pmatrix}a&b\\-b&a\end{pmatrix}\in M_2(\mathbb R)\)。
+
+由式 \eqref{book:equation:1:1:14:1} 可得
+\begin{equation*}
+\Gamma(\mathrm{Sp}(1))=\left\{\begin{pmatrix}c&c'\\-\overline{c'}&\overline c\end{pmatrix}\ \middle|\ |c|^2+|c'|^2=1\right\}=\mathrm{SU}(2),
+\end{equation*}
+也就是说，\(\Gamma\) 给出了群 \(\mathrm{SU}(2)\) 与 \(\mathrm{Sp}(1)\) 之间的同构。所求的满同态 \(\mathrm{Sp}(1)\longrightarrow\mathrm{SO}(3)\) 可以这样得到。对每个范数为一的四元数 \(\mathbf q\)，定义映射 \(\Psi_{\mathbf q}:\mathbb H\longrightarrow\mathbb H\)，令
+\begin{equation}\label{book:equation:1:1:15:1}
+\Psi_{\mathbf q}(\mathbf p)=\mathbf{qpq}^{-1}.
+\end{equation}
+\OriginalParagraphAnchor{017}%
+由于 \(\mathbf q^{-1}=\mathbf q^*\)（见式 \eqref{book:equation:1:1:12:1}），可得
+\begin{equation*}
+\Psi_{\mathbf q}(\mathbf p^*)=\mathbf q\mathbf p^*\mathbf q^{-1}
+=(\mathbf q^{-1})^*\mathbf p^*\mathbf q^*
+=(\Psi_{\mathbf q}(\mathbf p))^*.
+\end{equation*}
+若 \(\mathbf p^*=-\mathbf p\)，即所取的是纯四元数，则 \((\Psi_{\mathbf q}(\mathbf p))^*=\Psi_{\mathbf q}(\mathbf p^*)=-\Psi_{\mathbf q}(\mathbf p)\)。所以纯四元数向量子空间 \(\mathbb H^-\) 在 \(\Psi_{\mathbf q}\) 下不变，得到线性算子
+\begin{equation*}
+\Psi_{\mathbf q}:\mathbb H^-\longrightarrow\mathbb H^-.
+\end{equation*}
+由式 \eqref{book:equation:1:1:15:1} 得\(\Psi_{\mathbf q_1\mathbf q_2}=\Psi_{\mathbf q_1}\Psi_{\mathbf q_2}\)。因此可用三阶矩阵表示群 \(\mathrm{Sp}(1)\) 的元素。
+\begin{equation*}
+\Psi_{\mathbf q}(x_1\mathbf i+x_2\mathbf j+x_3\mathbf k)
+=y_1\mathbf i+y_2\mathbf j+y_3\mathbf k;\qquad
+y_\mu=\sum_{\nu=1}^3 a_{\mu\nu}x_\nu.
+\end{equation*}
+把三维欧几里得空间 \(\mathbb R^3\) 与纯虚四元数空间等同。
+\begin{equation*}
+\mathbb R^3\simeq\mathbb H^-,\qquad |\mathbf p|^2:=N(\mathbf p)\quad (\mathbf p\in\mathbb H^-).
+\end{equation*}
+由长度平方 \(|\mathbf p|^2\) 的定义可得
+\begin{equation*}
+|\Psi_{\mathbf q}(\mathbf p)|^2=N(\Psi_{\mathbf q}(\mathbf p))
+=N(\mathbf q)|\mathbf p|^2N(\mathbf q^{-1})=|\mathbf p|^2,
+\end{equation*}
+这里用到了 \(N(\mathbf q)=1\)。因此，\(\Psi_{\mathbf q}\) 是保持长度的线性算子，于是得到同态 \(\Psi:\mathrm{Sp}(1)\longrightarrow\mathrm O(3)\)。再强调一下，\(\Psi_{\mathbf q}=\mathcal E\) 当且仅当 \(\mathbf q=\pm\mathbf 1\)，所以 \(\operatorname{Ker}\Psi=\{\pm\mathbf 1\}\)。
+
+回想一下，\(\mathrm{Sp}(1)\sim S^3\)。任意一点 \(\mathbf q\in S^3\) 都能用一条光滑曲线与点 \(\mathbf 1\) 相连。若这条曲线是 \(\mathbf r(t)\)，那么 \(\Psi_{\mathbf r(t)}\) 就是连接 \(\Psi_{\mathbf q}\) 与恒等算子 \(\Psi_{\mathbf 1}\) 的曲线。行列式 \(\det\) 随参数 \(t\) 连续变化，取值只能是正一或负一。由于 \(\det\Psi_{\mathbf 1}=1\)，沿整条曲线都有 \(\det\Psi_{\mathbf r(t)}=1\)。特别地，\(\det\Psi_{\mathbf q}=1\)。因此 \(\Psi(\mathrm{Sp}(1))\subset\mathrm{SO}(3)\)。
+
+只须再验证 \(\Psi\) 是满射。为此，只需找出式 \eqref{book:equation:1:1:1:1} 中那些矩阵的原像。
+
+\BookHangingLabel{0}{a)}\(\mathbf q=\cos\dfrac{\theta}{2}\mathbf 1+\sin\dfrac{\theta}{2}\mathbf i\Longrightarrow\Psi_{\mathbf q}(\mathbf i)=\mathbf i\)。也就是说，此变换固定 \(\mathbf i\) 轴，在 \(\mathbb R^3\) 中该轴上的各点都不动。由于
+\begin{equation*}
+\begin{aligned}
+\Psi_{\mathbf q}(\mathbf j)=
+\left(\cos\frac\theta2\mathbf 1+\sin\frac\theta2\mathbf i\right)\mathbf j
+\left(\cos\frac\theta2\mathbf 1-\sin\frac\theta2\mathbf i\right)
+&=\cos\theta\,\mathbf j+\sin\theta\,\mathbf k,\\
+\Psi_{\mathbf q}(\mathbf k)&=-\sin\theta\,\mathbf j+\cos\theta\,\mathbf k,
+\end{aligned}
+\end{equation*}
+所以 \(\Psi_{\mathbf q}\) 对应于矩阵 \(C_\theta\)。类似地，若 \(\mathbf q=\cos\dfrac{\varphi}{2}\mathbf 1+\sin\dfrac{\varphi}{2}\mathbf k\)，则 \(\Psi_{\mathbf q}\) 对应于旋转矩阵 \(B_\varphi\)，也就是绕 \(\mathbf k\) 轴旋转。
+
+由此得到如下定理。
+
+\BookStatementStart\BookPrimedStatement{theorem}{book:statement:1:1:theorem:1-prime}{0}{\ensuremath{{}^{\prime}}}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{映射 \(\Psi\) 和 \(\Psi\Gamma^{-1}\) 分别是群 \(\mathrm{Sp}(1)\) 和 \(\mathrm{SU}(2)\) 到群 \(\mathrm{SO}(3)\) 的满同态，核分别为 \(\{\pm\mathbf 1\}\) 和 \(\{\pm E\}\)。}
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\OriginalAnchor{018}
+\BookExerciseStart{1}{}{book:statement:1:1:exercise:1}利用群 \(\mathrm{SU}(2)\) 的几何表示说明
+\begin{equation*}
+(0,1,0,0)*(0,0,1,0)=(0,0,0,1)\ne(0,0,1,0)*(0,1,0,0)
+\end{equation*}
+\BookExerciseContinue{}（这里计算的是 \(S^3\) 上点的乘积）。将同样两点 \((0,1,0,0)\)、\((0,0,1,0)\) 视为 \(\mathbb{RP}^3\) 上的点时，它们彼此可交换。
+
+\BookExerciseStart{2}{}{book:statement:1:1:exercise:2}证明，将下列酉矩阵的各个元素
+\begin{equation*}
+\begin{gathered}
+K_1(t)=\begin{pmatrix}\cos\frac t2&i\sin\frac t2\\ i\sin\frac t2&\cos\frac t2\end{pmatrix},\qquad
+K_2(t)=\begin{pmatrix}\cos\frac t2&-\sin\frac t2\\ \sin\frac t2&\cos\frac t2\end{pmatrix},\\
+K_3(t)=\begin{pmatrix}e^{it/2}&0\\0&e^{-it/2}\end{pmatrix}
+\end{gathered}
+\end{equation*}
+\BookExerciseContinue{}对 \(t\) 求导，再令 \(t=0\)，便得到矩阵
+\begin{equation*}
+K_1=\frac i2\begin{pmatrix}0&1\\1&0\end{pmatrix}=\frac i2h_1,\quad
+K_2=\frac i2\begin{pmatrix}0&i\\-i&0\end{pmatrix}=\frac i2h_2,\quad
+K_3=\frac i2\begin{pmatrix}1&0\\0&-1\end{pmatrix}=\frac i2h_3,
+\end{equation*}
+\BookExerciseContinue{}它们构成空间 \(M_2^-\) 的一组基。这个空间由形如下式、迹为零的反厄米矩阵组成。
+\begin{equation*}
+K=\begin{pmatrix}ik_3&-k_2+ik_1\\k_2+ik_1&-ik_3\end{pmatrix},
+\qquad k_j\in\mathbb R,
+\end{equation*}
+\BookExerciseContinue{}其中 \(K^*=-K\)，\(\operatorname{tr}K=0\)。
+
+\BookExerciseStart{3}{}{book:statement:1:1:exercise:3}\emph{四元数单位} \(\mathbf i,\mathbf j,\mathbf k\) 在 \(\mathrm{Sp}(1)\) 中生成一个有意思的子群，即 8 阶\Term{四元数群}{quaternion group} \(Q_8\)。这个群在许多问题中都很重要。下列矩阵与 \(Q_8\) 有何关系？
+\begin{equation*}
+\pm\begin{pmatrix}1&0\\0&1\end{pmatrix},\quad
+\pm\begin{pmatrix}i&0\\0&-i\end{pmatrix},\quad
+\pm\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad
+\pm\begin{pmatrix}0&i\\i&0\end{pmatrix}?
+\end{equation*}
+\BookExerciseStart{4}{}{book:statement:1:1:exercise:4}能否构造一个满足结合律的可除代数 \(A\)，使它在 \(\mathbb R\) 上的维数为 3，并以 \(\mathbb C\) 为子代数？
+
+\BookExerciseStart{5}{}{book:statement:1:1:exercise:5}四元数的发现曾激起一股热潮，以至于研究四元数函数的人组成了一个社团。这类函数类似于复变函数。这条研究路线取得的成果有限，但四元数确实与数学物理有直接联系。下列微分算子可以说明其中的一些联系。
+\begin{equation*}
+\nabla=\mathbf i\frac{\partial}{\partial x}+\mathbf j\frac{\partial}{\partial y}+\mathbf k\frac{\partial}{\partial z}
+\end{equation*}
+\BookExerciseContinue{}令它作用于 \(\mathbb R^3\) 的开集上的标量函数与向量场，把向量场写成纯四元数值函数。设有关函数具有所需的连续偏导数，则下列关系式成立。\footnote{\label{trnote:quaternion-differential-operator-domain}译者注。底本所说的三维空间是纯四元数的值空间。以它为值的函数空间一般是无限维的。计算 \(\nabla^2t\) 时用到 \(t\) 的二阶混合偏导可以交换。}
+\begin{equation*}
+\nabla t=\mathbf i\frac{\partial t}{\partial x}+\mathbf j\frac{\partial t}{\partial y}+\mathbf k\frac{\partial t}{\partial z}
+\end{equation*}
+\BookExerciseContinue{}给出标量 \(t\) 的梯度。
+\begin{equation*}
+\nabla^2t=-\Delta t=-\left(\frac{\partial^2t}{\partial x^2}+\frac{\partial^2t}{\partial y^2}+\frac{\partial^2t}{\partial z^2}\right)
+\end{equation*}
+\BookExerciseContinue{}\OriginalAnchor{019}是位势论中的表达式。对于向量场，还有
+\begin{equation*}
+\begin{aligned}
+\nabla(\underbrace{\mathbf i u+\mathbf j v+\mathbf k w}_{\text{场}})
+&=-\Bigl(\underbrace{\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}+\frac{\partial w}{\partial z}}_{\text{场的散度}}\Bigr)\\
+&\quad+\underbrace{\mathbf i\Bigl(\frac{\partial w}{\partial y}-\frac{\partial v}{\partial z}\Bigr)
++\mathbf j\Bigl(\frac{\partial u}{\partial z}-\frac{\partial w}{\partial x}\Bigr)
++\mathbf k\Bigl(\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}\Bigr)}_{\text{场的旋度}}.
+\end{aligned}
+\end{equation*}
+\BookExerciseContinue{}请用四元数代数的乘法规则完成上述计算。
+
+\setcounter{section}{1}
+\section[\BookHeading{子群的陪集}{子群的陪集}]{子群的陪集}
+\BookSectionLabel{book:section:1:2}
+\setcounter{subsection}{0}
+\subsection[\BookHeading{基本性质}{基本性质}]{基本性质}
+\label{book:subsection:1:2:1}
+设 \(G\)、\(G'\) 是两个群，单位元分别为 \(e\)、\(e'\)。根据同态 \(f:G\longrightarrow G'\) 的定义，\(\operatorname{Ker} f\) 是 \(G\) 的子群，且 \(x(\operatorname{Ker} f)=(\operatorname{Ker} f)x\) 对每个 \(x\in G\) 都成立。\mbox{[IA I]} 和 \mbox{[IA II]} 中已有不少这样的例子。\footnote{\label{trnote:kernel-domain}译者注。底本此处写作 \(f\)。同态 \(f:G\to G'\) 的核是定义域 \(G\) 的子群。}
+
+\BookStatementStart\BookStatementLabel{book:statement:1:2:definition:unnumbered:p19}{定义}\textbf{\BookStatementHead{definition}{定义}。}称子群 \(K\subset G\) 为 \(G\) 的正规子群，条件是
+\begin{equation*}
+xKx^{-1}=K\qquad\forall x\in G.
+\end{equation*}
+因此，\emph{同态的核总是正规子群}。稍后我们会看到这一事实的重要性。先注意，\(G\) 的子群未必是正规的。例如，在 \(S_3\) 中，循环群 \(\langle(123)\rangle=A_3\) 是正规子群，而 \(\langle(12)\rangle=\{e,(12)\}\) 不是（不建议把 \(\langle(12)\rangle\) 称作“非正规子群”）。
+
+请注意，集合
+\begin{equation*}
+a\operatorname{Ker} f=\{ab\mid b\in\operatorname{Ker} f\},\qquad a\in G,
+\end{equation*}
+中的元素都映到同一个元素 \(f(a)\)，也就是群 \(G'\) 中的这个元素。因为 \(f(ab)=f(a)f(b)=f(a)e'=f(a)\)。反过来，若 \(f(g)=f(a)\)，则 \(f(a^{-1}g)=f(a^{-1})f(g)=f(a)^{-1}f(g)=e'\)，于是 \(a^{-1}g=b\in\operatorname{Ker} f\)，从而 \(g=ab\in a\operatorname{Ker} f\)。这提示我们把 \(G\) 划分成形如 \(a\operatorname{Ker} f\) 的子集。下面直接研究一般情形下的这种划分。
+
+\BookStatementStart\BookStatementLabel{book:statement:1:2:definition:unnumbered:p19:2}{定义}\textbf{\BookStatementHead{definition}{定义}。}设 \(H\) 是群 \(G\) 的子群。群 \(G\) 关于子群 \(H\) 的\emph{左陪集}（简称 \(G\) 关于 \(H\) 的左陪集）是集合 \(gH\)，它由所有形如 \(gh\) 的元素组成。这里 \(g\) 是 \(G\) 中的一个固定元素，\(h\) 遍历子群 \(H\) 的全体元素。称 \(g\) 为这个陪集的陪集代表元，该陪集记作 \(gH\)。
+
+\OriginalParagraphAnchor{020}%
+类似地定义\emph{右陪集} \(Hg\)。也有人把这里所说的左陪集叫作右陪集，把右陪集叫作左陪集。选定一套术语并始终沿用即可。若 \(H=\operatorname{Ker} f\) 是同态的核，则 \(gH=Hg\)，因为 \(H\) 在 \(G\) 中正规。注意，子群 \(H=He=eH\) 本身就是一个陪集，也是唯一构成子群的陪集。事实上，若 \(gH\) 是一个子群，则 \(e\in gH\)，于是 \(e=gh\)，\(g=h^{-1}\)，所以 \(gH=h^{-1}H=H\)。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:2:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{群 \(G\) 关于 \(H\) 的任意两个左陪集或相等，或不相交。把 \(G\) 划分成关于 \(H\) 的左陪集，就在 \(G\) 上确定了一个等价关系。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设陪集 \(g_1H\) 和 \(g_2H\) 有公共元素 \(a=g_1h_1=g_2h_2\)。则 \(g_2=g_1h_1h_2^{-1}\)，而任意元素 \(g_2h\)（其中它取自 \(g_2H\)）都可写成 \(g_1h_1h_2^{-1}h=g_1h'\)，其中 \(h'=h_1h_2^{-1}h\in H\)。因此 \(g_2H\subset g_1H\)。同理，\(g_1H\) 中的每个元素也属于 \(g_2H\)，所以 \(g_1H=g_2H\)。
+
+任取 \(g\in G\)，它都属于 \(gH\)。于是以上论证表明，\(G\) 可写成关于子群 \(H\) 的两两不相交的左陪集的并：
+\begin{equation*}
+G=\bigcup_i g_iH.
+\end{equation*}
+按照 [IA I, 第 1 章第 6 节] 所述的一般原理，这一划分在 \(G\) 上诱导出如下等价关系：
+\begin{equation*}
+a\sim b\Longleftrightarrow a^{-1}b\in H.
+\end{equation*}
+也可直接验证此关系的自反性、对称性和传递性：\(a\sim a\)，因为 \(a^{-1}a=e\in H\)。又有 \(a\sim b\Longleftrightarrow a^{-1}b=h\Longleftrightarrow b^{-1}a=h^{-1}\in H\Longleftrightarrow b\sim a\)。最后，\(a\sim b\)、\(b\sim c\Longrightarrow b^{-1}a=h_1\)、\(c^{-1}b=h_2\Longrightarrow c^{-1}a=c^{-1}bh_1=h_2h_1\in H\Longrightarrow a\sim c\)。\BookProofEnd{}
+
+右陪集也有相应的结论。
+
+陪集分解自然出现在置换群中。例如，设 \(G=S_n\) 是作用在集合 \(\Omega=\{1,2,\ldots,\allowbreak n\}\) 上的对称群。令 \(H\) 由所有满足下述条件的元素 \(\pi\in S_n\) 组成：\(\pi(n)=n\)。不难看出，\(H\) 是 \(S_n\) 的子群，可以把它与 \(S_{n-1}\) 等同起来。设 \(\tau_0=e\)，令 \(\tau_i=(i,n)\) 为将 \(n\) 送到 \(i\) 的对换（\(i=1,2,\ldots,\allowbreak n-1\)）。显然，
+\begin{equation*}
+S_n=\bigcup_{k=0}^{n-1}\tau_kS_{n-1}.
+\end{equation*}
+\OriginalParagraphAnchor{021}%
+考察 \(S_3\) 关于子群 \(\langle(12)\rangle=S_2\) 的左、右陪集分解：
+\begin{equation*}
+S_3=\{e,(12)\}\cup\{(13),(123)\}\cup\{(23),(132)\},
+\end{equation*}
+\begin{equation*}
+S_3=\{e,(12)\}\cup\{(13),(132)\}\cup\{(23),(123)\}.
+\end{equation*}
+可见，左陪集 \(gS_2\) 的集合与右陪集 \(S_2g'\) 的集合不同。不过，\(\{gH\}\) 与 \(\{Hg'\}\) 之间总有一个双射，由取逆给出：
+\begin{equation*}
+x=gh\in gH\Longleftrightarrow x^{-1}=h^{-1}g^{-1}\in Hg^{-1}.
+\end{equation*}
+事实上，例如若 \(h_1g_1^{-1}=h_2g_2^{-1}\)，则 \(g_1=g_2h_2^{-1}h_1\)，故 \(g_1H=g_2H\)。特别地，\emph{若 \(\{e,x,y,z,\ldots\}\) 是各左（相应地，右）陪集的代表元集合，则 \(\{e,x^{-1},y^{-1},z^{-1},\ldots\}\) 是各右（相应地，左）陪集的代表元集合。这两个集合的基数相等。} \BookProofEnd{}
+
+我们把 \(G\) 关于 \(H\) 的全体左陪集记作 \(G/H\)。若须区分左、右陪集，左陪集集合可写作 \((G/H)_l\)，右陪集集合写作 \((G/H)_r\)，其中收录 \(G\) 关于 \(H\) 的全体右陪集。这个集合的基数 \(\operatorname{Card}G/H\) 称为*“子群 \(H\) 在 \(G\) 中的指数”*，专门记作 \((G:H)\)。这一记号也便于把 \((G:e)\) 用来表示阶 \(|G|\)，即群 \(G\) 关于单位子群的陪集个数。映射 \(H\longrightarrow gH\) 是双射（回想凯莱定理的证明及映射 \(L_g\)），因此 \(\operatorname{Card}gH=(H:e)\)。于是得到容易记住的公式
+\begin{equation*}
+(G:e)=(G:H)(H:e),
+\end{equation*}
+由此推出经典的结论。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:2:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}（拉格朗日\textnormal{，Joseph-Louis Lagrange}）。} \emph{有限群的每个子群的阶都整除该有限群的阶。}
+
+\BookStatementStart\BookStatementLabel{book:statement:1:2:corollary:unnumbered:p21}{推论}\textbf{\BookStatementHead{result}{推论}。}\emph{任一元素的阶都整除群的阶。阶为素数 \(p\) 的群必为循环群，且在同构意义下唯一。}
+
+事实上，任意元素 \(g\in G\) 的阶等于由它生成的循环子群 \(\langle g\rangle\) 的阶 [IA I, 第 4 章第 2 节，定理 2]。再设 \(|G|=p\) 为素数，\(H\) 为非平凡子群。由于 \(p\) 被 \(|H|\) 整除，必有 \(|H|=p\)，从而 \(H=G\)。于是 \(G\) 等于由任意元素 \(g\ne e\) 生成的循环子群。给定阶数的循环群彼此同构 [IA I, 第 4 章第 2 节，定理 3]。这就说明了唯一性。\BookProofEnd{}
+
+\OriginalParagraphAnchor{022}%
+拉格朗日定理容易让人想到，若正整数 \(m\) 整除阶数 \(n\)（群 \(G\) 的阶），能否在 \(G\) 中找到一个 \(m\) 阶子群？一般而言，没有理由认为这样的子群一定存在。有兴趣的读者可以验证，12 阶交错群 \(A_4\) 中不存在 6 阶子群（其他读者则应在考试中证实这一点）。不过，下面将看到，有些群确实满足拉格朗日定理的逆命题。
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{循环群的结构}{循环群的结构}]{循环群的结构}
+\label{book:subsection:1:2:2}
+我们从 \mbox{[IA I]} 已经知道，同阶的循环群彼此同构，任意群中元素的阶等于它所生成的循环子群的阶。进一步有以下结论。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:2:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{循环群的每个子群都是循环群。无限循环群 \((\mathbb Z,+)\) 的子群恰为各群 \((m\mathbb Z,+)\)，其中 \(m\) 为非负整数。而阶为 \(q\) 的循环群的子群与（正）因子 \(d\) 一一对应，这里取的是 \(q\) 的全部正因子。}\footnote{\label{trnote:infinite-cyclic-trivial-subgroup}译者注。此处还应计入 \(m=0\) 对应的平凡子群 \(\{0\}\)。原书随后对无限循环群的论证处理的是非零子群。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}为换一种记法，把任意循环群 \(A=\langle a\rangle\) 写成加法群。它的每个元素都形如 \(ka\)，其中 \(k\in\mathbb Z\)。若只取 \(k=0,1,\ldots,\allowbreak q-1\) 也足够，前提是 \(A\) 为阶为 \(q\) 的有限群。设 \(B\) 是 \(A\) 的一个非零子群。若 \(ka\in B\)，且 \(k\ne 0\)，则 \(-ka\in B\)。在所有使 \(ka\in B\) 成立的正整数 \(k\) 中取最小者，将所得元素记作 \(ma\)，其系数为 \(m\)。
+
+将任意 \(k>0\) 写成 \(k=lm+r\)，其中 \(0\leqslant r<m\)。若 \(ka\in B\)，则 \(ra=ka-l(ma)\in B\)，因而 \(r=0\)。所以 \(B=\langle ma\rangle\) 是循环群。
+
+所有无限循环群都同构于 \((\mathbb Z,+)\)。在这个群中，\(1\) 或 \(-1\) 都可以作生成元。因此按已证结论，\((\mathbb Z,+)\) 的任一非零子群由一个自然数 \(m\) 确定，且形如
+\begin{equation*}
+m\mathbb Z=\langle m\cdot 1\rangle=\{0,\pm m,\pm 2m,\ldots\}.
+\end{equation*}
+显然，这些非零子群全都是无限群。
+
+现在设 \(\langle a\rangle=\{0,a,\ldots,\allowbreak (q-1)a\}\)，\(qa=0\)。已知 \(B=\{0,ma,2ma,\ldots\}\)，其中 \(m\in\mathbb N\)，且 \(sa\in B\)、\(s\in\mathbb N\Longrightarrow s=mt\)。我们断言 \(m\) 整除 \(q\)。事实上，设 \(q=dm+r\)，\(0\leqslant r<m\)。则
+\begin{equation*}
+0=qa=d(ma)+ra,
+\end{equation*}
+于是 \(ra=-d(ma)\in B\)。由 \(m\) 的最小性得到 \(r=0\)，因此 \(q=dm\)。所以
+\begin{equation*}
+B=\{0,ma,2ma,\ldots,(d-1)ma\}=mA
+\end{equation*}
+\OriginalParagraphAnchor{023}%
+是 \(A\) 的一个阶为 \(d\) 的子群。当 \(m\) 遍历 \(q\) 的所有正因子时，\(d\) 也遍历这些因子。对于每个阶数 \(d\)，只要它整除 \(q\)，就恰有一个这样的子群。\BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:1:2:corollary:unnumbered:p23}{推论}\textbf{\BookStatementHead{result}{推论}。}\emph{设循环群 \(\langle a\rangle\) 的阶为 \(q\)。那么阶为 \(d\)、其中 \(d\mid q\) 的子群，恰由使下列等式成立的元素 \(b\in\langle a\rangle\) 组成：\(db=0\)。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}若 \(dm=q\) 且 \(b\in B=mA\)，则 \(db=0\)。反过来，设 \(b=la\in\langle a\rangle\) 且 \(db=0\)。由 \(dla=0\) 可得 \(dl=qk=dmk\)，于是 \(l=mk\)，从而 \(b=la=k(ma)\in mA\)。\BookProofEnd{}\footnote{\label{trnote:cyclic-annihilation-implication}译者注。正向论证应同时假设 \(dm=q\) 与 \(b\in B=mA\)。写 \(b=kma\)，则 \(db=kqa=0\)。}
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:1:2:exercise:1}证明：任意群中指数为 2 的子群都是正规子群。
+
+\BookExerciseStart{2}{}{book:statement:1:2:exercise:2}试借助习题 \ref{book:statement:1:2:exercise:1} 证明，在同构意义下，\(S_3\) 是唯一的 6 阶非阿贝尔群。\BookMarginHint{3}
+
+\setcounter{section}{2}
+\section[\BookHeading{群在集合上的作用}{群在集合上的作用}]{群在集合上的作用}
+\BookSectionLabel{book:section:1:3}
+\setcounter{subsection}{0}
+\subsection[\BookHeading{同态 \(G\longrightarrow S(\Omega)\)}{同态 G \texorpdfstring{\ensuremath{\to}}{→} S(\textbackslash{}Omega)}]{同态 \(G\longrightarrow S(\Omega)\)}
+\label{book:subsection:1:3:1}
+我们在 [IA I, 第 4 章] 从变换群的例子开始学习群论。所谓变换群，是群 \(S(\Omega)\) 的子群，后者由集合 \(\Omega\) 到自身的所有双射组成。这种入手方式既符合群论发展的历史，也反映了变换群在数学其他领域中的重要性。所谓抽象群论产生得较晚，兴起于 20 世纪上半叶。它已远远超出了变换群的范围，许多概念却仍留着早期的印记。这些概念往往源于这样一个想法：在 \(G\) 给定时，把它*实现（表示）*在 \(S(\Omega)\) 中，这里 \(\Omega\) 是一个适当选取的集合。可以把 \(G\) 在 \(S(\Omega)\) 中的实现理解为任意一个同态 \(\Phi:G\longrightarrow S(\Omega)\)。设 \(\Phi_g\) 是 \(S(\Omega)\) 中与元素 \(g\in G\) 对应的变换，则 \(\Phi_e=e_{\Omega}\) 是恒等变换 \(\Omega\longrightarrow\Omega\)，并且 \(\Phi_{gh}=\Phi_g\circ\Phi_h\)，其中 \(g,h\in G\)。把 \(\Phi_g(x)\)，也就是点 \(x\in\Omega\) 在变换 \(\Phi_g\) 下的像，简单记为 \(gx\)。这样我们便得到映射 \((g,x)\mapsto gx\)，它从笛卡尔积 \(G\times\Omega\) 映到 \(\Omega\)。严格些可以写成 \(g\circ x\) 或 \(g*x\)，以免与 \(G\) 中的乘法混淆，不过通常没有这个必要。上述变换 \(\Phi_g\) 的性质可写成：
+
+\BookHangingLabel{0}{i)}\(ex=x\)，\(x\in\Omega\)。
+
+\BookHangingLabel{0}{ii)}\((gh)x=g(hx)\)，\(g,h\in G\)。\footnote{\label{trnote:group-action-axiom-domain}译者注。底本写作 \(g,h\in\Omega\)。这里 \(g\) 和 \(h\) 是群元素，\(x\) 才是 \(\Omega\) 中的点。}
+
+只要存在映射 \((g,x)\mapsto gx\)，它从笛卡尔积 \(G\times\Omega\) 映到 \(\Omega\)，且满足 i)、ii)，就说这给出了该群在集合 \(\Omega\) 上的左\Term{群作用}{group action}，并称 \(\Omega\) 是一个\CJKecglue
+\OriginalAnchor{024}%
+\(G\)-集合。反过来，给定一个 \(G\)-集合 \(\Omega\)，我们用公式
+\begin{equation*}
+\Phi_g(x)=gx,\qquad x\in\Omega,
+\end{equation*}
+为每个 \(g\in G\) 定义映射 \(\Phi_g:\Omega\longrightarrow\Omega\)。由 i)、ii) 可知，\(\Phi:g\mapsto\Phi_g\) 是从 \(G\) 到 \(S(\Omega)\) 的同态。也可以说（特别是 \(|\Omega|<\infty\) 时），由 \(G\) 在 \(\Omega\) 上的作用得到 \((\Phi,\Omega)\)，即群 \(G\) \emph{在置换群中的表示}。把 \(\operatorname{Ker}\Phi\) 称为群 \(G\) 的\emph{作用之核}。若 \(\Phi\) 是单同态（也就是说，若 \(gx=x\quad\forall x\in\Omega\Longrightarrow g=e\)），就称群 \(G\) 在集合 \(\Omega\) 上的作用为\textbf{忠实作用}（faithful action，又称有效作用）。
+
+\BookStatementStart\BookStatementLabel{book:statement:1:3:remark:unnumbered}{注记}\textbf{\BookStatementHead{neutral}{注记}。}群 \(G\) 在 \(\Omega\) 上的任何一个作用都诱导出 \(G\) 在 \(\Omega^k=\Omega\times\ldots\times\Omega\) 上的作用，规则是逐坐标作用，即 \(g(x_1,\ldots,\allowbreak x_k)=(gx_1,\ldots,\allowbreak gx_k)\)。此外，\(G\) 还在由全体子集组成的集合 \(\mathcal P(\Omega)\) 上诱导出作用（见 [IA I, 第 1 章第 5 节，习题 4]）。令 \(g\varnothing=\varnothing\)。若 \(T\) 是 \(\Omega\) 的非空子集，则令 \(gT=\{gt\mid t\in T\}\)。性质 i)、ii) 可直接验证。不难看到，\(T\) 与 \(gT\) 的基数相等，所以 \(G\) 也作用于给定基数的所有子集所组成的集合。
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{轨道与点的稳定子}{轨道与点的稳定子}]{轨道与点的稳定子}
+\label{book:subsection:1:3:2}
+若两点 \(x,x'\in\Omega\) 在群 \(G\) 于 \(\Omega\) 上的作用下满足 \(x'=gx\)，其中 \(g\in G\)，就称这两点是\emph{等价的}。利用 i)、ii)（见第 \ref{book:subsection:1:3:1} 小节），容易推出自反性、对称性和传递性。于是这确实是一个等价关系，它将 \(\Omega\) 划分成两两不相交的等价类。这些等价类通常称为*\(G\)-\Term{轨道}{orbit}*。包含元素 \(x_0\in\Omega\) 的轨道自然可以记作 \(G(x_0)\)，也就是说，\(G(x_0)=\{gx_0\mid g\in G\}\)。有时也用别的记号，以突出 \(G\) 在 \(\Omega\) 上某个作用的特点。轨道的概念来自几何。例如，若 \(G=\mathrm{SO}(2)\) 是平面上绕原点 \(O\) 的旋转群，则点 \(P\) 的轨道是以 \(O\) 为圆心、通过 \(P\) 的圆，而集合 \(\Omega=\mathbb R^2\) 是这些同心圆的并，其中包括半径为零的圆，即点 \(O\)。我们此前也用过轨道的概念。在 [IA I, 第 4 章]，我们借助它将置换 \(\pi\in S_n\) 写成不相交轮换的乘积。当时所取的 \(G\) 就是循环群 \(\langle\pi\rangle\)。
+
+固定一点 \(x_0\)，设它属于 \(\Omega\)。考察集合
+\begin{equation*}
+\operatorname{St}(x_0)=\{g\in G\mid gx_0=x_0\}\subset G.
+\end{equation*}
+因为 \(ex_0=x_0\)，且 \(g,h\in\operatorname{St}(x_0)\Longrightarrow gh^{-1}\in\operatorname{St}(x_0)\)，所以 \(\operatorname{St}(x_0)\) 是 \(G\) 的子群。它称为 \(G\) 中点 \(x_0\in\Omega\) 的\Term{稳定子群}{stabilizer subgroup}（或简称\emph{稳定子}），常记作 \(G_{x_0}\)。对于上文讨论的群 \(\mathrm{SO}(2)\) 在 \(\mathbb R^2\) 上的作用，有 \(\operatorname{St}(O)=\)
+\OriginalAnchor{025}
+\(\mathrm{SO}(2)\)，并且 \(\operatorname{St}(P)=e\)，只要 \(P\ne O\)。一般而言，
+\begin{equation*}
+gx_0=g'x_0\Longleftrightarrow g^{-1}g'\in\operatorname{St}(x_0)\Longleftrightarrow g'\in g\operatorname{St}(x_0).
+\end{equation*}
+所以左陪集 \(g\operatorname{St}(x_0)\)，也就是群 \(G\) 关于稳定子群 \(\operatorname{St}(x_0)\) 的左陪集，与轨道 \(G(x_0)\) 上的点一一对应。特别地，
+\begin{equation}\label{book:equation:1:3:1:1}
+\operatorname{Card}G(x_0)=\operatorname{Card}\bigl(G/\operatorname{St}(x_0)\bigr)=\bigl(G:\operatorname{St}(x_0)\bigr).
+\end{equation}
+与前面一样，\(G/\operatorname{St}(x_0)\) 是 \(G\) 关于 \(\operatorname{St}(x_0)\) 的商集，而 \((G:\operatorname{St}(x_0))\) 是子群 \(\operatorname{St}(x_0)\) 在 \(G\) 中的指数。基数 \(\operatorname{Card}G(x_0)\) 常称为 \emph{\(G\)-轨道长度}，即点 \(x_0\) 所在轨道的长度。由 \eqref{book:equation:1:3:1:1} 和拉格朗日定理可知，\emph{对有限群 \(G\) 的作用，任意轨道的长度都整除该群的阶}。
+
+还要注意，等式 \eqref{book:equation:1:3:1:1} 的右端可将点 \(x_0\) 换成同一轨道上的任意一点 \(x_0'\in G(x_0)\)。事实上，
+\begin{equation*}
+\operatorname{Card}G(x_0)=\operatorname{Card}G(x_0')=\bigl(G:\operatorname{St}(x_0')\bigr).
+\end{equation*}
+关于稳定子群，还有一个更强的结论。设 \(x_0'=gx_0\)。则
+\begin{equation*}
+\operatorname{St}(x_0')gx_0=\operatorname{St}(x_0')x_0'=x_0'=gx_0,
+\end{equation*}
+故 \(g^{-1}\operatorname{St}(x_0')gx_0=x_0\)，也就是说，
+\begin{equation*}
+g^{-1}\operatorname{St}(x_0')g\subset\operatorname{St}(x_0).
+\end{equation*}
+同理，
+\begin{equation*}
+g\operatorname{St}(x_0)g^{-1}\subset\operatorname{St}(x_0'),
+\end{equation*}
+因为
+\begin{equation*}
+\operatorname{St}(x_0)g^{-1}x_0'=\operatorname{St}(x_0)x_0=x_0=g^{-1}x_0'.
+\end{equation*}
+由此得到等式
+\begin{equation*}
+\operatorname{St}(x_0')=g\operatorname{St}(x_0)g^{-1}=\{ghg^{-1}\mid h\in\operatorname{St}(x_0)\}.
+\end{equation*}
+沿用下文例 \ref{book:statement:1:3:example:1} 的思路，若两个子群 \(H\)、\(H'\subseteq G\) 满足 \(H'=gHg^{-1}\)，其中 \(g\in G\)，则称它们是\emph{共轭的}。把所得结论表述为定理如下。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:3:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设群 \(G\) 作用在集合 \(\Omega\) 上。若两点 \(x_0,x_0'\in\Omega\) 在同一条轨道上，则它们的稳定子群共轭}：
+\begin{equation*}
+x_0'=gx_0\Longrightarrow\operatorname{St}(x_0')=g\operatorname{St}(x_0)g^{-1}.
+\end{equation*}
+\emph{再设 \(G\) 是有限群，且}
+\begin{equation*}
+\Omega=\Omega_1\cup\Omega_2\cup\ldots\cup\Omega_r
+\end{equation*}
+\OriginalParagraphAnchor{026}%
+\emph{给出 \(\Omega\) 由有限条轨道组成的一个划分，各轨道的代表元为 \(x_1,x_2,\ldots,\allowbreak x_r\)，则}
+\begin{equation}\label{book:equation:1:3:2:1}
+|\Omega|=\sum_{i=1}^r\bigl(G:\operatorname{St}(x_i)\bigr).
+\end{equation}
+许多关于有限群的结论都可由“轨道法”得出，公式 \eqref{book:equation:1:3:2:1} 正是这些应用的基础。
+
+\setcounter{subsection}{2}
+\subsection[\BookHeading{群在集合上作用的例子}{群在集合上作用的例子}]{群在集合上作用的例子}
+\label{book:subsection:1:3:3}
+这里只讨论与群论本身有关的例子。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:3:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}}（\emph{共轭作用}）。在 \(\Omega=G\) 上，用下式定义任意元素 \(g\in G\) 的作用：
+\begin{equation*}
+x\mapsto I_g(x)=gxg^{-1}\qquad\forall x\in G.
+\end{equation*}
+本来也可以写成 \(g\circ x=gxg^{-1}\)，但我们还是沿用 [IA I, 第 4 章第 2 节第 4 小节] 的记号，用 \(I_g\) 表示与元素 \(g\in G\) 对应的内自同构。
+
+元素 \(g\) 通过对应的内自同构作用，这个作用称为\emph{共轭}（也称\emph{变换}）。这些内自同构组成 \(\operatorname{Inn}(G)\)。共轭作用的核是群 \(G\) 的\emph{中心}：\footnote{\label{trnote:conjugation-kernel}译者注。这里的核是整个群 \(G\) 通过共轭作用于自身时的核，即 \(G\to\operatorname{Inn}(G)\) 的核。内自同构群 \(\operatorname{Inn}(G)\) 作用于 \(G\) 时是忠实的。}
+\begin{equation*}
+Z(G)=\{z\in G\mid I_g(z)=z\quad\forall g\in G\}=\{z\in G\mid zg=gz\quad\forall g\in G\}.
+\end{equation*}
+元素 \(x\in G=\Omega\) 的轨道在这里记作 \(x^G\)，称为包含 \(x\) 的\emph{共轭元素类}，也简称为\emph{共轭类}。若 \(a,b\in x^G\)，有时写作 \(a\stackrel{G}{\sim}b\)。稳定子群 \(\operatorname{St}(x)\) 在这里称为元素 \(x\) 的\emph{中心化子}，更常记作 \(C(x)\)（也可写作 \(C_G(x)\)，以明确所指的群 \(G\)）。
+
+根据第 \ref{book:subsection:1:3:1} 小节末尾的说明，共轭作用可推广到 \(G\) 的子集和子群。若两个子集 \(H,T\subset G\) 满足 \(T=gHg^{-1}\)，其中 \(g\in G\)，则称它们是\emph{共轭的}。
+
+设 \(H\) 是 \(G\) 的子群。通常称
+\begin{equation*}
+N(H):=N_G(H):=\operatorname{St}(H)=\{g\in G\mid gHg^{-1}=H\}
+\end{equation*}
+为子群 \(H\) 在 \(G\) 中的\emph{正规化子}。特别地，\(H\triangleleft G\)（即 \(H\) 是 \(G\) 的正规子群）当且仅当 \(N(H)=G\)，这与第 \ref{book:section:1:2} 节第 \ref{book:subsection:1:2:1} 小节的定义一致。由式 \eqref{book:equation:1:3:1:1} 可知，\emph{轨道 \(H^G\) 的长度（即与 \(H\) 共轭的子群个数）等于正规化子 \(N(H)\) 在 \(G\) 中的指数}。
+
+再设 \(G\) 是一个有限群，其共轭类为 \(x_1^G,\ldots,\allowbreak x_r^G\)，其中前 \(q\) 个为单元素集合：
+\begin{equation*}
+x_i^G=\{x_i\},\qquad i=1,\ldots,q\quad(x_1=e).
+\end{equation*}
+于是 \(Z(G)=\{x_1,x_2,\ldots,\allowbreak x_q\}\)，而式 \eqref{book:equation:1:3:1:1} 和式 \eqref{book:equation:1:3:2:1} 可以改写成
+\begin{equation*}\label{book:equation:1:3:1-prime:1}
+|x_i^G|=(G:C(x_i)),\qquad i=1,\ldots,q,q+1,\ldots,
+\tag{\ensuremath{1^{\prime}}}
+\end{equation*}
+\begin{equation*}\label{book:equation:1:3:2-prime:1}
+\OriginalDisplayAnchor{027}
+|G|=|Z(G)|+\sum_{i=q+1}^r(G:C(x_i)).
+\tag{\ensuremath{2^{\prime}}}
+\end{equation*}
+例如，设 \(G=S_3\)。于是 \(r=3\)，\(q=1\)（即 \(Z(S_3)=e\)），并且
+\begin{equation*}
+S_3=\{e\}\cup\{(12),(13),(23)\}\cup\{(123),(132)\}
+\end{equation*}
+是 \(S_3\) 的共轭类分解。各共轭类的大小，也就是各轨道的长度，均整除 \(|S_3|=6\)，这与式 \eqref{book:equation:1:3:1-prime:1} 一致。
+
+由式 \eqref{book:equation:1:3:2-prime:1} 立即得到以下结论。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:3:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{任意有限 \(p\)-群 \(G\)，也就是阶为 \(p^n>1\) 的群，其中 \(p\) 为素数，其中心满足 \(Z(G)\ne e\)。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}若 \(G\) 是阿贝尔群，则 \(G=Z(G)\)，结论显然。否则 \(r>q\)，\((G:C(x_i))=p^{n_i}\)，且 \(n_i\geqslant1\)（这里 \(i>q\)）。将式 \eqref{book:equation:1:3:2:1} 改写成
+\begin{equation*}
+p^n=|Z(G)|+\sum_{i=q+1}^r p^{n_i},
+\end{equation*}
+便看出 \(|Z(G)|\) 能被 \(p\) 整除。\BookProofEnd{}
+
+容易举出一个非阿贝尔的 \(p\)-群，只需考察以下上三角矩阵组成的群：
+\begin{equation*}
+P=\left\{\begin{pmatrix}1&a&c\\0&1&b\\0&0&1\end{pmatrix}\ \middle|\ a,b,c\in Z_p\right\}
+\end{equation*}
+其系数取自具有 \(p\) 个元素的有限域。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:3:example:2}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}}（\emph{平移}）。用公式 \(L_a(g)=ag\) 定义的映射 \(L_a:G\longrightarrow G\)，我们在证明凯莱定理时用过（见 [IA I, 第 4 章第 3 节]），通常称为乘以 \(a\) 的\emph{左平移}。因为 \(eg=g\) 且 \((ab)g=a(bg)\)，左平移定义了 \(G\) 在自身上的作用，也由此定义了群 \(G\) 对其子集的作用。特别地，设 \(H\) 为子群，\(G/H\) 是所有左陪集 \(gH\)（\(g\in G\)）组成的集合。
+
+显然，映射
+\begin{equation*}
+(x,gH)\mapsto x(gH)=(xg)H
+\end{equation*}
+给出作用 \(L^H\)，也就是群 \(G\) 对 \(G/H\) 的作用。这一作用的核 \(\operatorname{Ker}L^H\) 是集合
+\begin{equation*}
+\{x\in G\mid L_x^H(gH)=gH\quad\forall g\in G\}=\{x\in G\mid xgH=gH\quad\forall g\in G\}.
+\end{equation*}
+\OriginalParagraphAnchor{028}%
+换言之，\(x\in\operatorname{Ker}L^H\Longleftrightarrow g^{-1}xg\in H\) 对所有 \(g\in G\) 成立，等价地，\(x\in gHg^{-1}\quad\forall g\in G\)。于是
+\begin{equation*}
+\operatorname{Ker}L^H=\bigcap_{g\in G}gHg^{-1}
+\end{equation*}
+是群 \(G\) 中包含于 \(H\) 的最大正规子群。\(G\) 在 \(G/H\) 上的作用有效，当且仅当不存在子群 \(K\subset H\) 满足 \(K\ne e\) 且在 \(G\) 中正规。
+
+任取一个子群 \(H\)，设它的指数为 \(n\)，所考虑的群为 \(G\)，便可用它构造表示 \((L^H,G/H)\)，也就是把群 \(G\) 表示为一族置换 \(L_x^H\)，这些置换作用于 \(G\) 关于 \(H\) 的各个陪集。这个表示可能不忠实。若 \(G\) 有限且 \(H\) 非平凡，它作用的集合比凯莱定理所用的集合小。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:3:example:3}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}}（\emph{传递群}）。设置换群 \(G\subset S_n\) 作用在集合 \(\Omega=\{1,2,\ldots,\allowbreak n\}\) 上。若某一点的轨道 \(G(i)\) 等于整个集合（于是任意一点 \(i\in\Omega\) 的轨道也都等于 \(\Omega\)），就称这个群是\emph{传递的}。换言之，\emph{作用 \(G\times\Omega\longrightarrow\Omega\) 在 \(\Omega\) 上传递，是指对每一对点 \(i,j\in\Omega\)，至少有一个元素 \(g\in G\) 满足 \(g(i)=j\)}。
+
+设 \(\Omega^{[k]}\) 为所有按次序列出的 \(k\) 元子集所成的集合，子集取自 \(\Omega\)。群 \(G\) 在 \(\Omega\) 上的作用在 \(\Omega^{[k]}\) 上诱导出一个作用。如果在 \(\Omega^{[k]}\) 上的作用是传递的，就称 \(G\) 的作用是*\(k\)-重传递的*，这里指它在 \(\Omega\) 上的原作用。例如，对称群 \(S_n\) \(n\)-重传递地作用在 \(\Omega\) 上，而交错群 \(A_n\) 是 \((n-2)\)-重传递的。
+
+任意群 \(G\) 都传递地作用在集合 \(G/H\) 上，后者由 \(G\) 关于 \(H\) 的左陪集组成（见例 \ref{book:statement:1:3:example:2}）。事实上，若 \(g_iH\)、\(g_jH\) 是两个陪集，则 \(g_jg_i^{-1}(g_iH)=g_jH\)。令人意外的是，若想用\emph{直接方法}了解 \(k\)-重传递群，而它的置换次数固定为 \(n\)，则在 \(k>5\) 时十分困难。直到 20 世纪 80 年代初，人们才通过非常迂回的方法证明了卡米尔·若尔当\BookOriginalName{Camille Jordan}的猜想：这样的群只能是 \(S_n\) 或 \(A_n\)。
+
+接下来要导出一些关于传递群的计数结果，以备后用。设 \(G\) 是 \(\Omega\) 上的传递群。用 \(\operatorname{St}(i)\) 表示点 \(i\in\Omega\) 的稳定子群，下文简记作 \(G_i\)。由定理 \ref{book:statement:1:3:theorem:1} 知，若 \(i=g_i(1)\)，则 \(G_i=g_iG_1g_i^{-1}\)，其中 \(i=1,2,\ldots,\allowbreak n\)（\(g_1=e\)）。此外，可以取元素 \(g_i\) 为 \(G\) 关于 \(G_1\) 的左陪集的代表元：
+\begin{equation}\label{book:equation:1:3:3:1}
+G=G_1\cup g_2G_1\cup\ldots\cup g_nG_1.
+\end{equation}
+特别地，\(|G|=n|G_1|\)，这与轨道长度的一般结论一致（见第 \ref{book:subsection:1:3:2} 小节）。
+
+\BookStatementStart\OriginalAnchor{029}\BookNumberedStatement{theorem}{book:statement:1:3:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设有限置换群 \(G\) 在非空集合 \(\Omega\) 上传递。对任意 \(g\in G\)，令 \(N(g)\) 为 \(\Omega\) 中由 \(g\) 固定的点数。}
+
+\emph{则有以下结论。}
+
+\BookHangingLabel{0}{i)}\(\sum_{g\in G}N(g)=|G|\)（\emph{等式 i) 两边同除以} \(|G|\)，\emph{可见平均而言，每个元素恰固定一个点}）。
+
+\BookHangingLabel{0}{ii)}\emph{若 \(G\) 是 2-传递群，则} \(\sum_{g\in G}N(g)^2=2|G|\)。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}\par\nopagebreak
+\BookHangingLabel{0}{i)}有
+\begin{equation*}
+\sum_{g\in G}N(g)=\sum_{j=1}^n\Gamma(j),
+\end{equation*}
+其中 \(\Gamma(j)\) 是 \(G\) 中固定点 \(j\) 的元素个数。换言之，\(\Gamma(j)=|G_j|\)。由传递性可知
+\begin{equation*}
+|G_j|=|g_jG_1g_j^{-1}|=|G_1|,
+\end{equation*}
+其中 \(g_j\) 取自分解 \eqref{book:equation:1:3:3:1}。所以
+\begin{equation*}
+\sum_{g\in G}N(g)=\sum_{j=1}^n|G_j|=\sum_{j=1}^n|G_1|=n|G_1|=|G|.
+\end{equation*}
+\BookHangingLabel{0}{ii)}\(G\) 的 2-传递性意味着，在集合 \(\Omega_1=\Omega\setminus\{1\}\) 上，稳定子群 \(G_1\) 的作用是传递的。因此 \(G_1\) 的轨道为 \(\{1\}\) 和 \(\Omega_1\)。令 \(N'(x)\) 为 \(\Omega_1\) 中被 \(x\in G\) 固定的点数。将等式 i) 用于 \((G_1,\Omega_1)\)，得到
+\begin{equation*}
+\sum_{x\in G_1}N'(x)=|G_1|.
+\end{equation*}
+因为 \(N(x)=1+N'(x)\) 对 \(x\in G_1\) 成立（另计入点 1），所以
+\begin{equation*}
+\sum_{x\in G_1}N(x)=2|G_1|.
+\end{equation*}
+对其他所有 \(G_j\)，同样的关系也成立：
+\begin{equation*}
+\sum_{x\in G_j}N(x)=2|G_j|=2|G_1|.
+\end{equation*}
+对 \(j\) 求和，得到
+\begin{equation*}
+\sum_{j=1}^n\sum_{x\in G_j}N(x)=2n|G_1|=2|G|.
+\end{equation*}
+在等式左端，\(N(x)\) 对每个子群 \(G_j\) 各计一次，只计那些含有 \(x\) 的子群。而 \(x\) 固定 \(N(x)\) 个点，因此恰属于 \(N(x)\) 个子群 \(G_j\)。这意味着\CJKglue
+\OriginalAnchor{030}%
+每个元素 \(x\) 对总和贡献一项 \(N(x)^2\)。另一方面，任一元素 \(y\in G\) 若不在并集 \(\bigcup_jG_j\) 中，就不固定任何点，故 \(N(y)=0\)。于是可写为
+\begin{equation*}
+\sum_{g\in G}N(g)^2=\sum_{j=1}^n\sum_{x\in G_j}N(x)=2|G|.\hspace{.3em}\square
+\end{equation*}
+\setcounter{subsection}{3}
+\subsection[\BookHeading{齐性空间}{齐性空间}]{齐性空间}
+\label{book:subsection:1:3:4}
+下述情形在几何中特别重要。设 \(\Omega\) 是拓扑空间（例如直线 \(\mathbb R\) 或球面 \(S^2\)），\(G\) 是所谓的连续群（或拓扑群），而作用 \((g,x)\mapsto gx\) 满足以下条件。
+
+\BookHangingLabel{0}{iii)}\(f(g,x)=gx\) 是变量 \(g\) 和 \(x\) 的连续函数。
+
+若群 \(G\) 在 \(\Omega\) 上的作用满足第 \ref{book:subsection:1:3:1} 小节的 i)、ii) 以及这里的 iii)，便称它为 \(\Omega\) 的\emph{运动群}。其中有些运动可以保持 \(\Omega\) 上的某一度量不变。空间 \(\Omega\) 称为\emph{齐性空间}，如果 \(G\) 按例 \ref{book:statement:1:3:example:3} 的意义传递地作用在 \(\Omega\) 上。换言之，\(\Omega\) 中所有点都属于同一个 \(G\)-轨道。
+
+由第 \ref{book:subsection:1:3:1}、\ref{book:subsection:1:3:2} 小节的一般结论可知，齐性空间 \(\Omega\) 的点与 \(G\) 关于某一个稳定子群 \(H\) 的陪集一一对应。此时，\(g\in G\) 在空间 \(\Omega\) 上的运动对应于映射 \(g'H\mapsto gg'H\)，它作用在集合 \(G/H\) 上。
+
+从这个角度重新考察第 \ref{book:section:1:1} 节中熟悉的例子，即群 \(\mathrm{SO}(3)\)。可以把群 \(\mathrm{SO}(3)\) 看成作用在二维单位球面 \(S^2\) 上。显然，对任意两点 \(P,Q\in S^2\)，总有一个运动（旋转）把 \(P\) 送到 \(Q\)。因此，\(S^2\) 是以 \(\mathrm{SO}(3)\) 为运动群的齐性空间。稳定子群 \(\operatorname{St}(P)\)，即任意点 \(P\in S^2\) 的稳定子群，固定经过 \(P\) 和球心 \(O\) 的整条轴，故 \(\operatorname{St}(P)\cong\mathrm{SO}(2)\) 是垂直于轴 \(OP\) 的平面上的旋转群。由于群 \(\mathrm{SO}(2)\) 的元素可以与单位圆 \(S^1\) 上的点等同起来，便可把群 \(\mathrm{SO}(3)\) 看成一层层单位圆，每层由二维球面上的一个点标记：\(\mathrm{SO}(3)/S^1\approx S^2\)。这称为\emph{纤维化}（投影 \(p:\mathrm{SO}(3)\longrightarrow S^2\)），\emph{底空间}为 \(S^2\)，\emph{纤维}为 \(p^{-1}(P)\approx S^1\)，其中 \(P\in S^2\)。这些概念的准确含义在几何和拓扑课程中说明，这里就讨论到此为止。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\OriginalAnchor{031}
+\BookExerciseStart{1}{}{book:statement:1:3:exercise:1}设 \(\Phi\) 和 \(\Phi'\) 分别为群 \(G\) 到 \(S(\Omega)\) 和 \(S(\Omega')\) 的同态。这两个同态分别给出在 \(\Omega\) 和 \(\Omega'\) 上的作用。若存在双射 \(\sigma:\Omega\longrightarrow\Omega'\) 使下图
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookDiagram{diagram-actions}
+\end{minipage}\end{figure}
+
+\BookExerciseContinue{}对所有 \(g\in G\) 都交换，则称这两个作用\emph{等价}。于是 \(\Phi_g'=\sigma\Phi_g\sigma^{-1}\)。证明，群 \(G\) 的每个传递作用都等价于 \(G\) 在关于某个子群 \(H\) 的左陪集上的作用。
+
+\BookExerciseStart{2}{}{book:statement:1:3:exercise:2}用定理 \ref{book:statement:1:3:theorem:2} 证明，所有阶为 \(p^2\) 的群都是阿贝尔群，其中 \(p\) 是素数。
+
+\BookExerciseStart{3}{}{book:statement:1:3:exercise:3}证明例 \ref{book:statement:1:3:example:1} 末尾给出的群 \(P\) 的中心为
+\begin{equation*}
+Z(P)=\left\{\begin{pmatrix}1&0&c\\0&1&0\\0&0&1\end{pmatrix}\ \middle|\ c\in Z_p\right\}.
+\end{equation*}
+\BookExerciseContinue{}求群 \(P\) 的所有共轭类。
+
+\BookExerciseStart{4}{}{book:statement:1:3:exercise:4}设 \(n\) 为自然数。把它写成和 \(n=n_1+n_2+\ldots+n_m\)，其中 \(n_1\geqslant n_2\geqslant\ldots\geqslant n_m\geqslant1\)。把 \(m=1,2,\ldots\) 时这类分拆的总数记为 \(p(n)\)，于是 \(p(3)=3\)、\(p(4)=5\)，依此类推。任一置换分解为互不相交轮换的乘积 \(\pi=\pi_1\pi_2\ldots\pi_m\)，其中 \(\pi\in S_n\)（见 [IA I，第 1 章第 8 节]）。这一分解唯一确定数 \(n\) 的一个分拆。证明，群 \(S_n\) 的共轭类与数 \(n\) 的分拆一一对应。
+
+\BookExerciseStart{5}{}{book:statement:1:3:exercise:5}设置换 \(\pi\in S_n\) 写成 \(r\) 个长度为 1 的轮换、\(s\) 个长度为 2 的轮换、\(t\) 个长度为 3 的轮换等的乘积，于是 \(n=r+2s+3t+\ldots\)。证明，\(S_n\) 中含置换 \(\pi\) 的共轭类的基数由下式给出：
+\begin{equation*}
+|\pi^{S_n}|=\frac{n!}{1^r r!\,2^s s!\,3^t t!\ldots}.
+\end{equation*}
+\BookExerciseStart{6}{}{book:statement:1:3:exercise:6}设群 \(G\) 作用在集合 \(\Omega\) 上。称子集 \(\Gamma\subset\Omega\) 关于 \(G\) \emph{不变}（或称 \emph{\(G\)-不变}），如果 \(gx\in\Gamma\) 对任意 \(g\in G\) 和 \(x\in\Gamma\) 都成立。例如，在 \(\mathrm{SO}(2)\) 对 \(\mathbb R^2\) 的作用下，同心圆环是不变子集。
+
+\BookExerciseContinue{}证明，\(\Omega\) 中的任何不变子集都是轨道的并集，并且而在 \(G\) 的作用下，任意元素 \(x\in\Omega\) 所在的轨道正是含 \(x\) 的最小不变子集。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{01}{}
+\end{minipage}\end{figure}
+
+\BookExerciseStart{7}{}{book:statement:1:3:exercise:7}证明，若群 \(G\) 有子群 \(H\)，则作用 \(H\times G\longrightarrow G\)（由平移 \((h,g)\mapsto hg\) 定义）将 \(G\) 分成 \(G\) 关于 \(H\) 的右陪集。
+
+\BookExerciseStart{8}{}{book:statement:1:3:exercise:8}设有限群 \(G\) 作用在有限集 \(\Omega\) 上。修改定理 \ref{book:statement:1:3:theorem:3} 第 i) 项的证明，得出等式\footnote{\label{trnote:burnside-counting-exercise-hypotheses}译者注。底本误指定理 \ref{book:statement:1:3:theorem:1}，它讨论的是稳定子群的共轭。定理 \ref{book:statement:1:3:theorem:3} 第 i) 项按固定点对计数，逐条轨道应用同一论证即可。此式中的除法按有限计数理解。}
+\begin{equation*}
+r(G:\Omega)=\frac{1}{|G|}\sum_{g\in G}N(g),
+\end{equation*}
+\BookExerciseContinue{}其中 \(r(G:\Omega)\) 为置换群 \(G\) 作用在集合 \(\Omega\) 上时的轨道数。\BookMarginHint{4}
+
+\BookExerciseStart{9}{}{book:statement:1:3:exercise:9}\OriginalAnchor{032}（G. R. 古德森\textnormal{，G. R. Goodson}，1999。）除了中心化子 \(C(a)=\{x\in G\mid xa=ax\}\)，在群 \(G\) 中还考虑动力系统理论里出现的\emph{斜中心化子}：
+\begin{equation*}
+D(a)=\{x\in G\mid xa=a^{-1}x\},
+\end{equation*}
+\BookExerciseContinue{}其中 \(D(a)\) 一般不构成群。
+
+\BookExerciseContinue{}证明以下两点。
+
+\BookHangingLabel{3}{1)}\(D(a)\) 是群 \(\Longleftrightarrow a^2=e\) 且 \(D(a)=C(a)\)。
+
+\BookHangingLabel{3}{2)}集合 \(E(a)=C(a)\cup D(a)\) 总是群。
+
+\setcounter{section}{3}
+\section[\BookHeading{商群与同态}{商群与同态}]{商群与同态}
+\BookSectionLabel{book:section:1:4}
+本节有一定难度，第 \ref{book:subsection:1:4:2} 小节尤其如此。需要反复研读，结合具体例子掌握其中的几条抽象结论。
+
+\setcounter{subsection}{0}
+\subsection[\BookHeading{商群的概念}{商群的概念}]{商群的概念}
+\label{book:subsection:1:4:1}
+把下述等价关系记作 \(\sim\)：在群 \(G\) 中，两个元素等价，就是说它们在 \(G\) 关于正规子群 \(H\) 的同一个陪集中（见第 \ref{book:section:1:2} 节）。这个关系有一个值得注意的性质。设 \(a,b\) 是群 \(G\) 的任意两个元素，若 \(a\sim c\)、\(b\sim d\)，则按定义有 \(a^{-1}c=h_1\in H\)、\(b^{-1}d=h_2\in H\)，于是
+\begin{equation*}
+(ab)^{-1}cd=b^{-1}a^{-1}cd=b^{-1}(a^{-1}c)d=b^{-1}h_1b(b^{-1}d)=h_1'h_2\in H
+\end{equation*}
+从而 \(ab\sim cd\)。这里用到了 \(H\) 在 \(G\) 中的正规性，即 \(b^{-1}h_1b=h_1'\in H\)。综上，
+\begin{equation*}
+a\sim c,\quad b\sim d\Longrightarrow ab\sim cd.
+\end{equation*}
+这实际上是说，群 \(G\) 上的乘法在商集 \(G/\mathord{\sim}\) 上诱导出乘法。按照前面的约定，这个商集记作 \(G/H\)。
+
+对任意两个子集 \(A,B\)，只要它们都取自群 \(G\)，就可以定义子集的乘法。把 \(AB\) 定义为所有乘积 \(ab\) 组成的集合，其中 \(a\in A\)、\(b\in B\)。\(G\) 中的结合律给出关系式
+\begin{equation*}
+(AB)C=\{(ab)c\}=\{a(bc)\}=A(BC),
+\end{equation*}
+而子集 \(H\subset G\) 是 \(G\) 的子群，当且仅当 \(H\ne\varnothing\)，\(H^2=H\)，\(H^{-1}=\{h^{-1}\mid h\in H\}\subset H\)。\footnote{\label{trnote:subgroup-criterion-nonemptiness}译者注。底本漏写了非空条件。取 \(H=\varnothing\) 时，其余两个集合等式或包含关系也成立。}
+
+从这个角度看，陪集 \(aH\) 等于单元素集合 \(\{a\}\) 与子群 \(H\) 的乘积。陪集 \(aH\)、\(bH\) 的乘积是集合 \(aH\cdot bH\)，它未必还是关于 \(H\) 的陪集。例如，第 \ref{book:section:1:2} 节讨论过 \(S_3\) 关于 \(H=\{e,(12)\}\) 的分解，由此可见
+\begin{equation*}
+H\cdot(13)H=(13)H\cup(23)H.
+\end{equation*}
+\OriginalParagraphAnchor{033}%
+当 \(H\) 是群 \(G\) 的正规子群时，情形就不同了。因为 \(gH=Hg\) 对所有 \(g\in G\) 都成立，所以
+\begin{equation*}
+aH\cdot bH=a(Hb)H=a(bH)H=abH^2=abH,
+\end{equation*}
+而且前面的论证已经表明，所得陪集 \(abH\) 不依赖于代表元 \(a,b\) 的选取，只由陪集 \(aH\)、\(bH\) 决定。
+
+由下面三个性质
+\begin{equation*}
+aH\cdot bH=abH,
+\end{equation*}
+\begin{equation*}
+H\cdot aH=aH\cdot H=aH,
+\end{equation*}
+\begin{equation*}
+a^{-1}H\cdot aH=aH\cdot a^{-1}H=eH=H
+\end{equation*}
+可得以下结论。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{若 \(H\) 是 \(G\) 的正规子群，则乘法 \(aH\cdot bH=abH\) 使商集 \(G/H\) 成为一个群，称为 \(G\) 关于 \(H\) 的商群。陪集 \(H\) 是 \(G/H\) 的单位元，而 \(a^{-1}H=(aH)^{-1}\) 是 \(aH\) 的逆元。}
+
+对于有限群 \(G\)，商群 \(G/H\) 的阶由下式给出：
+\begin{equation*}
+|G/H|=\frac{|G|}{|H|}=(G:H),
+\end{equation*}
+这是以上结论和拉格朗日定理（见第 \ref{book:section:1:2} 节）的直接推论。
+
+对于采用加法记号的阿贝尔群，\(G/H\) 上的二元运算由下式定义：
+\begin{equation*}
+(a+H)+(b+H)=(a+b)+H.
+\end{equation*}
+相应地，\(G/H\) 常称为\emph{群 \(G\) 模 \(H\)}。特别是在 \(G=\mathbb Z\)、\(H=m\mathbb Z\) 的情形，也常说“\(\mathbb Z\) 模 \(m\) 的群”。
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{群同态定理}{群同态定理}]{群同态定理}
+\label{book:subsection:1:4:2}
+由定理 \ref{book:statement:1:4:theorem:1}，每个正规子群 \(K\) 都在 \(G\) 中给出一个商群 \(G/K\)，称为 \(G\) 关于 \(K\) 的商群。例如，有了第 \ref{book:section:1:1} 节中的满同态 \(\Phi:\mathrm{SU}(2)\longrightarrow\mathrm{SO}(3)\)，自然可以引入商群 \(\mathrm{SU}(2)/\{\pm E\}\)，并将它与像 \(\operatorname{Im}\Phi=\mathrm{SO}(3)\) 比较。不难猜到 \(\mathrm{SU}(2)/\{\pm E\}\cong\mathrm{SO}(3)\)。为免每次都从头论证，我们先证明几个关于子群、同态与商群的一般结论。以下用 \(K\triangleleft G\) 表示 \(K\) 是 \(G\) 的正规子群。
+
+\BookStatementStart\OriginalAnchor{034}\BookNumberedStatement{theorem}{book:statement:1:4:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}（同态基本定理）。}\emph{设 \(\varphi:G\longrightarrow H\) 是一个群同态，其核为 \(K=\operatorname{Ker}\varphi\)。则 \(K\) 是 \(G\) 的正规子群，且 \(G/K\cong\operatorname{Im}\varphi\)。反过来，若 \(K\triangleleft G\)，则存在群 \(H\)（即 \(G/K\)）和满同态 \(\pi:G\longrightarrow H\)，其核恰为 \(K\)。}
+
+（\(\pi\) 常称为\emph{自然映射}或\emph{自然同态}。）
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}已知 \(\operatorname{Ker}\varphi=K\triangleleft G\)。定义映射 \(\overline\varphi:G/K\longrightarrow H\)，令
+\begin{equation*}
+\overline\varphi(gK)=\varphi(g).
+\end{equation*}
+若 \(g_1K=g_2K\)，则 \(g_1^{-1}g_2\in K\)，\(\varphi(g_1^{-1}g_2)=e\)，从而 \(\varphi(g_1)=\varphi(g_2)\)。这说明映射 \(\overline\varphi\) 定义明确（即不依赖于陪集代表元的选取）。由于 \(\overline\varphi(g_1K\cdot g_2K)=\overline\varphi(g_1g_2K)=\varphi(g_1g_2)=\varphi(g_1)\varphi(g_2)=\overline\varphi(g_1K)\overline\varphi(g_2K)\)，所以 \(\overline\varphi\) 是同态。事实上，\(\overline\varphi\) 是单同态，因为 \(\overline\varphi(g_1K)=\overline\varphi(g_2K)\) 蕴含 \(\varphi(g_1)=\varphi(g_2)\)，从而 \(\varphi(g_1^{-1}g_2)=e\)，\(g_1^{-1}g_2\in K\)，并得到 \(g_1K=g_2K\)。还有 \(\operatorname{Im}\overline\varphi=\operatorname{Im}\varphi\)。
+
+反过来，设 \(K\triangleleft G\)。取 \(\pi\) 为将 \(G\) 的每个元素映到其关于 \(K\) 的陪集的函数，即令 \(\pi(g)=gK\)。它显然满足所需条件。\BookProofEnd{}
+
+需要注意，仅给定核还不能唯一确定同态。例如，自同构 \(g\mapsto g\) 与 \(g\mapsto g^{-1}\) 在素数阶 \(p>2\) 的阿贝尔群上互不相同，二者的核却相同（\(=e\)）。
+
+给定同态 \(\rho:G\longrightarrow G_1\) 和子群 \(H\subset G\)，自然要考察限制映射 \(\rho|_H\)，以及子群 \(H\) 在该同态下的像。下面的定理使问题大为简化。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}（第一同构定理）。}\emph{设 \(G\) 是一个群，\(H\) 和 \(K\) 是它的子群，且 \(K\) 在 \(G\) 中正规。那么 \(HK=KH\) 是 \(G\) 的一个子群且包含 \(K\)。此外，交 \(H\cap K\) 是 \(H\) 的正规子群，而映射}
+\begin{equation*}
+\varphi:hK\longmapsto h(H\cap K)
+\end{equation*}
+\emph{是以下两个群之间的同构}
+\begin{equation*}
+HK/K\cong H/(H\cap K).
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}条件 \(K\triangleleft G\) 意味着 \(gK=Kg\) 对每个 \(g\in G\) 成立，于是 \(hK=Kh\) 也对每个 \(h\in H\) 成立。集合 \(HK=\{hk\mid h\in H,\ k\in K\}\) 由若干陪集 \(hK\) 组成，即 \(HK=\bigcup_{h\in H}hK\)。将其中的 \(hK\) 换成 \(Kh\)，\allowbreak
+\OriginalAnchor{035}%
+便得到等式
+\begin{equation*}
+HK=\bigcup_{h\in H}hK=\bigcup_{h\in H}Kh=KH.
+\end{equation*}
+单位元 \(e\) 属于 \(H\) 与 \(K\)，显然也属于 \(HK\)。又有 \((hk)^{-1}=k^{-1}h^{-1}=h^{-1}(hkh^{-1})^{-1}\)，所以 \(HK\) 中每个元素的逆仍在 \(HK\) 中。最后，\(HK\cdot HK=H\cdot KH\cdot K=H\cdot HK\cdot K=HK\)，即集合 \(HK\) 对乘法封闭。因此子集 \(HK\subset G\) 是 \(G\) 的子群。
+
+由 \(K\subset HK\) 和 \(K\triangleleft HK\) 可定义商群 \(HK/K\)。设 \(\pi:G\longrightarrow G/K\) 为自然满同态，\(\pi_0:=\pi|_H\) 为 \(\pi\) 在 \(H\) 上的限制。它的像 \(\operatorname{Im}\pi_0\) 由各陪集 \(hK\)（\(h\in H\)）组成，即 \(G\) 中所有关于 \(K\) 且在 \(H\) 中有代表元的陪集。换言之，\(\operatorname{Im}\pi_0=HK/K\)。于是得到满同态
+\begin{equation*}
+\pi_0:H\longrightarrow HK/K.
+\end{equation*}
+它的核 \(\operatorname{Ker}\pi_0\) 由所有满足下述等式的 \(h\in H\) 组成：\(\pi_0(h)=hK=K\)，等式右端就是 \(HK/K\) 的单位元。又有 \(hK=K\Longleftrightarrow h\in H\cap K\)，因此 \(\operatorname{Ker}\pi_0=H\cap K\)。与其他同态的核一样，\(H\cap K\) 是 \(H\) 的正规子群（也很容易直接检验）。
+
+由同态基本定理（定理 \ref{book:statement:1:4:theorem:2}），对应 \(\overline{\pi_0}:h(H\cap K)\longmapsto\pi_0(h)=hK\) 给出同构 \(H/(H\cap K)\cong HK/K\)。由于 \(\overline{\pi_0}\) 是双射，\(\varphi:=\overline{\pi_0}^{-1}:hK\longmapsto h(H\cap K)\) 也是群 \(HK/K\) 与 \(H/(H\cap K)\) 之间的同构。\BookProofEnd{}
+
+既然有第一同构定理，自然也有第二同构定理。这里只陈述第二同构定理的一个简化版本，称为对应定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}（对应定理）。}\emph{设 \(G\) 是一个群，\(H\) 和 \(K\) 是它的子群，且 \(K\triangleleft G\)、\(K\subset H\)。则 \(\overline H=H/K\) 是 \(\overline G=G/K\) 的子群。映射 \(\pi^*:H\longmapsto\overline H\) 把集合 \(\Omega(G,K)\)（由 \(G\) 中包含 \(K\) 的子群组成）双射到集合 \(\Omega(\overline G)\)（由 \(\overline G\) 的全部子群组成）。若 \(H\in\Omega(G,K)\)，则 \(H\triangleleft G\Longleftrightarrow\overline H\triangleleft\overline G\)，并且}
+\begin{equation*}
+G/H\cong\overline G/\overline H=(G/K)/(H/K).
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(H\in\Omega(G,K)\)。由 \(G/K\) 的定义立刻得到 \(H/K\) 是 \(G/K\) 的子群。为证明映射 \(\pi^*:H\longmapsto\overline H\) 为单射，取两个满足下述条件的子群 \(H_1,H_2\in\Omega(G,K)\)：\(H_1/K=H_2/K\)。由 \(h_1\in H_1\Longrightarrow h_1K=h_2K\)，其中右边的陪集代表元可取自第二个子群。于是 \(h_2\in H_2\Longrightarrow h_1=h_2k\)，这里的系数属于核。又由于 \(K\subset H_2\)，\allowbreak
+\OriginalAnchor{036}%
+便有 \(h_1\in H_2\)，从而 \(H_1\subset H_2\)。同理可证 \(H_2\subset H_1\)。因此 \(H_1=H_2\)。
+
+下面证明 \(\pi^*\) 为满射。设 \(\overline H\in\Omega(\overline G)\)，取 \(H\) 为 \(G\) 中如下陪集的并：这些陪集是模 \(K\) 的陪集，且都属于子群 \(\overline H\subset\overline G\) 的元素。特别地，\(K\subset H\)，且 \(a,b\in H\Longrightarrow aK\)、\(bK\in\overline H\Longrightarrow abK=aKbK\in\overline H\Longrightarrow ab\in H\)，以及 \(a\in H\Longrightarrow aK\in\overline H\Longrightarrow a^{-1}K=(aK)^{-1}\in\overline H\Longrightarrow a^{-1}\in H\)。因此 \(H\) 是 \(G\) 的一个子群，且 \(\overline H=H/K\)（这里 \(H\) 是 \(G\) 中子群 \(\overline H\subset\overline G\) 的原像）。
+
+在 \(H\in\Omega(G,K)\) 的条件下，\(H\triangleleft G\Longrightarrow\overline H\triangleleft\overline G\) 很容易证明。事实上，\(gK\cdot hK\cdot(gK)^{-1}=ghg^{-1}K=h'K\in\overline H\) 对所有 \(g\in G\)、\(h\in H\) 成立。反过来，同样的推理给出 \(\overline H\triangleleft\overline G\Longrightarrow ghg^{-1}K=gK\cdot hK\cdot(gK)^{-1}=h'K\Longrightarrow ghg^{-1}\in H\Longrightarrow H\triangleleft G\)。
+
+最后，在 \(H\in\Omega(G,K)\)、\(H\triangleleft G\) 的情形下，根据以上结论，可以考察两个自然满同态
+\begin{equation*}
+\pi:G\longrightarrow G/K,\qquad \overline\pi:\overline G\longrightarrow\overline G/\overline H
+\end{equation*}
+（\(\overline g\mapsto\overline\pi(\overline g)\)，其中 \(\overline g=gK\in\overline G\)），以及它们的复合满同态
+\begin{equation*}
+\sigma=\overline\pi\circ\pi:G\longrightarrow\overline G/\overline H,
+\end{equation*}
+其定义为 \(\sigma(g)=\overline\pi(\overline g)=\overline g\,\overline H\)。于是
+\begin{equation*}
+\begin{aligned}
+\operatorname{Ker}\sigma&=\{g\in G\mid\sigma(g)=\overline H\}=\{g\in G\mid\overline g\in\overline H\}\\
+&=\{g\in G\mid gK=hK\ \text{对某个 }h\in H\}=H.
+\end{aligned}
+\end{equation*}
+因此，由同态基本定理，映射 \(gH\mapsto\overline g\,\overline H\) 是 \(G/H\) 与 \(\overline G/\overline H\) 之间的同构。\BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:4:example:1:p36}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。} 设 \(n=dm\) 为自然数，它有一个因子 \(d>1\)。显然 \(n\mathbb Z\subset d\mathbb Z\)，且映射 \(x\mapsto dx+n\mathbb Z\) 是加法群之间的满同态：
+\begin{equation*}
+\mathbb Z\longrightarrow d\mathbb Z/n\mathbb Z=\{di+n\mathbb Z\mid i=0,\ldots,m-1\},
+\end{equation*}
+其核为 \(m\mathbb Z\)。由定理 \ref{book:statement:1:4:theorem:2} 得同构
+\begin{equation*}
+Z_m:=\mathbb Z/m\mathbb Z\cong d\mathbb Z/n\mathbb Z
+\end{equation*}
+（这一点也可以直接看出）。由定理 \ref{book:statement:1:4:theorem:4} 得
+\begin{equation*}
+\mathbb Z/d\mathbb Z\cong(\mathbb Z/n\mathbb Z)/(d\mathbb Z/n\mathbb Z),
+\end{equation*}
+即 \(Z_d\cong Z_n/Z_m\)。
+
+结合拉格朗日定理可知，\emph{循环群的所有子群和商群都是循环群}。当然，这个结论也可以直接证明。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:4:example:2:p36}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。} 在对称群 \(S_4\) 中取出两个子群
+\begin{equation*}
+V_4=\{e,(12)(34),(13)(24),(14)(23)\}\triangleleft S_4,
+\end{equation*}
+\begin{equation*}
+S_3=\{e,(12),(13),(23),(123),(132)\}
+\end{equation*}
+\OriginalParagraphAnchor{037}%
+（此处 \(S_3\) 是点 \(i=4\) 的稳定子群）。显然 \(S_3\cap V_4=e\)，所以对于子群 \(H=S_3V_4\)，由定理 \ref{book:statement:1:4:theorem:3} 得
+\begin{equation*}
+H/V_4\cong S_3/(S_3\cap V_4)\cong S_3.
+\end{equation*}
+特别地，\(|H|=|V_4|\cdot|S_3|=24\)，也就是 \(H=S_4\)。可见 \(S_4\) 有一个与 \(S_3\) 同构的子群，也有一个与该子群同构的商群。应用定理 \ref{book:statement:1:4:theorem:4}，就得到集合 \(\Omega(S_4,V_4)\)，其元素是 \(S_4\) 中所有包含 \(V_4\) 的子群：
+\begin{equation*}
+\Omega(S_4,V_4)=\{V_4,\langle(12)\rangle V_4,\langle(13)\rangle V_4,\langle(23)\rangle V_4,A_4=\langle(123)\rangle V_4,S_4\}.
+\end{equation*}
+值得注意的是，若 \(d\) 为 24 的任一正因子，则 \(S_4\) 至少有一个子群的阶为 \(d\)。特别地，\(\langle(123)\rangle\)、\(\langle(124)\rangle\)、\(\langle(134)\rangle\)、\(\langle(234)\rangle\) 恰为它的四个 3 阶子群，\(\langle(12)\rangle V_4\)、\(\langle(13)\rangle V_4\)、\(\langle(23)\rangle V_4\) 则是它的三个 8 阶子群（分别称为西洛 3-子群和西洛 2-子群）。非平凡的真正规子群（即既不等于 \(e\)，也不等于 \(S_4\)）只有两个：\(V_4\) 与 \(A_4\)。
+
+事实上，若 \(K\triangleleft S_4\) 且 \(K\cap V_4\ne e\)，则 \(K\supset V_4\)，因为 \(V_4\) 中所有非单位元素在 \(S_4\) 中彼此共轭。由集合 \(\Omega(S_4,V_4)\) 可见，\(K=V_4\) 或 \(K=A_4\)。若 \(K\cap V_4=e\) 且 \(K\ne e\)，则
+\begin{equation*}
+K\triangleleft S_4,\quad V_4\triangleleft S_4\Longrightarrow KV_4\triangleleft S_4,
+\end{equation*}
+于是只可能有 \(KV_4=S_4\)、\(K\cong S_3\)。然而 \(S_3\) 含有对换，而所有对换在 \(S_4\) 中彼此共轭，并生成 \(S_4\)。由正规性，它们都应属于 \(K\)。这个矛盾说明 \(K\cap V_4=e\) 的情形不可能发生。\footnote{\label{trnote:s4-normal-subgroup-proof}译者注。还须排除 \(KV_4=A_4\)。若此情形成立，则 \(|K|=3\)。\(K\) 在 \(S_4\) 中正规，故一个 3-循环的所有八个共轭元都应属于 \(K\)，这与 \(|K|=3\) 矛盾。若 \(KV_4=S_4\)，则 \(K\) 的阶为 6，且其中的对合只能是对换，因为 \(K\cap V_4\) 平凡。}
+
+\setcounter{subsection}{2}
+\subsection[\BookHeading{换位子群}{换位子群}]{换位子群}
+\label{book:subsection:1:4:3}
+表达式
+\begin{equation*}
+(x,y)=xyx^{-1}y^{-1},
+\end{equation*}
+称为元素 \(x,y\) 在群 \(G\) 中的\Term{换位子}{commutator}。将 \(x\) 与 \(y\) 的乘法次序对调时，需要补上这个因子：
+\begin{equation*}
+xy=(x,y)yx.
+\end{equation*}
+若 \(x\) 与 \(y\) 可交换，则 \((x,y)=e\)。直观上，在群 \(G\) 中，异于 \(e\) 的换位子越多，\(G\) 的乘法就越偏离交换律。设 \(M\) 为 \(G\) 的所有换位子组成的集合。群 \(G\) 的\textbf{换位子群}（commutator subgroup，又称导群）是子群 \(G'\)（\(=G^{(1)}=(G,G)\)），由集合 \(M\) 生成（见 [IA I，第 4 章第 2 节，习题 1、2]）：
+\begin{equation*}
+G'=\langle(x,y)\mid x,y\in G\rangle:=\operatorname{gr}(x,y).
+\end{equation*}
+虽然 \((x,y)^{-1}=yxy^{-1}x^{-1}=(y,x)\) 仍是换位子，但两个换位子的乘积未必还是换位子。因此 \(G'\) 由如下形式的所有乘积组成：
+\begin{equation*}
+(x_1,y_1)(x_2,y_2)\ldots(x_k,y_k),\qquad x_i,y_i\in G.
+\end{equation*}
+当然，在具体情形下，最好能更确切地描述换位子群 \(G'\)。
+
+\BookStatementStart\OriginalAnchor{038}\BookStatementLabel{book:statement:1:4:example:unnumbered:p38}{例}\textbf{\BookStatementHead{neutral}{例}。} \(G=S_n\)。任意两个置换的换位子 \((\alpha,\beta)=\alpha\beta\alpha^{-1}\beta^{-1}\)（\(\alpha,\beta\in S_n\)）显然是偶置换。故 \(S_n'\subset A_n\)。另外，
+\begin{equation*}
+(ij)(ik)(ij)^{-1}(ik)^{-1}=(ij)(ik)(ij)(ik)=(ijk),
+\end{equation*}
+而所有 3-轮换 \((ijk)\) 生成整个交错群 \(A_n\)（见 [IA I，第 4 章第 2 节，习题 11]），由此得到 \(S_n'=A_n\)。注意 \(S_n'\triangleleft S_n\)，且商群 \(S_n/S_n'\) 为阿贝尔群。
+
+回到一般情形，考察任意群同态 \(\varphi:G\longrightarrow\overline G\)。由于
+\begin{equation*}
+\varphi((x,y))=\varphi(xyx^{-1}y^{-1})=\varphi(x)\varphi(y)\varphi(x)^{-1}\varphi(y)^{-1},
+\end{equation*}
+所以 \(\varphi(G')\subset(\overline G)'\)。等式 \(\varphi(G')=(\overline G)'\) 在 \(\varphi\) 为满同态时成立。现设 \(K\) 是 \(G\) 的正规子群，\(\varphi=I_a:x\mapsto axa^{-1}\) 是群 \(G\) 的内自同构。它在 \(K\) 上诱导一个自同态。由上面的结论，\(I_a(K')\subset K'\) 对任意 \(a\in G\) 成立。这意味着
+\begin{equation}\label{book:equation:1:4:1:1}
+K\triangleleft G\Longrightarrow K'\triangleleft G.
+\end{equation}
+特别地，\(G'\triangleleft G\)。
+
+下面的定理说明换位子群与阿贝尔商群的关系。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:5}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{任何子群 \(K\subset G\)，只要包含 \(G'\)（即群 \(G\) 的换位子群），就必在 \(G\) 中正规。商群 \(G/G'\) 是阿贝尔群。而且 \(G'\) 包含于每个正规子群 \(K\) 中，只要 \(G/K\) 为阿贝尔群（特别地，阿贝尔商群 \(G/K\) 的最大阶等于指数 \((G:G')\)）。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}若 \(x\in K\)、\(g\in G\) 且 \(G'\subset K\)，则 \(gxg^{-1}=(gxg^{-1}x^{-1})x=(g,x)x\in G'K=K\)，所以 \(K\triangleleft G\)。又由 \(G'\subset K\)、\(K\triangleleft G\)（特别地，\(K=G'\) 时也满足这些条件，见式 \eqref{book:equation:1:4:1:1}），可得
+\begin{equation*}
+(aK,bK)=aK\cdot bK\cdot a^{-1}K\cdot b^{-1}K=aba^{-1}b^{-1}K=(a,b)K=K,
+\end{equation*}
+也就是说，商群 \(G/K\) 中任意两个元素的换位子都等于单位元（\(=K\)）。因此 \(G/K\) 是阿贝尔群。反过来，若 \(K\triangleleft G\)，且商群为阿贝尔群，则
+\begin{equation*}
+(a,b)K=(aK,bK)=K
+\end{equation*}
+对所有 \(a,b\in G\) 均成立。于是 \((a,b)\in K\)，且 \(G'\subseteq K\)，因为 \(G'\) 由换位子生成。\BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:1:4:remark:unnumbered:p38}{注记}\textbf{\BookStatementHead{neutral}{注记}。}现在我们知道了任意群 \(G\) 的两个重要正规子群：中心 \(Z(G)\) 和换位子群 \(G'\)。两者一般没有紧密联系，不过直观地说：\(G\) 越“接近”阿贝尔群，\(Z(G)\) 就越大，\(G'\) 就越小。下面的事实更值得注意。
+
+\OriginalParagraphAnchor{039}%
+\emph{设 \(G/Z(G)\) 是非阿贝尔群 \(G\) 关于其中心 \(Z(G)\) 的商群，则它不可能是循环群。}
+
+事实上，若 \(G/Z(G)\) 是循环群，则 \(G=\bigcup_i a^iZ(G)\)，且 \(G\) 中任意元素都形如 \(g=a^iz\)，其中 \(z\in Z(G)\)。此时 \((g,h)=(a^iz,a^jz')=a^{i+j-i-j}(z,z')=e\) 对任意两个元素 \(g,h\in G\) 成立。这意味着 \(G'=e\)，并且 \(G\) 是阿贝尔群，与假设矛盾。\BookProofEnd{}
+
+\setcounter{subsection}{3}
+\subsection[\BookHeading{群的积}{群的积}]{群的积}
+\label{book:subsection:1:4:4}
+下面介绍一种由已知的群构造新群的方法。前面已经见过这一构造的若干特例。任意两个群 \(A\) 和 \(B\) 的（外）\Term{直积}{direct product}，定义在集合 \(A\times B\) 上。这个集合由所有有序对 \((a,b)\) 组成（勿与换位子混淆），其中 \(a\in A\)、\(b\in B\)，群运算定义如下：
+\begin{equation*}
+(a_1,b_1)(a_2,b_2)=(a_1a_2,b_1b_2).
+\end{equation*}
+严格说来，应写成 \((a_1,b_1)*(a_2,b_2)=(a_1\circ a_2,b_1\diamond b_2)\)，其中 \(\circ,\diamond,*\) 分别是 \(A\)、\(B\) 和 \(A\times B\) 上的二元运算。为了简化记号，我们约定一律用乘点表示这些运算（也常把乘点省去）。若群采用加法记号，例如阿贝尔群，自然可以称之为直和 \(A\oplus B\)。
+
+\(A\times B\) 含有子群 \(A\times e\)、\(e\times B\)，它们分别与 \(A\)、\(B\) 同构（这里还有一个约定，即 \(A\)、\(B\) 的单位元都记为 \(e\)）。映射 \(\varphi:A\times B\longrightarrow B\times A\) 由等式 \(\varphi((a,b))=(b,a)\) 定义，显然给出群 \(A\times B\) 和 \(B\times A\) 之间的同构。若有三个群 \(A,B,C\)，就可以考虑直积 \((A\times B)\times C\) 和 \(A\times(B\times C)\)。令 \(\psi(((a,b),c))=(a,(b,c))\)，容易验证
+\begin{equation*}
+(A\times B)\times C\cong A\times(B\times C).
+\end{equation*}
+直积的交换性与结合性使我们可以讨论任意有限个群 \(G_1,G_2,\ldots,\allowbreak G_n\) 的直积，并写作
+\begin{equation*}
+G_1\times G_2\times\ldots\times G_n=\prod_{i=1}^n G_i,
+\end{equation*}
+无需用括号明确指明两两作直积的次序。因此，若按同构类型来区分群，直积便成为满足交换律和结合律的运算。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:6}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设 \(G\) 是一个群，\(A\) 和 \(B\) 是它的正规子群。若 \(A\cap B=e\) 且 \(AB=G\)，则 \(G\cong A\times B\)。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由 \(AB=G\) 可知，任意元素 \(g\in G\) 均可写成 \(g=ab\)，其中 \(a\in A\)、\(b\in B\)。如果\CJKglue
+\OriginalAnchor{040}%
+还有 \(g=a_1b_1\)，其中 \(a_1\in A\)、\(b_1\in B\)，则 \(ab=a_1b_1\Longrightarrow a_1^{-1}a=b_1b^{-1}\in A\cap B=e\)。所以 \(a_1=a\)、\(b_1=b\)，由此可见，分解 \(g=ab\) 是唯一的。又有 \(A\triangleleft G\Longrightarrow k=a(ba^{-1}b^{-1})=aa'\in A\)，\(B\triangleleft G\Longrightarrow k=(aba^{-1})b^{-1}=b'b^{-1}\in B\)，也就是说，换位子 \(k\in A\cap B=e\) 等于单位元，因而 \(ab=ba\)。
+
+下面定义映射 \(\varphi:G\longrightarrow A\times B\)：定义 \(\varphi(g)=(a,b)\)，其中 \(g=ab\) 为上面所述的唯一分解。根据以上论证，\(\varphi(gg')=\varphi(aba'b')=\varphi(aa'bb')=(aa',bb')=(a,b)(a',b')=\varphi(ab)\varphi(a'b')=\varphi(g)\varphi(g')\)。此外，\(\varphi(ab)=(e,e)\Longleftrightarrow a=e,b=e\)，即 \(\operatorname{Ker}\varphi=e\)。\(\varphi\) 显然是满射。所以 \(\varphi\) 是群同构。\BookProofEnd{}
+
+满足定理 \ref{book:statement:1:4:theorem:6} 条件的群 \(G\) 称为它的子群 \(A,B\) 的*（内）直积*。它与外直积的区别在于，\(G\) 的直因子就是群 \(A,B\) 本身，而不只是它们的同构副本 \(A\times e\)、\(e\times B\)。当然，外直积 \(G=A\times B\) 同时是子群 \(A\times e\)、\(e\times B\) 的内直积。熟悉这一点之后，可以统称为“直积”。
+
+直积的同态具有以下性质。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:7}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设 \(G=A\times B\)，且 \(A_1\triangleleft A\)、\(B_1\triangleleft B\)。则 \(A_1\times B_1\triangleleft G\)，并且 \(G/(A_1\times B_1)\cong(A/A_1)\times(B/B_1)\)。特别地，\(G/A\cong B\)。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(\alpha:A\longrightarrow A/A_1\) 和 \(\beta:B\longrightarrow B/B_1\) 是自然同态。定义映射 \(\varphi:G\longrightarrow(A/A_1)\times(B/B_1)\)，令 \(\varphi(a,b)=(\alpha(a),\beta(b))\)。直接验证可知，\(\varphi\) 是同态，其核为 \(\operatorname{Ker}\varphi=A_1\times B_1\)，像为 \(\operatorname{Im}\varphi=(A/A_1)\times(B/B_1)\)。\BookProofEnd{}
+
+和向量空间理论中的情形类似，不难证明：若 \(G\) 是一个群，\(G_1,\ldots,\allowbreak G_n\) 是它的正规子群，则 \(G\cong\prod_i G_i\) 当且仅当\footnote{\label{trnote:internal-direct-product-map}译者注。此处直积同构指乘法映射 \(\prod_i G_i\to G\) 给出的同构。任意抽象同构不足以推出给定的 \(G_i\) 在 \(G\) 中构成内部直积。}
+\begin{equation*}
+G=\langle G_1,\ldots,G_n\rangle\quad\text{且}\quad G_j\cap\langle G_1,\ldots,\widehat{G_j},\ldots,G_n\rangle=\{e\}
+\end{equation*}
+对所有 \(j\) 成立（\(G_j\) 上方的尖帽表示略去分量 \(G_j\)）。这一条件也可以表述为：\emph{当每个元素都可以且只能写成下面的形式时，\(G\) 是它的正规子群 \(G_1,\ldots,\allowbreak G_n\) 的直积：任给 \(g\in G\)，都有 \(g=g_1\ldots g_n\)，其中 \(g_i\in G_i\)。}群的 \(n\) 个副本（每个都等于 \(H\)）的直积也称为它的 \emph{\(n\) 次直幂}，记为 \(H^n=H\times\ldots\times H\)。在 \(H^n\) 中，有一个特殊的子群，称为\emph{对角子群} \(\Delta=\{(h,h,\ldots,\allowbreak h)\mid h\in H\}\)，它与 \(H\) 同构。
+
+如果在定理 \ref{book:statement:1:4:theorem:6} 中去掉条件 \(B\triangleleft G\)，便得到\emph{半直积}的概念：\(G=AB\)，\(A\cap B=e\)，\(A\triangleleft G\)（有时记作\CJKecglue
+\OriginalAnchor{041}%
+\(G=A\leftthreetimes B\)）。要具体给出半直积，还须说明子群 \(B\) 如何以自同构作用在正规子群 \(A\) 上，通常会逐例说明这个\emph{作用}。
+
+\BookStatementStart\BookStatementLabel{book:statement:1:4:remark:unnumbered:p41}{注记}\textbf{\BookStatementHead{neutral}{注记}。}我们熟悉的许多群都可以表示为直积或半直积。例如，\(S_n\) 是正规子群 \(A_n\) 与 2 阶循环群 \(\langle(12)\rangle\) 的半直积：\(S_n\cong A_n\leftthreetimes Z_2\)。用第 \ref{book:subsection:1:4:2} 小节例 \ref{book:statement:1:4:example:2:p36} 中的记号，可以写出
+\begin{equation*}
+A_4=V_4\leftthreetimes\langle(123)\rangle\cong(Z_2\times Z_2)\leftthreetimes Z_3,
+\end{equation*}
+\begin{equation*}
+S_4=V_4\leftthreetimes S_3\cong(Z_2\times Z_2)\leftthreetimes(Z_3\leftthreetimes Z_2).
+\end{equation*}
+再举一例，仿射变换群 \(A(1,\mathbb R)\)（其变换为 \(\mathbb R\longrightarrow\mathbb R\)，见 [IA I，第 4 章] 或 \mbox{[IA II]}）是平移变换构成的正规子群和子群 \(\operatorname{GL}(1,\mathbb R)\) 的半直积，后一个子群由使点 \(x=0\) 保持不动的一切变换组成。
+
+\setcounter{subsection}{4}
+\subsection[\BookHeading{生成元与定义关系}{生成元与定义关系}]{生成元与定义关系}
+\label{book:subsection:1:4:5}
+群 \(G\) 的生成元系已在 [IA I，第 4 章] 讨论过。这里重提这个问题，是为了换个角度来看一些熟悉的群。由 [IA I，第 4 章] 的结果可知，对循环群无需列出冗长的凯莱表。约定记号
+\setcounter{equation}{2}\begin{equation}\label{book:equation:1:4:3:1}
+C_n=\langle c\mid c^n=e\rangle
+\end{equation}
+给出了抽象循环群 \(C_n\) 的全部必要信息，其阶为 \(n\)。具体来说， \(C_n=\{e,c,c^2,\ldots,\allowbreak c^{n-1}\}\)，并约定 \(c^sc^t=c^{s+t}\) 在 \(s+t<n\) 时成立，\(c^sc^t=c^{s+t-n}\) 在 \(s+t\geqslant n\) 时成立。另一方面，任意循环群都同构于同一个群 \((\mathbb Z,+)\) 的某个同态像。
+
+现在设 \(F_n\) 是任意一个群，单位元为 \(e\)，由 \(n\) 个生成元 \(f_1,\ldots,\allowbreak f_n\) 生成。它的每个元素 \(f\) 都可以写成如下形式（表示可能不唯一）：
+\begin{equation}\label{book:equation:1:4:4:1}
+f=f_{i_1}^{s_1}f_{i_2}^{s_2}\ldots f_{i_k}^{s_k},\qquad i_j\in\{1,2,\ldots,n\},\ s_j\in\mathbb Z,
+\end{equation}
+其中 \(i_j\ne i_{j+1}\)，\(j=1,2,\ldots,\allowbreak k-1\)。总可以通过初等替换 \(f_i^sf_i^t=f_i^{s+t}\)、\(f_i^0=e\) 和 \(f_je=ef_j=f_j\) 得到这种表示。
+
+在式 \eqref{book:equation:1:4:4:1} 中，若各指数 \(s_j\) 非零且相邻的生成元不同，就称这个字为\emph{既约字}。如果每个非空既约字所表示的元素都不同于 \(e\)，则称 \emph{\(F_n\) 是秩为 \(n\)、由 \(n\) 个自由生成元生成的自由群}。群 \(F_n\) 的元素通常称为\emph{字母表} \(\{f_1,f_1^{-1},\ldots,\allowbreak f_n,f_n^{-1}\}\) \emph{上的字}。字 \(f\) 的\emph{既约表示} (4) 及其\emph{长度} \(l(f)=|s_1|+|s_2|+\ldots+|s_k|\) 都是唯一确定的。若两个既约字表示同一个元素，就将第一个字与第二个字的逆相接，并从接缝处逐个消去互逆字母。由自由性，所得既约字必须是\emph{空字} \(e:=\varnothing\)，这只有在原来两个字完全相同时才会发生。固定 \(n\) 后，\footnote{\label{trnote:free-word-reduction}译者注。约化词要先删去零次幂，再合并相邻的同一生成元的幂，反复进行直到相邻生成元不同且各指数非零。自由性要求每个非空约化词都不表示单位元。}\allowbreak
+\OriginalAnchor{042}%
+若两个自由群 \(F_n\) 和 \(G_n\) 分别由自由生成元 \(f_1,\ldots,\allowbreak f_n\) 和 \(g_1,\ldots,\allowbreak g_n\) 生成，则这两个群同构。只需令 \(\Phi(f_i)=g_i\)，\(1\leqslant i\leqslant n\)，并对形如 \eqref{book:equation:1:4:4:1} 的任意字 \(f\) 令
+\begin{equation*}
+\Phi(f)=g_{i_1}^{s_1}g_{i_2}^{s_2}\ldots g_{i_k}^{s_k}
+\end{equation*}
+（\(F_n\) 和 \(G_n\) 的单位元用相同的符号表示）。如果 \(G_n\) 不是自由群，那么 \(\Phi\) 只是一个满同态。它的核 \(\operatorname{Ker}\Phi\) 由满足下述条件的字组成：将每个字母按 \(f_i\mapsto g_i\) 替换后，所得结果为群 \(G_n\) 的单位元。换句话说，这个泛性质断言，映射 \(f_i\mapsto g_i\)（\(1\leqslant i\leqslant n\)）可延拓为满同态 \(\Phi:F_n\longrightarrow G_n\)，其中 \(G_n\) 是任意一个具有 \(n\) 个生成元的群。这个性质也可以用来定义自由群 \(F_n\)，这里不再详谈。
+
+下面给出自由群的几种具体实现。
+
+\(n=1\)。\(F_1\cong(\mathbb Z,+)\) 是秩为 1 的自由阿贝尔群，也就是无限循环群。
+
+\(n=2\)。设 \(\mathbb Z[t]\) 为关于 \(t\) 的整系数多项式环。在特殊线性群 \(\operatorname{SL}(2,\mathbb Z[t])\) 中，考察由以下矩阵生成的子群 \(F\)：
+\begin{equation*}
+A=\begin{pmatrix}1&t\\0&1\end{pmatrix},\qquad B=\begin{pmatrix}1&0\\t&1\end{pmatrix}.
+\end{equation*}
+我们来证明 \(F\) 是自由群。对 \(k\) 作简单的归纳可知，元素
+\begin{equation*}
+W_k=A^{\alpha_1}B^{\beta_1}\ldots A^{\alpha_k}B^{\beta_k},\qquad \alpha_i,\beta_i\ne0,\quad 1\leqslant i\leqslant k,
+\end{equation*}
+可以写成
+\begin{equation*}
+W_k=\begin{pmatrix}
+1+\ldots+\sigma_kt^{2k} & t(\ldots+\sigma_{k-1}\alpha_kt^{2(k-1)})\\
+t(\ldots+\alpha_1^{-1}\sigma_kt^{2(k-1)}) & 1+\ldots+\alpha_1^{-1}\sigma_{k-1}\alpha_kt^{2(k-1)}
+\end{pmatrix},
+\end{equation*}
+其中 \(\sigma_k=\alpha_1\beta_1\ldots\alpha_k\beta_k\)，省略号表示关于 \(t\) 的次数较低的单项式。显然 \(W_k\ne E\)。要验证群 \(F\) 的自由性，只需考察任意非空既约字。这样的字必形如 \(B^\beta A^\alpha\ne E\) 或 \(W=B^\beta W_kA^\alpha\)。若 \(W=E\)，则 \(W_k=B^{-\beta}A^{-\alpha}\)，但这一等式不可能成立（当 \(k>1\) 时比较次数，当 \(k=1\) 时直接检验）。\BookMarginHint{5}\footnote{\label{trnote:free-matrix-group-nonempty-reduced-word}译者注。底本说的是「群的任意元素」。这里检验的是每个非空既约字在代入生成矩阵后是否都与单位矩阵不同。空字所表示的单位元也属于该群。}
+
+再稍加论证可知，令 \(t=m\)，其中 \(m\) 是任取的整数且满足 \(\geqslant2\)，所得的群 \(F\) 仍是自由群。\BookMarginHint{6}
+
+现在给出下面的定义。
+
+\BookStatementStart\BookStatementLabel{book:statement:1:4:definition:unnumbered}{定义}\textbf{\BookStatementHead{definition}{定义}。}设 \(F_n\) 是一个自由群，具有 \(n\) 个自由生成元 \(f_1,\ldots,\allowbreak f_n\)。设 \(S=\{w_i,\ i\in I\}\) 是由某些元素 \(w_i(f_1,\ldots,\allowbreak f_n)\in F_n\) 构成的集合，且 \(K=\langle S^{F_n}\rangle\) 是最小的\CJKglue
+\OriginalAnchor{043}%
+正规子群，它在 \(F_n\) 中且包含 \(S\)，也就是所有包含 \(S\) 的正规子群的交。若\emph{群 \(G\)} 有 \(n\) \emph{个生成元} \(a_1,\ldots,\allowbreak a_n\)，\emph{满足关系} \(w_i(a_1,\ldots,\allowbreak a_n)=e\)（\(i\in I\)），而且存在满同态 \(\pi:F_n\longrightarrow G\)，其核为 \(K\)，并满足 \(\pi(f_k)=a_k\)（\(1\leqslant k\leqslant n\)），则称这个群由这些生成元和关系\emph{呈示}。这时记作
+\begin{equation*}
+G=\langle a_1,\ldots,a_n\mid w_i(a_1,\ldots,a_n)=e,\ i\in I\rangle
+\end{equation*}
+如果 \(G\) 满足 \(\operatorname{Card}I<\infty\)，便称它为\Term{有限呈示群}{finitely presented group}。
+
+群 \(F_n\) 本身“没有关系”，这也解释了它为何叫自由群。由定义可知，任意一个群 \(H\)，若有 \(n\) 个生成元 \(b_1,\ldots,\allowbreak b_n\)，它们满足相同的关系 \(w_i(b_1,\ldots,\allowbreak b_n)=e\)（\(i\in I\)），也可能另外满足别的关系，那么它就是群 \(G\) 的同态像。特别地，\(|H|\leqslant|G|\)。更换生成元和关系，同一个群通常可以有许多不同的呈示，但对给定的群 \(G\)，有时连找出一个呈示也不容易。尤其重要的是，不存在一种通用算法，能判断任意有限呈示群是否有限、它的两个字是否相等，等等。组合群论针对这些问题发展出了大量方法。现在先看两个例子，其中上述问题都能彻底解决。
+
+\BookStatementStart\setcounter{bookexample}{0}\BookNumberedStatement{example}{book:statement:1:4:example:1:p43}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}}（\emph{二面体群}）。群 \(G=\langle a,b\mid a^3=b^2=abab=e\rangle\) 由两个生成元和三个关系给出，其阶满足 \(|G|\leqslant6\)，因为 \(ba=a^{-1}b^{-1}=(a^3)^{-1}a^2b\cdot(b^2)^{-1}=a^2b\)，而 \(G\) 至多包含元素 \(e,a,a^2,b,ab,a^2b\)。置换 \((123)\)、\((12)\) 生成 \(S_3\)，且满足关系 \((123)^3=(12)^2=(123)(12)(123)(12)=e\)，所以映射 \(\varphi:G\longrightarrow S_3\)（由 \(a\mapsto(123)\)、\(b\mapsto(12)\) 定义）给出同构 \(G\cong S_3\)。由此可见，对称群 \(S_3\) 可以用两个生成元和三个关系呈示。回顾一下，\(S_3\) 也就是正三角形的全体对称变换组成的群。
+
+正 \(n\) 边形 \(P_n\) 的全体对称变换组成的群称为\emph{二面体群}，记为 \(D_n\)。旋转
+\begin{equation*}
+\mathcal A=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}
+\end{equation*}
+指在多边形所在平面内绕其中心转过 \(\theta=2\pi/n\) 角，中心 \(O\) 取为直角坐标系的原点。这个旋转生成循环群 \(\langle\mathcal A\rangle\)，其阶为 \(n\)。\(D_n\) 还包含反射 \(\mathcal B=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\)，即多边形 \(P_n\) 关于通过中心和一个顶点的轴的反射（见图 \ref{book:figure:02}）。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{02}{}
+\end{minipage}\end{figure}
+
+按定义，\(\mathcal B^2=e\)。以下不同的对称变换
+\begin{equation}\label{book:equation:1:4:5:1}
+e,\mathcal A,\mathcal A^2,\ldots,\mathcal A^{n-1},\qquad
+\mathcal B,\mathcal A\mathcal B,\ldots,\mathcal A^{n-1}\mathcal B
+\end{equation}
+\OriginalAnchor{044}
+共有 \(2n\) 个，它们就是群 \(D_n\) 的全部元素。事实上，任何对称变换都由它对顶点 \(1,2,\ldots,\allowbreak n\) 的作用，其中这些顶点属于多边形 \(P_n\)确定。若某个变换将 \(1\) 变为 \(k\)，它或者像 \(\mathcal A^{k-1}\) 一样保持顶点的循环次序，或者像 \(\mathcal A^{k-1}\mathcal B\) 一样将这个次序反转。
+
+因此，\(D_n\) 除了式 \eqref{book:equation:1:4:5:1} 所列元素外没有别的元素。注意，变换 \(\mathcal B\mathcal A\) 与 \(\mathcal A^{n-1}\mathcal B\) 相同，因为这两个变换都反转顶点的次序，并将 \(1\) 变到 \(n\)。由此得到关系
+\begin{equation*}
+\mathcal A^n=e,\qquad \mathcal B^2=e,\qquad \mathcal A\mathcal B\mathcal A\mathcal B=e.
+\end{equation*}
+这表示 \(D_n\) 是下面这个群的同态像：
+\begin{equation*}
+G=\langle a,b\mid a^n=b^2=abab=e\rangle.
+\end{equation*}
+不过，和 \(n=3\) 时一样，可得 \(ba=a^{n-1}b\)。因此字母表 \(\{a,a^{-1},b,b^{-1}\}\) 上的任何字都可以化为 \(a^i\) 或 \(a^ib\)，其中 \(0\leqslant i\leqslant n-1\)。于是 \(|G|\leqslant2n\)。由前面的结论，必有同构 \(G\cong D_n\)。这样就得到了二面体群的一组生成元和定义关系。我们将 \(G\) 与 \(D_n\) 等同：
+\begin{equation*}
+D_n=\langle a,b\mid a^n=e,\ b^2=e,\ (ab)^2=e\rangle.
+\end{equation*}
+由于 \(\langle a\rangle\triangleleft D_n\)，且 \(D_n/\langle a\rangle\) 是循环群，由定理 \ref{book:statement:1:4:theorem:5} 可知，\(D_n\) 的换位子群 \(D_n'\) 满足 \(D_n'\subset\langle a\rangle\)。又有 \(a^2=aba^{-1}b^{-1}=(a,b)\in D_n'\)。当 \(n\) 为奇数时，\(D_n'=\langle a\rangle\)。当 \(n\) 为偶数时，\(D_n/\langle a^2\rangle=\langle\overline a,\overline b\rangle\) 是两个 2 阶循环群的直积，由此得到 \(D_n'=\langle a^2\rangle\)。\(n\) 的奇偶性也决定了中心 \(Z(D_n)\)（也就是群 \(D_n\) 的中心）和共轭类数 \(r\)。下面列出相应的表，结果不难验证：
+\begin{equation*}
+n=2m,\quad D_n'=\langle a^2\rangle,\ (D_n:D_n')=4,\ Z(D_n)=\langle a^m\rangle,\ r=m+3,
+\end{equation*}
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}}
+\textbf{1} & \textbf{1} & \textbf{2} & \textbf{\(\ldots\)} & \textbf{2} & \textbf{\(m\)} & \textbf{\(m\)}\\
+\hline
+\(e\) & \(a^m\) & \(a\) & \(\ldots\) & \(a^{m-1}\) & \(b\) & \(ab\)\\
+\end{longtable}\endgroup
+\begin{equation*}
+n=2m+1,\quad D_n'=\langle a\rangle,\ (D_n:D_n')=2,\ Z(D_n)=e,\ r=m+2,
+\end{equation*}
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}}
+\textbf{1} & \textbf{2} & \textbf{\(\ldots\)} & \textbf{2} & \textbf{2} & \textbf{\(n\)}\\
+\hline
+\(e\) & \(a\) & \(\ldots\) & \(a^{m-1}\) & \(a^m\) & \(b\)\\
+\end{longtable}\endgroup
+各共轭类的代表元列在下行，各类的元素个数列在上行。
+
+需要强调的是，定义关系的形式（即 \(w_i=e\) 左边的形式）很大程度上取决于怎样选择生成元系。例如，二面体群 \(D_n\) 可由关于两条相交直线的反射生成，条件是这两条直线的夹角为 \(\pi/n\)。因此
+\begin{equation*}
+D_n=\langle g_1,g_2\mid g_1^2=g_2^2=(g_1g_2)^n=e\rangle.
+\end{equation*}
+沿用前面的呈示，可以取 \(g_1=ab\)、\(g_2=b\)。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:4:example:2:p44}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}}（\emph{四元数群}）。与上例不同，这里一开始就用生成元与关系定义四元数群 \(Q_8\)：
+\begin{equation*}
+Q_8=\langle a,b\mid a^4=e,\ b^2=a^2,\ bab^{-1}=a^{-1}\rangle.
+\end{equation*}
+\OriginalParagraphAnchor{045}%
+仍有 \(ba=a^{-1}b=a^3b\)，又由于 \(b^2=a^2\)，字母表 \(\{a,a^{-1},b,b^{-1}\}\) 上的任意字都可以化为 \(a^sb^t\)，其中 \(0\leqslant s\leqslant3\)、\(0\leqslant t\leqslant1\)。所以 \(|Q_8|\leqslant8\)。
+
+能否断言 \(|Q_8|=8\)？可以，不过需要先找出一个有 8 个元素的群，它由两个生成元生成，而且这两个生成元满足与 \(a,b\) 相同的关系。第 \ref{book:section:1:1} 节习题 \ref{book:statement:1:1:exercise:3} 中见过的四元数单位 \(\mathbf i,\mathbf j,\mathbf k\) 就生成这样的群，四元数群也由此得名。下列矩阵也生成这样的群：
+\begin{equation*}
+A=\begin{pmatrix}i&0\\0&-i\end{pmatrix},\quad
+B=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\qquad (i=\sqrt{-1}).
+\end{equation*}
+确实，
+\begin{equation*}
+A^4=E,\quad B^2=A^2,\quad BAB^{-1}=A^{-1},
+\end{equation*}
+\begin{equation*}
+\langle A,B\rangle=\left\{
+\pm\begin{pmatrix}1&0\\0&1\end{pmatrix},
+\pm\begin{pmatrix}i&0\\0&-i\end{pmatrix},
+\pm\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+\pm\begin{pmatrix}0&i\\i&0\end{pmatrix}
+\right\}.
+\end{equation*}
+在第 \ref{book:section:1:1} 节习题 \ref{book:statement:1:1:exercise:3} 中已经见过这些矩阵。那里其实就是要求验证映射 \(a\mapsto A\)、\(b\mapsto B\) 确定同构 \(Q_8\cong\langle A,B\rangle\)。注意 \(a^2\in Z(Q_8)\)。又由于非阿贝尔群模中心所得的商群不可能是循环群（见定理 \ref{book:statement:1:4:theorem:5} 证明后的注记），所以 \(\langle a^2\rangle=Z(Q_8)\)。4 阶群都是阿贝尔群，再由上面已知该商群不是循环群，便有 \(Q_8/Z(Q_8)\cong V_4\) 是两个 2 阶循环群的直积。于是换位子群 \(Q_8'\) 与 \(Z(Q_8)\) 相同，且 \((Q_8:Q_8')=4\)。下表列出它的共轭类：
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}}
+\textbf{1} & \textbf{1} & \textbf{2} & \textbf{2} & \textbf{2}\\
+\hline
+\(e\) & \(a^2\) & \(a\) & \(b\) & \(ab\)\\
+\end{longtable}\endgroup
+上面举了有限呈示群的几个最简单的例子。有限呈示群在数学的许多领域都会出现，例如可以是某个流形的基本群。与它们有关的不少问题至今仍未解决。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:1:4:exercise:1}回顾 [IA I，第 4 章第 2 节第 4 小节] 中内自同构 \(I_a:g\mapsto aga^{-1}\) 和群 \(\operatorname{Inn}(G)\subset\operatorname{Aut}(G)\) 的定义。证明 \(\operatorname{Inn}(G)\triangleleft\operatorname{Aut}(G)\) 且 \(\operatorname{Inn}(G)\cong G/Z(G)\)，其中 \(Z(G)\) 是群 \(G\) 的中心。商群 \(\operatorname{Out}(G)=\operatorname{Aut}(G)/\operatorname{Inn}(G)\) 称为\emph{外自同构群}。
+
+\BookExerciseStart{2}{}{book:statement:1:4:exercise:2}设 \(H\) 和 \(K\) 是群 \(G\) 的子群。证明
+\begin{equation*}
+|HK|\cdot|H\cap K|=|H|\cdot|K|
+\end{equation*}
+\BookExerciseContinue{}（类似向量空间理论中的一个公式）。进一步证明，集合 \(HK\) 是子群，当且仅当 \(HK=KH\)。当 \(K\triangleleft G\) 时，这一条件自动成立。
+
+\BookExerciseStart{3}{}{book:statement:1:4:exercise:3}为对称群 \(S_4\) 列出下表，
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}}
+\textbf{1} & \textbf{3} & \textbf{6} & \textbf{8} & \textbf{6}\\
+\hline
+\(e\) & \((12)(34)\) & \((12)\) & \((123)\) & \((1234)\)\\
+\end{longtable}\endgroup
+\BookExerciseContinue{}与刚才几个例子中的表类似。任意群的正规子群都是该群的一些共轭\CJKglue
+\OriginalAnchor{046}%
+类的并。利用这一点，重新确定例 2 中列出的群 \(S_4\) 的正规子群。
+
+\BookExerciseStart{4}{}{book:statement:1:4:exercise:4}证明 \(Z(A\times B)=Z(A)\times Z(B)\)。
+
+\BookExerciseStart{5}{}{book:statement:1:4:exercise:5}若 \(K_1,K_2\triangleleft G\)、\(K_1\cap K_2=e\)，则 \(G\) 与 \((G/K_1)\times(G/K_2)\) 的某个子群同构。这一结论成立吗？
+
+\BookExerciseStart{6}{}{book:statement:1:4:exercise:6}设 \(K\triangleleft G=A\times B\)。证明以下结论：子群 \(K\) 是阿贝尔群，或者交 \(K\cap A\)、\(K\cap B\) 中至少有一个非平凡。举一个群 \(A\times B\) 的例子，要求它有非平凡正规子群 \(K\)，并且 \(K\cap A=e\)、\(K\cap B=e\)。由此可见，\(K\triangleleft A\times B\) 一般不能推出 \(K=(K\cap A)\times(K\cap B)\)。
+
+\BookExerciseStart{7}{}{book:statement:1:4:exercise:7}四元数群 \(Q_8\) 能否表示成它的两个真子群的半直积？
+
+\BookExerciseStart{8}{}{book:statement:1:4:exercise:8}证明 \(H\triangleleft Q_8\) 对任意真子群 \(H\subset Q_8\) 成立。
+
+\BookExerciseStart{9}{}{book:statement:1:4:exercise:9}证明群 \(D_4\) 与 \(Q_8\) 不同构。
+
+\BookExerciseStart{10}{}{book:statement:1:4:exercise:10}证明 \(\operatorname{Aut}(D_4)\cong D_4\)（由于 \(|Z(D_4)|=2\)，由习题 \ref{book:statement:1:4:exercise:1} 可知 \(|\operatorname{Out}(D_4)|=2\)）。
+
+\BookExerciseStart{11}{}{book:statement:1:4:exercise:11}把 \(1\) 的所有 \(p^i\) 次复根合在一起，其中 \(i=0,1,2,\ldots\)，便得到无限群 \(C(p^\infty)\)。这个群称为\emph{拟循环群}，因为其中任意有限多个元素都生成一个循环群。验证这一点，并证明
+\begin{equation*}
+C(p^\infty)=\langle a_1,a_2,a_3,\ldots\mid a_1^p=1,\ a_{i+1}^p=a_i;\ i=1,2,3,\ldots\rangle.
+\end{equation*}
+\BookExerciseStart{12}{}{book:statement:1:4:exercise:12}（J. Monthly，第 80 卷第 9 期，1973 年。）设
+\begin{equation*}
+G=\langle a,b\mid aba=ba^2b,\ a^3=e,\ b^{2n-1}=e\rangle,
+\end{equation*}
+\BookExerciseContinue{}其中 \(n\in\mathbb N\)。证明对于任意给定的 \(n\)，都有 \(b=e\)，从而 \(G=\langle a\mid a^3=e\rangle\) 实际上是 3 阶循环群。\footnote{\label{trnote:cyclic-presentation-exercise-parameter}译者注。底本要求证明 \(n=1\)。关系 \(b^{2n-1}=e\) 只说明 \(b\) 的阶整除 \(2n-1\)，而证明 \(b=e\) 对所有正整数 \(n\) 都成立。}
+
+\BookExerciseStart{13}{}{book:statement:1:4:exercise:13}构造一个单同态 \(f:S_n\longrightarrow\operatorname{GL}(n)\)，使每个矩阵 \(f(\pi)\) 在 \(\pi\in S_n\) 时满足 \(\det f(\pi)=\varepsilon_\pi\)。
+
+\BookExerciseContinue{}形如 \(f(\pi)\)（\(\pi\in S_n\)）的矩阵称为\emph{置换矩阵}。\(f\) 在 \(A_n\) 上的限制是到 \(\operatorname{SL}(n,\mathbb R)\) 的单同态。用复合映射 \(f\circ L\)，即先作 \(L:G\longrightarrow S_n\)（凯莱定理）再作 \(f:S_n\longrightarrow\operatorname{GL}(n)\)，便得到单同态 \(G\longrightarrow\operatorname{GL}(n)\)。这种构造适用于任意有限群 \(G\)。
+
+\BookExerciseContinue{}明确写出映射 \(f\) 在 \(n=3\) 时的形式。
+
+\BookExerciseStart{14}{}{book:statement:1:4:exercise:14}补全以下形式定义，其中\emph{自由群} \(F_n\) 的秩为 \(n\)。取字母表 \(A=\{a_1,a_1^{-1},\ldots,\allowbreak a_n,a_n^{-1}\}\)，其中 \(a_1^{-1},\ldots,\allowbreak a_n^{-1}\) 分别是 \(a_1,\ldots,\allowbreak a_n\) 的逆字母。令 \(S\) 为用这 \(2n\) 个字母写成的所有有限长字符串，包括由 \(e:=\varnothing\) 表示的零长度空字。每个字符串称为一个“字”，其中字母可以重复。所谓\emph{乘积} \(uv\)，对任意两个字 \(u,v\) 而言，就是把字 \(v\) 接在字 \(u\) 的末尾。字 \(u=a_{i_1}^{\varepsilon_1}\ldots a_{i_m}^{\varepsilon_m}\)（\(\varepsilon_k=\pm1\)，\(k=1,\ldots,\allowbreak m\)）的\emph{逆}定义为 \(u^{-1}=a_{i_m}^{-\varepsilon_m}\ldots a_{i_1}^{-\varepsilon_1}\)，另取 \(e^{-1}=e\)。在 \(S\) 上定义等价关系 \(\sim\)：如果有限次施行下列初等变换可以将两个字中的一个化为另一个，它们就等价。\footnote{\label{trnote:free-group-exercise-empty-word}译者注。底本把 \(e\) 写作额外字母。按此处约定，涉及 \(e\) 的等式均以零长度空字解释，因此取逆的定义涵盖所有字。}
+\begin{equation*}
+ee\sim e,
+\end{equation*}
+\begin{equation*}
+a_ia_i^{-1}\sim e,\qquad a_i^{-1}a_i\sim e,
+\end{equation*}
+\begin{equation*}
+a_ie\sim a_i,\qquad a_i^{-1}e\sim a_i^{-1},
+\end{equation*}
+\begin{equation*}
+ea_i\sim a_i,\qquad ea_i^{-1}\sim a_i^{-1}.
+\end{equation*}
+\BookExerciseContinue{}\OriginalAnchor{047}每个等价类恰含一个“既约”（最短）的字。字的乘法在关系 \(\sim\) 的等价类上诱导出满足结合律的乘法，字的逆也在等价类上诱导出取逆运算。“空”字 \(e\) 的等价类是单位元。这些等价类连同上述乘法恰好构成自由群 \(F_n\)，有 \(n\) 个自由生成元 \(a_1,\ldots,\allowbreak a_n\)（\emph{秩为} \(n\) \emph{的自由群}）。
+
+\BookExerciseContinue{}\BookStatementLabel{book:statement:1:4:example:unnumbered:p47}{例}\textbf{\BookStatementHead{neutral}{例}。}一只小猫带着一个线轴，沿着绕住两根柱子的“8”字形来回跑，每圈新线都叠在前一圈上。小猫到达两柱间的中央时，可以任意改变行进方向。小猫每次从中央出发并回到中央，所走过的这类路径可以解释为秩为 2 的自由群 \(F_2\) 的元素。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{03}{}
+\end{minipage}\end{figure}
+
+\BookExerciseContinue{}将线拉紧，然后去掉平凡回路 \(aa^{-1}\)、\(a^{-1}a\)、\(bb^{-1}\)、\(b^{-1}b\)，就得到与既约字相应的路线。图 \ref{book:figure:03} 为便于辨认，将路段 \(a\) 与 \(a^{-1}\)、\(b\) 与 \(b^{-1}\) 分别画成几何上不同的路线。这个例子将 \(F_2\) 实现为双纽线上的一族“同伦等价路径”类（拓扑学术语）。按这个意义，见答案与解答部分第 3.3.2 题说明中的图 \ref{book:figure:06}，其中花瓣形曲线的基本群是自由群 \(F_5\)。

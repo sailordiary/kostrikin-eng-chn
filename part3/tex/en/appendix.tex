@@ -1,0 +1,194 @@
+\chapter[\BookHeading{Appendix: Unsolved Problems}{Appendix: Unsolved Problems}]{Appendix: Unsolved Problems}
+\OriginalAnchor{248}
+\section*{1. Classification of finite simple groups}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{1. Classification of finite simple groups}{1. Classification of finite simple groups}}
+\BookAnchor{open-problem:1}
+This classical problem is generally regarded as solved. Every finite simple group, apart from the cyclic groups of prime order, is isomorphic to an alternating group, a group of Lie type, or a sporadic group. We omit the definitions here. There are 26 sporadic simple groups, including the Monster \(M\), mentioned in the introduction to Chapter \ref{book:chapter:2}. It is also denoted \(M=F_1\), a designation honoring Norton and Fischer. D. Gorenstein gives an excellent survey in \emph{Finite Simple Groups: An Introduction to Their Classification} (Moscow, Mir, 1985). The promised proof, several thousand pages long, has yet to appear in full, and work continues. Even if the proof is found to have no serious gaps, it will remain inaccessible to most mathematicians. The strength of mathematics lies in its unity. A way may yet be found to give convincing and readily verifiable arguments for results achieved over many years.
+
+The general course of research on finite simple groups was set by the celebrated theorem of J. Thompson and W. Feit (1962) that every group of odd order is solvable. Its proof occupied 255 journal pages. Later work made it more transparent (see, for example, H. Bender and G. Glauberman, \emph{Local Analysis for the Odd Order Theorem}, Cambridge University Press, 1994), though it has yet to be shortened to a hundred pages. The problem can be reformulated in a deceptively simple way. The existence of a nonsolvable finite group of odd order would give a nontrivial group \(G\) of odd order equal to its derived subgroup. If \(G=G'\), the corollary to Theorem 7, Chapter \ref{book:chapter:4}, § \ref{book:section:4:4} gives the identity
+
+\begin{equation*}\label{book:equation:0:0:star:1}
+|G|\cdot\prod_{i=1}^r K_i=\left(\prod_{i=1}^r|\mathcal K_i|\right)\sum_{j=1}^rK_j.
+\tag{*}
+\end{equation*}
+Identity \eqref{book:equation:0:0:star:1} comes from character theory. For a group of odd order we can reduce it modulo 2 and work over a field of characteristic 2, where it takes an even simpler form.
+
+\begin{equation*}\label{book:equation:0:0:starstar:1}
+\prod_{i=1}^r K_i=\sum_{j=1}^r K_j.
+\tag{**}
+\end{equation*}
+\OriginalParagraphAnchor{249}%
+We need “only” show that identities \eqref{book:equation:0:0:star:1} and \eqref{book:equation:0:0:starstar:1} cannot both hold in a nontrivial finite group of odd order. Character theory alone cannot establish this.
+
+\leavevmode\BookAnchor{open-note:1}\textbf{Translator’s note (3 December 2026).} The classification of finite simple groups is complete. The two volumes by Aschbacher and Smith, published in 2004, supplied the quasithin case in the first-generation proof. Feit and Thompson’s odd-order theorem appeared in 1963, and the full Coq formalization by Gonthier and collaborators appeared in 2013. In October 2026, Axiom Math released a Lean 4 formalization of the classification theorem, following primarily the first-generation proof. Neither (*) nor (**) holds for a nontrivial finite group of odd order. By the odd-order theorem, such a group has a cyclic quotient of odd prime order. Under a nontrivial one-dimensional character of this quotient in the relevant characteristic, each class sum on the left has nonzero image, while the sum of all group elements on the right has image zero. The trivial group satisfies both identities.
+
+\textbf{References.} M. Aschbacher, S. D. Smith, \emph{The Classification of Quasithin Groups}, vols. I–II, Mathematical Surveys and Monographs 111–112, American Mathematical Society, 2004. W. Feit, J. G. Thompson, “Solvability of groups of odd order,” \emph{Pacific Journal of Mathematics} 13 (1963), 775–1029. G. Gonthier et al., “A Machine-Checked Proof of the Odd Order Theorem,” \emph{Interactive Theorem Proving} (ITP 2013), Lecture Notes in Computer Science 7998, Springer, 2013, 163–179. Axiom Math, “Formalizing the Enormous Theorem,” 26 October 2026. The Lean statement is in the GitHub repository AxiomMath/CFSG, commit 69cb972f, file Comparator/Solution.lean, lines 9–13.
+
+\section*{2. Fixed-point-free automorphisms}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{2. Fixed-point-free automorphisms}{2. Fixed-point-free automorphisms}}
+\BookAnchor{open-problem:2}
+As noted in Part I, Chapter 4, § 2, the group \(\operatorname{Aut}(G)\), or even an individual element \(\varphi\in\operatorname{Aut}(G)\), can provide important information about \(G\). If
+
+\begin{equation*}
+a\ne e\Longrightarrow\varphi(a)\ne a,
+\end{equation*}
+we call \(\varphi\) a \emph{fixed-point-free automorphism}. Thompson’s theorem on the nilpotency of a finite group \(G\) with a fixed-point-free automorphism of prime order \(p\) had many consequences and raised the question of how large the nilpotency class \(n\) of \(G\) can be. For \(p=2\) the group \(G\) is abelian. Write \(n(p)\) for the maximum nilpotency class of such a group. Kostrikin and Kreknin proved that \(n(p)<p^p\). For odd primes \(p\), the conjecture originating with Higman gives the value
+
+\begin{equation*}
+n(p)=\frac{p^2-1}{4}.
+\end{equation*}
+The conjecture holds for \(p=3,5\) and apparently also for \(p=7\), according to computer calculations. It would be worthwhile to confirm those calculations and improve the general bound. A more important conjecture asserts solvability for a finite group admitting a fixed-point-free automorphism of arbitrary order. No direct approach to a proof is known at present.
+
+\leavevmode\BookAnchor{open-note:2}\textbf{Translator’s note (3 December 2026).} Rowley proved in 1995 that a finite group with an automorphism fixing only the identity is solvable. The automorphism may have arbitrary order, and its order need not be coprime to the group order. The optimal nilpotency bound in prime order is a separate question. Khukhro’s lectures record the values \(12\) and \(30\) at \(p=7,11\), respectively, for the corresponding Higman function for Lie rings. The equality \(h(p)=(p^2-1)/4\) for general odd primes remains unresolved. Burde and Moens give the general bound for the Kreknin–Kostrikin result as \((p-1)^{2^{p-1}}\).
+
+\textbf{References.} P. Rowley, “Finite groups admitting a fixed-point-free automorphism group,” \emph{Journal of Algebra} 174 (1995), 724–727. E. I. Khukhro, \emph{Linear Methods in the Study of Automorphisms}, University of Manchester, 2012, “Open problems: Higman function”. D. Burde, W. A. Moens, “Finite groups with a fixed-point-free automorphism satisfying an irreducible identity,” arXiv:2611.25886 (2026), introduction.
+
+\section*{3. A strange Lie algebra}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{3. A strange Lie algebra}{3. A strange Lie algebra}}
+\BookAnchor{open-problem:3}
+Does there exist an infinite-dimensional Lie algebra \(L\) all of whose nonzero proper subalgebras are one-dimensional? If so, every pair of nonproportional elements would generate \(L\).
+
+\begin{equation*}
+\dim\langle a,b\rangle_F=2\Longrightarrow L=\operatorname{Lie}(a,b).
+\end{equation*}
+The base field \(F\) may be arbitrary, for example \(\mathbb C\). Group theory has an analogue. For a sufficiently large prime \(p\), A. Yu. Olshanskii constructed an infinite \(p\)-group all of whose nontrivial proper subgroups are cyclic of order \(p\).
+
+\leavevmode\BookAnchor{open-note:3}\textbf{Translator’s note (3 December 2026).} The question asks for an infinite-dimensional Lie algebra in which every nonzero proper Lie subalgebra is one-dimensional. Any two linearly independent elements must then generate the whole algebra. The algebra must be simple, since any nonzero proper ideal \(Fa\) would span a proper two-dimensional subalgebra together with any \(b\notin Fa\). The existence of such an infinite-dimensional Lie algebra remains open. Zusmanovich proved that over an algebraically closed field every restricted Lie algebra of dimension greater than one contains a two-dimensional Lie subalgebra. He conjectured that every infinite-dimensional restricted Lie algebra over an arbitrary field also has such a subalgebra.
+
+\textbf{References.} P. Zusmanovich, “On Lie \(p\)-algebras of cohomological dimension one,” \emph{Indagationes Mathematicae} 30 (2019), 288–299. See arXiv:1601.00352v4, Lemma 1.6, Conjecture 2.4 and the discussion following it.
+
+\section*{4. The Burnside problem}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{4. The Burnside problem}{4. The Burnside problem}}
+\BookAnchor{open-problem:4}
+Let \(F_2=\operatorname{Gr}(x,y)\) be the free group on the generators \(x,y\), and let \(F_2^n\) be the normal subgroup generated by the \(n\)th powers \(w^n\) of all \(w\in F_2\). Is the free Burnside group \(B(n)=F_2/F_2^n\) finite or infinite? For \(n=2,3,4,6\) the group is finite, and for sufficiently large \(n\) it is infinite. The smallest value for which the answer is unknown is \(n=5\). A partial reformulation is as follows.
+
+\OriginalParagraphAnchor{250}%
+Put
+
+\begin{equation*}
+\begin{gathered}
+(x,y;1):=(x,y)=xyx^{-1}y^{-1},\\
+(x,y;s+1):=((x,y;s),y).
+\end{gathered}
+\end{equation*}
+Do there exist elements \(w_i(x,y)\) and an integer \(m\) for which the following relation holds in \(F_2\)?
+
+\begin{equation*}
+(x,y;6)=\prod_{i=1}^m w_i(x,y)^5\ ?
+\end{equation*}
+If no such elements exist, the Burnside group \(B(5)\) is infinite. If they do, \(B(5)\) has an interesting Engel property.
+
+For reference, recall the following identities.
+
+\begin{equation*}
+\begin{gathered}
+(x,y;1)=(xy)^2(y^{-1}x^{-1}y)^2(y^{-1})^2,\\
+(x,y;2)=(xyx^{-1}y^{-1}x^{-1})^3(xyx)^3(x^{-1}y^{-1})^3.
+\end{gathered}
+\end{equation*}
+In the free group \(F_2\) one has a power decomposition of the form
+
+\begin{equation*}
+(x,y;5)=\prod_{i=1}^m w_i(x,y)^4.
+\end{equation*}
+In 1981 Havas used a computer to find such a relation with \(m=250\). Later A. V. Korlyukov combined computer and hand calculations to obtain \(m=28\), with a relation that can be verified by hand. What is the least value \(m=m(4)\), and what should we expect for \(n=5\)?
+
+\leavevmode\BookAnchor{open-note:4}\textbf{Translator’s note (3 December 2026).} The finiteness of the free Burnside group \(B(2,5)\) on two generators of exponent \(5\) remains unresolved. The known order \(5^{34}\) is that of its largest finite quotient \(B_0(2,5)\). Whether the sixth Engel word is a product of fifth powers in the free group also remains unresolved. Barmak’s Corollary 9 excludes a product of two fifth powers, and his Proposition 66 gives a product of three fifth powers in the free metabelian group. Corollary 9 also excludes a product of two fourth powers for the fifth Engel word. Together with Korlyukov’s construction cited in the text this gives \(3\leq m(4)\leq 28\). The equality defining this minimum is tested in the free group. For large exponents, a 2026 preprint by Judin and Rocca reports that the range of odd exponents for which infinitude is known can be extended down to \(n\geq 491\), for at least two generators.
+
+\textbf{References.} A. A. Kuznetsov, A. S. Kuznetsova, “Computation of the center of the Burnside group \(B_0(2,5)\),” \emph{Prikl. Diskr. Mat. Suppl.}, no. 18 (2025), 270–273. J. A. Barmak, “The winding invariant,” arXiv:1904.10072v2 (2019), Corollary 9 and Proposition 66. E. Judin, S. Rocca, “Free Burnside groups of odd exponent: from 557 to 491,” arXiv:2611.40101v1 (2026).
+
+\section*{5. Finite groups of polynomial automorphisms}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{5. Finite groups of polynomial automorphisms}{5. Finite groups of polynomial automorphisms}}
+\BookAnchor{open-problem:5}
+Let \(G\) be a finite subgroup of the polynomial automorphism group \(\operatorname{Aut}(\mathbb C^n)\). Is \(G\) conjugate in \(\operatorname{Aut}(\mathbb C^n)\) to a finite subgroup of \(\mathrm{GL}(n,\mathbb C)\)? For \(n=2\) it is, by the theorem of Gizatullin and Danilov. For \(n\geqslant3\) the question remains open (Mikio Furushima, \emph{Tôhoku Math. J.} 35(3), 1983, 415–424).
+
+\leavevmode\BookAnchor{open-note:5}\textbf{Translator’s note (3 December 2026).} The positive answer in dimension two still holds. Freudenburg and Moser-Jauslin constructed a polynomial action of \(S_3\) on \(\mathbb C^4\) that cannot be linearized by a polynomial change of coordinates. This gives a four-dimensional counterexample to the original question. Whether every polynomial action of a finite group on \(\mathbb C^3\) is linearizable remains open. Kraft and Russell proved linearizability for faithful regular actions of nonfinite reductive algebraic groups on \(\mathbb C^3\).
+
+\textbf{References.} M. Furushima, “Finite groups of polynomial automorphisms in \(\mathbb C^n\),” \emph{Tohoku Mathematical Journal} 35 (1983), 415–424. G. Freudenburg, L. Moser-Jauslin, “A nonlinearizable action of \(S_3\) on \(\mathbb C^4\),” \emph{Annales de l’Institut Fourier} 52 (2002), 133–143. H. Kraft, P. Russell, “Families of group actions, generic isotriviality, and linearization,” \emph{Transformation Groups} 19 (2014), 779–792, Theorem A.
+
+\section*{6. Simply reducible groups}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{6. Simply reducible groups}{6. Simply reducible groups}}
+\BookAnchor{open-problem:6}
+Wigner calls these \(SR\)-groups. A finite group \(G\) is an \emph{\(SR\)-group} if
+
+\begin{equation*}
+\sum_{g\in G}f(g)^3=\sum_{g\in G}|C_G(g)|^2,
+\end{equation*}
+where
+
+\begin{equation*}
+f(g)=\operatorname{Card}\{x\in G\mid x^2=g\}.
+\end{equation*}
+In the tensor product of any two irreducible representations of an \(SR\)-group, all irreducible multiplicities are zero or one. This matters in the interpretation of certain physical problems (M. Hamermesh, \emph{Group Theory and Its Application to Physical Problems}, Moscow, Mir, 1966). There are \(SR\)-groups with this property.
+
+\OriginalParagraphAnchor{251}%
+Examples include every elementary abelian 2-group, the generalized quaternion group \(Q_{2^n}\), and every dihedral group. Here are some details. By definition,
+
+\begin{equation*}
+Q_{2^n}=\langle a,b\mid a^{2^{(n-1)}}=e,\ b^2=a^{2^{(n-2)}},\ ba^i=a^{-i}b\rangle,\qquad n\geqslant3.
+\end{equation*}
+Note that
+
+\begin{equation*}
+Z(Q_{2^n})=\{e,a^{2^{(n-2)}}\}.
+\end{equation*}
+For \(n=3\) we obtain the ordinary quaternion group. Direct calculation in \(G=Q_{2^n}\) gives
+
+\begin{equation*}
+\begin{aligned}
+\sum_g f(g)^3&=(2^{n-1}+2)^3+(2^{n-2}-1)\cdot2^3\\
+&=(2^{n-1}-2)(2^{n-1})^2+2(2^n)^2+2^{n-1}\cdot4^2=\sum_g|C_G(g)|^2.
+\end{aligned}
+\end{equation*}
+Similarly, for \(G=D_{2n+1}\),
+
+\begin{equation*}
+\begin{aligned}
+\sum_g f(g)^3&=(2n+2)^3+2n\cdot1^3\\
+&=2^2(2n+1)^2+2n(2n+1)^2+(2n+1)2^2=\sum_g|C_G(g)|^2.
+\end{aligned}
+\end{equation*}
+For \(G=D_{2n}\),
+
+\begin{equation*}
+\begin{aligned}
+\sum_g f(g)^3&=(2n+2)^3+(n-1)\cdot8\\
+&=2(2\cdot2n)^2+(2n-2)(2n)^2+2n\cdot4^2=\sum_g|C_G(g)|^2.
+\end{aligned}
+\end{equation*}
+It is easy to check that the symmetric group \(S_4\) is an \(SR\)-group and that \(S_5\) is not. In general, how can we characterize whether \(G\) is an \(SR\)-group in terms of the structure of \(G\) itself?
+
+\leavevmode\BookAnchor{open-note:6}\textbf{Translator’s note (3 December 2026).} The original equality counting square roots is equivalent to Wigner’s definition, which requires each element to be conjugate to its inverse and the tensor product of any two complex irreducible representations to decompose without multiplicities. Kazarin and Chankov proved that every finite simply reducible group is solvable. Luan’s 2026 preprint gives a computer-assisted classification up to order \(2000\), with \(7889\) nontrivial isomorphism types. The structural classification without a bound on the order remains unresolved.
+
+\textbf{References.} L. S. Kazarin, E. I. Chankov, “Finite simply reducible groups are soluble,” \emph{Sbornik: Mathematics} 201 (2010), 655–668. Yongzhi Luan, “A classification of finite simply reducible groups of order at most 2000,” arXiv:2609.17215v1 (2026), Theorems 1.3 and 2.4.
+
+\section*{7. The inverse Galois problem}
+\phantomsection\addcontentsline{toc}{section}{\BookHeading{7. The inverse Galois problem}{7. The inverse Galois problem}}
+\BookAnchor{open-problem:7}
+The problem is to construct Galois extensions of the rational field \(\mathbb Q\) with prescribed Galois groups. Hilbert was the pioneer. His irreducibility theorem shows that it is enough to realize a given group \(G\) over the function field \(\mathbb Q(x)\). This brings in methods from Riemann surfaces and algebraic geometry. The next turning point was the following theorem.
+
+\BookStatementStart\BookStatementLabel{book:statement:0:0:theorem:unnumbered}{Theorem}\textbf{\BookStatementHead{result}{Theorem} (I. R. Shafarevich, 1954).} \emph{Every finite solvable group can be realized as the Galois group of a normal extension \(F/\mathbb Q\).}
+
+\OriginalParagraphAnchor{252}%
+His proof relies mainly on number theory.
+
+A more recent approach is the rigidity method, outlined in Chapter \ref{book:chapter:5}. It is especially suited to simple or nearly simple groups. G. V. Belyi first used rigidity effectively, without using the term, to realize most linear and projective linear groups as groups \(\operatorname{Gal}(E/L)\) with \(L\) abelian over \(\mathbb Q\) (\emph{Izv. Akad. Nauk SSSR Ser. Mat.} 43(2), 1979, 267–276). J. Thompson introduced and explained rigidity and rationality and proved that the Monster satisfies \(M=\operatorname{Gal}(F/\mathbb Q)\) for some Galois extension \(F/\mathbb Q\) (\emph{J. Algebra} 89(2), 1984, 337–499). The remarkable properties of the complex irreducible characters of the Monster \(M\) had already made it important in the theory of modular forms and had even brought it to the attention of string theorists. Several conferences have been devoted to the Monster, including \emph{Moonshine, the Monster, and Related Topics}, edited by Ch. Dong and G. Mason (June 1994 conference, \emph{Contemp. Math.} 193, 1996), and \emph{Groups, Difference Sets, and the Monster}, edited by K. Harada, L. Solomon and others (de Gruyter, 1996). Rational strong rigidity is discussed in detail in [37–39, 41]. More and more classical simple groups have been realized as Galois groups over \(\mathbb Q\). There are simple groups without rational rigidity. For example, \(\mathrm{PSL}(2,29^2)\) lacks this property but is known to occur as a Galois group over \(\mathbb Q\). The Suzuki groups \(\operatorname{Sz}(q)\) of orders
+
+\begin{equation*}
+q^2(q-1)(q^2+1),\qquad q=2^{2n+1},
+\end{equation*}
+also lack rational rigidity. It remains unknown whether they occur as Galois groups over \(\mathbb Q\), at least for large \(n\). Among the nonabelian finite simple groups, only the groups \(\operatorname{Sz}(q)\) have order indivisible by 3.
+
+Both the direct and inverse Galois problems are laborious. Computing \(\operatorname{Gal}(f)\) for an explicitly given \(f\in\mathbb Q[X]\), or conversely finding a polynomial with a specified Galois group \(G\), can require a great deal of effort even with a computer and with fairly small \(\deg f\) and \(|G|\). This aspect of the subject is illustrated in [37]. One might try to prove by direct calculation that
+
+\begin{equation*}
+\operatorname{Gal}(X^7-7X+3)\cong\mathrm{PSL}(2,7).
+\end{equation*}
+The difficulty is due in part to van der Waerden’s result (1933) that “almost all” polynomials of degree \(n\) have Galois group \(S_n\) over \(\mathbb Q\).
+
+\OriginalParagraphAnchor{253}%
+The inverse Galois problem can be formulated more broadly in the usual setting and in other mathematical theories. For instance, in differential Galois theory the algebraic equation \(f(x)=0\) is replaced by an ordinary differential equation with coefficients in \(\mathbb C(z)\). An extensive account of the resulting problems is given by M. van der Put, “Recent Work on Differential Galois Theory,” \emph{Séminaire N. Bourbaki}, June 1998, Exposé 849.
+
+\leavevmode\BookAnchor{open-note:7}\textbf{Translator’s note (3 December 2026).} The inverse Galois problem over \(\mathbb Q\) remains open for arbitrary finite groups. A 2026 preprint by Huang, Jackson, Lee, Poonen, Pries, and Zhang gives a regular realization of \(M_{23}\) over \(\mathbb Q(t)\) and a degree-\(23\) polynomial realizing it over \(\mathbb Q\). It follows, as the authors note, that all 26 sporadic simple groups have realizations over \(\mathbb Q\). Zywina lists the Suzuki groups \(\operatorname{Sz}(8)\) and \(\operatorname{Sz}(32)\) among the unrealized cases. Chen gives a conditional result for \(\operatorname{Sz}(8)\) assuming three number-theoretic conjectures.
+
+\textbf{References.} X. Huang et al., “The Mathieu group \(M_{23}\) is a Galois group over \(\mathbb Q\),” arXiv:2608.08538v2 (2026), Theorems 1.1 and 1.3 and Corollary 1.5. D. Zywina, \emph{Inverse Galois Problem for Small Simple Groups}, August 2025 revision. W. Y. Chen, “Noncongruence modular curves as Hurwitz spaces,” arXiv:2510.12003 (2025), §5.4, Theorem 5.7.

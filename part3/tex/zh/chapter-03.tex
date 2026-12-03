@@ -1,0 +1,1976 @@
+\setcounter{chapter}{2}
+\chapter[\BookHeading{表示论初步}{表示论初步}]{表示论初步}
+\label{book:chapter:3}
+\OriginalAnchor{083}
+在给出群的线性表示的精确定义之前，先来看两个思路相近的问题。
+
+\textbf{问题 1。}设 \((m+1)\) 维空间 \(V_m\) 由下列实齐次多项式构成：
+\begin{equation*}
+f(x,y)=a_0x^m+a_1x^{m-1}y+\ldots+a_{m-1}xy^{m-1}+a_my^m
+\end{equation*}
+更准确地说，空间中的元素是多项式函数 \((x,y)\mapsto f(x,y)\)，多项式的次数为 \(m\geqslant1\)。找出其中满足二维\emph{拉普拉斯方程}的全部函数：\footnote{\label{trnote:harmonic-degree-assumption}译者注。若 \(m=0\)，解空间 \(H_0\) 由常数组成，维数为 1。以下的二维结论适用于正次数。}
+\begin{equation*}\label{book:equation:3:0:star:1}
+\frac{\partial^2 f}{\partial x^2}+\frac{\partial^2 f}{\partial y^2}=0
+\tag{*}
+\end{equation*}
+这是一个偏微分方程（见 [IA I，第 6 章第 1 节习题 9]）。拉普拉斯算子 \(\Delta=\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}\) 是线性的，
+\begin{equation*}
+\Delta(\alpha f+\beta g)=\alpha\Delta f+\beta\Delta g\quad\forall\alpha,\beta\in\mathbb R.
+\end{equation*}
+因此，方程 \eqref{book:equation:3:0:star:1} 的解空间 \(H_m\) 是 \(V_m\) 的子空间。直接计算可得
+\begin{equation*}
+\Delta f=\sum_{k=0}^{m-2}\bigl[(m-k)(m-k-1)a_k+(k+2)(k+1)a_{k+2}\bigr]x^{m-k-2}y^k.
+\end{equation*}
+所以
+\begin{equation*}
+\begin{gathered}
+\Delta f=0\\
+\Longleftrightarrow (m-k)(m-k-1)a_k+(k+2)(k+1)a_{k+2}=0,\qquad 0\leqslant k\leqslant m-2,
+\end{gathered}
+\end{equation*}
+因而所有系数 \(a_k\) 都由其中两个系数决定，例如 \(a_0\) 和 \(a_1\)。因此 \(\dim H_m\leqslant2\)。
+
+另一方面，可以立即写出两个线性无关的解。\BookMarginHint{18}当 \(m=1\) 时，\(x\) 和 \(y\) 都是解。为处理 \(m\geqslant2\)，按线性规则把算子 \(\Delta\) 的作用延拓到复系数多项式，得到
+\begin{equation*}
+\begin{gathered}
+\Delta(x+iy)^m=m(m-1)(x+iy)^{m-2}+imi(m-1)(x+iy)^{m-2}=0,\\
+i^2=-1.
+\end{gathered}
+\end{equation*}
+分别取实部和虚部，得到
+\begin{equation*}
+z_m(x,y)=(x+iy)^m=u_m(x,y)+iv_m(x,y),
+\end{equation*}
+从而
+\begin{equation*}
+\Delta u_m+i\Delta v_m=\Delta z_m=0\Longrightarrow\Delta u_m=0,\ \Delta v_m=0.
+\end{equation*}
+\OriginalAnchor{084}
+于是
+\begin{equation*}
+H_m=\langle u_m(x,y),v_m(x,y)\rangle_{\mathbb R}.
+\end{equation*}
+现在把 \(x,y\) 看成欧几里得平面 \(\mathbb R^2\) 上向量在某个固定直角坐标系中的坐标。考察如下正交变量替换，即把平面 \(\mathbb R^2\) 绕原点旋转任意角度 \(\theta\)：
+\begin{equation*}
+\begin{aligned}
+x'&=\Phi_\theta(x)=x\cos\theta-y\sin\theta,\\
+y'&=\Phi_\theta(y)=x\sin\theta+y\cos\theta.
+\end{aligned}
+\end{equation*}
+对复合函数使用链式法则（这里也可以直接对多项式求导验证），得到
+\begin{equation*}
+\begin{aligned}
+\frac{\partial^2f}{\partial x'^2}&=\frac{\partial^2f}{\partial x^2}\cos^2\theta-2\frac{\partial^2f}{\partial x\partial y}\cos\theta\cdot\sin\theta+\frac{\partial^2f}{\partial y^2}\sin^2\theta,\\
+\frac{\partial^2f}{\partial y'^2}&=\frac{\partial^2f}{\partial x^2}\sin^2\theta+2\frac{\partial^2f}{\partial x\partial y}\cos\theta\cdot\sin\theta+\frac{\partial^2f}{\partial y^2}\cos^2\theta,
+\end{aligned}
+\end{equation*}
+从而
+\begin{equation*}
+\frac{\partial^2f}{\partial x'^2}+\frac{\partial^2f}{\partial y'^2}=\frac{\partial^2f}{\partial x^2}+\frac{\partial^2f}{\partial y^2}.
+\end{equation*}
+这说明方程 \eqref{book:equation:3:0:star:1} 在正交变量替换下保持不变，也就是在群 \(\mathrm{SO}(2)=\{\Phi_\theta\}\) 的作用下保持不变。特别地，多项式 \(u_m(x',y')\) 和 \(v_m(x',y')\) 仍是方程 \eqref{book:equation:3:0:star:1} 的解，因而都是 \(u_m(x,y)\) 与 \(v_m(x,y)\) 的线性组合。这样，群 \(\mathrm{SO}(2)\) 在拉普拉斯方程的解空间上的作用就给出了二维实线性表示
+\begin{equation*}
+\Phi^{(m)}:\Phi_\theta\mapsto\Phi^{(m)}(\theta)
+\end{equation*}
+这就是群 \(\mathrm{SO}(2)\) 在该解空间上的表示。
+
+再回到复多项式的情形。我们有
+\begin{equation*}
+\begin{gathered}
+x'+iy'=xe^{i\theta}+iye^{i\theta}=e^{i\theta}(x+iy),\\
+(x'+iy')^m=e^{im\theta}(x+iy)^m.
+\end{gathered}
+\end{equation*}
+沿用 \(\Phi^{(m)}(\theta)\) 表示复化后的线性算子，则有
+\begin{equation*}
+\Phi^{(m)}(\theta):z_m\mapsto z_m'=e^{im\theta}z_m.
+\end{equation*}
+上述一维酉表示 \(\Phi^{(m)}:\Phi_\theta\mapsto e^{im\theta}\)（\(m\in\mathbb Z\)）都是群 \(\mathrm{SO}(2)\) 的表示，在分析中有重要作用。
+
+\OriginalParagraphAnchor{085}%
+注意，变量替换给出群 \(\mathrm{SO}(2)\) 在整个空间 \(V_m\) 上的作用。\(H_m\) 是 \(V_m\) 的不变子空间，而 \(\Phi^{(m)}\) 是这个作用在 \(H_m\) 上的限制。
+
+\textbf{问题 2。}估算可能形成的有机化合物数目，例如估算环烃的种数，可以归结为一个从日常生活中抽象出来的问题。要串成长度为 \(n\) 的项链，如果有 \(q\) 种颜色的珠子，每种颜色的数量都不限，一共能串出多少种？
+
+我们沿用 G. 波利亚\BookOriginalName{George Pólya}的方法，先约定项链带有定向。这样，反向排列的项链通常视为另一条项链。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{04}{}
+\end{minipage}\end{figure}
+
+串有 \(n\) 颗珠子的线段共有 \(q^n\) 种。这与长度为 \(n\)、由 \(q\) 个生成元写成的自由半群中的字数相同。在全体串珠线段组成的集合 \(\Omega_n\) 上，有一个阶为 \(n\) 的循环群作用，生成元 \(\sigma=(12\ldots n)\in S_n\) 对每条线段的珠位作循环置换。自然可以把一条线段在 \(\langle\sigma\rangle\) 下的轨道看成一条项链，也可以用一组同心圆来表示这条轨道（图 \ref{book:figure:04}）。后一种解释更直观，与下面的同构有关：
+\begin{equation*}
+\Phi:\sigma\mapsto\Phi(\sigma)=\begin{pmatrix}\cos\dfrac{2\pi}{n}&-\sin\dfrac{2\pi}{n}\\\sin\dfrac{2\pi}{n}&\cos\dfrac{2\pi}{n}\end{pmatrix},
+\end{equation*}
+我们先前已经见过这个同构，后面将称它为群 \(\langle\sigma\rangle\) 的二维实线性表示。由第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节习题 \ref{book:statement:1:3:exercise:8} 的公式可得项链数 \(r\)。若 \(d\mid n\)，则元素 \(\sigma^d\) 的阶为 \(n/d\)。它对珠位的置换有 \(d\) 个长度为 \(n/d\) 的循环。固定的串珠排列在每个循环上颜色恒定，等价地说，可由长度为 \(d\) 的一段重复 \(n/d\) 次得到（参见 [IA I，第 4 章第 2 节习题 12、13]）。因此 \(N(\sigma^d)=q^d\)，而 \(N(\sigma^k)=q^m\)，其中 \(m=\gcd(n,k)\)。对 \(N(\sigma^k)\) 而言，当 \(\gcd(n,k)=d\) 时，和式 \(\sum_kN(\sigma^k)\) 中这样的项恰有 \(\varphi(n/d)\) 个，其中 \(\varphi\) 是欧拉函数。于是
+\begin{equation*}\label{book:equation:3:0:starstar:1}
+r=\frac1n\sum_{d\mid n}\varphi\left(\frac nd\right)q^d.
+\tag{**}
+\end{equation*}
+若要数出实物上能区分的项链，也就是不区分方向的项链，还需把 \(\Omega_n\) 中的某些排列进一步等同。为此可用二面体群 \(D_n\) 的通常二维线性表示。请自行尝试。
+
+\OriginalParagraphAnchor{086}%
+无论在上述例子中，还是在实际物理问题中，群的线性表示都自然而然地反映出某种对称性。表示论的思想和语言由此而来。第 \ref{book:section:3:1} 节举的都是熟悉的问题，乍看似乎并无新意，但这些问题能够放在一起讨论，本身就值得思考。
+
+表示论有两个目标。一是纯数学的，其中一个动机是为研究群本身提供新的工具。二是应用，例如表示论在晶体学和量子力学中就有重要贡献。本章基本不涉及这两个方面，只希望凭借已经学过的线性代数和群论，介绍一些有实质内容的表示论结果。
+
+\setcounter{section}{0}
+\section[\BookHeading{线性表示的定义与例子}{线性表示的定义与例子}]{线性表示的定义与例子}
+\BookSectionLabel{book:section:3:1}
+\setcounter{subsection}{0}
+\subsection[\BookHeading{基本概念}{基本概念}]{基本概念}
+\label{book:subsection:3:1:1}
+严格说来，第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节讨论群在集合上的作用时，我们就已经接触到表示论。现在取向量空间 \(V\) 作为这个集合，设其维数为 \(n\)，底域为 \(K\)。群 \(S(V)\) 由全体双射 \(V\longrightarrow V\) 组成，其中的子群 \(\mathrm{GL}(V)\) 由 \(V\) 上的可逆线性算子组成，也就是空间 \(V\) 的自同构群。任取一组基 \((e_1,\ldots,\allowbreak e_n)\)，就可把 \(V\) 上的 \(\mathrm{GL}(V)\) 识别为通常的矩阵群 \(\mathrm{GL}(n,K)\)，即坐标向量空间 \(K^n\) 的自同构群。此时，每个线性算子 \(\mathcal A\in\mathrm{GL}(V)\) 对应的矩阵 \(A=(a_{ij})\) 满足
+\begin{equation*}
+\mathcal A e_j=\sum_{i=1}^n a_{ij}e_i,\qquad a_{ij}\in K,\qquad \det A\ne0.
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:3:1:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}设 \(G\) 是任意群。任一同态 \(\Phi:G\longrightarrow\mathrm{GL}(V)\) 都称为群 \(G\) 在空间 \(V\) 上的\Term{线性表示}{linear representation}。若表示的核 \(\operatorname{Ker}\Phi\) 只含群 \(G\) 的单位元，就称它为\Term{忠实表示}{faithful representation}。若 \(\Phi(g)=\mathcal E\) 对所有元素 \(g\in G\) 都成立，其中右端为单位算子，就称它为\Term{平凡表示}{trivial representation}（或\emph{单位表示}）。维数 \(\dim_K V\) 也称为\emph{表示的次数}。当 \(K=\mathbb Q\)、\(\mathbb R\)、\(\mathbb C\) 时，分别称它为群 \(G\) 的有理表示、实表示或复表示。
+
+\OriginalParagraphAnchor{087}%
+因此，一个线性表示就是一对数据 \((\Phi,V)\)，由\textbf{表示空间} \(V\)（representation space，也称 \emph{\(G\)-空间}）和同态 \(\Phi:G\longrightarrow\mathrm{GL}(V)\) 组成。由定义可知
+\begin{equation*}
+\begin{gathered}
+\Phi(e)=\mathcal E,\\
+\Phi(gh)=\Phi(g)\Phi(h)\quad\forall g,h\in G.
+\end{gathered}
+\end{equation*}
+这里 \(\mathcal E\) 是单位算子。
+
+用 \(g*v\) 表示线性算子 \(\Phi(g)\) 作用于向量 \(v\in V\) 的结果，就得到下列关系式。
+\begin{equation}\label{book:equation:3:1:1:1}
+\begin{gathered}
+g*(u+v)=g*u+g*v,\qquad u,v\in V,\\
+g*(\lambda v)=\lambda(g*v),\qquad \lambda\in K,\\
+e*v=v,\\
+(gh)*v=g*(h*v),
+\end{gathered}
+\end{equation}
+前两条体现了作用的线性，后两条改写了上面用 \(\Phi\) 表述的条件（比较第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节的 i)、ii)）。用关系式 \eqref{book:equation:3:1:1:1} 描述线性表示 \((\Phi,V)\)，便把重点放在 \(G\)-空间 \(V\) 上。若 \(V\) 是某个具体实现，这种写法往往很方便。
+
+反过来，也可略去空间 \(V\)，直接把线性表示看成一个同态 \(\Phi\)，从群 \(G\) 映到矩阵群 \(\mathrm{GL}(n,K)\)。仍有 \(\Phi_{gh}=\Phi_g\Phi_h\)，这里 \(\Phi_g\) 是可逆矩阵，\(\Phi_e=E\) 是单位矩阵。矩阵形式便于计算，却依赖于基的选取，也少了几何直观。掌握 \(G\)-空间与矩阵表示之间的转换并不难，却很有用。
+
+线性代数中有一个熟知的事实 \mbox{[IA II]}。同一线性算子在不同基下的矩阵 \(A,B\) 相似，即 \(B=CAC^{-1}\)，其中 \(C\) 是换基矩阵。表示涉及一整群线性算子，其换基关系由下面的定义刻画。
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:3:1:definition:2}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}设 \((\Phi,V)\)、\((\Psi,W)\) 是群 \(G\) 的两个线性表示。若存在向量空间同构 \(\sigma:V\longrightarrow W\)，使下图
+\OriginalAnchor{088}
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookDiagram{diagram-representations}
+\end{minipage}\end{figure}
+
+对每个 \(g\in G\) 都交换，就称这两个表示\emph{等价}（或\emph{同构}、\emph{相似}）。也就是说，有
+\begin{equation*}
+\Psi(g)\sigma=\sigma\Phi(g),\qquad g\in G,
+\end{equation*}
+或等价地，
+\begin{equation}\label{book:equation:3:1:2:1}
+\Psi(g)=\sigma\Phi(g)\sigma^{-1}
+\end{equation}
+（比较第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节习题 \ref{book:statement:1:3:exercise:1} 给出的群在集合上作用等价的定义）。有时记 \(\Phi\approx\Psi\) 表示两个表示等价，记 \(\Phi\not\approx\Psi\) 表示它们不等价。
+
+定义 \ref{book:statement:3:1:definition:2} 还有两种表述。
+
+\BookHangingLabel{0}{a)}用 \(G\)-空间表述。设 \(G\) 是一个群，且 \(V:(g,v)\mapsto g*v\)、\(W:(g,w)\mapsto g\diamond w\) 是两个 \(G\)-空间，其作用 \(*,\diamond\) 都满足条件 \eqref{book:equation:3:1:1:1}。称向量空间同构 \(\sigma:V\longrightarrow W\) 为 \emph{\(G\)-空间的同构}，如果等式
+\begin{equation*}\label{book:equation:3:1:2-prime:1}
+g\diamond\sigma(v)=\sigma(g*v)
+\tag{\ensuremath{2^{\prime}}}
+\end{equation*}
+对任意 \(g\in G\) 和 \(v\in V\) 都成立。也就是说，映射 \(\sigma\) 与 \(G\) 的作用交换。
+
+\BookHangingLabel{0}{b)}用矩阵表述。设 \(V=\langle v_1,\ldots,\allowbreak v_n\rangle\)、\(W=\langle w_1,\ldots,\allowbreak w_n\rangle\)，并令 \(\Phi_g\)、\(\Psi_g\) 为线性算子 \(\Phi(g)\)、\(\Psi(g)\) 在所选基下的矩阵，则等价条件 \eqref{book:equation:3:1:2:1} 可写为
+\begin{equation*}\label{book:equation:3:1:2-prime-prime:1}
+\Psi_g=C\Phi_gC^{-1},
+\tag{\ensuremath{2^{\prime\prime}}}
+\end{equation*}
+其中 \(C\) 是可逆矩阵，对所有 \(g\in G\) 都取同一个矩阵。这里所有矩阵的系数同属一个域 \(K\)。
+
+由条件 \eqref{book:equation:3:1:2-prime-prime:1} 给出的矩阵相似关系是等价关系，将 \(M_n(K)\) 划分成互不相交的等价类。类似地，群 \(G\) 的表示也按等价关系分成若干类。后文将会看到，表示论关心的正是这些等价类。
+
+再回顾一些线性代数，以便更直观地理解群 \(\Phi(G)\) 在空间 \(V\) 上的作用。对线性算子 \(\mathcal A:V\longrightarrow V\)，空间 \(V\) 中可能有不变子空间 \(U\)，即 \(u\in U\Longrightarrow\mathcal Au\in U\)。任取一组基 \((e_1,\ldots,\allowbreak e_k)\) 作为 \(U\) 的基，将它扩充为整个空间 \(V=\langle e_1,\ldots,\allowbreak e_k,e_{k+1},\ldots,\allowbreak e_n\rangle\) 的一组基。\allowbreak
+\OriginalAnchor{089}%
+这时，算子 \(\mathcal A\) 在基 \((e_1,\ldots,\allowbreak e_n)\) 下的矩阵呈分块三角形：
+\begin{equation*}
+A=\begin{pmatrix}A_1&A_0\\0&A_2\end{pmatrix}.
+\end{equation*}
+对角块 \(A_1\) 对应于不变子空间 \(U\)，而 \(A_2\) 对应于商空间 \(V/U\)。若 \(A_0\) 为零矩阵，则 \(A=A_1\dotplus A_2\) 是两个矩阵块的直和，相应地，\(V=U\oplus W\) 是两个不变子空间的直和。
+
+若基域 \(K\) 代数闭且 \(\dim V\geqslant2\)，算子 \(\mathcal A\) 一定有非零真不变子空间（见 \mbox{[IA II]}）。例如，若 \(K=\mathbb C\)，就存在向量 \(v\in V\)，\(v\ne0\)，使 \(\mathcal Av=\lambda v\)。这里 \(\lambda\) 是特征多项式
+\begin{equation*}
+f_{\mathcal A}(t)=|tE-A|=t^n-(\operatorname{tr}A)t^{n-1}+\ldots+(-1)^n\det A
+\end{equation*}
+的一个根（\(A\) 是线性算子 \(\mathcal A\) 在任意基下的矩阵）。据此可在 \(V\) 中选取一组基，使 \(A\) 呈三角形，
+\begin{equation*}
+A=\begin{pmatrix}\lambda_1&&&*\\&\lambda_2&&\\&&\ddots&\\0&&&\lambda_n\end{pmatrix},
+\end{equation*}
+对角线上是特征根 \(\lambda_1,\lambda_2,\ldots,\allowbreak \lambda_n\)。更细致的分析可以将 \(A\) 化为\emph{若尔当标准形} \(J(A)\)（见 \mbox{[IA II]}），即若干\emph{若尔当块}的直和，
+\begin{equation*}
+J_{m,\lambda}=\begin{pmatrix}\lambda&1&0&\ldots&0\\0&\lambda&1&\ldots&0\\\cdots&\cdots&\cdots&\cdots&\cdots\\0&0&0&\ldots&\lambda\end{pmatrix}
+\end{equation*}
+其中 \(m\times m\) 是若尔当块的大小，\(\lambda\) 是一个特征根。若 \(A^q=E\)，则 \(J_{m,\lambda}^q=E\)，这里右端是 \(m\times m\) 单位矩阵，而 \(J_{m,\lambda}\) 是矩阵 \(A\) 的任一若尔当块。这只可能发生在 \(m=1\) 且 \(\lambda\) 是 \(q\) 次单位根时（仍设 \(K=\mathbb C\)）。因此
+\begin{equation}\label{book:equation:3:1:3:1}
+A^q=E\Longrightarrow CAC^{-1}=\begin{pmatrix}\lambda_1&&&0\\&\lambda_2&&\\&&\ddots&\\0&&&\lambda_n\end{pmatrix},\qquad \lambda_i^q=1,
+\end{equation}
+其中 \(C\) 是某个可逆矩阵。还可用更简单的可对角化判据得出同一结论。线性算子 \(\mathcal A\) 的\CJKglue
+\OriginalAnchor{090}%
+矩阵为 \(A\)，其极小多项式（又称最小多项式）整除在复数域上无重根的多项式 \(t^q-1\)。\footnote{\label{trnote:finite-order-diagonalizability}译者注。由 \(A^q=E\) 可知 \(t^q-1\) 是零化多项式。底本把它写成特征多项式；例如 \(A=E\) 时，特征多项式为 \((t-1)^n\)。}
+
+从单个线性算子 \(\mathcal A:V\longrightarrow V\) 转向线性算子群 \(\{\Phi(g)\mid g\in G\}\) 时，上述讨论仍然有用。
+
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:3:1:definition:3}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}设 \((\Phi,V)\) 是群 \(G\) 的一个线性表示。称子空间 \(U\subset V\) 为关于 \(G\) 的\emph{不变子空间}（或\emph{稳定子空间}），如果 \(\Phi(g)u\in U\) 对任意 \(u\in U\) 和 \(g\in G\) 都成立。零子空间和整个空间 \(V\) 是表示 \(\Phi\) 的\emph{平凡}不变子空间。只有平凡不变子空间的非零表示称为\Term{不可约表示}{irreducible representation}。若存在非平凡不变子空间，就称该表示为\emph{可约表示}。\footnote{\label{trnote:part3-irreducible-nonzero-space}译者注。按通常约定，不可约表示的表示空间必须非零。这一条件也保证后文舒尔引理涉及的不可约空间维数非零。}
+
+由前面的讨论可知，若可约表示 \((\Phi,V)\) 有不变子空间 \(U\)，则可在 \(V\) 中选取一组基，使得
+\begin{equation}\label{book:equation:3:1:4:1}
+\Phi_g=\begin{pmatrix}\Phi_g'&\Phi_g^0\\0&\Phi_g''\end{pmatrix}
+\end{equation}
+对所有 \(g\in G\) 都成立。由 \(\Phi_{gh}'=\Phi_g'\Phi_h'\)、\(\Phi_e'=E_k\) 和 \(\Phi_g'(U)\subset U\) 可知，\(\Phi':g\mapsto\Phi_g'\) 给出 \(U\) 上的一个表示，称为 \(\Phi\) 的\Term{子表示}{subrepresentation}。在商空间 \(V/U\) 上，由矩阵 \(\Phi_g''\)（\(g\in G\)）给出的表示称为\Term{商表示}{quotient representation}。
+
+若能在 \(V\) 中选取一组基，使 (4) 中所有的 \(\Phi_g^0\) 都是零矩阵，就称 \(\Phi\) \emph{可分解}，并可写成\emph{表示的直和} \(\Phi=\Phi'\dotplus\Phi''\)。表示 \((\Phi,V)\) 能作这样的分解，当且仅当所取的非零真不变子空间 \(U\subset V\) 有不变\emph{补空间} \(W\)，也就是 \(V=U\oplus W\)，且 \(\Phi(g)U\subset U\)、\(\Phi(g)W\subset W\) (\(g\in G\))。这时，\(\Phi'=\Phi\big|_U\)、\(\Phi''=\Phi\big|_W\) 分别是 \(\Phi\) 在 \(U\) 和 \(W\) 上的限制。
+
+若线性表示 \((\Phi,V)\) 无法写成两个非零子表示的直和，就称它为\emph{不可分解表示}。此时也称 \(G\)-空间 \(V\) 为\emph{不可分解的}。
+
+只要还能分解，就把 \(V\)、\(U\)、\(W\) 等依次分解为不变子空间的直和。最终得到若干不变子空间的直和 \(V=V_1\oplus\ldots\oplus V_r\)，相应地也得到若干表示的直和 \(\Phi=\Phi^{(1)}\dotplus\ldots\dotplus\Phi^{(r)}\)。在 \(V\) 中适当选基后，这些线性算子的\CJKglue
+\OriginalAnchor{091}%
+矩阵就具有下列形式，
+\begin{equation*}
+\Phi_g=\begin{pmatrix}\Phi_g^{(1)}&0&\ldots&0\\0&\Phi_g^{(2)}&\ldots&0\\\cdots&\cdots&\cdots&\cdots\\0&0&\ldots&\Phi_g^{(r)}\end{pmatrix}.
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:3:1:definition:4}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}若线性表示 \((\Phi,V)\) 是不可约表示的直和，就称它为群 \(G\) 的\Term{完全可约表示}{completely reducible representation}。对 \(G\)-空间也使用相应术语。
+
+不可约表示是构造一般线性表示的基本组成部分。通过直和这一最简单的构造，就可以得到完全可约表示。后文将会看到，在许多情形下，直和已经足以描述所有表示。物理学中的一些重要群，例如洛伦兹群，还有\emph{无限维不可约表示}，需要专门研究。
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{线性表示的例子}{线性表示的例子}]{线性表示的例子}
+\label{book:subsection:3:1:2}
+前面已经介绍了表示论的基本概念。下面仔细考察一组例子，以便理解这些概念的具体含义。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:1:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}一般线性群 \(\mathrm{GL}(n,K)\) 在域 \(K\) 上有自然的忠实不可约线性表示，次数为 \(n\)，表示空间为 \(V=K^n\)。任意线性群 \(H\subset\mathrm{GL}(n,K)\) 在同一空间上的作用也是忠实的，但其表示可能可约。
+
+第 \ref{book:chapter:1} 章第 \ref{book:section:1:1} 节所列的其他经典群也有类似性质。例如，酉群 \(\mathrm U(n)\) 在厄米向量空间上的表示和正交群 \(\mathrm O(n)\) 在欧几里得空间上的表示都是不可约的。这直接来自 \mbox{[IA II]} 中一个更强的结论：群 \(\mathrm U(n)\) 和 \(\mathrm O(n)\) 在全体单位向量上的作用是传递的（含义见第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节第 \ref{book:subsection:1:3:3} 小节的例 \ref{book:statement:1:3:example:3}）。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:1:example:2}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}令 \(\mathrm{GL}(n,K)\) 作用在矩阵空间 \(M_n(K)\) 上，其中矩阵的阶为 \(n\)。作用由左乘给出，即 \(\Psi_A:X\mapsto AX\)，其中 \(A\in\mathrm{GL}(n,K)\)，\(X\in M_n(K)\)。容易验证 \(\Psi_A(\alpha X+\beta Y)=\alpha\Psi_A(X)+\beta\Psi_A(Y)\)，且 \(\Psi_{AB}=\Psi_A\Psi_B\)。因此 \((\Psi,M_n(K))\) 是次数为 \(n^2\) 的线性表示。设 \(M_n^{(i)}\) 是由下列矩阵组成的子空间：
+\begin{equation*}
+\begin{pmatrix}0&\ldots&x_{1i}&\ldots&0\\\cdots&\cdots&\cdots&\cdots&\cdots\\0&\ldots&x_{ni}&\ldots&0\end{pmatrix}
+\end{equation*}
+其中只有列 \(X^{(i)}\) 可能非零。容易验证，该子空间在每个 \(\Psi_A\)（\(A\in\mathrm{GL}(n,K)\)）下都不变，而且不可约。\allowbreak
+\OriginalAnchor{092}%
+作为 \(\mathrm{GL}(n,K)\)-空间，它与自然空间 \(K^n\) 同构，后者带有 \(\mathrm{GL}(n,K)\) 的自然作用。于是
+\begin{equation*}
+M_n(K)=M_n^{(1)}(K)\oplus\ldots\oplus M_n^{(n)}(K)
+\end{equation*}
+是 \(n\) 个同构的 \(\mathrm{GL}(n,K)\)-子空间的直和。相应地，
+\begin{equation*}
+\Psi=\Psi^{(1)}\dotplus\ldots\dotplus\Psi^{(n)}
+\end{equation*}
+是 \(n\) 个等价表示的直和。用记号表示，就是
+\begin{equation*}
+M_n(K)\cong n\,M_n^{(1)}(K),\qquad \Psi\approx n\Psi^{(1)}.
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:1:example:3}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}定义作用 \(\Phi\)，令 \(\mathrm{GL}(n,K)\) 按共轭作用于 \(M_{n}(K)\)，即令 \(\Phi_{A}: X \mapsto AXA^{-1}\)。这样得到的 \((\Phi, M_{n}(K))\) 仍是次数为 \(n^{2}\) 的线性表示。设 \(X = (x_{ij})\)，记 \(\operatorname{tr}X = \sum_{i=1}^{n} x_{ii}\) 为矩阵 \(X\) 的迹。我们知道，\(\operatorname{tr}(\alpha X + \beta Y) = \alpha \operatorname{tr}X + \beta \operatorname{tr}Y\)（也就是说，函数 \(\operatorname{tr}\) 是线性的），而且 \(\operatorname{tr}\Phi_{A}(X) = \operatorname{tr}X\)。可见，迹为零的矩阵所成的空间 \(M_{n}^{0}(K)\) 在 \(\Phi\) 下不变。另一方面，\(\Phi_{A}(\lambda E) = \lambda E\)，且 \(\operatorname{tr}\lambda E = n\lambda\)。因此，若域 \(K\) 的特征为零，就有如下 \(\mathrm{GL}(n,K)\)-子空间的直和分解：
+\begin{equation}\label{book:equation:3:1:5:1}
+M_{n} (K) = \langle E \rangle \oplus M_{n}^{0} (K)
+\end{equation}
+两个子空间的维数分别是 1 和 \(n^{2} - 1\)。注意，当 \(n = p\) 且 \(K = Z_{p}\) 时，(5) 这样的分解不成立，因为此时 \(\operatorname{tr}E=0\)。
+
+若尔当标准形 \(J(X)\) 是矩阵 \(X\) 在 \(\mathrm{GL}(n,\mathbb{C})\) 作用下的一个简明代表元，它与 \(X\) 属于同一轨道。把 \(\Phi\) 限制到任意子群 \(H \subset \mathrm{GL}(n,K)\)，自然会想到，能否也为各个 \(H\)-轨道选取标准代表元。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:1:example:4}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}在上例中取 \(K = \mathbb{R}\)，并将 \(\Phi\) 限制在正交群 \(\mathrm{O}(n)\) 上。由于 \(A \in \mathrm{O}(n) \Longleftrightarrow {}^t A = A^{-1}\)，所以 \({}^t (AXA^{-1}) = {}^t A^{-1} \cdot {}^t X \cdot {}^t A = A {}^t X A^{-1}\)。将 \(X\) 分别取为 \(Y + {}^t Y\) 或 \(Y - {}^t Y\)，可见表示空间 \(M_n(\mathbb{R})\)（群为 \(\mathrm{O}(n)\)）可以写成 \(\mathrm{O}(n)\)-子空间的直和，
+\begin{equation*}
+M_{n} (\mathbb {R}) = \langle E \rangle_{\mathbb {R}} \oplus M_{n}^{+} (\mathbb {R}) \oplus M_{n}^{-} (\mathbb {R})
+\end{equation*}
+三个直和项依次是一维的标量矩阵空间 \(\langle E\rangle_{\mathbb{R}}\)、\((n+2)(n-1)/2\) 维的零迹对称矩阵空间，以及 \(n(n-1)/2\) 维的反对称矩阵空间。对称矩阵和反对称矩阵分别与对称双线性型和反对称双线性型一一对应。\(\mathrm{O}(n)\) 在 \(\langle E_{\mathbb{R}}\rangle \oplus M_{n}^{+}(\mathbb{R})\) 和 \(M_{n}^{-}(\mathbb{R})\) 上的作用由此转化为在相应双线性型空间上的作用。二次型 \(q(x)\) 的主轴定理说明，在它所在的 \(\mathrm{O}(n)\)-轨道中，也就是包含 \(q(x)\) 的轨道中，可以选出对角型 \(\sum_{i}\lambda_{i}x_{i}^{2}\)，其中实数 \(\lambda_{i}\) 除排列次序外唯一确定。
+
+把 \(\mathbb{R}\) 换成 \(\mathbb{C}\)，把 \(\mathrm{O}(n)\) 换成酉群 \(\mathrm{U}(n)\)，得到分解
+\begin{equation*}
+M_{n} (\mathbb {C}) = \langle E \rangle_{\mathbb {R}} \oplus M_{n}^{+} (\mathbb {C}) \oplus M_{n}^{-} (\mathbb {C})
+\end{equation*}
+这是三个 \(\mathrm{U}(n)\)-不变实子空间的直和，分别由实标量矩阵、零迹厄米矩阵和反厄米矩阵组成。\BookMarginHint{19}\(n=2\) 的情形已在第 \ref{book:chapter:1} 章第 \ref{book:section:1:1} 节详细讨论。
+
+\BookStatementStart\OriginalAnchor{093}\BookNumberedStatement{example}{book:statement:3:1:example:5}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}设 \(G\) 是一个置换群，作用在某个集合 \(\Omega\) 上，该集合的元素个数为 \(|\Omega| = n > 1\)，即 \(G \subset S_n\)。取向量空间
+\begin{equation*}
+V = \langle e_{i} | i \in \Omega \rangle_{K}
+\end{equation*}
+这里 \(K\) 是特征为零的域，基向量用集合 \(\Omega\) 的元素编号。规定如下作用，就使它成为一个 \(G\)-空间：
+\begin{equation*}
+\Phi (g) \bigg (\sum_{i \in \Omega} \lambda_{i} e_{i} \bigg) = \sum_{i \in \Omega} \lambda_{i} \Phi (g) e_{i} = \sum_{i \in \Omega} \lambda_{i} e_{g (i)}
+\end{equation*}
+（\(i\mapsto g(i)\) 表示置换 \(g\in G\) 对 \(i\in\Omega\) 的作用。）由 \((gh)(i)=g(h(i))\) 可知，这给出了次数为 \(n\) 的线性表示，所表示的群是 \(G\)。这个表示总是可约的，因为下式
+\begin{equation}\label{book:equation:3:1:6:1}
+V = \left\langle \sum_{i \in \Omega} e_{i} \right\rangle \oplus \left\{\sum_{i\in\Omega}\lambda_i e_i\;\middle|\; \lambda_i\in K,\quad\sum_{i\in\Omega}\lambda_i=0 \right\}
+\end{equation}
+把它分解为一个一维和一个 \((n-1)\) 维不变子空间的直和（若 \(\operatorname{char}K=p>0\) 且 \(p\mid n\)，就得不到这个直和）。下面来看两种特殊情形。
+
+\BookHangingLabel{0}{a)}\(G = S_{n}\)。第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节习题 \ref{book:statement:1:4:exercise:13} 构造的单同态 \(S_{n} \longrightarrow \mathrm{GL}(n, \mathbb{R})\)，就是这里的线性表示 \(\Phi\)，只要把 \(e_{i}\) 取为第 \(i\) 个坐标列向量 \(E^{(i)}\)。分解 \eqref{book:equation:3:1:6:1} 表明，\(S_{n}\) 还有一个次数更低的嵌入 \(S_{n} \longrightarrow \mathrm{GL}(n-1, \mathbb{Q})\)。后面将证明，这个次数为 \(n-1\) 的线性表示不可约，即使在域 \(\mathbb{C}\) 上也是如此。
+
+\BookHangingLabel{0}{b)}\emph{正则表示。}设 \(G\) 是任意有限群。取 \(\Omega = G\)，得到所谓的正则 \(G\)-空间 \(V = \langle e_g \mid g \in G \rangle\) 及相应的\emph{正则表示} \((\rho, V)\)。群的作用记为 \(G: \rho(a)e_g = e_{ag}\)，这个公式对所有 \(a, g \in G\) 都成立。证明凯莱定理 [IA I，第 4 章] 时，我们已经用另一套记号遇到过这种作用，当时考察的是空间 \(V\) 的基向量集合 \(\{e_g\}\)。有限群 \(G\) 的正则表示之所以重要，是因为 \(G\) 的每个不可约表示都等价于它的某个子表示（见第 \ref{book:section:3:5} 节）。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:1:example:6}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}次数为 1 的表示就是同态 \(\Phi: G \longrightarrow K^{*}\)，即从群 \(G\) 到域 \(K\) 的乘法群的同态（\(K\) 是自身上的一维向量空间）。域的乘法群是阿贝尔群，所以 \(\operatorname{Ker}\Phi \supset G'\)，其中 \(G'\) 是群 \(G\) 的换位子群（第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节定理 \ref{book:statement:1:4:theorem:5}）。表示空间相同的两个一维表示 \(\Phi'\)、\(\Phi''\) 等价，当且仅当它们相同，因为
+\begin{equation*}
+a \Phi^{\prime} (g) a^{- 1} = \Phi^{\prime \prime} (g) \Longrightarrow \Phi^{\prime} (g) = \Phi^{\prime \prime} (g) \Longrightarrow \Phi^{\prime} = \Phi^{\prime \prime}.
+\end{equation*}
+设 \(g^{n}=e\)。则 \(\Phi(g)^{n}=\Phi(g^{n})=\Phi(e)=1\)，所以 \(\Phi(g)\) 是单位根。即使对循环群 \(G\)，一维表示的核也可能非平凡。例如，若 \(G=Z_{4}\) 且 \(K=Z_{11}\)，则 \(\operatorname{Ker}\Phi\supset2Z_{4}\)。另一方面，若 \(K=\mathbb{C}\)，则任意循环群都有忠实的一维表示。
+
+\BookHangingLabel{0}{a)}\(G = (\mathbb{Z}, +)\)。表示 \(k \mapsto \lambda^k\) 在 \(|\lambda| \neq 1\) 时是忠实的。若 \(|\lambda| = 1\)，由欧拉公式可写成 \(\lambda = e^{2\pi i\theta}\)，其中 \(\theta \in \mathbb{R}\)。映射 \(k \mapsto e^{2\pi i\theta k}\) 的核只有在 \(\theta \in \mathbb{Q}\) 时才非零。
+
+\OriginalParagraphAnchor{094}%
+群 \(\mathbb Z\) 有次数任意高的不可分解复表示，不过它们并非不可约。由矩阵的若尔当标准形定理，只需考虑映射
+\begin{equation*}
+k \mapsto J_{m, 1}^{k} = \begin{pmatrix} 1 & 1 & 0 & \dots & 0 & 0 \\ 0 & 1 & 1 & \dots & 0 & 0 \\ \cdots & \cdots & \cdots & \cdots & \cdots & \cdots \\ 0 & 0 & 0 & \dots & 1 & 1 \\ 0 & 0 & 0 & \dots & 0 & 1 \end{pmatrix}^{k}.
+\end{equation*}
+\BookHangingLabel{0}{b)}\(G = \langle a \mid a^n = e \rangle\)。令 \(\varepsilon = \exp(2\pi i/n)\) 为一个 \(n\) 次本原单位根。在 \(n\) 个一维表示
+\begin{equation}\label{book:equation:3:1:7:1}
+\Phi^{(m)} \colon a^{k} \mapsto \varepsilon^{m k}, \quad m = 0, 1, \dots, n - 1,
+\end{equation}
+中，恰有 \(\varphi(n)\) 个是忠实的。值得注意的是，\emph{阶为 \(n\) 的循环群恰有 \(n\) 个两两不等价的不可约表示，底域取 \(\mathbb C\)；这些表示都是一维的，且均具有形式 \eqref{book:equation:3:1:7:1}。}
+
+事实上，只需证明有限循环群在 \(\mathbb C\) 上没有维数 \(>1\) 的不可约表示。定义 \ref{book:statement:3:1:definition:3} 前已经指出，任意有限阶线性算子 \(\Phi(g)\) 都可在 \(\mathbb C\) 上对角化。在这里，这等价于表示 \(\Phi\) 完全可约。如果 \(\dim \Phi = r\)，那么 \(\Phi\) 就分解成 \(r\) 个一维表示的直和。
+
+到这里，我们实际上已经确定了有限循环群的所有复线性表示。每个表示都等价于如下形式：
+\begin{equation*}
+\Phi_{g} = \begin{pmatrix} \Phi_{g}^{(i_{1})} & & 0 \\ & \ddots & \\ 0 & & \Phi_{g}^{(i_{r})} \end{pmatrix},
+\end{equation*}
+其中 \(\Phi^{(m)}\) 是具有形式 \eqref{book:equation:3:1:7:1} 的一个表示。
+
+我们的目标是找出在一般情形下成立的类似规律。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:1:example:7}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}前面的例子已经表明，线性表示 \(\Phi\)（所表示的群为 \(G\)）的性质在很大程度上取决于基域 \(K\)。下面具体说明这一点。
+
+取循环群 \(G = \langle a \mid a^{p} = e \rangle\)，其阶为素数 \(p\)。令它作用在二维向量空间 \(V = \langle v_{1}, v_{2} \rangle\) 上，其中底域 \(K\) 是任意特征为 \(p\) 的域，作用规则为 \(a * v_{1} = v_{1}\)、\(a * v_{2} = v_{1} + v_{2}\)。这就确定了一个不可分解表示 \((\Phi, V)\)，
+\begin{equation*}
+a^{k} \mapsto \Phi_{a}^{k} = \begin{pmatrix} 1 & k \\ 0 & 1 \end{pmatrix}, \qquad 0 \leqslant k \leqslant p - 1.
+\end{equation*}
+事实上，矩阵 \(\Phi_{a}\) 的特征根 1 的重数为 2。因此，若能将 \(\Phi\) 分解为两个一维表示的直和，就会有一个可逆矩阵 \(C\)，使 \(C\Phi_{a}C^{-1}=\begin{pmatrix}1 & 0 \\ 0 & 1\end{pmatrix}\)。但这会推出 \(\Phi_{a}=C^{-1}EC=E\)，与事实不符。
+
+再设 \(G = \langle a \mid a^{3} = e \rangle\) 是 3 阶循环群，并取 \(K = \mathbb{R}\)。二维表示 \((\Phi, V)\) 在 \(V = \langle v_{1}, v_{2} \rangle\) 的所给基下，由生成元矩阵
+\begin{equation*}
+\Phi_{a} = \begin{pmatrix} - 1 & - 1 \\ 1 & 0 \end{pmatrix},
+\end{equation*}
+\OriginalAnchor{095}
+给出。这个表示不可约，因为矩阵的特征多项式 \(t^2+t+1\) 没有实根。把 \(V\) 的底域扩张到 \(\mathbb C\) 后，所得空间分解为两个一维 \(G\)-子空间的直和：
+\begin{equation*}
+V = \left\langle v_{1} + \varepsilon^{- 1} v_{2} \right\rangle \oplus \left\langle v_{1} + \varepsilon v_{2} \right\rangle
+\end{equation*}
+并且
+\begin{equation*}
+C \Phi_{a} C^{- 1} = \begin{pmatrix} \varepsilon & 0 \\ 0 & \varepsilon^{- 1} \end{pmatrix}, \qquad \varepsilon = \frac {- 1 + \sqrt {- 3}}{2}, \qquad C = \begin{pmatrix} 1 & - \varepsilon^{- 1} \\ 1 & - \varepsilon \end{pmatrix}.
+\end{equation*}
+因此，扩张基域后，一个表示可能失去不可约性。
+
+后文除少数例外，基域 \(K\) 都是复数域（应用中最重要的情形），或者任意特征为零的代数闭域。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:3:1:exercise:1}群 \(\mathrm{SO}(2)\) 具有自然的二维表示
+\begin{equation*}
+\Phi^{\prime} (\theta) = \begin{pmatrix} \cos \theta & - \sin \theta \\ \sin \theta & \cos \theta \end{pmatrix},
+\end{equation*}
+\BookExerciseContinue{}这个表示在 \(\mathbb R\) 上不可约。验证，对 \(A = \frac {1}{\sqrt {2}} \begin{pmatrix} 1 & i \\ i & 1 \end{pmatrix} \in \mathrm{GL} (2, \mathbb {C})\) 有
+\begin{equation*}
+A \Phi^{\prime} (\theta) A^{- 1} = \begin{pmatrix} e^{i \theta} & 0 \\ 0 & e^{- i \theta} \end{pmatrix}.
+\end{equation*}
+\BookExerciseContinue{}因此，\(\Phi^{\prime}\) 在复数域上是两个不等价的一维表示的直和。这里等价的一维表示就是同一个表示。
+
+\BookExerciseStart{2}{}{book:statement:3:1:exercise:2}当 \(n = 2\) 和 \(n = 3\) 时，分解 \eqref{book:equation:3:1:5:1} 中的 \(\mathrm{GL}(n,\mathbb{C})\)-空间 \(M_{n}^{0}(\mathbb{C})\) 是否不可约？
+
+\BookExerciseStart{3}{}{book:statement:3:1:exercise:3}设 \(\Phi\) 和 \(\Psi\) 是循环群 \(\langle a \mid a^{n} = e \rangle\) 的不可约复表示，其中群的阶为 \(n\)。证明
+\begin{equation*}
+\frac {1}{n} \sum_{k = 0}^{n - 1} \Phi (a^{k}) \overline {{\Psi (a^{k})}} = \begin{cases}
+1,&\text{若 }\Phi \approx \Psi,\\
+0,&\text{若 }\Phi \not \approx \Psi.
+\end{cases}
+\end{equation*}
+\BookExerciseStart{4}{}{book:statement:3:1:exercise:4}利用习题 \ref{book:statement:3:1:exercise:3} 证明，任意复值函数 \(f\) 若定义在有限循环群 \(\langle a \mid a^{n} = e \rangle\) 上，都可以按“基本谐波”展开：
+\begin{equation*}
+f (a^{k}) = \sum_{m = 0}^{n - 1} c_{m} \varepsilon^{m k}, \qquad \varepsilon = \exp \Bigl (\frac {2 \pi i}{n} \Bigr).
+\end{equation*}
+\BookExerciseContinue{}其中“傅里叶系数” \(c_{m}\) 的计算式如下：
+\begin{equation*}
+c_{m} = \frac {1}{n} \sum_{k = 0}^{n - 1} f (a^{k}) \varepsilon^{- m k}.
+\end{equation*}
+\BookExerciseContinue{}给出。
+
+\BookExerciseStart{5}{}{book:statement:3:1:exercise:5}由本章开头计数项链的公式推出下列初等推论。
+
+\BookHangingLabel{3}{a)}若 \(p\) 为素数，则 \(q^{p} - q \equiv 0 \pmod{p}\)（费马小定理，参见第 \ref{book:chapter:4} 章第 \ref{book:section:4:2} 节的欧拉定理）。
+
+\BookHangingLabel{3}{b)}\(\sum_{d\mid n}\varphi(d)=n\)。
+
+\setcounter{section}{1}
+\section[\BookHeading{酉性与可约性}{酉性与可约性}]{酉性与可约性}
+\BookSectionLabel{book:section:3:2}
+\OriginalAnchor{096}
+\setcounter{subsection}{0}
+\subsection[\BookHeading{酉表示}{酉表示}]{酉表示}
+\label{book:subsection:3:2:1}
+回顾线性代数中的定义（见 \mbox{[IA II]}）。考虑型 \((u, v) \mapsto (u|v)\)，定义在向量空间 \(V\) 上，底域为 \(\mathbb C\)。若它满足
+\begin{equation}\label{book:equation:3:2:1:1}
+\begin{array}{c} (u | v) = \overline {{(v | u)}}, \\ (\alpha u + \beta v | w) = \alpha (u | w) + \beta (v | w), \\ (v | v) > 0 \quad\forall v \neq 0 \end{array}
+\end{equation}
+就称为\emph{厄米型}（仍以 \(z \mapsto \overline{z}\) 表示复共轭自同构）。空间 \(V\) 配上非退化的厄米型 \((u|v)\) 后，称为厄米向量空间。实数情形下与之对应的是欧几里得空间，其内积由正定对称双线性型给出。取一组基 \(e_1, \ldots, e_n\)（在 \(V\) 中），就可将型 \((u|v)\) 在 \(u = \sum_i u_i e_i\)、\(v = \sum_j v_j e_j\) 上的取值写成
+\begin{equation*}
+(u | v) = \sum_{i, j} h_{i j} u_{i} \overline{v_j}.
+\end{equation*}
+矩阵 \(H = (h_{ij})\) 满足条件 \(\overline{h_{ij}} = h_{ji}\)，也称为厄米矩阵。
+
+总可选取一组规范正交基，即满足 \((e_{i}|e_{j}) = \delta_{ij}\) 的基。在这组基下，
+\begin{equation*}
+(u | v) = \sum_{i = 1}^{n} u_{i} \overline{v_i}.
+\end{equation*}
+若线性算子 \(\mathcal A:V\longrightarrow V\) 保持这个型，即满足 \((\mathcal A u|\mathcal A v) = (u|v)\)，就称它为酉算子。在实数情形下，相应的概念是\emph{正交算子}。酉性用矩阵表示为 \(A \cdot {}^{t}\overline{A} = E\)，其中 \(A = (a_{ij})\)、\({}^{t}\overline{A} = A^* = (\overline{a_{ji}})\)，这在第 \ref{book:chapter:1} 章已经见过。沿用 \mbox{[IA II]} 的记号，用 \(\mathcal{A}^*\) 表示矩阵为 \({}^t\overline A=A^*\) 的线性算子，则酉性可写成 \(\mathcal{A} \cdot \mathcal{A}^* = \mathcal{E} = \mathcal{A}^* \cdot \mathcal{A}\)。所有酉矩阵组成的群（即酉算子群，简称酉群）通常记作 \(\mathrm U(n)\)。按定义，\(\mathrm U(n)\subset\mathrm{GL}(n,\mathbb C)\)。若表示 \(\Phi:G\longrightarrow\mathrm{GL}(n,\mathbb C)\) 满足 \(\operatorname{Im}\Phi\subset\mathrm U(n)\)，就称 \((\Phi,V)\) 为\emph{酉表示}。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:2:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}任一线性表示 \((\Phi, V)\)，只要它以 \(\mathbb C\) 为底域，且所表示的群 \(G\) 是有限群，就与某个酉表示等价。
+
+\BookStatementStart\OriginalAnchor{097}\textbf{\BookStatementHead{proof}{证明}。}在表示空间 \(V\)（所表示的群为 \(G\)）上任取一个正定厄米型
+\begin{equation*}
+H: (u, v) \mapsto H (u, v) = \sum_{i, j} h_{i j} u_{i} \overline{v_j}
+\end{equation*}
+（式中坐标相对于基 \((f_{1},\ldots,\allowbreak f_{n})\)，该基取自空间 \(V\)）。下面定义型 \((u|v)\)，方法是把 \(H(u,v)\) 沿群 \(G\) 的作用取平均。
+\begin{equation}\label{book:equation:3:2:2:1}
+(u | v) = | G |^{- 1} \sum_{g \in G} H (\Phi (g) u, \Phi (g) v).
+\end{equation}
+因子 \(|G|^{-1}\) 本身并不重要。加上这一因子后，若 \(\Phi\) 本来就保持所选的型不变，便有 \((u|v) = H(u,v)\)。因为
+\begin{equation*}
+H (\Phi (g) u, \Phi (g) v) = \overline {{H (\Phi (g) v, \Phi (g) u)}},
+\end{equation*}
+\begin{equation*}
+\begin{array}{c} H (\Phi (g) (\alpha u + \beta v), \Phi (g) w) = H (\alpha \Phi (g) u + \beta \Phi (g) v, \Phi (g) w) = \\ \qquad \qquad \qquad = \alpha H (\Phi (g) u, \Phi (g) w) + \beta H (\Phi (g) v, \Phi (g) w), \\ H (\Phi (g) v, \Phi (g) v) > 0 \end{array}
+\end{equation*}
+最后一个不等式在 \(v \neq 0\) 时对所有 \(g \in G\) 都成立。于是式 \eqref{book:equation:3:2:2:1} 给出的型满足 \eqref{book:equation:3:2:1:1}，因此是正定厄米型。
+
+更重要的是，
+\begin{equation*}
+\begin{array}{l} (\Phi (h) u \mid \Phi (h) v) = \frac {1}{| G |} \sum_{g \in G} H (\Phi (g) \Phi (h) u, \Phi (g) \Phi (h) v) = \\ \qquad = \frac {1}{| G |} \sum_{g \in G} H (\Phi (g h) u, \Phi (g h) v) = \frac {1}{| G |} \sum_{t \in G} H (\Phi (t) u, \Phi (t) v) = (u | v), \end{array}
+\end{equation*}
+这就是说，算子 \(\Phi(g)\) 对每个 \(g \in G\) 都保持型 \((u|v)\)。在 \(V\) 中选取关于型 \((u|v)\) 的规范正交基后，矩阵 \(\Phi_g\)（算子 \(\Phi(g)\) 在该基下的矩阵）都是酉矩阵。 \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:3:2:remark:1}\textbf{\BookStatementHead{neutral}{注 \BookStatementValue}。}我们已经知道，每个矩阵 \(\Phi_{g}\) 在 \(g^{m}=e\) 时都相似于酉矩阵 \(\operatorname{diag}(\lambda_{1},\ldots,\allowbreak \lambda_{n})\)，其中 \(\lambda_{i}^{m}=1\)。不过，逐个矩阵分别可酉化并不能直接推出定理 \ref{book:statement:3:2:theorem:1}。
+
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:3:2:remark:2}\textbf{\BookStatementHead{neutral}{注 \BookStatementValue}。}在实数情形下，用完全相同的论证可知，表示 \((\Phi, V)\) 与一个正交表示等价。
+
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:3:2:remark:3}\textbf{\BookStatementHead{neutral}{注 \BookStatementValue}。}酉表示在表示论的应用中有许多重要用途。定理 \ref{book:statement:3:2:theorem:1} 还适用于紧群的连续有限维表示，这些群包括\footnote{\label{trnote:part3-compact-group-continuous-unitary-representations}译者注。紧群上的平均使用归一化的 Haar 测度。有限维表示的连续性保证被积函数可积；Haar 测度的平移不变性保证平均所得内积在群的作用下不变。}
+\OriginalAnchor{098}
+\(\mathrm U(n)\) 和 \(\mathrm O(n)\)。证明思路相同，只需把对所有群元素求和换成按归一化的 Haar 测度在群上积分。例如，紧群 \(\mathrm{SU}(2)\) 在几何上可以看成三维球面 \(S^{3}\)，因此可以谈它的体积。有限群和紧群的表示论有许多相通之处，这里不再展开。由第 \ref{book:section:3:1} 节例 \ref{book:statement:3:1:example:6}(a) 可见，非紧群（例如 \(G=\mathbb Z\)）的表示未必等价于酉表示。
+
+最后指出，定理 \ref{book:statement:3:2:theorem:1} 的证明虽然给出了构造，但实际求一个已知表示的酉实现时，照这个构造计算并不方便。例如，若群 \(G\) 由元素 \(a_{1}, \ldots, a_{d}\) 生成，只需使矩阵 \(\Phi_{a_{1}}, \ldots, \Phi_{a_{d}}\) 在同一组基下都是酉矩阵，整个群 \(\Phi(G)\) 便成为酉群的子群。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:2:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}对称群 \(S_{3}=\langle(1\ 2),(1\ 2\ 3)\rangle\) 有一个二维表示 \(\Phi\)，它是自然三维表示的一个直和项（见第 \ref{book:section:3:1} 节例 \ref{book:statement:3:1:example:5}）。具体来说，若
+\begin{equation*}
+\Phi (\pi) e_{i} = e_{\pi i}, \quad i = 1, 2, 3, \quad f_{1} = e_{1} - e_{3}, \quad f_{2} = e_{2} - e_{3},
+\end{equation*}
+则
+\begin{equation*}
+\begin{array}{c c} \Phi ((1 2)) f_{1} = e_{2} - e_{3} = f_{2}, & \Phi ((1 2)) f_{2} = e_{1} - e_{3} = f_{1}, \\ \Phi ((1 2 3)) f_{1} = e_{2} - e_{1} = - f_{1} + f_{2}, & \Phi ((1 2 3)) f_{2} = e_{3} - e_{1} = - f_{1}. \end{array}
+\end{equation*}
+由 \(\pi = (123)^{i}(12)^{j}\)，其中 \(i=0\)、\(1\) 或 \(2\)，且 \(j=0\) 或 \(1\)，只要知道两个生成元的矩阵，就容易求得所有矩阵 \(\Psi_{\pi} = \Phi(\pi) \mid_{\langle f_{1}, f_{2} \rangle}\)：
+\begin{equation*}
+e \mapsto \begin{pmatrix}1&0\\0&1\end{pmatrix},
+\end{equation*}
+\begin{equation*}
+(1   2) \mapsto \begin{pmatrix}0&1\\1&0\end{pmatrix},
+\end{equation*}
+\begin{equation*}
+(1   3) \mapsto \begin{pmatrix} - 1 & - 1 \\ 0 & 1 \end{pmatrix},
+\end{equation*}
+\begin{equation*}
+(2   3) \mapsto \begin{pmatrix} 1 & 0 \\ - 1 & - 1 \end{pmatrix}, \qquad (1   2   3) \mapsto \begin{pmatrix} - 1 & - 1 \\ 1 & 0 \end{pmatrix},
+\end{equation*}
+\begin{equation*}
+(1   3   2) \mapsto \begin{pmatrix} 0 & 1 \\ - 1 & - 1 \end{pmatrix}.
+\end{equation*}
+由关系 \(\det\begin{pmatrix}-1&-1\\1&0\end{pmatrix}=1\) 和 \((1\,2\,3)^3=e\) 可知，
+\begin{equation*}
+C \begin{pmatrix} - 1 & - 1 \\ 1 & 0 \end{pmatrix} C^{- 1} = \begin{pmatrix} \varepsilon & 0 \\ 0 & \varepsilon^{- 1} \end{pmatrix}, \qquad \varepsilon = \frac {- 1 + \sqrt {- 3}}{2},
+\end{equation*}
+其中 \(C\) 为某个可逆矩阵。用 \(C\) 作共轭后，还要保证矩阵 \(\begin{pmatrix}0 & 1 \\ 1 & 0\end{pmatrix}\) 仍为酉矩阵。为此可施加如下线性条件：
+\begin{equation*}
+C \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} C, \qquad C \begin{pmatrix} - 1 & - 1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} \varepsilon & 0 \\ 0 & \varepsilon^{- 1} \end{pmatrix} C
+\end{equation*}
+则下列矩阵满足这些条件，
+\begin{equation*}
+C = \begin{pmatrix} 1 & - \varepsilon^{2} \\ - \varepsilon^{2} & 1 \end{pmatrix}.
+\end{equation*}
+现在可以写出已知的群 \(S_{3}\) 的酉表示，其中有一维表示 \(\Phi^{(1)}\)、\(\Phi^{(2)}\)，后者由 \(\pi \mapsto \operatorname{sgn}(\pi) = \pm 1\) 给出，另有刚刚\CJKglue
+\OriginalAnchor{099}%
+得到的二维表示 \(\Phi^{(3)}\approx\Psi\)。列成下表，便于后文引用。
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}}
+\textbf{\(S_3\)} & \textbf{\(e\)} & \textbf{\((1\,2)\)} & \textbf{\((1\,3)\)} & \textbf{\((2\,3)\)} & \textbf{\((1\,2\,3)\)} & \textbf{\((1\,3\,2)\)}\\
+\hline
+\(\Phi^{(1)}\) & 1 & 1 & 1 & 1 & 1 & 1\\
+\(\Phi^{(2)}\) & 1 & -1 & -1 & -1 & 1 & 1\\
+\(\Phi^{(3)}\) & \(\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}\) & \(\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\) & \(\begin{pmatrix} 0 & \varepsilon \\ \varepsilon^{-1} & 0 \end{pmatrix}\) & \(\begin{pmatrix} 0 & \varepsilon^{-1} \\ \varepsilon & 0 \end{pmatrix}\) & \(\begin{pmatrix} \varepsilon & 0 \\ 0 & \varepsilon^{-1} \end{pmatrix}\) & \(\begin{pmatrix} \varepsilon^{-1} & 0 \\ 0 & \varepsilon \end{pmatrix}\)\\
+\end{longtable}\endgroup
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:2:example:2}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}无限群 \(\mathrm{SU}(2)\) 的自然正交表示由满同态 \(\Phi:\mathrm{SU}(2)\longrightarrow\mathrm{SO}(3)\) 给出，这个满同态已在第 \ref{book:chapter:1} 章第 \ref{book:section:1:1} 节构造过。
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{完全可约性}{完全可约性}]{完全可约性}
+\label{book:subsection:3:2:2}
+由第 \ref{book:section:3:1} 节的定义和说明可见，下面的结论十分基本。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:2:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}（马施克定理）。}设 \(G\) 是有限群。若域 \(K\) 的特征为零，或为不整除 \(|G|\) 的素数，则群在该域上的每个线性表示都完全可约。
+
+定理 \ref{book:statement:3:2:theorem:2} 所说的完全可约，是指 \((\Phi, V)\) 能分解成不可约表示的直和。经典的马施克定理实际上作如下表述。
+
+(M) 每个 \(G\)-不变子空间 \(U \subset V\) 都有一个 \(G\)-不变补空间 \(W\)，
+\begin{equation}\label{book:equation:3:2:3:1}
+V = U \oplus W.
+\end{equation}
+证明这一表述即可得到定理 \ref{book:statement:3:2:theorem:2}。若表示 \((\Phi, V)\) 已经不可约，就无需再分解。否则，可取一个非平凡的 \(G\)-不变子空间 \(U\)，由 \eqref{book:equation:3:2:3:1} 得到分解，其中 \(G\)-不变补空间记为 \(W\)。此时 \(\dim U < \dim V\) 且 \(\dim W < \dim V\)。对 \(U\) 和 \(W\) 重复这一论证，按维数归纳，便能把表示分解为不可约分量的直和。
+
+现在证明 (M)。这里仍主要关心 \(K=\mathbb C\) 的情形，因此给出两种独立的证明。
+
+第一种证明 \((K = \mathbb{C})\)。由定理 \ref{book:statement:3:2:theorem:1}，存在正定厄米型 \((u|v)\)，定义在表示空间 \(V\) 上，在每个线性算子 \(\Phi(g)\) 下都不变。任一子空间 \(U \subset V\) 都有正交补
+\begin{equation*}
+U^{\perp} = \{v \in V | (u | v) = 0 \quad \forall u \in U \},
+\end{equation*}
+\OriginalAnchor{100}
+并且由线性代数中的一个已知定理，
+\begin{equation*}
+V = U \oplus U^{\perp},
+\end{equation*}
+其中 \((U^{\perp})^{\perp}=U\)。现在设 \(U\) 是 \(G\)-子空间，包含于 \(V\)，即 \(\Phi(g)U\subset U\) 对所有 \(g\in G\) 成立。由于 \(\Phi(g)|_{U}\) 是自同构，任一元素 \(u\in U\) 都可写成 \(u=\Phi(g)u'\)，其中 \(u'\in U\)。接着利用型的不变性，
+\begin{equation*}
+v \in U^{\perp} \Longrightarrow (u | \Phi (g) v) = (\Phi (g) u^{\prime} | \Phi (g) v) = (u^{\prime} | v) = 0.
+\end{equation*}
+于是 \(v \in U^{\perp} \Longrightarrow \Phi(g)v \in U^{\perp}\)。令 \(W = U^{\perp}\) 就得到分解 \eqref{book:equation:3:2:3:1}。 \BookProofEnd{}
+
+\textbf{第二种证明。}仍设 \(U\) 是在 \(G\) 的作用下保持不变的子空间，包含于 \(V\)。考虑直和
+\begin{equation*}
+V = U \oplus U^{\prime},
+\end{equation*}
+其中 \(U'\) 是为 \(U\) 任意选取的补空间。一般而言，\(U'\) 未必在 \(G\) 下不变。考虑投影算子 \(\mathcal{P}: V \longrightarrow U'\)，以关系
+\begin{equation*}
+\mathcal P v = u^{\prime}
+\end{equation*}
+定义在任意向量 \(v = u + u'\) 上。由此有
+\begin{equation}\label{book:equation:3:2:4:1}
+v - \mathcal P v \in U, \qquad \mathcal P (U) = 0, \qquad \mathcal P^{2} = \mathcal P.
+\end{equation}
+现在引入取平均后的线性算子
+\begin{equation*}
+\mathcal P_{G} = | G |^{- 1} \sum_{h \in G} \Phi (h) \mathcal P \Phi (h^{- 1})
+\end{equation*}
+（按假设，可以除以 \(|G|\)）。于是有
+\begin{equation}\label{book:equation:3:2:5:1}
+\Phi (g) \mathcal P_{G} = \mathcal P_{G} \Phi (g) \quad \forall g \in G.
+\end{equation}
+事实上，
+\begin{equation*}
+\begin{array}{c} \Phi (g) \mathcal P_{G} \Phi (g^{- 1}) = | G |^{- 1} \sum_{h \in G} \Phi (g) \Phi (h) \mathcal P \Phi (h^{- 1}) \Phi (g^{- 1}) = \\ = | G |^{- 1} \sum_{h \in G} \Phi (g h) \mathcal P \Phi ((g h)^{- 1}) = | G |^{- 1} \sum_{t \in G} \Phi (t) \mathcal P \Phi (t^{- 1}) = \mathcal P_{G}, \end{array}
+\end{equation*}
+这便给出关系 \eqref{book:equation:3:2:5:1}。令
+\begin{equation*}
+W = \mathcal P_{G} (V) = \{\mathcal P_{G} v | v \in V \}.
+\end{equation*}
+由 \eqref{book:equation:3:2:5:1}，
+\begin{equation*}
+\Phi (g) w = \Phi (g) \mathcal P_{G} v = \mathcal P_{G} \Phi (g) v = \mathcal P_{G} v^{\prime} = w^{\prime} \in W
+\end{equation*}
+对任意 \(w \in W\) 都成立，所以子空间 \(W \subset V\) 在群作用下不变，确实是 \(G\)-子空间。
+
+\OriginalParagraphAnchor{101}%
+还要证明 \(V = U \oplus W\) 是两个 \(G\)-子空间的直和。因为 \(\Phi(h^{-1})v - \mathcal{P}\Phi(h^{-1})v \in U\)（见 \eqref{book:equation:3:2:4:1}），所以
+\begin{equation*}
+v - \Phi (h) \mathcal P \Phi (h^{- 1}) v = \Phi (h) \left\{\Phi (h^{- 1}) v - \mathcal P \Phi (h^{- 1}) v \right\} \in \Phi (h) U = U
+\end{equation*}
+这里用到了 \(U\) 的不变性。于是
+\begin{equation*}
+v - \mathcal P_{G} v = | G |^{- 1} \sum_{h \in G} \{v - \Phi (h) \mathcal P \Phi (h^{- 1}) v \} = u \in U,
+\end{equation*}
+从而得到 \(v = u + w\)，其中 \(w=\mathcal P_G v\in W\)，即 \(V=U+W\)。
+
+进一步，
+\begin{equation*}
+\begin{array}{c} \Phi (h^{- 1}) U \subset U \Longrightarrow \mathcal P \Phi (h^{- 1}) U = 0  \Longrightarrow \\ \Longrightarrow \Phi (h) \mathcal P \Phi (h^{- 1}) U = 0 \Longrightarrow \mathcal P_{G} (U) = 0. \end{array}
+\end{equation*}
+所以
+\begin{equation*}
+v - \mathcal P_{G} v = u \in U \Longrightarrow \mathcal P_{G} (v - \mathcal P_{G} v) = 0,
+\end{equation*}
+因而 \(\mathcal P_G v=\mathcal P_G^2 v\) 对所有 \(v \in V\) 成立。这说明 \(\mathcal P_G\) 是到 \(W\) 上的投影，投影方向为 \(U\)：
+\begin{equation}\label{book:equation:3:2:6:1}
+\mathcal P_{G} (U) = 0, \qquad \mathcal P_{G}^{2} = \mathcal P_{G}.
+\end{equation}
+现在，\(v \in U \cap W \implies \mathcal{P}_G v = 0\)，因为 \(v \in U\)。又可写成 \(v = \mathcal{P}_G v'\)，因为 \(v \in \mathcal{P}_G(V) = W\)。结合 \eqref{book:equation:3:2:6:1}，得
+\begin{equation*}
+0 = \mathcal P_{G} v = \mathcal P_{G} (\mathcal P_{G} v^{\prime}) = \mathcal P_{G}^{2} v^{\prime} = \mathcal P_{G} v^{\prime} = v \Longrightarrow U \cap W = 0.\hspace{.3em}\square
+\end{equation*}
+关于分解为不可约分量（不可约 \(G\)-子空间）的直和，不能轻易断言下列分解唯一：
+\begin{equation*}
+V = V_{1} \oplus V_{2} \oplus \dots \oplus V_{r}.
+\end{equation*}
+例如，若 \(\Phi(g) = \mathcal{E}\) 对每个 \(g \in G\) 都成立，那么 \(V\) 的任意一维子空间直和分解都是不可约分量分解，分解方式一般有无穷多种。另一方面，如果把同构的不可约分量归在一起，就得到
+\begin{equation*}
+V = U_{1} \oplus \dots \oplus U_{s}.
+\end{equation*}
+由于把同构的 \(G\)-空间视为相同，可以写作
+\begin{equation*}
+U_{1} = V_{1} \oplus V_{1} \oplus \dots \oplus V_{1} = n_{1} V_{1},
+\end{equation*}
+\begin{equation*}
+U_{s} = V_{s} \oplus V_{s} \oplus \dots \oplus V_{s} = n_{s} V_{s},
+\end{equation*}
+其中 \(n_{i}\) 是不可约分量 \(V_{i}\) 在 \(V\) 的分解中出现的重数。后文将看到，这些重数是唯一确定的。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\OriginalAnchor{102}
+\BookExerciseStart{1}{}{book:statement:3:2:exercise:1}群 \((\mathbb{R}, +)\) 的任意一维连续表示（即相近的数对应相近的算子）都形如 \(\Phi^{(\alpha)}\colon t \mapsto e^{i\alpha t}\)，其中 \(\alpha\) 是复数。证明：\(\Phi^{(\alpha)}\) 为酉表示，当且仅当 \(\alpha\in\mathbb R\)。
+
+\BookExerciseStart{2}{}{book:statement:3:2:exercise:2}同态 \(f: t \mapsto \begin{pmatrix}\cos t & -\sin t \\ \sin t & \cos t \end{pmatrix}\) 把群 \((\mathbb{R}, +)\) 映满 \(\mathrm{SO}(2)\)，其核由形如 \(t = 2\pi m\) 的数组成，其中 \(m \in \mathbb{Z}\)。因此 \(\mathrm{SO}(2)\cong\mathbb R/(2\pi\mathbb Z)\)。对于每个连续不可约酉表示 \(\Phi\)（由第 \ref{book:section:3:4} 节的结果可知必为一维），只要它是群 \(\mathrm{SO}(2)\) 的表示，就有一个相应的不可约酉表示
+\begin{equation*}
+\widetilde\Phi(t)=\Phi(f(t)),\qquad t\in\mathbb R,
+\end{equation*}
+\BookExerciseContinue{}这是群 \(\mathbb R\) 的表示，并满足 \(\widetilde\Phi(2\pi)=\Phi(f(0))=1\)。由习题 \ref{book:statement:3:2:exercise:1} 推出 \(\widetilde{\Phi}=\Phi^{(n)}\)，其中 \(n\in\mathbb Z\)。结合第 \ref{book:subsection:3:2:1} 小节的注 \ref{book:statement:3:2:remark:3}，这说明群 \(\mathrm{SO}(2)\) 的任意连续不可约表示都形如 \(\Phi^{(n)}(t)=e^{int}\)，其中 \(n\in\mathbb Z\)。验证\footnote{\label{trnote:part3-circle-continuous-character-classification}译者注。这里必须限定连续性，因为要把习题 \ref{book:statement:3:2:exercise:1} 应用于沿满同态拉回的一维表示。}
+\begin{equation*}
+\frac {1}{2 \pi} \int_{0}^{2 \pi} e^{i k t} \cdot \overline {{e^{i l t}}} d t = \delta^{k l}
+\end{equation*}
+\BookExerciseContinue{}（与第 \ref{book:section:3:1} 节习题 \ref{book:statement:3:1:exercise:3} 的关系式比较，原来群的阶 \(n\) 换成了“体积” \(2\pi\)，这里的群为 \(\mathrm{SO}(2)\)。）在分析中，函数系 \(\{e^{int}\}\) 是周期函数完全标准正交系的经典例子，也可看成圆周 \(S^{1} \sim \mathrm{SO}(2)\) 上的函数（参见 \mbox{[IA II]}）。傅里叶级数理论由此展开。
+
+\BookExerciseStart{3}{}{book:statement:3:2:exercise:3}用马施克定理证明，非阿贝尔有限群的任意忠实复二维表示都是不可约的。
+
+\setcounter{section}{2}
+\section[\BookHeading{有限旋转群}{有限旋转群}]{有限旋转群}
+\BookSectionLabel{book:section:3:3}
+从古至今，富有对称性的形体一直吸引着学者。最著名、也最鲜明的例子，是五种柏拉图立体。人人都能直接感受到它们的美。在不同时代，这种美曾启发哲学家、数学家、天文学家和物理学家构想各种神秘体系和科学体系，力求在严整、完备上与正多面体相呼应。二十世纪数学家赫尔曼·外尔的讲演《对称》（俄译本于 1968 年出版 [8]）阐明了对称性研究对于形成科学世界观以及发展数学的意义。从这本通俗小册子里，就能看出数学刻画对称形体的两个方面。首先要找出形体存在的必要条件。最简单时，这些条件可以写成一个或几个关于基本参数的丢番图方程%
+\OriginalAnchor{103}%
+，如下面的式 \eqref{book:equation:3:3:1:1}。还要从几何上解决构造问题，把确实存在的形体明确地构造出来，例如下文所示的柏拉图立体。随着群论和群表示论的发展，对称性研究的范围大为扩展，涉及数学、物理学、化学、生物学等众多学科。
+
+本节讨论群 \(\mathrm{SO}(3)\) 的有限子群。确定这些子群的同时，也能为 \(A_{4}\)、\(S_{4}\)、\(A_{5}\) 等群得到不可约正交表示，其几何形式便于记忆。初读时可以略过第 \ref{book:subsection:3:3:1} 小节和定理 2 的简要证明。若想检验自己对群作用（第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节）的理解，不妨通读本节。
+
+\setcounter{subsection}{0}
+\subsection[\BookHeading{\(\mathrm{SO}(3)\) 的有限子群的阶}{SO(3) 的有限子群的阶}]{\(\mathrm{SO}(3)\) 的有限子群的阶}
+\label{book:subsection:3:3:1}
+由线性代数中的欧拉定理 \mbox{[IA II]}，任取元素 \(\mathcal{A} \in \mathrm{SO}(3)\)，只要 \(\mathcal{A} \neq \mathcal{E}\)，它就是欧几里得空间 \(\mathbb{R}^{3}\) 中绕某条轴的旋转。因此，单位二维球面 \(S^{2}\) 上恰有两点被 \(\mathcal{A}\) 固定，即球面和旋转轴的交点。这两点称为旋转 \(\mathcal{A}\) 的\emph{极点}。
+
+现在设 \(G\) 是 \(\mathrm{SO}(3)\) 的有限子群，\(S\) 是 \(G\) 中所有非恒等旋转的极点集合。显然，\(G\) 作为置换群作用在集合 \(S\) 上。若 \(x\) 是某个旋转 \(\mathcal{A} \neq \mathcal{E}\) 的极点，其中 \(\mathcal{A} \in G\)，则对任意 \(\mathcal{B}\in G\) 有
+\begin{equation*}
+\left(\mathcal {B} \mathcal {A} \mathcal {B}^{- 1}\right) \mathcal {B} x = \mathcal {B} \cdot \mathcal {A} x = \mathcal {B} x,
+\end{equation*}
+也就是说，\(\mathcal{B}x\) 是 \(\mathcal B\mathcal A\mathcal B^{-1}\) 的极点，因而 \(\mathcal{B}x \in S\)。以 \(\Omega\) 记所有有序对 \((\mathcal{A}, x)\) 的集合，其中 \(\mathcal{A} \in G\)、\(\mathcal{A} \neq \mathcal{E}\)，且 \(x\) 是 \(\mathcal{A}\) 的极点。再设 \(G_x\) 是点 \(x\) 的稳定子群，也就是 \(G\) 中所有保持 \(x\) 不动的元素所组成的子群。若
+\begin{equation*}
+G = G_{x} \cup g_{2} G_{x} \cup \dots \cup g_{m_{x}} G_{x}
+\end{equation*}
+是 \(G\) 关于 \(G_{x}\) 的左陪集分解，那么在 \(G\) 的作用下，点 \(x\) 的轨道就是集合
+\begin{equation*}
+G (x) = \{x, g_{2} x, \dots, g_{m_{x}} x \}
+\end{equation*}
+其所含点数为 \(|G(x)| = m_x\)。由拉格朗日定理，\(N = m_x n_x\)，其中 \(N = |G|\)、\(n_x = |G_x|\)（这里的记号与第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节略有不同）。注意，\(n_x\) 是 \(G\) 中一个循环子群的阶。这个子群的元素都是绕经过 \(x\) 的轴的旋转。称 \(n_x\) 为极点 \(x\) 的重数，或称 \(x\) 为一个 \(n_x\)-极点。
+
+\OriginalParagraphAnchor{104}%
+群中每个元素 \(A \neq E\) 恰有两个极点，因此 \(|\Omega| = 2(N - 1)\)。另一方面，对每个极点 \(x\)，恰有 \(n_{x} - 1\) 个 \(G\) 中异于 \(e\) 的元素固定 \(x\)。因此，有序对 \((\mathcal{A}, x)\) 的个数等于
+\begin{equation*}
+| \Omega | = \sum_{x \in S} (n_{x} - 1).
+\end{equation*}
+从每条轨道各取一点，组成极点集 \(\{x_{1},\ldots,\allowbreak x_{k}\}\)。令 \(n_{i}:=n_{x_{i}}\)、\(m_{i}:=m_{x_{i}}\)，并注意到等式 \(n_{x}=n_{x_{i}}=n_{i}\) 对每个 \(x\in G(x_{i})\) 都成立，便得
+\begin{equation*}
+| \Omega | = \sum_{x \in S} (n_{x} - 1) = \sum_{i = 1}^{k} m_{i} (n_{i} - 1) = \sum_{i = 1}^{k} (N - m_{i}).
+\end{equation*}
+于是
+\begin{equation*}
+2 N - 2 = \sum_{i = 1}^{k} (N - m_{i}).
+\end{equation*}
+两边同除以 \(N\)，得到
+\begin{equation}\label{book:equation:3:3:1:1}
+2 - \frac {2}{N} = \sum_{i = 1}^{k} \Big (1 - \frac {1}{n_{i}} \Big).
+\end{equation}
+设 \(N>1\)，则 \(1 \leqslant 2 - 2/N < 2\)。由于 \(n_{i} \geqslant 2\)，故 \(1/2 \leqslant 1 - 1/n_{i} < 1\)，从而 \(k\) 只能取 2 或 3。
+
+\textbf{情形 1。} \(k=2\)。此时
+\begin{equation*}
+2 - \frac {2}{N} = \Big (1 - \frac {1}{n_{1}} \Big) + \Big (1 - \frac {1}{n_{2}} \Big),
+\end{equation*}
+等价地，
+\begin{equation*}
+2 = \frac {N}{n_{1}} + \frac {N}{n_{2}} = m_{1} + m_{2},
+\end{equation*}
+由此得到 \(m_{1}=m_{2}=1,\quad n_{1}=n_{2}=N\)。所以 \(G\) 恰有一条旋转轴，并且 \(G=C_{N}\) 是阶为 \(N\) 的循环群。
+
+\textbf{情形 2。} \(k=3\)。不妨设 \(n_{1} \leqslant n_{2} \leqslant n_{3}\)。若 \(n_{1} \geqslant 3\)，就有
+\begin{equation*}
+\sum_{i = 1}^{3} \Big (1 - \frac {1}{n_{i}} \Big) \geqslant \sum_{i = 1}^{3} \Big (1 - \frac {1}{3} \Big) = 2,
+\end{equation*}
+这不可能。因此 \(n_{1}=2\)，式 \eqref{book:equation:3:3:1:1} 化为 \(1/2+2/N=1/n_{2}+1/n_{3}\)。由于 \(n_{2}\geqslant4\Longrightarrow1/n_{2}+1/n_{3}\leqslant1/2\)，可排除这一情形。因此 \(n_{2}=2\) 或 \(n_{2}=3\)。
+
+若 \(n_{2}=2\)，则 \(n_{3}=N/2=m\)（所以 \(N\) 必为偶数），且 \(m_{1}=m_{2}=m\)、\(m_{3}=2\)。这些数据对应于二面体群\CJKecglue
+\OriginalAnchor{105}%
+\(D_{m}\)（见第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节第 \ref{book:subsection:1:4:5} 小节例 \ref{book:statement:1:4:example:1:p43}）。\footnote{\label{trnote:finite-rotation-dihedral-axis-normal-form}译者注。取二点轨道中的一点 \(p\)。它的稳定子群是绕轴 \(\mathbb Rp\) 的 \(m\) 阶循环群。稳定子也固定轨道中的另一点，所以该点必为 \(-p\)。把 \(p\) 送到 \(-p\) 的旋转是绕垂直于该轴的某条轴转半周。它和稳定子生成整个群，给出二面体群。先对准主轴，再绕主轴转动以对准半周旋转的轴，就得到相同阶数的这类群互相共轭。对循环群，只须对准唯一的旋转轴。}
+
+若 \(n_{2}=3\)，则 \(1/6+2/N=1/n_{3}\)，只剩下三种可能：
+\begin{equation*}
+2^{\prime}) n_{3} = 3, N = 12, m_{1} = 6, m_{2} = 4, m_{3} = 4;
+\end{equation*}
+\begin{equation*}
+2^{\prime \prime}) n_{3} = 4, N = 24, m_{1} = 12, m_{2} = 8, m_{3} = 6;
+\end{equation*}
+\begin{equation*}
+2^{\prime\prime\prime}) n_{3} = 5, N = 60, m_{1} = 30, m_{2} = 20, m_{3} = 12.
+\end{equation*}
+将这些数据汇总在表 1 中。
+
+表 1
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}}
+\textbf{\(N\)} & \textbf{轨道数} & \textbf{\(\lvert S\rvert\)} & \textbf{稳定子群的阶} & \textbf{} & \textbf{}\\
+\hline
+\(n\) & 2 & 2 & \(n\) & \(n\) & —\\
+\(2m\) & 3 & \(2m+2\) & 2 & 2 & \(m\)\\
+12 & 3 & 14 & 2 & 3 & 3\\
+24 & 3 & 26 & 2 & 3 & 4\\
+60 & 3 & 62 & 2 & 3 & 5\\
+\end{longtable}\endgroup
+由此证明了下面的结论。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:3:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设 \(G\) 是 \(\mathrm{SO}(3)\) 的有限子群，且既不是循环群，也不是二面体群。那么它的阶 \(N\) 只有三种可能，即 \(N=12,24,60\)。表 1 还列出了对群 \(G\) 的其他限制。
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{正多面体的群}{正多面体的群}]{正多面体的群}
+\label{book:subsection:3:3:2}
+不难证明，\(\mathrm{SO}(3)\) 中确有阶为 12、24、60 的子群。在欧几里得空间 \(\mathbb{R}^{3}\) 中，正凸多面体按相似分类只有五种（见图 \ref{book:figure:05}），自古便已为人所知。它们是正四面体 \(\triangle_{4}\)、立方体 \(\square_{6}\)、正八面体 \(\triangle_{8}\)、正十二面体 \(\diamond_{12}\) 和正二十面体 \(\triangle_{20}\)。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{05}{}
+\end{minipage}\end{figure}
+
+把正多面体 \(M\) 的中心放在空间 \(\mathbb R^3\) 的原点，则 \(\mathrm{SO}(3)\) 中所有将\CJKecglue
+\OriginalAnchor{106}%
+\(M\) 映到自身的旋转构成一个有限子群。所得旋转群按同构分类只有三种。因为立方体与正八面体有相同的旋转群，正十二面体与正二十面体也是如此。这一点可从几何上看出：将立方体相邻面的中心连起来，所得线段就是内接正八面体的棱。\(\mathbb{R}^{3}\) 中保持立方体不变的旋转恰是保持这个内接正八面体不变的旋转。正十二面体和正二十面体之间有类似的关系。
+
+在表 2 中，\(N_{0}\)、\(N_{1}\)、\(N_{2}\) 分别是多面体的顶点数、棱数和面数。\(\mu\) 是每个面的边数，\(\nu\) 是每个顶点处相交的面数。\(N\) 仍表示相应旋转群的阶。
+
+表 2
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}}
+\textbf{} & \textbf{\(N_0\)} & \textbf{\(N_1\)} & \textbf{\(N_2\)} & \textbf{\(\mu\)} & \textbf{\(\nu\)} & \textbf{\(N\)}\\
+\hline
+正四面体 & 4 & 6 & 4 & 3 & 3 & 12\\
+立方体 & 8 & 12 & 6 & 4 & 3 & 24\\
+正八面体 & 6 & 12 & 8 & 3 & 4 & 24\\
+正十二面体 & 20 & 30 & 12 & 5 & 3 & 60\\
+正二十面体 & 12 & 30 & 20 & 3 & 5 & 60\\
+\end{longtable}\endgroup
+由多面体的欧拉定理，
+\begin{equation*}
+N_{0} - N_{1} + N_{2} = 2.
+\end{equation*}
+极点总数为
+\begin{equation*}
+N_{0} + N_{1} + N_{2} = 2 N_{1} + 2.
+\end{equation*}
+用保持多面体不变的旋转，可将给定的棱 \(a_{1}b_{1}\) 映到任一条其他的棱，方向可以是 \(a_{i}b_{i}\) 或 \(b_{i}a_{i}\)，所以 \(N = 2N_{1}\)。\BookMarginHint{20}再注意，\(\{\mu, \nu\} = \{n_{2}, n_{3}\}\)，其中 \(n_{2}, n_{3}\) 是第 \ref{book:subsection:3:3:1} 小节引入的极点重数。
+
+接下来以 \(\mathbf T\) 记正四面体的群，以 \(\mathbf O\) 记立方体（正八面体）的群，以 \(\mathbf I\) 记正二十面体（正十二面体）的群。
+
+群 \(\mathbf T\) 的元素有三种。沿着连接顶点和对面中心的四条轴，每条轴给出转角为 \(2\pi/3\) 或 \(4\pi/3\) 的旋转。沿着连接相对两棱中点的三条轴，每条轴给出一个转角为 \(\pi\) 的旋转。另外，还有恒等旋转。
+
+群 \(\mathbf O\) 中除恒等旋转外，还有绕三条相对面中心连线转过 \(\pi/2\)、\(\pi\) 或 \(3\pi/2\) 的旋转，绕四条体对角线转过 \(2\pi/3\) 或 \(4\pi/3\) 的旋转，以及绕六条斜对棱中点连线转过 \(\pi\) 的旋转。
+
+\OriginalParagraphAnchor{107}%
+将正四面体内接于立方体，则 \(\mathbf{O}\) 中一些阶为 3 或 2 的旋转保持这个四面体不变。这些旋转连同单位元共有 12 个，恰好组成群 \(\mathbf{T}\)。因此 \(\mathbf{T} \subset \mathbf{O}\)，而 \(|\mathbf{O}: \mathbf{T}| = 2\)，从而 \(\mathbf{T} \triangleleft \mathbf{O}\)。
+
+\(\mathbf{O}\) 的每个旋转都置换立方体的四条体对角线。若一个旋转把各条对角线分别映到自身，它在每条对角线上的作用就是乘以 \(1\) 或 \(-1\)。任意两条体对角线都不垂直，而旋转保持内积，所以这四个符号必相同。四个符号全为 \(-1\) 时，变换就是中心反演，行列式为 \(-1\)。因而这个旋转只能是恒等变换，故作用忠实。又因 \(|\mathbf{O}| = |S_4| = 24\)，可得同构 \(\mathbf{O} \cong S_4\)。
+
+相应地，\(\mathbf{T} \cong A_{4}\)。
+
+习题 \ref{book:statement:3:3:exercise:2} 说明，\(\mathbf{I} \cong A_{5}\)。
+
+回到定理 \ref{book:statement:3:3:theorem:1} 的证明。若 \(n_{1} = 2\)、\(n_{2} = n_{3} = 3\)，就有两个四元素的极点轨道
+\begin{equation*}
+\begin{array}{c} G (p_{1}) = \{p_{1}, p_{2}, p_{3}, p_{4} \}, \\ G (q_{1}) = \{q_{1}, q_{2}, q_{3}, q_{4} \} \end{array}
+\end{equation*}
+其中 \(p_{i}\) 和 \(q_{i}\) 是球面 \(S^{2}\) 上的一对对径点。\BookMarginHint{21}固定 \(p_1\) 的三阶旋转以 \(p_1q_1\) 为轴，并轮换另外三个 \(p_i\)。又因为 \(G\) 在四个 \(p_i\) 上传递，所以任意两点间的距离都相等。它们构成正四面体 \(\triangle_4^0\)，而 \(G\) 包含在它的旋转群 \(\mathbf T^0\) 中。比较阶数得 \(\mathbf T^0=G\cong\mathbf T\)。
+
+若 \(n_{2}=3\)、\(n_{3}=4\)，就取六元素极点轨道 \(G(p_{1})=\{p_{1},\ldots,\allowbreak p_{6}\}\)。由于 \(i\neq 3\implies n_{i}\neq 4\)，这些极点两两配对。绕过 \(p_1\) 的轴作四阶旋转，其余四点依次轮换，在同一高度形成一个正方形。这四点成对对径，故正方形位于垂直于轴的赤道面内。六个极点构成正八面体 \(\triangle_8^0\)，比较阶数得它的旋转群为 \(\mathbf O^0=G\cong\mathbf O\)。
+
+最后，若 \(n_{1}=2\)、\(n_{2}=3\)、\(n_{3}=5\)，取重数为 5 的极点组成的轨道 \(G(p_1)=\{p_1,\ldots,\allowbreak p_{12}\}\)，以它们为顶点构造二十面体 \(\triangle_{20}^{0}\)。这 12 个点构成正二十面体，所以由 \(|G|=60\) 可知，\(G\) 正是它的旋转群，即 \(\mathbf I^0=G\cong\mathbf I\)。\footnote{\label{trnote:part3-icosahedral-vertex-orbit}译者注。底本把正二十面体的顶点轨道误作 20 个点。表 1 给出五重极点的轨道长为 \(60/5=12\)。20 个三重极点可作对偶正十二面体的顶点。固定一个五重极点 \(p\)，其稳定子群把除 \(\pm p\) 外的十点分成两圈互为对径的正五边形。若以 \(\pm a\) 记两圈高度，对这 12 个单位向量 \(v\) 求和，令 \(S=\sum_v vv^t\)，则 \(S\) 与群作用交换。该实三维作用不可约，因为两条不同轴上的五阶旋转没有共同不变直线，且不变平面的正交补会是不变直线。因此 \(S\) 是标量矩阵，取迹得 \(S=4I\)，从而 \(p^tSp=2+10a^2=4\)，即 \(|a|=1/\sqrt5\)。两个五边形互为对径，且相对转过半个五边形的中心角，因此这组点正是正二十面体的顶点。}
+
+还需注意，任意两个同类型的正多面体，若都内接于球面 \(S^{2}\)，就可以通过某个旋转彼此重合（也就是改变坐标系）。这就说明同构的有限子群在 \(\mathrm{SO}(3)\) 中共轭。
+
+将以上结果总结如下。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:3:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \(\mathrm{SO}(3)\) 的有限子群，按同构分类，恰为下列各群：
+\begin{equation*}
+C_{n}, D_{n}, \quad n \in \mathbb {N};
+\end{equation*}
+\begin{equation*}
+\mathbf {T} \cong A_{4}, \quad \mathbf {O} \cong S_{4} \qquad \mathbf {I} \cong A_{5}.
+\end{equation*}
+任意两个同构的有限子群在 \(\mathrm{SO}(3)\) 中都共轭。
+
+\BookStatementStart\BookStatementLabel{book:statement:3:3:corollary:unnumbered}{推论}\textbf{\BookStatementHead{result}{推论}。}定理 \ref{book:statement:3:3:theorem:2} 中的同构给出了 \(A_{4}\)、\(S_{4}\) 和 \(A_{5}\) 的不可约三维正交表示。\BookMarginHint{22}
+
+利用定理 \ref{book:statement:3:3:theorem:2} 及满同态 \(\Phi:\mathrm{SU}(2)\longrightarrow\mathrm{SO}(3)\)（第 \ref{book:chapter:1} 章第 \ref{book:section:1:1} 节定理 \ref{book:statement:1:1:theorem:1}），就不难确定\CJKecglue
+\OriginalAnchor{108}%
+\(\mathrm{SU}(2)\) 的所有有限子群（也可反过来做）。这种有限子群 \(G^{*}\) 若不是循环群，便是某个有限子群 \(G \subset \mathrm{SO}(3)\) 的整个原像。\BookMarginHint{23}这样得到所谓的二元群：
+\begin{equation*}
+D_{n}^{*} = \Phi^{- 1} (D_{n}), \quad \mathbf {T}^{*} = \Phi^{- 1} (\mathbf {T}),
+\end{equation*}
+\begin{equation*}
+\mathbf {O}^{*} = \Phi^{- 1} (\mathbf {O}), \qquad \mathbf {I}^{*} = \Phi^{- 1} (\mathbf {I})
+\end{equation*}
+依次为二元二面体群、二元四面体群、二元八面体群和二元二十面体群。这些二元群，以及正交表示
+\begin{equation*}
+\Phi \colon \mathrm{SU} (2) \longrightarrow \mathrm{SO} (3)
+\end{equation*}
+都会自然出现在含自旋粒子的物理系统的状态描述中。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:3:3:exercise:1}正二十面体群 \(\mathbf I\) 除单位子群外，还有 15 个彼此共轭的 2 阶循环子群、10 个彼此共轭的 3 阶循环子群和 6 个彼此共轭的 5 阶循环子群。证明 \(\mathbf I\) 是单群。
+
+\BookExerciseStart{2}{}{book:statement:3:3:exercise:2}证明群 \(\mathbf I\) 与 \(A_5\) 同构。
+
+\BookExerciseStart{3}{}{book:statement:3:3:exercise:3}证明，若 \(H\) 是 \(\mathrm{SU}(2)\) 或 \(\mathrm{SO}(3)\) 的奇数阶有限子群，则 \(H\) 是循环群。
+
+\BookExerciseStart{4}{}{book:statement:3:3:exercise:4}证明：若有限子群 \(H \subset \mathrm{SU}(2)\) 不是任何子群 \(G \subset \mathrm{SO}(3)\) 的整个原像，则 \(|H| \equiv 1 \pmod{2}\)。
+
+\BookExerciseStart{5}{}{book:statement:3:3:exercise:5}证明在适当共轭后，有下列等式：
+\begin{equation*}
+D_{3}^{*} = \left\langle\begin{pmatrix}0&1\\- 1&0\end{pmatrix}, \quad \begin{pmatrix}\varepsilon&0\\0&\varepsilon^{- 1}\end{pmatrix}; \quad \varepsilon^{2} + \varepsilon + 1 = 0 \right\rangle.
+\end{equation*}
+\BookExerciseStart{6}{}{book:statement:3:3:exercise:6}二元二十面体群 \(\mathbf{I}^{*}\) 与下面的群有什么共同之处？
+\begin{equation*}
+\mathrm{SL} (2, Z_{5}) = \left\{\begin{pmatrix} a & b \\ c & d \end{pmatrix} \mid a d - b c = 1; a, b, c, d \in Z_{5} \right\}?
+\end{equation*}
+\BookExerciseStart{7}{}{book:statement:3:3:exercise:7}设有 \(q\) 种原子（\(q<200\)），将它们以各种可能的方式放在正多面体 \(M\) 的顶点上，不考虑任何化学键。如果两个“分子”可以通过绕某条轴的旋转彼此重合，就视为同一个。设 \(f(M, q)\) 是这些不同分子的数目。推导公式
+\begin{equation*}
+f (\triangle_{4}, q) = \frac{q^2}{12}(q^2+11),
+\end{equation*}
+\begin{equation*}
+f (\square_6, q) = \frac{q^2}{24}(q^6+17q^2+6),
+\end{equation*}
+\begin{equation*}
+f (\triangle_{8}, q) = \frac{q^2}{24}(q^4+3q^2+12q+8).
+\end{equation*}
+\BookExerciseStart{8}{}{book:statement:3:3:exercise:8}用颜色给多面体 \(M\) 的各面着色，共有 \(q\) 种颜色可用。证明，对正四面体 \(\triangle_{4}\)，不同着色的计数公式与习题 \ref{book:statement:3:3:exercise:7} 相同；而立方体与正八面体的两个公式恰好互换。
+
+\setcounter{section}{3}
+\section[\BookHeading{线性表示的特征标}{线性表示的特征标}]{线性表示的特征标}
+\BookSectionLabel{book:section:3:4}
+\OriginalAnchor{109}
+\setcounter{subsection}{0}
+\subsection[\BookHeading{舒尔引理及其推论}{舒尔引理及其推论}]{舒尔引理及其推论}
+\label{book:subsection:3:4:1}
+内容丰富的数学理论，通常建立在若干不复杂却富有洞见的论证上。下面的结论是表示论的基石之一。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:4:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}（舒尔引理\textnormal{，Issai Schur}）。}设 \((\Phi, V)\)、\((\Psi, W)\) 是群 \(G\) 的两个不可约复表示，线性映射 \(\sigma: V \longrightarrow W\) 满足
+\begin{equation}\label{book:equation:3:4:1:1}
+\Psi (g) \sigma = \sigma \Phi (g) \quad \forall g \in G.
+\end{equation}
+则有以下结论。
+
+\BookHangingLabel{0}{i)}若表示 \(\Phi,\Psi\) 不等价，则 \(\sigma=0\)。
+
+\BookHangingLabel{0}{ii)}若 \(V=W\)、\(\Phi=\Psi\)，则 \(\sigma=\lambda\mathcal E\)。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}若 \(\sigma = 0\)，结论显然。以下设 \(\sigma \neq 0\)，并令 \(V_{0} = \operatorname{Ker}\, \sigma \subset V\)。
+
+因为 \(\sigma\Phi(g)v_{0}=\Psi(g)\sigma v_{0}\) 对任意 \(v_{0}\in V_{0}\) 成立，所以 \(\Phi(g)V_{0}=V_{0}\)，即子空间 \(V_{0}\) 在 \(G\) 的作用下不变。由 \((\Phi,V)\) 的不可约性，知 \(V_{0}=0\) 或 \(V_{0}=V\)。由于 \(V_{0}=V\) 与 \(\sigma\neq 0\) 矛盾，所以 \(\operatorname{Ker}\,\sigma=0\)。
+
+同理，令 \(W_{1} = \operatorname{Im} \sigma \subset W\)，得到
+\begin{equation*}
+w_{1} \in W_{1} \Longrightarrow \Psi (g) w_{1} = \Psi (g) \sigma (v_{1}) = \sigma (\Phi (g) v_{1}) = w_{1}^{\prime} \in W_{1},
+\end{equation*}
+因此 \(W_{1}\) 是 \(W\) 的不变子空间。又有 \(\sigma \neq 0 \Longrightarrow W_{1} \neq 0\)，而 \((\Psi, W)\) 是不可约表示，所以只能有 \(W_{1} = W\)。
+
+\BookHangingLabel{0}{i)}因为 \(\operatorname{Ker}\sigma = 0\) 且 \(\operatorname{Im}\sigma = W\)，所以 \(\sigma: V \longrightarrow W\) 为同构。条件 \eqref{book:equation:3:4:1:1} 于是表明，表示 \(\Phi\) 与 \(\Psi\) 等价（见第 \ref{book:section:3:1} 节定义 \ref{book:statement:3:1:definition:2}）。这就证明了 i)。
+
+\BookHangingLabel{0}{ii)}按假设，\(\sigma\) 是 \(V \longrightarrow V\) 的线性映射，即 \(V\) 上的一个线性算子。取它的一个特征值 \(\lambda\)，这样的特征值存在，因为基域 \(\mathbb{C}\) 是代数闭域。算子 \(\sigma_0 = \sigma - \lambda \mathcal{E}\) 的核含有相应的特征向量，因而非零。同时它满足 \(\Psi(g)\sigma_0 = \sigma_0 \Phi(g)\)。由前面的论证可知 \(\sigma_0 = 0\)，即 \(\sigma = \lambda \mathcal{E}\)。 \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:3:4:corollary:unnumbered:p109}{推论}\textbf{\BookStatementHead{result}{推论}。}设 \((\Phi, V)\)、\((\Psi, W)\) 是在 \(\mathbb C\) 上的不可约表示，所表示的有限群为 \(G\)，阶为 \(|G|\)。另设 \(\sigma\colon V \longrightarrow W\) 是任意线性映射。
+
+则取平均所得的映射
+\begin{equation*}
+\widetilde {\sigma} = \frac {1}{| G |} \sum_{g \in G} \Psi (g) \sigma \Phi (g)^{- 1}
+\end{equation*}
+具有下列性质。
+
+\BookHangingLabel{0}{i)}\(\Phi \not\approx \Psi \Longrightarrow \widetilde{\sigma} = 0;\)
+\OriginalAnchor{110}
+\BookHangingLabel{0}{ii)}当 \(V = W\) 时，有 \(\Phi = \Psi \Longrightarrow \widetilde{\sigma} = \lambda \mathcal{E}\)，其中 \(\lambda = \frac{\operatorname{tr} \sigma}{\dim V}\)。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}我们有
+\begin{equation*}
+\begin{array}{c} \Psi (g) \widetilde {\sigma} \Phi (g)^{- 1} = | G |^{- 1} \sum_{h \in G} \Psi (g) \Psi (h) \sigma \Phi (h)^{- 1} \Phi (g)^{- 1} = \\ = | G |^{- 1} \sum_{h} \Psi (g h) \sigma \Phi (g h)^{- 1} = | G |^{- 1} \sum_{t \in G} \Psi (t) \sigma \Phi (t)^{- 1} = \widetilde {\sigma}, \end{array}
+\end{equation*}
+所以 \(\Psi(g)\widetilde{\sigma}=\widetilde{\sigma}\Phi(g)\quad\forall g\in G.\) 舒尔引理随即给出两项结论。常数 \(\lambda\) 可由下列关系式求得：
+\begin{equation*}
+\begin{array}{c} (\dim V) \lambda = \operatorname{tr} \lambda \mathcal {E} = \operatorname{tr} \widetilde {\sigma} = | G |^{- 1} \sum_{g \in G} \operatorname{tr} \Phi (g) \sigma \Phi (g)^{- 1} = \\ \qquad \qquad \qquad \qquad \qquad \qquad = | G |^{- 1} \sum_{g \in G} \operatorname{tr} \sigma = \operatorname{tr} \sigma. \end{array}
+\end{equation*}
+这里用到了迹的一个已知性质，即 \(\operatorname{tr}CAC^{-1}=\operatorname{tr}A\)。 \BookProofEnd{}
+
+后面需要把这个推论写成矩阵形式。先在空间 \(V\)、\(W\) 中各取一组基。
+\begin{equation*}
+V = \langle e_{i} | i \in I \rangle, \quad W = \langle f_{j} | j \in J \rangle.
+\end{equation*}
+在所选的基下，各映射用相应的矩阵表示：
+\begin{equation*}
+\begin{array}{r l} \Phi_{g} = (\varphi_{i i^{\prime}} (g)), & \Psi_{g} = (\psi_{j j^{\prime}} (g)), \\ \sigma = (\sigma_{j i}), \widetilde {\sigma} = (\widetilde {\sigma}_{j i}); & i, i^{\prime} \in I, j, j^{\prime} \in J. \end{array}
+\end{equation*}
+按 \(\widetilde{\sigma}\) 的定义，
+\begin{equation}\label{book:equation:3:4:2:1}
+\widetilde {\sigma_{j i}} = | G |^{- 1} \sum_{g \in G, i^{\prime} \in I, j^{\prime} \in J} \psi_{j j^{\prime}} (g) \sigma_{j^{\prime} i^{\prime}} \varphi_{i^{\prime} i} (g^{- 1}).
+\end{equation}
+因为映射 \(\sigma\colon V\longrightarrow W\) 可以任意选取，所以不妨取
+\begin{equation}\label{book:equation:3:4:3:1}
+\sigma_{j i} = 0 \quad \forall (j, i) \neq (j_{0}, i_{0}); \quad \sigma_{j_{0} i_{0}} = 1.
+\end{equation}
+推论 i) 在这种选取下给出关系式
+\begin{equation}\label{book:equation:3:4:4:1}
+| G |^{- 1} \sum_{g \in G} \psi_{j j_{0}} (g) \cdot \varphi_{i_{0} i} (g^{- 1}) = 0 \quad \forall i, i_{0}, j, j_{0}
+\end{equation}
+其中 \(\Phi\)、\(\Psi\) 是不等价的表示。
+
+现在若 \(V = W\) 且 \(\Phi = \Psi\)，就在定义域和值域选取同一组基。于是
+\begin{equation*}
+\operatorname{tr} \sigma = \sum_{i} \sigma_{i i} = \sum_{i^{\prime}, j^{\prime}} \delta_{j^{\prime} i^{\prime}} \sigma_{j^{\prime} i^{\prime}},
+\end{equation*}
+\begin{equation*}
+\OriginalDisplayAnchor{111}
+\widetilde {\sigma} = \frac {\operatorname{tr} \sigma}{\dim V} \mathcal {E} \Longrightarrow \widetilde {\sigma}_{j i} = \delta_{j i} \frac {\operatorname{tr} \sigma}{\dim V} = \frac {\delta_{j i}}{\dim V} \sum_{i^{\prime}, j^{\prime}} \delta_{j^{\prime} i^{\prime}} \sigma_{j^{\prime} i^{\prime}}.
+\end{equation*}
+将这个表达式与 \eqref{book:equation:3:4:2:1} 比较，得到
+\begin{equation*}
+| G |^{- 1} \sum_{g \in G, i^{\prime}, j^{\prime}} \varphi_{j j^{\prime}} (g) \sigma_{j^{\prime} i^{\prime}} \varphi_{i^{\prime} i} (g^{- 1}) = \frac {1}{\dim V} \sum_{i^{\prime}, j^{\prime}} \delta_{j i} \delta_{j^{\prime} i^{\prime}} \sigma_{j^{\prime} i^{\prime}},
+\end{equation*}
+因为 \(\sigma\) 可任意选取（见 \eqref{book:equation:3:4:3:1}），所以推论 ii) 给出关系式
+\begin{equation}\label{book:equation:3:4:5:1}
+| G |^{- 1} \sum_{g \in G} \varphi_{j j_{0}} (g) \varphi_{i_{0} i} (g^{- 1}) = \begin{cases}\frac{\delta_{ji}}{\dim V},&\text{若 }j_0=i_0,\\0,&\text{若 }j_0\ne i_0.\end{cases}
+\end{equation}
+关系式 \eqref{book:equation:3:4:4:1} 和 \eqref{book:equation:3:4:5:1} 已包含下面所需的信息。 \BookProofEnd{}
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{表示的特征标}{表示的特征标}]{表示的特征标}
+\label{book:subsection:3:4:2}
+对每个有限维复线性表示 \((\Phi, V)\)，设所表示的群为 \(G\)，相应地定义一个函数
+\begin{equation*}
+\chi_{\Phi}: G \longrightarrow \mathbb {C},
+\end{equation*}
+由下式定义，
+\begin{equation*}
+\chi_{\Phi} (g) = \operatorname{tr} \Phi (g), \quad g \in G,
+\end{equation*}
+称为\emph{表示的特征标}。也记作 \(\chi_{V}\)，或在所指表示明确时简记为 \(\chi\)。
+
+记 \(\Phi_{g} = (\varphi_{ij}(g))\) 为算子 \(\Phi(g)\) 在空间 \(V\) 的一组基下的矩阵，并把它的特征根按重数列为 \(\lambda_{1}, \ldots, \lambda_{n}\)（\(n = \dim V\)）。由定义，
+\begin{equation*}
+\chi_{\Phi} (g) = \chi_{V} (g) = \sum_{i = 1}^{n} \varphi_{i i} (g) = \sum_{i = 1}^{n} \lambda_{i}.
+\end{equation*}
+若 \(C\) 是任意可逆矩阵，则
+\begin{equation*}
+\operatorname{tr} C \Phi_{g} C^{- 1} = \operatorname{tr} \Phi_{g}.
+\end{equation*}
+若表示 \(\Psi\) 与 \(\Phi\) 等价，就能写成 \(g \mapsto C\Phi_{g}C^{-1}\)。因此，同构（等价）表示的特征标相同，特征标的定义不依赖于基的选取。
+
+再记下特征标的几个基本性质。
+
+\BookStatementStart\BookStatementLabel{book:statement:3:4:proposition:unnumbered}{命题}\textbf{\BookStatementHead{result}{命题}。}设 \(\chi_{\Phi}\) 是复线性表示 \((\Phi, V)\) 的特征标，所表示的群为 \(G\)。则有以下性质。
+
+\BookHangingLabel{0}{i)}\(\chi_{\Phi}(e)=\dim V;\)
+
+\BookHangingLabel{0}{ii)}\(\chi_{\Phi}(hgh^{-1})=\chi_{\Phi}(g)\) 对所有 \(g,h\in G\) 成立。也就是说，\(\chi_{\Phi}\) 在群 \(G\) 的每个共轭类上取常值。
+
+\BookHangingLabel{0}{iii)}\OriginalAnchor{112}\(\chi_{\Phi}(g^{-1}) = \overline{\chi_{\Phi}(g)}\) 对每个有限阶元素 \(g \in G\) 都成立。横线表示复共轭。
+
+\BookHangingLabel{0}{iv)}表示的直和 \(\Phi=\Phi'\dotplus\Phi''\) 所对应的特征标为 \(\chi_{\Phi}=\chi_{\Phi'}+\chi_{\Phi''}\)。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}首先有 \(\chi_{\Phi}(e) = \operatorname{tr}\Phi(e) = \operatorname{tr}\mathcal{E} = \dim V\)。其次，
+\begin{equation*}
+\chi_{\Phi} (h g h^{- 1}) = \operatorname{tr} \Phi (h g h^{- 1}) = \operatorname{tr} \Phi (h) \Phi (g) \Phi (h)^{- 1} = \operatorname{tr} \Phi (g) = \chi_{\Phi} (g).
+\end{equation*}
+为证明 iii)，注意
+\begin{equation*}
+g^{m} = e \Longrightarrow \Phi (g)^{m} = \mathcal {E},
+\end{equation*}
+若 \(\lambda_{1},\ldots,\allowbreak \lambda_{n}\) 是算子 \(\Phi(g)\) 的特征根，则 \(\lambda_{1}^{k},\ldots,\allowbreak \lambda_{n}^{k}\) 是算子 \(\Phi(g)^{k}\) 的特征根。特别地，\(\lambda_{i}^{m}=1\)，其中 \(1\leqslant i\leqslant n\)，从而 \(|\lambda_{i}|=1\)、\(\overline{\lambda}_{i}=\lambda_{i}^{-1}\)。所以
+\begin{equation*}
+\chi_{\Phi} (g^{- 1}) = \operatorname{tr} \Phi (g^{- 1}) = \sum_{i} \lambda_{i}^{- 1} = \sum_{i} \overline {{\lambda}}_{i} = \overline {{\sum_{i} \lambda_{i}}} = \overline {{\chi_{\Phi} (g)}}.
+\end{equation*}
+最后，若 \(\Phi=\Phi'\dotplus\Phi''\)，则在表示空间 \(V\) 中适当选基后，所有矩阵 \(\Phi_g\)（\(g \in G\)）都有下列形式：
+\begin{equation*}
+\Phi_{g} = \begin{pmatrix} \Phi_{g}^{\prime} & 0 \\ 0 & \Phi_{g}^{\prime \prime} \end{pmatrix},
+\end{equation*}
+从而 \(\operatorname{tr}\Phi_{g}=\operatorname{tr}\Phi_{g}^{\prime}+\operatorname{tr}\Phi_{g}^{\prime\prime}.\) 换言之，\(\chi_{\Phi}(g)=\chi_{\Phi^{\prime}}(g)+\chi_{\Phi^{\prime\prime}}(g).\) \BookProofEnd{}
+
+注意，当 \(n = \dim V = 1\) 时，有 \(\chi_{\Phi}(g) = \Phi(g)\)。但当 \(n > 1\) 时，特征标 \(\chi_{\Phi}\) 不是从 \(G\) 到 \(\mathbb{C}^*\) 的同态。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:4:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}考虑群 \(\mathrm{SU}(2)\) 的自然二维表示，记相应的特征标为 \(\chi\)。由第 \ref{book:chapter:1} 章第 \ref{book:section:1:1} 节的式 \eqref{book:equation:1:1:5:1}，任一矩阵 \(g \in \mathrm{SU}(2)\) 都与矩阵
+\begin{equation*}
+b_{\varphi} = \begin{pmatrix} e^{i \varphi / 2} & 0 \\ 0 & e^{- i \varphi / 2} \end{pmatrix}, \qquad 0\leqslant\varphi\leqslant 2\pi,
+\end{equation*}
+共轭。这样，群 \(\mathrm{SU}(2)\) 的共轭类可以用所给区间里的实数 \(\varphi\) 来参数化。按特征标的性质 ii)，有
+\begin{equation*}
+\chi (g) = \chi (h b_{\varphi} h^{- 1}) = \chi (b_{\varphi}) = e^{i \varphi / 2} + e^{- i \varphi / 2} = 2 \cos \frac {\varphi}{2}.
+\end{equation*}
+在标准表示 \(\Phi:\mathrm{SU}(2)\longrightarrow\mathrm{SO}(3)\) 下，矩阵 \(b_{\varphi}\) 映到
+\begin{equation*}
+B_{\varphi} = \begin{pmatrix} \cos \varphi & - \sin \varphi & 0 \\ \sin \varphi & \cos \varphi & 0 \\ 0 & 0 & 1 \end{pmatrix},
+\end{equation*}
+矩阵 \(B_{\varphi}\) 也是 \(\mathrm{SO}(3)\) 中相应共轭类的一个代表元。计算其迹即可得到
+\begin{equation}\label{book:equation:3:4:6:1}
+\chi_\Phi(b_\varphi)=\operatorname{tr}B_\varphi=1+2\cos\varphi.
+\end{equation}
+后面还会用到式 \eqref{book:equation:3:4:6:1}。
+
+\OriginalParagraphAnchor{113}%
+集合 \(\mathbb{C}^{G} = \{G \longrightarrow \mathbb{C}\}\)，即从 \(G\) 到 \(\mathbb{C}\) 的全体函数，自然具有 \(\mathbb{C}\) 上的向量空间结构。给定 \(\alpha_{1}, \alpha_{2} \in \mathbb{C}\) 及 \(\chi_{1}, \chi_{2} \in \mathbb{C}^{G}\)，函数 \(\alpha_{1}\chi_{1} + \alpha_{2}\chi_{2}\) 逐点按下式取值：
+\begin{equation*}
+(\alpha_{1} \chi_{1} + \alpha_{2} \chi_{2}) (g) = \alpha_{1} \chi_{1} (g) + \alpha_{2} \chi_{2} (g).
+\end{equation*}
+若 \(\mathbb C^G\) 中的函数在群 \(G\) 的每个共轭类上都取常值，就称它为\emph{中心函数}。全体中心函数显然构成 \(\mathbb C^G\) 的一个向量子空间，记为 \(X_{\mathbb{C}}(G)\)。通常 \(X_{\mathbb{C}}(G)\) 可能是无限维的。不过，若群 \(G\) 只有有限多个共轭类 \(\mathcal K_1,\mathcal K_2,\ldots,\allowbreak \mathcal K_r\)（有限群 \(G\) 总满足这一条件），则 \(X_{\mathbb{C}}(G)\) 为有限维。具体说来，
+\begin{equation*}
+X_{\mathbb {C}} (G) = \langle \Gamma_{1}, \Gamma_{2}, \dots, \Gamma_{r} \rangle_{\mathbb {C}},
+\end{equation*}
+其中
+\begin{equation}\label{book:equation:3:4:7:1}
+\Gamma_{i} (g) = \begin{cases}1,&\text{若 }g\in\mathcal K_i,\\0,&\text{若 }g\notin\mathcal K_i.\end{cases}
+\end{equation}
+由性质 ii) 可知，群 \(G\) 的特征标都是空间 \(X_{\mathbb{C}}(G)\) 的元素。稍后将看到，它们张成的就是整个 \(X_{\mathbb{C}}(G)\)，至少对有限群 \(G\) 来说是如此。
+
+以下设群 \(G\) 有限。在 \(\mathbb C^G\) 中定义内积，使它成为厄米向量空间。
+\begin{equation}\label{book:equation:3:4:8:1}
+(\sigma, \tau)_{G} = \frac {1}{| G |} \sum_{g \in G} \sigma (g) \overline {{\tau (g)}}, \qquad \sigma, \tau \in \mathbb {C}^{G}.
+\end{equation}
+容易验证，型 \((\sigma,\tau)\mapsto(\sigma,\tau)_{G}\) 满足非退化厄米型的全部条件。把它限制在子空间 \(X_{\mathbb{C}}(G)\subset\mathbb{C}^{G}\) 上，就得到研究线性表示特征标的一项工具。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:4:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设 \(\Phi,\Psi\) 是有限群 \(G\) 的两个不可约复表示。则
+\begin{equation}\label{book:equation:3:4:9:1}
+(\chi_{\Phi}, \chi_{\Psi})_{G} = \begin{cases}1,&\text{若 }\Phi\approx\Psi,\\0,&\text{若 }\Phi\not\approx\Psi.\end{cases}
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}用矩阵记号可写成
+\begin{equation*}
+\chi_\Phi(g)=\sum_{i=1}^{\dim V}\varphi_{ii}(g),\qquad \chi_\Psi(g)=\sum_{j=1}^{\dim W}\psi_{jj}(g).
+\end{equation*}
+在关系式 \eqref{book:equation:3:4:4:1} 中令 \(i_{0}=i\)、\(j_{0}=j\)，然后对 \(i\) 和 \(j\)\CJKecglue
+\OriginalAnchor{114}%
+求和（\(i\) 和 \(j\) 各自遍历相应的指标范围），得到
+\begin{equation*}
+\begin{array}{c} 0 = | G |^{- 1} \sum_{g, i, j} \psi_{j j} (g) \varphi_{ii}(g^{-1})=|G|^{-1}\sum_g \Bigl (\sum_{j} \psi_{j j} (g) \Bigr) \Bigl (\sum_{i} \varphi_{i i} (g^{- 1}) \Bigr) = \\ = | G |^{- 1} \sum_{g \in G} \chi_{\Psi} (g) \chi_{\Phi} (g^{- 1}) = | G |^{- 1} \sum_{g \in G} \chi_{\Psi} (g) \overline {{\chi_{\Phi} (g)}} = (\chi_{\Psi}, \chi_{\Phi})_{G} \end{array}
+\end{equation*}
+这对任意两个不等价的不可约表示 \(\Phi\)、\(\Psi\) 都成立，所表示的群为 \(G\)。
+
+现在在 \(i_{0}=i,j_{0}=j\) 时使用关系式 \eqref{book:equation:3:4:5:1}，得到
+\begin{equation*}
+\begin{array}{c} 1 = \frac {\sum_{j, i} \delta_{j i}}{\dim V} = \frac {1}{| G |} \sum_{g \in G} \Bigl (\sum_{j} \varphi_{j j} (g) \Bigr) \Bigl (\sum_{i} \varphi_{i i} (g^{- 1}) \Bigr) = \\ \qquad \qquad \qquad = | G |^{- 1} \sum_{g \in G} \chi_{\Phi} (g) \chi_{\Phi} (g^{- 1}) = (\chi_{\Phi}, \chi_{\Phi})_{G}. \end{array}
+\end{equation*}
+同构表示有相同的特征标，因此在 \((\chi_{\Phi},\chi_{\Psi})_G=1\) 这一等式中，只需 \(\Phi\approx\Psi\) 就够了。 \BookProofEnd{}
+
+关系式 \eqref{book:equation:3:4:9:1} 称为特征标的\emph{第一正交关系}。
+
+\BookStatementStart\BookStatementLabel{book:statement:3:4:corollary:unnumbered:p114}{推论}\textbf{\BookStatementHead{result}{推论}。}设
+\begin{equation}\label{book:equation:3:4:10:1}
+V = V_{1} \oplus \dots \oplus V_{k}
+\end{equation}
+是复 \(G\)-空间 \(V\) 分解为不可约 \(G\)-子空间 \(V_{i}\) 的直和。设 \(W\) 是一个不可约 \(G\)-空间，特征标为 \(\chi_{W}\)。在式 \eqref{book:equation:3:4:10:1} 中，项 \(V_{i}\) 与 \(W\) 同构的个数为 \((\chi_{V}, \chi_{W})_{G}\)。这个数与分解方式无关，称为 \(W\) 在 \(G\)-空间 \(V\) 中的重数。有相同特征标的两个表示，也就是相应的两个 \(G\)-空间，彼此同构。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由前面所述的性质 iv)，\(\chi_{V} = \chi_{V_{1}} + \ldots + \chi_{V_{k}}\)，因此
+\begin{equation*}
+(\chi_{V}, \chi_{W})_{G} = (\chi_{V_{1}}, \chi_{W})_{G} + \ldots + (\chi_{V_{k}}, \chi_{W})_{G}.
+\end{equation*}
+由定理 \ref{book:statement:3:4:theorem:2}，右边是 \(k\) 项之和，每项均为 0 或 1。其中 1 的个数就是与给定空间同构的 \(G\)-子空间 \(V_{i}\) 的个数，这里给定的空间为 \(W\)。由定义式 \eqref{book:equation:3:4:8:1}，内积 \((\chi_{V}, \chi_{W})_{G}\) 与所选分解无关，所以也证明了 \(W\) 在 \(G\)-空间 \(V\) 中的重数是唯一确定的。
+
+设两个 \(G\)-空间 \(V\)、\(V'\) 有相同的特征标 \(\chi = \chi_{V} = \chi_{V'}\)。给定任意不可约 \(G\)-空间 \(W\)，在这两个空间各自的分解中，与它同构的项出现的次数相同，\allowbreak
+\OriginalAnchor{115}%
+都等于 \((\chi, \chi_{W})_{G}\)。因此，在分解式
+\begin{equation*}
+V = \bigoplus_{i = 1}^{k} V_{i}, \qquad V^{\prime} = \bigoplus_{j = 1}^{l} V_{j}^{\prime}
+\end{equation*}
+中，各项均不可约，并可认为 \(l = k\)、\(V_{i}^{\prime} \cong V_{i}\)，其中 \(1 \leqslant i \leqslant k\)。所以这两个 \(G\)-空间 \(V, V^{\prime}\) 本身也同构。 \BookProofEnd{}
+
+由马施克定理证明后的讨论和定理 \ref{book:statement:3:4:theorem:2} 的\hyperref[book:statement:3:4:corollary:unnumbered:p114]{推论}可知，特征标 \(\chi_{\Phi}\) 无论来自哪个复线性表示 \((\Phi, V)\)，只要所表示的群 \(G\) 有限，都可以写成如下整数线性组合：
+\begin{equation*}
+\chi_{\Phi} = \sum_{i = 1}^{s} m_{i} \chi_{i}.
+\end{equation*}
+这里，\(m_{i}\) 是不可约表示 \((\Phi_{i}, V_{i})\) 在 \((\Phi, V)\) 的分解中的重数。这些不可约表示两两不等价，即 \(\Phi_{i} \not\cong \Phi_{j}\) 对 \(i \neq j\) 成立。记 \(\chi_{i} = \chi_{\Phi_{i}}\)，其中 \(i = 1, \ldots, s\)。由正交关系 \eqref{book:equation:3:4:9:1}，有
+\begin{equation}\label{book:equation:3:4:11:1}
+(\chi_{\Phi}, \chi_{\Phi})_{G} = \sum_{i = 1}^{s} m_{i}^{2}.
+\end{equation}
+因此，内积 \((\chi_{\Phi}, \chi_{\Phi})_{G}\)，也就是特征标 \(\chi_{\Phi}\) 的范数平方，对任意复表示 \(\Phi\) 都是整数，而且等于 1 当且仅当 \(\Phi\) 不可约。 \BookProofEnd{}
+
+这个结果说明，特征标虽然只记录每个线性算子 \(\Phi(g)\) 的迹，却能反映整个算子族 \(\{\Phi(g) \mid g \in G\}\) 的基本性质，也就是表示 \(\Phi\) 本身的基本性质。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:4:example:2}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}验证三维空间的旋转给出的表示在 \(\mathbb C\) 上不可约，所表示的群依次为 \(A_{4}, S_{4}\) 和 \(A_{5}\)。为此用到第 \ref{book:section:3:3} 节定理 \ref{book:statement:3:3:theorem:2} 的\hyperref[book:statement:3:3:corollary:unnumbered]{推论}，以及式 \eqref{book:equation:3:4:6:1} 和式 \eqref{book:equation:3:4:11:1}。由第 \ref{book:section:3:3} 节所述表示 \(\Phi\) 的构造，若 \(\pi\) 是阶为 \(q\) 的置换，则 \(\Phi(\pi)\) 绕某条轴转过 \(k \cdot 2\pi/q\)，其中 \(\gcd(k,q) = 1\)。因此可以直接用式 \eqref{book:equation:3:4:6:1} 计算特征标 \(\chi = \chi_{\Phi}\) 的值：
+\begin{equation*}
+\chi (\pi) = 1 + 2 \cos k \frac {2 \pi}{q} = 3, - 1, 0, 1, \frac {1 + \sqrt {5}}{2}, \frac {1 - \sqrt {5}}{2},
+\end{equation*}
+这些值分别对应 \(q = 1, 2, 3, 4, 5 (k = \pm 1), 5 (k = \pm 2)\)。注意，
+\begin{equation*}
+\frac {1 + \sqrt {5}}{2} = \operatorname{tr} \begin{pmatrix} \varepsilon & 0 & 0 \\ 0 & \varepsilon^{- 1} & 0 \\ 0 & 0 & 1 \end{pmatrix} = \varepsilon + \varepsilon^{- 1} + 1, \qquad \frac {1 - \sqrt {5}}{2} = \varepsilon^{2} + \varepsilon^{- 2} + 1,
+\end{equation*}
+\begin{equation*}
+\varepsilon = \exp \Bigl (\frac {2 \pi i}{5} \Bigr).
+\end{equation*}
+\OriginalParagraphAnchor{116}%
+置换 \(\pi\) 的阶可以由它的不相交轮换分解算出，见 [IA I，第 4 章第 2 节习题 13]。各共轭类所含的元素数此前已经列表列出。这里重列这些表，并添上特征标 \(\chi\) 的值：
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}}
+\textbf{12} & \textbf{1} & \textbf{3} & \textbf{4} & \textbf{4}\\
+\hline
+\(A_4\) & \(e\) & \((1\,2)(3\,4)\) & \((1\,2\,3)\) & \((1\,3\,2)\)\\
+\(\chi\) & 3 & -1 & 0 & 0\\
+\end{longtable}\endgroup
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}}
+\textbf{24} & \textbf{1} & \textbf{3} & \textbf{6} & \textbf{8} & \textbf{6}\\
+\hline
+\(S_4\) & \(e\) & \((1\,2)(3\,4)\) & \((1\,2)\) & \((1\,2\,3)\) & \((1\,2\,3\,4)\)\\
+\(\chi\) & 3 & -1 & -1 & 0 & 1\\
+\end{longtable}\endgroup
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}}
+\textbf{60} & \textbf{1} & \textbf{15} & \textbf{20} & \textbf{12} & \textbf{12}\\
+\hline
+\(A_5\) & \(e\) & \((1\,2)(3\,4)\) & \((1\,2\,3)\) & \((1\,2\,3\,4\,5)\) & \((1\,2\,3\,5\,4)\)\\
+\(\chi\) & 3 & -1 & 0 & \((1 + \sqrt{5})/2\) & \((1 - \sqrt{5})/2\)\\
+\end{longtable}\endgroup
+下列等式
+\begin{equation*}
+(\chi, \chi)_{A_{4}} = \frac1{12} \left\{1 \cdot 3^{2} + 3 (- 1)^{2} + 4 \cdot 0^{2} + 4 \cdot 0^{2} \right\} = 1,
+\end{equation*}
+\begin{equation*}
+(\chi,\chi)_{S_4} = \frac1{24} \left\{1 \cdot 3^{2} + 3 (- 1)^{2} + 6 (- 1)^{2} + 8 \cdot 0^{2} + 6 \cdot 1^{2} \right\} = 1,
+\end{equation*}
+\begin{equation*}
+(\chi, \chi)_{A_{5}} = \frac1{60} \left\{1 \cdot 3^{2} + 15(-1)^{2} + 20\cdot 0^{2} + 12\left(\frac {1 + \sqrt {5}}{2}\right)^{2} + 12\left(\frac {1 - \sqrt {5}}{2}\right)^{2} \right\} = 1
+\end{equation*}
+表明表示 \(\Phi\)（其特征标为 \(\chi\)）在 \(\mathbb{C}\) 上不可约（见 \eqref{book:equation:3:4:11:1}）。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:3:4:exercise:1}设 \(\Phi,\Psi\) 是有限群 \(G\) 的不可约复表示。推出定理 \ref{book:statement:3:4:theorem:2} 的下列推广。
+\begin{equation*}
+| G |^{- 1} \sum_{g} \chi_{\Psi} (h g) \overline {{\chi_{\Phi} (g)}} = \delta_{\Phi, \Psi} \frac {\chi_{\Phi} (h)}{\chi_{\Phi} (e)}.
+\end{equation*}
+\BookExerciseContinue{}这里 \(h\) 取群 \(G\) 中任意元素。\(\delta_{\Phi,\Psi}=1\) 或 \(\delta_{\Phi,\Psi}=0\)，分别对应 \(\Phi\) 与 \(\Psi\) 等价或不等价。
+
+\BookExerciseStart{2}{}{book:statement:3:4:exercise:2}用特征标判据验证第 \ref{book:section:3:2} 节第 \ref{book:subsection:3:2:1} 小节例 \ref{book:statement:3:2:example:1} 的表示 \(\Phi^{(3)}\) 不可约，它所表示的是群 \(S_{3}\)。
+
+\BookExerciseStart{3}{}{book:statement:3:4:exercise:3}用舒尔引理证明，在 \(\mathbb C\) 上，阿贝尔群 \(G\) 的所有不可约表示都是一维的。
+
+\BookExerciseStart{4}{}{book:statement:3:4:exercise:4}设群 \(G\) 有一个自同构 \(\tau\)。对每个线性表示 \((\Phi,V)\)，规定扭转后的表示为 \((\Phi^{\tau},V)\)，即 \(\Phi^{\tau}(g)=\Phi(\tau(g))\)。验证这确实是一个表示，并证明 \(\Phi\) 不可约时 \(\Phi^{\tau}\) 也不可约。有时 \(\Phi^{\tau}\approx\Phi\)，但有时也会得到与原表示不等价的表示。若所取的是内自同构，会得到哪一种情况？
+
+\BookExerciseContinue{}设 \(G = A_{5}\)，取 \(\Phi\) 为例 \ref{book:statement:3:4:example:2} 的表示。映射 \(\tau: \pi \mapsto (12)\pi(12)^{-1}\) 是群 \(A_{5}\) 的一个（外）自同构。它交换以 \((1\,2\,3\,4\,5)\) 和 \((1\,2\,3\,5\,4)\) 为代表元的两个共轭类。于是，两个\CJKglue
+\OriginalAnchor{117}%
+特征标 \(\chi\) 和 \(\chi^{\tau}\) 在这两个共轭类上的取值 \((1+\sqrt{5})/2\) 与 \((1-\sqrt{5})/2\) 恰好互换。证明特征标分别为 \(\chi^{\tau}\) 和 \(\chi\) 的两个表示不等价。
+
+\BookExerciseStart{5}{}{book:statement:3:4:exercise:5}设 \(\Phi:G\longrightarrow\mathrm U(n)\)、\(\Psi: G \longrightarrow \mathrm{U}(n)\) 是有限群 \(G\) 的两个等价不可约酉表示。证明存在酉矩阵 \(C\)，使 \(C\Phi_{g}C^{-1} = \Psi_{g} \forall g \in G\)。
+
+\BookExerciseStart{6}{}{book:statement:3:4:exercise:6}证明：中心 \(Z(G)\)，其中 \(G\) 是有限群，只要群在 \(\mathbb C\) 上有忠实不可约表示，就必为平凡群或循环群。
+
+\BookExerciseStart{7}{}{book:statement:3:4:exercise:7}设 \(g \mapsto \Phi_g\)、\(g \mapsto \Psi_g\) 是有限群 \(G\) 的两个复矩阵表示。设对每个 \(g \in G\) 都存在可逆矩阵 \(C_g\)，使 \(C_g \Phi_g C_g^{-1} = \Psi_g\)。证明存在一个可逆矩阵 \(C\)，与 \(g\) 无关，并满足 \(C \Phi_g C^{-1} = \Psi_g\)。
+
+\setcounter{section}{4}
+\section[\BookHeading{有限群的不可约表示}{有限群的不可约表示}]{有限群的不可约表示}
+\BookSectionLabel{book:section:3:5}
+\setcounter{subsection}{0}
+\subsection[\BookHeading{不可约表示的个数}{不可约表示的个数}]{不可约表示的个数}
+\label{book:subsection:3:5:1}
+对于有限群，前面的讨论已足以回答表示论的一些根本问题。先看一个基本定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:5:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}有限群 \(G\) 在 \(\mathbb C\) 上两两不等价的不可约表示的个数，等于它的共轭类数。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}定理将由引理 \ref{book:statement:3:5:lemma:1} 和引理 \ref{book:statement:3:5:lemma:2} 得出。\BookMarginHint{24}群 \(G\) 的共轭类数 \(r\) 恰是空间 \(X_{\mathbb{C}}(G)\) 的维数，而这个空间由 \(G\) 上的复值中心函数组成（见第 \ref{book:section:3:4} 节式 \eqref{book:equation:3:4:7:1}）。线性表示的特征标都是中心函数，因而在 \(X_{\mathbb{C}}(G)\) 中张成一个维数为 \(s\leqslant r\) 的子空间。由第 \ref{book:section:3:4} 节定理 \ref{book:statement:3:4:theorem:2}，不可约表示的特征标构成这个子空间的一组规范正交基，所用的内积为 \((*,*)_{G}\)。于是所求个数就是 \(s\)，且不超过 \(r\)。剩下只需证明 \(s = r\)。
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:3:5:lemma:1}\textbf{\BookStatementHead{result}{引理 \BookStatementValue}。}设 \(\Gamma\) 是有限群 \(G\) 上的中心函数，\((\Phi,V)\) 是 \(\mathbb C\) 上的不可约表示，特征标为 \(\chi_\Phi\)。
+
+则对线性算子
+\begin{equation*}
+\Phi_\Gamma=\sum_{h\in G}\overline\Gamma(h)\Phi(h):V\longrightarrow V
+\end{equation*}
+有 \(\Phi_\Gamma=\lambda\mathcal E\)，其中
+\begin{equation*}
+\lambda = \frac {| G |}{\chi_{\Phi} (e)} (\chi_{\Phi}, \Gamma)_{G}
+\end{equation*}
+（\(\overline\Gamma\) 是由等式 \(\overline\Gamma(g)=\overline{\Gamma(g)}\) 定义的中心函数）。
+
+\BookStatementStart\OriginalAnchor{118}\textbf{\BookStatementHead{proof}{证明}。}因为 \(\Gamma\) 是中心函数，所以
+\begin{equation*}
+\begin{array}{c} \Phi (g) \Phi_{\Gamma} \Phi (g)^{- 1} = \sum_{h \in G} \overline {{\Gamma}} (h) \Phi (g) \Phi (h) \Phi (g^{- 1}) = \\ \qquad \qquad \qquad = \sum_{h \in G} \overline {{\Gamma (g h g^{- 1})}} \Phi (g h g^{- 1}) = \sum_{t \in G} \overline {{\Gamma}} (t) \Phi (t) = \Phi_{\Gamma}. \end{array}
+\end{equation*}
+由此得 \(\Phi_{\Gamma}\Phi(g) = \Phi(g)\Phi_{\Gamma} \forall g \in G\)。在舒尔引理（第 \ref{book:section:3:4} 节定理 \ref{book:statement:3:4:theorem:1}）中取 \(\sigma = \Phi_{\Gamma}\)，就得 \(\Phi_{\Gamma} = \lambda \mathcal{E}\)。等式两边取迹，可得
+\begin{equation*}
+\begin{array}{c} \lambda \chi_{\Phi} (e) = \lambda \dim V = \operatorname{tr} \lambda \mathcal {E} = \operatorname{tr} \Phi_{\Gamma} = \sum_{h \in G} \overline {{\Gamma}} (h) \operatorname{tr} \Phi (h) = \\ = | G | \Bigl \{| G |^{- 1} \sum_{h \in G} \chi_{\Phi} (h) \overline {{\Gamma (h)}} \Bigr \} = | G | (\chi_{\Phi}, \Gamma)_{G}. \end{array}
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:3:5:lemma:2}\textbf{\BookStatementHead{result}{引理 \BookStatementValue}。}特征标 \(\chi_{1},\ldots,\allowbreak \chi_{s}\) 所对应的是群 \(G\) 在 \(\mathbb{C}\) 上的全部两两不等价的不可约表示。这些特征标构成空间 \(X_{\mathbb{C}}(G)\) 的一组规范正交基。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由第 \ref{book:section:3:4} 节定理 \ref{book:statement:3:4:theorem:2}，\(\chi_{1},\ldots,\allowbreak \chi_{s}\) 构成标准正交系，可扩充为空间 \(X_{\mathbb{C}}(G)\) 的一组规范正交基。设 \(\Gamma\) 是与所有不可约特征标都正交的中心函数，亦即对每个 \(\chi_{i}\colon(\chi_{i},\Gamma)_{G}=0\)。由引理 \ref{book:statement:3:5:lemma:1}，线性算子 \(\Phi_{\Gamma}^{(i)}\) 为零，其中对应的表示是 \(\Phi^{(i)}\)，特征标是 \(\chi_{i}\)。
+
+由马施克定理，任意复表示 \(\Phi\) 可分解为直和
+\begin{equation*}
+\Phi=m_1\Phi^{(1)}\dotplus\ldots\dotplus m_s\Phi^{(s)}
+\end{equation*}
+其中的重数为 \(m_{1}, \ldots, m_{s}\)。相应地，对算子 \(\Phi_{\Gamma}\)，若它由关系式
+\begin{equation*}
+\Phi_{\Gamma} = \sum_{h \in G} \overline {{\Gamma}} (h) \Phi (h),
+\end{equation*}
+定义，则
+\begin{equation*}
+\Phi_{\Gamma} = m_{1} \Phi_{\Gamma}^{(1)} \dotplus \dots \dotplus m_{s} \Phi_{\Gamma}^{(s)} = 0.
+\end{equation*}
+特别地，这也适用于算子 \(\rho_{\Gamma}\)，这里 \(\rho\) 是正则表示（见第 \ref{book:section:3:1} 节例 \ref{book:statement:3:1:example:5}）。暂以 1 表示群 \(G\) 的单位元，以免出现记号 \(e_{e}\)。这样就有
+\begin{equation*}
+0 = \rho_{\Gamma} (e_{1}) = \sum_{h \in G} \overline {{\Gamma}} (h) \rho (h) e_{1} = \sum_{h \in G} \overline {{\Gamma}} (h) e_{h} \Longrightarrow \overline {{\Gamma}} (h) = 0.
+\end{equation*}
+这对任意 \(h \in G\) 成立，故 \(\overline\Gamma=0\)，从而 \(\Gamma=0\)。 \BookProofEnd{}
+
+\BookStatementStart\OriginalAnchor{119}\BookNumberedStatement{example}{book:statement:3:5:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}由定理 \ref{book:statement:3:5:theorem:1}，对称群 \(S_{3}\) 恰有三个两两不等价的不可约复表示。无需求解，第 \ref{book:section:3:2} 节第 \ref{book:subsection:3:2:1} 小节末的表已经给出了这三个表示。它们 \(\Phi^{(1)}, \Phi^{(2)}, \Phi^{(3)}\) 的次数的平方相加，满足 \(1^{2} + 1^{2} + 2^{2} = 6 = |S_{3}|\)。下面将看到，一般情形下也有相应的关系。
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{不可约表示的次数}{不可约表示的次数}]{不可约表示的次数}
+\label{book:subsection:3:5:2}
+再仔细看看正则表示 \((\rho, \langle e_{g} \mid g \in G \rangle_{\mathbb{C}})\)。以 \(R_{h}\) 记算子 \(\rho(h)\) 在所给基 \(\{e_{g} \mid g \in G\}\) 下的矩阵。由 \(\rho(h)e_{g} = e_{hg}\) 可见，矩阵 \(R_{h}\) 在 \(h \neq e\) 时的对角元全为零，因此 \(\operatorname{tr} R_{h} = 0\)。所以
+\begin{equation}\label{book:equation:3:5:1:1}
+\chi_{\rho} (e) = | G |, \qquad \chi_{\rho} (h) = 0 \qquad \forall h \neq e.
+\end{equation}
+现设 \((\Phi, V)\) 是群 \(G\) 在 \(\mathbb C\) 上的任一不可约表示。由第 \ref{book:section:3:4} 节定理 \ref{book:statement:3:4:theorem:2} 的\hyperref[book:statement:3:4:corollary:unnumbered:p114]{推论}，\(\Phi\) 在 \(\rho\) 中出现的重数等于内积 \((\chi_{\rho}, \chi_{\Phi})_{G}\)。根据 \eqref{book:equation:3:5:1:1}，
+\begin{equation}\label{book:equation:3:5:2:1}
+\begin{array}{c} (\chi_{\rho}, \chi_{\Phi})_{G} = | G |^{- 1} \sum_{h \in G} \chi_{\rho} (h) \overline {{\chi_{\Phi} (h)}} = \\ \qquad = | G |^{- 1} \chi_{\rho} (e) \overline {{\chi_{\Phi} (e)}} = | G |^{- 1} | G | \chi_{\Phi} (e) = \dim V. \end{array}
+\end{equation}
+可见，每个不可约表示在正则表示中出现的重数恰等于它的次数，这里按等价类计。由定理 \ref{book:statement:3:5:theorem:1}，有 \(r\) 个两两不等价的不可约表示
+\begin{equation*}
+\Phi^{(1)}, \Phi^{(2)}, \ldots, \Phi^{(r)}
+\end{equation*}
+（\(r\) 是群 \(G\) 的共轭类数），相应特征标为
+\begin{equation*}
+\chi_{1}, \chi_{2}, \dots, \chi_{r}, \quad \chi_i=\chi_{\Phi^{(i)}},
+\end{equation*}
+其次数分别是
+\begin{equation*}
+n_{1}, n_{2}, \dots, n_{r}, \qquad n_{i} = \chi_{i} (e).
+\end{equation*}
+通常以 \(\Phi^{(1)}\) 记平凡表示，所以 \(\chi_1(g)=1\) 对所有 \(g\in G\) 成立。关系式 \eqref{book:equation:3:5:2:1} 说明，
+\begin{equation*}
+\rho = n_{1} \Phi^{(1)} \dotplus \dots \dotplus n_{r} \Phi^{(r)},
+\end{equation*}
+因而
+\begin{equation*}
+\chi_{\rho} = n_{1} \chi_{1} + \dots + n_{r} \chi_{r}.
+\end{equation*}
+特别地，
+\begin{equation*}
+| G | = \chi_{\rho} (e) = n_{1} \chi_{1} (e) + \dots + n_{r} \chi_{r} (e) = n_{1}^{2} + \dots + n_{r}^{2}.
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:5:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}不可约表示 \(\Phi^{(i)}\) 在正则表示 \(\rho\) 的分解中出现的重数等于\CJKglue
+\OriginalAnchor{120}%
+它的次数 \(n_i\)。群的阶 \(|G|\)，即有限群 \(G\) 的元素数，与其所有不可约表示的次数 \(n_1, \ldots, n_r\) 满足
+\begin{equation}\label{book:equation:3:5:3:1}
+\sum_{i = 1}^{r} n_{i}^{2} = | G |.
+\end{equation}
+若群的阶较小，仅用式 \eqref{book:equation:3:5:3:1} 就足以求出全部次数 \(n_{1}, \ldots, n_{r}\)，一般情形还需要其他条件。
+
+不可约表示的特征标（简称不可约特征标）适合写成下表，
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}}
+\textbf{\(G\)} & \textbf{\(e\)} & \textbf{\(g_2\)} & \textbf{\(g_3\)} & \textbf{\(\cdots\)} & \textbf{\(g_r\)}\\
+\hline
+\(\chi_1\) & \(n_1\) & \(\chi_1(g_2)\) & \(\chi_1(g_3)\) & \(\cdots\) & \(\chi_1(g_r)\)\\
+\(\chi_2\) & \(n_2\) & \(\chi_2(g_2)\) & \(\chi_2(g_3)\) & \(\cdots\) & \(\chi_2(g_r)\)\\
+\(\cdots\) & \(\cdots\) & \(\cdots\) & \(\cdots\) & \(\cdots\) & \(\cdots\)\\
+\(\chi_r\) & \(n_r\) & \(\chi_r(g_2)\) & \(\chi_r(g_3)\) & \(\cdots\) & \(\chi_r(g_r)\)\\
+\end{longtable}\endgroup
+称为\emph{特征标表}。首行列出全部 \(r\) 个共轭类 \(\mathcal K_i=g_i^G\) 的代表元，所考察的群为 \(G\)。例如，群 \(S_{3}\) 的特征标表如下。
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.21750\linewidth}>{\raggedright\arraybackslash}p{0.21750\linewidth}>{\raggedright\arraybackslash}p{0.21750\linewidth}>{\raggedright\arraybackslash}p{0.21750\linewidth}}
+\textbf{\(S_3\)} & \textbf{\(e\)} & \textbf{\((1\,2)\)} & \textbf{\((1\,2\,3)\)}\\
+\hline
+\(\chi_1\) & 1 & 1 & 1\\
+\(\chi_2\) & 1 & -1 & 1\\
+\(\chi_3\) & 2 & 0 & -1\\
+\end{longtable}\endgroup
+可与第 \ref{book:section:3:2} 节第 \ref{book:subsection:3:2:1} 小节末尾的表比较。仍以 \(C(g) = C_G(g)\) 表示群 \(G\) 中元素 \(g \in G\) 的中心化子。已知 \(|C(g)| |g^G| = |G|\)（见第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节第 \ref{book:subsection:1:3:2} 小节），所以第 \ref{book:section:3:4} 节式 \eqref{book:equation:3:4:9:1} 的第一正交关系可改写为
+\begin{equation*}
+\begin{array}{c} \sum_{j = 1}^{r} \frac {\chi_{i} (g_{j})}{\sqrt {| C (g_{j}) |}} \frac {\overline {{\chi_{k} (g_{j})}}}{\sqrt {| C (g_{j}) |}} = \frac {1}{| G |} \sum_{j = 1}^{r} \frac {| G |}{| C (g_{j}) |} \chi_{i} (g_{j}) \overline {{\chi_{k} (g_{j})}} = \\ = \frac {1}{| G |} \sum_{j = 1}^{r} |g_j^G|\chi_i(g_j) \overline {{\chi_{k} (g_{j})}} = \frac {1}{| G |} \sum_{g \in G} \chi_{i} (g) \overline {{\chi_{k} (g)}} = \\ = (\chi_{i}, \chi_{k})_{G} = \delta_{i k}, \end{array}
+\end{equation*}
+也就是说，\(r\times r\) 矩阵
+\begin{equation*}
+M = \left(\frac {\chi_{i} (g_{j})}{\sqrt {| C (g_{j}) |}}\right)
+\end{equation*}
+的各行构成标准正交系。由于矩阵是方阵，行标准正交当且仅当列标准正交 \((M \cdot {}^{t}\overline{M} = E = {}^{t}\overline{M} \cdot M)\)，因此
+\begin{equation*}
+\sum_{i} \frac {\chi_{i} (g_{j})}{\sqrt {| C (g_{j}) |}} \frac {\overline {{\chi_{i} (g_{k})}}}{\sqrt {| C (g_{k}) |}} = \delta_{j k},
+\end{equation*}
+\OriginalAnchor{121}
+具体写出来，就是
+\begin{equation}\label{book:equation:3:5:4:1}
+\sum_{i = 1}^{r} \chi_{i} (g) \overline {{\chi_{i} (h)}} = \begin{cases}0,&\text{若 }h\notin g^G,\\|C_G(g)|,&\text{若 }h\in g^G.\end{cases}\quad\square
+\end{equation}
+关系式 \eqref{book:equation:3:5:4:1} 称为特征标的\emph{第二正交关系}。
+
+\setcounter{subsection}{2}
+\subsection[\BookHeading{阿贝尔群的表示}{阿贝尔群的表示}]{阿贝尔群的表示}
+\label{book:subsection:3:5:3}
+第 \ref{book:section:3:1} 节例 \ref{book:statement:3:1:example:6} 对循环群不可约表示的描述，可以自然地推广如下。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:5:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}有限阿贝尔群 \(A\) 在 \(\mathbb C\) 上的不可约表示全是一维的，按等价类计，其个数等于 \(|A|\)。反过来，若有限群 \(A\) 的每个不可约表示都是一维的，则 \(A\) 是阿贝尔群。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}阿贝尔群 \(A\) 的共轭类数 \(r\) 等于群的阶，因此前两项由定理 \ref{book:statement:3:5:theorem:2} 得出（也见第 \ref{book:section:3:4} 节习题 \ref{book:statement:3:4:exercise:3}）。再在关系式 \eqref{book:equation:3:5:3:1} 中取所有 \(n_{i}\) 都等于 1，就得到 \(r = |A|\)，这等价于群是交换的。 \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:3:5:definition:unnumbered}{定义}\textbf{\BookStatementHead{definition}{定义}。}设 \(A\) 是阿贝尔群。考察由全体一维复表示组成的集合
+\begin{equation*}
+\hat {A} = \operatorname{Hom} (A, \mathbb {C}^{*})
+\end{equation*}
+其中各元素分别为从群 \(A\) 到乘法群 \(\mathbb C^*\) 的同态。赋予这个集合逐点乘法
+\begin{equation*}
+(\chi_{1} \chi_{2}) (a) = \chi_{1} (a) \chi_{2} (a)
+\end{equation*}
+（其中 \((\chi_{i} \in \hat{A}, a \in A)\)），所得群称为 \(A\) 在 \(\mathbb{C}\) 上的\emph{特征标群}。若群是有限的，特征标的取值都是单位根，因而 \((\chi^{-1} = \overline{\chi})\)。\footnote{\label{trnote:part3-character-inverse-conjugate-finite}译者注。底本未在这个等式前加上有限性条件。一般阿贝尔群到 \(\mathbb C^*\) 的同态不一定取单位模的值。}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:5:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}有限阿贝尔群 \(A\) 与 \(\hat A\) 同构。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由定理 \ref{book:statement:3:5:theorem:3}，已知 \(|A| = |\hat{A}|\)。再由第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节的结果，群 \(A\) 可以分解为
+\begin{equation*}
+A = A_{1} \times A_{2} \times \dots \times A_{k}
+\end{equation*}
+即若干循环群 \(A_{i} = \langle a_{i}\rangle\) 的直积（各项可以是素数幂阶群，也可以不是。在 \(A\) 中采用乘法记号）。设 \(|A_{i}| = s_{i}\)，且 \(\varepsilon_{i}\) 是 \(s_{i}\) 次本原单位根。则每个元素 \(a = a_{1}^{t_{1}}a_{2}^{t_{2}}\ldots a_{k}^{t_{k}}\)（属于 \(A\)）都对应于特征标 \(\chi_{a} \in \hat{A}\)，其定义式为
+\begin{equation*}
+\chi_{a} (a_{1}^{r_{1}} a_{2}^{r_{2}} \dots a_{k}^{r_{k}}) = \varepsilon_{1}^{r_{1} t_{1}} \varepsilon_{2}^{r_{2} t_{2}} \dots \varepsilon_{k}^{r_{k} t_{k}}.
+\end{equation*}
+显然，\(\chi_{a}\chi_{a'}=\chi_{aa'}\)（见定义）。若
+\begin{equation*}
+a = a_{1}^{t_{1}} a_{2}^{t_{2}} \dots a_{k}^{t_{k}} \neq a_{1}^{t_{1}^{\prime}} a_{2}^{t_{2}^{\prime}} \dots a_{k}^{t_{k}^{\prime}} = a^{\prime},
+\end{equation*}
+\OriginalAnchor{122}
+则有一个指标 \(i\) 满足 \(t_i \neq t'_i\)。于是
+\begin{equation*}
+\chi_{a} (a_{i}) = \varepsilon_{i}^{t_{i}} \neq \varepsilon_{i}^{t_{i}^{\prime}} = \chi_{a^{\prime}} (a_{i}).
+\end{equation*}
+因此所有特征标 \(\chi_{a}\) 两两不同\BookMarginHint{25}，映射 \(a \mapsto \chi_{a}\) 给出 \(A\) 与 \(\hat{A}\) 之间所需的同构。 \BookProofEnd{}
+
+定理 \ref{book:statement:3:5:theorem:4} 的证明还给出了构造阿贝尔群全部不可约表示的具体方法。
+
+\BookStatementStart\BookStatementLabel{book:statement:3:5:example:unnumbered}{例}\textbf{\BookStatementHead{neutral}{例}。}设 \(V_{2^{n}}\) 是阶为 \(2^{n}\) 的初等阿贝尔群，\(\chi\) 是它的一个非平凡不可约复特征标。于是 \(\chi(a) \neq 1\) 对某个 \(a \in V_{2^{n}}\) 成立。它的核满足 \(\operatorname{Ker} \chi = B \cong V_{2^{n-1}}\)。将群写成 \(V_{2^{n}} = B \cup aB\)，即按 \(B\) 分解成两个陪集，便有
+\begin{equation*}
+\chi (a^{i} b) = (- 1)^{i}, \quad i = 0, 1.
+\end{equation*}
+特别地，[IA I，第 1 章第 2 节问题 2] 已提到过克莱因四元群 \(V_{4}\) 的表示。它的特征标表如下。
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}}
+\textbf{\(V_4\)} & \textbf{\(e\)} & \textbf{a} & \textbf{b} & \textbf{ab}\\
+\hline
+\(\chi_1\) & 1 & 1 & 1 & 1\\
+\(\chi_2\) & 1 & -1 & 1 & -1\\
+\(\chi_3\) & 1 & 1 & -1 & -1\\
+\(\chi_4\) & 1 & -1 & -1 & 1\\
+\end{longtable}\endgroup
+从阿贝尔群的表示也能得到关于任意有限群表示的一些结论。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:5:theorem:5}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}有限群 \(G\) 在 \(\mathbb C\) 上次数为 1 的表示，与商群 \(G/G'\) 的不可约表示一一对应（\(G'\) 是群 \(G\) 的换位子群）。这些表示的个数等于指数 \((G: G')\)。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}先说明一个一般事实。设 \(G\) 是群，\(K\) 是它的正规子群。若表示 \(\Phi\) 所表示的群是 \(G\)，且其核满足 \(\operatorname{Ker}\Phi \supset K\)，就能定义商群上的表示 \(\overline{\Phi}\)（商群为 \(G/K\)），方法是令
+\begin{equation*}
+\overline {{\Phi}} (g K) = \Phi (g), \qquad g \in G.
+\end{equation*}
+由第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节定理 \ref{book:statement:1:4:theorem:2} 的证明，这样定义不依赖于陪集代表元的选择。再者，\(\operatorname{Ker}\overline{\Phi} = (\operatorname{Ker}\Phi)/K\)。特别地，若 \(K = \operatorname{Ker}\Phi\)，则 \(\overline{\Phi}\) 为忠实表示。
+
+反过来，给定线性表示 \(\Psi\)，所表示的群为 \(H\)，就能得到表示 \(\Phi\)，所表示的群为 \(G\)，只要有满同态 \(\pi: G \longrightarrow H\)。只需令
+\begin{equation*}
+\Phi (g) = \Psi (\pi (g)).
+\end{equation*}
+由于 \(\pi\) 是满同态，所以 \(\Phi(G) = \Psi(H)\)，并且 \(\Phi\) 和 \(\Psi\) 同时可约或同时不可约。由对应定理（第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节定理 \ref{book:statement:1:4:theorem:3}），还有 \(\operatorname{Ker}\,\Phi = \pi^{-1}(\operatorname{Ker}\,\Psi)\)。对任一一维表示\CJKecglue
+\OriginalAnchor{123}%
+\(\Phi\)，由于 \(G\) 是有限群，其像 \(\operatorname{Im}\Phi\) 是复数乘法群的有限子群，因而是循环群，特别是阿贝尔群。因此 \(\operatorname{Ker}\Phi \supset G'\)。将定理 \ref{book:statement:3:5:theorem:3}、上面的一般事实和第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节定理 \ref{book:statement:1:4:theorem:4} 合起来，就得到了定理的证明。 \BookProofEnd{}
+
+\setcounter{subsection}{3}
+\subsection[\BookHeading{某些特殊群的表示}{某些特殊群的表示}]{某些特殊群的表示}
+\label{book:subsection:3:5:4}
+原则上，要得到有限群 \(G\) 的全部不可约表示，只需分解它的正则表示（定理 \ref{book:statement:3:5:theorem:2}）。实际计算往往并不容易，因此通常先求出特征标表，再由它构造表示（参见第 \ref{book:chapter:4} 章第 \ref{book:section:4:4} 节）。下面的例子则比较简单，可以直接处理。
+
+A) 设 \(G\) 为任意一个 2-传递置换群，作用在集合 \(\Omega = \{1, 2, \ldots, n\}\) 上（见第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节例 \ref{book:statement:1:3:example:3}）。再设 \(\Phi\) 是群 \(G\) 在空间 \(V = \langle e_1, e_2, \ldots, e_n \rangle\) 上的自然表示，其作用为 \(\Phi(g)e_i = e_{g(i)}\)（见第 \ref{book:section:3:1} 节例 \ref{book:statement:3:1:example:5}）。显然，\(\chi_\Phi(g)\) 就是固定点的个数 \(N(g)\)。所考察的点是 \(i \in \Omega\)（相应的是基向量 \(e_i\)），要求在 \(g\) 下保持不动。由第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节定理 \ref{book:statement:1:3:theorem:3}，有
+\begin{equation*}
+\sum_{g \in G} \chi_{\Phi} (g) \overline {{\chi_{\Phi} (g)}} = \sum_{g \in G} \chi_{\Phi} (g)^{2} = \sum_{g \in G} N (g)^{2} = 2 | G |,
+\end{equation*}
+显然可以写成
+\begin{equation}\label{book:equation:3:5:5:1}
+(\chi_{\Phi}, \chi_{\Phi})_{G} = 2.
+\end{equation}
+把 \eqref{book:equation:3:5:5:1} 与第 \ref{book:section:3:4} 节的式 \eqref{book:equation:3:4:11:1} 比较可知，\(\Phi\) 是两个不可约表示的直和（\(2 = 1 + 1\) 是将 2 写成正整数平方和的唯一方式）。另一方面，已知 \(\Phi=\Phi^{(1)}\dotplus\Psi\)，其中 \((\Phi^{(1)}, U)\) 是平凡表示，\(\Psi\) 是 \((n - 1)\) 维表示，作用在空间 \(W = \langle e_1 - e_n, e_2 - e_n, \ldots, e_{n-1} - e_n \rangle\) 上。若还能在分解 \(V = U \oplus W\) 中继续分解 \(W\)，不可约项就会多于两个。因此得到下列结论。
+
+2-传递置换群的自然线性表示 \((\Phi, V)\)，在所表示的群为 \(G\)、底域为 \(\mathbb C\) 时，是平凡表示与另一个不可约表示的直和。
+
+特别地，群 \(S_{n}\)（\(n > 2\)）与群 \(A_{n}\)（\(n > 3\)）各有一个不可约表示 \(\Psi\)，在 \(\mathbb{C}\) 上的次数为 \(n - 1\)，特征标 \(\chi_{\Psi}\) 由下式给出：
+\begin{equation}\label{book:equation:3:5:6:1}
+\chi_{\Psi} (g) = N (g) - 1.\hspace{.3em}\square
+\end{equation}
+\OriginalParagraphAnchor{124}%
+在群 \(S_{3}\) 的例子中（第 \ref{book:section:3:2} 节第 \ref{book:subsection:3:2:1} 小节例 \ref{book:statement:3:2:example:1}），已经看到矩阵 \(\Psi_{g}\) 不难算出。要用 \eqref{book:equation:3:5:6:1} 计算 \(\chi_{\Psi}(g)\)，只需知道置换 \(g\) 的轮换结构。例如，
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}}
+\textbf{\(A_{4}\)} & \textbf{\(e\)} & \textbf{\((1\,2)(3\,4)\)} & \textbf{\((1\,2\,3)\)} & \textbf{\((1\,3\,2)\)}\\
+\hline
+\(\chi_{\Psi}\) & 3 & -1 & 0 & 0\\
+\end{longtable}\endgroup
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}}
+\textbf{\(S_4\)} & \textbf{\(e\)} & \textbf{\((1\,2)(3\,4)\)} & \textbf{\((1\,2)\)} & \textbf{\((1\,2\,3)\)} & \textbf{\((1\,2\,3\,4)\)}\\
+\hline
+\(\chi_\Psi\) & 3 & -1 & 1 & 0 & -1\\
+\end{longtable}\endgroup
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}}
+\textbf{\(A_{5}\)} & \textbf{\(e\)} & \textbf{\((1\,2)(3\,4)\)} & \textbf{\((1\,2\,3)\)} & \textbf{\((1\,2\,3\,4\,5)\)} & \textbf{\((1\,2\,3\,5\,4)\)}\\
+\hline
+\(\chi_{\Psi}\) & 4 & 0 & 1 & -1 & -1\\
+\end{longtable}\endgroup
+B) 交错群 \(A_{4}\) 的不可约表示。先汇总已知的事实。群 \(A_{4}\) 有四个共轭类。各类的代表元和大小由表的前两行给出。
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}}
+\textbf{12} & \textbf{1} & \textbf{3} & \textbf{4} & \textbf{4}\\
+\hline
+\(A_4\) & \(e\) & \((1\,2)(3\,4)\) & \((1\,2\,3)\) & \((1\,3\,2)\)\\
+\(\chi_{1}\) & 1 & 1 & 1 & 1\\
+\(\chi_{2}\) & 1 & 1 & \(\varepsilon\) & \(\varepsilon^{-1}\)\\
+\(\chi_{3}\) & 1 & 1 & \(\varepsilon^{-1}\) & \(\varepsilon\)\\
+\(\chi_{4}\) & 3 & -1 & 0 & 0\\
+\end{longtable}\endgroup
+换位子群 \(A_{4}^{\prime}=\{e,(12)(34),(13)(24),(14)(23)\}\) 在 \(A_{4}\) 中的指数为 3。所以 \(A_{4}\) 有三个一维表示 \(\Phi^{(1)}=\chi_{1}\)、\(\Phi^{(2)}=\chi_{2}\)、\(\Phi^{(3)}=\chi_{3}\)（后两个的核都是 \(A_{4}^{\prime}\)，其中 \(\varepsilon^{3}=1,\varepsilon\neq1\)），以及一个三维表示 \(\Phi^{(4)}\)（\(12=1^{2}+1^{2}+1^{2}+3^{2}\)）。比较 \(A_{4}\) 在本小节 A) 和第 \ref{book:section:3:4} 节例 \ref{book:statement:3:4:example:2} 中的两张表可知，表示 \(\Phi^{(4)}\) 的特征标是 \(\chi_{4}\)，它与旋转表示 \(\Phi\) 等价，也就是与群 \(A_{4}\) 的正四面体旋转表示等价。它还等价于由 \(\Psi\) 给出的表示，即群 \(A_{4}\) 的自然置换表示中由 2-传递性得到的那个不可约分量。
+
+C) 对称群 \(S_{4}\) 的不可约表示。下表的前两行
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}}
+\textbf{24} & \textbf{1} & \textbf{3} & \textbf{6} & \textbf{8} & \textbf{6}\\
+\hline
+\(S_4\) & \(e\) & \((1\,2)(3\,4)\) & \((1\,2)\) & \((1\,2\,3)\) & \((1\,2\,3\,4)\)\\
+\(\chi_1\) & 1 & 1 & 1 & 1 & 1\\
+\(\chi_2\) & 1 & 1 & -1 & 1 & -1\\
+\(\chi_3\) & 2 & 2 & 0 & -1 & 0\\
+\(\chi_4\) & 3 & -1 & -1 & 0 & 1\\
+\(\chi_5\) & 3 & -1 & 1 & 0 & -1\\
+\end{longtable}\endgroup
+取自第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节习题 \ref{book:statement:1:3:exercise:4}。表示 \(\Phi^{(1)} = \chi_{1}\) 是平凡表示。表示 \(\Phi^{(2)}\) 由 \(S_{4}\) 中置换的奇偶性（符号）给出。由于\CJKecglue
+\OriginalAnchor{125}%
+\((S_{4}: S_{4}^{\prime}) = 2\)（见第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节第 \ref{book:subsection:1:4:2} 小节的例子），因此没有其他一维表示。二维表示 \(\Phi^{(3)}\) 的特征标为 \(\chi_{3}\)，核为 \(V_{4} \triangleleft S_{4}\)。按定理 \ref{book:statement:3:5:theorem:5} 证明中介绍的方法，对这个正规四元子群取商，得到三次对称群，再把它的二维不可约表示沿商映射拉回。表示 \(\Phi^{(4)}\)（特征标为 \(\chi_{4}\)）对应立方体的旋转（见第 \ref{book:section:3:4} 节例 \ref{book:statement:3:4:example:2} 中 \(S_{4}\) 的表）。表示 \(\Phi^{(5)} = \Psi\) 的特征标为 \(\chi_{5}\)（见本小节 A) 的表），由群 \(S_{4}\) 的自然置换作用的 2-传递性得到。它也等价于正四面体 \(\triangle_{4}\) 的全体对称变换给出的表示。这样的变换包括旋转和反射，在描述磷分子振动时很重要（见 [IA I，第 1 章第 2 节问题 2]）。
+
+D) 四元数群 \(Q_{8}\) 的不可约表示。关于群 \(Q_{8}\)，可参见第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节第 \ref{book:subsection:1:4:5} 小节例 \ref{book:statement:1:4:example:2:p44}。那里其实已经构造了一个二维不可约表示 \(\Phi^{(5)}\)，只是未用表示的术语来描述。它的特征标为 \(\chi_{5}\)。
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}}
+\textbf{8} & \textbf{1} & \textbf{1} & \textbf{2} & \textbf{2} & \textbf{2}\\
+\hline
+\(Q_8\) & \(e\) & \(a^2\) & \(a\) & \(b\) & \(ab\)\\
+\(\chi_{1}\) & 1 & 1 & 1 & 1 & 1\\
+\(\chi_{2}\) & 1 & 1 & -1 & -1 & 1\\
+\(\chi_{3}\) & 1 & 1 & -1 & 1 & -1\\
+\(\chi_{4}\) & 1 & 1 & 1 & -1 & -1\\
+\(\chi_{5}\) & 2 & -2 & 0 & 0 & 0\\
+\end{longtable}\endgroup
+四个一维表示的核都包含换位子群 \(\langle a^{2}\rangle\)。这些表示可由第 \ref{book:subsection:3:5:3} 小节例子中的表得到。\footnote{\label{trnote:part3-quaternion-linear-character-kernels}译者注。原书称四个核均等于换位子群，但平凡表示的核是全群，其他三个一维表示的核是三个四阶子群。换位子群是这四个核的交。}
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:3:5:exercise:1}具体算出 \(t_{ij} = (\Gamma_i, \chi_j)_G\)，从而得到关系式 \eqref{book:equation:3:5:4:1}。这里的系数来自展开式 \(\Gamma_i = \sum_j t_{ij} \chi_j\)，即用不可约特征标展开基中的中心函数 \(\Gamma_i\)（见第 \ref{book:section:3:4} 节式 \eqref{book:equation:3:4:7:1}）。
+
+\BookExerciseStart{2}{}{book:statement:3:5:exercise:2}验证下面的结论，并回顾有限维向量空间 \(V\) 与其对偶空间 \(V^{*}\) 的对偶 \(V^{**}\) 之间的典范同构。映射 \(\tau:A\longrightarrow\widehat{\widehat A}\) 由条件
+\begin{equation*}
+a^{\tau} (\chi) = \chi (a),
+\end{equation*}
+\BookExerciseContinue{}定义，它给出了有限阿贝尔群 \(A\) 到双重特征标群 \(\widehat{\widehat A}\) 的同构。\footnote{\label{trnote:finite-double-dual-hint-li3-07}译者注。这里沿用本节的有限性假设。底本在题末漏印一重帽号，题中的映射和原书提示均以 \(\widehat{\widehat A}\) 为目标。}
+
+\BookExerciseContinue{}结合定理 \ref{book:statement:3:5:theorem:4}，这道题给出了有限阿贝尔群对偶律的一部分。二十世纪三十年代，L. S. 庞特里亚金为拓扑阿贝尔群建立了类似而更深的对偶律，由此得到许多重要结论。
+
+\BookExerciseStart{3}{}{book:statement:3:5:exercise:3}证明，若有限阿贝尔群 \(A\) 有忠实不可约复表示，则 \(A\) 是循环群。
+
+\BookExerciseStart{4}{}{book:statement:3:5:exercise:4}设 \(A\) 是有限阿贝尔群，\(B\) 是其子群。证明群 \(B\) 的任一特征标都可延拓为群 \(A\) 的特征标，并且这种延拓的个数等于指数 \((A: B)\)。
+
+\BookExerciseStart{5}{}{book:statement:3:5:exercise:5}\OriginalAnchor{126}说明第 \ref{book:subsection:3:5:4} 小节 C) 中最后一个括号前的那句话。
+
+\BookExerciseStart{6}{}{book:statement:3:5:exercise:6}平均值 \(\frac{1}{|G|}\sum_{g}\chi(g)\) 等于什么？这里 \(\chi\) 是定义在有限群 \(G\) 上的复特征标。
+
+\BookExerciseStart{7}{}{book:statement:3:5:exercise:7}将各处关于群 \(A_{5}\) 的表汇总为下面的特征标表。
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}}
+\textbf{60} & \textbf{1} & \textbf{15} & \textbf{20} & \textbf{12} & \textbf{12}\\
+\hline
+\(A_5\) & \(e\) & \((1\,2)(3\,4)\) & \((1\,2\,3)\) & \((1\,2\,3\,4\,5)\) & \((1\,2\,3\,5\,4)\)\\
+\(\chi_1\) & 1 & 1 & 1 & 1 & 1\\
+\(\chi_2\) & 3 & -1 & 0 & \((1 + \sqrt{5})/2\) & \((1 - \sqrt{5})/2\)\\
+\(\chi_3\) & 3 & -1 & 0 & \((1 - \sqrt{5})/2\) & \((1 + \sqrt{5})/2\)\\
+\(\chi_4\) & 4 & 0 & 1 & -1 & -1\\
+\(\chi_5\) & \(\ast\) & \(\ast\) & \(\ast\) & \(\ast\) & \(\ast\)\\
+\end{longtable}\endgroup
+\BookExerciseContinue{}描述特征标为 \(\chi_{1}, \chi_{2}, \chi_{3}, \chi_{4}\) 的不可约表示，并用特征标的第二正交关系 \eqref{book:equation:3:5:4:1} 填出表的最后一行。
+
+\BookExerciseStart{8}{}{book:statement:3:5:exercise:8}设 \(P = \langle A^{i}B^{j}C^{k}; 0 \leqslant i,j,k \leqslant p-1 \rangle\) 是第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节习题 \ref{book:statement:1:3:exercise:3} 所考察的群，阶为 \(p^{3}\)。这里 \(A=I+E_{12}\)、\(B=I+E_{23}\)、\(C=I+E_{13}\)，其中 \(E_{ij}\) 为矩阵单位。设 \(V = \langle e_{0},e_{1},\ldots,\allowbreak e_{p-1}\rangle_{\mathbb{C}}\) 是复向量空间，维数为 \(p\)，并令 \(\varepsilon\) 是 \(p\) 次本原单位根。线性算子 \(\mathcal{A},\mathcal{B},\mathcal{C}\) 作用于 \(V\)，由下列关系定义。
+\begin{equation*}
+\mathcal {A} e_{i} = e_{i + 1}, \quad \mathcal {B}^{k} e_{i} = \varepsilon^{- k i} e_{i}, \quad \mathcal {C}^{k} e_{i} = \varepsilon^{k} e_{i}, \quad 0 \leqslant i \leqslant p - 1
+\end{equation*}
+\BookExerciseContinue{}其中基向量的下标按模 \(p\) 取。
+
+\BookExerciseContinue{}证明映射
+\begin{equation*}
+\Phi^{(k)} \colon A \mapsto \mathcal {A}, B \mapsto \mathcal {B}^{k}, C \mapsto \mathcal {C}^{k}
+\end{equation*}
+\BookExerciseContinue{}当 \(1\leqslant k\leqslant p-1\) 时给出了群 \(P\) 的不可约线性表示。各表示 \(\Phi^{(1)},\ldots,\allowbreak \Phi^{(p-1)}\) 两两不等价。它们与 \(p^{2}\) 个一维表示一起，给出了群 \(P\) 的全部不可约复表示（\(p^{2}\) 是换位子群 \(P'=\langle C\rangle\) 在 \(P\) 中的指数）。
+
+\BookExerciseStart{9}{}{book:statement:3:5:exercise:9}算出下列论证中的各项结果。设
+\begin{equation*}
+D_{n} = \langle a, b | \quad a^{n} = e, b^{2} = e, b a b^{- 1} = a^{n - 1} \rangle
+\end{equation*}
+\BookExerciseContinue{}是阶为 \(2n\) 的二面体群。其性质，包括共轭类的描述，见第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节第 \ref{book:subsection:1:4:5} 小节例 \ref{book:statement:1:4:example:1:p43}。由于 \(\langle a\rangle\triangleleft D_{n}\)，两种取法 \(a\mapsto1,b\mapsto1\) 和 \(a\mapsto1,b\mapsto-1\) 分别给出两个一维表示。设 \(\varepsilon\) 为 \(n\) 次本原单位根。则映射
+\begin{equation*}
+\Phi^{(j)}:\quad a\mapsto\begin{pmatrix}\varepsilon^j&0\\0&\varepsilon^{-j}\end{pmatrix},\qquad b\mapsto\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\end{equation*}
+\BookExerciseContinue{}给出次数为 2 的表示。表示 \(\Phi^{(j)}\) 在 \(j = 1,2,\ldots,\allowbreak [(n - 1) / 2]\) 时不可约（[\(\alpha\)] 表示实数 \(\alpha\) 的整数部分）。若 \(n = 2m\)，则表示 \(\Phi^{(m)}\) 分解为两个一维表示的直和，即 \(a \mapsto -1, b \mapsto 1\) 和 \(a \mapsto -1, b \mapsto -1\)。这与换位子群 \(D_{2m}'\) 在 \(D_{2m}\) 中的指数为 4 相符，并且 \(D_{2m} / D_{2m}' \cong Z_2 \times Z_2\)。上述表示都是不可约的，且给出了二面体群的全部不可约复表示。给出表示 \(\Phi^{(j)}\) 的实实现。对 \(1\leqslant j\leqslant\lfloor(n-1)/2\rfloor\)，写出 \(\Phi^{(j)}\) 与 \(\Phi^{(n-j)}\) 的一个显式等价。\footnote{\label{trnote:part3-dihedral-exercise-equivalent-indices}译者注。底本只给出了生成元 \(a\) 的像。此处按第 \ref{book:section:3:7} 节习题 \ref{book:statement:3:7:exercise:3} 补上 \(b\) 的像，即交换两坐标的矩阵。它的平方是单位矩阵，而且把 \(a\) 的像共轭为该矩阵的逆，故满足定义关系。指标 \(j\) 与 \(n-j\) 的等价同样由这个交换矩阵给出。}
+
+\BookExerciseStart{10}{}{book:statement:3:5:exercise:10}\OriginalAnchor{127}晶体群（参见 [IA I，第 1 章第 2 节问题 2]）。设 \(E\) 为 \(n\) 维欧几里得空间，\(V\) 为与之相伴、带有欧几里得内积的向量空间。空间 \(E\) 的每个运动 \(d\) 都对应一个正交线性变换 \(\overline d\in\mathrm O(n)\)，并且 \(\overline{d_{1}d_{2}} = \overline{d_{1}}\overline{d_{2}}\)。若任一点的 \(D\)-轨道都是离散的（没有聚点），且存在紧集 \(M \subset E\)，使 \(D(M) = \bigcup_{d \in D} d(M) = E\)，则称空间运动群 \(D\) 为\emph{晶体群}。舍恩弗利斯–比伯巴赫定理\BookOriginalName{Arthur Schönflies、Ludwig Bieberbach}指出，晶体群 \(D\) 中的平移构成正规子群 \(L\)，由 \(n\) 个线性无关的平移生成，而且 \(\overline{D} \cong D/L\) 是有限群，称为晶体点群。三维空间中，几何上不同的晶体点群共有 32 个，其中一些含有反射这类非正运动。在三维情形下，\(\overline{D}\) 中的每个正旋转都可以用与下式相似的矩阵表示：\footnote{\label{trnote:part3-crystallographic-three-dimensional-rotation}译者注。平移子群必须取全体平移，它是取线性部分的同态的核。点群保持这一平移格，故在格基下有整数矩阵，其迹为整数。}
+\begin{equation*}
+A = \begin{pmatrix} \cos \theta & - \sin \theta & 0 \\ \sin \theta & \cos \theta & 0 \\ 0 & 0 & 1 \end{pmatrix}
+\end{equation*}
+\BookExerciseContinue{}其中 \(\operatorname{tr}A=1+2\cos\theta\in\mathbb Z\)。\BookMarginHint{26}利用第 \ref{book:section:3:3} 节定理 \ref{book:statement:3:3:theorem:2} 和这一条件，证明：当 \(n = 3\) 时，只含正旋转的晶体点群恰为循环群 \(C_1, C_2, C_3, C_4, C_6\)、二面体群 \(D_2, D_3, D_4, D_6\)、正四面体群 \(\mathbf{T}\) 和立方体（正八面体）群 \(\mathbf{O}\)。
+
+\setcounter{section}{5}
+\section[\BookHeading{群 \(\mathrm{SU}(2)\) 和 \(\mathrm{SO}(3)\) 的表示}{群 SU(2) 和 SO(3) 的表示}]{群 \(\mathrm{SU}(2)\) 和 \(\mathrm{SO}(3)\) 的表示}
+\BookSectionLabel{book:section:3:6}
+群 \(\mathrm{SO}(3)\) 的表示有具体的几何图像，这在物理学中十分有用。\(\mathrm{SO}(3)\) 的作用反映了许多物理问题的对称性。从数学上看，其中一点尤其值得注意：该群在方程 \(\Delta f = 0\) 的解空间上诱导了一个作用，其中
+\begin{equation*}
+\Delta = \frac {\partial^{2}}{\partial x^{2}} + \frac {\partial^{2}}{\partial y^{2}} + \frac {\partial^{2}}{\partial z^{2}}
+\end{equation*}
+是拉普拉斯算子。本章开头的问题 1 已讨论过二维情形。
+
+群 \(\mathrm{SO}(3)\) 的每个元素都是若干个算子 \(B_{\varphi}\)、\(C_{\theta}\) 的乘积，其形式见第 \ref{book:chapter:1} 章第 \ref{book:section:1:1} 节式 \eqref{book:equation:1:1:1:1}。因为 \(B_{\varphi}\) 固定坐标 \(z\)，而 \(C_{\theta}\) 固定坐标 \(x\)，所以二维情形的计算表明，方程 \(\Delta f = 0\) 在 \(B_{\varphi}\) 和 \(C_{\theta}\) 下不变。因而方程 \(\Delta f = 0\) 在整个群 \(\mathrm{SO}(3)\) 的作用下不变，即
+\begin{equation*}
+\Delta f = 0 \Longrightarrow \Delta (\Phi_{g} f) = 0 \quad \forall g \in \mathrm{SO} (3),
+\end{equation*}
+其中 \(\Phi_g f\) 定义如下：
+\begin{equation}\label{book:equation:3:6:1:1}
+(\Phi_{g} f) (x, y, z) = f (g^{- 1} (x), g^{- 1} (y), g^{- 1} (z)).
+\end{equation}
+\OriginalParagraphAnchor{128}%
+设正交变换 \(g^{-1}\) 的矩阵为 \((a_{ij})_{1}^{3}\)，则新变量组成的列向量为
+\begin{equation*}
+\begin{pmatrix} g^{- 1} (x) \\ g^{- 1} (y) \\ g^{- 1} (z) \end{pmatrix} = \begin{pmatrix} a_{1 1} & a_{1 2} & a_{1 3} \\ a_{2 1} & a_{2 2} & a_{2 3} \\ a_{3 1} & a_{3 2} & a_{3 3} \end{pmatrix} \begin{pmatrix} x \\ y \\ z \end{pmatrix}.
+\end{equation*}
+由 \eqref{book:equation:3:6:1:1} 有
+\begin{equation*}
+\begin{array}{c} (\Phi_{g} (\Phi_{h} f)) (x, y, z) = (\Phi_{h} f) (g^{- 1} (x), g^{- 1} (y), g^{- 1} (z)) = \\ \qquad = f (h^{- 1} (g^{- 1} (x)), h^{- 1} (g^{- 1} (y)), h^{- 1} (g^{- 1} (z))) = \\ \qquad = f ((g h)^{- 1} (x), (g h)^{- 1} (y), (g h)^{- 1} (z)) = (\Phi_{g h} f) (x, y, z). \end{array}
+\end{equation*}
+于是
+\begin{equation*}
+\Phi_{g} \Phi_{h} = \Phi_{g h},
+\end{equation*}
+换言之，线性算子 \(\Phi_{g}\)（\(g \in \mathrm{SO}(3)\)）在函数上的作用，给出了映射 \(\Phi: g \mapsto \Phi_{g}\)，即群 \(\mathrm{SO}(3)\) 的一个表示。构造方法很自然：先前考虑群 \(S_{n}\) 作用下的对称函数时，我们其实已经用过这个方法。它适用于许多群，也是泛函分析中的常用方法。先依具体问题选定函数空间，再把它分解为不可约不变子空间，这是调和分析的一项任务。
+
+群 \(\mathrm{SO}(3)\) 的连续不可约酉表示都是有限维的，这是紧群在希尔伯特空间上的酉表示的一般性质。这里所取的函数是齐次多项式
+\begin{equation*}
+f (x, y, z) = \sum_{s, t} a_{s, t} x^{s} y^{t} z^{m - s - t}
+\end{equation*}
+其次数固定为 \(m\)（\(m=0,1,2,\ldots\)）。这些多项式构成空间 \(P_m\)，维数为 \(\binom{m+2}{2}\)（见 [IA I，第 5 章第 2 节习题 4]）。因为 \(\Delta f \in P_{m-2}\)（约定 \(k<0\) 时 \(P_k=0\)），方程 \(\Delta f = 0\) 就是 \(\binom{m}{2}\) 个关于系数的线性条件，未知量为 \(a_{s,t}\)。把解 \(f \in P_m\)，即满足方程 \(\Delta f = 0\) 的齐次多项式，称为次数为 \(m\) 的\emph{齐次调和多项式}。由算子 \(\Delta\) 的线性性，这些解构成子空间 \(H_m\)，其维数为 \(\binom{m+2}{2} - \binom{m}{2} = 2m + 1\)（仅计算条件数能得到的界是 \(\geqslant2m+1\)，实际上等号成立）。由上面的讨论可知，\(H_m\) 在作用 \(\Phi = \Phi^{(m)}\) 下保持不变，所作用的是群 \(\mathrm{SO}(3)\)。以 \(H_m\) 为表示空间的 \(\Phi^{(m)}\) 在 \(\mathbb{C}\) 上不可约。反过来，取 \(\mathbb{C}\) 为底域时，群 \(\mathrm{SO}(3)\) 的任一连续不可约酉表示都等价于某个表示 \((\Phi^{(m)}, H_m)\)，其维数 \(2m + 1\) 为奇数。这里也包括零次的平凡表示。我们不证明这一结论，关于这个群的讨论\footnote{\label{trnote:harmonic-dimension-surjectivity}译者注。数线性条件只能先得下界。给齐次多项式空间赋予单项式正交且 \(\|x^\alpha\|^2=\alpha!\) 的内积，则拉普拉斯算子与乘以 \(x^2+y^2+z^2\) 互为伴随。因为后者单射，对 \(m\ge2\)，\(\Delta:P_m\to P_{m-2}\) 满射，从而得到所写的等式。\(m=0,1\) 可直接计算，其中 \(m=0\) 给出平凡表示。}\allowbreak
+\OriginalAnchor{129}%
+到此为止。接下来考察群 \(\mathrm{SU}(2)\)，在这里较容易构造一族不可约表示。自然满同态 \(\mathrm{SU}(2)\longrightarrow\mathrm{SO}(3)\) 的核由矩阵 \(\pm E\) 组成（见第 \ref{book:chapter:1} 章第 \ref{book:section:1:1} 节）。因此，任一表示 \(\Psi\)，若所表示的群为 \(\mathrm{SO}(3)\)，也可看成 \(\mathrm{SU}(2)\) 的表示（见第 \ref{book:section:3:5} 节定理 \ref{book:statement:3:5:theorem:5} 的证明），并满足所谓的\emph{偶性条件} \(\Psi_{-e}=\Psi_e\)。于是等式 \(\Psi_{-g}=\Psi_g\) 对每个 \(g\in\mathrm{SU}(2)\) 都成立。反过来，满足偶性条件的表示 \(\Psi\)，若原来所表示的群是 \(\mathrm{SU}(2)\)，便能给出群 \(\mathrm{SO}(3)\) 的表示。物理上还有群 \(\mathrm{SO}(3)\) 的所谓“双值”表示，它来自满足 \(\Psi_{-e}=-I_V\) 的 \(\mathrm{SU}(2)\) 表示。通常的二维旋量表示便是一例。
+
+还要注意，群 \(\mathrm{SO}(3)\) 的每个非平凡不可约表示都是忠实的。这直接来自 \(\mathrm{SO}(3)\) 的单性（第 \ref{book:chapter:2} 章第 \ref{book:section:2:1} 节定理 \ref{book:statement:2:1:theorem:3}）。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:6:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设 \(V_{n} = \langle x^{k} y^{n-k} \mid k = 0, 1, \ldots, n \rangle_{\mathbb{C}}\) 为两个复变量的 \(n\) 次齐次多项式空间。该空间上的作用 \(\Psi^{(n)}\) 由群 \(\mathrm{SU}(2)\) 按下式给出：
+\begin{equation*}
+(\Psi_{g}^{(n)} f) (x, y) = f (\overline {{\alpha}} x - \beta y, \overline {{\beta}} x + \alpha y)
+\end{equation*}
+此处元素取遍
+\begin{equation*}
+g = \begin{pmatrix} \alpha & \beta \\ - \overline {{\beta}} & \overline {{\alpha}} \end{pmatrix}, \qquad | \alpha |^{2} + | \beta |^{2} = 1.
+\end{equation*}
+则 \((\Psi^{(n)},V_n)\) 是群 \(\mathrm{SU}(2)\) 的一个不可约表示，维数为 \(n+1\)。当 \(n\) 为偶数时，\((\Psi^{(n)},V_n)\) 也是群 \(\mathrm{SO}(3)\) 的不可约表示。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设多项式
+\begin{equation*}
+f (x, y) = \sum_{k = 0}^{n} a_{k} x^{k} y^{n - k} \neq 0
+\end{equation*}
+属于某个不变子空间 \(U \subset V_{n}\)。于是也有
+\begin{equation*}
+\sum_{k = 0}^{n} (e^{- i \varphi})^{k} a_{k} x^{k} y^{n - k} = e^{- i n \varphi / 2} \big (\Psi_{b_{\varphi}}^{(n)} f \big) (x, y) \in U,
+\end{equation*}
+其中 \(b_{\varphi}\) 为 \(\mathrm{SU}(2)\) 中形如第 \ref{book:chapter:1} 章第 \ref{book:section:1:1} 节式 \eqref{book:equation:1:1:4:1} 的元素。让 \(\varphi\) 在区间 \((0, 2\pi)\) 中取若干互不相同的实数，便能得到一个线性方程组，其系数行列式为范德蒙德行列式。\BookMarginHint{27}由此推出
+\begin{equation}\label{book:equation:3:6:2:1}
+f (x, y) \in U \Longrightarrow x^{k} y^{n - k} \in U
+\end{equation}
+\OriginalAnchor{130}
+对每个系数 \(a_{k} \neq 0\) 的单项式都成立。若 \(x^{k}y^{n-k} \in U\) 对某个 \(k\) 成立，则再施加群的作用可得
+\begin{equation*}
+\overline {{\alpha}}^{k} \overline {{\beta}}^{n - k} x^n+\cdots=(\overline\alpha x - \beta y)^{k} (\overline {{\beta}} x + \alpha y)^{n - k} = \Psi_{g}^{(n)} (x^{k} y^{n - k}) \in U.
+\end{equation*}
+取 \(g\) 使 \(\alpha\beta\neq0\)，由 \eqref{book:equation:3:6:2:1} 得 \(x^{n}\in U\)，进而
+\begin{equation*}
+\sum_{s = 0}^{n} \binom {n} {s} \overline {{\alpha}}^{s} (- \beta)^{n - s} x^{s} y^{n - s} \in U.
+\end{equation*}
+由于 \(\binom{n}{s}\overline{\alpha}^{s}(-\beta)^{n-s} \neq 0\)，所以 \(x^{s}y^{n-s} \in U\) 对 \(s = 0,1,\ldots,\allowbreak n\) 都成立。因此 \(U = V_{n}\)，证明了 \((\Psi^{(n)}, V_{n})\) 的不可约性。
+
+进一步，
+\begin{equation*}
+\Psi_{- e}^{(n)} (x^{k} y^{n - k}) = (- x)^{k} (-y)^{n-k} = (- 1)^{n} x^{k} y^{n - k},
+\end{equation*}
+所以在 \(n=2m\) 时，偶性条件成立（见上文）。于是 \((\Psi^{(2m)}, V_{2m})\) 也可看成维数为 \(n+1=2m+1\) 的不可约表示。 \BookProofEnd{}
+
+实际上，\(\Psi^{(2m)}\) 与 \(\Phi^{(m)}\) 等价，其中后者是 \(\mathrm{SO}(3)\) 在 \(m\) 次齐次调和多项式空间上的表示。这里不再证明等价性，也不在 \(V_{n}\) 中特意求使 \(\Psi^{(n)}\) 为酉表示的基，这样的基总是存在的。用张量分析的术语说，\(\Psi^{(n)}\)（所表示的群为 \(\mathrm{SU}(2)\)）还可在秩为 \(n\) 的协变对称张量空间中实现。紧群表示论，包括群 \(\mathrm{SU}(2)\) 和 \(\mathrm{SO}(3)\) 的情形，通常用无穷小方法来系统建立，其基础是李群和李代数之间的对应。第 \ref{book:chapter:2} 章已经简要介绍过这种对应。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:3:6:exercise:1}构造 \(2m + 1\) 个线性无关的 \(m\) 次齐次调和多项式。
+
+\BookExerciseStart{2}{}{book:statement:3:6:exercise:2}证明任意齐次多项式 \(f \in P_{m}\) 都可以用调和多项式线性组合而成：系数是 \(x^{2} + y^{2} + z^{2}\) 的函数，所用调和多项式的次数依次为 \(m,m-2,m-4,\ldots\)。\BookMarginHint{28}
+
+\BookExerciseStart{3}{}{book:statement:3:6:exercise:3}由习题 \ref{book:statement:3:6:exercise:2} 推出，任意多项式函数 \(\widetilde{g}: (X, Y, Z) \mapsto g(x, y, z)\) 在球面 \(S^2: x^2 + y^2 + z^2 = 1\) 上都可以按球谐函数展开。球谐函数就是调和多项式在 \(S^2\) 上的限制。
+
+\BookExerciseStart{4}{}{book:statement:3:6:exercise:4}不借助群 \(\mathrm{SO}(3)\) 的不可约表示的完整描述，证明同态 \(\tau\colon\mathrm{SO}(3)\longrightarrow\mathrm{SU}(2)\) 只能是平凡同态。
+
+\setcounter{section}{6}
+\section[\BookHeading{表示的张量积}{表示的张量积}]{表示的张量积}
+\BookSectionLabel{book:section:3:7}
+\OriginalAnchor{131}
+\setcounter{subsection}{0}
+\subsection[\BookHeading{逆转置表示}{逆转置表示}]{逆转置表示}
+\label{book:subsection:3:7:1}
+设 \((\Phi,V)\) 是群 \(G\) 在域 \(\mathbb C\) 上的表示。取其对偶空间 \(V^{*}\)，即 \(V\) 上的线性泛函空间，并定义
+\begin{equation}\label{book:equation:3:7:1:1}
+(\Phi^{*}(g) f) (v) = f (\Phi (g^{- 1}) v), \quad f \in V^{*}, \quad v \in V.
+\end{equation}
+容易验证算子 \(\Phi^{*}(g)\) 是线性的。再在 \(V\) 和 \(V^{*}\) 中选取互为对偶的基：
+\begin{equation*}
+V = \langle e_{1}, \dots, e_{n} \rangle, \quad V^{*} = \langle f_{1}, \dots, f_{n} \rangle, \quad f_{i} (e_{j}) = \delta_{i j}.
+\end{equation*}
+线性算子 \(\Phi^{*}(g)\) 在基 \((f_{1},\ldots,\allowbreak f_{n})\) 下的矩阵，正是算子 \(\Phi(g^{-1})\) 在基 \((e_{1},\ldots,\allowbreak e_{n})\) 下的矩阵的转置：
+\begin{equation}\label{book:equation:3:7:2:1}
+\Phi_{g}^{*} = {}^t\Phi_{g^{-1}}.
+\end{equation}
+由于
+\begin{equation*}
+\Phi_{g h}^{*} ={}^t \Phi_{(g h)^{- 1}} ={}^t \Phi_{h^{- 1} g^{- 1}} ={}^t (\Phi_{h^{- 1}} \Phi_{g^{- 1}}) ={}^t \Phi_{g^{-1}}\,{}^t\Phi_{h^{-1}} = \Phi_{g}^{*} \Phi_{h}^{*},
+\end{equation*}
+因此，式 \eqref{book:equation:3:7:2:1} 或 \eqref{book:equation:3:7:1:1} 给出了新的线性表示 \((\Phi^{*}, V^{*})\)，所表示的仍是群 \(G\)。它称为 \((\Phi, V)\) 的\emph{逆转置表示}，也称\emph{对偶表示}。若要把向量（逆变张量）上的群作用转到坐标函数（协变张量）上，就会用到对偶表示，第 \ref{book:section:3:6} 节实际上已这样做过。从 \eqref{book:equation:3:7:2:1} 还可以直接看出 \((\Phi^{*})^{*} \approx \Phi\)。互为对偶的表示有时相同，或至少彼此等价。例如，若 \((\Phi, V)\) 是实正交表示，则 \(\Phi_{g}^{*} = {}^{t}\Phi_{g}^{-1} = \Phi_{g}\)。一般而言，\(\Phi^{*}\) 与 \(\Phi\) 未必等价。下面是一个简单的例子：
+\begin{equation*}
+C_{3} = \langle a | a^{3} = e \rangle; \quad \Phi (a) = \varepsilon, \quad \Phi^{*} (a) = \varepsilon^{- 1} \quad (\varepsilon^{2} + \varepsilon + 1 = 0).
+\end{equation*}
+对于有限群 \(G\)，可以用特征标判定互为对偶的表示是否等价。矩阵 \(A\) 和 \(^t A\) 的特征多项式相同，所以由特征标的基本性质（第 \ref{book:section:3:4} 节的命题）可得
+\begin{equation*}
+\chi_{\Phi^{*}} (g) = \overline {{\chi_{\Phi} (g)}}.
+\end{equation*}
+特别地，如果表示 \(\Phi\) 的特征标只取实值，那么它与 \(\Phi^{*}\) 等价。当然，总有
+\begin{equation*}
+\left(\chi_{\Phi^{*}}, \chi_{\Phi^{*}}\right)_{G} = \left(\chi_{\Phi}, \chi_{\Phi}\right)_{G},
+\end{equation*}
+所以 \(\Phi^{*}\)、\(\Phi\) 同时可约或同时不可约。
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{表示的张量积}{表示的张量积}]{表示的张量积}
+\label{book:subsection:3:7:2}
+\OriginalAnchor{132}
+\mbox{[IA II]} 已经构造了张量积 \(T = V \otimes W\)，其中 \(V\)、\(W\) 是域 \(P\) 上任意两个向量空间。那里还定义了下列张量积
+\begin{equation*}
+\mathcal {A} \otimes \mathcal {B}: V \otimes W \longrightarrow V \otimes W
+\end{equation*}
+即线性算子 \(\mathcal{A}:V\longrightarrow V,\quad\mathcal{B}:W\longrightarrow W.\) 的张量积。先在纯张量上规定
+\begin{equation}\label{book:equation:3:7:3:1}
+(\mathcal {A} \otimes \mathcal {B}) (v \otimes w) = \mathcal {A} v \otimes \mathcal {B} w,
+\end{equation}
+再按线性延拓：
+\begin{equation*}
+(\mathcal A\otimes\mathcal B)\left(\sum_i v_i\otimes w_i\right)=\sum_i\mathcal A v_i\otimes\mathcal B w_i.
+\end{equation*}
+由定义式 \eqref{book:equation:3:7:3:1} 直接可得
+\begin{equation*}
+\begin{array}{c} (\mathcal {A} \otimes \mathcal {B}) (\mathcal {C} \otimes \mathcal {D}) = \mathcal A\mathcal C \otimes \mathcal B\mathcal D, \\ (\mathcal {A} + \mathcal {C}) \otimes \mathcal {B} = \mathcal {A} \otimes \mathcal {B} + \mathcal {C} \otimes \mathcal {B}, \\ \mathcal {A} \otimes (\mathcal {B} + \mathcal {D}) = \mathcal {A} \otimes \mathcal {B} + \mathcal {A} \otimes \mathcal {D}, \\ \mathcal A\otimes(\lambda\mathcal B)=(\lambda\mathcal A)\otimes\mathcal B=\lambda(\mathcal A\otimes\mathcal B), \end{array}
+\end{equation*}
+以及迹的公式\BookMarginHint{29}
+\begin{equation}\label{book:equation:3:7:4:1}
+\operatorname{tr} \mathcal {A} \otimes \mathcal {B} = \operatorname{tr} \mathcal {A} \cdot \operatorname{tr} \mathcal {B}.
+\end{equation}
+设 \((\Phi, V)\)、\((\Psi, W)\) 是群 \(G\) 的两个线性表示，各自的特征标为 \(\chi_{\Phi}\) 和 \(\chi_{\Psi}\)。按如下方式定义表示 \((\Phi \otimes \Psi, V \otimes W)\)：
+\begin{equation*}
+(\Phi \otimes \Psi) (g) = \Phi (g) \otimes \Psi (g) \quad \forall g \in G.
+\end{equation*}
+由线性算子张量积的一般性质可知，映射 \(\Phi\otimes\Psi\) 确实是群 \(G\) 在空间 \(V\otimes W\) 上的表示。再由式 \eqref{book:equation:3:7:4:1}，它的特征标为
+\begin{equation}\label{book:equation:3:7:5:1}
+\chi_{\Phi \otimes \Psi} = \chi_{\Phi} \chi_{\Psi}.
+\end{equation}
+称 \((\Phi \otimes \Psi, V \otimes W)\) 为表示 \((\Phi, V)\) 与 \((\Psi, W)\) 的\emph{张量积}。在 \(\Psi = \Phi, W = V\) 时，也称其为张量平方。式 \eqref{book:equation:3:7:5:1} 右边是两个中心函数 \(\chi_{\Phi}\) 与 \(\chi_{\Psi}\) 的逐点乘积。
+
+若 \(U\) 是 \(G\)-不变子空间，且包含于 \(V\)，则 \(U \otimes W\) 同样是 \(G\)-不变子空间，且包含于 \(V \otimes W\)。对 \(G\)-不变子空间若取自 \(W\)，结论类似。然而，即使 \(V\) 和 \(W\) 都不可约，\(V \otimes W\) 仍可能可约。例如，取二维表示的张量平方 \(\Phi^{(3)} \otimes \Phi^{(3)}\)，所表示的群是 \(S_3\)（见\CJKglue
+\OriginalAnchor{133}%
+第 \ref{book:section:3:5} 节第 \ref{book:subsection:3:5:2} 小节的表）。事实上，\(\dim_{\mathbb{C}} \Phi^{(3)} \otimes \Phi^{(3)} = 4\)，而群 \(S_3\) 的不可约表示的最大次数为 2。
+
+如何有效描述 \(\Phi \otimes \Psi\) 中所含的不可约表示，或者更一般地，描述几个线性表示的张量积
+\begin{equation*}
+\Phi^{(1)} \otimes \Phi^{(2)} \otimes \dots \otimes \Phi^{(p)}
+\end{equation*}
+所含的不可约表示，是一个基本问题，因为许多重要的群表示都以张量积的形式出现。从这个角度就能理解群 \(\mathrm{SU}(2)\)、\(\mathrm{SO}(3)\) 的表示（见第 \ref{book:section:3:6} 节），以及第 \ref{book:section:3:1} 节第 \ref{book:subsection:3:1:2} 小节的例 \ref{book:statement:3:1:example:3} 和例 \ref{book:statement:3:1:example:4}。在几何应用中，由对称张量或反对称张量组成的不变子空间很常见，协变和逆变的情形都有。若表示完全可约，这个分解问题尤其值得研究。
+
+\setcounter{subsection}{2}
+\subsection[\BookHeading{特征标环}{特征标环}]{特征标环}
+\label{book:subsection:3:7:3}
+为简单起见，只考虑有限群 \(G\) 和域 \(\mathbb C\)。设 \(\Phi^{(1)}, \Phi^{(2)}, \ldots, \Phi^{(r)}\) 是群 \(G\) 在 \(\mathbb C\) 上两两不等价的全部不可约表示，\(\chi_{1}, \chi_{2}, \ldots, \chi_{r}\) 是相应的特征标（\(r\) 是 \(G\) 的共轭类数）。已知
+\begin{equation*}
+\Phi \otimes \Psi \approx m_{1} \Phi^{(1)} + \dots + m_{r} \Phi^{(r)},
+\end{equation*}
+其中重数 \(m_{i}\) 只依赖于 \(\Phi\) 和 \(\Psi\)。由 \eqref{book:equation:3:7:5:1} 得
+\begin{equation*}
+\chi_{\Phi} \chi_{\Psi} = m_{1} \chi_{1} + \dots + m_{r} \chi_{r}.
+\end{equation*}
+用 \(X_{\mathbb{Z}}(G)\) 表示特征标 \(\chi_1, \ldots, \chi_r\) 的所有整数线性组合组成的集合。前面已证明，\((\chi_1, \ldots, \chi_r)\) 是空间 \(X_{\mathbb{C}}(G)\) 的一组规范正交基。因此 \(X_{\mathbb{Z}}(G) \subset X_{\mathbb{C}}(G)\) 是自由阿贝尔群，\(\cong \mathbb{Z}^r\)，其自由生成元为 \(\chi_1, \ldots, \chi_r\)。称它的元素为群 \(G\) 的\emph{广义特征标}。其中线性组合 \(\sum m_i \chi_i\) 是表示的特征标，当且仅当所有系数都满足 \(m_i \geqslant 0\)。
+
+由上面的讨论可见，表示的张量积在 \(X_{\mathbb{Z}}(G)\) 上诱导出一种乘法，满足交换律、结合律，并对加法满足分配律。概括起来便是下面的定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:7:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}广义特征标组成交换结合环 \(X_{\mathbb{Z}}(G)\)，它的单位元是平凡特征标 \(\chi_1\)。
+
+另一方面，\(X_{\mathbb{C}}(G)\) 是一个维数为 \(r\)、底域为 \(\mathbb C\) 的交换结合代数。环 \(X_{\mathbb{Z}}(G)\)（或代数 \(X_{\mathbb{C}}(G)\)）的结构完全由结构常数决定。这些结构常数是以下关系中的整数\CJKecglue
+\OriginalAnchor{134}%
+\(m_{ij}^{k}\)。
+\begin{equation}\label{book:equation:3:7:6:1}
+\chi_{i} \chi_{j} = \sum_{k} m_{i j}^{k} \chi_{k}.
+\end{equation}
+特别地，等式 \(m_{ij}^{k} = m_{ji}^{k}\) 和 \(m_{1j}^{k} = \delta_{kj}\) 分别反映了 \(X_{\mathbb{Z}}(G)\) 的交换性以及 \(\chi_{1}\) 是单位元。由 \eqref{book:equation:3:7:6:1} 得
+\begin{equation*}
+\chi_{i} (g) \chi_{j} (g) = \sum_{k} m_{i j}^{k} \chi_{k} (g) \quad \forall g \in G.
+\end{equation*}
+在此式两边都乘以 \(\frac{1}{|G|}\overline{\chi_{s}(g)}\)，对 \(g \in G\) 求和，再用特征标的第一正交关系，得
+\begin{equation}\label{book:equation:3:7:7:1}
+m_{i j}^{s} = \frac {1}{| G |} \sum_{g \in G} \chi_{i} (g) \chi_{j} (g) \overline {{\chi_{s} (g)}}.
+\end{equation}
+这样，结构常数便可直接由特征标求得。
+
+由 \eqref{book:equation:3:7:7:1} 可以得到一个简单的结论。具体地，
+\begin{equation*}
+\begin{array}{c} m_{i j}^{1} = \frac {1}{| G |} \sum_{g} \chi_{i} (g) \chi_{j} (g) \overline {{\chi_{1} (g)}} = \frac {1}{| G |} \sum_{g} \chi_{i} (g) \chi_{j} (g) = \\ \qquad \qquad \qquad = \frac {1}{| G |} \sum_{g} \chi_{i} (g) \overline {{\overline {{\chi_{j} (g)}}}} = (\chi_{i}, \chi_{j}^{*})_{G}, \end{array}
+\end{equation*}
+其中 \(\chi_{j}^{*} = \chi_{\Psi}\) 是表示 \(\Psi = \Phi^{(j)*}\) 的特征标，后者是 \(\Phi^{(j)}\) 的对偶表示（见第 \ref{book:subsection:3:7:1} 小节）。因此，平凡表示在 \(\Phi^{(i)} \otimes \Phi^{(j)}\) 的分解中出现，当且仅当 \(\Phi^{(i)}\) 等价于 \(\Phi^{(j')} = \Phi^{(j)*}\)（若不等价，则 \(m_{ij}^{1} = (\chi_{i}, \chi_{j}^{*})_{G} = 0\)）。此外，一维表示 \(\Phi^{(i)}\) 与任意不可约表示 \(\Phi^{(j)}\) 的张量积仍不可约，且维数与 \(\Phi^{(j)}\) 相同。这一点从形式上不难理解，也可用特征标判据直接证明。若
+\begin{equation*}
+\chi = \chi_{\Phi^{(i)} \otimes \Phi^{(j)}} = \chi_{i} \chi_{j},
+\end{equation*}
+则 \(\chi_{i}(g)\) 是某次复单位根，且 \(\chi_i(g)\overline{\chi_i(g)}=1\)，从而
+\begin{equation*}
+\begin{array}{c} (\chi, \chi)_{G} = \frac {1}{| G |} \sum_{g} \chi_{i} (g) \chi_{j} (g) \overline {{\chi_{i} (g) \chi_{j} (g)}} = \\ \qquad \qquad \qquad = \frac {1}{| G |} \sum_{g} \chi_{j} (g) \overline {{\chi_{j} (g)}} = (\chi_{j}, \chi_{j})_{G} = 1. \end{array}
+\end{equation*}
+\BookStatementStart\OriginalAnchor{135}\BookNumberedStatement{example}{book:statement:3:7:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。} \(G = S_{3}\)（见第 \ref{book:section:3:2} 节第 \ref{book:subsection:3:2:1} 小节和第 \ref{book:section:3:5} 节第 \ref{book:subsection:3:5:2} 小节的表），
+\begin{equation*}
+\Phi^{(1)} \otimes \Phi^{(3)} \approx \Phi^{(2)} \otimes \Phi^{(3)} \approx \Phi^{(3)}.
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:7:example:2}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。} \(G = S_{4}\)（见第 \ref{book:section:3:5} 节第 \ref{book:subsection:3:5:4} 小节 C)），
+\begin{equation*}
+\Phi^{(2)} \otimes \Phi^{(4)} \approx \Phi^{(5)}, \quad \Phi^{(2)} \otimes \Phi^{(5)} \approx \Phi^{(4)}.
+\end{equation*}
+最后证明下面的定理，它推广了第 \ref{book:section:3:5} 节关于正则表示分解的定理 \ref{book:statement:3:5:theorem:2}。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:7:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设 \(\chi=\chi_\Phi\) 是忠实表示 \((\Phi,V)\) 的特征标，所表示的群 \(G\) 有限，底域为复数域 \(\mathbb{C}\)。设该特征标在 \(G\) 上恰取 \(m\) 个不同的值。\BookMarginHint{30}
+
+那么，对每个不可约特征标 \(\chi_{k}\)，在 \(\chi^{0} = \chi_{1}, \chi, \chi^{2}, \ldots, \chi^{m-1}\) 中至少有一个特征标的分解式以非零系数含有它。换言之，每个不可约表示都出现在某个张量幂 \(\Phi^{\otimes i} = \Phi \otimes \ldots \otimes \Phi, 0 \leqslant i \leqslant m - 1\) 的分解中，其中 \(\Phi\) 是任意给定的忠实表示。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(\omega_{j} = \chi(g_{j})\)（\(j = 0,1,\ldots,\allowbreak m-1\)）是特征标 \(\chi\) 在 \(G\) 上所取的不同值，并设 \(\omega_{0} = \deg\Phi\)。再令
+\begin{equation*}
+G_{j} = \{g \in G | \chi (g) = \chi (g_{j}) = \omega_{j} \}.
+\end{equation*}
+有限阶算子的特征值都是单位根。若其迹等于维数，就意味着每个特征值都等于 1，而有限阶算子在复数域上可对角化，故它只能是恒等算子。再由表示 \(\Phi\) 的忠实性，得到
+\begin{equation*}
+G_{0} = \operatorname{Ker}   \Phi = \{e \}.
+\end{equation*}
+设 \(\chi_{k}\) 是群 \(G\) 的一个不可约特征标，不出现在任何特征标 \(\chi^{i}\) 的分解中。那么
+\begin{equation*}
+\begin{array}{l} 0 = | G | (\chi^{i}, \chi_{k})_{G} = \\ \qquad \qquad = \sum_{j = 0}^{m - 1} (\chi (g_{j}))^{i} \sum_{g \in G_{j}} \overline {{\chi_{k} (g)}} = \sum \omega_{j}^{i} T_{j}, \qquad 0 \leqslant i \leqslant m - 1, \end{array}
+\end{equation*}
+是一个齐次线性方程组，未知量为
+\begin{equation*}
+T_{j} = \sum_{g \in G_{j}} \overline {{\chi_{k} (g)}}
+\end{equation*}
+其系数行列式
+\begin{equation*}
+\det(\omega_j^i)=\begin{vmatrix} 1 & 1 & \dots & 1 \\ \omega_{0} & \omega_{1} & \dots & \omega_{m - 1} \\\cdots&\cdots&\cdots&\cdots\\\omega_0^{m - 1} & \omega_{1}^{m - 1} & \dots & \omega_{m-1}^{m-1}\end{vmatrix},
+\end{equation*}
+不为零（它是范德蒙德行列式）。于是 \(T_{j}=0\)，其中 \(j=0,1,\ldots,\allowbreak m-1\)，即
+\begin{equation*}
+\sum_{g \in G_{j}} \chi_{k} (g^{- 1}) = 0, \qquad j = 0, 1, \dots, m - 1.
+\end{equation*}
+\OriginalAnchor{136}
+特别地，
+\begin{equation*}
+0 = \sum_{g \in G_{0}} \chi_{k} (g^{- 1}) = \chi_{k} (e)
+\end{equation*}
+这便造成矛盾，定理得证。 \BookProofEnd{}
+
+对于非平凡有限群的正则表示 \(\rho\)，显然有 \(m=2\)。
+
+\setcounter{subsection}{3}
+\subsection[\BookHeading{线性群的不变量}{线性群的不变量}]{线性群的不变量}
+\label{book:subsection:3:7:4}
+照例把 \(n\) 次线性群定义为 \(\mathrm{GL}(n,P)\) 的任一子群，其中 \(P\) 是一个域。以下可以取 \(P=\mathbb R\) 或 \(P=\mathbb C\)。若 \(G\) 为抽象群，\(\Phi: G \longrightarrow \mathrm{GL}(n, \mathbb{C})\) 为其线性表示，也称二元组 \((G, \Phi)\) 为线性群。线性变换 \(\Phi_{g}\) 作用于变量 \(x_{1}, \ldots, x_{n}\) 所成的列向量：
+\begin{equation*}
+\begin{pmatrix} \Phi_{g} (x_{1}) \\ \vdots \\ \Phi_{g} (x_{n}) \end{pmatrix} = \Phi_{g} \begin{pmatrix} x_{1} \\ \vdots \\ x_{n} \end{pmatrix}.
+\end{equation*}
+这些变换把每个型（齐次多项式）\(f\)，若其次数为 \(m\)，都变成另一个次数为 \(m\) 的型：
+\begin{equation*}
+(\widetilde {\Phi}_{g} f) (x_{1}, \dots, x_{n}) = f (\Phi_{g^{- 1}} (x_{1}), \dots, \Phi_{g^{- 1}} (x_{n})).
+\end{equation*}
+我们已经见过这种作用的一些特殊情形（见第 \ref{book:section:3:6} 节）。映射 \(\widetilde{\Phi}\) 给出群 \(G\) 在空间 \(P_{m}\) 上的表示，空间由 \(\mathbb{C}\) 上的 \(m\) 次型（或秩为 \(m\) 的对称协变张量）组成。
+
+\BookStatementStart\BookStatementLabel{book:statement:3:7:definition:unnumbered}{定义}\textbf{\BookStatementHead{definition}{定义}。}若型 \(f \in P_m\) 被 \(\widetilde{\Phi}_g\) 固定（也就是说，\(\widetilde{\Phi}_g f = f \quad \forall g \in G\)），就称其为次数为 \(m\) 的（整）不变量，所对应的线性群为 \((G, \Phi)\)。
+
+一般的不变量理论还考察在 \(\widetilde{\Phi}(G)\) 作用下固定的多项式，所用变量为次数为 \(m\) 的一般型的各个系数。这里为简明起见，只采用上面的定义。若取有理函数作为 \(f\)，就得到有理不变量。还有一个重要概念是\emph{相对不变量}，即满足下式的非零多项式 \(f\)：
+\begin{equation*}
+\widetilde {\Phi}_{g} f = \omega_{g} f,
+\end{equation*}
+其中 \(\omega_g\in\mathbb C^\times\) 是依赖于元素 \(g\in G\) 的因子。\BookMarginHint{31}
+
+线性群的任一族不变量 \(\{f_{1}, f_{2}, \ldots\}\)，设相应的群为 \((G, \Phi)\)，都在 \(\mathbb{C}[x_{1}, \ldots, x_{n}]\) 中生成一个不变量子环 \(\mathbb{C}[f_{1}, f_{2}, \ldots]\)。
+
+下面看几个例子。
+
+\BookStatementStart\OriginalAnchor{137}\BookNumberedStatement{example}{book:statement:3:7:example:3}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}二次型 \(x_{1}^{2} + x_{2}^{2} + \ldots + x_{n}^{2}\) 及由它构成的任意多项式，都是正交群 \(\mathrm{O}(n)\) 的整不变量。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:7:example:4}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}初等对称多项式 \(\mathbf{s}_{1}(x_{1},\ldots,\allowbreak x_{n}),\ldots,\allowbreak \mathbf{s}_{n}(x_{1},\ldots,\allowbreak x_{n})\) 是对称群 \(S_{n}\) 的整不变量，其中线性表示取为标准单同态 \(\Phi\colon S_{n}\longrightarrow\mathrm{GL}(n,\mathbb{R})\)。由对称多项式基本定理，不变量 \(s_{1},\ldots,\allowbreak s_{n}\) 的次数分别为 \(1,2,\ldots,\allowbreak n\)，且彼此代数无关。它们的多项式函数与有理函数分别给出群 \((S_{n},\Phi)\) 的全部整不变量和有理不变量。\BookMarginHint{32}
+
+线性群 \((S_{n},\Phi)\) 的相对不变量之一类是反对称多项式，满足 \(\Phi_{\pi}f=(\det\Phi_{\pi})f=\epsilon_{\pi}f\)。由 [IA I，第 6 章第 2 节习题 4] 可知，任一反对称多项式 \(f\) 都写成 \(f=\Delta_{n}\cdot g\)，其中 \(\Delta_{n}=\prod_{j<i}(x_{i}-x_{j})\)，而 \(g\) 是一个对称多项式，即绝对不变量。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:7:example:5}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}表示 \(\Phi_{A}: X \mapsto AXA^{-1}\) 的次数为 \(n^{2}\)，所表示的是一般线性群 \(\mathrm{GL}(n, K)\)，表示空间为 \(M_{n}(K)\)（见第 \ref{book:section:3:1} 节例 \ref{book:statement:3:1:example:3}）。它有 \(n\) 个代数无关的不变量，即矩阵 \(X = (x_{ij})\) 的特征多项式的各个非首项系数。其中就有我们已经熟悉的 \(\operatorname{tr} X = \sum_{i} x_{ii}\) 和 \(\det X\)。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:7:example:6}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}考虑二次型
+\begin{equation*}
+f (x_{1}, \dots, x_{n}) = \sum a_{i j} x_{i} x_{j},
+\end{equation*}
+把它写成矩阵形式，
+\begin{equation*}
+f (x_{1}, \dots, x_{n}) ={}^t X A X, \quad A = (a_{i j}) ={}^t A, X=(x_1,\ldots,x_n)^t,
+\end{equation*}
+正交群 \(\mathrm{O}(n)\) 的作用如下。
+\begin{equation*}
+\begin{aligned} C\in\mathrm O(n) &\Longrightarrow (C^{-1}f)(x_1,\ldots,x_n)=(CX)^tA(CX)\\ &\hphantom{\Longrightarrow}\quad=X^t C^t A C X=X^t(C^{-1}AC)X.\end{aligned}
+\end{equation*}
+这时，称 \(f\) 关于 \(\mathrm{O}(n)\) 的不变量为 \(\operatorname{tr}A,\ldots,\allowbreak \det A\) 等二次型的系数不变量。对于二元二次型 \(ax^2 + 2bxy + cy^2\)，不变量 \(a + c\) 和 \(ac - b^2\) 刻画了具有不同度量性质的二次曲线类，这在解析几何中已经见过。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:7:example:7}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}通过表示把对称群 \(S_{3}\) 看作二次线性群，所用表示为 \(\Gamma\)，它与第 \ref{book:section:3:2} 节第 \ref{book:subsection:3:2:1} 小节末表中的表示 \(\Phi^{(3)}\) 等价。
+\begin{equation*}
+\begin{array}{c} \Gamma_{(1\,2\,3)} = \begin{pmatrix} \varepsilon & 0 \\ 0 & \varepsilon^{- 1} \end{pmatrix}, \qquad \Gamma_{(2\,3)} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \\ \varepsilon^{2} + \varepsilon + 1 = 0. \end{array}
+\end{equation*}
+以下共轭给出了等价关系：
+\begin{equation*}
+\begin{pmatrix}\varepsilon&0\\0&1\end{pmatrix}\Phi_\sigma^{(3)}\begin{pmatrix}\varepsilon^{-1}&0\\0&1\end{pmatrix} = \Gamma_{\sigma}.
+\end{equation*}
+设 \(u, v\) 为两个独立变量，令 \(\Gamma_{\sigma}\) 对它们作线性变换：
+\begin{equation*}
+\Gamma_{(1\,2\,3)} (u) = \varepsilon u, \quad \Gamma_{(1\,2\,3)} (v) = \varepsilon^{- 1} v;
+\end{equation*}
+\begin{equation*}
+\Gamma_{(2\,3)} (u) = v, \quad \Gamma_{(2\,3)} (v) = u.
+\end{equation*}
+\OriginalAnchor{138}
+因为
+\begin{equation*}
+\begin{array}{c} \widetilde {\Gamma}_{(1\,2\,3)} (u v) = \Gamma_{(1\,2\,3)}^{- 1} (u) \Gamma_{(1\,2\,3)}^{- 1} (v) = \varepsilon^{- 1} u \cdot \varepsilon v = u v, \\ \widetilde {\Gamma}_{(2\,3)} (u v) = v u = u v, \\ \widetilde {\Gamma}_{(1\,2\,3)} (u^{3} + v^{3}) = (\varepsilon^{- 1} u)^{3} + (\varepsilon v)^{3} = u^{3} + v^{3}, \\ \widetilde {\Gamma}_{(2\,3)} (u^{3} + v^{3}) = v^{3} + u^{3} = u^{3} + v^{3}, \end{array}
+\end{equation*}
+所以群 \((S_{3}, \Gamma)\) 有以下不变量，
+\setcounter{equation}{6}\begin{equation}\label{book:equation:3:7:7:2}
+I_{1} = u v, \quad I_{2} = u^{3} + v^{3}
+\end{equation}
+次数分别为 2 和 3。
+
+另一方面，群 \(S_{3}\) 自然地作用在三元多项式 \(f(x_{1}, x_{2}, x_{3})\) 上：
+\begin{equation*}
+(\sigma f) (x_{1}, x_{2}, x_{3}) = f (x_{\sigma 1}, x_{\sigma 2}, x_{\sigma 3}).
+\end{equation*}
+令
+\begin{equation}\label{book:equation:3:7:8:1}
+\begin{array}{l} u = x_{1} + \varepsilon^{2} x_{2} + \varepsilon x_{3}, \\ v = x_{1} + \varepsilon x_{2} + \varepsilon^{2} x_{3}, \end{array}
+\end{equation}
+就有
+\begin{equation*}
+\Gamma_{\sigma} (u) = x_{\sigma 1} + \varepsilon^{2} x_{\sigma 2} + \varepsilon x_{\sigma 3}.
+\end{equation*}
+特别地，
+\begin{equation*}
+\begin{array}{r l} & {\Gamma_{(1\,2\,3)} (u) = x_{2} + \varepsilon^{2} x_{3} + \varepsilon x_{1} = \varepsilon u,} \\ & {\quad \Gamma_{(2\,3)} (u) = x_{1} + \varepsilon^{2} x_{3} + \varepsilon x_{2} = v,} \\ & {\Gamma_{(1\,2\,3)} (v) = x_{2} + \varepsilon x_{3} + \varepsilon^{2} x_{1} = \varepsilon^{- 1} v,} \\ & {\quad \Gamma_{(2\,3)} (v) = x_{1} + \varepsilon x_{3} + \varepsilon^{2} x_{2} = u,} \end{array}
+\end{equation*}
+这说明 \(\Gamma_{\sigma}\) 对 \(u,v\) 的作用，与 \(\sigma\) 对 \(x_{1},x_{2},x_{3}\) 的作用相容。把 \eqref{book:equation:3:7:8:1} 代入 \eqref{book:equation:3:7:7:2} 的不变量，就得到 \(x_{1},x_{2},x_{3}\) 的对称多项式。由 [IA I，第 6 章第 2 节] 定理 1，它们可以用初等对称多项式 \(\mathbf{s}_{i}=\mathbf{s}_{i}(x_{1},x_{2},x_{3})\) 表示。计算得
+\begin{equation*}
+I_{1} = x_{1}^{2} + x_{2}^{2} + x_{3}^{2} + (\varepsilon + \varepsilon^{2}) (x_{1} x_{2} + x_{1} x_{3} + x_{2} x_{3}) = \mathbf {s}_{1}^{2} - 3 \mathbf {s}_{2},
+\end{equation*}
+\begin{equation*}
+\begin{array}{r} I_{2} = 2 (x_{1}^{3} + x_{2}^{3} + x_{3}^{3}) - 3 (x_{1}^{2} x_{2} + x_{1}^{2} x_{3} + x_{1} x_{2}^{2} + x_{1} x_{3}^{2} + x_{2}^{2} x_{3} + x_{2} x_{3}^{2}) + 12x_1x_2x_3 = \\ = 2 \mathbf {s}_{1}^{3} - 9 \mathbf {s}_{1} \mathbf {s}_{2} + 27\mathbf s_3. \end{array}
+\end{equation*}
+现在计算 \(I_{1}, I_{2}\) 的具体取值。取 \(x_{1}, x_{2}, x_{3}\) 为下列缺少二次项的三次方程的三个根：
+\begin{equation*}
+x^{3} + p x + q = 0.
+\end{equation*}
+这时 \(s_{1}=0\)、\(s_{2}=p\)、\(s_{3}=-q\)，因此
+\begin{equation}\label{book:equation:3:7:9:1}
+I_{1} = - 3 p, \quad I_{2} = -27q.
+\end{equation}
+而由 \eqref{book:equation:3:7:7:2} 得
+\begin{equation*}
+u^3+v^3=I_2,\qquad u^3v^3=I_1^3,\qquad
+\{u^3,v^3\}=\left\{\frac{I_2}{2}\pm\sqrt{\frac{I_2^2}{4}-I_1^3}\right\}.
+\end{equation*}
+\OriginalAnchor{139}
+代入 \eqref{book:equation:3:7:9:1}，相应地选取各根式的值，得到下式：\footnote{\label{trnote:part3-cardano-compatible-zero-branch}译者注。原书用 \(v=I_1/u\) 消元，但 \(u\) 可以为零。改为先解关于 \(u^3,v^3\) 的二次方程，可以避开除零。取立方根时仍须配合，使 \(uv=I_1\)；若 \(I_1=0\)，至少一个被开方数为零，乘积条件自动成立。}
+\begin{equation*}
+u = \sqrt [ 3 ]{- \frac{27}{2} q + \frac {3}{2} \sqrt {- 3 D}},
+\end{equation*}
+\begin{equation*}
+v = \sqrt [ 3 ]{- \frac{27}{2} q - \frac {3}{2} \sqrt {- 3 D}},
+\end{equation*}
+\begin{equation*}
+u v = - 3 p,
+\end{equation*}
+其中 \(D = -4p^{3} - 27q^{2}\) 是这一三次方程的判别式（见 [IA I，第 6 章第 2 节] 的式 (16)）。既然 \(u\) 和 \(v\) 已知，就可以用线性方程组
+\begin{equation*}
+\begin{array}{c} {x_{1} + \varepsilon^{2} x_{2} + \varepsilon x_{3} = u,} \\ {x_{1} + \varepsilon x_{2} + \varepsilon^{2} x_{3} = v,} \\ {x_{1} + x_{2} + x_{3} = 0} \end{array}
+\end{equation*}
+求出三个根。这样就自然导出了卡尔达诺公式，见 [IA I，第 1 章第 2 节问题 1]。
+
+最后这个例子显示，群 \(S_{3}\) 作为一般三次方程的伽罗瓦群，其不变量与卡尔达诺公式之间确有联系。伽罗瓦理论的一个主要内容，就是研究由代数方程的根生成的域（及相应群）的不变量。
+
+再看不变量环的生成集。取任意型 \(w\)，设它有 \(n\) 个独立变量 \(x_{1}, \ldots, x_{n}\)。有限群 \(G\) 通过线性表示 \(\Phi\)，其次数为 \(n\)，按置换作用在下列集合上：
+\begin{equation*}
+\Omega=\{\widetilde\Phi_g(w)\mid g\in G\}.
+\end{equation*}
+轨道 \(\Omega\) 的元素个数整除 \(|G|\)。由于群作用只会置换这些元素，把它们代入任一齐次对称多项式，就得到线性群 \((G,\Phi)\) 的一个不变量。若令 \(w\) 为变量 \(x_i\)，则 \(x_i\) 是下述代数方程
+\begin{equation*}
+\prod_{g \in G} (X - \Phi_{g} (x_{i})) = 0,
+\end{equation*}
+的一个根，而方程的系数都是群 \((G, \Phi)\) 的不变量。因此，每个变量 \(x_{i}\) 都在由这些不变量生成的域上代数。若代数无关的不变量少于 \(n\) 个，则 \(x_{1}, \ldots, x_{n}\) 将一起在一个超越次数小于变量个数的域上代数。这不可能。关于代数相关性的论证虽较简略，仍由此可得不变量理论中的一条重要定理。
+
+\BookStatementStart\OriginalAnchor{140}\BookNumberedStatement{theorem}{book:statement:3:7:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}每个 \(n\) 次有限线性群都有一组由 \(n\) 个代数无关的不变量组成的系统。
+
+对群 \((S_{3}, \Gamma)\)，这样的不变量就是 \eqref{book:equation:3:7:7:2} 中的型。还可以为定理 \ref{book:statement:3:7:theorem:3} 补充一个结论：任意有限线性群的多项式不变量环都是有限生成的。事实上，记各变量的轨道方程的系数生成的代数为 \(B\)。每个变量都整于 \(B\)，所以整个多项式环是有限生成的 \(B\)-模。\(B\) 是诺特环，故它的子模，即多项式不变量环，也是有限生成的 \(B\)-模，因而也是有限生成的代数。\footnote{\label{trnote:invariant-ring-generator-count}译者注。底本声称，\(n\) 次有限线性群的多项式不变量环最多只需 \(n+1\) 个生成元。这个上界一般不成立。例如，\(\{I,-I\}\) 作用在 \(\mathbb C^3\) 上时，不变量环由偶数次多项式组成。正次数理想的平方没有二次部分，所以六个二次单项式在该理想模其平方的商中线性无关。任何代数生成集至少有六个元素。}
+
+十九世纪中叶，凯莱\BookOriginalName{Arthur Cayley}、西尔维斯特\BookOriginalName{James Joseph Sylvester}、雅可比\BookOriginalName{Carl Gustav Jacob Jacobi}、厄米\BookOriginalName{Charles Hermite}、克莱布施\BookOriginalName{Alfred Clebsch}和戈尔丹\BookOriginalName{Paul Gordan}等人发展了一般不变量理论。后来，D. 希尔伯特\BookOriginalName{David Hilbert}的几篇奠基性论文使这门理论获得新生。如今，它已成为代数几何和代数群理论的一部分，也因在力学和物理学中应用广泛而一直受到关注。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:3:7:exercise:1}用 \eqref{book:equation:3:7:6:1} 以及第 \ref{book:section:3:2} 节第 \ref{book:subsection:3:2:1} 小节、第 \ref{book:section:3:5} 节第 \ref{book:subsection:3:5:2} 小节和第 \ref{book:section:3:5} 节第 \ref{book:subsection:3:5:4} 小节的表，核对下列分解。
+\begin{equation*}
+\Phi^{(3)} \otimes \Phi^{(3)} \approx \Phi^{(1)} \dotplus \Phi^{(2)} \dotplus \Phi^{(3)}
+\end{equation*}
+\BookExerciseContinue{}这是二维表示 \(\Phi^{(3)}\) 的张量平方的分解，所表示的是对称群 \(S_{3}\)。另一式为
+\begin{equation*}
+\Phi^{(5)} \otimes \Phi^{(5)} \approx \Phi^{(1)} \dotplus \Phi^{(2)} \dotplus \Phi^{(3)} \dotplus \Phi^{(4)}
+\end{equation*}
+\BookExerciseContinue{}其左边为二维表示 \(\Phi^{(5)}\) 的张量平方，所表示的是四元数群 \(Q_{8}\)。
+
+\BookExerciseStart{2}{}{book:statement:3:7:exercise:2}群的直积的表示。设有两个有限群 \(G\)、\(H\)，其复线性表示分别为 \((\Phi, V)\)、\((\Psi, W)\)。令
+\begin{equation*}
+\left(\Phi \otimes \Psi\right) (g \cdot h) = \Phi (g) \otimes \Psi (h),
+\end{equation*}
+\BookExerciseContinue{}其中 \(g \cdot h\) 指直积 \(G \times H\) 的一个元素，两个因子为 \(G, H\)。这样就规定了 \(G \times H\) 在张量积 \(V \otimes_{\mathbb{C}} W\) 上的作用。仍有
+\begin{equation*}
+(\Phi (g) \otimes \Psi (h)) (v \otimes w) = \Phi (g) v \otimes \Psi (h) w.
+\end{equation*}
+\BookExerciseContinue{}验证这样定义的映射
+\begin{equation*}
+\Phi \otimes \Psi: G \times H \longrightarrow \mathrm{GL} (V \otimes W)
+\end{equation*}
+\BookExerciseContinue{}是群 \(G \times H\) 的表示，其特征标为 \(\chi_{\Phi \otimes \Psi} = \chi_{\Phi} \chi_{\Psi}\)。证明：当 \(\Phi^{(1)}, \ldots, \Phi^{(r)}\) 和 \(\Psi^{(1)}, \ldots, \Psi^{(s)}\) 分别遍历群 \(G\) 与 \(H\) 的全部两两不等价的不可约表示时，每个 \(\Phi^{(i)} \otimes \Psi^{(j)}\) 都是群 \(G \times H\) 的不可约表示，且已经穷尽群 \(G \times H\) 的不可约表示：
+\begin{equation*}
+\Phi^{(i)} \otimes \Psi^{(j)}, \quad 1 \leqslant i \leqslant r, 1 \leqslant j \leqslant s.
+\end{equation*}
+\BookExerciseStart{3}{}{book:statement:3:7:exercise:3}\OriginalAnchor{141}齐次多项式 \(xy, x^{n} + y^{n}\) 是下列二维线性二面体群的不变量：
+\begin{equation*}
+(D_{n}, \Phi) = \left\langle \begin{pmatrix} \varepsilon & 0 \\ 0 & \varepsilon^{- 1} \end{pmatrix}, \quad \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \right\rangle,
+\end{equation*}
+\begin{equation*}
+\varepsilon^{n} = 1
+\end{equation*}
+\BookExerciseContinue{}其中所用单位根是本原单位根（见第 \ref{book:section:3:5} 节习题 \ref{book:statement:3:5:exercise:9}）。证明群 \((D_n,\Phi)\) 的每个整不变量都可写成 \(xy\) 和 \(x^n + y^n\) 的多项式。
+
+\BookExerciseStart{4}{}{book:statement:3:7:exercise:4}验证：在其二维不可约表示下，四元数群没有非零的二次或三次不变量。四次型 \(x^{2}y^{2}\) 与 \(x^{4} + y^{4}\) 又有什么性质？

@@ -35,3 +35,12 @@ __pycache__/
 /part1/DescriptionTexts.txt
 /part1/images/*.jpg
 /part1/images/*.png
+
+# Third volume workspace and build dependencies
+/part3/work/
+/part3/output/
+/part3/*.py
+/part3/book.json
+/part3/editorial/
+/part3/SNmono.cls
+/part3/DescriptionTexts.txt

@@ -124,7 +124,7 @@ P_j=\mathcal{D}(E_{ji}E_{ii}E_{ij})=\mathcal{D}(E_{ji})P_i\mathcal{D}(E_{ij})=0\
 \mathcal{A}^pV=\mathcal{A}^{p+1}V=\ldots=\mathcal{A}^{2p}V=\mathcal{A}^p(\mathcal{A}^pV),
 \end{equation*}
 \OriginalAnchor{347}
-从而 \(\operatorname{Im}\mathcal{A}^p\cap\operatorname{Ker}\mathcal{A}^p=\mathbf{0}\)，再由第 \ref{book:section:2:1} 节定理 \ref{book:statement:2:1:theorem:4} 得到直和 \(V=\operatorname{Ker}\mathcal{A}^p\oplus\operatorname{Im}\mathcal{A}^p\)。前面已说明，各直和项在 \(\mathcal{A}\) 下均不变。
+所以 \(\mathcal A^p\) 在有限维空间 \(\operatorname{Im}\mathcal A^p\) 上的限制是满射，因而也是单射。这就得到 \(\operatorname{Im}\mathcal{A}^p\cap\operatorname{Ker}\mathcal{A}^p=\mathbf{0}\)，再由第 \ref{book:section:2:1} 节定理 \ref{book:statement:2:1:theorem:4} 得到直和 \(V=\operatorname{Ker}\mathcal{A}^p\oplus\operatorname{Im}\mathcal{A}^p\)。前面已说明，各直和项在 \(\mathcal{A}\) 下均不变。
 
 \par\indent \textbf{2.3.5.} 取首一多项式 \(f(t)=t^m+\sum_{i=1}^m a_it^{m-i}\in\mathbb{C}[t]\) 及其共轭多项式 \(\bar{f}(t)=t^m+\sum_{i=1}^m\bar{a}_it^{m-i}\)。由条件可知，\(\chi_A(t)=f(t)\bar{f}(t)\) 是两个互素的、互为复共轭的首一多项式之积。因此 \(\chi_A(t)=p^2+q^2\)，其中 \(p(t)\) 与 \(q(t)\) 是互素的实系数多项式。取 \(r(t),s(t)\in\mathbb{R}[t]\)，使得 \(pr-qs=1\)，再令 \(g=ps+qr\)，\(h=r^2+s^2\)。于是
 \begin{equation*}
@@ -282,7 +282,7 @@ J_n(\lambda)^k=\sum_{j=0}^{\min(k,n-1)}\binom{k}{j}\lambda^{k-j}N^j.
 \par\indent \textbf{3.1.8.} 若各行线性相关，则行列式为零。否则由 \((X_{(i)})\) 得到正交基 \((Y_{(i)})\)，所取空间为 \(\mathbb{R}^n\)。比较 \(\|Y_{(i)}\|\) 与 \(\|X_{(i)}\|\)，再比较 \(\det(Y_{(1)},\ldots,\allowbreak Y_{(n)})\) 与 \(\det(X_{(1)},\ldots,\allowbreak X_{(n)})\)，然后利用上一题。\footnote{译者注。 原书遗漏了各行线性相关的情形，并在第二个矩阵前遗漏了行列式记号。}
 
 \OriginalAnchor{351}
-\par\indent \textbf{3.2.1.} 否。以此矩阵为例
+\par\indent \textbf{3.2.1.} \(n=1\) 时两个包含关系均成立。\(n=2\) 时可用下列矩阵。\(n>2\) 时再添一个单位矩阵块。
 \begin{equation*}
 A=\begin{pmatrix}i&-\sqrt{2}\\\sqrt{2}&i\end{pmatrix}.
 \end{equation*}
@@ -338,7 +338,7 @@ k=2,3,\ldots,n+1\quad(c_0=0=b_n).
 \OriginalAnchor{352}
 \par\indent \textbf{3.3.3.} 是。
 
-\par\indent \textbf{3.3.4.} 可以同时对角化的算子 \(\mathcal{A},\mathcal{B}\) 显然可交换。反过来，设 \(\mathcal{A},\mathcal{B}\) 为相互交换且可对角化的线性算子。\(\mathcal{A}\) 的可对角化性意味着 \(V=V^{\lambda_1}\oplus\ldots\oplus V^{\lambda_p}\)，且 \(\{\lambda_1,\ldots,\allowbreak \lambda_p\}=\operatorname{Spec}(\mathcal{A})\)。引理 \ref{book:statement:3:3:lemma:6} 中的 \(\mathbb{C}\) 可以换成任意同时包含 \(\operatorname{Spec}(\mathcal{A})\) 与 \(\operatorname{Spec}(\mathcal{B})\) 的域。根据该引理，每个向量子空间 \(V^{\lambda_i}\) 都在 \(\mathcal{B}\) 下不变。对任意不变子空间 \(W\)，\(\mathcal{B}\) 可对角化意味着它在 \(W\) 上的限制也可对角化。特别地，可在 \(V^{\lambda_i}\) 中选取一个基 \((\mathbf{e}_1^{(i)},\ldots,\allowbreak \mathbf{e}_{n_i}^{(i)})\) 使 \(\mathcal{B}\) 对角化。这对 \(i=1,\ldots,\allowbreak p\) 都成立，又有 \(\mathcal{A}\mathbf{e}_k^{(i)}=\lambda_i\mathbf{e}_k^{(i)}\)，故 \((\mathbf{e}_1^{(1)},\ldots,\allowbreak \mathbf{e}_{n_1}^{(1)},\mathbf{e}_1^{(2)},\ldots,\allowbreak \mathbf{e}_{n_p}^{(p)})\) 是可同时使 \(\mathcal{A}\) 和 \(\mathcal{B}\) 对角化的基。
+\par\indent \textbf{3.3.4.} 可以同时对角化的算子 \(\mathcal{A},\mathcal{B}\) 显然可交换。反过来，设 \(\mathcal{A},\mathcal{B}\) 为相互交换且可对角化的线性算子。\(\mathcal{A}\) 的可对角化性意味着 \(V=V^{\lambda_1}\oplus\ldots\oplus V^{\lambda_p}\)，且 \(\{\lambda_1,\ldots,\allowbreak \lambda_p\}=\operatorname{Spec}(\mathcal{A})\)。引理 \ref{book:statement:3:3:lemma:6} 中的 \(\mathbb{C}\) 可以换成任意同时包含 \(\operatorname{Spec}(\mathcal{A})\) 与 \(\operatorname{Spec}(\mathcal{B})\) 的域。根据该引理，每个向量子空间 \(V^{\lambda_i}\) 都在 \(\mathcal{B}\) 下不变。对任意不变子空间 \(W\)，\(\mathcal{B}\) 可对角化意味着它在 \(W\) 上的限制也可对角化。特别地，可在 \(V^{\lambda_i}\) 中选取一个基 \((\mathbf{e}_1^{(i)},\ldots,\allowbreak \mathbf{e}_{n_i}^{(i)})\) 使 \(\mathcal{B}\) 对角化。这对 \(i=1,\ldots,\allowbreak p\) 都成立，又有 \(\mathcal{A}\mathbf{e}_k^{(i)}=\lambda_i\mathbf{e}_k^{(i)}\)，故 \((\mathbf{e}_1^{(1)},\ldots,\allowbreak \mathbf{e}_{n_1}^{(1)},\mathbf{e}_1^{(2)},\ldots,\allowbreak \mathbf{e}_{n_p}^{(p)})\) 是可同时使 \(\mathcal{A}\) 和 \(\mathcal{B}\) 对角化的基。\footnote{译者注。 在无限维情形中，特征子空间分解是代数直和。每个向量只有有限个非零的 \(mathcal B\) 特征分量。对相应特征值作插值，可将每个分量写成 \(mathcal B\) 的多项式作用于该向量的结果，所以各分量仍在原来的 \(mathcal A\) 特征子空间中。分别在共同特征子空间取基即可。}
 
 \par\indent \textbf{3.3.5.} 由于 \(\mathcal{A}\mathcal{B}=\mathcal{B}\mathcal{A}\)，而 \(\mathcal{A}\) 和 \(\mathcal{B}\) 均为厄米（对称）算子，所以它们的乘积也是厄米算子。此外，根据谱分解定理，\(\sqrt{\mathcal{A}}\) 是 \(\mathcal{A}\) 的多项式，\(\sqrt{\mathcal{B}}\) 是 \(\mathcal{B}\) 的多项式。因此
 \begin{equation*}
@@ -500,7 +500,7 @@ f(\mathbf{x},\mathbf{y})=\varphi(\mathbf{x}_1,\mathbf{y}_2)-\varphi(\mathbf{x}_2
 \begin{equation*}
 (1,0)\otimes(0,1)+(0,1)\otimes(1,0).
 \end{equation*}
-若试图把它写成 \((a,b)\otimes(c,d)\)，就会得到互相矛盾的关系 \(ad=1\), \(bc=1\), \(ac=0\), \(bd=0\)。
+若试图把它写成 \((a,b)\otimes(c,d)\)，就会得到互相矛盾的关系 \(ad=1\), \(bc=1\), \(ac=0\), \(bd=0\)。\footnote{译者注。 一般情形下，在两个因子中各取二维子空间，并将它们的基分别扩充为全空间的基。比较张量系数的同一个二阶子块，仍得到这四个相互矛盾的等式。}
 
 \par\indent \textbf{6.1.5.} \((A\otimes B)^{-1}=A^{-1}\otimes B^{-1}\)。
 

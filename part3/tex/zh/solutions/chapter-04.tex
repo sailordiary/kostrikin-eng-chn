@@ -1,0 +1,196 @@
+\BookWorkedSolution{4.1.1}
+把分母不被 \(p\) 整除的分式 \(a/b\) 映为 \(\bar a\bar b^{-1}\in\mathbb F_p\)。交叉相乘说明此映射与分式写法无关。它是满环同态，核为 \(J\)，故 \(J\) 极大。若 \(a/b\notin J\)，则 \(p\nmid a\)，故它的逆 \(b/a\) 仍属于此环。每个真理想都只能含非单位，因而包含于 \(J\)。
+
+\BookWorkedSolution{4.1.2}
+设 \(a\) 不可逆。由于 \(K\) 含幺且交换，主理想 \((a)\) 是真理想。每个真理想都包含于某个极大理想：对由包含它的真理想组成的任一链，理想的并仍为真理想，因为并若含 \(1\)，链中便有一项含 \(1\)。于是 \(a\in\mathfrak m\)。反过来，真理想中的元素都不可逆。因此非单位恰好构成 \(\mathfrak m\)。
+
+\BookWorkedSolution{4.1.3}
+有幺交换环对极大理想取商得到域，所以极大理想均为素理想。对给定的素理想 \(\mathfrak p\)，记 \(M=K\setminus\mathfrak p\)。\(K/\mathfrak p\) 是整环，所以 \(M\) 乘法封闭，且有满同态
+\[
+ M^{-1}K\longrightarrow\operatorname{Frac}(K/\mathfrak p),\qquad
+ a/b\longmapsto \bar a/\bar b.
+\]
+若两分式在局部化中相等，则有 \(u(ab'-a'b)=0\) 对某个 \(u\in M\) 成立；模 \(\mathfrak p\) 后 \(\bar u\ne0\)，故两像相等。此同态的核由分子属于 \(\mathfrak p\) 的分式构成，是极大理想 \(\mathfrak m_{\mathfrak p}\)。核外分式满足 \(a\in M\)，所以有逆元 \(b/a\)。这证明极大理想唯一。自然映射将 \(a\) 送到 \(a/1\)，故 \(\iota^{-1}(\mathfrak m_{\mathfrak p})=\mathfrak p\)，无须假设 \(\iota\) 为单射。
+
+\BookWorkedSolution{4.2.1}
+若 \(p\) 不可约，由唯一分解性，\(p\mid ab\) 蕴涵 \(p\mid a\) 或 \(p\mid b\)。又 \(p\) 非单位，所以 \(K/pK\) 非零，且无非零零因子，是整环。反过来，若 \(K/pK\) 是整环，则 \(p\) 非单位，且从 \(p=ab\) 得 \(a\in pK\) 或 \(b\in pK\)。例如 \(a=pc\) 时，由 \(p=pcb\) 与 \(p\ne0\) 可消去 \(p\)，得到 \(cb=1\)。这正是不可约性。
+
+\BookWorkedSolution{4.2.2}
+取 \(K\) 的非零非单位 \(a\)。理想 \((a,X)\) 是真理想，因为模掉它得到 \(K/(a)\ne0\)。若 \((a,X)=(d)\)，由 \(d\mid a\) 及 \(K\) 为整环知 \(d\) 是非零常数。又 \(d\mid X\)，比较 \(X\) 的系数知 \(d\mid1\)，故 \(d\) 为单位，与该理想为真矛盾。
+
+\BookWorkedSolution{4.2.3}
+令 \(\omega=(1+\sqrt{-3})/2\)。题设集合是 \(\mathbb Z+\mathbb Z\omega\)，而 \(\omega^2=\omega-1\)，故它是 \(\mathbb Q(\sqrt{-3})\) 的子整环。任取 \(\alpha,\beta\in K\) 且 \(\beta\ne0\)，写 \(\alpha/\beta=x+y\omega\)，取整数 \(u,v\) 使 \(|x-u|,|y-v|\le1/2\)。由于
+\[
+ N(s+t\omega)=s^2+st+t^2,
+\]
+有 \(N(\alpha/\beta-u-v\omega)\le3/4<1\)。所以余项 \(\alpha-\beta(u+v\omega)\) 的范数小于 \(N(\beta)\)，欧几里得条件成立。
+
+在 \(R=\mathbb Z[\sqrt{-3}]\) 中，
+\[
+ 4=2\cdot2=(1+\sqrt{-3})(1-\sqrt{-3}).
+\]
+三个不同的因子的范数均为 \(4\)，而 \(R\) 中不存在范数为 \(2\) 的元素，因为方程 \(x^2+3y^2=2\) 无整数解。单位的范数恰为 \(1\)，故这些因子均不可约。单位只有 \(\pm1\)，所以 \(2\) 与 \(1\pm\sqrt{-3}\) 不相伴。这两种分解否定了唯一因子分解性。
+
+\BookWorkedSolution{4.2.4}
+高斯整数环按范数 \(N(a+bi)=a^2+b^2\) 是欧几里得整环。其不可约元在相伴意义下可由下列各项得到。
+
+\textbf{素数 \(2\)。} 有 \(2=-i(1+i)^2\)，\(1+i\) 的范数为 \(2\)，故不可约。
+
+\textbf{素数 \(p\equiv3\pmod4\)。} 若 \(p\) 可约，则由范数乘性，两个非单位因子各有范数 \(p\)。但平方模 \(4\) 只能为 \(0\) 或 \(1\)，不可能有 \(a^2+b^2=p\)，所以 \(p\) 本身不可约。
+
+\textbf{素数 \(p\equiv1\pmod4\)。} \(\mathbb F_p^*\) 有四阶元素，故有 \(t^2\equiv-1\pmod p\)。\(p\) 整除 \((t+i)(t-i)\)，却不整除其中任一因子，因此它在高斯整数环中不可约将与不可约元必为素元矛盾。于是 \(p\) 有范数为 \(p\) 的因子 \(\pi=a+bi\)，并有 \(p=\pi\bar\pi\)。\(\pi,\bar\pi\) 均不可约，且不相伴。若相伴，比较四种单位倍数便有 \(a=0\)、\(b=0\) 或 \(a=\pm b\)，与 \(p=a^2+b^2\) 为奇素数矛盾。
+
+最后，任一高斯不可约元 \(\delta\) 整除正整数 \(N(\delta)\)。将该整数分解为有理素数的乘积，\(\delta\) 必整除其中一个有理素数，故与上表中的某个不可约因子相伴。
+
+\BookWorkedSolution{4.2.5}
+这里的两两互素采用中国剩余定理所需的条件 \((a_i)+(a_j)=K\)。对每个 \(j\ne i\) 取 \(u_{ij},v_{ij}\in K\) 使 \(u_{ij}a_i+v_{ij}a_j=1\)，令
+\[
+ b_i=\prod_{j\ne i}(v_{ij}a_j)=\widetilde a_i\prod_{j\ne i}v_{ij}.
+\]
+每个因子模 \(a_i\) 都等于 \(1\)，所以 \(b_i\equiv1\pmod{a_i}\)，并且 \(\widetilde a_i\mid b_i\)。对固定 \(i\)，若 \(j\ne i\)，则 \(a_i\mid\widetilde a_j\mid b_j\)。故 \(\sum_jb_jx_j\equiv x_i\pmod{a_i}\)。这些系数与右端 \(x_i\) 无关。若只要求没有公共不可约因子，结论一般不成立，例如 \(\mathbb Z[X]\) 中的 \(2,X\) 所生成的理想为真理想。
+
+\BookWorkedSolution{4.2.6}
+可取 \(b_1=36,b_2=10\)。三组数据所得的最小非负剩余依次为
+\[
+ 2\cdot36+5\cdot10\equiv32,\qquad
+ 3\cdot36+2\cdot10\equiv38,\qquad
+ 3\cdot36+5\cdot10\equiv23\pmod{45}.
+\]
+模 \(5\) 时，\(2,3\) 的乘法阶均为 \(4\)。模 \(9\) 时，\(2,5\) 的立方均为 \(-1\)，平方均不为 \(1\)，所以阶均为 \(6\)。在中国剩余定理给出的单位群直积中，元素的阶是各分量阶的最小公倍数，故这三个剩余模 \(45\) 的乘法阶均为 \(12\)。
+
+\BookWorkedSolution{4.2.7}
+取 \(\mathbb F_p^*\) 的生成元 \(g\)。非零类 \(g^j\) 是平方当且仅当 \(j\) 为偶数，因此平方类与非平方类各有 \((p-1)/2\) 个。又 \(g^{(p-1)/2}=-1\)，所以对 \(a\not\equiv0\pmod p\) 有
+\[
+ a^{(p-1)/2}=(-1)^j=\left(\frac ap\right)\quad\text{于 }\mathbb F_p.
+\]
+\(p\mid a\) 时两边均为 \(0\)。由幂的乘法性即得勒让德符号的乘法性，因为 \(0,1,-1\) 在 \(\mathbb F_p\) 中互异。取 \(a=-1\) 得 \(\left(\frac{-1}{p}\right)=(-1)^{(p-1)/2}\)。
+
+例如取 \(p=3,q=7\)。模 \(7\) 的非零平方类是 \(1,2,4\)，故 \(\left(\frac37\right)=-1\)；模 \(3\) 有 \(7\equiv1\)，故 \(\left(\frac73\right)=1\)。二者之积为 \(-1\)，正等于 \((-1)^{(3-1)(7-1)/4}\)。
+
+\BookWorkedSolution{4.2.8}
+令 \(h=(p-1)/2\)。对 \(j=1,\ldots,h\)，取 \(2j\) 模 \(p\) 的绝对值不超过 \(h\) 的代表 \(r_j\)。\(|r_j|\) 两两不同：若 \(2j\equiv\pm2k\pmod p\)，则 \(j=k\) 或 \(p\mid j+k\)，后者因 \(0<j+k<p\) 而不可能。所以 \((|r_j|)\) 是 \(1,\ldots,h\) 的排列。设其中有 \(s\) 个负号，相乘并消去 \(h!\) 得
+\[
+ 2^h\equiv(-1)^s\pmod p,\qquad
+ s=h-\lfloor p/4\rfloor.
+\]
+按 \(p\equiv1,3,5,7\pmod8\) 分类，\(s\) 的奇偶性依次为偶、奇、奇、偶，恰为 \((p^2-1)/8\) 的奇偶性。应用上题的欧拉判据，得到所求公式。
+
+\BookWorkedSolution{4.2.9}
+若 \(K=\mathbb Z\)，先嵌入 \(\mathbb C\)。若 \(K\) 为域，先嵌入其代数闭包。因为假设是形式恒等式，扩域后仍成立，且等式在扩域后成立就可降回原系数环。以下在所得无限域 \(F\) 上证明。把 \(Y=I\) 代入恒等式并消去非零多项式 \(f(X)\)，得 \(f(I)=1\)。因此在可逆矩阵上 \(f\) 取非零值，且在共轭下不变。
+
+对 \(i\ne j\)，令 \(U_{ij}(t)=I+tE_{ij}\)。\(g(t)=f(U_{ij}(t))\) 满足 \(g(t)g(-t)=1\)，故它是常数 \(1\)。再令 \(h(t)=f(\operatorname{diag}(t,1,\ldots,1))\)。由 \(h(ts)=h(t)h(s)\) 比较双变量系数：不同次数的系数乘积为零，非零系数自身等于其平方。故 \(h(t)=t^m\)。共轭不变性把此结论推广到任一对角坐标，乘性给出所有可逆对角矩阵上的 \(f(D)=(\det D)^m\)。
+
+加行初等矩阵与可逆对角矩阵生成 \(\mathrm{GL}_n(F)\)。高斯消元中的换行也可由加行和乘某一行为 \(-1\) 实现，例如在有关两行上
+\(\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)
+\left(\begin{smallmatrix}1&0\\-1&1\end{smallmatrix}\right)
+\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)
+=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\)。
+所以两种乘性函数在可逆矩阵上相同。对任一矩阵 \(X\)，\(\det(X+tI)\) 是首一多项式，所以对无穷多个 \(t\)，\(X+tI\) 可逆。故 \(f(X+tI)-\det(X+tI)^m\) 恒为零，代入 \(t=0\) 即得所有矩阵上的等式。无限域上多项式由其所有取值确定，因此得到形式等式。
+
+最后，若 \(h(T)=T\) 是形式多项式恒等式，由 \(h(T)=T^m\) 比较次数即得 \(m=1\)。
+
+\BookWorkedSolution{4.3.1}
+将复向量空间 \(V\) 视为 \(\mathbb C[X]\)-模，规定 \(Xv=Av\)。它由一组复基生成，并由 \(A\) 的特征多项式零化，因而是有限生成挠模。主理想整环上模的结构定理把它分成循环模，再用中国剩余定理把每项拆成 \(\mathbb C[X]/((X-\lambda)^e)\)。在后一商模中，按
+\[
+ (X-\lambda)^{e-1},\ (X-\lambda)^{e-2},\ \ldots,\ 1
+\]
+排列基，乘以 \(X=\lambda+(X-\lambda)\) 的矩阵恰为 \(J_e(\lambda)\)。汇合所有基即得所需标准形。每个 \((X-\lambda)^e\) 出现的重数由初等因子唯一性确定，所以块只差排列顺序。
+
+\BookWorkedSolution{4.3.2}
+以整数乘法将有限生成阿贝尔群看作 \(\mathbb Z\)-模。取满射 \(\mathbb Z^n\to A\)，核是自由子模，且秩有限。把核的一组基写为关系矩阵，再用主理想整环上的结构定理，或直接作史密斯标准形，得到
+\[
+ A\cong\mathbb Z^r\oplus C_{d_1}\oplus\cdots\oplus C_{d_k},
+ \qquad 1<d_1\mid\cdots\mid d_k.
+\]
+自由秩及不变因子唯一。也可按素数分解各 \(d_i\)，得到初等因子形式。
+
+\BookWorkedSolution{4.3.3}
+把幺模关系写为行乘列 \(fu=1\)，其中 \(f=(f_1,\ldots,f_r)\) 且 \(u=(u_1,\ldots,u_r)^{\mathsf t}\)。相应的映射 \(f:A^r\to A\) 分裂，给出 \(A^r=Au\oplus\ker f\)，所以 \(\ker f\) 是稳定自由模，已可由题面的消去断言得到其自由性。更一般地，奎伦–苏斯林定理保证有限生成投射模 \(\ker f\) 为自由模，秩为 \(r-1\)。取其一组基作为列 \(w_2,\ldots,w_r\)，则 \(B=(u,w_2,\ldots,w_r)\) 可逆，且 \(B^{-1}\) 的第一行恰为 \(f\)。当 \(r\ge2\) 时，缩放 \(B\) 的第二列可使 \(\det B=1\)。于是 \(B^{-1}\) 即给出题中的行列式，且第一行的余子式系数正是原给定列 \(u\)。当 \(r=1\) 时，关系只说明 \(f_1\) 可逆，不能保证以 \(f_1\) 为唯一元素的矩阵行列式为 \(1\)。
+
+反过来，若每条幺模行都可补成可逆矩阵，任何分解 \(V\oplus A\cong A^r\) 中投影到 \(A\) 的幺模行的核都同构于 \(A^{r-1}\)，故可消去一个自由因子。逐个消去得到任意 \(s\) 的稳定自由消去。小情形中，若 \(r=2\) 且 \(uf_1+vf_2=1\)，可直接取矩阵
+\(\left(\begin{smallmatrix}f_1&f_2\\-v&u\end{smallmatrix}\right)\)；若 \(n=1\)，在欧几里得整环 \(P[X_1]\) 上以带余除法作列变换，可把具有单位最大公因子的行化为 \((1,0,\ldots,0)\)，由逆变换恢复补全。
+
+\BookWorkedSolution{4.4.1}
+取包含相容的平方根 \(a=\sqrt n,b=\sqrt m\) 的域。题中的矩阵把 \(e_1,e_2,e_3\) 分别送到
+\[
+ D=\begin{pmatrix}a&0\\0&-a\end{pmatrix},\quad
+ S=\begin{pmatrix}0&b\\b&0\end{pmatrix},\quad DS.
+\]
+有 \(D^2=nI,S^2=mI,SD=-DS\)，这三条关系立即给出整张乘法表。又 \(I,D,S,DS\) 线性无关：由两对角元及两非对角元分别作和、差即可求出各系数。矩阵实现故为单射，保证乘法结合，并具有单位元。
+
+令 \(\bar x=x_0-x_1e_1-x_2e_2-x_3e_3\)，则 \(A_{\bar x}\) 是 \(A_x\) 的伴随矩阵。故 \(x\bar x=\bar x x=N(x)\)，其中 \(N(x)=x_0^2-nx_1^2-mx_2^2+nmx_3^2\)。若 \(x\ne0\) 时 \(N(x)\ne0\)，则 \(\bar x/N(x)\) 是其逆。
+
+现在取 \(n=2,m=p\)。若存在非零有理零点，清除分母并除以公共因子，可设其为本原整数四元组。范数为零即
+\[
+ x_0^2-2x_1^2=p(x_2^2-2x_3^2).
+\]
+当 \(p\equiv\pm3\pmod8\) 时，\(2\) 是模 \(p\) 的二次非剩余。先模 \(p\) 得 \(p\mid x_0,x_1\)，再除以 \(p\) 并模 \(p\) 得 \(p\mid x_2,x_3\)，与本原性矛盾。
+
+\BookWorkedSolution{4.4.2}
+实数的共轭取恒等，倍化公式成为
+\((x,y)(u,v)=(xu-yv,yu+vx)\)，即复数相乘。再取复数的通常共轭，记 \(i=(\mathrm i,0)\)、\(j=(0,1)\)。则 \(i^2=j^2=-1\)、\(ij=-ji=(0,\mathrm i)\)，令 \(k=ij\)。由公式可得 \(jk=i\)、\(ki=j\) 及反序乘积取负，恰为四元数乘法表，所以 \(\mathbb H\) 是这一次倍化。
+
+在四元数的倍化中，嵌入的 \((i,0),(j,0)\) 已不交换。设 \(e=(0,1)\)，按公式计算有
+\[
+ \bigl((i,0)(j,0)\bigr)e=(0,k),\qquad
+ (i,0)\bigl((j,0)e\bigr)=(i,0)(0,j)=(0,-k),
+\]
+故也不结合。其共轭为 \(\overline{(x,y)}=(\bar x,-y)\)。它是实线性对合，且
+\[
+ \overline{(x,y)(u,v)}
+ =(\bar u\bar x-\bar y v,-y\bar u-vx)
+ =(\bar u,-v)(\bar x,-y),
+\]
+说明它反转乘法次序。
+
+\BookWorkedSolution{4.4.3}
+记 \(s(x)=\sqrt{x}\)。域乘法双线性，域自同构 \(s\) 是 \(\mathbb F_2\)-线性的，所以 \(x\circ y=s(xy)\) 是交换双线性乘法。
+
+\textbf{a)} 由 \(s\) 单射知代数无零因子。若有单位 \(u\)，从 \(u\circ1=1\) 得 \(u=1\)，但 \(1\circ x=s(x)\) 对 \(n>1\) 并非总等于 \(x\)。取 \(x\notin\mathbb F_2\)，则 \((1\circ1)\circ x=s(x)\ne s^2(x)=1\circ(1\circ x)\)，所以不结合。
+
+\textbf{b)} 对 \(a\ne0\)，开平方等式等价于 \(ax=b^2\)，唯一解为 \(a^{-1}b^2\)。
+
+\textbf{c)} 任取 \(c\ne0\)，域标量乘法 \(T_c:x\mapsto cx\) 为 \(\mathbb F_2\)-线性双射。由 \(s(c^2)=c\) 得
+\(T_c(x)\circ T_c(y)=s(c^2xy)=c(x\circ y)\)，故它是代数自同构。用 \(c=y/x\) 可将任一非零 \(x\) 送到任一非零 \(y\)。
+
+\BookWorkedSolution{4.4.4}
+按 \((x,y,z)=(xy)z-x(yz)\) 展开右侧：
+\[
+ \begin{aligned}
+ &((tx)y)z-(tx)(yz)-(t(xy))z+t((xy)z)\\
+ &\qquad +(tx)(yz)-t(x(yz))\\
+ &=\bigl((tx)y-t(xy)\bigr)z+t\bigl((xy)z-x(yz)\bigr).
+ \end{aligned}
+\]
+这就是所求恒等式。若所有结合子均为标量，写 \((x,y,z)=a(x,y,z)1\)。在向量空间商 \(A/P1\) 上，恒等式给出
+\[
+ a(x,y,z)\,\bar t+a(t,x,y)\,\bar z=0.
+\]
+若存在一组三元组使 \(a(x,y,z)\ne0\)，固定它并让 \(t\) 任取，即得 \(\dim(A/P1)\le1\)。含幺且维数至多为二的代数一定结合：在二维情形取基 \(1,u\)，写 \(u^2=a+bu\)，其乘法表与 \(P[X]/(X^2-bX-a)\) 的乘法表相同。一维情形更显然。这与存在非零结合子矛盾。
+
+\BookWorkedSolution{4.4.5}
+不能。例如 \(G=C_4\)、\(H=C_2\times C_2\)。两群的指数分别为 \(4\) 和 \(2\)，所以不同构。但任何四阶阿贝尔群的四个复不可约表示都是一维的，群代数的分块分解给 \(\mathbb C[G]\cong\mathbb C^4\cong\mathbb C[H]\)，这里右边的乘法是逐坐标的。
+
+\BookWorkedSolution{4.4.6}
+由不可约复表示对应的群代数分块，\(\{\Phi_x:x\in G\}\) 的线性张成是 \(M_n(\mathbb C)\)。故题设给出 \(\operatorname{tr}(CX)=0\) 对所有矩阵 \(X\) 成立。取 \(X=E_{ji}\) 时，迹恰为 \(C_{ij}\)，所以 \(C=0\)。
+
+\BookWorkedSolution{4.5.1}
+把 \(\mathfrak{sl}(2,\mathbb C)\) 对 \(V_n\) 的表示限制到实子代数 \(\mathfrak{su}(2)\) 即得所求模。令 \(v_{-1}=v_{n+1}=0\)。将题设的基变换与式 \eqref{book:equation:4:5:2:1} 合用，得到
+\[
+ \begin{aligned}
+ K_1v_m&=\tfrac12\bigl((m+1)v_{m+1}-(n-m+1)v_{m-1}\bigr),\\
+ K_2v_m&=\tfrac{i}{2}\bigl((m+1)v_{m+1}+(n-m+1)v_{m-1}\bigr),\\
+ K_3v_m&=-\tfrac{i}{2}(n-2m)v_m .
+ \end{aligned}
+\]
+这些算子分别为 \((E_{-1}+E_1)/2\)、\(i(E_{-1}-E_1)/2\)、\(-iE_0/2\)，所以它们保持 \(\mathfrak{su}(2)\) 的括号表。
+
+\BookWorkedSolution{4.5.2}
+以 \(v_0,\ldots,v_{p-1}\) 表示坐标基。\(E_1\) 将 \(v_k\) 送到 \(v_{k+1}\)，末项送到 \(\beta v_0\)。\(E_{-1}\) 将 \(v_k\) 送到 \(\gamma_k v_{k-1}\)（\(k>0\)），首项送到 \(\gamma_0v_{p-1}\)。所以两者的交换子 \([E_{-1},E_1]\) 的对角元依次是
+\[
+ \gamma_1-\beta\gamma_0,quad \gamma_{k+1}-\gamma_k\ (1\le k\le p-2),
+ \quad \beta\gamma_0-\gamma_{p-1}.
+\]
+题设的 \(\gamma_k\) 给出前两类所需的值。最后一项也等于 \(\lambda+2(p-1)\)，因为特征为 \(p\)。此外，\(E_1\) 使权 \(\lambda+2k\) 增加 \(2\)，\(E_{-1}\) 使其减少 \(2\)，包括绕回端点的情形。因此 \([E_0,E_1]=2E_1\)、\([E_0,E_{-1}]=-2E_{-1}\)，恰得所需表示。
+
+由于 \(p>2\)，这 \(p\) 个权两两不同。对角算子的各坐标投影都是其插值多项式，所以任一子模由其中若干坐标向量张成。若 \(\beta\ne0\)，从其中一个向量反复施加 \(E_1\) 即得到全部坐标，故不可约。若 \(\beta=0\)，稳定于 \(E_1\) 的非零坐标子空间必为某个末段 \(\langle v_k,\ldots,v_{p-1}\rangle\)。当 \(k>0\) 时，它稳定于 \(E_{-1}\) 当且仅当 \(\gamma_k=0\)。故此时不可约当且仅当 \(\gamma_1,\ldots,\gamma_{p-1}\) 均非零。

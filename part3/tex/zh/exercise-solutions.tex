@@ -1,0 +1,32 @@
+\chapter[\BookHeading{习题详解}{习题详解}]{习题详解}
+
+本章解答全书各节末的习题。编号 \(p.q.r\) 对应第 \(p\) 章第 \(q\) 节第 \(r\) 题，点击编号可在题面与解答之间跳转。原书另有解答或提示的题，可从详解处跳转至相应条目。
+
+撰写解答时参照了原书的答案，以及李文威的\href{https://wwli.asia/downloads/Kostrikin-3-hints.pdf}{《第三卷习题提示暨勘误》}。
+
+\section*{第一章\quad 群论构造}
+\input{tex/zh/solutions/chapter-01.tex}
+\section*{第二章\quad 群的结构}
+\input{tex/zh/solutions/chapter-02.tex}
+\section*{第三章\quad 表示论初步}
+\subsection*{章首问题}
+
+\textbf{问题 1。} 令 \(z=x+iy\)、\(w=x-iy\)，暂将二元齐次多项式的系数扩到 \(\mathbb C\)。在这两个独立变量下，拉普拉斯算子为 \(4\partial_z\partial_w\)。它把 \(z^k w^{m-k}\) 送到 \(4k(m-k)z^{k-1}w^{m-k-1}\)。对 \(1\le k<m\)，所得单项式互异，系数均不为零。因此 \(m>0\) 时齐次解只由 \(z^m,w^m\) 张成。取实系数部分，得到基 \(\operatorname{Re}(x+iy)^m,\operatorname{Im}(x+iy)^m\)。当 \(m=0\) 时，解为任意常数。
+
+\textbf{问题 2。} 对 \(n\) 个珠位编号 \(j\in\mathbb Z/n\mathbb Z\)。转动 \(j\mapsto j+k\) 有 \(\gcd(n,k)\) 条轨道，每条轨道须同色。只允许转动的项链数由轨道平均公式给出，即正文的式 \eqref{book:equation:3:0:starstar:1}。
+
+若也允许翻转，再把 \(n\) 个翻转 \(j\mapsto c-j\) 纳入平均。此映射的不动点满足 \(2j=c\)，其余点两两配对。若 \(n\) 为奇数，每个翻转有一个不动点，固定 \(q^{(n+1)/2}\) 种排法。若 \(n\) 为偶数，一半翻转有两个不动点，另一半没有不动点，相应的固定排法数为 \(q^{n/2+1}\) 和 \(q^{n/2}\)。故不区分定向的项链数为
+\[
+ \frac{1}{2n}\left(\sum_{d\mid n}\varphi(n/d)q^d+
+ \begin{cases}
+ n q^{(n+1)/2}, & n\text{ 为奇数},\\
+ \dfrac{n}{2}\bigl(q^{n/2+1}+q^{n/2}\bigr), & n\text{ 为偶数}.
+ \end{cases}\right)
+\]
+
+\par\medskip\noindent\textbf{各节习题}\par\nobreak\smallskip
+\input{tex/zh/solutions/chapter-03.tex}
+\section*{第四章\quad 环、代数与模}
+\input{tex/zh/solutions/chapter-04.tex}
+\section*{第五章\quad 伽罗瓦理论初步}
+\input{tex/zh/solutions/chapter-05.tex}

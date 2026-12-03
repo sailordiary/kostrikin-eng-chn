@@ -1,0 +1,1497 @@
+\setcounter{chapter}{0}
+\chapter[\BookHeading{Group-Theoretic Constructions}{Group-Theoretic Constructions}]{Group-Theoretic Constructions}
+\label{book:chapter:1}
+\OriginalAnchor{009}
+This chapter develops the concept of a group introduced in [IA I, Chapter 4]. Our main concern is the study of various natural ways in which groups act. Many specialized books cover abstract groups. Concrete realizations of groups gave the impetus to general group theory and established its reputation as a useful tool for mathematical research. The particular examples here are important in their own right. They also make it all the more natural to consider group homomorphisms, epimorphisms, and isomorphisms, as well as group-theoretic constructions that reduce the study of complex objects to simpler ones.
+
+\setcounter{section}{0}
+\section[\BookHeading{Low-Dimensional Classical Groups}{Low-Dimensional Classical Groups}]{Low-Dimensional Classical Groups}
+\BookSectionLabel{book:section:1:1}
+\setcounter{subsection}{0}
+\subsection[\BookHeading{General Definitions}{General Definitions}]{General Definitions}
+\label{book:subsection:1:1:1}
+Linear algebra and geometry furnish new examples of groups that deserve a closer look. In the groups of transformations of affine, Euclidean, Hermitian, and symplectic spaces, consider the subgroups that fix a given point, such as the origin. This leads to the classical groups \(\mathrm{GL}(n)\), \(\mathrm{SL}(n)\), \(\mathrm O(n)\), \(\mathrm{SO}(n)\), \(\mathrm U(n)\), \(\mathrm{SU}(n)\), \(\mathrm{Sp}(n)\). They belong among the Lie groups, which we mentioned in \mbox{[IA II]} and will discuss briefly in Chapter \ref{book:chapter:2}.
+
+Other books give a fuller account of the properties of the classical groups. When \(n\) is small, we speak of low-dimensional classical groups. We have already encountered the groups \(\mathrm{GL}(n)\), \(\mathrm{SL}(n)\) in \mbox{[IA I]}. To keep the discussion largely independent of geometry, recall that the choice of an orthonormal basis yields equivalent matrix definitions of the orthogonal and unitary groups:
+
+\begin{equation*}
+\begin{gathered}
+\mathrm O(n)=\{A\in M_n(\mathbb R)\mid {}^t\!A\cdot A=A\cdot{}^t\!A=E\},\\
+\mathrm{SO}(n)=\{A\in\mathrm O(n)\mid\det A=1\},\\
+\mathrm U(n)=\{A\in M_n(\mathbb C)\mid A^*\cdot A=A\cdot A^*=E\},\\
+\mathrm{SU}(n)=\{A\in\mathrm U(n)\mid\det A=1\}.
+\end{gathered}
+\end{equation*}
+Here \(A^*={}^t\!\overline A\) is the matrix obtained from \(A=(a_{ij})\) by transposing it and replacing its entries \(a_{ij}\) with
+\OriginalAnchor{010}
+their complex conjugates \(\overline{a}_{ij}\). The groups \(\mathrm{SL}(n)\), \(\mathrm{SO}(n)\), \(\mathrm{SU}(n)\) are called the \emph{special linear, special orthogonal, and special unitary groups}, respectively. In particular,
+
+\begin{equation*}
+\begin{gathered}
+\mathrm O(1)=\{\pm1\},\qquad \mathrm{SO}(1)=1:=\{1\},\\
+\mathrm U(1)=\{e^{i\varphi}\mid 0\leqslant\varphi<2\pi\},\quad \mathrm{SU}(1)=1,\\
+\mathrm{SO}(2)=\left\{\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix}\ \middle|\ 0\leqslant\varphi<2\pi\right\}\cong\mathrm U(1).
+\end{gathered}
+\end{equation*}
+The isomorphism between \(\mathrm{SO}(2)\) and \(\mathrm U(1)\) is given by the natural correspondence
+
+\begin{equation*}
+\begin{pmatrix}\cos\varphi&-\sin\varphi\\\sin\varphi&\cos\varphi\end{pmatrix}\longmapsto e^{i\varphi}.
+\end{equation*}
+Since the complex numbers \(e^{i\varphi}\), \(0\leqslant\varphi<2\pi\), form the unit circle \(S^1\) in \(\mathbb R^2\), we also say that the group \(\mathrm{SO}(2)\) and the circle \(S^1\) are \emph{topologically equivalent}. The precise meaning of this terminology is explained in the geometry course.
+
+There is a remarkable and much less obvious connection between \(\mathrm{SU}(2)\) and \(\mathrm{SO}(3)\). We first consider a geometric realization of \(\mathrm{SU}(2)\), which will subsequently lead to a geometric realization of \(\mathrm{SO}(3)\).
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{Parametrization of \(\mathrm{SU}(2)\), \(\mathrm{SO}(3)\)}{Parametrization of SU(2), SO(3)}]{Parametrization of \(\mathrm{SU}(2)\), \(\mathrm{SO}(3)\)}
+\label{book:subsection:1:1:2}
+By Euler’s well-known theorem, every element of the group \(\mathrm{SO}(3)\) of proper rotations of three-dimensional Euclidean space \(\mathbb R^3\) is a rotation about some fixed axis. For example, the matrices
+
+\begin{equation}\label{book:equation:1:1:1:1}
+B_\varphi=\begin{pmatrix}\cos\varphi&-\sin\varphi&0\\\sin\varphi&\cos\varphi&0\\0&0&1\end{pmatrix},\qquad
+C_\theta=\begin{pmatrix}1&0&0\\0&\cos\theta&-\sin\theta\\0&\sin\theta&\cos\theta\end{pmatrix}
+\end{equation}
+represent rotations about the axes \(Oz\) and \(Ox\) through angles \(\varphi\) and \(\theta\), respectively. Parametrizing rotations by the Euler angles \(\varphi\), \(\theta\), \(\psi\) (\(0\leqslant\varphi,\psi<2\pi\), \(0\leqslant\theta\leqslant\pi\)), whose geometric meaning we set aside for now, we can write any matrix \(A\in\mathrm{SO}(3)\) as\footnote{\label{trnote:euler-angle-endpoint}Translator’s note. The source gives \(\theta<\pi\). The endpoint \(\theta=\pi\) is needed for rotations taking the positive \(Oz\) direction to the negative direction, for example \(C_\pi\).}
+
+\begin{equation}\label{book:equation:1:1:2:1}
+A=B_\varphi C_\theta B_\psi,
+\end{equation}
+where \(B_\varphi\), \(C_\theta\), \(B_\psi\) are the matrices defined in \eqref{book:equation:1:1:1:1}.
+
+Next, let
+
+\begin{equation*}
+g=\begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix}\in\mathrm{SU}(2).
+\end{equation*}
+We have
+
+\begin{equation*}
+g^*={}^t\!\overline g=\begin{pmatrix}\overline\alpha&\overline\gamma\\\overline\beta&\overline\delta\end{pmatrix},\qquad
+g^{-1}=\begin{pmatrix}\delta&-\beta\\-\gamma&\alpha\end{pmatrix}.
+\end{equation*}
+\OriginalParagraphAnchor{011}%
+Since \(g\in\mathrm U(2)\Longleftrightarrow g^*=g^{-1}\), we have \(\delta=\overline\alpha\) and \(\gamma=-\overline\beta\). Thus every matrix \(g\) in \(\mathrm{SU}(2)\) has the form
+
+\begin{equation}\label{book:equation:1:1:3:1}
+g=\begin{pmatrix}\alpha&\beta\\-\overline\beta&\overline\alpha\end{pmatrix},\qquad |\alpha|^2+|\beta|^2=1.
+\end{equation}
+Conversely, a matrix \(g\) of the form \eqref{book:equation:1:1:3:1} plainly satisfies \(g\in\mathrm{SU}(2)\). Thus each element of \(\mathrm{SU}(2)\) is uniquely determined by a pair of complex numbers \(\alpha\), \(\beta\) satisfying \(|\alpha|^2+|\beta|^2=1\). Write \(\alpha=\alpha_1+i\alpha_2\), \(\beta=\beta_1+i\beta_2\) with \(\alpha_k,\beta_k\in\mathbb R\), \(i=\sqrt{-1}\). The condition \(|\alpha|^2+|\beta|^2=1\) can then be written as
+
+\begin{equation*}
+\alpha_1^2+\alpha_2^2+\beta_1^2+\beta_2^2=1,
+\end{equation*}
+which shows that \emph{the group \(\mathrm{SU}(2)\) is topologically equivalent (homeomorphic) to the sphere \(S^3\) in four-dimensional real space \(\mathbb R^4\)}.
+
+Consider the unitary matrices
+
+\begin{equation}\label{book:equation:1:1:4:1}
+b_\varphi=\begin{pmatrix}e^{i\varphi/2}&0\\0&e^{-i\varphi/2}\end{pmatrix},\qquad
+c_\theta=\begin{pmatrix}\cos(\theta/2)&i\sin(\theta/2)\\i\sin(\theta/2)&\cos(\theta/2)\end{pmatrix}.
+\end{equation}
+As shown in linear algebra, and as can be checked directly in this case, for each unitary matrix \(g\) of the form \eqref{book:equation:1:1:3:1} there is a unitary matrix \(u\) such that
+
+\begin{equation}\label{book:equation:1:1:5:1}
+g=ub_\varphi u^{-1}
+\end{equation}
+where \(\varphi\) is determined by \(\alpha_1=\cos(\varphi/2)\). Also, any matrix of the form \eqref{book:equation:1:1:3:1} for which \(\alpha\beta\ne0\) can be written as
+
+\begin{equation}\label{book:equation:1:1:6:1}
+a(\varphi,\theta,\psi)=b_\varphi c_\theta b_\psi
+=\begin{pmatrix}
+\cos\dfrac{\theta}{2}\cdot e^{i(\varphi+\psi)/2}&i\sin\dfrac{\theta}{2}\cdot e^{i(\varphi-\psi)/2}\\
+i\sin\dfrac{\theta}{2}\cdot e^{i(\psi-\varphi)/2}&\cos\dfrac{\theta}{2}\cdot e^{-i(\varphi+\psi)/2}
+\end{pmatrix},
+\end{equation}
+where\footnote{We shall see that \(\varphi\), \(\theta\), \(\psi\) are the same Euler angles. The unitary matrices \(\pm g\) correspond to the same rotation in \(\mathbb R^3\), so the range of \(\psi\) is reduced to the half-open interval \([0,2\pi)\). Translator’s note. The source footnote gives \(\mathbb R^2\). The rotation belongs to \(\mathrm{SO}(3)\) and acts on \(\mathbb R^3\).}
+
+\begin{equation*}
+0\leqslant\varphi<2\pi,\qquad 0\leqslant\theta<\pi,\qquad -2\pi\leqslant\psi<2\pi.
+\end{equation*}
+It suffices to set
+
+\begin{equation*}
+\begin{aligned}
+|\alpha|&=\cos\frac{\theta}{2}, & \operatorname{Arg}\alpha&=\frac{\varphi+\psi}{2},\\
+|\beta|&=\sin\frac{\theta}{2}, & \operatorname{Arg}\beta&=\frac{\varphi-\psi+\pi}{2},
+\end{aligned}
+\end{equation*}
+using the fact that a complex number \(z\) is given by two real parameters, \(|z|\) and \(\arg z\) (where \(\operatorname{Arg} z\) is the principal value of the argument \(\arg z\)).\footnote{\label{trnote:euler-principal-arguments}Translator’s note. The two argument equalities are taken modulo \(2\pi\). Choose representatives of the arguments before solving for \(\varphi\) and \(\psi\) in the stated ranges.}
+
+\OriginalParagraphAnchor{012}%
+We are now ready to tackle the main problem of this section.
+
+\setcounter{subsection}{2}
+\subsection[\BookHeading{Epimorphism \(\mathrm{SU}(2)\longrightarrow\mathrm{SO}(3)\)}{Epimorphism SU(2) \texorpdfstring{\ensuremath{\to}}{→} SO(3)}]{Epimorphism \(\mathrm{SU}(2)\longrightarrow\mathrm{SO}(3)\)}
+\label{book:subsection:1:1:3}
+For each vector \(\mathbf x=x_1\mathbf e_1+x_2\mathbf e_2+x_3\mathbf e_3\) in three-dimensional Euclidean space \(\mathbb R^3\), with squared norm given by \((\mathbf x\mid\mathbf x)=x_1^2+x_2^2+x_3^2\), let the associated complex matrix of order two be
+
+\begin{equation}\label{book:equation:1:1:7:1}
+H_{\mathbf x}=\begin{pmatrix}x_3&x_1+ix_2\\x_1-ix_2&-x_3\end{pmatrix}.
+\end{equation}
+The space \(M_2^+\) of matrices of the form \eqref{book:equation:1:1:7:1} consists of all Hermitian matrices of trace zero (\(\mathord{}^t\!\overline H_{\mathbf x}=H_{\mathbf x}\), \(\operatorname{tr}H_{\mathbf x}=0\)). The correspondence between vectors \(\mathbf x\in\mathbb R^3\) and matrices \(H_{\mathbf x}\in M_2^+\) is plainly one-to-one. In particular, the basis vectors \(\mathbf e_1,\mathbf e_2,\mathbf e_3\in\mathbb R^3\) correspond to the basis matrices \(h_k=H_{\mathbf e_k}\), \(k=1,2,3\):
+
+\begin{equation}\label{book:equation:1:1:8:1}
+\begin{gathered}
+h_1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+h_2=\begin{pmatrix}0&i\\-i&0\end{pmatrix},\qquad
+h_3=\begin{pmatrix}1&0\\0&-1\end{pmatrix};\\
+H_{\mathbf x}=x_1h_1+x_2h_2+x_3h_3,\qquad
+M_2^+=\langle h_1,h_2,h_3\rangle_{\mathbb R}.
+\end{gathered}
+\end{equation}
+Each linear operator \(\mathcal A^+:H_{\mathbf x}\mapsto H_{\mathbf y}\) on \(M_2^+\) with matrix \(A\) in the basis (8) corresponds to a uniquely determined linear operator \(\mathcal A:\mathbf x\mapsto\mathbf y\) on \(\mathbb R^3\) with the same matrix \(A\) in the basis \(\mathbf e_1,\mathbf e_2,\mathbf e_3\), since \(H_{\alpha\mathbf x}=\alpha H_{\mathbf x}\), \(H_{\mathbf x+\mathbf x'}=H_{\mathbf x}+H_{\mathbf x'}\). We will use only these bases in what follows and will sometimes identify operators with their corresponding matrices.
+
+Now fix an element \(g\) of the group \(\mathrm{SU}(2)\). Consider the map
+
+\begin{equation}\label{book:equation:1:1:9:1}
+\Phi_g^+:H_{\mathbf x}\mapsto gH_{\mathbf x}g^{-1}.
+\end{equation}
+Since similar matrices have equal traces, \(\operatorname{tr}\Phi_g^+(H_{\mathbf x})=\operatorname{tr}H_{\mathbf x}=0\). Also \(g^*={}^t\!\overline g=g^{-1}\), so
+
+\begin{equation*}
+(gH_{\mathbf x}g^{-1})^*=(g^{-1})^*H_{\mathbf x}^*g^*=gH_{\mathbf x}g^{-1}
+\end{equation*}
+and hence \(\Phi_g^+(H_{\mathbf x})\in M_2^+\):
+
+\begin{equation*}
+\Phi_g^+(H_{\mathbf x})=\begin{pmatrix}y_3&y_1+iy_2\\y_1-iy_2&-y_3\end{pmatrix}=H_{\mathbf y},
+\end{equation*}
+where \(\mathbf y=(y_1,y_2,y_3)\in\mathbb R^3\). The defining equations \eqref{book:equation:1:1:7:1} and \eqref{book:equation:1:1:9:1} show that
+
+\begin{equation*}
+\Phi_g^+(H_{\alpha\mathbf x+\alpha'\mathbf x'})
+=\alpha\Phi_g^+(H_{\mathbf x})+\alpha'\Phi_g^+(H_{\mathbf x'}).
+\end{equation*}
+Thus the map \(\Phi_g^+\) (respectively, \(\Phi_g\)) is a linear operator on \(M_2^+\) (respectively, on \(\mathbb R^3\)).
+
+\OriginalParagraphAnchor{013}%
+We will show that \(\Phi_g:\mathbb R^3\to\mathbb R^3\) is an orthogonal operator. Indeed,
+
+\begin{equation*}
+\begin{aligned}
+(\Phi_g(\mathbf x)\mid\Phi_g(\mathbf x))
+&=(\mathbf y\mid\mathbf y)=-\det H_{\mathbf y}=-\det\Phi_g^+(H_{\mathbf x})\\
+&=-\det gH_{\mathbf x}g^{-1}=-\det H_{\mathbf x}
+=x_1^2+x_2^2+x_3^2=(\mathbf x\mid\mathbf x),
+\end{aligned}
+\end{equation*}
+so \(\Phi_g\) preserves the norm and hence the inner product. Whether \(\Phi_g\) reverses the orientation of \(\mathbb R^3\) depends on the sign of \(\det\Phi_g\), and so far we know only that \(\det\Phi_g=\pm1\). The definition gives
+
+\begin{equation*}
+\Phi_g^+(\Phi_{g'}^+H_{\mathbf x})=g(g'H_{\mathbf x}g'^{-1})g^{-1}
+=(gg')H_{\mathbf x}(gg')^{-1}=\Phi_{gg'}^+(H_{\mathbf x}),
+\end{equation*}
+and \(\Phi_E^+\) is the identity orthogonal matrix of order three for \(E=\begin{pmatrix}1&0\\0&1\end{pmatrix}\in\mathrm{SU}(2)\). Thus the correspondence
+
+\begin{equation*}
+\Phi:g\mapsto\Phi_g\qquad (\text{or }\Phi^+:g\mapsto\Phi_g^+)
+\end{equation*}
+is a homomorphism from \(\mathrm{SU}(2)\) to \(\mathrm O(3)\). Its kernel consists of the unitary matrices \(g\) for which \(\Phi_g^+=\Phi_E^+\). In other words,
+
+\begin{equation*}
+\begin{aligned}
+\operatorname{Ker}\Phi
+&=\{g\in\mathrm{SU}(2)\mid gH=Hg\;\forall H\in M_2^+\}\\
+&=\{g\in\mathrm{SU}(2)\mid gh_j=h_jg,\ j=1,2,3\},
+\end{aligned}
+\end{equation*}
+where \(h_1,h_2,h_3\) form the basis (8) of \(M_2^+\). A direct check gives
+
+\begin{equation*}
+\begin{gathered}
+g=\begin{pmatrix}\alpha&\beta\\-\overline\beta&\overline\alpha\end{pmatrix},\qquad gh_j=h_jg,\quad 1\leqslant j\leqslant3\\
+\Longrightarrow g=\pm E\Longrightarrow \operatorname{Ker}\Phi=\{\pm E\}.
+\end{gathered}
+\end{equation*}
+Let us now examine the images of the unitary matrices (4) under the homomorphism \(\Phi\). We compute using \(\Phi^+\) in the basis (8):
+
+\begin{equation*}
+\begin{aligned}
+b_\varphi h_1b_\varphi^{-1}&=(\cos\varphi)h_1+(\sin\varphi)h_2,\\
+b_\varphi h_2b_\varphi^{-1}&=(-\sin\varphi)h_1+(\cos\varphi)h_2,\\
+b_\varphi h_3b_\varphi^{-1}&=h_3.
+\end{aligned}
+\end{equation*}
+Passing freely from \(\Phi^+\) to \(\Phi\) and from matrices to operators, we find that \(\Phi_{b_\varphi}=B_\varphi\) (see \eqref{book:equation:1:1:1:1}) is a rotation of three-dimensional Euclidean space \(\mathbb R^3\) through angle \(\varphi\) about the axis \(Ox_3\) (or \(h_3\)). Choose \(\varphi\) and \(u\) so that \eqref{book:equation:1:1:5:1} holds. Since \(\Phi\) is a homomorphism, we have\footnote{\label{trnote:unitary-conjugator-determinant}Translator’s note. The conjugating matrix \(u\) in \eqref{book:equation:1:1:5:1} can be taken to be special unitary. Multiplying a unitary conjugator by a unit scalar \(\lambda\) with \(\lambda^2\det u=1\) leaves its conjugation unchanged.}
+
+\begin{equation*}
+\Phi_g=\Phi_u\Phi_{b_\varphi}\Phi_u^{-1},\qquad
+\det\Phi_g=\det\Phi_u\cdot1\cdot(\det\Phi_u)^{-1}=1.
+\end{equation*}
+\OriginalParagraphAnchor{014}%
+This shows that \(\Phi\) is in fact a homomorphism from \(\mathrm{SU}(2)\) to \(\mathrm{SO}(3)\). A similar calculation shows that \(\Phi_{c_\theta}\) is a rotation through angle \(\theta\) about the axis \(Ox_1\). Now for every matrix \(A\in\mathrm{SO}(3)\) we have
+
+\begin{equation*}
+A=B_\varphi C_\theta B_\psi
+=\Phi_{b_\varphi}\Phi_{c_\theta}\Phi_{b_\psi}
+=\Phi_{b_\varphi c_\theta b_\psi}=\Phi_{a(\varphi,\theta,\psi)}.
+\end{equation*}
+The image \(\operatorname{Im}\Phi\) therefore contains all of \(\mathrm{SO}(3)\), and we have proved the following result.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:1:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{The group \(\mathrm{SO}(3)\) is the homomorphic image of \(\mathrm{SU}(2)\) under the homomorphism \(\Phi:g\mapsto\Phi_g\) with kernel \(\operatorname{Ker}\Phi=\{\pm E\}\). Each rotation in \(\mathrm{SO}(3)\) corresponds to exactly two unitary operators \(g\) and \(-g\) in \(\mathrm{SU}(2)\).}
+
+\setcounter{subsection}{3}
+\subsection[\BookHeading{Geometric Realization of the Group \(\mathrm{SO}(3)\)}{Geometric Realization of the Group SO(3)}]{Geometric Realization of the Group \(\mathrm{SO}(3)\)}
+\label{book:subsection:1:1:4}
+Theorem \ref{book:statement:1:1:theorem:1} immediately yields the following result.
+
+\BookStatementStart\BookStatementLabel{book:statement:1:1:corollary:unnumbered}{Corollary}\textbf{\BookStatementHead{result}{Corollary.}} \emph{The group \(\mathrm{SO}(3)\) is topologically equivalent (homeomorphic) to three-dimensional real projective space \(\mathbb{RP}^3\).}
+
+In subsection \ref{book:subsection:1:1:2} we saw that the elements of \(\mathrm{SU}(2)\) are in one-to-one correspondence with the points of the sphere \(S^3\) in four-dimensional real space \(\mathbb R^4\). The linear operators \(\pm g\in\mathrm{SU}(2)\) correspond to antipodal points on \(S^3\), which are glued together (identified) by the homomorphism \(\Phi\). This gives a model of projective space \(\mathbb{RP}^3\). \BookProofEnd{}
+
+In linear algebra and geometry (see [IA II, Chapter 5, § 3]), projective space \(\mathbb{RP}^n\) is defined as the set of lines in \(\mathbb R^{n+1}\) through the origin \(O\). Each such line meets the unit sphere \(S^n\) centered at \(O\) in exactly two antipodal points. Either point uniquely determines the line. Hence \(\mathbb{RP}^n\) can be defined as the quotient space of the unit sphere \(S^n\) in \(\mathbb R^{n+1}\) by the equivalence relation that identifies antipodal points of \(S^n\). We leave the topology of \(\mathbb{RP}^n\) aside here.
+
+We have reached a rather unexpected result. The sphere \(S^3\) and projective space \(\mathbb{RP}^3\) carry group structures, namely \(\mathrm{SU}(2)\) and \(\mathrm{SO}(3)\), respectively. It is impossible to give \(S^2\) or \(\mathbb{RP}^2\) the structure of a continuous group, a result outside our present scope.
+
+In the sense of Theorem \ref{book:statement:1:1:theorem:1} and its corollary, \(\mathrm{SO}(3)\) is “half as large” as \(\mathrm{SU}(2)\). The existence of an epimorphism \(\mathrm{SU}(2)\longrightarrow\mathrm{SO}(3)\) naturally raises the question of whether there is a monomorphism \(\mathrm{SO}(3)\longrightarrow\mathrm{SU}(2)\). We will see in Chapter \ref{book:chapter:3} that there is none.
+
+\setcounter{subsection}{4}
+\subsection[\BookHeading{Quaternions}{Quaternions}]{Quaternions}
+\label{book:subsection:1:1:5}
+The realization of \(\mathrm{SU}(2)\) becomes more concrete if we take \(\mathbb R^4\) to be a particular four-dimensional real space equipped with the structure of a \emph{division ring} —
+\OriginalAnchor{015}
+an associative, though noncommutative, \emph{division algebra} over \(\mathbb R\) (every nonzero element is invertible). This is the celebrated \emph{quaternion algebra}, constructed in 1843 by W. Hamilton (1805–1865) and denoted by \(\mathbb H\) in his honor. Its basis elements are traditionally denoted by \(\mathbf 1\) (the identity), \(\mathbf i\) (the imaginary unit), \(\mathbf j\), and \(\mathbf k\). Since the distributive law must hold in \(\mathbb H\), the following multiplication table completely determines its multiplication.\footnote{\label{trnote:hamilton-quaternion-date}Translator’s note. The source gives 1848. W. R. Hamilton dated the discovery to 16 Oct. 1843 (letter to A. H. Hamilton, 5 Aug. 1865). He read “On a new species of imaginary quantities connected with a theory of quaternions” on 13 Nov. 1843 (\emph{Proc. R. Irish Acad.} 2 (1844), 424–434).}
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}}
+\textbf{} & \textbf{\(\mathbf 1\)} & \textbf{\(\mathbf i\)} & \textbf{\(\mathbf j\)} & \textbf{\(\mathbf k\)}\\
+\hline
+\(\mathbf 1\) & \(\mathbf 1\) & \(\mathbf i\) & \(\mathbf j\) & \(\mathbf k\)\\
+\(\mathbf i\) & \(\mathbf i\) & \(-\mathbf 1\) & \(\mathbf k\) & \(-\mathbf j\)\\
+\(\mathbf j\) & \(\mathbf j\) & \(-\mathbf k\) & \(-\mathbf 1\) & \(\mathbf i\)\\
+\(\mathbf k\) & \(\mathbf k\) & \(\mathbf j\) & \(-\mathbf i\) & \(-\mathbf 1\)\\
+\end{longtable}\endgroup
+The table immediately shows that \(\mathbb H\) is an associative, noncommutative algebra with center \(Z(\mathbb H)=\mathbb R\) and identity element \(\mathbf 1\). Every element of \(\mathbb H\) has a unique expression
+
+\begin{equation}\label{book:equation:1:1:10:1}
+\mathbf q=\alpha+\beta\mathbf i+\gamma\mathbf j+\delta\mathbf k
+:=\alpha\mathbf 1+\beta\mathbf i+\gamma\mathbf j+\delta\mathbf k
+\end{equation}
+with real coefficients \(\alpha,\beta,\gamma,\delta\), so that
+
+\begin{equation*}
+\mathbb H=\mathbb R\mathbf 1+\mathbb R\mathbf i+\mathbb R\mathbf j+\mathbb R\mathbf k.
+\end{equation*}
+Multiplication in \(\mathbb H\) extends multiplication in the complex field \(\mathbb C\), which is represented by the quaternions \(\alpha+\beta\mathbf i\). Here \(\mathbf 1\) is identified with the real unit \(1\), and \(\mathbf i\) with \(i=\sqrt{-1}\). In fact, With left multiplication by complex scalars, \(\mathbb H\) is a two-dimensional vector space over \(\mathbb C\). Indeed, for \(c,c'\in\mathbb C\) and \(\mathbf q,\mathbf q'\in\mathbb H\) we have\footnote{\label{trnote:quaternions-complex-scalars}Translator’s note. The source calls this a complex algebra. Left multiplication by complex scalars gives a two-dimensional complex vector space, but quaternion multiplication fails complex bilinearity, as \(\mathbf j i=-i\mathbf j\) illustrates.}
+
+\begin{equation*}
+\begin{gathered}
+c(\mathbf q+\mathbf q')=c\mathbf q+c\mathbf q',\qquad
+(c+c')\mathbf q=c\mathbf q+c'\mathbf q,\\
+(cc')\mathbf q=c(c'\mathbf q)=c'(c\mathbf q).
+\end{gathered}
+\end{equation*}
+Since
+
+\begin{equation*}
+\alpha\mathbf 1+\beta\mathbf i+\gamma\mathbf j+\delta\mathbf k
+=(\alpha+\beta\sqrt{-1})\mathbf 1+(\gamma+\delta\sqrt{-1})\mathbf j,
+\end{equation*}
+it follows that \(\dim_{\mathbb C}\mathbb H=2\).
+
+The analogy with \(\mathbb C\) goes further. The \emph{conjugate} of \(\mathbf q\) is the quaternion
+
+\begin{equation*}
+\mathbf q^*=\alpha-\beta\mathbf i-\gamma\mathbf j-\delta\mathbf k
+\end{equation*}
+which is analogous to the complex conjugate. If \(\mathbf q\) is a \emph{pure quaternion}, that is, if \(\alpha=0\), then \(\mathbf q^*=-\mathbf q\). The quantity
+
+\begin{equation}\label{book:equation:1:1:11:1}
+N(\mathbf q):=\mathbf q\cdot\mathbf q^*
+=\alpha^2+\beta^2+\gamma^2+\delta^2,
+\end{equation}
+computed using the table above, is called the \emph{norm} of the quaternion \(\mathbf q\). Clearly \(\mathbf q\ne0\Longrightarrow N(\mathbf q)\ne0\), so
+\OriginalAnchor{016}
+every nonzero quaternion is invertible, with
+
+\begin{equation}\label{book:equation:1:1:12:1}
+\mathbf q^{-1}=\frac{\mathbf q^*}{N(\mathbf q)},\qquad
+\mathbf q\cdot\mathbf q^{-1}=\mathbf 1=\mathbf q^{-1}\cdot\mathbf q.
+\end{equation}
+Thus the set \(\mathbb H^*:=\mathbb H\setminus\{\mathbf 0\}\) is a group, the \emph{multiplicative group of the quaternion algebra}.
+
+It is straightforward to check that
+
+\begin{equation*}
+\begin{gathered}
+(\mu_1\mathbf q_1+\mu_2\mathbf q_2)^*
+=\mu_1\mathbf q_1^*+\mu_2\mathbf q_2^*,\qquad
+(\mathbf q_1\mathbf q_2)^*=\mathbf q_2^*\mathbf q_1^*;\\
+N(\mathbf q_1\mathbf q_2)=N(\mathbf q_1)N(\mathbf q_2).
+\end{gathered}
+\end{equation*}
+Thus the map \(\mathbf q\mapsto\mathbf q^*\) is an \emph{antiautomorphism} of the algebra \(\mathbb H\), reversing the order of factors, while the map \(\mathbf q\mapsto N(\mathbf q)\) is a homomorphism from the multiplicative group \(\mathbb H^*\) to \(\mathbb R^*\) with kernel
+
+\begin{equation}\label{book:equation:1:1:13:1}
+\mathrm{Sp}(1):=\operatorname{Ker}N=\{\mathbf q\in\mathbb H\mid N(\mathbf q)=1\}.
+\end{equation}
+The group \(\mathrm{Sp}(1)\) is called the \emph{symplectic group}. It is directly related to the linear symplectic groups \(\mathrm{Sp}(2n,\mathfrak K)\), which were discussed briefly in \mbox{[IA II]}. We will leave that relationship aside here.
+
+It follows from \eqref{book:equation:1:1:10:1}, \eqref{book:equation:1:1:11:1}, and \eqref{book:equation:1:1:13:1} that the group \(\mathrm{Sp}(1)\) is topologically equivalent to the sphere in this particular four-dimensional space \(\mathbb H\). We saw the analogous property of the group \(\mathrm{SU}(2)\) in subsection \ref{book:subsection:1:1:2}. We can connect these two observations directly. Consider the map \(\Gamma:\mathbb H\longrightarrow M_2(\mathbb C)\) that assigns to each quaternion \(\mathbf q=c+c'\mathbf j\) of the form \eqref{book:equation:1:1:10:1} the complex matrix\footnote{\label{trnote:quaternion-complex-coordinate-order}Translator’s note. The source puts \(c'\) to the right of \(\mathbf j\). Page 15 and equation \eqref{book:equation:1:1:14:1} use \(c'=\gamma+i\delta\) on the left. The formulas for conjugation and for the linearity of \(\Gamma\) on this page both use real scalars \(\mu_1,\mu_2\).}
+
+\begin{equation}\label{book:equation:1:1:14:1}
+\Gamma(\mathbf q)=\begin{pmatrix}\alpha+i\beta&\gamma+i\delta\\-(\gamma-i\delta)&\alpha-i\beta\end{pmatrix}
+=\begin{pmatrix}c&c'\\-\overline{c'}&\overline c\end{pmatrix}.
+\end{equation}
+Clearly,
+
+\begin{equation*}
+\begin{gathered}
+\Gamma(\mu_1\mathbf q_1+\mu_2\mathbf q_2)=\mu_1\Gamma(\mathbf q_1)+\mu_2\Gamma(\mathbf q_2),\\
+\Gamma(\mathbf q_1\mathbf q_2)=\Gamma(\mathbf q_1)\Gamma(\mathbf q_2),\qquad \Gamma(\mathbf 1)=E
+\end{gathered}
+\end{equation*}
+these are properties of a \emph{linear representation} over \(\mathbb C\) in the general sense in which the term will be defined later. Recall that in [IA I, Chapter 5], complex numbers were first represented algebraically by matrices of the form \(\begin{pmatrix}a&b\\-b&a\end{pmatrix}\in M_2(\mathbb R)\).
+
+It follows from \eqref{book:equation:1:1:14:1} that
+
+\begin{equation*}
+\Gamma(\mathrm{Sp}(1))=\left\{\begin{pmatrix}c&c'\\-\overline{c'}&\overline c\end{pmatrix}\ \middle|\ |c|^2+|c'|^2=1\right\}=\mathrm{SU}(2),
+\end{equation*}
+so \(\Gamma\) gives an isomorphism between \(\mathrm{SU}(2)\) and \(\mathrm{Sp}(1)\). We obtain the desired epimorphism \(\mathrm{Sp}(1)\longrightarrow\mathrm{SO}(3)\) as follows. To each quaternion \(\mathbf q\) of unit norm we assign the map \(\Psi_{\mathbf q}:\mathbb H\longrightarrow\mathbb H\) by setting
+
+\begin{equation}\label{book:equation:1:1:15:1}
+\Psi_{\mathbf q}(\mathbf p)=\mathbf{qpq}^{-1}.
+\end{equation}
+\OriginalParagraphAnchor{017}%
+Since \(\mathbf q^{-1}=\mathbf q^*\) (see \eqref{book:equation:1:1:12:1}), we have
+
+\begin{equation*}
+\Psi_{\mathbf q}(\mathbf p^*)=\mathbf q\mathbf p^*\mathbf q^{-1}
+=(\mathbf q^{-1})^*\mathbf p^*\mathbf q^*
+=(\Psi_{\mathbf q}(\mathbf p))^*.
+\end{equation*}
+If \(\mathbf p^*=-\mathbf p\), so that the quaternion is pure, then \((\Psi_{\mathbf q}(\mathbf p))^*=\Psi_{\mathbf q}(\mathbf p^*)=-\Psi_{\mathbf q}(\mathbf p)\). Hence the subspace \(\mathbb H^-\) of pure quaternions is invariant under \(\Psi_{\mathbf q}\). This gives us a linear operator
+
+\begin{equation*}
+\Psi_{\mathbf q}:\mathbb H^-\longrightarrow\mathbb H^-.
+\end{equation*}
+It follows directly from \eqref{book:equation:1:1:15:1} that \(\Psi_{\mathbf q_1\mathbf q_2}=\Psi_{\mathbf q_1}\Psi_{\mathbf q_2}\), so the elements of \(\mathrm{Sp}(1)\) are represented by matrices of order three.
+
+\begin{equation*}
+\Psi_{\mathbf q}(x_1\mathbf i+x_2\mathbf j+x_3\mathbf k)
+=y_1\mathbf i+y_2\mathbf j+y_3\mathbf k;\qquad
+y_\mu=\sum_{\nu=1}^3 a_{\mu\nu}x_\nu.
+\end{equation*}
+Identify three-dimensional Euclidean space \(\mathbb R^3\) with the space of purely imaginary quaternions.
+
+\begin{equation*}
+\mathbb R^3\simeq\mathbb H^-,\qquad |\mathbf p|^2:=N(\mathbf p)\quad (\mathbf p\in\mathbb H^-).
+\end{equation*}
+With this definition of the squared length \(|\mathbf p|^2\), we have
+
+\begin{equation*}
+|\Psi_{\mathbf q}(\mathbf p)|^2=N(\Psi_{\mathbf q}(\mathbf p))
+=N(\mathbf q)|\mathbf p|^2N(\mathbf q^{-1})=|\mathbf p|^2,
+\end{equation*}
+since by assumption \(N(\mathbf q)=1\). Thus \(\Psi_{\mathbf q}\) is a length-preserving linear operator, and we have a homomorphism \(\Psi:\mathrm{Sp}(1)\longrightarrow\mathrm O(3)\). Recall that \(\Psi_{\mathbf q}=\mathcal E\) holds precisely when \(\mathbf q=\pm\mathbf 1\), so \(\operatorname{Ker}\Psi=\{\pm\mathbf 1\}\).
+
+Recall now that \(\mathrm{Sp}(1)\sim S^3\). Every point \(\mathbf q\in S^3\) can be joined to the point \(\mathbf 1\) by a smooth curve \(\mathbf r(t)\), so \(\Psi_{\mathbf r(t)}\) is a curve joining \(\Psi_{\mathbf q}\) to the identity operator \(\Psi_{\mathbf 1}\). The determinant \(\det\) is a continuous function of the operator depending on \(t\). Since \(\det\Psi_{\mathbf 1}=1\), it follows that \(\det\Psi_{\mathbf r(t)}=1\). In particular, \(\det\Psi_{\mathbf q}=1\). Hence \(\Psi(\mathrm{Sp}(1))\subset\mathrm{SO}(3)\).
+
+It remains to show that \(\Psi\) is surjective. To this end, we exhibit the matrices in \eqref{book:equation:1:1:1:1} as images.
+
+\BookHangingLabel{0}{a)}\(\mathbf q=\cos\dfrac{\theta}{2}\mathbf 1+\sin\dfrac{\theta}{2}\mathbf i\Longrightarrow\Psi_{\mathbf q}(\mathbf i)=\mathbf i\), so the axis \(\mathbf i\) in \(\mathbb R^3\) is invariant under this transformation. Since
+\begin{equation*}
+\begin{aligned}
+\Psi_{\mathbf q}(\mathbf j)=
+\left(\cos\frac\theta2\mathbf 1+\sin\frac\theta2\mathbf i\right)\mathbf j
+\left(\cos\frac\theta2\mathbf 1-\sin\frac\theta2\mathbf i\right)
+&=\cos\theta\,\mathbf j+\sin\theta\,\mathbf k,\\
+\Psi_{\mathbf q}(\mathbf k)&=-\sin\theta\,\mathbf j+\cos\theta\,\mathbf k,
+\end{aligned}
+\end{equation*}
+the operator \(\Psi_{\mathbf q}\) corresponds to the matrix \(C_\theta\). Similarly, if \(\mathbf q=\cos\dfrac{\varphi}{2}\mathbf 1+\sin\dfrac{\varphi}{2}\mathbf k\), then \(\Psi_{\mathbf q}\) corresponds to the matrix \(B_\varphi\) of the rotation about the axis \(\mathbf k\).
+
+This proves the following result.
+
+\BookStatementStart\BookPrimedStatement{theorem}{book:statement:1:1:theorem:1-prime}{0}{′}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{The map \(\Psi\) (respectively \(\Psi\Gamma^{-1}\)) is a homomorphism from \(\mathrm{Sp}(1)\) (respectively \(\mathrm{SU}(2)\)) onto \(\mathrm{SO}(3)\), with kernel \(\{\pm\mathbf 1\}\) (respectively \(\{\pm E\}\)).}
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\OriginalAnchor{018}
+\BookExerciseStart{1}{}{book:statement:1:1:exercise:1}Using the geometric realization of \(\mathrm{SU}(2)\), show that
+
+\begin{equation*}
+(0,1,0,0)*(0,0,1,0)=(0,0,0,1)\ne(0,0,1,0)*(0,1,0,0)
+\end{equation*}
+\BookExerciseContinue{}for multiplication of points on \(S^3\). The same points \((0,1,0,0)\), \((0,0,1,0)\) commute when regarded as points of \(\mathbb{RP}^3\).
+
+\BookExerciseStart{2}{}{book:statement:1:1:exercise:2}Show that if we differentiate the entries of the unitary matrices
+
+\begin{equation*}
+\begin{gathered}
+K_1(t)=\begin{pmatrix}\cos\frac t2&i\sin\frac t2\\ i\sin\frac t2&\cos\frac t2\end{pmatrix},\qquad
+K_2(t)=\begin{pmatrix}\cos\frac t2&-\sin\frac t2\\ \sin\frac t2&\cos\frac t2\end{pmatrix},\\
+K_3(t)=\begin{pmatrix}e^{it/2}&0\\0&e^{-it/2}\end{pmatrix}
+\end{gathered}
+\end{equation*}
+\BookExerciseContinue{}with respect to \(t\) and then set \(t=0\), we obtain the matrices
+
+\begin{equation*}
+K_1=\frac i2\begin{pmatrix}0&1\\1&0\end{pmatrix}=\frac i2h_1,\quad
+K_2=\frac i2\begin{pmatrix}0&i\\-i&0\end{pmatrix}=\frac i2h_2,\quad
+K_3=\frac i2\begin{pmatrix}1&0\\0&-1\end{pmatrix}=\frac i2h_3,
+\end{equation*}
+\BookExerciseContinue{}which form a basis of the space \(M_2^-\) of \emph{skew-Hermitian matrices}
+
+\begin{equation*}
+K=\begin{pmatrix}ik_3&-k_2+ik_1\\k_2+ik_1&-ik_3\end{pmatrix},
+\qquad k_j\in\mathbb R,
+\end{equation*}
+\BookExerciseContinue{}with zero trace: \(K^*=-K\), \(\operatorname{tr}K=0\).
+
+\BookExerciseStart{3}{}{book:statement:1:1:exercise:3}The \emph{quaternion units} \(\mathbf i,\mathbf j,\mathbf k\) generate an interesting subgroup of \(\mathrm{Sp}(1)\), the \emph{quaternion group} \(Q_8\) of order 8, which plays a notable role in various problems. How is \(Q_8\) related to the matrices
+
+\begin{equation*}
+\pm\begin{pmatrix}1&0\\0&1\end{pmatrix},\quad
+\pm\begin{pmatrix}i&0\\0&-i\end{pmatrix},\quad
+\pm\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad
+\pm\begin{pmatrix}0&i\\i&0\end{pmatrix}?
+\end{equation*}
+\BookExerciseStart{4}{}{book:statement:1:1:exercise:4}Can one construct an associative division algebra \(A\) over \(\mathbb R\) of dimension 3 that contains \(\mathbb C\) as a subalgebra?
+
+\BookExerciseStart{5}{}{book:statement:1:1:exercise:5}The excitement over the discovery of quaternions led to the creation of a society of enthusiasts for quaternionic functions, conceived as analogues of functions of a complex variable. This line of inquiry yielded few major results. Quaternions have a direct bearing on mathematical physics, as can be seen in part by introducing the differential operator
+
+\begin{equation*}
+\nabla=\mathbf i\frac{\partial}{\partial x}+\mathbf j\frac{\partial}{\partial y}+\mathbf k\frac{\partial}{\partial z}
+\end{equation*}
+\BookExerciseContinue{}on scalar functions and vector fields on an open set in \(\mathbb R^3\), writing vector fields as pure-quaternion-valued functions. Assume the functions have the required continuous partial derivatives. The following relations hold.\footnote{\label{trnote:quaternion-differential-operator-domain}Translator’s note. The three-dimensional space is the space of pure-quaternion values. The corresponding function space is generally infinite-dimensional. The calculation of \(\nabla^2t\) uses equality of mixed second partials.}
+
+\begin{equation*}
+\nabla t=\mathbf i\frac{\partial t}{\partial x}+\mathbf j\frac{\partial t}{\partial y}+\mathbf k\frac{\partial t}{\partial z}
+\end{equation*}
+\BookExerciseContinue{}is the gradient of the scalar \(t\).
+
+\begin{equation*}
+\nabla^2t=-\Delta t=-\left(\frac{\partial^2t}{\partial x^2}+\frac{\partial^2t}{\partial y^2}+\frac{\partial^2t}{\partial z^2}\right)
+\end{equation*}
+\BookExerciseContinue{}\OriginalAnchor{019}is an expression from potential theory.
+
+\begin{equation*}
+\begin{aligned}
+\nabla(\underbrace{\mathbf i u+\mathbf j v+\mathbf k w}_{\text{field}})
+&=-\Bigl(\underbrace{\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}+\frac{\partial w}{\partial z}}_{\text{divergence of the field}}\Bigr)\\
+&\quad+\underbrace{\mathbf i\Bigl(\frac{\partial w}{\partial y}-\frac{\partial v}{\partial z}\Bigr)
++\mathbf j\Bigl(\frac{\partial u}{\partial z}-\frac{\partial w}{\partial x}\Bigr)
++\mathbf k\Bigl(\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}\Bigr)}_{\text{curl of the field}}.
+\end{aligned}
+\end{equation*}
+\BookExerciseContinue{}Carry out all the necessary calculations using the rules of multiplication in the algebra of quaternions.
+
+\setcounter{section}{1}
+\section[\BookHeading{Cosets of a Subgroup}{Cosets of a Subgroup}]{Cosets of a Subgroup}
+\BookSectionLabel{book:section:1:2}
+\setcounter{subsection}{0}
+\subsection[\BookHeading{Elementary Properties}{Elementary Properties}]{Elementary Properties}
+\label{book:subsection:1:2:1}
+Let \(G\), \(G'\) be arbitrary groups with identity elements \(e\), \(e'\). The definition of a homomorphism \(f:G\longrightarrow G'\) and the many examples we considered in [IA I, IA II] show that \(\operatorname{Ker} f\) is a subgroup of \(G\) and that \(x(\operatorname{Ker} f)=(\operatorname{Ker} f)x\) for \(x\in G\).\footnote{\label{trnote:kernel-domain}Translator’s note. The source reads \(f\) here. The kernel of \(f:G\to G'\) is a subgroup of its domain \(G\).}
+
+\BookStatementStart\BookStatementLabel{book:statement:1:2:definition:unnumbered:p19}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} A subgroup \(K\subset G\) is called \emph{normal} in \(G\) if
+
+\begin{equation*}
+xKx^{-1}=K\qquad\forall x\in G.
+\end{equation*}
+Thus \emph{kernels of homomorphisms are always normal subgroups}. We will appreciate the significance of this fact a little later. For now, observe that a subgroup of \(G\) can fail to be normal. For example, in \(S_3\) the cyclic subgroup \(\langle(123)\rangle=A_3\) is normal, while \(\langle(12)\rangle=\{e,(12)\}\) fails this condition. The term “nonnormal subgroup” is best avoided for \(\langle(12)\rangle\).
+
+Notice that every element of the set
+
+\begin{equation*}
+a\operatorname{Ker} f=\{ab\mid b\in\operatorname{Ker} f\},\qquad a\in G,
+\end{equation*}
+is mapped to the same element \(f(a)\) of the group \(G'\), since \(f(ab)=f(a)f(b)=f(a)e'=f(a)\). Conversely, if \(f(g)=f(a)\), then \(f(a^{-1}g)=f(a^{-1})f(g)=f(a)^{-1}f(g)=e'\), so \(a^{-1}g=b\in\operatorname{Ker} f\) and \(g=ab\in a\operatorname{Ker} f\). This suggests partitioning \(G\) into subsets of the form \(a\operatorname{Ker} f\). Let us study such a partition in general, independently of homomorphisms.
+
+\BookStatementStart\BookStatementLabel{book:statement:1:2:definition:unnumbered:p19:2}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} Let \(H\) be a subgroup of the group \(G\). A \emph{left coset of \(G\) with respect to the subgroup \(H\)} (for short, of \(G\) with respect to \(H\)) is a set \(gH\) of elements of the form \(gh\), where \(g\) is a fixed element of \(G\) and \(h\) ranges over all the elements of \(H\). The element \(g\) is called a \emph{representative} of the coset \(gH\).
+
+\OriginalParagraphAnchor{020}%
+\emph{Right cosets} \(Hg\) are defined similarly. Some authors interchange our conventions for left and right cosets. What matters is to use one convention consistently. If \(H=\operatorname{Ker} f\) is the kernel of a homomorphism, then \(gH=Hg\) because \(H\) is normal in \(G\). The subgroup \(H=He=eH\) is itself a coset, and it is the only coset that is a subgroup. Indeed, if \(gH\) is a subgroup, then \(e\in gH\), so \(e=gh\), \(g=h^{-1}\) and \(gH=h^{-1}H=H\).
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:2:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{Two left cosets of \(G\) with respect to \(H\) are either equal or disjoint. The partition of \(G\) into left cosets with respect to \(H\) defines an equivalence relation on \(G\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Suppose the cosets \(g_1H\) and \(g_2H\) have a common element \(a=g_1h_1=g_2h_2\). Then \(g_2=g_1h_1h_2^{-1}\), and any element \(g_2h\) of the coset \(g_2H\) has the form \(g_1h_1h_2^{-1}h=g_1h'\), where \(h'=h_1h_2^{-1}h\in H\). Thus \(g_2H\subset g_1H\). Similarly, every element of \(g_1H\) lies in \(g_2H\), so \(g_1H=g_2H\).
+
+Since any given element \(g\in G\) lies in \(gH\), the argument shows that \(G\) is the union of disjoint left cosets with respect to \(H\):
+
+\begin{equation*}
+G=\bigcup_i g_iH.
+\end{equation*}
+By the general principle explained in [IA I, Chapter 1, § 6], this partition induces an equivalence relation on \(G\). It is given by
+
+\begin{equation*}
+a\sim b\Longleftrightarrow a^{-1}b\in H.
+\end{equation*}
+One can also check reflexivity, symmetry, and transitivity directly. We have \(a\sim a\) since \(a^{-1}a=e\in H\). For symmetry, \(a\sim b\Longleftrightarrow a^{-1}b=h\Longleftrightarrow b^{-1}a=h^{-1}\in H\Longleftrightarrow b\sim a\). For transitivity, \(a\sim b\), \(b\sim c\Longrightarrow b^{-1}a=h_1\), \(c^{-1}b=h_2\Longrightarrow c^{-1}a=c^{-1}bh_1=h_2h_1\in H\Longrightarrow a\sim c\). \BookProofEnd{}
+
+The analogous assertion holds for right cosets.
+
+A decomposition into cosets arises naturally in permutation groups. Let \(G=S_n\), for example, be the symmetric group acting on the set \(\Omega=\{1,2,\ldots,\allowbreak n\}\). Write \(H\) for the set of elements \(\pi\in S_n\) such that \(\pi(n)=n\). One readily checks that \(H\) is a subgroup of \(S_n\) that can be identified with \(S_{n-1}\). Let \(\tau_0=e\) and let \(\tau_i=(i,n)\) be the transposition sending \(n\) to \(i\) (\(i=1,2,\ldots,\allowbreak n-1\)). Then
+
+\begin{equation*}
+S_n=\bigcup_{k=0}^{n-1}\tau_kS_{n-1}.
+\end{equation*}
+\OriginalParagraphAnchor{021}%
+Consider the decompositions of \(S_3\) into left and right cosets with respect to the subgroup \(\langle(12)\rangle=S_2\):
+
+\begin{equation*}
+S_3=\{e,(12)\}\cup\{(13),(123)\}\cup\{(23),(132)\},
+\end{equation*}
+\begin{equation*}
+S_3=\{e,(12)\}\cup\{(13),(132)\}\cup\{(23),(123)\}.
+\end{equation*}
+The set of left cosets \(gS_2\) differs from the set of right cosets \(S_2g'\). Nevertheless, there is always a bijection between the sets \(\{gH\}\) and \(\{Hg'\}\) given by
+
+\begin{equation*}
+x=gh\in gH\Longleftrightarrow x^{-1}=h^{-1}g^{-1}\in Hg^{-1}.
+\end{equation*}
+Indeed, if \(h_1g_1^{-1}=h_2g_2^{-1}\), for example, then \(g_1=g_2h_2^{-1}h_1\) and \(g_1H=g_2H\). In particular, \emph{if \(\{e,x,y,z,\ldots\}\) is a set of representatives of the left cosets (respectively, the right cosets), then \(\{e,x^{-1},y^{-1},z^{-1},\ldots\}\) is a set of representatives of the right cosets (respectively, the left cosets). The two sets have the same cardinality.} \BookProofEnd{}
+
+For the set of all left cosets of \(G\) with respect to \(H\), we use the notation \(G/H\) (or \((G/H)_l\) when we need to consider it alongside the set \((G/H)_r\) of right cosets of \(G\) with respect to \(H\)). The cardinality \(\operatorname{Card}G/H\) of this set is called the \emph{index of the subgroup \(H\) in \(G\)}. For it we use the special notation \((G:H)\), which fits well with the notation \((G:e)\) for the order \(|G|\) of the group \(G\) (the number of cosets of the trivial subgroup). Since the map \(H\longrightarrow gH\) is bijective (recall the proof of Cayley’s theorem and the map \(L_g\)), we have \(\operatorname{Card}gH=(H:e)\). This gives the formula
+
+\begin{equation*}
+(G:e)=(G:H)(H:e),
+\end{equation*}
+from which the classical theorem follows.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:2:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue} (Lagrange).} \emph{The order of a finite group is divisible by the order of each of its subgroups.}
+
+\BookStatementStart\BookStatementLabel{book:statement:1:2:corollary:unnumbered:p21}{Corollary}\textbf{\BookStatementHead{result}{Corollary.}} \emph{The order of every element divides the order of the group. A group of prime order \(p\) is always cyclic and is unique up to isomorphism.}
+
+Indeed, the order of any element \(g\in G\) equals the order of the cyclic subgroup \(\langle g\rangle\) it generates [IA I, Chapter 4, § 2, Theorem 2]. Now suppose \(|G|=p\) is prime and \(H\) is a nontrivial subgroup. Since \(p\) is divisible by \(|H|\), we have \(|H|=p\) and hence \(H=G\). Thus \(G\) is the cyclic subgroup generated by any element \(g\ne e\). All cyclic groups of a given order are isomorphic [IA I, Chapter 4, § 2, Theorem 3], which proves uniqueness. \BookProofEnd{}
+
+\OriginalParagraphAnchor{022}%
+Lagrange’s theorem makes it tempting, for each divisor \(m\) of the order \(n\) of a group \(G\), to look in \(G\) for a subgroup of order \(m\). In general, the conclusion is unwarranted. Interested readers may check that the alternating group \(A_4\) of order 12 has no subgroup of order 6 (everyone else must demonstrate this on the exam). The converse of Lagrange’s theorem does hold in some groups, as we will now see.
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{The Structure of Cyclic Groups}{The Structure of Cyclic Groups}]{The Structure of Cyclic Groups}
+\label{book:subsection:1:2:2}
+We already know from \mbox{[IA I]} that all cyclic groups of the same order are isomorphic and that the order of an element in any group equals the order of the cyclic subgroup it generates. In fact, the following holds.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:2:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{Every subgroup of a cyclic group is cyclic. The subgroups of the infinite cyclic group \((\mathbb Z,+)\) are precisely the groups \((m\mathbb Z,+)\), with \(m\) a nonnegative integer, and the subgroups of a cyclic group of order \(q\) are in bijection with the (positive) divisors \(d\) of \(q\).}\footnote{\label{trnote:infinite-cyclic-trivial-subgroup}Translator’s note. The list also includes the trivial subgroup \(\{0\}\) at \(m=0\). The argument below for an infinite cyclic group treats its nonzero subgroups.}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} For a change, we use additive notation for an arbitrary cyclic group \(A=\langle a\rangle\). Every element then has the form \(ka\), where \(k\in\mathbb Z\), or \(k=0,1,\ldots,\allowbreak q-1\) if \(A\) is a finite group of order \(q\). Let \(B\) be a nontrivial subgroup of \(A\). If \(ka\in B\) for some \(k\ne 0\), then \(-ka\in B\) as well. Among all elements \(ka\in B\) with positive \(k\), choose \(ma\) with the least \(m\).
+
+Writing any \(k>0\) as \(k=lm+r\), \(0\leqslant r<m\), we see that \(ka\in B\) implies \(ra=ka-l(ma)\in B\), so \(r=0\). Consequently, \(B=\langle ma\rangle\) is cyclic.
+
+All infinite cyclic groups are isomorphic to \((\mathbb Z,+)\). In this case either \(1\) or \(-1\) can serve as a generator. By what we have proved, every subgroup of \((\mathbb Z,+)\) is determined by a positive integer \(m\) and has the form
+
+\begin{equation*}
+m\mathbb Z=\langle m\cdot 1\rangle=\{0,\pm m,\pm 2m,\ldots\}.
+\end{equation*}
+All these nonzero subgroups are clearly infinite.
+
+Now let \(\langle a\rangle=\{0,a,\ldots,\allowbreak (q-1)a\}\) with \(qa=0\). We know that \(B=\{0,ma,2ma,\ldots\}\) with \(m\in\mathbb N\), and that \(sa\in B\), \(s\in\mathbb N\Longrightarrow s=mt\). We claim that \(m\) divides \(q\). Indeed, let \(q=dm+r\) with \(0\leqslant r<m\). Then
+
+\begin{equation*}
+0=qa=d(ma)+ra,
+\end{equation*}
+so \(ra=-d(ma)\in B\). The minimality of \(m\) forces \(r=0\), giving \(q=dm\). Thus
+
+\begin{equation*}
+B=\{0,ma,2ma,\ldots,(d-1)ma\}=mA
+\end{equation*}
+\OriginalParagraphAnchor{023}%
+is a subgroup of \(A\) of order \(d\). As \(m\) ranges over all positive divisors of \(q\), so does \(d\), and we obtain exactly one subgroup for each order \(d\) dividing \(q\). \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:1:2:corollary:unnumbered:p23}{Corollary}\textbf{\BookStatementHead{result}{Corollary.}} \emph{In a cyclic group \(\langle a\rangle\) of order \(q\), the subgroup of order \(d\), where \(d\mid q\), consists exactly of the elements \(b\in\langle a\rangle\) such that \(db=0\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} If \(dm=q\) and \(b\in B=mA\), then \(db=0\). Conversely, suppose \(b=la\in\langle a\rangle\) and \(db=0\). The condition \(dla=0\) implies \(dl=qk=dmk\). Hence \(l=mk\) and \(b=la=k(ma)\in mA\). \BookProofEnd{}\footnote{\label{trnote:cyclic-annihilation-implication}Translator’s note. The forward implication assumes both \(dm=q\) and \(b\in B=mA\). Write \(b=kma\) to obtain \(db=kqa=0\).}
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:1:2:exercise:1}Prove that a subgroup of index 2 in any group is necessarily normal.
+
+\BookExerciseStart{2}{}{book:statement:1:2:exercise:2}Use Exercise \ref{book:statement:1:2:exercise:1} to try to prove that, up to isomorphism, \(S_3\) is the only nonabelian group of order 6.
+
+\setcounter{section}{2}
+\section[\BookHeading{Group Actions on Sets}{Group Actions on Sets}]{Group Actions on Sets}
+\BookSectionLabel{book:section:1:3}
+\setcounter{subsection}{0}
+\subsection[\BookHeading{Homomorphisms \(G\longrightarrow S(\Omega)\)}{Homomorphisms G \texorpdfstring{\ensuremath{\to}}{→} S(\textbackslash{}Omega)}]{Homomorphisms \(G\longrightarrow S(\Omega)\)}
+\label{book:subsection:1:3:1}
+Our study of group theory began in [IA I, Chapter 4] with examples of transformation groups, that is, subgroups of the group \(S(\Omega)\) of all bijections from a set \(\Omega\) to itself. This approach reflects both the historical development of group theory and the importance of transformation groups in other branches of mathematics. Abstract group theory, which arose later in the first half of the twentieth century, has moved well beyond transformation groups, but many of its concepts still bear the imprint of this earlier period. Most of these concepts have their origins in the idea of a \emph{realization (representation)} of a given group \(G\) in \(S(\Omega)\), where \(\Omega\) is a suitably chosen set. We take a realization of \(G\) in \(S(\Omega)\) to be any homomorphism \(\Phi:G\longrightarrow S(\Omega)\). If \(\Phi_g\) is the transformation in \(S(\Omega)\) corresponding to \(g\in G\), then \(\Phi_e=e_{\Omega}\) is the identity transformation \(\Omega\longrightarrow\Omega\) and \(\Phi_{gh}=\Phi_g\circ\Phi_h\) for \(g,h\in G\). The image \(\Phi_g(x)\) of a point (element) \(x\in\Omega\) under the transformation \(\Phi_g\) is often written simply as \(gx\). We may thus speak of the map \((g,x)\mapsto gx\) from the Cartesian product \(G\times\Omega\) to \(\Omega\). Writing \(g\circ x\) or \(g*x\) would distinguish this operation from multiplication in \(G\), but the distinction is usually clear from context. The properties of the transformation \(\Phi_g\) just noted can be written as follows.
+
+\BookHangingLabel{0}{i)}\(ex=x\) for \(x\in\Omega\).
+
+\BookHangingLabel{0}{ii)}\((gh)x=g(hx)\) for \(g,h\in G\).\footnote{\label{trnote:group-action-axiom-domain}Translator’s note. The source gives \(g,h\in\Omega\). Here \(g\) and \(h\) are group elements and \(x\) is the point of \(\Omega\).}
+
+Whenever a map \((g,x)\mapsto gx\) from the Cartesian product \(G\times\Omega\) to \(\Omega\) satisfies i) and ii), we say that the group \emph{acts} (on the left) on the set \(\Omega\) and that \(\Omega\) is a
+\OriginalAnchor{024}
+\(G\)-set. Conversely, given a \(G\)-set \(\Omega\), the formula
+
+\begin{equation*}
+\Phi_g(x)=gx,\qquad x\in\Omega,
+\end{equation*}
+defines a map for each \(g\in G\), namely \(\Phi_g:\Omega\longrightarrow\Omega\). It follows from i) and ii) that \(\Phi:g\mapsto\Phi_g\) is a homomorphism from \(G\) to \(S(\Omega)\). We also say, especially when \(|\Omega|<\infty\), that the action of \(G\) on \(\Omega\) gives a \emph{permutation representation} \((\Phi,\Omega)\) \emph{of the group \(G\)}. The kernel \(\operatorname{Ker}\Phi\) is called the \emph{kernel of the action} of \(G\). If \(\Phi\) is a monomorphism (equivalently, if \(gx=x\quad\forall x\in\Omega\Longrightarrow g=e\)), we call the action of \(G\) on \(\Omega\) a faithful action.
+
+\BookStatementStart\BookStatementLabel{book:statement:1:3:remark:unnumbered}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} Every action of \(G\) on \(\Omega\) induces an action of \(G\) on \(\Omega^k=\Omega\times\ldots\times\Omega\) by the natural rule \(g(x_1,\ldots,\allowbreak x_k)=(gx_1,\ldots,\allowbreak gx_k)\). It also induces an action of \(G\) on the set \(\mathcal P(\Omega)\) of all subsets (see [IA I, Chapter 1, § 5, Exercise 4]). Set \(g\varnothing=\varnothing\), and if \(T\) is a nonempty subset of \(\Omega\), set \(gT=\{gt\mid t\in T\}\). Properties i) and ii) follow directly. The sets \(T\) and \(gT\) clearly have the same cardinality, so \(G\) acts on the subsets of each fixed cardinality.
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{Orbits and Stabilizers of Points}{Orbits and Stabilizers of Points}]{Orbits and Stabilizers of Points}
+\label{book:subsection:1:3:2}
+Two points \(x,x'\in\Omega\) are called \emph{equivalent} under the group \(G\) acting on \(\Omega\) if \(x'=gx\) for some \(g\in G\). Reflexivity, symmetry, and transitivity follow readily from i) and ii) (see Subsection \ref{book:subsection:1:3:1}). Thus we have an equivalence relation that partitions \(\Omega\) into disjoint equivalence classes. These classes are called \emph{\(G\)-orbits}. It is natural to denote the orbit containing \(x_0\in\Omega\) by \(G(x_0)\). Thus \(G(x_0)=\{gx_0\mid g\in G\}\). Other notations are also used to emphasize features of a particular action of \(G\) on \(\Omega\). The notion of an orbit comes from geometry. For example, if \(G=\mathrm{SO}(2)\) is the group of rotations of the plane about the origin \(O\), then the orbit of a point \(P\) is the circle centered at \(O\) and passing through \(P\), and the set \(\Omega=\mathbb R^2\) is the union of concentric circles, including the circle of radius zero (the point \(O\)). We have already used the notion of an orbit in [IA I, Chapter 4] to decompose a permutation \(\pi\in S_n\) into a product of disjoint cycles. The group \(G\) there was the cyclic group \(\langle\pi\rangle\).
+
+Fix a point \(x_0\) in \(\Omega\) and consider the set
+
+\begin{equation*}
+\operatorname{St}(x_0)=\{g\in G\mid gx_0=x_0\}\subset G.
+\end{equation*}
+Since \(ex_0=x_0\) and \(g,h\in\operatorname{St}(x_0)\Longrightarrow gh^{-1}\in\operatorname{St}(x_0)\), the set \(\operatorname{St}(x_0)\) is a subgroup of \(G\). It is called the \emph{stabilizer subgroup}, or simply the \emph{stabilizer}, in \(G\) of the point \(x_0\in\Omega\), and is often denoted by \(G_{x_0}\). For the action of \(\mathrm{SO}(2)\) on \(\mathbb R^2\) considered above, we have \(\operatorname{St}(O)=\)
+\OriginalAnchor{025}
+\(\mathrm{SO}(2)\) and \(\operatorname{St}(P)=e\) if \(P\ne O\). In general,
+
+\begin{equation*}
+gx_0=g'x_0\Longleftrightarrow g^{-1}g'\in\operatorname{St}(x_0)\Longleftrightarrow g'\in g\operatorname{St}(x_0).
+\end{equation*}
+Thus the left cosets \(g\operatorname{St}(x_0)\) of \(G\) with respect to the stabilizer \(\operatorname{St}(x_0)\) are in bijection with the points of the orbit \(G(x_0)\). In particular,
+
+\begin{equation}\label{book:equation:1:3:1:1}
+\operatorname{Card}G(x_0)=\operatorname{Card}\bigl(G/\operatorname{St}(x_0)\bigr)=\bigl(G:\operatorname{St}(x_0)\bigr).
+\end{equation}
+Here, as before, \(G/\operatorname{St}(x_0)\) is the quotient set of \(G\) by \(\operatorname{St}(x_0)\), and \((G:\operatorname{St}(x_0))\) is the index of \(\operatorname{St}(x_0)\) in \(G\). The cardinality \(\operatorname{Card}G(x_0)\) is often called the \emph{length of the \(G\)-orbit of the point} \(x_0\). It follows from \eqref{book:equation:1:3:1:1} and Lagrange’s theorem that \emph{the length of any orbit under a finite group \(G\) divides the order of the group}.
+
+Observe also that the point \(x_0\) on the right-hand side of \eqref{book:equation:1:3:1:1} may be replaced by any \(x_0'\in G(x_0)\). Indeed,
+
+\begin{equation*}
+\operatorname{Card}G(x_0)=\operatorname{Card}G(x_0')=\bigl(G:\operatorname{St}(x_0')\bigr).
+\end{equation*}
+We can make a stronger assertion about stabilizers. Suppose \(x_0'=gx_0\). Then
+
+\begin{equation*}
+\operatorname{St}(x_0')gx_0=\operatorname{St}(x_0')x_0'=x_0'=gx_0,
+\end{equation*}
+so \(g^{-1}\operatorname{St}(x_0')gx_0=x_0\), that is,
+
+\begin{equation*}
+g^{-1}\operatorname{St}(x_0')g\subset\operatorname{St}(x_0).
+\end{equation*}
+Similarly,
+
+\begin{equation*}
+g\operatorname{St}(x_0)g^{-1}\subset\operatorname{St}(x_0'),
+\end{equation*}
+since
+
+\begin{equation*}
+\operatorname{St}(x_0)g^{-1}x_0'=\operatorname{St}(x_0)x_0=x_0=g^{-1}x_0'.
+\end{equation*}
+Thus we have the equality
+
+\begin{equation*}
+\operatorname{St}(x_0')=g\operatorname{St}(x_0)g^{-1}=\{ghg^{-1}\mid h\in\operatorname{St}(x_0)\}.
+\end{equation*}
+Following the terminology of Example \ref{book:statement:1:3:example:1} below, we say that two subgroups \(H\), \(H'\subseteq G\) are \emph{conjugate} if \(H'=gHg^{-1}\) for some \(g\in G\). We summarize our results in a theorem.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:3:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{Let a group \(G\) act on a set \(\Omega\). If two points \(x_0,x_0'\in\Omega\) lie in the same orbit, then their stabilizers are conjugate}:
+
+\begin{equation*}
+x_0'=gx_0\Longrightarrow\operatorname{St}(x_0')=g\operatorname{St}(x_0)g^{-1}.
+\end{equation*}
+\emph{If, furthermore, \(G\) is a finite group and}
+
+\begin{equation*}
+\Omega=\Omega_1\cup\Omega_2\cup\ldots\cup\Omega_r
+\end{equation*}
+\OriginalParagraphAnchor{026}%
+\emph{is a partition of \(\Omega\) into finitely many orbits with representatives \(x_1,x_2,\ldots,\allowbreak x_r\), then}
+
+\begin{equation}\label{book:equation:1:3:2:1}
+|\Omega|=\sum_{i=1}^r\bigl(G:\operatorname{St}(x_i)\bigr).
+\end{equation}
+Formula \eqref{book:equation:1:3:2:1} is the basis of many applications of the orbit method to finite groups.
+
+\setcounter{subsection}{2}
+\subsection[\BookHeading{Examples of Group Actions on Sets}{Examples of Group Actions on Sets}]{Examples of Group Actions on Sets}
+\label{book:subsection:1:3:3}
+We restrict attention to examples from group theory itself.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:3:example:1}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}} (\emph{action by conjugation}). On \(\Omega=G\), define the action of any element \(g\in G\) by the formula
+
+\begin{equation*}
+x\mapsto I_g(x)=gxg^{-1}\qquad\forall x\in G.
+\end{equation*}
+We could write \(g\circ x=gxg^{-1}\), but we prefer our earlier notation from [IA I, Chapter 4, § 2, Subsection 4] for the inner automorphism \(I_g\) corresponding to \(g\in G\).
+
+The action, obtained by letting an element \(g\) act as the corresponding element of \(\operatorname{Inn}(G)\), is called \emph{conjugation} (or \emph{transformation}). Its kernel is the \emph{center} of the group \(G\):\footnote{\label{trnote:conjugation-kernel}Translator’s note. The kernel here is the kernel of the conjugation action of the full group \(G\) on itself, or equivalently the kernel of \(G\to\operatorname{Inn}(G)\). The inner automorphism group \(\operatorname{Inn}(G)\) acts faithfully on \(G\).}
+
+\begin{equation*}
+Z(G)=\{z\in G\mid I_g(z)=z\quad\forall g\in G\}=\{z\in G\mid zg=gz\quad\forall g\in G\}.
+\end{equation*}
+The orbit of an element \(x\in G=\Omega\), denoted here by \(x^G\), is called the \emph{conjugacy class} of \(x\), or its \emph{class of conjugate elements}. If \(a,b\in x^G\), we sometimes write \(a\stackrel{G}{\sim}b\). The stabilizer \(\operatorname{St}(x)\), in this case called the \emph{centralizer} of \(x\), is usually denoted by \(C(x)\) (or \(C_G(x)\) to specify the group \(G\)).
+
+As in the remark at the end of Subsection \ref{book:subsection:1:3:1}, the action by conjugation extends to subsets and subgroups of \(G\). Two subsets \(H,T\subset G\) are \emph{conjugate} if \(T=gHg^{-1}\) for some \(g\in G\).
+
+Let \(H\) be a subgroup of \(G\). The subgroup
+
+\begin{equation*}
+N(H):=N_G(H):=\operatorname{St}(H)=\{g\in G\mid gHg^{-1}=H\}
+\end{equation*}
+is called the \emph{normalizer} of the subgroup \(H\) in \(G\). In particular, \(H\triangleleft G\) (\(H\) is a normal subgroup of \(G\)) if \(N(H)=G\), in agreement with the definitions in § \ref{book:section:1:2}, Subsection \ref{book:subsection:1:2:1}. By \eqref{book:equation:1:3:1:1}, \emph{the length of the orbit \(H^G\) (the number of subgroups conjugate to \(H\)) equals the index of the normalizer \(N(H)\) in \(G\)}.
+
+Now let \(G\) be a finite group and let \(x_1^G,\ldots,\allowbreak x_r^G\) be its conjugacy classes, with the first \(q\) consisting of one element each:
+
+\begin{equation*}
+x_i^G=\{x_i\},\qquad i=1,\ldots,q\quad(x_1=e).
+\end{equation*}
+Then \(Z(G)=\{x_1,x_2,\ldots,\allowbreak x_q\}\), and (1) and (2) take the form
+
+\begin{equation*}\label{book:equation:1:3:1-prime:1}
+|x_i^G|=(G:C(x_i)),\qquad i=1,\ldots,q,q+1,\ldots,
+\tag{\ensuremath{1^{\prime}}}
+\end{equation*}
+\begin{equation*}\label{book:equation:1:3:2-prime:1}
+\OriginalDisplayAnchor{027}
+|G|=|Z(G)|+\sum_{i=q+1}^r(G:C(x_i)).
+\tag{\ensuremath{2^{\prime}}}
+\end{equation*}
+Take \(G=S_3\), for example. Then \(r=3\) and \(q=1\) (that is, \(Z(S_3)=e\)), and
+
+\begin{equation*}
+S_3=\{e\}\cup\{(12),(13),(23)\}\cup\{(123),(132)\}
+\end{equation*}
+is the partition of \(S_3\) into conjugacy classes. The sizes of these classes (the orbit lengths) divide \(|S_3|=6\), as \eqref{book:equation:1:3:1-prime:1} requires.
+
+Equation \eqref{book:equation:1:3:2-prime:1} gives the following result immediately.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:3:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{Every finite \(p\)-group \(G\) (a group of order \(p^n>1\) with \(p\) prime) has center \(Z(G)\ne e\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} If \(G\) is abelian, then \(G=Z(G)\) and the conclusion follows. Otherwise, \(r>q\) and \((G:C(x_i))=p^{n_i}\) with \(n_i\geqslant1\) for \(i>q\). Equation \eqref{book:equation:1:3:2:1} then takes the form
+
+\begin{equation*}
+p^n=|Z(G)|+\sum_{i=q+1}^r p^{n_i},
+\end{equation*}
+showing that \(|Z(G)|\) is divisible by \(p\). \BookProofEnd{}
+
+It is easy to exhibit a nonabelian \(p\)-group. Consider the group of upper triangular matrices
+
+\begin{equation*}
+P=\left\{\begin{pmatrix}1&a&c\\0&1&b\\0&0&1\end{pmatrix}\ \middle|\ a,b,c\in Z_p\right\}
+\end{equation*}
+with entries in the finite field of \(p\) elements.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:3:example:2}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}} (\emph{translation}). The map defined by \(L_a(g)=ag\), namely \(L_a:G\longrightarrow G\), was used in the proof of Cayley’s theorem (see [IA I, Chapter 4, § 3]). It is usually called \emph{left translation} by \(a\). Since \(eg=g\) and \((ab)g=a(bg)\), left translations define an action of \(G\) on itself, which induces an action on the subsets of \(G\). In particular, let \(H\) be a subgroup and let \(G/H\) be the set of left cosets \(gH\) with \(g\in G\).
+
+The map
+
+\begin{equation*}
+(x,gH)\mapsto x(gH)=(xg)H
+\end{equation*}
+clearly defines an action \(L^H\) of \(G\) on \(G/H\). The kernel \(\operatorname{Ker}L^H\) of this action is the set
+
+\begin{equation*}
+\{x\in G\mid L_x^H(gH)=gH\quad\forall g\in G\}=\{x\in G\mid xgH=gH\quad\forall g\in G\}.
+\end{equation*}
+\OriginalParagraphAnchor{028}%
+In other words, \(x\in\operatorname{Ker}L^H\Longleftrightarrow g^{-1}xg\in H\) for all \(g\in G\), or equivalently \(x\in gHg^{-1}\quad\forall g\in G\). Thus
+
+\begin{equation*}
+\operatorname{Ker}L^H=\bigcap_{g\in G}gHg^{-1}
+\end{equation*}
+is the largest normal subgroup of \(G\) contained in \(H\). The action of \(G\) on \(G/H\) is faithful exactly when there is no subgroup \(K\subset H\), \(K\ne e\), normal in \(G\).
+
+In any case, every subgroup \(H\) of index \(n\) in \(G\) gives a representation \((L^H,G/H)\) of \(G\) by permutations \(L_x^H\) of the cosets of \(G\) with respect to \(H\). This representation may fail to be faithful. If \(G\) is finite and \(H\) is nontrivial, the action uses a smaller set than the one in Cayley’s theorem.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:3:example:3}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}} (\emph{transitive groups}). A permutation group \(G\subset S_n\) acting on the set \(\Omega=\{1,2,\ldots,\allowbreak n\}\) is called \emph{transitive} if the orbit \(G(i)\) of some (and hence every) point \(i\in\Omega\) is all of \(\Omega\). In other words, \emph{the action \(G\times\Omega\longrightarrow\Omega\) is transitive on \(\Omega\) if for every pair of points \(i,j\in\Omega\) there is at least one element \(g\in G\) such that \(g(i)=j\)}.
+
+Let \(\Omega^{[k]}\) be the collection of ordered \(k\)-element subsets of \(\Omega\). An action of \(G\) on \(\Omega\) induces an action on \(\Omega^{[k]}\). If the action on \(\Omega^{[k]}\) is transitive, then \(G\) is called \emph{\(k\)-transitive} on \(\Omega\). For example, the symmetric group \(S_n\) is \(n\)-transitive on \(\Omega\), and the alternating group \(A_n\) is \((n-2)\)-transitive.
+
+Every group \(G\) acts transitively on the set \(G/H\) of left cosets of \(G\) with respect to \(H\) (see Example \ref{book:statement:1:3:example:2}). Indeed, if \(g_iH\), \(g_jH\) are two cosets, then \(g_jg_i^{-1}(g_iH)=g_jH\). This makes it all the more striking that it is very difficult to obtain information about \(k\)-transitive groups of fixed degree \(n\) for \(k>5\) \emph{by direct methods}. It took a highly indirect argument, in the early 1980s, to prove Camille Jordan’s conjecture that there are only two such groups, \(S_n\) and \(A_n\).
+
+We now derive some numerical results about transitive groups that we will need later. Let \(G\) be a transitive group on \(\Omega\). We write \(\operatorname{St}(i)\) for the stabilizer of the point \(i\in\Omega\) and denote this subgroup by \(G_i\). We know from Theorem \ref{book:statement:1:3:theorem:1} that if \(i=g_i(1)\), then \(G_i=g_iG_1g_i^{-1}\) for \(i=1,2,\ldots,\allowbreak n\) (\(g_1=e\)). Moreover, the elements \(g_i\) can be chosen as representatives of the left cosets of \(G\) with respect to \(G_1\):
+
+\begin{equation}\label{book:equation:1:3:3:1}
+G=G_1\cup g_2G_1\cup\ldots\cup g_nG_1.
+\end{equation}
+In particular, \(|G|=n|G_1|\), in agreement with the general results on orbit lengths (see Subsection \ref{book:subsection:1:3:2}).
+
+\BookStatementStart\OriginalAnchor{029}\BookNumberedStatement{theorem}{book:statement:1:3:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{Let the finite permutation group \(G\) act transitively on the nonempty set \(\Omega\). For each \(g\in G\), let \(N(g)\) be the number of points in \(\Omega\) fixed by \(g\).}
+
+\emph{Then:}
+
+\BookHangingLabel{0}{i)}\(\sum_{g\in G}N(g)=|G|\) (\emph{dividing both sides of , i,  by} \(|G|\) \emph{shows that each element fixes one point on average}).
+
+\BookHangingLabel{0}{ii)}\emph{If \(G\) is 2-transitive, then} \(\sum_{g\in G}N(g)^2=2|G|\).
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.}\par\nopagebreak
+\BookHangingLabel{0}{i)}We have
+
+\begin{equation*}
+\sum_{g\in G}N(g)=\sum_{j=1}^n\Gamma(j),
+\end{equation*}
+where \(\Gamma(j)\) is the number of elements of \(G\) that fix \(j\). In other words, \(\Gamma(j)=|G_j|\). By transitivity,
+
+\begin{equation*}
+|G_j|=|g_jG_1g_j^{-1}|=|G_1|,
+\end{equation*}
+where the \(g_j\) come from the decomposition \eqref{book:equation:1:3:3:1}. Thus
+
+\begin{equation*}
+\sum_{g\in G}N(g)=\sum_{j=1}^n|G_j|=\sum_{j=1}^n|G_1|=n|G_1|=|G|.
+\end{equation*}
+\BookHangingLabel{0}{ii)}Since \(G\) is 2-transitive, on the set \(\Omega_1=\Omega\setminus\{1\}\) the stabilizer subgroup \(G_1\) acts transitively. Thus the \(G_1\)-orbits are \(\{1\}\) and \(\Omega_1\). Let \(N'(x)\) be the number of points in \(\Omega_1\) fixed by \(x\in G\). Applying (i) to the pair \((G_1,\Omega_1)\) gives
+\begin{equation*}
+\sum_{x\in G_1}N'(x)=|G_1|.
+\end{equation*}
+Since \(N(x)=1+N'(x)\) for \(x\in G_1\) (the point 1 is also fixed), we have
+
+\begin{equation*}
+\sum_{x\in G_1}N(x)=2|G_1|.
+\end{equation*}
+The same identities hold for each of the other \(G_j\):
+
+\begin{equation*}
+\sum_{x\in G_j}N(x)=2|G_j|=2|G_1|.
+\end{equation*}
+Summing over \(j\) gives
+
+\begin{equation*}
+\sum_{j=1}^n\sum_{x\in G_j}N(x)=2n|G_1|=2|G|.
+\end{equation*}
+On the left, \(N(x)\) is counted once for each subgroup \(G_j\) that contains \(x\). Since \(x\) fixes \(N(x)\) points, it belongs to exactly \(N(x)\) of the subgroups \(G_j\). This means
+\OriginalAnchor{030}
+that each element \(x\) contributes a term \(N(x)^2\) to the sum. Any element \(y\in G\) outside the union \(\bigcup_jG_j\) moves every point, so \(N(y)=0\). Therefore
+
+\begin{equation*}
+\sum_{g\in G}N(g)^2=\sum_{j=1}^n\sum_{x\in G_j}N(x)=2|G|.\hspace{.3em}\square
+\end{equation*}
+\setcounter{subsection}{3}
+\subsection[\BookHeading{Homogeneous Spaces}{Homogeneous Spaces}]{Homogeneous Spaces}
+\label{book:subsection:1:3:4}
+Of particular interest in geometry is the case where \(\Omega\) is a topological space (for example the line \(\mathbb R\) or the sphere \(S^2\)), \(G\) is a continuous (or topological) group, and the action \((g,x)\mapsto gx\) satisfies the following natural condition:
+
+\BookHangingLabel{0}{iii)}\(f(g,x)=gx\) is a continuous function of the two variables \(g\) and \(x\).
+
+A group \(G\) acting on \(\Omega\) and satisfying (i), (ii) of subsection \ref{book:subsection:1:3:1} and (iii) is called a \emph{group of motions} of the space \(\Omega\). The motions may preserve a metric on \(\Omega\). The space \(\Omega\) is called \emph{homogeneous} if \(G\) acts transitively on \(\Omega\) in the sense of Example \ref{book:statement:1:3:example:3}. That is, all points of \(\Omega\) belong to a single \(G\)-orbit.
+
+The general considerations in subsections \ref{book:subsection:1:3:1}–\ref{book:subsection:1:3:2} give a bijection between the points of a homogeneous space \(\Omega\) and the cosets in \(G\) of one of the stabilizer subgroups \(H\). Under this correspondence, the motion \(g\in G\) of \(\Omega\) becomes the map \(g'H\mapsto gg'H\) on \(G/H\).
+
+Let us reconsider the familiar example of \(\mathrm{SO}(3)\) from § \ref{book:section:1:1}. We can view \(\mathrm{SO}(3)\) as acting on the two-dimensional unit sphere \(S^2\). Given any pair of points \(P,Q\in S^2\), there is a motion (rotation) taking \(P\) to \(Q\). Thus \(S^2\) is a homogeneous space with group of motions \(\mathrm{SO}(3)\). The stabilizer \(\operatorname{St}(P)\) of any point \(P\in S^2\) fixes the entire axis through \(P\) and the center \(O\) of the sphere. Hence \(\operatorname{St}(P)\cong\mathrm{SO}(2)\) is the group of rotations in the plane perpendicular to \(OP\). The elements of \(\mathrm{SO}(2)\) can be identified with the points of the unit circle \(S^1\), so we can picture \(\mathrm{SO}(3)\) as a layered pie whose layers are unit circles indexed by the points of the two-dimensional sphere: \(\mathrm{SO}(3)/S^1\approx S^2\). We call this a \emph{fibration}, with projection \(p:\mathrm{SO}(3)\longrightarrow S^2\), \emph{base} \(S^2\), and \emph{fiber} \(p^{-1}(P)\approx S^1\) over \(P\in S^2\). Courses on geometry and topology explain these notions in detail, so we leave the discussion there.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\OriginalAnchor{031}
+\BookExerciseStart{1}{}{book:statement:1:3:exercise:1}Let \(\Phi\) and \(\Phi'\) be homomorphisms from \(G\) to \(S(\Omega)\) and \(S(\Omega')\), respectively. The actions they define on \(\Omega\) and \(\Omega'\) are called \emph{equivalent} if there is a bijection \(\sigma:\Omega\longrightarrow\Omega'\) under which the diagram
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookDiagram{diagram-actions}
+\end{minipage}\end{figure}
+
+\BookExerciseContinue{}commutes for every \(g\in G\). Thus \(\Phi_g'=\sigma\Phi_g\sigma^{-1}\). Prove that every transitive action of \(G\) is equivalent to the action of \(G\) on the left cosets of some subgroup \(H\).
+
+\BookExerciseStart{2}{}{book:statement:1:3:exercise:2}Use Theorem \ref{book:statement:1:3:theorem:2} to prove that all groups of order \(p^2\), where \(p\) is prime, are abelian.
+
+\BookExerciseStart{3}{}{book:statement:1:3:exercise:3}Show that the center of the group \(P\) introduced at the end of Example \ref{book:statement:1:3:example:1} is
+
+\begin{equation*}
+Z(P)=\left\{\begin{pmatrix}1&0&c\\0&1&0\\0&0&1\end{pmatrix}\ \middle|\ c\in Z_p\right\}.
+\end{equation*}
+\BookExerciseContinue{}Find the conjugacy classes of \(P\).
+
+\BookExerciseStart{4}{}{book:statement:1:3:exercise:4}Let \(n\) be a natural number. Write \(n=n_1+n_2+\ldots+n_m\) with \(n_1\geqslant n_2\geqslant\ldots\geqslant n_m\geqslant1\). The number of such partitions for \(m=1,2,\ldots\) is denoted by \(p(n)\), so that \(p(3)=3\), \(p(4)=5\), and so on. The decomposition \(\pi=\pi_1\pi_2\ldots\pi_m\) of each permutation \(\pi\in S_n\) into a product of disjoint cycles (see [IA I, Chapter 1, § 8]) determines a unique partition of \(n\). Show that the conjugacy classes of \(S_n\) are in bijection with the partitions of \(n\).
+
+\BookExerciseStart{5}{}{book:statement:1:3:exercise:5}Let the permutation \(\pi\in S_n\) be written as a product of \(r\) cycles of length 1, \(s\) cycles of length 2, \(t\) cycles of length 3, and so on, so that \(n=r+2s+3t+\ldots\). Show that the cardinality of the conjugacy class in \(S_n\) containing \(\pi\) is given by
+
+\begin{equation*}
+|\pi^{S_n}|=\frac{n!}{1^r r!\,2^s s!\,3^t t!\ldots}.
+\end{equation*}
+\BookExerciseStart{6}{}{book:statement:1:3:exercise:6}Let \(G\) act on \(\Omega\). A subset \(\Gamma\subset\Omega\) is called \emph{invariant under \(G\)} (or \emph{\(G\)-invariant}) if \(gx\in\Gamma\) for all \(g\in G\) and \(x\in\Gamma\). For example, concentric annuli are invariant under the action of \(\mathrm{SO}(2)\) on \(\mathbb R^2\).
+
+\BookExerciseContinue{}Show that every invariant subset of \(\Omega\) is a union of orbits and that the \(G\)-orbit of any \(x\in\Omega\) is the smallest invariant subset containing \(x\).
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{01}{}
+\end{minipage}\end{figure}
+
+\BookExerciseStart{7}{}{book:statement:1:3:exercise:7}Show that for a group \(G\) with a subgroup \(H\), the action \(H\times G\longrightarrow G\) defined by the translation \((h,g)\mapsto hg\) partitions \(G\) into the right cosets of \(G\) by \(H\).
+
+\BookExerciseStart{8}{}{book:statement:1:3:exercise:8}Let a finite group \(G\) act on a finite set \(\Omega\). Adapt the proof of Theorem \ref{book:statement:1:3:theorem:3}(i) to obtain\footnote{\label{trnote:burnside-counting-exercise-hypotheses}Translator’s note. The source points to Theorem \ref{book:statement:1:3:theorem:1}, which concerns conjugate stabilizers. The proof of Theorem \ref{book:statement:1:3:theorem:3}(i) counts fixed-point pairs and applies orbit by orbit. Division in the formula refers to finite counts.}
+
+\begin{equation*}
+r(G:\Omega)=\frac{1}{|G|}\sum_{g\in G}N(g),
+\end{equation*}
+\BookExerciseContinue{}where \(r(G:\Omega)\) is the number of orbits of the permutation group \(G\) acting on \(\Omega\).
+
+\BookExerciseStart{9}{}{book:statement:1:3:exercise:9}\OriginalAnchor{032}(G. R. Goodson, 1999). Alongside the centralizer \(C(a)=\{x\in G\mid xa=ax\}\) in a group \(G\), one also considers the \emph{skew centralizer}
+
+\begin{equation*}
+D(a)=\{x\in G\mid xa=a^{-1}x\},
+\end{equation*}
+\BookExerciseContinue{}which appears in the theory of dynamical systems. In general, \(D(a)\) need not be a group.
+
+\BookExerciseContinue{}Prove the following.
+
+\BookHangingLabel{2}{1)}\(D(a)\) is a group \(\Longleftrightarrow a^2=e\) and \(D(a)=C(a)\).
+
+\BookHangingLabel{2}{2)}The set \(E(a)=C(a)\cup D(a)\) is always a group.
+
+\setcounter{section}{3}
+\section[\BookHeading{Quotient Groups and Homomorphisms}{Quotient Groups and Homomorphisms}]{Quotient Groups and Homomorphisms}
+\BookSectionLabel{book:section:1:4}
+This section, especially subsection \ref{book:subsection:1:4:2}, presents some difficulties. It is worth returning to it several times and working through concrete examples to become familiar with the few abstract statements involved.
+
+\setcounter{subsection}{0}
+\subsection[\BookHeading{The Notion of a Quotient Group}{The Notion of a Quotient Group}]{The Notion of a Quotient Group}
+\label{book:subsection:1:4:1}
+The equivalence relation \(\sim\) on a group \(G\) defined by partitioning \(G\) into cosets of a normal subgroup \(H\) (see § \ref{book:section:1:2}) has a remarkable property. Namely, let \(a,b\) be arbitrary elements of \(G\) and suppose that \(a\sim c\) and \(b\sim d\). By definition, \(a^{-1}c=h_1\in H\) and \(b^{-1}d=h_2\in H\), so
+
+\begin{equation*}
+(ab)^{-1}cd=b^{-1}a^{-1}cd=b^{-1}(a^{-1}c)d=b^{-1}h_1b(b^{-1}d)=h_1'h_2\in H
+\end{equation*}
+and hence \(ab\sim cd\). Here we used the normality of \(H\) in \(G\), which gives \(b^{-1}h_1b=h_1'\in H\). Thus
+
+\begin{equation*}
+a\sim c,\quad b\sim d\Longrightarrow ab\sim cd.
+\end{equation*}
+That is, multiplication in \(G\) induces multiplication on the quotient set \(G/\mathord{\sim}\), which we agreed to denote by \(G/H\).
+
+We can speak of the composition (or product) of arbitrary subsets \(A,B\) of \(G\), with \(AB\) denoting the set of all products \(ab\) with \(a\in A\) and \(b\in B\). Associativity in \(G\) gives
+
+\begin{equation*}
+(AB)C=\{(ab)c\}=\{a(bc)\}=A(BC),
+\end{equation*}
+and a subset \(H\subset G\) is a subgroup of \(G\) precisely when \(H\ne\varnothing\), \(H^2=H\) and \(H^{-1}=\{h^{-1}\mid h\in H\}\subset H\).\footnote{\label{trnote:subgroup-criterion-nonemptiness}Translator’s note. The source omits nonemptiness. The other two conditions also hold for \(H=\varnothing\).}
+
+From this point of view, the coset \(aH\) is the product of the singleton \(\{a\}\) and the subgroup \(H\). The product of the cosets \(aH\), \(bH\) is the set \(aH\cdot bH\), which need not itself be a coset of \(H\). For example, the coset decomposition of \(S_3\) for \(H=\{e,(12)\}\) considered in § \ref{book:section:1:2} gives
+
+\begin{equation*}
+H\cdot(13)H=(13)H\cup(23)H.
+\end{equation*}
+\OriginalParagraphAnchor{033}%
+The situation changes when \(H\) is a normal subgroup of \(G\). Since \(gH=Hg\) for every \(g\in G\), we have
+
+\begin{equation*}
+aH\cdot bH=a(Hb)H=a(bH)H=abH^2=abH,
+\end{equation*}
+and the argument above shows that the coset \(abH\) is independent of the representatives \(a,b\) chosen for \(aH\) and \(bH\).
+
+The identities
+
+\begin{equation*}
+aH\cdot bH=abH,
+\end{equation*}
+\begin{equation*}
+H\cdot aH=aH\cdot H=aH,
+\end{equation*}
+\begin{equation*}
+a^{-1}H\cdot aH=aH\cdot a^{-1}H=eH=H
+\end{equation*}
+give the following theorem.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{If \(H\) is a normal subgroup of \(G\), multiplication \(aH\cdot bH=abH\) makes the quotient set \(G/H\) into a group, called the quotient group of \(G\) by \(H\). The coset \(H\) is the identity element of \(G/H\), and \(a^{-1}H=(aH)^{-1}\) is the inverse of \(aH\).}
+
+When \(G\) is finite, the order of the quotient group \(G/H\) is given by
+
+\begin{equation*}
+|G/H|=\frac{|G|}{|H|}=(G:H),
+\end{equation*}
+which follows from the preceding discussion and Lagrange's theorem (see § \ref{book:section:1:2}).
+
+For abelian groups written additively, the binary operation on \(G/H\) is defined by
+
+\begin{equation*}
+(a+H)+(b+H)=(a+b)+H.
+\end{equation*}
+Accordingly, \(G/H\) is often called \emph{the group \(G\) modulo \(H\)}. In the case \(G=\mathbb Z\), \(H=m\mathbb Z\), one also speaks of “the group \(\mathbb Z\) modulo \(m\).”
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{Theorems on Group Homomorphisms}{Theorems on Group Homomorphisms}]{Theorems on Group Homomorphisms}
+\label{book:subsection:1:4:2}
+By Theorem \ref{book:statement:1:4:theorem:1}, every normal subgroup \(K\) of a group \(G\) gives rise to a new group \(G/K\), called the quotient group of \(G\) by \(K\). Thus, alongside the epimorphism \(\Phi:\mathrm{SU}(2)\longrightarrow\mathrm{SO}(3)\) described in § \ref{book:section:1:1}, it is natural to introduce the quotient group \(\mathrm{SU}(2)/\{\pm E\}\) and compare it with the image \(\operatorname{Im}\Phi=\mathrm{SO}(3)\). As one might expect, \(\mathrm{SU}(2)/\{\pm E\}\cong\mathrm{SO}(3)\). To avoid repeating the argument each time, it is useful to establish some general facts about subgroups, homomorphisms, and quotient groups. From now on, \(K\triangleleft G\) means that \(K\) is a normal subgroup of \(G\).
+
+\BookStatementStart\OriginalAnchor{034}\BookNumberedStatement{theorem}{book:statement:1:4:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue} (Fundamental theorem on homomorphisms).} \emph{Let \(\varphi:G\longrightarrow H\) be a group homomorphism with kernel \(K=\operatorname{Ker}\varphi\). Then \(K\) is a normal subgroup of \(G\) and \(G/K\cong\operatorname{Im}\varphi\). Conversely, if \(K\triangleleft G\), there is a group \(H\) (namely \(G/K\)) and an epimorphism \(\pi:G\longrightarrow H\) whose kernel is \(K\).}
+
+(\(\pi\) is often called the \emph{natural map} or \emph{natural homomorphism}.)
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} We already know that \(\operatorname{Ker}\varphi=K\triangleleft G\). Define the map \(\overline\varphi:G/K\longrightarrow H\) by
+
+\begin{equation*}
+\overline\varphi(gK)=\varphi(g).
+\end{equation*}
+If \(g_1K=g_2K\), then \(g_1^{-1}g_2\in K\), \(\varphi(g_1^{-1}g_2)=e\), and hence \(\varphi(g_1)=\varphi(g_2)\). Thus \(\overline\varphi\) is well-defined (its value is independent of the choice of coset representative). Since \(\overline\varphi(g_1K\cdot g_2K)=\overline\varphi(g_1g_2K)=\varphi(g_1g_2)=\varphi(g_1)\varphi(g_2)=\overline\varphi(g_1K)\overline\varphi(g_2K)\), \(\overline\varphi\) is a homomorphism. In fact, \(\overline\varphi\) is a monomorphism, because \(\overline\varphi(g_1K)=\overline\varphi(g_2K)\) implies \(\varphi(g_1)=\varphi(g_2)\), and hence \(\varphi(g_1^{-1}g_2)=e\), \(g_1^{-1}g_2\in K\), and \(g_1K=g_2K\). It is also clear that \(\operatorname{Im}\overline\varphi=\operatorname{Im}\varphi\).
+
+Conversely, let \(K\triangleleft G\). For \(\pi\), take the function that sends every element of \(G\) to its coset modulo \(K\), that is, put \(\pi(g)=gK\). This function clearly has the required properties. \BookProofEnd{}
+
+The kernel does not determine a homomorphism uniquely. For instance, the automorphism \(g\mapsto g\) and the automorphism \(g\mapsto g^{-1}\) of an abelian group of prime order \(p>2\) are distinct, but have the same kernel (\(=e\)).
+
+Given a homomorphism \(\rho:G\longrightarrow G_1\) and a subgroup \(H\subset G\), it is natural to consider the restriction \(\rho|_H\) and the image of \(H\) under this homomorphism. The following theorem greatly simplifies the analysis of these situations.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue} (First isomorphism theorem).} \emph{Let \(G\) be a group, and let \(H\) and \(K\) be its subgroups, with \(K\) normal in \(G\). Then \(HK=KH\) is a subgroup of \(G\) containing \(K\). Moreover, \(H\cap K\) is a normal subgroup of \(H\), and the map}
+
+\begin{equation*}
+\varphi:hK\longmapsto h(H\cap K)
+\end{equation*}
+\emph{is an isomorphism between the groups}
+
+\begin{equation*}
+HK/K\cong H/(H\cap K).
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} The condition \(K\triangleleft G\), written as \(gK=Kg\), \(g\in G\), implies in particular that \(hK=Kh\) for every \(h\in H\). The set \(HK=\{hk\mid h\in H,\ k\in K\}\) is the union of the cosets \(hK\): \(HK=\bigcup_{h\in H}hK\). Replacing \(hK\) by \(Kh\),
+\OriginalAnchor{035}
+we obtain
+
+\begin{equation*}
+HK=\bigcup_{h\in H}hK=\bigcup_{h\in H}Kh=KH.
+\end{equation*}
+The identity element \(e\), which lies in \(H\) and \(K\), also lies in \(HK\). Next, \((hk)^{-1}=k^{-1}h^{-1}=h^{-1}(hkh^{-1})^{-1}\), so the inverse of every element of \(HK\) lies in \(HK\). Finally, \(HK\cdot HK=H\cdot KH\cdot K=H\cdot HK\cdot K=HK\), so \(HK\) is closed under multiplication. Thus \(HK\subset G\) is a subgroup of \(G\).
+
+Since \(K\subset HK\) and \(K\triangleleft HK\), we can form the quotient group \(HK/K\). Let \(\pi:G\longrightarrow G/K\) be the natural epimorphism, and let \(\pi_0:=\pi|_H\) be the restriction of \(\pi\) to \(H\). The image \(\operatorname{Im}\pi_0\) consists of the cosets \(hK\), \(h\in H\), that is, all cosets in \(G\) modulo \(K\) with a representative in \(H\). In other words, \(\operatorname{Im}\pi_0=HK/K\). We therefore have the epimorphism
+
+\begin{equation*}
+\pi_0:H\longrightarrow HK/K.
+\end{equation*}
+Its kernel \(\operatorname{Ker}\pi_0\) consists of the elements \(h\in H\) for which \(\pi_0(h)=hK=K\), the identity in \(HK/K\). But \(hK=K\Longleftrightarrow h\in H\cap K\), so \(\operatorname{Ker}\pi_0=H\cap K\). As the kernel of a homomorphism, \(H\cap K\) is a normal subgroup of \(H\), as one can also check directly.
+
+By the fundamental theorem on homomorphisms (Theorem \ref{book:statement:1:4:theorem:2}), the correspondence \(\overline{\pi_0}:h(H\cap K)\longmapsto\pi_0(h)=hK\) gives an isomorphism \(H/(H\cap K)\cong HK/K\). Since \(\overline{\pi_0}\) is a bijection, \(\varphi:=\overline{\pi_0}^{-1}:hK\longmapsto h(H\cap K)\) is also an isomorphism between \(HK/K\) and \(H/(H\cap K)\). \BookProofEnd{}
+
+The name first isomorphism theorem suggests there should be a second. We will state only a simpler version of it, known by a special name.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:4}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue} (Correspondence theorem).} \emph{Let \(G\) be a group, and let \(H\) and \(K\) be its subgroups, with \(K\triangleleft G\) and \(K\subset H\). Then \(\overline H=H/K\) is a subgroup of \(\overline G=G/K\), and \(\pi^*:H\longmapsto\overline H\) is a bijection from the set \(\Omega(G,K)\) of subgroups of \(G\) containing \(K\) to the set \(\Omega(\overline G)\) of all subgroups of \(\overline G\). If \(H\in\Omega(G,K)\), then \(H\triangleleft G\Longleftrightarrow\overline H\triangleleft\overline G\), and}
+
+\begin{equation*}
+G/H\cong\overline G/\overline H=(G/K)/(H/K).
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Let \(H\in\Omega(G,K)\). It follows directly from the definition of \(G/K\) that \(H/K\) is a subgroup of \(G/K\). To check the injectivity of \(\pi^*:H\longmapsto\overline H\), consider subgroups \(H_1,H_2\in\Omega(G,K)\) such that \(H_1/K=H_2/K\). Then \(h_1\in H_1\Longrightarrow h_1K=h_2K\), \(h_2\in H_2\Longrightarrow h_1=h_2k\), and since \(K\subset H_2\),
+\OriginalAnchor{036}
+we have \(h_1\in H_2\), hence \(H_1\subset H_2\). The inclusion \(H_2\subset H_1\) is proved in the same way. Thus \(H_1=H_2\).
+
+We now prove surjectivity of \(\pi^*\). Let \(\overline H\in\Omega(\overline G)\), and let \(H\) be the set of elements of \(G\) belonging to the cosets of \(K\) that are elements of \(\overline H\subset\overline G\). In particular, \(K\subset H\), and \(a,b\in H\Longrightarrow aK\), \(bK\in\overline H\Longrightarrow abK=aKbK\in\overline H\Longrightarrow ab\in H\), while \(a\in H\Longrightarrow aK\in\overline H\Longrightarrow a^{-1}K=(aK)^{-1}\in\overline H\Longrightarrow a^{-1}\in H\). Thus \(H\) is a subgroup of \(G\) with \(\overline H=H/K\). \(H\) is usually called the \emph{preimage} in \(G\) of the subgroup \(\overline H\subset\overline G\).
+
+The implication \(H\in\Omega(G,K)\), \(H\triangleleft G\Longrightarrow\overline H\triangleleft\overline G\) is straightforward. It follows formally from \(gK\cdot hK\cdot(gK)^{-1}=ghg^{-1}K=h'K\in\overline H\) for all \(g\in G\), \(h\in H\). The same calculation gives \(\overline H\triangleleft\overline G\Longrightarrow ghg^{-1}K=gK\cdot hK\cdot(gK)^{-1}=h'K\Longrightarrow ghg^{-1}\in H\Longrightarrow H\triangleleft G\).
+
+Finally, when \(H\in\Omega(G,K)\) and \(H\triangleleft G\), the preceding argument gives two natural epimorphisms
+
+\begin{equation*}
+\pi:G\longrightarrow G/K,\qquad \overline\pi:\overline G\longrightarrow\overline G/\overline H
+\end{equation*}
+(\(\overline g\mapsto\overline\pi(\overline g)\), where \(\overline g=gK\in\overline G\)) and their composition, the epimorphism
+
+\begin{equation*}
+\sigma=\overline\pi\circ\pi:G\longrightarrow\overline G/\overline H,
+\end{equation*}
+defined by \(\sigma(g)=\overline\pi(\overline g)=\overline g\,\overline H\). We have
+
+\begin{equation*}
+\begin{aligned}
+\operatorname{Ker}\sigma&=\{g\in G\mid\sigma(g)=\overline H\}=\{g\in G\mid\overline g\in\overline H\}\\
+&=\{g\in G\mid gK=hK\ \text{for some }h\in H\}=H.
+\end{aligned}
+\end{equation*}
+Thus the fundamental theorem on homomorphisms shows that \(gH\mapsto\overline g\,\overline H\) is an isomorphism between \(G/H\) and \(\overline G/\overline H\). \BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:4:example:1:p36}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} Let \(n=dm\) be a natural number with a divisor \(d>1\). Clearly \(n\mathbb Z\subset d\mathbb Z\), and \(x\mapsto dx+n\mathbb Z\) is an epimorphism of additive groups:
+
+\begin{equation*}
+\mathbb Z\longrightarrow d\mathbb Z/n\mathbb Z=\{di+n\mathbb Z\mid i=0,\ldots,m-1\},
+\end{equation*}
+with kernel \(m\mathbb Z\). By Theorem \ref{book:statement:1:4:theorem:2} we have the isomorphism
+
+\begin{equation*}
+Z_m:=\mathbb Z/m\mathbb Z\cong d\mathbb Z/n\mathbb Z
+\end{equation*}
+(which is also apparent directly). By Theorem \ref{book:statement:1:4:theorem:4} we obtain
+
+\begin{equation*}
+\mathbb Z/d\mathbb Z\cong(\mathbb Z/n\mathbb Z)/(d\mathbb Z/n\mathbb Z),
+\end{equation*}
+that is, \(Z_d\cong Z_n/Z_m\).
+
+Recalling Lagrange’s theorem, we conclude that \emph{every subgroup and every quotient group of a cyclic group is cyclic}. This result can of course be obtained without the homomorphism theorems.
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:4:example:2:p36}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}.} In the symmetric group \(S_4\), consider the subgroups
+
+\begin{equation*}
+V_4=\{e,(12)(34),(13)(24),(14)(23)\}\triangleleft S_4,
+\end{equation*}
+\begin{equation*}
+S_3=\{e,(12),(13),(23),(123),(132)\}
+\end{equation*}
+\OriginalParagraphAnchor{037}%
+(here \(S_3\) is the stabilizer subgroup of the point \(i=4\)). Since \(S_3\cap V_4=e\), Theorem \ref{book:statement:1:4:theorem:3} gives the following isomorphisms for the subgroup \(H=S_3V_4\):
+
+\begin{equation*}
+H/V_4\cong S_3/(S_3\cap V_4)\cong S_3.
+\end{equation*}
+In particular, \(|H|=|V_4|\cdot|S_3|=24\), so \(H=S_4\). Thus \(S_4\) has a subgroup and a quotient group both isomorphic to \(S_3\). By Theorem \ref{book:statement:1:4:theorem:4}, the set \(\Omega(S_4,V_4)\) of subgroups of \(S_4\) containing \(V_4\) is given by
+
+\begin{equation*}
+\Omega(S_4,V_4)=\{V_4,\langle(12)\rangle V_4,\langle(13)\rangle V_4,\langle(23)\rangle V_4,A_4=\langle(123)\rangle V_4,S_4\}.
+\end{equation*}
+Notice that for every divisor \(d\) of 24, the group \(S_4\) has at least one subgroup of order \(d\). In particular, there are exactly four subgroups \(\langle(123)\rangle\), \(\langle(124)\rangle\), \(\langle(134)\rangle\), \(\langle(234)\rangle\) of order 3 and three subgroups \(\langle(12)\rangle V_4\), \(\langle(13)\rangle V_4\), \(\langle(23)\rangle V_4\) of order 8 (called Sylow 3-subgroups and Sylow 2-subgroups, respectively). There are only two proper normal subgroups (here meaning subgroups distinct from \(e\) and \(S_4\)), namely \(V_4\) and \(A_4\).
+
+Indeed, if \(K\triangleleft S_4\) and \(K\cap V_4\ne e\), then \(K\supset V_4\), because all the nonidentity elements of \(V_4\) are conjugate in \(S_4\). From the set \(\Omega(S_4,V_4)\) we see that \(K=V_4\) or \(K=A_4\). If instead \(K\cap V_4=e\) and \(K\ne e\), then
+
+\begin{equation*}
+K\triangleleft S_4,\quad V_4\triangleleft S_4\Longrightarrow KV_4\triangleleft S_4,
+\end{equation*}
+and the only possibility left is \(KV_4=S_4\), \(K\cong S_3\). But \(S_3\) contains a transposition, and all transpositions are conjugate in \(S_4\) and generate \(S_4\). They must all lie in \(K\). This contradiction shows that the case \(K\cap V_4=e\) is impossible.\footnote{\label{trnote:s4-normal-subgroup-proof}Translator’s note. One must also rule out \(KV_4=A_4\). It would give \(|K|=3\). Since \(K\) is normal in \(S_4\), all eight elements conjugate to a 3-cycle in \(K\) would have to belong to \(K\), which is impossible. In the case \(KV_4=S_4\), the group \(K\) has order 6 and its involutions are transpositions because \(K\cap V_4\) is trivial.}
+
+\setcounter{subsection}{2}
+\subsection[\BookHeading{The Commutator Subgroup}{The Commutator Subgroup}]{The Commutator Subgroup}
+\label{book:subsection:1:4:3}
+The expression
+
+\begin{equation*}
+(x,y)=xyx^{-1}y^{-1},
+\end{equation*}
+called the \emph{commutator} of the elements \(x,y\) of a group \(G\), is the correction factor needed to interchange \(x\) and \(y\):
+
+\begin{equation*}
+xy=(x,y)yx.
+\end{equation*}
+If \(x\) and \(y\) commute, then \((x,y)=e\). Intuitively, the greater the number of commutators in \(G\) that differ from \(e\), the further the multiplication law in \(G\) is from being commutative. Let \(M\) be the set of all commutators in \(G\). The commutator subgroup (or \emph{derived subgroup}) of \(G\) is the subgroup \(G'\) (\(=G^{(1)}=(G,G)\)) generated by \(M\) (see [IA I, Chapter 4, § 2, Exercises 1 and 2]):
+
+\begin{equation*}
+G'=\langle(x,y)\mid x,y\in G\rangle:=\operatorname{gr}(x,y).
+\end{equation*}
+Although \((x,y)^{-1}=yxy^{-1}x^{-1}=(y,x)\) is a commutator, the product of two commutators need not be a commutator. Thus \(G'\) consists of all products of the form
+
+\begin{equation*}
+(x_1,y_1)(x_2,y_2)\ldots(x_k,y_k),\qquad x_i,y_i\in G.
+\end{equation*}
+In any particular case, one would of course like a more explicit description of the commutator subgroup \(G'\).
+
+\BookStatementStart\OriginalAnchor{038}\BookStatementLabel{book:statement:1:4:example:unnumbered:p38}{Example}\textbf{\BookStatementHead{neutral}{Example}.} \(G=S_n\). The commutator \((\alpha,\beta)=\alpha\beta\alpha^{-1}\beta^{-1}\) of any two permutations \(\alpha,\beta\in S_n\) is clearly an even permutation. Hence \(S_n'\subset A_n\). Furthermore,
+
+\begin{equation*}
+(ij)(ik)(ij)^{-1}(ik)^{-1}=(ij)(ik)(ij)(ik)=(ijk),
+\end{equation*}
+and since the 3-cycles \((ijk)\) generate the entire alternating group \(A_n\) (see [IA I, Chapter 4, § 2, Exercise 11]), we conclude that \(S_n'=A_n\). Note that \(S_n'\triangleleft S_n\) and that the quotient group \(S_n/S_n'\) is abelian.
+
+Returning to the general case, consider any group homomorphism \(\varphi:G\longrightarrow\overline G\). Since
+
+\begin{equation*}
+\varphi((x,y))=\varphi(xyx^{-1}y^{-1})=\varphi(x)\varphi(y)\varphi(x)^{-1}\varphi(y)^{-1},
+\end{equation*}
+we have \(\varphi(G')\subset(\overline G)'\), with equality \(\varphi(G')=(\overline G)'\) if \(\varphi\) is an epimorphism. Now let \(K\) be a normal subgroup of \(G\), and let \(\varphi=I_a:x\mapsto axa^{-1}\) be an inner automorphism of \(G\), which induces an endomorphism of \(K\). By the preceding observation, \(I_a(K')\subset K'\) for every \(a\in G\), which means that
+
+\begin{equation}\label{book:equation:1:4:1:1}
+K\triangleleft G\Longrightarrow K'\triangleleft G.
+\end{equation}
+In particular, \(G'\triangleleft G\).
+
+We now prove a general result that characterizes the commutator subgroup.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:5}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{Every subgroup \(K\subset G\) containing the commutator subgroup \(G'\) of \(G\) is normal in \(G\). The quotient group \(G/G'\) is abelian, and \(G'\) is contained in every normal subgroup \(K\) for which \(G/K\) is abelian (in particular, the largest possible order of an abelian quotient \(G/K\) is the index \((G:G')\)).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} If \(x\in K\), \(g\in G\), and \(G'\subset K\), then \(gxg^{-1}=(gxg^{-1}x^{-1})x=(g,x)x\in G'K=K\), so \(K\triangleleft G\). Next, the conditions \(G'\subset K\) and \(K\triangleleft G\), which hold in particular when \(K=G'\) (see \eqref{book:equation:1:4:1:1}), give
+
+\begin{equation*}
+(aK,bK)=aK\cdot bK\cdot a^{-1}K\cdot b^{-1}K=aba^{-1}b^{-1}K=(a,b)K=K,
+\end{equation*}
+so the commutator of any two elements of the quotient group \(G/K\) is the identity (\(=K\)). Thus \(G/K\) is an abelian group. Conversely, if \(K\triangleleft G\) and the quotient group is abelian, then
+
+\begin{equation*}
+(a,b)K=(aK,bK)=K
+\end{equation*}
+for all \(a,b\in G\). Hence \((a,b)\in K\) and \(G'\subseteq K\), since \(G'\) is generated by the commutators. \BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:1:4:remark:unnumbered:p38}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} We now know two important normal subgroups of any group \(G\): the center \(Z(G)\) and the commutator subgroup \(G'\). They are only loosely related in general, but the general tendency is that the closer \(G\) is to being abelian, the larger \(Z(G)\) and the smaller \(G'\). The following fact is more interesting.
+
+\OriginalParagraphAnchor{039}%
+\emph{The quotient group \(G/Z(G)\) of a nonabelian group \(G\) by its center \(Z(G)\) cannot be cyclic.}
+
+Indeed, if \(G/Z(G)\) is cyclic, then \(G=\bigcup_i a^iZ(G)\), and every element of \(G\) has the form \(g=a^iz\), \(z\in Z(G)\). In that case \((g,h)=(a^iz,a^jz')=a^{i+j-i-j}(z,z')=e\) for any two elements \(g,h\in G\). This gives \(G'=e\), so \(G\) is abelian, contrary to the assumption. \BookProofEnd{}
+
+\setcounter{subsection}{3}
+\subsection[\BookHeading{Products of Groups}{Products of Groups}]{Products of Groups}
+\label{book:subsection:1:4:4}
+We now describe a construction that produces new groups from given ones. We have already seen it in several special cases. The \emph{(external) direct product} of arbitrary groups \(A\) and \(B\) is the set \(A\times B\) of all ordered pairs \((a,b)\) (do not confuse these with commutators), where \(a\in A\), \(b\in B\), with the binary operation
+
+\begin{equation*}
+(a_1,b_1)(a_2,b_2)=(a_1a_2,b_1b_2).
+\end{equation*}
+Strictly speaking, we should write \((a_1,b_1)*(a_2,b_2)=(a_1\circ a_2,b_1\diamond b_2)\), where \(\circ,\diamond,*\) are the binary operations on \(A\), \(B\), and \(A\times B\), respectively. To simplify the notation we will use a dot for all the operations and often omit even that. When the groups are written additively, as abelian groups often are, it is natural to speak of the direct sum \(A\oplus B\).
+
+The group \(A\times B\) contains the subgroups \(A\times e\), \(e\times B\), isomorphic to \(A\) and \(B\), respectively. The identities of \(A\) and \(B\) both carry the symbol \(e\). The map \(\varphi:A\times B\longrightarrow B\times A\) given by \(\varphi((a,b))=(b,a)\) clearly gives an isomorphism between \(A\times B\) and \(B\times A\). Given three groups \(A,B,C\), we can form the direct products \((A\times B)\times C\) and \(A\times(B\times C)\). Setting \(\psi(((a,b),c))=(a,(b,c))\), we readily see that
+
+\begin{equation*}
+(A\times B)\times C\cong A\times(B\times C).
+\end{equation*}
+The commutativity and associativity of the direct product allow us to form the direct product of any finite number of groups \(G_1,G_2,\ldots,\allowbreak G_n\) and write
+
+\begin{equation*}
+G_1\times G_2\times\ldots\times G_n=\prod_{i=1}^n G_i,
+\end{equation*}
+without using parentheses to specify the order in which the pairwise direct products are taken. In this way we turn the collection of all groups into a commutative semigroup whose elements are groups.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:6}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{Let \(G\) be a group with normal subgroups \(A\) and \(B\). If \(A\cap B=e\) and \(AB=G\), then \(G\cong A\times B\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Since \(AB=G\), every element \(g\in G\) can be written as \(g=ab\), where \(a\in A\), \(b\in B\). If
+\OriginalAnchor{040}
+we also have \(g=a_1b_1\), \(a_1\in A\), \(b_1\in B\), then \(ab=a_1b_1\Longrightarrow a_1^{-1}a=b_1b^{-1}\in A\cap B=e\). Thus \(a_1=a\), \(b_1=b\), so the expression \(g=ab\) is unique. Moreover, \(A\triangleleft G\Longrightarrow k=a(ba^{-1}b^{-1})=aa'\in A\), and \(B\triangleleft G\Longrightarrow k=(aba^{-1})b^{-1}=b'b^{-1}\in B\). Thus the commutator \(k\in A\cap B=e\) is the identity, and consequently \(ab=ba\).
+
+Now define \(\varphi:G\longrightarrow A\times B\) by setting \(\varphi(g)=(a,b)\) for each \(g=ab\). By the preceding argument, \(\varphi(gg')=\varphi(aba'b')=\varphi(aa'bb')=(aa',bb')=(a,b)(a',b')=\varphi(ab)\varphi(a'b')=\varphi(g)\varphi(g')\). Moreover, \(\varphi(ab)=(e,e)\Longleftrightarrow a=e,b=e\), so \(\operatorname{Ker}\varphi=e\). Surjectivity of \(\varphi\) is clear. Thus \(\varphi\) has all the properties of a group isomorphism. \BookProofEnd{}
+
+A group \(G\) satisfying the hypotheses of Theorem \ref{book:statement:1:4:theorem:6} is called the \emph{(internal) direct product} of its subgroups \(A,B\). In this case, \(G\) contains the actual groups \(A,B\) as direct factors. In the external direct product they occur through their isomorphic copies \(A\times e\), \(e\times B\). Of course, the external direct product \(G=A\times B\) is also the internal direct product of the subgroups \(A\times e\), \(e\times B\). In practice the shorter expression “direct product” serves for both.
+
+The following gives some information about homomorphisms of direct products.
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:1:4:theorem:7}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} \emph{Let \(G=A\times B\), and suppose \(A_1\triangleleft A\), \(B_1\triangleleft B\). Then \(A_1\times B_1\triangleleft G\) and \(G/(A_1\times B_1)\cong(A/A_1)\times(B/B_1)\). In particular, \(G/A\cong B\).}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Let \(\alpha:A\longrightarrow A/A_1\) and \(\beta:B\longrightarrow B/B_1\) be the natural homomorphisms. Define the map \(\varphi:G\longrightarrow(A/A_1)\times(B/B_1)\) by \(\varphi(a,b)=(\alpha(a),\beta(b))\). One checks directly that \(\varphi\) is a homomorphism with kernel \(\operatorname{Ker}\varphi=A_1\times B_1\) and image \(\operatorname{Im}\varphi=(A/A_1)\times(B/B_1)\). \BookProofEnd{}
+
+As in the theory of vector spaces, it is easy to prove that if \(G\) is a group with normal subgroups \(G_1,\ldots,\allowbreak G_n\), then \(G\cong\prod_i G_i\) if and only if\footnote{\label{trnote:internal-direct-product-map}Translator’s note. The direct-product isomorphism here is induced by multiplication \(\prod_iG_i\to G\). An abstract isomorphism alone does not imply that the specified subgroups form an internal direct product.}
+
+\begin{equation*}
+G=\langle G_1,\ldots,G_n\rangle\quad\text{and}\quad G_j\cap\langle G_1,\ldots,\widehat{G_j},\ldots,G_n\rangle=\{e\}
+\end{equation*}
+for all \(j\) (the hat over \(G_j\) means that the factor \(G_j\) is omitted). Equivalently, \emph{\(G\) is the direct product of its normal subgroups \(G_1,\ldots,\allowbreak G_n\) provided every element \(g\in G\) can be written uniquely as \(g=g_1\ldots g_n\), where \(g_i\in G_i\).} The direct product of \(n\) copies of a group \(H\) is also called its \emph{\(n\)th direct power} and is denoted by \(H^n=H\times\ldots\times H\). A special subgroup of \(H^n\) is the \emph{diagonal} \(\Delta=\{(h,h,\ldots,\allowbreak h)\mid h\in H\}\), isomorphic to \(H\).
+
+Dropping the condition \(B\triangleleft G\) from Theorem \ref{book:statement:1:4:theorem:6} leads to the notion of a \emph{semidirect product}: \(G=AB\), \(A\cap B=e\), \(A\triangleleft G\) (sometimes written
+\OriginalAnchor{041}
+\(G=A\leftthreetimes B\)). This definition should also specify the action of the subgroup \(B\) by automorphisms of the normal subgroup \(A\), as is usually done in each particular case.
+
+\BookStatementStart\BookStatementLabel{book:statement:1:4:remark:unnumbered:p41}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} Many familiar groups are direct or semidirect products. For example, \(S_n\) is the semidirect product of its normal subgroup \(A_n\) and the cyclic group \(\langle(12)\rangle\) of order 2: \(S_n\cong A_n\leftthreetimes Z_2\). Using the notation of Example \ref{book:statement:1:4:example:2:p36} in Subsection \ref{book:subsection:1:4:2}, we can write
+
+\begin{equation*}
+A_4=V_4\leftthreetimes\langle(123)\rangle\cong(Z_2\times Z_2)\leftthreetimes Z_3,
+\end{equation*}
+\begin{equation*}
+S_4=V_4\leftthreetimes S_3\cong(Z_2\times Z_2)\leftthreetimes(Z_3\leftthreetimes Z_2).
+\end{equation*}
+Another example is the group \(A(1,\mathbb R)\) of affine transformations \(\mathbb R\longrightarrow\mathbb R\) (see [IA I, Chapter 4] or \mbox{[IA II]}). It is the semidirect product of the normal subgroup of translations and the subgroup \(\operatorname{GL}(1,\mathbb R)\) of transformations that fix \(x=0\).
+
+\setcounter{subsection}{4}
+\subsection[\BookHeading{Generators and Defining Relations}{Generators and Defining Relations}]{Generators and Defining Relations}
+\label{book:subsection:1:4:5}
+We discussed generating sets for a group \(G\) in [IA I, Chapter 4]. We return to the subject to look at some familiar groups from a new point of view. The results in [IA I, Chapter 4] show that there is no need to construct cumbersome Cayley tables for cyclic groups. The shorthand
+
+\setcounter{equation}{2}\begin{equation}\label{book:equation:1:4:3:1}
+C_n=\langle c\mid c^n=e\rangle
+\end{equation}
+contains all the necessary information about the abstract cyclic group \(C_n\) of order \(n\). It is understood that \(C_n=\{e,c,c^2,\ldots,\allowbreak c^{n-1}\}\), with \(c^sc^t=c^{s+t}\) if \(s+t<n\) and \(c^sc^t=c^{s+t-n}\) if \(s+t\geqslant n\). On the other hand, up to isomorphism every cyclic group is a homomorphic image of a single group, \((\mathbb Z,+)\).
+
+Now let \(F_n\) be an arbitrary group with identity element \(e\), generated by \(n\) generators \(f_1,\ldots,\allowbreak f_n\). Every element \(f\) of this group can then be written, possibly in several ways, in the form
+
+\begin{equation}\label{book:equation:1:4:4:1}
+f=f_{i_1}^{s_1}f_{i_2}^{s_2}\ldots f_{i_k}^{s_k},\qquad i_j\in\{1,2,\ldots,n\},\ s_j\in\mathbb Z,
+\end{equation}
+where \(i_j\ne i_{j+1}\), \(j=1,2,\ldots,\allowbreak k-1\). This can always be achieved by the elementary replacements \(f_i^sf_i^t=f_i^{s+t}\), \(f_i^0=e\) and \(f_je=ef_j=f_j\).
+
+A word of the form \eqref{book:equation:1:4:4:1} is called \emph{reduced} if every exponent \(s_j\) is nonzero and successive generators are distinct. If no nonempty reduced word represents \(e\), we say that \emph{\(F_n\) is the free group of rank \(n\) on \(n\) free generators}. The elements of \(F_n\) are usually called \emph{words in the alphabet} \(\{f_1,f_1^{-1},\ldots,\allowbreak f_n,f_n^{-1}\}\). The \emph{reduced form} (4) \emph{of a word} \(f\) and its \emph{length} \(l(f)=|s_1|+|s_2|+\ldots+|s_k|\) are uniquely determined. If two reduced words represent the same element, concatenate the first with the inverse of the second and cancel inverse letters at the junction. Freeness forces the reduced result to be the \emph{empty word} \(e:=\varnothing\), which occurs only if the two words coincide. For a given \(n\),\footnote{\label{trnote:free-word-reduction}Translator’s note. To obtain a reduced word, delete zero powers and combine adjacent powers of the same generator until all exponents are nonzero and adjacent generators differ. Freeness means that no nonempty reduced word represents the identity.}
+\OriginalAnchor{042}
+any two free groups \(F_n\) and \(G_n\) on free generators \(f_1,\ldots,\allowbreak f_n\) and \(g_1,\ldots,\allowbreak g_n\), respectively, are isomorphic. Simply set \(\Phi(f_i)=g_i\), \(1\leqslant i\leqslant n\), and for an arbitrary word \(f\) of the form \eqref{book:equation:1:4:4:1} put
+
+\begin{equation*}
+\Phi(f)=g_{i_1}^{s_1}g_{i_2}^{s_2}\ldots g_{i_k}^{s_k}
+\end{equation*}
+(the identities of \(F_n\) and \(G_n\) are denoted by the same symbol). If \(G_n\) is not a free group, then \(\Phi\) is only an epimorphism, with kernel \(\operatorname{Ker}\Phi\) consisting of the words that the substitution \(f_i\mapsto g_i\) sends to the identity element of \(G_n\). We can take this universal property (the fact that \(f_i\mapsto g_i\), \(1\leqslant i\leqslant n\), extends to an epimorphism \(\Phi:F_n\longrightarrow G_n\) for any group \(G_n\) on \(n\) generators) as the definition of the free group \(F_n\), but we will not pursue this here.
+
+To make free groups seem less mysterious, we give several concrete realizations.
+
+\(n=1\). \(F_1\cong(\mathbb Z,+)\) is a free abelian group of rank 1, or equivalently an infinite cyclic group.
+
+\(n=2\). Let \(\mathbb Z[t]\) be the polynomial ring in \(t\) with integer coefficients. In the special linear group \(\operatorname{SL}(2,\mathbb Z[t])\), consider the subgroup \(F\) generated by the matrices
+
+\begin{equation*}
+A=\begin{pmatrix}1&t\\0&1\end{pmatrix},\qquad B=\begin{pmatrix}1&0\\t&1\end{pmatrix}.
+\end{equation*}
+We will show that \(F\) is free. A straightforward induction on \(k\) shows that the element
+
+\begin{equation*}
+W_k=A^{\alpha_1}B^{\beta_1}\ldots A^{\alpha_k}B^{\beta_k},\qquad \alpha_i,\beta_i\ne0,\quad 1\leqslant i\leqslant k,
+\end{equation*}
+has the form
+
+\begin{equation*}
+W_k=\begin{pmatrix}
+1+\ldots+\sigma_kt^{2k} & t(\ldots+\sigma_{k-1}\alpha_kt^{2(k-1)})\\
+t(\ldots+\alpha_1^{-1}\sigma_kt^{2(k-1)}) & 1+\ldots+\alpha_1^{-1}\sigma_{k-1}\alpha_kt^{2(k-1)}
+\end{pmatrix},
+\end{equation*}
+where \(\sigma_k=\alpha_1\beta_1\ldots\alpha_k\beta_k\) and the dots stand for monomials of lower degree in \(t\). Clearly \(W_k\ne E\). To verify that \(F\) is free, consider any nonempty reduced word. It can be written either as \(B^\beta A^\alpha\ne E\) or as \(W=B^\beta W_kA^\alpha\). If \(W=E\), then \(W_k=B^{-\beta}A^{-\alpha}\), which is impossible (compare degrees when \(k>1\) and check directly when \(k=1\)).\footnote{\label{trnote:free-matrix-group-nonempty-reduced-word}Translator’s note. The source says “an arbitrary element of the group.” The freeness test concerns each nonempty reduced word evaluated at the generating matrices. The identity belongs to the group and is represented by the empty word.}
+
+A little further argument shows that after the substitution \(t=m\), where \(m\) is any integer \(\geqslant2\), the group \(F\) remains free.
+
+We now give the following definition.
+
+\BookStatementStart\BookStatementLabel{book:statement:1:4:definition:unnumbered}{Definition}\textbf{\BookStatementHead{definition}{Definition}.} Let \(F_n\) be a free group on \(n\) free generators \(f_1,\ldots,\allowbreak f_n\). Let \(S=\{w_i,\ i\in I\}\) be a subset of words \(w_i(f_1,\ldots,\allowbreak f_n)\in F_n\), and suppose \(K=\langle S^{F_n}\rangle\) is the smallest
+\OriginalAnchor{043}
+normal subgroup of \(F_n\) containing \(S\) (the intersection of all normal subgroups containing \(S\)). We say that the \emph{group \(G\) is presented by \(n\) generators} \(a_1,\ldots,\allowbreak a_n\) \emph{and relations} \(w_i(a_1,\ldots,\allowbreak a_n)=e\), \(i\in I\), if there is an epimorphism \(\pi:F_n\longrightarrow G\) with kernel \(K\) such that \(\pi(f_k)=a_k\), \(1\leqslant k\leqslant n\). We then write
+
+\begin{equation*}
+G=\langle a_1,\ldots,a_n\mid w_i(a_1,\ldots,a_n)=e,\ i\in I\rangle
+\end{equation*}
+and call \(G\) a \emph{finitely presented group} if \(\operatorname{Card}I<\infty\).
+
+The group \(F_n\) itself is “free of relations,” which explains its name. It follows from the definition that any group \(H\) on \(n\) generators \(b_1,\ldots,\allowbreak b_n\) satisfying the same relations \(w_i(b_1,\ldots,\allowbreak b_n)=e\), \(i\in I\), and possibly others is a homomorphic image of \(G\). In particular, \(|H|\leqslant|G|\). In general, the same group admits many different presentations by generators and relations, although it can be difficult to find even one presentation for a given group \(G\). The crucial point is that there is no general algorithm for deciding, for an arbitrary finitely presented group, whether the group is finite, whether two words represent the same element, and so on. Combinatorial group theory has developed extensive methods for studying these questions. For now, let us consider two substantial examples in which we can answer all these questions.
+
+\BookStatementStart\setcounter{bookexample}{0}\BookNumberedStatement{example}{book:statement:1:4:example:1:p43}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}} (\emph{dihedral group}). The group \(G=\langle a,b\mid a^3=b^2=abab=e\rangle\) on two generators with three relations has order \(|G|\leqslant6\). Indeed, \(ba=a^{-1}b^{-1}=(a^3)^{-1}a^2b\cdot(b^2)^{-1}=a^2b\), so \(G\) has at most the elements \(e,a,a^2,b,ab,a^2b\). For the permutations \((123)\), \((12)\) generating \(S_3\), the relations \((123)^3=(12)^2=(123)(12)(123)(12)=e\) hold. Thus the map \(\varphi:G\longrightarrow S_3\) defined by \(a\mapsto(123)\), \(b\mapsto(12)\) gives an isomorphism \(G\cong S_3\). The symmetric group \(S_3\) therefore has a presentation with two generators and three relations. Recall that \(S_3\) can also be identified with the full symmetry group of an equilateral triangle.
+
+The full symmetry group of a regular \(n\)-gon \(P_n\) is called the \emph{dihedral group} and is denoted by \(D_n\). The rotation
+
+\begin{equation*}
+\mathcal A=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}
+\end{equation*}
+of the polygon in its plane through the angle \(\theta=2\pi/n\) about its center \(O\), placed at the origin of a Cartesian coordinate system, generates the cyclic group \(\langle\mathcal A\rangle\) of order \(n\). The group \(D_n\) also contains the reflection \(\mathcal B=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\) of \(P_n\) across the axis through the center and one of the vertices (Fig. \ref{book:figure:02}).
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{02}{}
+\end{minipage}\end{figure}
+
+By definition, \(\mathcal B^2=e\). The distinct symmetries
+
+\begin{equation}\label{book:equation:1:4:5:1}
+e,\mathcal A,\mathcal A^2,\ldots,\mathcal A^{n-1},\qquad
+\mathcal B,\mathcal A\mathcal B,\ldots,\mathcal A^{n-1}\mathcal B
+\end{equation}
+\OriginalAnchor{044}
+number \(2n\) and exhaust \(D_n\). Indeed, every symmetry is determined by its action on the vertices \(1,2,\ldots,\allowbreak n\) of \(P_n\). If a symmetry sends \(1\) to \(k\), then it either preserves the cyclic order of the vertices, as \(\mathcal A^{k-1}\) does, or reverses it, as \(\mathcal A^{k-1}\mathcal B\) does.
+
+Thus \eqref{book:equation:1:4:5:1} accounts for every element of \(D_n\). The symmetry \(\mathcal B\mathcal A\) is the same as \(\mathcal A^{n-1}\mathcal B\), since both symmetries reverse the vertex order and send \(1\) to \(n\). We therefore have the relations
+
+\begin{equation*}
+\mathcal A^n=e,\qquad \mathcal B^2=e,\qquad \mathcal A\mathcal B\mathcal A\mathcal B=e.
+\end{equation*}
+This means that \(D_n\) is a homomorphic image of the group
+
+\begin{equation*}
+G=\langle a,b\mid a^n=b^2=abab=e\rangle.
+\end{equation*}
+As in the case \(n=3\), we obtain \(ba=a^{n-1}b\), so every word in the alphabet \(\{a,a^{-1},b,b^{-1}\}\) reduces to either \(a^i\) or \(a^ib\), \(0\leqslant i\leqslant n-1\). Hence \(|G|\leqslant2n\), and in view of the preceding argument we must have an isomorphism \(G\cong D_n\). This gives a presentation of the dihedral group by generators and defining relations. Identifying \(G\) with \(D_n\), we write
+
+\begin{equation*}
+D_n=\langle a,b\mid a^n=e,\ b^2=e,\ (ab)^2=e\rangle.
+\end{equation*}
+Since \(\langle a\rangle\triangleleft D_n\) and \(D_n/\langle a\rangle\) is cyclic, Theorem \ref{book:statement:1:4:theorem:5} gives the following inclusion for the derived subgroup \(D_n'\) of \(D_n\): \(D_n'\subset\langle a\rangle\). Now \(a^2=aba^{-1}b^{-1}=(a,b)\in D_n'\), so for odd \(n\) we have \(D_n'=\langle a\rangle\). For even \(n\), the group \(D_n/\langle a^2\rangle=\langle\overline a,\overline b\rangle\) is the direct product of two cyclic groups of order 2, whence \(D_n'=\langle a^2\rangle\). The parity of \(n\) also determines the center \(Z(D_n)\) of \(D_n\) and the number \(r\) of its conjugacy classes. Here are the results, which are easy to verify.
+
+\begin{equation*}
+n=2m,\quad D_n'=\langle a^2\rangle,\ (D_n:D_n')=4,\ Z(D_n)=\langle a^m\rangle,\ r=m+3,
+\end{equation*}
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}>{\raggedright\arraybackslash}p{0.12429\linewidth}}
+\textbf{1} & \textbf{1} & \textbf{2} & \textbf{\(\ldots\)} & \textbf{2} & \textbf{\(m\)} & \textbf{\(m\)}\\
+\hline
+\(e\) & \(a^m\) & \(a\) & \(\ldots\) & \(a^{m-1}\) & \(b\) & \(ab\)\\
+\end{longtable}\endgroup
+\begin{equation*}
+n=2m+1,\quad D_n'=\langle a\rangle,\ (D_n:D_n')=2,\ Z(D_n)=e,\ r=m+2,
+\end{equation*}
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}}
+\textbf{1} & \textbf{2} & \textbf{\(\ldots\)} & \textbf{2} & \textbf{2} & \textbf{\(n\)}\\
+\hline
+\(e\) & \(a\) & \(\ldots\) & \(a^{m-1}\) & \(a^m\) & \(b\)\\
+\end{longtable}\endgroup
+The bottom row gives representatives of the conjugacy classes, and the top row gives their sizes.
+
+The form of the defining relations (the left-hand sides in the notation \(w_i=e\)) depends substantially on the choice of generators. For example, the dihedral group \(D_n\) is generated by any two reflections in lines that meet at an angle of \(\pi/n\). Thus
+
+\begin{equation*}
+D_n=\langle g_1,g_2\mid g_1^2=g_2^2=(g_1g_2)^n=e\rangle.
+\end{equation*}
+In terms of the previous presentation, we can set \(g_1=ab\), \(g_2=b\).
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:1:4:example:2:p44}\textbf{\BookStatementHead{neutral}{Example \BookStatementValue}} (\emph{quaternion group}). This time we begin by defining the quaternion group \(Q_8\) by generators and relations.
+
+\begin{equation*}
+Q_8=\langle a,b\mid a^4=e,\ b^2=a^2,\ bab^{-1}=a^{-1}\rangle.
+\end{equation*}
+\OriginalParagraphAnchor{045}%
+Again \(ba=a^{-1}b=a^3b\), and since \(b^2=a^2\), every word in the alphabet \(\{a,a^{-1},b,b^{-1}\}\) reduces to the form \(a^sb^t\), \(0\leqslant s\leqslant3\), \(0\leqslant t\leqslant1\). Thus \(|Q_8|\leqslant8\).
+
+Can we assert that \(|Q_8|=8\)? Yes, once we exhibit a group of order 8 whose two generators satisfy the same relations as \(a,b\). Such a group is generated by the quaternion units \(\mathbf i,\mathbf j,\mathbf k\) from Exercise \ref{book:statement:1:1:exercise:3} in § \ref{book:section:1:1}, which give the group its name. The following matrices also generate such a group.
+
+\begin{equation*}
+A=\begin{pmatrix}i&0\\0&-i\end{pmatrix},\quad
+B=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\qquad (i=\sqrt{-1}).
+\end{equation*}
+Indeed,
+
+\begin{equation*}
+A^4=E,\quad B^2=A^2,\quad BAB^{-1}=A^{-1},
+\end{equation*}
+\begin{equation*}
+\langle A,B\rangle=\left\{
+\pm\begin{pmatrix}1&0\\0&1\end{pmatrix},
+\pm\begin{pmatrix}i&0\\0&-i\end{pmatrix},
+\pm\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+\pm\begin{pmatrix}0&i\\i&0\end{pmatrix}
+\right\}.
+\end{equation*}
+We already encountered these matrices in Exercise \ref{book:statement:1:1:exercise:3} in § \ref{book:section:1:1}. In effect, the exercise asked us to check that the map given by \(a\mapsto A\), \(b\mapsto B\) defines an isomorphism \(Q_8\cong\langle A,B\rangle\). Observe that \(a^2\in Z(Q_8)\). The quotient of a nonabelian group by its center cannot be cyclic (see the remark after the proof of Theorem \ref{book:statement:1:4:theorem:5}), so \(\langle a^2\rangle=Z(Q_8)\). All groups of order 4 are abelian. Since the quotient is also noncyclic, \(Q_8/Z(Q_8)\cong V_4\), the direct product of two cyclic groups of order 2. Consequently the derived subgroup \(Q_8'\) equals \(Z(Q_8)\), and \((Q_8:Q_8')=4\). The conjugacy classes are described in the following table.
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}}
+\textbf{1} & \textbf{1} & \textbf{2} & \textbf{2} & \textbf{2}\\
+\hline
+\(e\) & \(a^2\) & \(a\) & \(b\) & \(ab\)\\
+\end{longtable}\endgroup
+Finitely presented groups, of which we have considered the simplest examples, occur in various areas of mathematics, for example as fundamental groups of manifolds. It is no surprise that many questions about them remain open.
+
+\subsubsection*{Exercises}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\BookExerciseStart{1}{}{book:statement:1:4:exercise:1}Recall the definition from [IA I, Chapter 4, § 2, Subsection 4] of the inner automorphism \(I_a:g\mapsto aga^{-1}\) and the group \(\operatorname{Inn}(G)\subset\operatorname{Aut}(G)\). Show that \(\operatorname{Inn}(G)\triangleleft\operatorname{Aut}(G)\) and \(\operatorname{Inn}(G)\cong G/Z(G)\), where \(Z(G)\) is the center of \(G\). The quotient group \(\operatorname{Out}(G)=\operatorname{Aut}(G)/\operatorname{Inn}(G)\) is called the \emph{outer automorphism group}.
+
+\BookExerciseStart{2}{}{book:statement:1:4:exercise:2}Let \(H\) and \(K\) be subgroups of a group \(G\). Show that
+
+\begin{equation*}
+|HK|\cdot|H\cap K|=|H|\cdot|K|
+\end{equation*}
+\BookExerciseContinue{}(compare the corresponding formula for vector spaces). Show also that the set \(HK\) is a subgroup if and only if \(HK=KH\). When \(K\triangleleft G\), this condition holds automatically.
+
+\BookExerciseStart{3}{}{book:statement:1:4:exercise:3}For the symmetric group \(S_4\), form the table
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}}
+\textbf{1} & \textbf{3} & \textbf{6} & \textbf{8} & \textbf{6}\\
+\hline
+\(e\) & \((12)(34)\) & \((12)\) & \((123)\) & \((1234)\)\\
+\end{longtable}\endgroup
+\BookExerciseContinue{}analogous to those used in the preceding examples. Using the observation that in any group a normal subgroup is a union of conjugacy
+\OriginalAnchor{046}
+classes, recover the description of the normal subgroups of \(S_4\) given in Example 2.
+
+\BookExerciseStart{4}{}{book:statement:1:4:exercise:4}Show that \(Z(A\times B)=Z(A)\times Z(B)\).
+
+\BookExerciseStart{5}{}{book:statement:1:4:exercise:5}If \(K_1,K_2\triangleleft G\) and \(K_1\cap K_2=e\), then \(G\) is isomorphic to a subgroup of \((G/K_1)\times(G/K_2)\). Is this true?
+
+\BookExerciseStart{6}{}{book:statement:1:4:exercise:6}Let \(K\triangleleft G=A\times B\). Prove that either \(K\) is abelian or at least one of the intersections \(K\cap A\), \(K\cap B\) is nontrivial. Give an example of a group \(A\times B\) with a nontrivial normal subgroup \(K\) such that \(K\cap A=e\) and \(K\cap B=e\). Thus \(K\triangleleft A\times B\) does not in general imply that \(K=(K\cap A)\times(K\cap B)\).
+
+\BookExerciseStart{7}{}{book:statement:1:4:exercise:7}Is the quaternion group \(Q_8\) a semidirect product of two of its proper subgroups?
+
+\BookExerciseStart{8}{}{book:statement:1:4:exercise:8}Show that \(H\triangleleft Q_8\) for every proper subgroup \(H\subset Q_8\).
+
+\BookExerciseStart{9}{}{book:statement:1:4:exercise:9}Show that the groups \(D_4\) and \(Q_8\) are not isomorphic.
+
+\BookExerciseStart{10}{}{book:statement:1:4:exercise:10}Show that \(\operatorname{Aut}(D_4)\cong D_4\) (since \(|Z(D_4)|=2\), Exercise \ref{book:statement:1:4:exercise:1} gives \(|\operatorname{Out}(D_4)|=2\)).
+
+\BookExerciseStart{11}{}{book:statement:1:4:exercise:11}The complex roots of \(1\) of degrees \(p^i\), \(i=0,1,2,\ldots\), form an infinite group \(C(p^\infty)\). It is called \emph{quasicyclic} because any finite number of its elements generate a cyclic group. Verify this and show that
+
+\begin{equation*}
+C(p^\infty)=\langle a_1,a_2,a_3,\ldots\mid a_1^p=1,\ a_{i+1}^p=a_i;\ i=1,2,3,\ldots\rangle.
+\end{equation*}
+\BookExerciseStart{12}{}{book:statement:1:4:exercise:12}(J. Monthly, 80, No. 9, 1973). Let
+
+\begin{equation*}
+G=\langle a,b\mid aba=ba^2b,\ a^3=e,\ b^{2n-1}=e\rangle,
+\end{equation*}
+\BookExerciseContinue{}where \(n\in\mathbb N\). Prove that \(b=e\) for every positive integer \(n\), and that \(G=\langle a\mid a^3=e\rangle\) is in fact a cyclic group of order 3.\footnote{\label{trnote:cyclic-presentation-exercise-parameter}Translator’s note. The source asks for \(n=1\). The relation \(b^{2n-1}=e\) bounds the order of \(b\) by divisibility, and the conclusion \(b=e\) holds for every positive integer \(n\).}
+
+\BookExerciseStart{13}{}{book:statement:1:4:exercise:13}Construct a monomorphism \(f:S_n\longrightarrow\operatorname{GL}(n)\) such that the matrix \(f(\pi)\), for \(\pi\in S_n\), has determinant \(\det f(\pi)=\varepsilon_\pi\).
+
+\BookExerciseContinue{}Matrices of the form \(f(\pi)\), with \(\pi\in S_n\), are called \emph{permutation matrices}. The restriction of \(f\) to \(A_n\) is a monomorphism into \(\operatorname{SL}(n,\mathbb R)\). The composition \(f\circ L\) of the maps \(L:G\longrightarrow S_n\) (Cayley’s theorem) and \(f:S_n\longrightarrow\operatorname{GL}(n)\) gives a monomorphism \(G\longrightarrow\operatorname{GL}(n)\) for any finite group \(G\).
+
+\BookExerciseContinue{}Write the map \(f\) explicitly for \(n=3\).
+
+\BookExerciseStart{14}{}{book:statement:1:4:exercise:14}Fill in the details of the following formal definition of a \emph{free group} \(F_n\) of rank \(n\). Use the alphabet \(A=\{a_1,a_1^{-1},\ldots,\allowbreak a_n,a_n^{-1}\}\), where \(a_1^{-1},\ldots,\allowbreak a_n^{-1}\) are the inverse letters of \(a_1,\ldots,\allowbreak a_n\). Let \(S\) consist of all finite strings in these \(2n\) letters, including the length-zero empty word \(e:=\varnothing\). These strings are called words, and letters may repeat. The \emph{product} \(uv\) of two words \(u,v\) is formed by appending \(v\) to the end of \(u\). For \(u=a_{i_1}^{\varepsilon_1}\ldots a_{i_m}^{\varepsilon_m}\), with \(\varepsilon_k=\pm1\), \(k=1,\ldots,\allowbreak m\), the \emph{inverse} is the word \(u^{-1}=a_{i_m}^{-\varepsilon_m}\ldots a_{i_1}^{-\varepsilon_1}\), with \(e^{-1}=e\). On \(S\), define the equivalence relation \(\sim\). Two words are equivalent if one can be obtained from the other by applying finitely many of the following elementary transformations:\footnote{\label{trnote:free-group-exercise-empty-word}Translator’s note. The source lists \(e\) as an extra letter. With the stated convention, every relation involving \(e\) uses the length-zero empty word, and the inversion rule covers every word.}
+
+\begin{equation*}
+ee\sim e,
+\end{equation*}
+\begin{equation*}
+a_ia_i^{-1}\sim e,\qquad a_i^{-1}a_i\sim e,
+\end{equation*}
+\begin{equation*}
+a_ie\sim a_i,\qquad a_i^{-1}e\sim a_i^{-1},
+\end{equation*}
+\begin{equation*}
+ea_i\sim a_i,\qquad ea_i^{-1}\sim a_i^{-1}.
+\end{equation*}
+\BookExerciseContinue{}\OriginalAnchor{047}Each equivalence class contains exactly one “reduced” (shortest) word. The equivalence classes under \(\sim\) carry an associative multiplication and an inversion operation induced by the corresponding operations on words. The equivalence class of the “empty” word \(e\) is the identity. The set of equivalence classes with this multiplication is the free group \(F_n\) on the \(n\) free generators \(a_1,\ldots,\allowbreak a_n\) (the \emph{free group of rank} \(n\)).
+
+\BookExerciseContinue{}\BookStatementLabel{book:statement:1:4:example:unnumbered:p47}{Example}\textbf{\BookStatementHead{neutral}{Example}.} A kitten runs around a figure eight whose loops surround two posts. It carries a spool of thread and lays each new stretch of thread over the earlier ones. When the kitten reaches the center between the posts, it can set off in any direction. The paths it takes that start and end at the center can be interpreted as elements of the free group \(F_2\) of rank 2.
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{03}{}
+\end{minipage}\end{figure}
+
+\BookExerciseContinue{}Reduced words correspond to taut threads with the trivial loops \(aa^{-1}\), \(a^{-1}a\), \(bb^{-1}\), \(b^{-1}b\) removed. In Fig. \ref{book:figure:03} the paths \(a\) and \(a^{-1}\), \(b\) and \(b^{-1}\) are drawn separately for clarity. The example realizes \(F_2\) as the set of classes of “homotopically equivalent paths” (in the language of topology) in the lemniscate. In this sense, the fundamental group of the petal shown in Fig. \ref{book:figure:06} in the comments on 3.3.2 in Answers and Solutions is the free group \(F_5\).

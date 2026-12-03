@@ -1,0 +1,18 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usetikzlibrary{arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[line width=.45pt]
+  \foreach \i/\angle in {1/-90,2/-18,3/54,4/126,5/198}
+    \coordinate (v\i) at (\angle:1.85);
+  \draw (v1)--(v2)--(v3)--(v4)--(v5)--cycle;
+  \foreach \a/\b/\c in {1/3/4,2/4/5,3/5/1,4/1/2,5/2/3} {
+    \coordinate (m\a) at ($(v\b)!.5!(v\c)$);
+    \draw[densely dashed] (v\a)--(0,0)--(m\a);
+    \node[inner sep=1.2pt] at ($(m\a)!-.22!(0,0)$) {$\a'$};
+  }
+  \foreach \i/\angle in {1/-90,2/-18,3/54,4/126,5/198}
+    \node[inner sep=1.2pt] at (\angle:2.04) {$\i$};
+  \draw[-{Stealth[length=3pt]}] (-18:.65) arc[start angle=-18,end angle=54,radius=.65];
+  \node at (38:.90) {$\theta$};
+\end{tikzpicture}
+\end{document}

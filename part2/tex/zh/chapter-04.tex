@@ -1486,7 +1486,7 @@ P_{\alpha\mathbf{x}+\beta\mathbf{y}}=\alpha P_{\mathbf{x}}+\beta P_{\mathbf{y}}.
 \begin{equation*}
 A=\begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix},\qquad \alpha\delta-\beta\gamma=1,
 \end{equation*}
-也就是对于群 \(SL_2(\mathbb{C})\) 的每个元素，我们在厄米矩阵空间中为它指定变换 \(\Gamma_A\)，规定
+也就是对于群 \(\mathrm{SL}_2(\mathbb{C})\) 的每个元素，我们在厄米矩阵空间中为它指定变换 \(\Gamma_A\)，规定
 \begin{equation*}
 \Gamma_A(P_{\mathbf{x}})=A\cdot P_{\mathbf{x}}\cdot A^*.
 \end{equation*}
@@ -1514,7 +1514,7 @@ A=\begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix},\qquad \alpha\delta-\b
 \begin{equation*}
 \det P_{\mathbf{x}}=t^2-x_1^2-x_2^2-x_3^2.
 \end{equation*}
-所以线性算子 \(\Gamma_A\) 保持二次型 \eqref{book:equation:4:4:4:1} 不变。特别地，\(\det\Gamma_A=\pm1\)。实际上，由简单的拓扑理由（函数 \(\det\) 的连续性及群 \(SL_2(\mathbb{C})\) 的连通性）可知 \(\det\Gamma_A=+1\)。这一事实的证明留作本节习题。\BookMarginHint{44}
+所以线性算子 \(\Gamma_A\) 保持二次型 \eqref{book:equation:4:4:4:1} 不变。特别地，\(\det\Gamma_A=\pm1\)。实际上，由简单的拓扑理由（函数 \(\det\) 的连续性及群 \(\mathrm{SL}_2(\mathbb{C})\) 的连通性）可知 \(\det\Gamma_A=+1\)。这一事实的证明留作本节习题。\BookMarginHint{44}
 
 方程
 \begin{equation}\label{book:equation:4:4:6:1}
@@ -1562,9 +1562,9 @@ AP_{\mathbf{x}}=P_{\mathbf{x}}A.
 
 由此我们得到下面的结论。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:4:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{行列式为 1 的二阶复矩阵与保向洛伦兹变换之间的对应 \(\Gamma\colon A\mapsto\Gamma_A\)，是群 \(SL_2(\mathbb{C})\) 到全体保向洛伦兹变换构成的群 \(\mathbf{L}^+\) 的满同态。每个保向洛伦兹变换都恰好对应于两个仅相差一个符号的复矩阵 \(A\) 和 \(-A\)。}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:4:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{行列式为 1 的二阶复矩阵与保向洛伦兹变换之间的对应 \(\Gamma\colon A\mapsto\Gamma_A\)，是群 \(\mathrm{SL}_2(\mathbb{C})\) 到全体保向洛伦兹变换构成的群 \(\mathbf{L}^+\) 的满同态。每个保向洛伦兹变换都恰好对应于两个仅相差一个符号的复矩阵 \(A\) 和 \(-A\)。}
 
-根据定理 \ref{book:statement:4:4:theorem:1}，\(SL_2(\mathbb{C})\) 通常也称为洛伦兹群，尽管更准确的说法是商群 \(SL_2(\mathbb{C})/\{\pm E\}\)。
+根据定理 \ref{book:statement:4:4:theorem:1}，\(\mathrm{SL}_2(\mathbb{C})\) 通常也称为洛伦兹群，尽管更准确的说法是商群 \(\mathrm{SL}_2(\mathbb{C})/\{\pm E\}\)。
 
 按定义，二次型 \(q(\mathbf{x})\) 在洛伦兹变换下保持不变，因此洛伦兹变换把由下列方程所定义的各个曲面 \(S_c\) 都映到自身
 \begin{equation*}
@@ -1578,7 +1578,7 @@ t^2-x_1^2-x_2^2-x_3^2=c,\qquad c\in\mathbb{R}.
 \begin{equation*}
 t^2-x_1^2-x_2^2-x_3^2=1,\qquad t>0,
 \end{equation*}
-连同在其上定义的运动群 \(\mathbf{L}^+\)（或 \(SL_2(\mathbb{C})\)），构成了\Term{罗巴切夫斯基空间}{Lobachevsky space} \(\Lambda^3\) 的一种模型。我们暂且不详述罗巴切夫斯基空间本身的概念，只指出一点。设运动群 \(G\) 作用于空间 \(S\)。若对任意两点 \(\dot{p}\in S\) 和 \(\dot{q}\in S\)，总有一个运动 \(g\in G\) 使 \(g(\dot{p})=\dot{q}\)，就称这个作用是传递的。等价地，任意一点 \(\dot{q}\in S\) 都是某个 \(g\in G\) 作用于固定点 \(\dot{p}_0\in S\) 所得的像。我们在 § \ref{book:section:4:3} 已指出，群 \(\operatorname{Aff}(\mathbb{A})\) 在仿射空间 \(\mathbb{A}\) 上的作用是传递的，而 \(\operatorname{Iso}(\mathbb{E})\) 在欧几里得空间 \(\mathbb{E}\) 上的作用也是传递的。显然，群 \(O(n)\) 在球面 \(S^{n-1}\subset\mathbb{R}^n\) 上的作用是传递的（怎样说明最简单？）。\BookMarginHint{46}
+连同在其上定义的运动群 \(\mathbf{L}^+\)（或 \(\mathrm{SL}_2(\mathbb{C})\)），构成了\Term{罗巴切夫斯基空间}{Lobachevsky space} \(\Lambda^3\) 的一种模型。我们暂且不详述罗巴切夫斯基空间本身的概念，只指出一点。设运动群 \(G\) 作用于空间 \(S\)。若对任意两点 \(\dot{p}\in S\) 和 \(\dot{q}\in S\)，总有一个运动 \(g\in G\) 使 \(g(\dot{p})=\dot{q}\)，就称这个作用是传递的。等价地，任意一点 \(\dot{q}\in S\) 都是某个 \(g\in G\) 作用于固定点 \(\dot{p}_0\in S\) 所得的像。我们在 § \ref{book:section:4:3} 已指出，群 \(\operatorname{Aff}(\mathbb{A})\) 在仿射空间 \(\mathbb{A}\) 上的作用是传递的，而 \(\operatorname{Iso}(\mathbb{E})\) 在欧几里得空间 \(\mathbb{E}\) 上的作用也是传递的。显然，群 \(O(n)\) 在球面 \(S^{n-1}\subset\mathbb{R}^n\) 上的作用是传递的（怎样说明最简单？）。\BookMarginHint{46}
 
 现在证明保向洛伦兹群 \(\mathbf{L}^+\) 在 \(\Lambda^3\) 上的作用是传递的。为此，仍像前面一样，对点 \(\mathbf{x}=(t,x_1,x_2,x_3)\in\Lambda^3\) 配上厄米矩阵 \(P_{\mathbf{x}}\)，见式 \eqref{book:equation:4:4:5:1}。这是一个行列式为 1 的正定矩阵。我们知道，任意这样的矩阵都可以表示为
 \begin{equation*}
@@ -1606,7 +1606,7 @@ A\begin{pmatrix}1&0\\0&1\end{pmatrix}A^*=\begin{pmatrix}1&0\\0&1\end{pmatrix}.
 
 \BookExerciseStart{3}{}{book:statement:4:4:exercise:3}证明同态
 \begin{equation*}
-\Gamma\colon SL_2(\mathbb{C})\to\mathbf{L}^+
+\Gamma\colon \mathrm{SL}_2(\mathbb{C})\to\mathbf{L}^+
 \end{equation*}
 是到整个群 \(\mathbf{L}^+\) 上的满同态。\footnote{译者注。 任取 \(T\in\mathbf L^+\)，令 \(e=(1,0,0,0)\)。由于 \(e\) 是两个未来指向的类光向量的平均，\(T(e)\) 是未来指向的单位类时向量。于是 \(H=P_{T(e)}^{1/2}\) 正定，且行列式为一。\(\Gamma_H^{-1}T\) 固定 \(e\)，在 \(e^\perp\) 上是一个旋转。\(SU(2)\) 的对角矩阵给出绕第三条空间坐标轴的旋转。任一单位空间向量的无迹厄米矩阵都与该轴的矩阵酉相似，相似矩阵可乘以单位复数使其行列式为一。因此，经共轭可得到绕任意轴的旋转。于是 \(\Gamma_H^{-1}T=\Gamma_U\) 对某个 \(U\in SU(2)\) 成立，从而 \(T=\Gamma_{HU}\)。}
 

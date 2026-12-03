@@ -1,0 +1,1593 @@
+\setcounter{chapter}{3}
+\chapter[\BookHeading{环与模}{环与模}]{环、代数与模}
+\label{book:chapter:4}
+\OriginalAnchor{142}
+本章重新讨论前面学过的代数结构，有两个原因。一是要进一步研究域和环的性质，必要时借助已经建立的群论。二是第 \ref{book:chapter:3} 章关于群表示的结果自然纳入环上模的一般理论，这层联系值得略作介绍。模本身就是一个重要的基本概念，若想更广泛地了解它，可以参阅其他著作。
+
+\setcounter{section}{0}
+\section[\BookHeading{环的构造}{环的构造}]{环的构造}
+\BookSectionLabel{book:section:4:1}
+\setcounter{subsection}{0}
+\subsection[\BookHeading{环的理想与商环}{环的理想与商环}]{环的理想与商环}
+\label{book:subsection:4:1:1}
+[IA I，第 4 章第 3 节] 讨论过剩余类环与环同态，为引入这里的一般概念作了准备。回顾一下，同态
+\begin{equation*}
+f: (K, +, \cdot) \longrightarrow (K ^ {\prime}, \oplus , \odot)
+\end{equation*}
+的核是子环 \(\operatorname{Ker} f = \{a \in K \mid f(a) = 0'\} \subset K\)。这个子环还满足下列条件。若 \(J = \operatorname{Ker} f \subset K\)，则 \(J \cdot x \subseteq J\)，因为 \(f(zx) = f(z) \odot f(x) = 0' \odot f(x) = 0'\) 对任意 \(z \in J\) 都成立。同理可得 \(x \cdot J \subseteq J\)。这两个包含关系对所有 \(x \in K\) 都成立。因此 \(JK \subset J\) 且 \(KJ \subset J\)。具备这两个性质的子环 \(J\) 称为环 \(K\) 的\emph{双边理想}。所以，同态的核总是理想。
+
+仿照 \(m\mathbb{Z} \subset \mathbb{Z}\) 的例子，可以在任意交换环 \(K\) 中构造一类理想。若 \(a\) 是 \(K\) 的一个元素，则 \(aK\) 总是 \(K\) 的理想。事实上，
+\begin{equation*}
+a x + a y = a (x + y), \quad (a x) y = a (x y).
+\end{equation*}
+在任意交换环中，由 \(a\) 生成的\emph{主理想}为 \((a)=\mathbb Za+aK\)。若 \(K\) 含幺，则 \((a)=aK\)。若只考虑含幺环，理想就是对环元素的左乘和右乘都封闭的加法子群。同态 \(f: K \longrightarrow K'\) 的定义也宜加上条件 \(f(1) = 1'\)。满同态自然满足这个条件。\footnote{\label{trnote:nonunital-principal-ideal-generator}译者注。主理想是含有 \(a\) 的最小理想。原书的 \(aK\) 在无幺情形可能不含 \(a\)。例如，在 \(K=2\mathbb Z\) 中，\(2K=4\mathbb Z\) 不含 \(2\)。}
+
+\OriginalParagraphAnchor{143}%
+群的正规子群（见第 \ref{book:chapter:1} 章）与环的理想都可以看成同态的核。因此，商群和商环可以用类似的方法构造。
+
+要构造环 \(K\) 关于理想 \(J\) 的商环 \(K/J\)，先把环看成加法阿贝尔群。商环的元素取为陪集 \(a + J\)，称为模 \(J\) 的剩余类，加法按通常的规则定义。
+\begin{equation}\label{book:equation:4:1:1:1}
+\begin{array}{c} (a + J) \oplus (b + J) = (a + b) + J, \\ \ominus (a + J) = - a + J. \end{array}
+\end{equation}
+这些剩余类的乘法定义如下。
+\begin{equation}\label{book:equation:4:1:2:1}
+(a + J) \odot (b + J) = a b + J.
+\end{equation}
+要验证这种乘法定义得当，只须说明乘积与各剩余类代表元的选取无关。设 \(a' = a + x\)、\(b' = b + y\)，其中 \(x, y \in J\)。于是
+\begin{equation*}
+a ^ {\prime} b ^ {\prime} = a b + a y + x b ^ {\prime} = a b + z,
+\end{equation*}
+其中 \(z = ay + xb' \in J\)，因为 \(J\) 是双边理想。因此 \(a'b'\) 与 \(ab\) 在同一个陪集中，可见乘法 (2) 定义明确。为简便起见，记 \(\overline a=a+J\)，于是
+\begin{equation*}
+\overline {{a}} \oplus \overline {{b}} = \overline {{a + b}}, \quad \overline {{a}} \odot \overline {{b}} = \overline {{a b}}.
+\end{equation*}
+特别地，有 \(\overline{0}=J\) 和 \(\overline{1}=1+J\)（若单位元 1 存在于 \(K\) 中）。还应验证集合 \(\overline{K}=K/J=\{\overline{a} \mid a\in K\}\) 在运算 \(\oplus,\odot\) 下满足环的各条公理。注意， \(\overline{K}\) 中剩余类的运算由 \(K\) 中对应的运算给出。例如，分配律可验算如下。
+\begin{equation*}
+(\overline a\oplus\overline b)\odot\overline c = \overline {{(a + b) c}} = \overline {{(a c + b c)}} = \overline {{a c}} \oplus \overline {{b c}} = \overline {{a}} \odot \overline {{c}} \oplus \overline {{b}} \odot \overline {{c}}.
+\end{equation*}
+由此可见，映射
+\begin{equation*}
+\pi : a \mapsto \overline {{a}}
+\end{equation*}
+是环的满同态 \(K \longrightarrow \overline{K}\)，其核为 \(\operatorname{Ker}\pi = J\)。这样，我们把商环 \(Z_m=\mathbb Z/m\mathbb Z\) 与满同态 \(\mathbb Z\longrightarrow Z_m\) 的具体例子推广到了任意环。
+
+还要指出，环 \(K\) 的每个同态像都与 \(K\) 关于相应理想的商环同构。事实上，若 \(f: K \longrightarrow K'\) 是同态，且\CJKecglue
+\OriginalAnchor{144}%
+\(f(K)\) 是 \(K\) 在 \(f\) 下的像，以 \(f(K) \subset K'\) 代替 \(K'\)，就得到一个满同态。为简化记号，一开始就设 \(f\) 是满同态，即 \(f(K) = K'\)。按照 [IA I，第 1 章] 的一般原理，\(f\) 确定一个等价关系 \(O_f\)，定义在 \(K\) 上。这里，\(O_f\) 的等价类正是把 \(K\) 划分所得的各个陪集 \(a+\operatorname{Ker}f=C_a\)。由映射 \(f\) 诱导的双射 \(f'\) 把元素 \(a' \in K'\) 与陪集 \(C_a\) 对应起来，规定 \(f'(C_a) = a'\)，其中 \(a' = f(a)\)。于是
+\begin{equation*}
+\begin{array}{c} f ^ {\prime} (C _ {a} + C _ {b}) = f ^ {\prime} (C _ {a + b}) = f (a + b) = f (a) + f (b) = f ^ {\prime} (C _ {a}) + f ^ {\prime} (C _ {b}), \\ f ^ {\prime} (C _ {a} \cdot C _ {b}) = f ^ {\prime} (C _ {a b}) = f (a b) = f (a) \cdot f (b) = f ^ {\prime} (C _ {a}) \cdot f ^ {\prime} (C _ {b}), \end{array}
+\end{equation*}
+所以双射 \(f'\) 是同构。为简便起见，\(K\)、剩余类环 \(K/\operatorname{Ker}f\) 与 \(K'\) 的加法和乘法都使用相同的记号。
+
+至此，我们实际上已证明下列定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:1:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}（同态基本定理）。}给定环 \(K\) 的理想 \(J\)，式 \eqref{book:equation:4:1:1:1} 和 \eqref{book:equation:4:1:2:1} 在商集 \(K/J\) 上定义了环结构。商环 \(K/J\) 是 \(K\) 在核为 \(J\) 的自然同态下的像。反过来，环 \(K\) 的任一同态像 \(K' = f(K)\) 都与商环 \(K/\operatorname{Ker}f\) 同构。
+
+\BookStatementStart\BookStatementLabel{book:statement:4:1:remark:unnumbered:p144}{注}\textbf{\BookStatementHead{neutral}{注}。}一般说来，(2) 的右端与集合意义下剩余类 \(a + J\) 和 \(b + J\) 的逐元素乘积不同。例如，取 \(K=\mathbb Z\)、\(J=8\mathbb Z\)，则整数 \(24\in16+8\mathbb Z\) 不属于 \((4+8\mathbb Z)^2\)，因为 \((4 + 8s)(4 + 8t) = 16u\)。
+
+已知 \(Z_m=\mathbb Z/m\mathbb Z\) 是域，当且仅当 \(m\) 为素数 \(p\)。环 \(\mathbb Z\) 与多项式环 \(P[X]\) （\(P\) 为域）很相似，这是因为两者都是欧几里得整环。
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{多项式的分裂域}{多项式的分裂域}]{多项式的分裂域}
+\label{book:subsection:4:1:2}
+从一个新角度看熟悉的例子，往往能帮助我们加深理解，并作出适当的推广。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:1:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}下列断言成立。
+
+\BookHangingLabel{0}{i)}设 \(J\) 是多项式环 \(P[X]\) 的理想，其中 \(P\) 是域。则 \(J\) 是主理想，即 \(J=(f(X)):=f(X)P[X]\)，其中 \(f\) 是某个多项式。
+
+\BookHangingLabel{0}{ii)}商环 \(P[X]/(f(X))\) 是域，当且仅当 \(f\) 是 \(P\) 上的不可约多项式。若 \(f\) 为零，商环仍为多项式环。若 \(f\) 为非零常数，商环是零环。这两种商环都不是域。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}\par\nopagebreak
+\BookHangingLabel{0}{i)}零理想由零多项式生成。若 \(J\ne0\)，在其中取一个次数最小的非零多项式 \(f\)。任取 \(g\in J\)，用 \(f\) 除 \(g\)。因为 \(P\) 是域，除数 \(f\) 的首项系数可逆，可以作带余除法。这样得到 \(g = qf + r\)，且 \(\deg r < \deg f\)。由此可知 \(r \in J\)，因为 \(g, f, qf\) 都是理想的元素。根据 \(f\) 的选法，必有 \(r = 0\)。所以 \(g(X)\) 能被 \(f(X)\) 整除，\allowbreak
+\OriginalAnchor{145}%
+这就给出 \(J = (f(X)) = f(X)P[X]\)，也就是说，\(J\) 恰由 \(f(X)\) 的所有倍数组成。
+
+\BookHangingLabel{0}{ii)}若 \(f(X)=a(X)b(X)\)，且 \(0<\deg a(X),\deg b(X)<\deg f(X)\)，则剩余类 \(\overline{a(X)}, \overline{b(X)} \in P[X]/(f(X))\) 都不等于 \(\overline{0}\)，但
+\begin{equation*}
+\overline {{a (X) b (X)}} = \overline {{f (X)}} = \overline {{0}}.
+\end{equation*}
+所以 \(P[X]/(f(X))\) 有非零的零因子，因而不是域。
+
+另一方面，\(P[X]/(f(X))\) 中的每个剩余类都可用一个多项式 \(a(X)\) 表示，其中 \(\deg a(X) < \deg f(X)\)。若 \(a \neq 0\) 且 \(f\) 不可约，就存在 \(b, c \in P[X]\) 使得 \(ab + cf = 1\)。此时 \(\overline{ab}+\overline{cf}=\overline1\)，即 \(\overline a\,\overline b=\overline1\)。所以任何非零剩余类 \(\overline{a} \neq \overline{0}\) 都可逆，因此 \(P[X]/(f(X))\) 是域。\BookProofEnd{}
+
+设 \(\deg f\geqslant1\)。凡形如 \(\overline{a}=a+(f)\)、其中 \(a\in P\) 的元素，在 \(P[X]/(f)\) 中组成一个与 \(P\) 同构的子环。若 \(f(X)\) 不可约，由定理 \ref{book:statement:4:1:theorem:2} 可知 \(P[X]/(f)\) 是域，且包含一个与 \(P\) 同构的子域。\footnote{\label{trnote:polynomial-quotient-constant-embedding}译者注。若 \(f\) 是非零常数，则 \((f)=P[X]\)，商环为零环。若 \(\deg f\geqslant1\)，非零常数不在 \((f)\) 中，因此自然映射在 \(P\) 上单射。}
+
+\BookStatementStart\BookStatementLabel{book:statement:4:1:corollary:unnumbered:p145}{推论}\textbf{\BookStatementHead{result}{推论}。}任取域 \(P\) 上的不可约多项式 \(f(X)\)，都存在扩张 \(F \supset P\)，使 \(f(X)\) 在 \(F\) 中至少有一个根。\(F\) 可取为与 \(P[X]/(f)\) 同构的域。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}考察元素 \(\overline{X} \in P[X]/(f)\)。任取 \(a_{0}, a_{1}, \ldots, a_{m} \in P\)，都有
+\begin{equation*}
+\begin{array}{l} \sum_ {k = 0} ^ {m} \overline {{a _ {k}}} \overline {{X}} ^ {k} = \sum_ {k} \{a _ {k} + (f) \} \{X + (f) \} ^ {k} = \\ \qquad = \sum_ {k} \{a _ {k} + (f) \} \{X ^ {k} + (f) \} = \left\{\sum_ {k} a _ {k} X ^ {k} \right\} + (f) = \overline {{\sum_ {k} a _ {k} X ^ {k}}}. \end{array}
+\end{equation*}
+简而言之，若 \(g(Y) = \sum_{k} a_{k} Y^{k} \in P[Y]\)，则 \(g(\overline{X}) = \overline{g(X)}\)。记号 \(g(\overline{X})\) 是将 \(P\) 与 \(P[X]/(f)\) 中同它同构的子域等同后写出的。特别地，
+\begin{equation*}
+f (\overline {{X}}) = \overline {{f (X)}} = f + (f) = (f) = \overline {{0}},
+\end{equation*}
+即 \(\overline{X} \in P[X]/(f)\) 是多项式 \(f\) 的一个根。\BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:4:1:remark:unnumbered:p145}{注}\textbf{\BookStatementHead{neutral}{注}。}由定理 \ref{book:statement:4:1:theorem:1} 有同构 \(\mathbb{C} = \mathbb{R}[i] \cong \mathbb{R}[X]/J\)，其中 \(J = \{f \in \mathbb{R}[X] \mid f(i) = 0\}\)。由 \(a + ib \neq 0\) 在 \((a, b) \neq (0, 0)\) 时成立，以及 \(i^2 + 1 = 0 \Longrightarrow X^2 + 1 \in J\)，应用定理 \ref{book:statement:4:1:theorem:2} 的证明可知 \(J = (X^2 + 1)\mathbb{R}[X]\)。商环 \(\mathbb{R}[X]/J\) 的元素是陪集 \((a + bX) + J\)，其中 \(a, b \in \mathbb{R}\)。对应 \(a + ib \mapsto (a + bX) + J\) 给出 \(\mathbb{C}\) 与 \(\mathbb{R}[X]/J\) 之间的同构。
+
+\OriginalParagraphAnchor{146}%
+通常把推论中的扩张 \(F\supseteq P\) 看成在 \(P\) 上添入多项式 \(f\) 的一个根 \(c\) 所得，即 \(F=P(c)\)。此时 \(f(X) = (X - c)g(X)\)，其中 \(g \in F[X]\)。这样，就有办法构造 \(P\) 的一个扩张，使 \(f\) 在其中完全分解为一次因子。
+
+\BookStatementStart\BookStatementLabel{book:statement:4:1:definition:unnumbered}{定义}\textbf{\BookStatementHead{definition}{定义}。}设 \(P\) 为域，\(f\) 是次数为 \(n\) 的 \(P[X]\) 中的首一多项式，可以是可约的。若域扩张 \(F\supseteq P\) 满足下列条件，就称它为 \(f\) 在 \(P\) 上的\emph{分裂域}。等式 \(f(X) = (X - c_1) \ldots (X - c_n)\) 在 \(F[X]\) 中成立，并且 \(F = P(c_1, \ldots, c_n)\)。也就是说，\(F\) 是由 \(P\) 添入根 \(c_1, \ldots, c_n\) 得到的，这些是多项式 \(f\) 的全部根。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:1:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}任取首一多项式 \(f \in P[X]\)，只要次数 \(n > 0\)，就至少有一个分裂域。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}首一的假设只为叙述方便。设
+\begin{equation*}
+f (X) = f _ {1} (X) \dots f _ {r} (X)
+\end{equation*}
+为 \(f\) 在 \(P[X]\) 中的首一不可约因子分解。由定理 \ref{book:statement:4:1:theorem:2} 的\hyperref[book:statement:4:1:corollary:unnumbered:p145]{推论}，存在一个扩张 \(P_1\supset P\)，其中至少含有多项式 \(f_{1}\) 的一个根。这个根记作 \(c_{1}\)，它也是 \(f\) 的根。
+
+设已构造出扩张塔 \(P_{k} \supset \ldots \supset P_{1} \supset P\)。在最上面的域中，\(f\) 分解为
+\begin{equation*}
+f (X) = (X - c _ {1}) \dots (X - c _ {k}) g _ {1} (X) \dots g _ {s} (X)
+\end{equation*}
+其中有 \(k\) 个一次因子（允许重复），且 \(k < n\)。再对域 \(P_{k}\) 和不可约首一多项式 \(g_{1} \in P_{k}[X]\) 使用定理 \ref{book:statement:4:1:theorem:2} 的\hyperref[book:statement:4:1:corollary:unnumbered:p145]{推论}，可构造一个域 \(P_{k+1} \supset P_{k}\)。在这个域中可提出一次因子 \(X - c_{k+1}\)，其中 \(c_{k+1} \in P_{k+1}\)。这个因子既整除 \(g_{1}(X)\)，也整除 \(f(X)\)。\BookMarginHint{33}
+
+继续下去，\(f\) 便在某个扩张域 \(P_{n} \supset P\) 上完全分解为一次因子。取 \(F=P(c_1,\ldots,\allowbreak c_n)\)，就得到 \(f\) 的一个分裂域。\(F\) 也可以等于 \(P\)。\BookProofEnd{}
+
+定理 \ref{book:statement:4:1:theorem:3} 的证明中有多处可以任意选择，因而它并未说明多项式 \(f\) 的分裂域是否唯一。分裂域实际上在同构意义下唯一，这将在下一章证明。现在先来看几个分裂域的例子。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+二次域 \(\mathbb{Q}(\sqrt{d})\) 是多项式 \(X^{2}-d\) 的分裂域。
+
+\item 
+在 \(Z_{2}\) 上添入 \(\theta\)，即不可约多项式 \(X^{2} + X + 1\) 的一个根，就得到域 \(Z_{2}(\theta) = \{0, 1, \theta, 1 + \theta\}\)，它有四个\CJKglue
+\OriginalAnchor{147}%
+元素，既同构于域 \(Z_{2}[X]/(X^{2} + X + 1)\)，也同构于 [IA I，第 4 章第 3 节第 5 小节] 中的域 \(GF(4)\)。注意，
+
+\end{enumerate}
+\begin{equation*}
+X ^ {2} + X + 1 = (X - \theta) (X - \theta^ {2}),
+\end{equation*}
+即 \(Z_{2}(\theta)\) 是多项式 \(X^{2} + X + 1\) 的分裂域。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{2}
+\item 
+多项式 \(X^{2}+1\) 在 \(\mathbb{R}\) 上不可约，此时分裂域为 \(\mathbb{C}\)。它在其他一些域上也不可约，例如 \(Z_{3}\)。设 \(\theta^{2}=-1\)，也可以把 \(\theta=X+(X^{2}+1)Z_{3}[X]\) 看成剩余类域 \(Z_{3}[X]/(X^{2}+1)\) 中的元素。因为 \(X^{2}+1=(X-\theta)(X-\theta^{3})\)，所以 \(Z_{3}(\theta)=\{a+b\theta\mid a,b\in Z_{3}\}\) 是 \(X^{2}+1\) 在 \(Z_{3}\) 上的分裂域。
+
+\end{enumerate}
+顺带一提，\(Z_{3}(\theta)\) 与下列矩阵所组成的域同构。矩阵形如 \(\begin{pmatrix}a&b\\-b&a\end{pmatrix}\)，其中 \(a,b\in Z_3\)，见 [IA I，第 4 章第 3 节习题 11]。相应的映射为
+\begin{equation*}
+a + b \theta \mapsto a \left(\begin{array}{c c} 1 & 0 \\ 0 & 1 \end{array}\right) + b \left(\begin{array}{c c} 0 & 1 \\ - 1 & 0 \end{array}\right).
+\end{equation*}
+还要注意，
+\begin{equation*}
+\begin{array}{c} Z_3(\theta)^*=\langle\lambda\rangle , \quad \lambda = 1 + \theta , \quad \lambda^ {2} = - \theta , \quad \lambda^ {3} = 1 - \theta , \quad \lambda^ {4} = - 1, \\ \lambda^ {5} = - 1 - \theta , \quad \lambda^ {6} = \theta , \quad \lambda^ {7} = - 1 + \theta , \quad \lambda^ {8} = 1, \end{array}
+\end{equation*}
+即域 \(Z_{3}(\theta)\) 的乘法群是循环群，自然也是阿贝尔群。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{3}
+\item 
+由艾森斯坦判别法，多项式 \(X^{3}-2\) 在 \(\mathbb Q\) 上不可约。因为它含有非实根，所以 \(\mathbb{Q}(\sqrt[3]{2})\) 无法成为分裂域。\(X^{3}-2\) 的分裂域是 \(\mathbb{Q}(\sqrt[3]{2},\varepsilon)\)，其中 \(\varepsilon\) 是本原三次单位根。
+
+\end{enumerate}
+\begin{equation*}
+X ^ {3} - 2 = \left(X - \sqrt [ 3 ]{2}\right) \left(X - \varepsilon \sqrt [ 3 ]{2}\right) \left(X - \varepsilon^ {2} \sqrt [ 3 ]{2}\right).
+\end{equation*}
+对于含多个独立变量的多项式环，即使在 \(\mathbb{R}[X,Y]\) 中，也可以找到非主理想。
+
+\BookStatementStart\BookStatementLabel{book:statement:4:1:example:unnumbered}{例}\textbf{\BookStatementHead{neutral}{例}。}集合
+\begin{equation*}
+J = \{X f + Y g | f, g \in \mathbb {R} [ X, Y ] \},
+\end{equation*}
+由所有满足下述条件的多项式 \(h(X,Y)\) 组成：\(h(0,0)=0\)。显然，它是 \(\mathbb{R}[X,Y]\) 的理想。因为 \(1\in\mathbb{R}[X,Y]\)，若 \(J=q(X,Y)\mathbb{R}[X,Y]\)，便有 \(q(X,Y)\in J\)。因此 \(q(0,0)=0\)，从而 \(\deg q\geqslant 1\)。又因 \(X,Y\in J\)，所以有
+\begin{equation*}
+X = q u, \quad Y = q v,
+\end{equation*}
+由此必有 \(\deg u=\deg v=0\)，也就是说 \(u,v\in\mathbb R\)，于是 \(Y=u^{-1}vX\)。这显然矛盾，所以 \(J\) 不是主理想。
+
+\setcounter{subsection}{2}
+\subsection[\BookHeading{环的同构定理}{环的同构定理}]{环的同构定理}
+\label{book:subsection:4:1:3}
+我们已经认识了多种环，以及由已知环构造新环的若干方法，例如构造矩阵环 \(M_{n}(K)\)、分式域 \(Q(K)\) 和\CJKglue
+\OriginalAnchor{148}%
+多项式环 \(K[X_{1},\ldots,\allowbreak X_{n}]\)。这里 \(K\) 是交换环，构造 \(Q(K)\) 时还要求 \(K\) 是整环。第 \ref{book:chapter:1} 章关于群同态的一般结论，在环论中也有相应的结果，下面简要介绍。证明通常与群的情形相同，留给读者练习。
+
+下面在环同态基本定理（定理 \ref{book:statement:4:1:theorem:1}）的基础上，再给出两个同构定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:1:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设 \(K\) 为环，\(L\) 是子环，\(J\) 是 \(K\) 的理想。则 \(L + J = \{x + y \mid x \in L, y \in J\}\) 是 \(K\) 的子环，\(J\) 是这个子环的理想，且 \(L \cap J\) 是 \(L\) 的理想。映射
+\begin{equation*}
+\varphi : x + J \mapsto x + (L \cap J), \quad x \in L,
+\end{equation*}
+给出环同构
+\begin{equation*}
+(L + J) / J \cong L / (L \cap J).
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}前两条结论显然。为证最后一条，考察限制 \(\pi_{0} = \pi |_{L}\)，其中 \(\pi : K \longrightarrow K/J\) 是自然满同态。它的像 \(\operatorname{Im} \pi_{0}\) 由陪集 \(x + J\) 组成，其中 \(x \in L\)，也就是 \(\operatorname{Im} \pi_{0} = (L + J)/J\)。核 \(\operatorname{Ker} \pi_{0}\)，其中 \(\pi_{0} : L \longrightarrow (L + J)/J\) 为满同态，恰由满足如下条件的元素 \(x \in L\) 组成：\(x + J = J\)。因此 \(\operatorname{Ker} \pi_{0} = L \cap J\)。由定理 \ref{book:statement:4:1:theorem:1}，对应 \(\overline{\pi}_{0} : x + (L \cap J) \mapsto \pi_{0}(x) = x + J\) 给出同构 \(L/(L \cap J) \cong (L + J)/J\)。只需注意 \(\varphi = \overline{\pi}_{0}^{-1}\)。\BookProofEnd{}
+
+这一论证与第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节定理 \ref{book:statement:1:4:theorem:3} 的证明相同，这里重述一遍，是为了说明环与群在这一点上完全相似。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:1:theorem:5}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设 \(K\) 为环，\(J, L\) 为其子环，且 \(J\) 是 \(K\) 的理想，\(J \subset L\)。则 \(\overline{L} = L/J\) 是 \(K/J\) 的子环，映射 \(\pi^*\)：\(L\longmapsto L/J\) 给出下列两个集合之间的双射。第一个集合 \(\Omega(K, J)\) 由 \(K\) 中含有 \(J\) 的所有子环组成，第二个集合 \(\Omega(\overline{K})\) 由 \(\overline{K}\) 的所有子环组成。若 \(L \in \Omega(K, J)\)，则 \(L\) 为 \(K\) 的理想，当且仅当 \(\overline{L}\) 为 \(\overline{K}\) 的理想，此时
+\begin{equation*}
+K / L \cong \overline {{K}} / \overline {{L}} = (K / J) / (L / J).
+\end{equation*}
+证明是一道简单的练习，可参照第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节定理 \ref{book:statement:1:4:theorem:4} 的证明。
+
+\BookStatementStart\BookStatementLabel{book:statement:4:1:corollary:unnumbered:p148}{推论}\textbf{\BookStatementHead{result}{推论}。}设 \(K\) 是有单位元 1 的交换环。理想 \(J\) 是 \(K\) 的极大理想，当且仅当商环 \(K/J\) 是域。
+
+环 \(K\) 的理想之间可作下列运算。
+\emph{和} \(J_{1} + J_{2} = \{x_{1} + x_{2} \mid x_{k} \in J_{k}\}\)。
+
+\emph{交} \(J_1\cap J_2=\{x\mid x\in J_1,\ x\in J_2\}\)。\allowbreak
+\OriginalAnchor{149}%
+\emph{积}
+\begin{equation*}
+J_1J_2 = \left\{\sum_ {i} x _ {1 i} x _ {2 i} \mid x _ {k i} \in J _ {k} \right\} \subset J _ {1} \cap J _ {2}.
+\end{equation*}
+有限多个理想也可以求和、交或积。下列命题成立。
+
+\BookStatementStart\BookStatementLabel{book:statement:4:1:proposition:unnumbered}{命题}\textbf{\BookStatementHead{result}{命题}。}设 \(K\) 为含幺环，若等式
+\begin{equation*}
+J + J _ {k} = K, \quad k = 1, \dots , n,
+\end{equation*}
+对理想 \(J, J_1, \ldots, J_n\) 成立，则还有等式
+\begin{equation*}
+J + J _ {1} \cap J _ {2} \cap \dots \cap J _ {n} = K = J + J _ {1} J _ {2} \dots J _ {n}.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由于 \(J_{1}J_{2}\ldots J_{n}\subset J_{1}\cap J_{2}\cap\ldots\cap J_{n}\)，只须证明等式 \(J+J_{1}J_{2}\ldots J_{n}=K\)。\(n = 1\) 时这正是题设。\(n = 2\) 时有
+\begin{equation*}
+1 = 1 ^ {2} = (x _ {1} + y _ {1}) (x _ {2} + y _ {2}) = x + y _ {1} y _ {2},
+\end{equation*}
+其中 \(x_{1}, x_{2}, x \in J\)、\(y_{i} \in J_{i}\)。因此 \(1 \in J + J_{1}J_{2}\)，于是 \(K = J + J_{1}J_{2}\)。再对 \(n\) 作简单的归纳即可。\BookProofEnd{}
+
+设 \(K_{1},\ldots ,K_{n}\) 为有限多个环，\(K=K_1\times\ldots\times K_n\) 是这些集合的笛卡尔积。在 \(K\) 上逐分量定义加法与乘法，便得到一个环。
+\begin{equation*}
+\begin{array}{c} (x _ {1}, \ldots , x _ {n}) + (y _ {1}, \ldots , y _ {n}) = (x _ {1} + y _ {1}, \ldots , x _ {n} + y _ {n}); \\ (x _ {1}, \ldots , x _ {n}) \cdot (y _ {1}, \ldots , y _ {n}) = (x _ {1} y _ {1}, \ldots , x _ {n} y _ {n}). \end{array}
+\end{equation*}
+由此得到外直和 \(K = K_{1} \oplus \ldots \oplus K_{n}\)，它是各环 \(K_{i}\) 的外直和。每个分量 \(K_{i}\) 都是满同态 \(\pi_{i}: (x_{1}, \ldots, x_{n}) \mapsto x_{i}, 1 \leqslant i \leqslant n\) 的像。再令
+\begin{equation*}
+J _ {i} = \{(0, \dots , x _ {i}, \dots , 0) | x _ {i} \in K _ {i} \},
+\end{equation*}
+则 \(J_{i} \cong K_{i}\)，\(J_i\) 是 \(K\) 的理想，且 \(K=J_1+\ldots+J_n\)。
+
+现在设环 \(K\) 有理想 \(J_{1}, \ldots, J_{n}\)，并且
+\begin{equation*}
+K = J _ {1} + \dots + J _ {n}, \quad J _ {k} \cap \left(\sum_ {j \neq k} J _ {j}\right) = 0, \quad 1 \leqslant k \leqslant n.
+\end{equation*}
+则 \(K = J_{1} \oplus \ldots \oplus J_{n}\) 是其理想 \(J_{k}\) 的内直和。与群论中的情形一样，环的内直和与外直和的区别只涉及底层集合，因此两者使用同一记号。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:4:1:exercise:1}设 \(Q_{M}(\mathbb{Z})\) 是所有可写成 \(a/b\)、且分母 \(b\) 不被固定素数 \(p\) 整除的有理数所组成的环。证明它的唯一极大理想为
+\begin{equation*}
+J = \{a / b \in Q _ {M} (\mathbb {Z}) \mid p\mid a \}.
+\end{equation*}
+\BookExerciseContinue{}\OriginalAnchor{150}恰有一个极大理想的环称为\emph{局部环}。
+
+\BookExerciseStart{2}{}{book:statement:4:1:exercise:2}证明，若含幺交换环 \(K\) 是局部环，且其极大理想为 \(\mathfrak m\)，则 \(\mathfrak m\) 以外的元素均可逆。\footnote{\label{trnote:local-ring-exercise-commutative-unital}译者注。按本章双边理想的约定，不加交换条件时可取 \(M_2(P)\)。它的唯一极大双边理想为零，但非零奇异矩阵不可逆。}
+
+\BookExerciseStart{3}{}{book:statement:4:1:exercise:3}设 \(\mathfrak{p}\) 是含幺交换环 \(K\) 的理想。若商环 \(K/\mathfrak{p}\) 是整环，就称该理想为\emph{素理想}。每个极大理想都是素理想。补集 \(M = K \setminus \mathfrak{p}\) 在 \(K\) 中对乘法封闭，构成不含零的幺半群。此时，环 \(Q_{M}(K)\) 通常记为 \(M^{-1}K\)，或简记为 \(K_{\mathfrak{p}}\)。
+
+\BookExerciseContinue{}证明 \(K_{\mathfrak{p}}\) 总是局部环，而且它的极大理想 \(\mathfrak{m}_{\mathfrak{p}}\) 由形如 \(a/b\) 的分式组成，其中 \(a \in \mathfrak{p}\)、\(b \in K \setminus \mathfrak{p}\)。再证明 \(\iota^{-1}(\mathfrak m_{\mathfrak p})=\mathfrak p\)，其中 \(\iota:K\to K_{\mathfrak p}\) 是自然映射。若 \(\iota\) 单射，也可写作 \(\mathfrak m_{\mathfrak p}\cap K=\mathfrak p\)。\footnote{\label{trnote:localization-hint-li3-08}译者注。第 2 题按有幺交换环理解。第 3 题若允许零因子，局部化的自然映射 \(\iota:K\to K_{\mathfrak p}\) 未必单射，应把末式写为 \(\iota^{-1}(\mathfrak m_{\mathfrak p})=\mathfrak p\)。参见李文威提示。}
+
+\BookExerciseContinue{}由 \(K\) 构造局部环 \(K_{\mathfrak p}\)，称为环 \(K\) 在素理想 \(\mathfrak p\) 处的\emph{局部化}。
+
+\setcounter{section}{1}
+\section[\BookHeading{环的若干结果}{环的若干结果}]{环的若干结果}
+\BookSectionLabel{book:section:4:2}
+这一节可作为 \mbox{[IA I]} 第 4 章和第 \ref{book:chapter:5} 章的补充。
+
+\setcounter{subsection}{0}
+\subsection[\BookHeading{高斯整数}{高斯整数}]{高斯整数}
+\label{book:subsection:4:2:1}
+前面已经证明，欧几里得整环都是唯一因子分解整环（又称唯一分解整环），\(Z\) 与 \(P[X]\) 便是例子。下面再举一个欧几里得整环的例子。下一小节将给出一个并非欧几里得整环的唯一因子分解整环。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:2:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}高斯整数环 \(\mathbb{Z}[i]\) 是欧几里得整环。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}这里的高斯整数环是指
+\begin{equation*}
+\mathbb {Z} [ i ] = \{m + i n \mid m, n \in \mathbb {Z} \},
+\end{equation*}
+它包含在二次域 \(\mathbb Q(i)\subseteq\mathbb C\) 中，其中 \(i^2 + 1 = 0\)，在几何上可看成复平面 \(\mathbb{C}\) 中的整数格点。显然，\(\mathbb{Z}[i]\) 是整环。在 \(\mathbb{Z}[i]^* = \mathbb{Z}[i] \setminus \{0\}\) 上定义如下映射 \(\delta : \mathbb{Z}[i]^* \longrightarrow \mathbb{N} \cup \{0\}\)。
+\begin{equation*}
+\delta (m + i n) = | m + i n | ^ {2} = m ^ {2} + n ^ {2}
+\end{equation*}
+也就是说，\(\delta(a) = N(a)\) 是数 \(a\) 在 \(\mathbb{Q}(i)\) 中的范数。已知 \(\delta(ab) = \delta(a)\delta(b)\) 对任意 \(a, b \in \mathbb{Z}[i]^*\) 成立，所以欧几里得整环定义中的 E1) 自动成立，见 [IA I，第 5 章第 3 节第 3 小节]。为验证 E2)，取分式 \(ab^{-1}\)，其中 \(b \neq 0\)，将它写为 \(ab^{-1} = \alpha + i\beta\)，其中 \(\alpha, \beta \in \mathbb{Q}\)。分别取与 \(\alpha, \beta\) 最近的整数 \(k, l\)，便有 \(\alpha = k + \nu\)、\(\beta = l + \mu\)、\(|\nu| \leqslant 1/2\)、\(|\mu| \leqslant 1/2\)。于是
+\begin{equation*}
+a = b \big [ (k + \nu) + i (l + \mu) \big ] = b q + r,
+\end{equation*}
+其中 \(q = k + il \in \mathbb{Z}[i]\)，而 \(r = b(\nu + i\mu)\)。由于 \(r = a - bq\)，可知 \(r \in \mathbb{Z}[i]\)，并且
+\begin{equation*}
+\delta (r) = | r | ^ {2} = | b | ^ {2} (\nu^ {2} + \mu^ {2}) \leqslant \delta (b) \Big (\frac {1}{4} + \frac {1}{4} \Big) = \frac {1}{2} \delta (b) <   \delta (b).
+\end{equation*}
+\OriginalAnchor{151}
+因此 \(\mathbb{Z}[i]\) 是欧几里得整环。\BookProofEnd{}
+
+高斯整数环 \(Z[i]\) 是说明代数数论基本方法的简明例子。下面多讨论一些 \(Z[i]\) 的性质，先证几个简单的命题。
+
+\BookStatementStart\BookStatementLabel{book:statement:4:2:definition:unnumbered:p151}{定义}\textbf{\BookStatementHead{definition}{定义}。}若整环 \(K\) 的每个理想都是主理想，即形如 \(aK\)，就称 \(K\) 为\Term{主理想整环}{principal ideal domain}。
+
+\BookStatementStart\BookNumberedStatement{proposition}{book:statement:4:2:proposition:1}\textbf{\BookStatementHead{result}{命题 \BookStatementValue}。}每个欧几里得整环都是主理想整环。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}对 \(Z\) 和 \(P[X]\)，上述结论已证明，见 \mbox{[IA I]} 以及第 \ref{book:section:4:1} 节定理 \ref{book:statement:4:1:theorem:2}。一般情形的证法相同。零理想由零元生成。设 \(J\) 是欧几里得整环 \(K\) 的非零理想。只要 \(a \in J\) 非零，且 \(\delta(a) \leqslant \delta(x)\) 对所有 \(0 \neq x \in J\) 成立，就有 \(J = aK\)。\BookMarginHint{34}\BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{proposition}{book:statement:4:2:proposition:2}\textbf{\BookStatementHead{result}{命题 \BookStatementValue}。}设 \(K\) 为任意欧几里得整环，\(\delta\) 是它的欧几里得函数，\(\mathrm{U}(K)\) 是其可逆元群。则
+\begin{equation}\label{book:equation:4:2:1:1}
+u \in U (K) \Longleftrightarrow \delta (u) = \delta (1) \Longleftrightarrow \delta (u x) = \delta (x) \quad \forall x \in K ^ {*}.
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由 E1) 可知，\(\delta(x)=\delta(1 \cdot x) \geqslant \delta(1)\) 对每个 \(x \in K^{*}\) 都成立。若 \(u \in U(K)\)，则 \(\delta(1)=\delta(u \cdot u^{-1}) \geqslant \delta(u)\)，故 \(\delta(u) = \delta(1)\)。反过来，若 \(\delta(u)=\delta(1)\)，则以 \(u\) 除 1 所得的余数只能是零。否则，由 E1) 知其欧几里得函数值至少为 \(\delta(1)\)，违反余数的严格界。所以 \(u\) 可逆。再对 \(u\) 及其逆元分别应用 E1)，可知乘以 \(u\) 不改变欧几里得函数值。最后，由命题 \ref{book:statement:4:2:proposition:1} 也可直接得到\footnote{\label{trnote:euclidean-function-unit-equivalences}译者注。底本略去了两项蕴含。以 \(u\) 带余除 1 并对乘以 \(u\) 和它的逆元分别应用 E1) 可补全证明。}
+\begin{equation*}
+\begin{array}{r l} \delta (u x) = \delta (x) \forall x \in K ^ {*} & \Longrightarrow u x K = x K \Longrightarrow \\ & \Longrightarrow x = u x v \Longrightarrow u v = 1 \Longrightarrow u \in U (K). \end{array} \quad\square
+\end{equation*}
+以 \(\mathbb{Z}[i]\) 为例，据 \eqref{book:equation:4:2:1:1} 有 \(m + in \in U(\mathbb{Z}[i]) \Longleftrightarrow m^2 + n^2 = 1\)。于是 \(U(\mathbb{Z}[i]) = \langle i \rangle\) 是一个四阶循环群。
+
+\BookStatementStart\BookStatementLabel{book:statement:4:2:definition:unnumbered:p151:2}{定义}\textbf{\BookStatementHead{definition}{定义}。}若环 \(K\) 的理想 \(J\) 满足 \(J \neq K\)，且每个严格包含 \(J\) 的理想 \(T\) 都等于 \(K\)，则称 \(J\) 为\emph{极大理想}。
+
+\BookStatementStart\BookNumberedStatement{proposition}{book:statement:4:2:proposition:3}\textbf{\BookStatementHead{result}{命题 \BookStatementValue}。}在欧几里得整环 \(K\) 中，非零元素 \(p\in K\) 不可约，当且仅当 \(pK\) 是极大理想。\footnote{\label{trnote:euclidean-maximal-generator-nonzero}译者注。条件 \(p\ne0\) 也用于反向证明中的消去。若 \(K\) 是域，则零理想是极大理想，但 \(0\) 不可约。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(p\) 为不可约元，并设 \(pK \subset T \subset K\)，其中 \(T\) 是 \(K\) 的理想。由命题 \ref{book:statement:4:2:proposition:1}，可写 \(T = aK\)。由于 \(p \in T\)，有 \(p = ab\)，因而 \(a\)、\(b\) 至少有一个可逆。若 \(b \in U(K)\)，则 \(T = aK = abK = pK\)。若 \(a\) 可逆，则 \(T = K\)。
+
+反过来，设 \(pK\) 是极大理想，且 \(p = ab\)，其中 \(a \notin U(K)\)。则
+\begin{equation*}
+\begin{array}{r l} a K \neq K & \text{ 且 } p K \subset a K \Longrightarrow p K = a K \Longrightarrow \\ & \Longrightarrow a = p u = a b u \Longrightarrow b u = 1 \Longrightarrow b \in U (K) \Longrightarrow \\ & \Longrightarrow p - \text{ 为素元。 } \square \end{array}
+\end{equation*}
+\setcounter{subsection}{1}
+\subsection[\BookHeading{两平方和的标准分解}{两平方和的标准分解}]{两平方和的标准分解}
+\label{book:subsection:4:2:2}
+\OriginalAnchor{152}
+现在考察素数 \(p \in Z\) 在 \(Z[i]\) 中的分解。\(p\) 在 \(Z[i]\) 中可能仍是不可约元。如果可约，则有下列结论。
+
+\BookStatementStart\BookNumberedStatement{proposition}{book:statement:4:2:proposition:4}\textbf{\BookStatementHead{result}{命题 \BookStatementValue}。}若素数 \(p \in \mathbb{Z}\) 在 \(\mathbb{Z}[i]\) 中可以非平凡地分解，则
+\begin{equation}\label{book:equation:4:2:2:1}
+p = (m + i n) (m - i n) = m ^ {2} + n ^ {2},
+\end{equation}
+其中 \(m+in\) 与 \(m-in\) 都是 \(\mathbb Z[i]\) 中的不可约元。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(p = \prod_{k=1}^{r} p_k\) 是 \(p\) 的不可约分解，由 [IA I，第 5 章第 3 节定理 4]，这一分解在相伴和排列的意义下唯一。各不可约因子记为 \(p_k\)，共有 \(r > 1\) 个。由命题 \ref{book:statement:4:2:proposition:2} 有 \(\delta(p_k) > 1\)，再结合 \(p^2 = \delta(p) = \prod \delta(p_k)\) 与 \(\mathbb{Z}\) 的唯一分解性质，必有
+\begin{equation*}
+r = 2, \qquad p = p _ {1} p _ {2}, \qquad \delta (p _ {1}) = \delta (p _ {2}) = p
+\end{equation*}
+若 \(p_{1}=m+in\)，则
+\begin{equation*}
+p = \delta (p _ {1}) = m ^ {2} + n ^ {2} = (m + i n) (m - i n) \Longrightarrow p _ {2} = m - i n.\hspace{.3em}\square
+\end{equation*}
+特别地，\(2 = (1 + i)(1 - i)\) 表明 2 在 \(Z[i]\) 中可约。
+
+现在可以证明如下判据。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:2:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}素数 \(p \in \mathbb{Z}\) 在 \(\mathbb{Z}[i]\) 中仍不可约，当且仅当 \(p = 4k - 1\)。
+
+每个形如 \(p = 4k + 1\) 的素数都可写成 \(p = m^{2} + n^{2}\)，其中 \(m, n \in Z\)。\BookMarginHint{35}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}先注意，整数的平方模 4 只有两种余数，即 \(t^{2} \equiv 0 \pmod{4}\) 或 \(t^{2} \equiv 1 \pmod{4}\)，此处 \(t \in Z\)。因此，若奇素数 \(p\) 在 \(Z[i]\) 中可约，由命题 \ref{book:statement:4:2:proposition:4} 得
+\begin{equation*}
+p = m ^ {2} + n ^ {2} \equiv 0, 1, 2 \pmod{4} \Longrightarrow p = 4 k + 1.
+\end{equation*}
+若 \(p = 4k + 1\)，置 \(t = (2k)!\)。由于
+\begin{equation*}
+\begin{array}{c} t = (- 1) ^ {2 k} (2 k)! = (- 1) (- 2) \dots (- 2 k) \equiv (p - 1) (p - 2) \dots (p - 2 k) \equiv \\ \equiv ((p + 1) / 2) \dots (p - 2) (p - 1) \pmod{p}, \end{array}
+\end{equation*}
+可得
+\begin{equation*}
+t ^ {2} \equiv (2 k)! ((p + 1) / 2) \dots (p - 2) (p - 1) \equiv (p - 1)! \pmod{p},
+\end{equation*}
+再由威尔逊定理，见 [IA I，第 6 章第 1 节]，得到 \(t^2 + 1 \equiv 0 \pmod{p}\)。若 \(p\) 在 \(\mathbb{Z}[i]\) 中不可约，则由等式 \((t + i)(t - i) = t^2 + 1 = lp\)，其中 \(l \in \mathbb{Z}\)，应用 [IA I，第 5 章第 3 节定理 1] 可知，\(p\) 整除 \(t + i, t - i\) 中的一个。然而 \(t \pm i = p(m + in) \Rightarrow \pm 1 = pn\)，其中 \(n \in \mathbb{Z}\)，显然不可能。\BookProofEnd{}
+
+\OriginalParagraphAnchor{153}%
+由上述结果可推出一条一般的数论定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:2:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}正整数 \(t \in \mathbb{Z}\) 能写成两个整数 \(m, n \in \mathbb{Z}\) 的平方和，当且仅当 \(t\) 的素因子标准分解中，每个形如 \(p = 4k - 1\) 的素因子都以偶数次幂出现。此外，零是两个零的平方和。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}充分性来自高斯范数的乘法性：2 与模 4 余 1 的素数都是高斯范数，任意整数的偶次幂也是高斯范数。为证必要性，只须说明，对奇素数 \(p\)，在 \(\gcd(m,n)=1\) 且 \(p\mid(m^{2}+n^{2})\) 的条件下，便有 \(p=4k+1\)。请看以下推导。
+\begin{equation*}
+\begin{array}{c} \gcd(m,n) = 1, m ^ {2} + n ^ {2} \equiv 0 \pmod{p}, m n \not \equiv 0 \pmod{p} \Longrightarrow \\ \Longrightarrow m ^ {p - 1} \equiv 1 \pmod{p}, n ^ {2} \equiv - m ^ {2} \pmod{p} \Longrightarrow \\ \Longrightarrow (m ^ {p - 2} n) ^ {2} = m ^ {2 p - 4} n ^ {2} \equiv - m ^ {2 p - 2} \equiv - 1 \pmod{p}. \end{array}
+\end{equation*}
+所以存在整数 \(s \in \mathbb{Z}\)，使 \(s^{2} \equiv -1 \pmod{p}\)、\(s^{4} \equiv 1 \pmod{p}\)。所以 \(s\) 的剩余类在乘法群 \(Z_p^*\) 中的阶是 4，群的阶 \(p-1\) 因而被 4 整除，故 \(p=4k+1\)。若两个平方项的底数不互素，先约去它们的最大公因数。这只会使各素因子指数减少偶数，不影响奇偶性。\BookProofEnd{}
+
+由命题 \ref{book:statement:4:2:proposition:3}，\(p = 4k - 1\) 在 \(\mathbb{Z}[i]\) 中不可约，等价于理想 \(p\mathbb{Z}[i]\) 是极大理想，也等价于商环 \(\mathbb{Z}[i]/p\mathbb{Z}[i]\) 为一个含 \(p^2\) 个元素的域。可参见 [IA I，第 4 章第 3 节习题 11] 与本章第 \ref{book:section:4:1} 节的环同构定理。这自然也可从多项式的不可约性看出。当 \(p = 4k - 1\) 时，\(X^2 + 1\) 在 \(Z_p\) 上不可约。下一章还会详细讨论。
+
+\setcounter{subsection}{2}
+\subsection[\BookHeading{唯一因子分解整环的多项式扩张}{唯一因子分解整环的多项式扩张}]{唯一因子分解整环的多项式扩张}
+\label{book:subsection:4:2:3}
+下列定理直接说明，多项式环 \(Z[X_{1},\ldots,\allowbreak X_{n}]\) 和 \(P[X_{1},\ldots,\allowbreak X_{n}]\) 都是唯一因子分解整环，这里 \(P\) 是任意域。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:2:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}若 \(K\) 是唯一因子分解整环，则多项式环 \(K[X]\) 也是唯一因子分解整环。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}证明用到本原多项式的两条性质，它们与高斯引理（见 [IA I，第 5 章第 3 节]）密切相关。
+
+\BookHangingLabel{0}{a)}设本原多项式 \(f, g \in K[X]\) 在 \(Q(K)[X]\) 中相伴，其中 \(Q(K)\) 是唯一因子分解整环 \(K\) 的分式域。则二者在 \(K[X]\) 中也相伴。这是一道简单的练习。
+
+\BookHangingLabel{0}{b)}若正次数多项式 \(f \in K[X]\) 在 \(K\) 上不可约，则它在 \(Q(K)\) 上仍不可约。\mbox{[IA I]} 对 \(K = Z\) 给出的证明也适用于一般情形。
+
+现在证明定理。任取次数为正的多项式 \(f \in K[X]\)，写成 \(f = d(f)f_{0}\)，其中 \(d(f)\) 是 \(f\) 的容度，\(f_{0}\) 是它的本原部分。对本原多项式的次数归纳，可得到\CJKecglue
+\OriginalAnchor{154}%
+\(f_{0}\) 的分解 \(f_{0}=f_{1}\ldots f_{s}\)，其中 \(f_{1},\ldots,\allowbreak f_{s}\) 均是在 \(K\) 上不可约的本原多项式。
+
+设 \(f_{0}=g_{1}\ldots g_{t}\) 是另一个这样的分解。由 b) 知，\(f_{i}\) 与 \(g_{j}\) 都在 \(Q(K)\) 上不可约。由于 \(Q(K)[X]\) 是唯一因子分解整环（见 [IA I，第 5 章第 3 节定理 4 的推论]），所以 \(s=t\)。适当排列因子后，\(f_{i}\) 与 \(g_{i}\) 在 \(Q(K)[X]\) 中相伴，从而由 a) 知，它们在 \(K[X]\) 中也相伴。
+
+对于多项式 \(f\)，若其在 \(K\) 中的容度 \(d(f)\) 不可逆，再将 \(d(f) = p_1 \ldots p_r\) 分解为不可约因子 \(p_i \in K\)，便得到 \(f\) 的分解。按通常的意义，这种分解是唯一的，因为 \(f_0\) 的分解已经证明是唯一的，而 \(K\) 的唯一分解性质又保证了 \(d(f) = p_1 \ldots p_r\) 的唯一性。\BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:2:theorem:5}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}下列各包含关系均为严格包含。
+\begin{equation}\label{book:equation:4:2:3:1}
+\{\text{ 欧几里得整环 }\}\subset\{\text{ 主理想整环 }\}\subset\{\text{ 唯一因子分解整环 }\}.
+\end{equation}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}第一个包含关系由命题 \ref{book:statement:4:2:proposition:1} 得到。有例子可表明包含是严格的，这里略去。
+
+为证第二个包含关系，考虑主理想整环 \(K\) 中的一列递增理想 \((d_{1}) \subset (d_{2}) \subset \ldots\)。不难验证 \(D = \bigcup_{i}(d_{i})\) 是 \(K\) 的理想，所以 \(D = (d)\)。由定义，对某个 \(m\) 有 \(d \in (d_{m}) \subset D\)，从而 \((d_{m}) = (d_{m+1}) = \ldots\)。理想的递增链在有限步之后稳定，因而由非单位组成的整除链 \(d_{1}, d_{2}, d_{3}, \ldots\)，其中 \(d_{i} \mid d_{i-1}\)，也只能有有限多个严格步骤。这就保证了 \(K\) 中的非单位可以分解成不可约元。
+
+分解的唯一性也可由同样的理由推出。
+\begin{equation*}
+(a, b) = a K + b K = d K = (d) \Longrightarrow d = \gcd(a,b) = a x + b y.
+\end{equation*}
+余下的论证与 [IA I，第 5 章第 3 节定理 3 推论 ii)] 的证明相同。
+
+理想 \((2,X)\)（在 \(\mathbb{Z}[X]\) 中）与 \((X, Y)\)（在 \(\mathbb{R}[X, Y]\) 中）都不是主理想，见第 \ref{book:section:4:1} 节的例子。另一方面，由定理 \ref{book:statement:4:2:theorem:4} 可知，\(\mathbb{Z}[X]\) 和 \(\mathbb{R}[X, Y]\) 都是唯一因子分解整环。这样便证明了 (3) 中的严格包含关系。\BookProofEnd{}
+
+从纯代数的角度看，主理想整环由环同态的核这类自然对象的性质刻画，因而值得研究。欧几里得整环有带余除法算法，研究起来更方便。
+
+\setcounter{subsection}{3}
+\subsection[\BookHeading{乘法群 \(U(Z_{n})\) 的结构}{乘法群 U(Z\_\{n\}) 的结构}]{乘法群 \(U(Z_{n})\) 的结构}
+\label{book:subsection:4:2:4}
+下面的结论表述了直和的泛性质。
+
+\OriginalParagraphAnchor{155}%
+设 \(S = K_{1} \oplus \ldots \oplus K_{n}\)，\(K\) 是任意环，且给定一组同态 \(\varphi_{i}: K \longrightarrow K_{i}\)。那么存在唯一同态 \(\varphi=(\varphi_1,\ldots,\allowbreak \varphi_n):K\longrightarrow S\)，其核为 \(\operatorname{Ker}\varphi=\bigcap_i\operatorname{Ker}\varphi_i\)，并使图中的三角形个个交换。
+
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookDiagram{diagram-ring-projections}
+\end{minipage}\end{figure}
+
+这里 \(i=1,\ldots,\allowbreak n\)，而 \(\pi_i\) 是自然投影。
+
+将此结论用于有单位元 1 的环 \(K\)、它的理想 \(J_{1}, \ldots, J_{n}\) 以及直和
+\begin{equation*}
+S = K / J _ {1} \oplus \dots \oplus K / J _ {n}.
+\end{equation*}
+取 \(\varphi_{i}: K \longrightarrow K/J_{i} = K_{i}\)，便得到一个同态
+\begin{equation}\label{book:equation:4:2:4:1}
+\varphi : x \mapsto (x + J _ {1}, \dots , x + J _ {n})
+\end{equation}
+这是从环 \(K\) 到 \(S\) 的同态，核为 \(\operatorname{Ker} \varphi = J_{1} \cap \ldots \cap J_{n}\)。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:2:theorem:6}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}（中国剩余定理）。}在上述情形中，若 \(K\) 是含幺环，且 \(J_{i} + J_{j} = K\) 对每个 \(1 \leqslant i \neq j \leqslant n\) 成立，则映射 \(\varphi\)（见 \eqref{book:equation:4:2:4:1}）是满同态。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}任取 \(x_{1}, \ldots, x_{n} \in K\)，只须找出 \(x \in K\)，使 \(x_{i} + J_{i} = x + J_{i}\)，即 \(x - x_{i} \in J_{i}\)，其中 \(i = 1, 2, \ldots, n\)。\(n = 1\) 时显然。\(n = 2\) 时，取 \(a_{1} \in J_{1}\)、\(a_{2} \in J_{2}\) 使 \(a_{1} + a_{2} = 1\)，并令 \(x = x_{1}a_{2} + x_{2}a_{1}\)。于是
+\begin{equation*}
+x - x _ {1} = (x _ {1} a _ {2} + x _ {2} a _ {1}) - x _ {1} (a _ {1} + a _ {2}) = (x _ {2} - x _ {1}) a _ {1} \in J _ {1},
+\end{equation*}
+\begin{equation*}
+x - x _ {2} = \left(x _ {1} a _ {2} + x _ {2} a _ {1}\right) - x _ {2} \left(a _ {1} + a _ {2}\right) = \left(x _ {1} - x _ {2}\right) a _ {2} \in J _ {2}.
+\end{equation*}
+以下对 \(n\) 作归纳。设已找到 \(y\)，满足 \(y - x_{i} \in J_{i}, i = 1, 2, \ldots, n - 1\)。因为题设给出 \(J_{i} + J_{n} = K, 1 \leqslant i \leqslant n - 1\)，所以由第 \ref{book:section:4:1} 节的命题得 \(J_{1} \cap \ldots \cap J_{n-1} + J_{n} = K\)。将已经证明的 \(n = 2\) 的情形用于理想 \(J_{1} \cap \ldots \cap J_{n-1}, J_{n}\)以及元素 \(y\) 和最后给定的元素，于是得到 \(x - x_{n} \in J_{n}\)，同时有
+\begin{equation*}
+x - y \in J _ {1} \cap \dots \cap J _ {n - 1} \Longrightarrow x - y \in J _ {i}, \quad 1 \leqslant i \leqslant n - 1.
+\end{equation*}
+根据 \(y\) 的选取，有
+\begin{equation*}
+x - x _ {i} = (x - y) + (y - x _ {i}) \in J _ {i}, \quad 1 \leqslant i \leqslant n - 1.
+\end{equation*}
+因此 \(x\) 满足所有要求。\BookProofEnd{}
+
+\OriginalParagraphAnchor{156}%
+定理 \ref{book:statement:4:2:theorem:6} 及此前的论证均未假定 \(K\) 交换。现在设 \(K\) 是整环，且 \(a_{1}, \ldots, a_{n}\) 是其中 \(n\) 个两两互素的元素。此处互素指 \(a_{i}K + a_{j}K = K\) 在 \(i \neq j\) 时成立。在唯一因子分解整环中，两两满足这一条件的 \(a_i\) 没有共同的不可约因子。把包含关系 \(x - x_{i} \in a_{i}K\) 写成模主理想 \(a_{i}K\) 的同余式时，照常记为 \(x \equiv x_{i} \pmod{a_{i}}\)。\footnote{\label{trnote:crt-comaximal-versus-gcd}译者注。底本称这两个条件等价。在 \(\mathbb Z[X]\) 中，\(2\) 与 \(X\) 无共同不可约因子，却生成真理想 \((2,X)\)。在主理想整环中两个条件等价。}
+
+\BookStatementStart\BookNumberedStatement{corollary}{book:statement:4:2:corollary:1}\textbf{\BookStatementHead{result}{推论 \BookStatementValue}。}设 \(K\) 是整环，且 \(a_{1},\ldots,\allowbreak a_{n}\) 是其中两两互素的元素。则对任意 \(x_{1},\ldots,\allowbreak x_{n}\in K\)，存在 \(x\in K\)，使得
+\begin{equation*}
+x \equiv x _ {i} \pmod{a _ {i}}, \qquad i = 1, \dots , n.
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{corollary}{book:statement:4:2:corollary:2}\textbf{\BookStatementHead{result}{推论 \BookStatementValue}。}设自然数 \(n\) 的标准素因子分解为 \(n = p_{1}^{m_{1}} \ldots p_{r}^{m_{r}}\)，\(Z_{n} = Z / nZ\) 是模 \(n\) 的剩余类环，\(U(Z_{n})\) 是其可逆元的乘法群。则
+
+\BookHangingLabel{0}{i)}\(Z_n\cong Z_{p_1^{m_1}}\oplus\ldots\oplus Z_{p_r^{m_r}}\)（环的直和）。
+
+\BookHangingLabel{0}{ii)}\(U(Z_n) \cong U(Z_{p_{1}^{m_1}}) \times \ldots \times U(Z_{p_r^{m_r}})\)（群的直积）。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}\par\nopagebreak
+\BookHangingLabel{0}{i)}将 \eqref{book:equation:4:2:4:1} 中的 \(n\) 换成 \(r\)，并令
+\begin{equation*}
+K = \mathbb {Z}, \qquad J _ {i} = p _ {i} ^ {m _ {i}} \mathbb {Z}, \qquad S = Z _ {p _ {1} ^ {m _ {1}}} \oplus \ldots \oplus Z_{p_r^{m_r}},
+\end{equation*}
+便得到同态 \(\varphi\)：\(\mathbb{Z} \longrightarrow S\)，其核为 \(\operatorname{Ker} \varphi = \bigcap_{i} J_{i} = n\mathbb{Z}\)。\(\varphi\) 为满射可由定理 \ref{book:statement:4:2:theorem:6} 得到，因为 \(\gcd(p_i,p_j) = 1\) 在 \(i \neq j\) 时成立。
+
+\BookHangingLabel{0}{ii)}对任意直和 \(K = K_{1} \oplus \ldots \oplus K_{r}\)，不同分量 \(K_{i}\) 之间的乘积为零，即 \(K_{i}K_{j} = 0\)，其中 \(i \neq j\)。由可逆元的定义直接可得 \(U(K) = U(K_{1}) \times \ldots \times U(K_{r})\)。把这一结论应用于 i) 的分解即可。\BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:4:2:remark:unnumbered}{注}\textbf{\BookStatementHead{neutral}{注}。}由 ii) 直接得到 \(\varphi(n) = \prod_{i=1}^{r} \varphi(p_i^{m_i})\)。又因为 \(\varphi(p^m) = p^{m-1}(p-1)\)，便再次得到欧拉函数的求值公式（见 [IA I，第 1 章第 9 节习题 3]）。有限群中任一元素的阶都整除群的阶，所以
+\begin{equation*}
+a ^ {\varphi (n)} \equiv 1 \pmod{n}
+\end{equation*}
+对任一整数 \(a\)，只要它与 \(n\) 互素，便有上述同余关系。这就是欧拉定理，它推广了费马小定理。
+
+由定理 \ref{book:statement:4:2:theorem:6} 的推论 \ref{book:statement:4:2:corollary:2}，要确定群 \(U(Z_{n})\) 的结构，只须讨论 \(n = p^{m}\) 的情形。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:2:theorem:7}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设 \(m\) 为正整数。
+
+\BookHangingLabel{0}{i)}若 \(p\) 是奇素数，则 \(U(Z_{p^{m}})\) 是循环群。
+\OriginalAnchor{157}
+\BookHangingLabel{0}{ii)}\(U(Z_{2})\) 和 \(U(Z_{4})\) 是循环群，阶分别为 1 和 2。群 \(U(Z_{2^{m}})\) 在 \(m \geqslant 3\) 时是两个循环群的直积，阶分别为 \(2^{m-2}\) 和 2。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}\par\nopagebreak
+\BookHangingLabel{0}{i)}按定义，若整数 \(t\) 与 \(n\) 互素，且 \(|\langle t + n\mathbb{Z}\rangle| = r\)，也就是说 \(t^{r} \equiv 1 \pmod{n}\) 而 \(t^{k} \not\equiv 1 \pmod{n}\) 对所有小于 \(r\) 的正整数 \(k\) 成立，就称 \(t\) 模 \(n\) 的阶为 \(r\)。当 \(r = \varphi(n)\) 时，称 \(t\) 为模 \(n\) 的\emph{原根}。通常从 \(0, 1, \ldots, n - 1\) 中与 \(n\) 互素的代表元里选取 \(t\)，这里不预先固定剩余类的代表元。
+
+由第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节定理 \ref{book:statement:2:3:theorem:11}，群 \(Z_{p}^{*}=U(Z_{p})\) 是循环群，因而存在原根 \(a_{0}\)，即模 \(p\) 的原根。由于 \(a_{0}^{p^{m-1}}\equiv a_{0}\pmod{p}\)，整数 \(a=a_{0}^{p^{m-1}}\) 也是模 \(p\) 的原根。另一方面，
+\begin{equation*}
+a ^ {p - 1} = a _ {0} ^ {p ^ {m - 1} (p - 1)} = a _ {0} ^ {\varphi (p ^ {m})} \equiv 1 \pmod{p ^ {m}}.
+\end{equation*}
+所以剩余类 \(\overline{a}=a+p^{m}Z\) 在 \(U(Z_{p^{m}})\) 中生成一个阶为 \(p-1\) 的循环子群。\BookMarginHint{36}当 \(m=1\) 时，这已给出结论。下设 \(m\geqslant2\)。
+
+其次，
+\begin{equation*}
+(1 + p) ^ {p} = \sum_ {i = 0} ^ {p} \binom {p} {i} p ^ {i} = 1 + p ^ {2} + \frac {1}{2} (p - 1) p ^ {3} + \sum_ {i \geqslant 3} \binom {p} {i} p ^ {i}.
+\end{equation*}
+由于 \(p > 2\)，有 \((1 + p)^{p} \equiv 1 + p^{2} \pmod{p^{3}}\)。归纳地假定 \((1 + p)^{p^{j}} \equiv 1 + p^{j+1} \pmod{p^{j+2}}\)，可得
+\begin{equation*}
+\begin{array}{c} (1 + p) ^ {p ^ {j + 1}} = \left[ 1 + (1 + s p) p ^ {j + 1} \right] ^ {p} = \sum_ {i = 0} ^ {p} \binom {p} {i} (1 + s p) ^ {i} p ^ {(j + 1) i} = \\ = 1 + (1 + s p) p ^ {j + 2} + \frac {1}{2} (p - 1) (1 + s p) ^ {2} p ^ {2 (j + 1) + 1} + \ldots , \end{array}
+\end{equation*}
+从而
+\begin{equation*}
+(1+p)^{p^{j+1}}\equiv 1 + p ^ {j + 2} \pmod{p ^ {j + 3}}.
+\end{equation*}
+特别地，
+\begin{equation*}
+(1 + p) ^ {p ^ {m - 1}} \equiv 1 \pmod{p ^ {m}},
+\end{equation*}
+但
+\begin{equation*}
+(1 + p) ^ {p ^ {m - 2}} \equiv 1 + p ^ {m - 1} \not \equiv 1 \pmod{p ^ {m}},
+\end{equation*}
+因此剩余类 \(\overline{b} = 1 + p + p^{m}\mathbb{Z}\)（代表元为 \(b = 1 + p\)）在 \(U(Z_{p^m})\) 中生成阶为 \(p^{m-1}\) 的循环群。由第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节命题 \ref{book:statement:2:3:proposition:2}，元素 \(\overline{a},\overline{b}\) 的阶分别为 \(p - 1\) 和 \(p^{m-1}\)，两阶互素，因而它们生成循环群 \(\langle\overline{a}\overline{b}\rangle\)，其阶等于
+\begin{equation*}
+p ^ {m - 1} (p - 1) = \varphi (p ^ {m}) = | U \left(Z _ {p ^ {m}}\right) |.
+\end{equation*}
+\OriginalParagraphAnchor{158}%
+群 \(U(Z_{2})\) 和 \(U(Z_{4})\) 的情形一目了然。若 \(m > 2\)，从同余式 \(5 \equiv 1 + 2^{2} \pmod{2^{3}}\) 出发，对 \(j\) 作归纳便可验证
+\begin{equation*}
+5 ^ {2 ^ {j}} \equiv 1 + 2 ^ {j + 2} \pmod{2 ^ {j + 3}}.
+\end{equation*}
+特别地，
+\begin{equation*}
+5 ^ {2 ^ {m - 3}} \equiv 1 + 2 ^ {m - 1} \not \equiv 1 \pmod{2 ^ {m}}, \qquad 5 ^ {2 ^ {m - 2}} \equiv 1 \pmod{2 ^ {m}},
+\end{equation*}
+所以 5 的阶为 \(2^{m-2}\)（模 \(2^m\)）。剩余类 \(5+2^m\mathbb{Z}\) 在 \(U(Z_{2^m})\) 中生成一个指数为 2 的循环子群。注意 \(-1+2^m\mathbb{Z} \notin \langle 5+2^m\mathbb{Z} \rangle\)，因为
+\begin{equation*}
+5 ^ {j} \equiv - 1 \pmod{2 ^ {m}} \Longrightarrow 5 ^ {j} \equiv - 1 \pmod{4} \Longrightarrow 1 \equiv - 1 \pmod{4}
+\end{equation*}
+这就得到矛盾。由于 \(\left|\left\langle-1+2^{m}\mathbb{Z}\right\rangle\right|=2\)，所以
+\begin{equation*}
+U (\mathbb {Z} / 2 ^ {m} \mathbb {Z}) = \langle 5 + 2 ^ {m} \mathbb {Z} \rangle \times \langle - 1 + 2 ^ {m} \mathbb {Z} \rangle
+\end{equation*}
+是类型 \((2^{m-2}, 2)\) 的阿贝尔 2-群（见第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节）。\BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:4:2:corollary:unnumbered}{推论}\textbf{\BookStatementHead{result}{推论}。}群 \(U(Z_{n})\) 是循环群（等价地，模 \(n\) 存在原根），当且仅当大于 1 的整数 \(n\) 为 2、4、\(p^{m}\) 或 \(2p^{m}\)，其中 \(p\) 是奇素数。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:4:2:exercise:1}证明，唯一因子分解整环 \(K\) 的非零元素 \(p\) 不可约，当且仅当 \(K/pK\) 是整环。
+
+\BookExerciseStart{2}{}{book:statement:4:2:exercise:2}证明，若整环 \(K\) 不是域，则 \(K[X]\) 不是主理想整环。
+
+\BookExerciseStart{3}{}{book:statement:4:2:exercise:3}证明以下形式的元素组成整环 \(K\)： \(x + y\sqrt{-3}\)，其中 \(x, y \in Z\)，或者 \(x = (2k + 1)/2\)、\(y = (2l + 1)/2\) 且 \(k, l \in Z\)。验证 \(K\) 是欧几里得整环，其欧几里得函数为 \(\delta = N\)（\(\mathbb{Q}(\sqrt{-3})\) 中的范数）。证明子环 \(Z[\sqrt{-3}] \subset K\) 连唯一因子分解整环也不是。
+
+\BookExerciseStart{4}{}{book:statement:4:2:exercise:4}求出高斯整数环的全部不可约元。
+
+\BookExerciseStart{5}{}{book:statement:4:2:exercise:5}设 \(K\) 是唯一因子分解整环，改进定理 \ref{book:statement:4:2:theorem:6} 的推论。给定两两互素的元素 \(a_{1}, \ldots, a_{n}\)，另取 \(\widetilde{a}_{i} = \prod_{j \neq i} a_{j}\)。求 \(b_{i} \in K\) 使得
+\begin{equation*}
+b _ {i} \equiv 1 \pmod{a _ {i}}, \quad b _ {i} \equiv 0 \pmod{\tilde {a} _ {i}}, \quad 1 \leqslant i \leqslant n.
+\end{equation*}
+\BookExerciseContinue{}设 \(x_{1},\ldots,\allowbreak x_{n}\in K\)。令 \(x=\sum b_{i}x_{i}\)，验证 \(x\equiv x_{i}\pmod{a_{i}},\;1\leqslant i\leqslant n\)。需要处理多组 \(x_{1},\ldots,\allowbreak x_{n}\) 时，这种做法尤其方便。
+
+\BookExerciseStart{6}{}{book:statement:4:2:exercise:6}将上题用于模数 \(a_{1}=5, a_{2}=9\) 以及数对 \((x_{1}, x_{2})=(2,5), (3,2), (3,5)\)。关于所得 \(x\) 模 45 的阶，能得出什么结论？
+
+\BookExerciseStart{7}{}{book:statement:4:2:exercise:7}设 \(p\) 是奇素数。若同余式 \(x^{2} \equiv a \pmod{p}\) 有解，就称整数 \(a\) 为模 \(p\) 的\emph{二次剩余}，否则称为\emph{二次非剩余}。\emph{勒让德符号} \(\left(\frac{a}{p}\right)\) 定义如下。
+\begin{equation*}
+\left(\frac {a}{p}\right) = \left\{ \begin{array}{r l} 0, & \text{ 若 } a \equiv 0 \pmod{p}, \\ 1, & \text{ 若 } a \not \equiv 0 \pmod{p} - \text{ 二次剩余 }, \\ - 1, & \text{ 若 } a \not \equiv 0 \pmod{p} - \text{ 二次非剩余 }. \end{array} \right.
+\end{equation*}
+\OriginalAnchor{159}
+\BookExerciseContinue{}证明 \(\left(\frac{a}{p}\right)=1\Longleftrightarrow a+p\mathbb{Z}\in(Z_{p}^{*})^{2}\) 和 \(\left(\frac{a}{p}\right)\equiv a^{\frac{p-1}{2}}\pmod{p}\)。再证明 \(\left(\frac{ab}{p}\right)=\left(\frac{a}{p}\right)\left(\frac{b}{p}\right)\)，且简化剩余系 \(1,2,\ldots,\allowbreak p-1\) 中的二次剩余与二次非剩余数目相等。取两个不同的较小奇素数 \(p\) 和 \(q\)，验证二次互反律
+\begin{equation*}
+\left(\frac {p}{q}\right) \left(\frac {q}{p}\right) = (- 1) ^ {\frac {p - 1}{2} \cdot \frac {q - 1}{2}},
+\end{equation*}
+\BookExerciseContinue{}高斯\BookOriginalName{Carl Friedrich Gauss}曾用多种方法证明它在一般情形也成立。由定理 \ref{book:statement:4:2:theorem:1} 推出 \(\left(\frac{-1}{p}\right)=(-1)^{\frac{p-1}{2}}\)。
+
+\BookExerciseStart{8}{}{book:statement:4:2:exercise:8}沿用上题记号，证明 \(\left(\frac{2}{p}\right)=(-1)^{\frac{p^{2}-1}{8}}\)。也就是说，2 是模 \(p\) 的平方，当且仅当 \(p\equiv\pm1\pmod{8}\)。\BookMarginHint{37}
+
+\BookExerciseStart{9}{}{book:statement:4:2:exercise:9}（补充 [IA I，第 3 章第 4 节]。）设 \(K\) 是 \(\mathbb Z\) 或某个域，\(f(X)\) 是 \(K\) 上关于 \(n^2\) 个独立变量 \(x_{ij}\) 的非零多项式，其中 \(X=(x_{ij})\)。设 \(Y=(y_{ij})\) 是另一组独立变量组成的矩阵。证明，若 \(f(XY)=f(X)f(Y)\) 是形式多项式恒等式，则 \(f(X)=(\det X)^{m}\)，其中 \(m\) 为某个非负整数。特别地，\(f(X)=\det X\)，只要 \(f(\operatorname{diag}(T,1,\ldots,\allowbreak 1))=T\) 是 \(K[T]\) 中的恒等式。\footnote{\label{trnote:matrix-polynomial-hint-li3-11}译者注。底本按矩阵上的逐点取值来表述。在无限域上，逐点相等即给出多项式恒等式。在有限域上，乘性与最后的归一化都须按形式恒等式理解。例如在 \(\mathbb F_q\) 上，\((\det X)^q\) 逐点等于 \(\det X\)，但二者作为多项式并不相等。}
+
+\setcounter{section}{2}
+\section[\BookHeading{模}{模}]{模}
+\BookSectionLabel{book:section:4:3}
+模的概念体现了代数学中近百年前形成的一条基本原则。研究一种代数系统，既要考察它自身的性质，也要考察它的一切表示。这里的“表示”取最宽泛的含义。
+
+\setcounter{subsection}{0}
+\subsection[\BookHeading{模的基本概念}{模的基本概念}]{模的基本概念}
+\label{book:subsection:4:3:1}
+从经典定义开始。设 \(K\) 是含幺结合环，\(V\) 是用加法记号表示的阿贝尔群。设由 \(K\) 的元素在 \(V\) 上作用，规定 \((x,v)\mapsto xv\)，这是从 \(K\times V\) 到 \(V\) 的映射，并且满足下列条件。
+
+M1) \(x(u + v) = xu + xv,\)
+
+M2) \((x + y)v = xv + yv,\)
+
+M3) \((xy)v = x(yv)\)，
+
+M4) \(1 \cdot v = v\)
+
+这些条件对任意 \(x, y \in K\)、\(u, v \in V\) 成立。此时称 \(V\) 为\emph{左 \(K\)-模}，也称环 \(K\) 上的左\Term{模}{module}。右 \(K\)-模的定义类似。下文通常简称 \(K\)-模，不过有时也需要同时考虑这两种模。
+
+公理 M4) 是模的含幺条件，若 \(K\) 没有单位元，自然省去这一条。还可以调整公理 M3)，使它适用于某些非结合环。本章末尾会举一个非结合环上模的例子。下面仍采用上述模公理。从讨论生成子模起，若无特别说明，底环取为含幺环，模满足 M4)。\footnote{\label{trnote:nonunital-module-finite-generation-scope}译者注。原书允许无幺底环，同时把生成模写成 \(K\)-线性组合。无幺时还需加上生成元的整数倍，例如 \(K\) 在 \(\mathbb Z\) 上作用为零时，\(K\cdot1=0\)，但 \(1\) 生成 \(\mathbb Z\)。}
+
+设 \(V\) 是 \(K\)-模。子群 \(U \subset V\) 是 \(V\) 的\emph{子模}，如果 \(xu \in U\) 对所有 \(x \in K\)、\(u \in U\) 都成立。
+
+\OriginalParagraphAnchor{160}%
+再设 \(U\)、\(V\) 为任意两个 \(K\)-模。\(K\)-模同态（简称 \(K\)-同态）是从 \(U\) 到 \(V\) 的映射 \(\sigma: U \longrightarrow V\)，满足下列两个等式。
+\begin{equation*}
+\begin{array}{c} \sigma (u _ {1} + u _ {2}) = \sigma (u _ {1}) + \sigma (u _ {2}), \\ \sigma (x u) = x \sigma (u) \end{array}
+\end{equation*}
+对所有 \(u_{1}, u_{2}, u \in U, x \in K\) 成立。容易验证，\(\operatorname{Ker}\sigma = \{u \in U \mid \sigma(u) = 0\}\) 是 \(U\) 的 \(K\)-子模，而像 \(\operatorname{Im}\sigma\) 是 \(K\)-模 \(V\) 的子模。
+
+给定子模 \(U \subset V\)，若底环为 \(K\)，就有相应的\emph{商模} \(V/U = \{v + U \mid v \in V\}\)。底层加法群取相应的商群，\(K\) 的作用按下式定义。
+\begin{equation*}
+x (v + U) = x v + U.
+\end{equation*}
+群和环的同态基本定理及两个同构定理，都能原样推广到模，只须稍改证明。
+
+第 \ref{book:chapter:1} 章已经讨论过形如 M3) 和 M4) 的公理，第 \ref{book:chapter:3} 章关于群表示的讨论也涉及 M1)、M3) 和 M4)。因此下面的 \(K\)-模例子读者或许并不陌生，但不妨把它们放在一起比较。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+每个阿贝尔群 \(A\) 都是 \(Z\)-模。具体来说，映射 \((n,a)\mapsto na\) 从 \(Z\times A\) 到 \(A\)，满足公理 M1)–M4)。把阿贝尔群视为 \(Z\) 上的模很有用。第 \ref{book:chapter:2} 章描述有限生成阿贝尔群时，事实上已经借用了模的整套术语。
+
+\item 
+每个阿贝尔群 \(A\) 都是其自同态环 \(\operatorname{End}A\) 上的模。按定义，\(\operatorname{End}A\) 由满足加法条件的映射 \(\varphi: A \longrightarrow A\) 组成，即要求 \(\varphi(a + a') = \varphi(a) + \varphi(a')\)。\(\operatorname{End}A\) 上的加法和乘法自然定义如下。
+
+\end{enumerate}
+\begin{equation*}
+\begin{array}{c} (\varphi + \psi) (a) = \varphi (a) + \psi (a), \qquad (\varphi \psi) (a) = \varphi (\psi (a)), \\ 1 (x) = x, \quad 0 (x) = 0. \end{array}
+\end{equation*}
+显然，映射 \((\varphi, a) \mapsto \varphi(a)\) 从 \(\operatorname{End}(A)\times A\) 到 \(A\)，使 \(A\) 成为 \(\operatorname{End}A\)-模。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{2}
+\item 
+向量空间 \(V\) 若以 \(P\) 为底域，自然是 \(P\)-模。若还给定线性算子 \(\mathcal{A}: V \longrightarrow V\)，就可以把 \(V\) 变成模 \(V_{\mathcal{A}}\)，底环为多项式环 \(P[X]\)。作用规定如下。
+
+\end{enumerate}
+\begin{equation*}
+f (X) v = f (\mathcal {A}) v = \alpha_ {0} v + \alpha_ {1} \mathcal {A} v + \dots + \alpha_ {k} \mathcal {A} ^ {k} v
+\end{equation*}
+\OriginalAnchor{161}
+这对任意 \(v \in V\) 和任意多项式 \(f \in P[X]\) 成立。公理 M1)–M4) 均成立，因为与 \(A\) 一样，\(f(\mathcal{A})\) 是线性算子，而且
+\begin{equation*}
+(f + g) (\mathcal {A}) = f (\mathcal {A}) + g (\mathcal {A}), \quad (f g) (\mathcal {A}) = f (\mathcal {A}) g (\mathcal {A})
+\end{equation*}
+这就是多项式环的泛性质。\(V_{\mathcal A}\) 的子模就是 \(A\)-不变子空间。同一个向量空间 \(V\) 上的不同线性算子，一般会给出不同构的 \(P[X]\)-模。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{3}
+\item 
+左理想 \(J\) 若属于环 \(K\)，自然是一个 \(K\)-模。作用是 \((x,y)\mapsto xy\)，其中 \(x\in K\)、\(y\in J\)，由 \(K\) 的乘法给出。若 \(J=K\)，则把环 \(K\) 视为它自身上的模 \({}_K K\)。把 \(K\) 看成模，能得到不少结果。
+
+\item 
+回到上例，构造商模 \(K/J = \{y + J \mid y \in K\}\)。按一般定义，\((x, y + J) \mapsto xy + J\) 给出 \(K\) 在 \(K/J\) 上的作用。注意，自然满同态 \(\pi : K \longrightarrow K/J\) 作为 \(K\)-模同态，满足 \(\pi(xy) = xy + J = x(y + J) = x\pi(y)\)。若 \(J\) 为双边理想，则 \(K/J\) 是环，\(\pi\) 是环同态，且 \(\pi(xy) = \pi(x)\pi(y)\)。
+
+\end{enumerate}
+任意交集 \(\bigcap_{i} V_{i}\)，其中 \(V_{i} \subset V\) 都是 \(K\)-子模，仍是 \(V\) 的子模。特别地，所有含有给定集合 \(T \subset V\) 的子模之交，是子模 \(\langle T \rangle\)。它由 \(T\) 生成，由所有形如 \(x_{1}t_{1} + \ldots + x_{s}t_{s}\) 的元素组成，其中 \(x_{i} \in K\)、\(t_{i} \in T\)。顺便指出，若非零元素 \(t_{1}, \ldots, t_{s} \in V\) 在 \(K\) 上线性相关，是指存在关系式 \(x_{1}t_{1} + \ldots + x_{s}t_{s} = 0\)，且各 \(x_{i}\) 不全为零。由一族 \(\{V_{1}, \ldots, V_{m}\}\) 生成的子模称为各子模 \(V_{i}\) 的和，照常记作 \(\sum_{i} V_{i} = V_{1} + \ldots + V_{m}\)。
+
+模 \(V\) 若在 \(K\) 上由一个元素 \(v\) 生成，就称为\emph{循环模}。它形如 \(V = Kv = \{xv \mid x \in K\}\)，其中 \(v \in V\)，与群论中的循环群类似。尤其是循环模 \({}_K K = K \cdot 1\)（见例 4），相当于群 \((\mathbb{Z}, +)\)。
+
+若 \(V = Kv_{1} + \ldots + Kv_{n}\) 是有限多个循环模的和，就称 \(V\) 为\emph{有限生成模}，也称有限型 \(K\)-模。
+
+容易验证，映射 \(x \mapsto xv\) 是模同态 \({}_K K \longrightarrow Kv\)。其核 \(\mathrm{Ann}(v) = \mathrm{Ann}_K(v) = \{x \in K \mid xv = 0\}\) 是 \(K\) 的左理想，称为 \(v\) 的\emph{零化子}，原书也称为该元素的挠。于是 \(Kv \cong K/\mathrm{Ann}(v)\)。若 \(v \in V\) 满足 \(\mathrm{Ann}(v) \neq 0\)，则称其为\emph{挠元}。每个元素都是挠元的模称为挠模。若 \(V\) 没有非零挠元，则称\CJKecglue
+\OriginalAnchor{162}%
+\(V\) 为\emph{无挠模}。
+
+\(K\)-模 \(V\) 的零化子（原书也称为挠）是集合
+\begin{equation*}
+\operatorname{Ann} (V) = \{a \in K | a V = 0 \} = \bigcap_ {v \in V} \operatorname{Ann} (v)
+\end{equation*}
+若 \(\operatorname{Ann}(V) = 0\)，则称该模为\emph{忠实模}。
+
+也可从另一个角度引入这些概念。设 \(V(x)\) 由 \(v \in V\) 中所有被 \(x \in K\) 零化的元素组成。若 \(K\) 是整环，则 \(V(x) + V(y) \subset V(xy)\)，因而可定义\emph{挠子模}
+\begin{equation*}
+\operatorname{Tor}(V)=\sum_{x\in K\setminus\{0\}}V(x)
+\end{equation*}
+这里的“挠”对应英语 torsion。若 \(\operatorname{Tor}(V) = V\)，则称 \(V\) 为\emph{挠模}。若 \(\operatorname{Tor}(V) = 0\)，则 \(V\) 正是上面定义的无挠模。
+
+挠模的典型例子有两类。其一是任意有限阿贝尔群，它是 \(Z\) 上有限生成的挠模，零化子为 \(mZ\)，其中 \(m\) 是群的指数。其二是模 \(V_{\mathcal A}\)，即与有限维向量空间上的线性算子 \(A\) 对应的 \(P[X]\)-模（见例 3），它的零化子是由 \(A\) 的极小多项式生成的主理想。\footnote{\label{trnote:module-torsion-example-finite-dimension}译者注。若不限制维数或假定算子代数，例 3 的模未必有挠。例如，乘以 \(X\) 在 \(P[X]\) 上给出的模无挠。}
+
+\BookStatementStart\BookNumberedStatement{proposition}{book:statement:4:3:proposition:1}\textbf{\BookStatementHead{result}{命题 \BookStatementValue}。} \(\operatorname{Ann}(V)\) 总是 \(K\) 的双边理想。规定 \((x + \text{Ann}(V))v = xv\)，就使 \(V\) 成为忠实的 \(K/\operatorname{Ann}(V)\)-模。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}令 \(A = \text{Ann}(V)\)。显然，\(A\) 是 \(K\) 的加法子群。其次，\((xax')v = xa(x'v) = (xa)v' = x(av') = x \cdot 0 = 0\) 对任意 \(x, x' \in K\)、\(a \in A\)、\(v \in V\) 成立，从而 \(KAK \subseteq A\)，即 \(A\) 是 \(K\) 的双边理想。现在，若 \(x + A = x' + A\)，则 \(x - x' \in A\)，因而 \((x - x')v = 0\)，也就是 \(xv = x'v\)。所以 \((x + A)v = (x' + A)v\)，即商环 \(K/A\) 在 \(V\) 上的作用定义明确。不难验证，在这个作用下 \(V\) 是 \((K/A)\)-模。最后，
+\begin{equation*}
+(x + A) V = 0 \Longrightarrow x + A \in \mathrm{Ann} _ {K / A} (V) \Longrightarrow x V = 0 \Longrightarrow x \in A.
+\end{equation*}
+因此，在 \(K/A\) 中只有零元能零化 \(V\)。\BookProofEnd{}
+
+由命题 \ref{book:statement:4:3:proposition:1} 可知，商环 \(K/\operatorname{Ann}(V)\) 同构于 \(\operatorname{End}(V)\) 的一个子环（见例 2）。
+
+设 \(V\)、\(W\) 是两个 \(K\)-模。集合 \(\mathrm{Hom}_{K}(V,W)\) 由所有 \(K\)-线性同态 \(\sigma: V \longrightarrow W\) 组成，在逐点加法下构成阿贝尔群。
+\begin{equation*}
+\begin{aligned}(\sigma + \tau) (x v) &= \sigma (x v) + \tau (x v)\\
+&= x \sigma (v) + x \tau (v)\\
+&= x (\sigma (v) + \tau (v)) = x ((\sigma + \tau) (v)).\end{aligned}
+\end{equation*}
+\OriginalParagraphAnchor{163}%
+设模 \(V, W\) 的底环 \(K\) 交换。则 \(\mathrm{Hom}_{K}(V, W)\) 本身也是 \(K\)-模。将 \(x\sigma\)（\(x \in K\)、\(\sigma \in \mathrm{Hom}_{K}(V, W)\)）定义为映射 \(v \mapsto x(\sigma(v))\)。于是
+\begin{equation*}
+\begin{aligned}(x \sigma) (y v) &= x \cdot \sigma (y v)\\
+&= x (y \sigma (v)) = (x y) (\sigma (v))\\
+&= (y x) (\sigma (v)) = y (x \sigma (v)) = y ((x \sigma) (v)).\end{aligned}
+\end{equation*}
+若 \(W = V\)，集合 \(\operatorname{End}_{K}(V) = \operatorname{Hom}_{K}(V, V)\) 构成一个环，乘法是 \(K\)-同态的通常复合 \(\varphi \circ \psi\)。有
+\begin{equation*}
+(\varphi \circ \psi) (x v) = \varphi (\psi (x v)) = \varphi (x \psi (v)) = x \varphi (\psi (v)) = x ((\varphi \circ \psi) (v)).
+\end{equation*}
+应注意，把 \(V\) 看作加法阿贝尔群时，自同态环记作 \(\operatorname{End}_{\mathbb{Z}}(V)\)，一般而言，\(\operatorname{End}_{K}(V)\) 是 \(\operatorname{End}_{\mathbb{Z}}(V)\) 的真子环。若 \(V\) 是域 \(K\) 上的向量空间，通常记 \(\mathcal{L}(V) = \operatorname{End}_{K}(V)\)，称 \(\mathcal{L}(V)\) 为线性算子环（或线性算子代数）。
+
+模 \(V\) 的 \(K\)-自同态环 \(\operatorname{End}_{K}(V)\) 也称 \(K\) 在 \(V\) 上的中心化子。这一环对不可约模尤为重要。环 \(K\) 上的模 \(V\) 称为\emph{不可约模}（或\emph{单模}），若 a) \(V \neq 0\)，b) 0 与 \(V\) 是 \(V\) 的全部子模，c) \(KV \neq 0\)。若 \(K\) 有单位元，条件 c) 自动成立。显然，非零 \(K\)-模 \(V \neq 0\) 不可约，当且仅当 \(V = Kv\) 对任意满足 \(v \neq 0\) 的 \(V\) 中元素都成立，即每个这样的元素都生成 \(V\)。
+
+\BookStatementStart\BookNumberedStatement{proposition}{book:statement:4:3:proposition:2}\textbf{\BookStatementHead{result}{命题 \BookStatementValue}（舒尔引理）。}若 \(V\)、\(W\) 是两个不可约 \(K\)-模，\(\sigma\) 是从 \(V\) 到 \(W\) 的非零 \(K\)-同态，则 \(\sigma\) 是同构。此外，对任一不可约 \(K\)-模 \(V\)，\(\operatorname{End}_K(V)\) 是除环，也称体。
+
+证明与第 \ref{book:chapter:3} 章第 \ref{book:section:3:4} 节定理 \ref{book:statement:3:4:theorem:1}（不可约 \(G\)-空间的舒尔引理）相同。
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{自由模}{自由模}]{自由模}
+\label{book:subsection:4:3:2}
+若 \(K\)-模 \(V\) 的子模 \(V_{1}, \ldots, V_{n}\) 满足下式，就称 \(V\) 是这些子模的内直和。
+\begin{equation*}
+V = V _ {1} + \dots + V _ {n} \quad \text{ 且 } \quad V _ {i} \cap \sum_ {j \neq i} V _ {j} = 0 \text{ 对 } i = 1, \dots , n.
+\end{equation*}
+换言之，\(V = V_{1} \oplus \ldots \oplus V_{n}\)（子模直和的记号）意味着任一元素 \(v \in V\) 唯一地写成和 \(v = v_{1} + \ldots + v_{n}\)，其中 \(v_{i} \in V_{i}\)。\(K\)-模 \(V_{1}, \ldots, V_{n}\) 的外直和按与环类似的方式定义，作用由 \(x(v_{1}, \ldots, v_{n}) = (xv_{1}, \ldots, xv_{n})\) 给出，其中 \(x \in K\) 为标量，\((v_{1}, \ldots, v_{n})\) 是一行元素，且 \(v_{i} \in V_{i}\)。
+
+设 \(V\) 是 \(K\)-模，\(\{v_{1},\ldots,\allowbreak v_{n}\}\) 是 \(V\) 的有限子集。若 \(\{v_{1},\ldots,\allowbreak v_{n}\}\) 生成 \(V\)，即 \(V=Kv_{1}+\ldots+Kv_{n}\)，且任一映射 \(\varphi\) 从集合 \(\{v_{1},\ldots,\allowbreak v_{n}\}\) 到\CJKglue
+\OriginalAnchor{164}%
+任意 \(K\)-模 \(W\) 都能延拓为 \(K\)-同态 \(\widetilde{\varphi}: V \longrightarrow W\)，满足 \(\widetilde{\varphi}(v_{i}) = \varphi(v_{i}), 1 \leqslant i \leqslant n.\)，就称这个集合自由生成 \(V\)。
+
+若模 \(V\) 在 \(K\) 上由某个子集 \(\{v_{1},\ldots,\allowbreak v_{n}\}\) 自由生成，则称它为秩 \(n\) 的\emph{自由模}，称 \(\{v_{1},\ldots,\allowbreak v_{n}\}\) 为它在 \(K\) 上的（自由）基。
+
+\BookStatementStart\BookNumberedStatement{proposition}{book:statement:4:3:proposition:3}\textbf{\BookStatementHead{result}{命题 \BookStatementValue}。}下列各条等价。
+
+\BookHangingLabel{0}{i)}集合 \(\{v_{1},\ldots,\allowbreak v_{n}\}\) 自由生成 \(V\)。
+
+\BookHangingLabel{0}{ii)}集合 \(\{v_{1},\ldots,\allowbreak v_{n}\}\) 线性无关，且 \(\langle v_{1},\ldots,\allowbreak v_{n}\rangle=V;\)
+
+\BookHangingLabel{0}{iii)}任一元素 \(v \in V\) 都可以唯一地写成 \(v = \sum_{i} x_{i} v_{i}, x_{i} \in K;\)
+
+\BookHangingLabel{0}{iv)}\(V = K v_{1} \oplus \ldots \oplus K v_{n}\) 是直和，且 \(\operatorname{Ann}(v_i)=0\)。
+
+\BookHangingLabel{0}{v)}\(V \cong_{K} K \oplus \ldots \oplus_{K} K\) 是 \(n\) 个 \({}_K K\) 的直和，且同构将给定的生成元依次送到各分量的标准生成元。因此，秩 \(n\) 的自由 \(K\)-模选取基 \(\{v_1, \ldots, v_n\}\)，同构于模 \(K^n\)。它的元素是长度为 \(n\) 的行 \((x_1, \ldots, x_n)\)，其中 \(x_i \in K\)。\footnote{\label{trnote:free-module-isomorphism-respects-specified-basis}译者注。条件 v) 须说明同构与给定生成元相容。只有抽象同构，无法推出这组元素是基。}
+
+证明与 \mbox{[IA II]} 对域上向量空间所作的论证类似，只须注意 \(K\) 可能不交换，或含有不可逆元素。\BookProofEnd{}
+
+存在一些构造颇复杂的非交换环，使得 \(K^{m} \cong K^{n}\)，而 \(m \neq n\)。交换环在这方面的性质要好一些。
+
+\BookStatementStart\BookNumberedStatement{proposition}{book:statement:4:3:proposition:4}\textbf{\BookStatementHead{result}{命题 \BookStatementValue}。}整环 \(K\) 上有限生成自由模的秩由模唯一确定。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(\{v_{1},\ldots,\allowbreak v_{n}\},\{u_{1},\ldots,\allowbreak u_{m}\}\) 是 \(K\) 上自由模 \(V\) 的两组基。则
+\begin{equation*}
+v _ {j} = \sum_ {i = 1} ^ {m} a _ {i j} u _ {i}, \quad u _ {i} = \sum_ {k = 1} ^ {n} b _ {k i} v _ {k}.
+\end{equation*}
+由于 \(K\) 交换，矩阵 \(A = (a_{ij})\) 和 \(B = (b_{kl})\) 分别为 \(m \times n\) 和 \(n \times m\)，满足下列关系。
+\begin{equation*}
+A B = E _ {m}, \quad B A = E _ {n}.
+\end{equation*}
+将 \(K\) 嵌入分式域 \(Q(K)\)，应用 [IA I，第 2 章第 3 节定理 3]。该定理在任意域上成立，便得到 \(\min(n, m) \geqslant m\)、\(\min(n, m) \geqslant n\)，因此 \(m = n\)。此外，\(m < \infty\)、\(n = \infty\) 的情形不可能发生，因为各 \(u_i\) 的表示只涉及有限多个基元素 \(v_k\)，而这有限多个元素已自由生成整个模 \(V\)。\BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:4:3:remark:unnumbered}{注}\textbf{\BookStatementHead{neutral}{注}。}对任意非零含幺交换环 \(K\)，可取极大理想 \(J\)，转到 \(K/J\) 上的向量空间 \(V/JV\)，从而得到与命题 \ref{book:statement:4:3:proposition:4} 一样的结果。\footnote{\label{trnote:free-module-rank-nonzero-ring}译者注。两组自由基取模 \(J\) 后仍是基，因而有相同的元素个数。零环没有极大理想，其任意有限秩的标准自由模都等于零模。}
+
+\OriginalParagraphAnchor{165}%
+注意，与向量空间的情形不同，自由 \(K\)-模的生成集合未必含有一组基。例如，任两个不同的素数 \(p\)、\(q\) 都生成 \({}_{\mathbb Z}\mathbb Z\)，因为 \(up + vq = 1\) 对某些 \(u, v \in Z\) 成立。但 \(\{p, q\}\) 不是一组基，因为 \(p \cdot q - q \cdot p = 0\)，而 \(Zp\)、\(Zq\) 都是 \({}_{\mathbb Z}\mathbb Z\) 的真子模。
+
+自由模的基本作用体现在定义本身。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}每个有限生成 \(K\)-模都是某个有限生成自由 \(K\)-模的同态像。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(U = \sum_{i=1}^{n} Ku_i\) 是 \(K\)-模，由 \(n\) 个元素 \(u_1, \ldots, u_n\) 生成。取自由 \(K\)-模 \(V\)，基为 \(\{v_1, \ldots, v_n\}\)。命题 \ref{book:statement:4:3:proposition:3} v) 保证这样的模存在。由自由模的定义，映射 \(\varphi : v_i \mapsto u_i\) 可延拓为 \(K\)-同态 \(\tilde{\varphi} : V \longrightarrow U\)。\(\tilde{\varphi}\) 的像包含模 \(U\) 的一个生成集合，所以等于整个模 \(U\)。\BookProofEnd{}
+
+自由模的子模未必自由，即使它是一个直和项。最简单的例子如下。令 \(K = Z_{6}\)、\(U = K(2 + 6\mathbb{Z})\)、\(W = K(3 + 6\mathbb{Z})\)。则 \(K = U \oplus W\) 是两个 \(K\)-模 \(U, W\) 的直和，但这两个模都不自由，因为 \(|K| = 6\)，而 \(|U| = 3\)、\(|W| = 2\)。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设 \(V = Kv_{1} \oplus \ldots \oplus Kv_{n}\) 是秩 \(n\) 的自由模，底环 \(K\) 是主理想整环。则其每个子模 \(U\) 都是自由模，秩为 \(m \leqslant n\)。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}先设 \(n = 1\)，即 \(V \cong K\)。任一子模 \(U \subset V\) 都与 \(K\) 的一个理想同构，所以 \(U \cong (u) = Ku\)。若 \(u = 0\)，则 \(U = 0\)，可视为秩为零的自由模。若 \(u \neq 0\)，则 \(au \neq 0\) 对任意 \(0 \neq a \in K\) 都成立，因为 \(K\) 是整环。因此 \(U\) 是秩为 1 的自由循环模。\(n > 1\) 时，对 \(n\) 归纳。
+
+在 \(V\) 中考察自由子模 \(V' = Kv_2 \oplus \ldots \oplus Kv_n\)，其秩为 \(n - 1\)。商模 \(\overline{V} = V / V'\) 是自由模，循环生成元为 \(\overline{v}_1 = v_1 + V'\)。它含有子模 \(\overline{U} = (U + V') / V'\)。若 \(\overline{U} = 0\)，则 \(U \subset V'\)，由归纳假设知定理成立。
+
+若 \(\overline{U} \neq 0\)，由上面对 \(n = 1\) 的论证可知，\(\overline{U}\) 有循环生成元 \(\overline{u}_1 = u_1 + V'\)，其中 \(u_1 \in U\)。
+
+若还有 \(U \cap V' = 0\)，则
+\begin{equation*}
+\begin{array}{c} u \in U \Longrightarrow \overline {{u}} = u + V ^ {\prime} \in \overline {{U}} \Longrightarrow \overline {{u}} = a _ {1} \overline {{u}} _ {1}, a _ {1} \in K \Longrightarrow u - a _ {1} u _ {1} \in V ^ {\prime} \Longrightarrow \\ \Longrightarrow u = a _ {1} u _ {1} \Longrightarrow U = K u _ {1} - \text{ 秩为 1 的自由模 }. \end{array}
+\end{equation*}
+最后设 \(U \cap V' \neq 0\)。由归纳假设，子模 \(U \cap V'\) 是自由模。它包含在 \(V'\) 中，后者的秩为 \(n-1\)。这个子模有一组基 \(\{u_2, \ldots, u_m\}\)，其中 \(0 < m - 1 \leqslant n - 1\)。几乎原样重复上述\CJKglue
+\OriginalAnchor{166}%
+论证，即知 \(\{u_{1}, u_{2}, \ldots, u_{m}\}\) 是 \(U\) 的一组自由 \(K\)-基。事实上，
+\begin{equation*}
+\begin{array}{c} u \in U \Longrightarrow \overline {{u}} = u + V ^ {\prime} \in \overline {{U}} \Longrightarrow \overline {{u}} = a _ {1} \overline {{u}} _ {1}, a _ {1} \in K \Longrightarrow \\ \Rightarrow u - a _ {1} u _ {1} \in U \cap V ^ {\prime} \Longrightarrow u - a _ {1} u _ {1} = a _ {2} u _ {2} + \ldots + a _ {m} u _ {m} \Longrightarrow \\ \Rightarrow u = a _ {1} u _ {1} + a _ {2} u _ {2} + \ldots + a _ {m} u _ {m}, m \leqslant n. \end{array}
+\end{equation*}
+由命题 \ref{book:statement:4:3:proposition:3} ii)，还须验证生成元 \(u_{1},\ldots,\allowbreak u_{m}\) 线性无关。但 \(\sum_{i}x_{i}u_{i}=0\implies x_{1}\overline{u}_{1}=-\sum_{i>1}x_i\overline u_i=0\) 在 \(\overline{V}\) 中成立。因此 \(x_{1}=0\)，因为 \(\overline{u}_{1}\) 是无挠模 \(\overline{V}\) 的非零元。又因 \(\{u_2,\ldots,\allowbreak u_m\}\) 是 \(U\cap V'\) 的自由基，所以
+\begin{equation*}
+x _ {2} u _ {2} + \dots + x _ {m} u _ {m} = 0 \Longrightarrow x _ {2} = \dots = x _ {m} = 0.\hspace{.3em}\square
+\end{equation*}
+\BookStatementStart\BookStatementLabel{book:statement:4:3:corollary:unnumbered}{推论}\textbf{\BookStatementHead{result}{推论}。}主理想整环上有限生成模的任一子模也都是有限生成的。
+
+这由定理 \ref{book:statement:4:3:theorem:1}、\ref{book:statement:4:3:theorem:2} 以及第二同构定理（子模对应定理）推出。\BookMarginHint{38}
+
+要完整描述主理想整环 \(K\) 上的有限生成模也不困难。其中最有趣的情况已经讨论过，即第 \ref{book:chapter:2} 章和 [IA II，第 2 章第 3 节] 中 \(Z\) 与 \(P[X]\) 上的挠模。补充阅读书目中有运用模的统一方法处理其他类型问题的例子。
+
+\setcounter{subsection}{2}
+\subsection[\BookHeading{环的整元}{环的整元}]{环的整元}
+\label{book:subsection:4:3:3}
+设 \(K\) 为整环。若元素 \(t \in K\) 在 \(\mathbb{Z}\) 上整，就称其为\emph{整元}。也就是说，\(t\) 是首一多项式 \(X^n + a_1 X^{n-1} + \ldots + a_n \in \mathbb{Z}[X]\) 的一个根。若 \(K\) 是 \(\mathbb{Q}\) 的有限代数扩张，或者 \(K\) 是由所有复代数数生成的域，就称这些元素为\emph{代数整数}，自然包括 \(\mathbb{Z}\) 中的全部元素。不难看出（也见第 \ref{book:chapter:5} 章），有理数 \(t\) 是代数整数，当且仅当 \(t \in \mathbb{Z}\)。\BookMarginHint{39}再设 \(a_0 u^n + a_1 u^{n-1} + \ldots + a_n = 0\)，且 \(a_0\ne0\)，将等式乘以 \(a_0^{n-1}\) 可得 \((a_0u)^n+a_1(a_0u)^{n-1}+\cdots+a_0^{n-1}a_n=0\)。因此，任一代数数乘上适当的 \(a_0 \in \mathbb{Z}\)，就成为代数整数。
+
+回到一般情形，用 \(n\mapsto n1_K\) 把 \(K\) 看成 \(\mathbb Z\)-模。任取元素 \(t_{1}, t_{2}, \ldots, t_{n} \in K\)，便在 \(K\) 中生成有限生成子模 \(\mathbb Zt_1+\mathbb Zt_2+\cdots+\mathbb Zt_n\)。特别地，若 \(t\) 是整元，且 \(t^{n} + a_{1}t^{n-1} + \ldots + a_{n} = 0\)，其中 \(a_{i} \in Z\)，则子环 \(Z[t] \subset K\) 是有限生成 \(Z\)-模，因为 \(Z[t] = Z1 + Zt + \ldots + Zt^{n-1}\)。反过来，若 \(Z[t]\) 是有限生成 \(Z\)-模，生成元为 \(v_{1}, \ldots, v_{n} \in K\)，则可以得到如下关系。\footnote{\label{trnote:integer-polynomial-evaluation-positive-characteristic}译者注。这里 \(\mathbb Z[t]\) 表示求值同态 \(\mathbb Z[X]\to K\) 的像。正特征下，整数系数也通过 \(n\mapsto n1_K\) 解释。}
+\begin{equation*}
+t v _ {i} = a _ {i 1} v _ {1} + a _ {i 2} v _ {2} + \dots + a _ {i n} v _ {n}, \quad 1 \leqslant i \leqslant n,
+\end{equation*}
+\OriginalAnchor{167}
+这些关系的系数矩阵为 \(A = (a_{ij}) \in M_n(\mathbb{Z})\)，由此可知齐次线性方程组
+\begin{equation*}
+(t - a _ {1 1}) x _ {1} - a _ {1 2} x _ {2} - \dots - a _ {1 n} x _ {n} = 0,
+\end{equation*}
+\begin{equation*}
+- a _ {n 1} x _ {1} - a _ {n 2} x _ {2} - \dots + (t - a _ {n n}) x _ {n} = 0,
+\end{equation*}
+在分式域 \(Q(K)\) 上有非零解 \((x_{1},\ldots,\allowbreak x_{n})=(v_{1},\ldots,\allowbreak v_{n})\)。各 \(v_{i}\) 不全为零，因为 \(1\in\mathbb{Z}[t]\)。因此，该方程组的行列式为零（见 [IA I，第 3 章]），故 \(t\) 是首一多项式 \(f(T)=\det(TE-A)\) 的一个根。于是已经证明，元素 \(t\in K\) 为整元，当且仅当子环 \(\mathbb{Z}[t]\subset K\) 是有限生成 \(\mathbb{Z}\)-模。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}环 \(K\) 的整元在 \(K\) 中组成子环。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(u, v \in K\) 为整元。则
+\begin{equation*}
+\mathbb {Z} [ u, v ] = \sum_ {i \leqslant n, j \leqslant m} \mathbb {Z} u ^ {i} v ^ {j}
+\end{equation*}
+是有限生成 \(Z\)-模。由于 \(Z\) 是主理想整环，由定理 \ref{book:statement:4:3:theorem:2} 的\hyperref[book:statement:4:3:corollary:unnumbered]{推论}（或直接验证）可知，子模 \(Z\)[\(u - v\)]、\(Z[uv]\) 也都是有限生成 \(Z\)-模。由上述判据，\(u - v\) 和 \(uv\) 都是整元。\BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:4:3:example:unnumbered}{例}\textbf{\BookStatementHead{neutral}{例}。}任意次数的单位根 \(\varepsilon\) 显然是代数整数。由定理 \ref{book:statement:4:3:theorem:3}，单位根的整数线性组合也是代数整数。特别地，值 \(\chi_{\Phi}(g)\)（其中 \(g \in G\)）是特征标 \(\chi_{\Phi}\) 的取值，而这个特征标对应线性表示 \(\Phi\)，其底域为 \(\mathbb{C}\)，所属的有限群为 \(G\)。这些值都是代数整数，见第 \ref{book:chapter:3} 章第 \ref{book:section:3:4} 节命题的证明。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:4:3:exercise:1}用 \(C[X]\) 上模的一般结果，给出若尔当标准形定理的证明提纲（见 \mbox{[IA II]}）。
+
+\BookExerciseStart{2}{}{book:statement:4:3:exercise:2}用 \(Z\) 上模的一般结果，给出有限生成阿贝尔群结构定理的证明提纲。
+
+\BookExerciseStart{3}{}{book:statement:4:3:exercise:3}设 \(A = P[X_1, \ldots, X_n]\) 是含 \(n\) 个变量、以 \(P\) 为底域的多项式环。给定由 \((f_1, \ldots, f_r)\) 表示的序列，共有 \(r\) 个多项式 \(f_i \in A\)。若 \(Af_1 + Af_2 + \ldots + Af_r = A\)，就称此序列为\emph{幺模序列}，即
+\begin{equation*}\label{book:equation:4:3:star:1}
+u _ {1} f _ {1} + u _ {2} f _ {2} + \dots + u _ {r} f _ {r} = 1\tag{*}
+\end{equation*}
+\BookExerciseContinue{}其中 \(u_{i} \in A\)，\(1 \leqslant i \leqslant r\)。
+
+\BookExerciseContinue{}再设 \(V\) 是 \(A\) 上的有限生成模。法国数学家 J.-P. 塞尔于 1955 年提出的问题，可以等价地表述如下。\footnote{\label{trnote:serre-affine-vector-bundles}译者注。塞尔在《代数凝聚层》第 50 节问，域上多项式环的有限生成投射模是否都是自由模。按仿射对应，这等价于问仿射空间上的代数向量丛是否都是平凡丛。本书采用稳定自由模的消去表述。参见 J.-P. Serre, \textquotedblleft{}Faisceaux algébriques cohérents,\textquotedblright{} \emph{Annals of Mathematics} 61 (1955), 197–278，第 50 节。另见巴斯\BookOriginalName{Hyman Bass}的\textquotedblleft{}Libération des modules projectifs sur certains anneaux de polynômes,\textquotedblright{} \emph{Séminaire Bourbaki} 1973/74, exposé 448, Lecture Notes in Mathematics 431, Springer, 1975，228–254 页，第 1 节。}
+\begin{equation*}
+\left\{V \oplus A ^ {s} \simeq A ^ {s + t} \Longrightarrow V \simeq A ^ {t} \right\},
+\end{equation*}
+\OriginalAnchor{168}
+\BookExerciseContinue{}这一猜想有如下简洁的表述。当 \(r\geqslant2\) 时，任一关系式 \eqref{book:equation:4:3:star:1} 都可写成等式
+\begin{equation*}
+\left| \begin{array}{c c c c} f _ {1} & f _ {2} & \dots & f _ {r} \\ u _ {2 1} & u _ {2 2} & \dots & u _ {2 r} \\ \multicolumn{4}{c}{\dotfill} \\ u _ {r 1} & u _ {r 2} & \dots & u _ {r r} \end{array} \right| = 1
+\end{equation*}
+\BookExerciseContinue{}这里 \(u_{ij} \in A\) 可适当选取。这个断言看似简单，直到 1976 年才由 A. A. 苏斯林\BookOriginalName{\BookOriginalScript{А. А. Суслин}}（俄国）和 D. 奎伦\BookOriginalName{Daniel Quillen}（美国）各自证明。可以用较小的 \(n\)、\(r\) 自己试一试。\footnote{\label{trnote:quillen-suslin-1976-proofs}译者注。这就是奎伦–苏斯林定理。幺模行给出的满射 \(A^r\to A\) 分裂，其核是有限生成投射模。定理保证该核有自由基，取与这组基相适应的坐标即可把幺模行补成可逆矩阵。若 \(r\geqslant2\)，可缩放另一行使行列式为 \(1\)。若 \(r=1\)，幺模条件仅保证该条目是单位。参见 D. Quillen, \textquotedblleft{}Projective modules over polynomial rings,\textquotedblright{} \emph{Inventiones Mathematicae} 36 (1976), 167–171。另见 A. A. Suslin, \textquotedblleft{}Projective modules over a polynomial ring are free,\textquotedblright{} \emph{Doklady Akademii Nauk SSSR} 229 (1976), no. 5, 1063–1066。}
+
+\BookExerciseContinue{}证明的基本思路是研究群 \(\mathrm{GL}(r,A)\) 在幺模序列上的作用，并对 \(n\) 归纳。可参阅苏斯林的原文（《苏联科学院报告》，1976 年，第 229 卷第 5 期，第 1063–1066 页），或布尔巴基讨论班报告（费朗\textnormal{，Daniel Ferrand}，Séminaire N. Bourbaki，第 28 届，1975/76，1976 年 6 月）。这个证明的叙述相当初等。要了解如何得到这样初等的证明，可参看该讨论班较早的一次报告（H. Bass，Séminaire N. Bourbaki，第 26 届，1973/74，1974 年 6 月）。这些文献还提出了一些未决问题。整个题目很适合在专题讨论班上研究。\footnote{\label{trnote:bass-quillen-follow-up}译者注。费朗报告的猜想 2.3.2 是巴斯–奎伦猜想的单变量情形。若 \(R\) 是正则局部环，\(R[T]\) 上的有限生成投射模是否都自由？等特征及非分歧混合特征情形已有定理。 Li 的 2026 年预印本报告了四维混合特征下的奎伦局部参数猜想，并将其用于三维正则局部环的单变量情形，包括剩余特征为 2 或 3 的分歧情形。一般分歧混合特征情形仍是未决问题。参见 Daniel Ferrand, \textquotedblleft{}Les modules projectifs de type fini sur un anneau de polynômes sur un corps sont libres,\textquotedblright{} \emph{Séminaire Bourbaki} 1975/76, exposé 484, 1977，202–221 页，猜想 2.3.2。另见波佩斯库\BookOriginalName{Dorin Popescu}的\textquotedblleft{}On the Bass–Quillen Conjecture and Swan\textquoteright{}s Question,\textquotedblright{} arXiv:1810.00617（2018），推论 5，以及 Yunpeng Li, \textquotedblleft{}Quillen\textquoteright{}s local parameter conjecture in dimension four,\textquotedblright{} arXiv:2610.13469v1（2026），第 1 节。}
+
+\setcounter{section}{3}
+\section[\BookHeading{域上的代数}{域上的代数}]{域上的代数}
+\BookSectionLabel{book:section:4:4}
+\setcounter{subsection}{0}
+\subsection[\BookHeading{代数的定义与例子}{代数的定义与例子}]{代数的定义与例子}
+\label{book:subsection:4:4:1}
+我们已经在许多场合使用过代数这一概念，见第 \ref{book:chapter:1} 章第 \ref{book:section:1:1} 节和 [IA I、II]。为使叙述完整，这里给出定义。
+
+\BookStatementStart\BookStatementLabel{book:statement:4:4:definition:unnumbered}{定义}\textbf{\BookStatementHead{definition}{定义}。}域 \(P\) 上的\emph{代数}（或线性代数）同时具有环 \((A, +, \cdot)\) 和 \(P\) 上向量空间 \(A\) 的结构。两者具有同一个底层集合 \(A\)，加法与零元也相同。此外，下式应当
+\begin{equation*}
+\lambda (x y) = (\lambda x) y = x (\lambda y)
+\end{equation*}
+对所有 \(\lambda \in P\)、\(x, y \in A\) 成立。若环 \((A, +, \cdot)\) 是结合环，则称该代数为\emph{结合代数}。代数 \(A\) 的维数，就是向量空间 \(A\) 在 \(P\) 上的维数。
+
+环论中的基本概念稍加说明即可推广到代数。代数 \(A\) 的\emph{子代数}是 \(A\) 的子环 \(B\)，且 \(B\) 同时也是向量空间 \(A\) 的子空间。若 \(T\) 是 \(A\) 的子集，则由它生成的子代数 \(P[T]\) 是 \(A\) 中所有包含 \(T\) 的子代数的交。类似地，可以定义理想及相应的\emph{商代数}。代数同态是兼有 \(P\)-线性性质的环同态。
+
+\OriginalParagraphAnchor{169}%
+结合代数的中心 \(Z(A)\)（设该代数为 \(A\)）由所有满足下列条件的元素 \(a \in A\) 组成：\(a\) 与 \(A\) 的每个元素都交换，即 \(a \in Z(A) \Longleftrightarrow ax = xa \forall x \in A\)。显然，中心 \(Z(A)\) 是 \(A\) 的子代数。\(Z(A) = A\) 当且仅当 \(A\) 是交换代数。
+
+若 \(A\) 是有单位元 1 的结合代数，可直接验证 \(\lambda\cdot1\in Z(A)\)，而对应 \(\lambda\mapsto\lambda\cdot1\;\forall\lambda\in P\) 给出 \(P\) 到 \(A\) 的单同态。在这个意义下，代数 \(A\) 可看成环 \(A\) 加上选定的一个子域，这个子域包含在中心 \(Z(A)\) 中。
+
+下面给出几个结合代数的例子。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+域扩张 \(F \supset P\) 若在 \(P\) 上的次数 \([F : P]\) 有限，就是 \(P\) 上的有限维含幺交换结合代数，且 \(\dim_{P} F = [F : P]\)。
+
+\item 
+多项式环 \(K = P[X_{1}, \ldots, X_{n}]\)，其中系数来自域 \(P\)，自然成为 \(P\) 上的无限维交换结合代数。注意，
+
+\end{enumerate}
+\begin{equation*}
+K = K _ {0} \oplus K _ {1} \oplus K _ {2} \oplus \dots
+\end{equation*}
+是有限维向量子空间 \(K_{m}\) 的直和，每个子空间由次数为 \(m(K_{0}=P)\) 的齐次多项式组成，而且 \(K_{i}K_{j}\subset K_{i+j}\)。这样的代数称为\emph{分次代数}。
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{2}
+\item 
+交换代数 \(X_{\mathbb{C}}(G)\) 的单位元为 \(\chi_{1}\)，它由有限群 \(G\) 的全部特征标在 \(C\) 上生成，维数 \(r\) 等于 \(G\) 的共轭类数。
+
+\item 
+环 \(M_{n}(P)\) 由 \(n\) 阶方阵组成，矩阵元素都在域 \(P\) 中。这个代数的维数为 \(n^{2}\)，这是在底域 \(P\) 上计算的。基元素 \(\{E_{ij} \mid i, j = 1, 2, \ldots, n\}\)（属于代数 \(M_{n}(P)\)）按规则 \(E_{ik}E_{lj} = \delta_{kl}E_{ij}\) 相乘。由 [IA I，第 2 章第 3 节定理 4]，中心为 \(Z(M_{n}(P)) = \{\lambda E\} \cong P\)。
+
+\end{enumerate}
+若 \(P\) 上含幺结合代数 \(A\) 满足 \(Z(A) \cong P\)，并且它的双边理想只有 0 与 \(A\)，则称 \(A\) 为 \(P\) 上的\emph{中心单代数}。
+
+\BookStatementStart\BookNumberedStatement{proposition}{book:statement:4:4:proposition:1}\textbf{\BookStatementHead{result}{命题 \BookStatementValue}。} \(M_{n}(P)\) 是中心单代数。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(J\) 是 \(M_{n}(P)\) 的非零理想，并设
+\begin{equation*}
+0 \neq a = \sum_ {i j} \alpha_ {i j} E _ {i j} \in J.
+\end{equation*}
+若 \(\alpha_{kl} \neq 0\)，则 \(E_{st} = \alpha_{kl}^{-1}E_{sk} \cdot a \cdot E_{lt} \in J\) 对任意 \(s, t = 1, \ldots, n\) 成立，所以 \(J = M_{n}(P)\)。\BookProofEnd{}
+
+同一证明说明，任意除环 \(D\) 上的全矩阵环 \(M_{n}(D)\) 都是单环。一个极为重要的结果是\CJKglue
+\OriginalAnchor{170}%
+韦德伯恩定理。其更一般的形式称为韦德伯恩–阿廷定理。该定理断言，域 \(P\) 上任一有限维单结合代数都同构于 \(M_{n}(D)\)，其中自然数 \(n\) 唯一，除环 \(D\) 在同构意义下唯一，而且 \(D\) 是 \(P\) 上的有限维代数。
+
+矩阵代数 \(M_{n}(P)\) 还有下述泛性质。
+
+\BookStatementStart\BookNumberedStatement{proposition}{book:statement:4:4:proposition:2}\textbf{\BookStatementHead{result}{命题 \BookStatementValue}。}域 \(P\) 上任意 \(n\) 维结合代数 \(A\) 都同构于 \(M_{k}(P)\) 的一个子代数，其中 \(k \leqslant n + 1\)。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}先设 \(A\) 含有单位元 1。我们将它嵌入 \(M_{n}(P)\)。给每个 \(a \in A\) 配上向量空间 \(A\) 上的线性算子 \(L_{a}: x \mapsto ax\)。\(L_{a}\) 是线性的，因为 \(A\) 的乘法是双线性的。此外 \(L_{\lambda a} = \lambda L_{a}, L_{a+b} = L_{a} + L_{b}, L_{ab} = L_{a} L_{b}\)（乘法关系来自结合律），且 \(L_{1} = \mathcal{E}\)。因此 \(a \mapsto L_{a}\) 是同态。单位元的存在保证了它是单射，因为 \(a \neq 0 \implies L_{a} \cdot 1 = a \cdot 1 = a, L_{a} \neq 0\)。
+
+再设 \(A\) 没有单位元。考察向量空间 \(\tilde{A} = P \oplus A\)，在其上定义乘法如下。
+\begin{equation*}
+(\lambda , a) (\lambda^ {\prime}, a ^ {\prime}) = (\lambda \lambda^ {\prime}, a a ^ {\prime} + \lambda a ^ {\prime} + \lambda^ {\prime} a).
+\end{equation*}
+容易验证，在这个乘法下，\(\tilde{A}\) 成为 \(P\) 上以 (1, 0) 为单位元的代数。
+
+由于 \(\dim_{P}\tilde{A} = \dim_{P} A + 1 = n + 1\)，前面的论证可将 \(\tilde{A}\) 嵌入矩阵代数，因而 \(A\) 也可嵌入 \(M_{n+1}(P)\)。\BookProofEnd{}
+
+命题 \ref{book:statement:4:4:proposition:2} 的证明与 \mbox{[IA I]} 中有限群的凯莱定理完全类似。二者都使用了正则表示。一般而言，域 \(P\) 上代数 \(A\) 的表示是下列形式的任意同态。
+\begin{equation*}
+A \longrightarrow \mathcal {L} (V) = \operatorname{End} _ {F} (V),
+\end{equation*}
+其中 \(F \supset P\) 是 \(P\) 的某个扩张。换言之，给向量空间 \(V\)（底域为 \(F\)）赋予第 \ref{book:section:4:3} 节所定义的左 \(A\)-模结构，要求每个 \(x\in A\) 在 \(V\) 上的作用都是 \(F\)-线性的，并且满足\footnote{\label{trnote:representation-linearity-extension-field}译者注。原书只写出了与 \(P\) 中标量的相容性。要使作用取值于 \(\operatorname{End}_F(V)\)，还需对每个 \(\mu\in F\) 有 \(x(\mu v)=\mu(xv)\)。}
+\begin{equation*}
+(\lambda x) \cdot v = x \cdot (\lambda v) \quad \forall \lambda \in P, x \in A, v \in V.
+\end{equation*}
+若 \(V\) 有限维，选定一组基，便像群的情况一样，得到矩阵表示 \(A \longrightarrow M_r(F)\)，其中 \(r = \dim_F(V)\)。
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{可除代数（体）}{可除代数（体）}]{可除代数（体）}
+\label{book:subsection:4:4:2}
+上述韦德伯恩定理表明，研究可除代数是结合代数的\CJKglue
+\OriginalAnchor{171}%
+一般结构理论中的重要一环。舒尔引理（第 \ref{book:section:4:3} 节命题 \ref{book:statement:4:3:proposition:2}）也说明了这一点。先给出一个关于可除代数的辅助命题。
+
+\BookStatementStart\BookNumberedStatement{proposition}{book:statement:4:4:proposition:3}\textbf{\BookStatementHead{result}{命题 \BookStatementValue}。}设 \(A\) 是域 \(P\) 上 \(n\) 维含幺结合代数。每个元素 \(a \in A\) 都是其首一极小多项式 \(\mu_{a} \in P[X]\) 的一个根，多项式的次数 \(\leqslant n\)。元素 \(a \in A\) 可逆，当且仅当 \(\mu_{a}(0) \neq 0\)。若 \(A\) 无零因子，它就是可除代数。若 \(A\) 无零因子且 \(P\) 代数闭，则 \(n = 1\) 且 \(A = P\)。\footnote{\label{trnote:division-algebra-minimal-polynomial-and-hypothesis}译者注。这里须取极小多项式，且最后一句仍须假定 \(A\) 无零因子。可逆元也可被常数项为零的多项式消去，代数闭域上的矩阵代数也不一定是一维的。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由于 \(A\) 有限维，元素 1、\(a\)、\(a^{2}, \ldots\) 不可能在 \(P\) 上全部线性无关。所以，存在首一多项式 \(\mu_{a}(X) = X^{m} + \alpha_{1}X^{m-1} + \ldots + \alpha_{m}\)，次数 \(m \leqslant n\) 最小，系数 \(\alpha_{i} \in P\)，使得 \(\mu_{a}(a) = 0\)。若 \(\alpha_{m} \neq 0\)，则将关系 \(\mu_{a}(a) = 0\) 改写成
+\begin{equation*}
+\left[ - \alpha_ {m} ^ {- 1} (a ^ {m - 1} + \alpha_ {1} a ^ {m - 2} + \dots + \alpha_ {m - 1}) \right] a = 1,
+\end{equation*}
+可知 \(a\) 可逆。\BookMarginHint{40}
+
+反过来，设 \(a \in A\) 不是零因子，但 \(\alpha_{m} = 0\)。则
+\begin{equation*}
+\begin{array}{c} (a ^ {m - 1} + \alpha_ {1} a ^ {m - 2} + \ldots + \alpha_ {m - 1}) a = 0 \Longrightarrow \\ \Longrightarrow a ^ {m - 1} + \alpha_ {1} a ^ {m - 2} + \ldots + \alpha_ {m - 1} = 0, \end{array}
+\end{equation*}
+这与 \(\mu_{a}(X)\) 的次数最小矛盾。因此 \(\alpha_{m} \neq 0\)。特别地，\(A\) 中所有非零且非零因子的元素都可逆。
+
+若域 \(P\) 代数闭，则
+\begin{equation*}
+\mu_ {a} (X) = \left(X - c _ {1}\right) \dots \left(X - c _ {m}\right), \quad c _ {i} \in P,
+\end{equation*}
+从而
+\begin{equation*}
+(a - c _ {1}) b = 0, \quad b = (a - c _ {2}) \dots (a - c _ {m}) \neq 0.
+\end{equation*}
+由于 \(A\) 无零因子，唯一的可能是 \(m = 1\) 且 \(a - c_{1} = 0\)，也就是 \(a = c_{1} \in P\)。对每个 \(a \in A\) 都是如此，因此 \(A = P\)。\BookProofEnd{}
+
+可见，可除代数的性质很大程度上取决于底域 \(P\)。历史上，人们对实数域 \(R\) 上的可除代数尤其感兴趣。域 \(C = R + iR\) 的存在促使人们寻找其他“超复数”系统。第 \ref{book:chapter:1} 章第 \ref{book:section:1:1} 节第 \ref{book:subsection:1:1:5} 小节已讨论过四元数代数 \(H\)，它是一个非交换的结合可除代数。下面的定理说明了四元数代数在其中的位置。
+
+\BookStatementStart\OriginalAnchor{172}\BookNumberedStatement{theorem}{book:statement:4:4:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}（G. 弗罗贝尼乌斯）。}域 \(\mathbb{R}\) 上的有限维结合可除代数只有三种，即 \(\mathbb{R}\)、\(\mathbb{C}\) 和 \(\mathbb{H}\)。
+
+证明之前，先看可除代数 \(A\) 的加法结构。以下要用到 [IA I、II] 中的一个事实。极小多项式 \(\mu_{a}(t)\)（见命题 \ref{book:statement:4:4:proposition:3}），对于 \(0 \neq a \notin R\) 必须是不可约的，因此它是二次多项式。再注意，\(\mu_{a}(t)\) 就是 \(A\) 上的线性算子 \(L_{a}: x \mapsto ax\) 的极小多项式。具体而言，\(\mu_{x}(t) = t - \alpha\)，或者极小多项式为 \(t^{2} - 2\alpha t + \beta\)，其中 \(\alpha^{2} < \beta\)。若 \(x \notin R\)，令 \(y = x - \alpha\)，则 \(\mu_{y}(t) = t^{2} + (\beta - \alpha^{2})\)。因此 \(A\) 的每个元素都可以写成 \(\alpha + y\)，其中 \(\alpha \in R\)，且 \(y = 0\) 或 \(y^{2} = \gamma < 0\)（\(\gamma \in R\)）。
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:4:4:lemma:1}\textbf{\BookStatementHead{result}{引理 \BookStatementValue}。}子集
+\begin{equation*}
+A ^ {\prime} = \{u \in A \mid u ^ {2} \in \mathbb {R}, u ^ {2} \leqslant 0 \}
+\end{equation*}
+是 \(A\) 的向量子空间。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}显然，若 \(u \in A'\)，则 \(\alpha \in R \implies \alpha u \in A'\)。因此只须对不成比例的向量 \(u\)、\(v\) 验证 \(u, v \in A' \implies u + v \in A'\)。
+
+先说明线性关系 \(u=\alpha v+\beta\)（\(\alpha,\beta\in\mathbb R\)）不能成立。事实上，按假设 \(uv \neq 0\)，且
+\begin{equation*}
+u ^ {2} = \gamma <   0, \qquad v ^ {2} = \delta <   0.
+\end{equation*}
+所以
+\begin{equation*}
+u = \alpha v + \beta \Longrightarrow \gamma = u ^ {2} = (\alpha v + \beta) ^ {2} = \alpha^ {2} \delta + 2 \alpha \beta v + \beta^ {2}.
+\end{equation*}
+由于 \(v \notin \mathbb{R}\)，得到 \(\alpha\beta = 0\)，也就是 \(\alpha = 0\) 或 \(\beta = 0\)。若 \(\alpha = 0\)，则 \(u \in \mathbb{R}\)。若 \(\beta = 0\)，则 \(u\) 与 \(v\) 成比例。两种情形都已排除。
+
+因此，若 \(u, v \in A'\) 线性无关，则 1、\(u\)、\(v\) 也线性无关。元素 \(u + v\) 和 \(u - v\) 都是二次方程的根，即
+\begin{equation*}
+(u + v) ^ {2} = p (u + v) + q, \quad (u - v) ^ {2} = r (u - v) + s, \quad p, q, r, s \in \mathbb {R}.
+\end{equation*}
+利用关系
+\begin{equation*}
+(u \pm v) ^ {2} = u ^ {2} \pm (u v + v u) + v ^ {2}, \quad u ^ {2} = \gamma , v ^ {2} = \delta ,
+\end{equation*}
+可得
+\begin{equation*}
+\gamma + \delta + (u v + v u) = p (u + v) + q,
+\end{equation*}
+\begin{equation*}
+\gamma + \delta - (u v + v u) = r (u - v) + s.
+\end{equation*}
+两式相加，得到
+\begin{equation*}
+(p + r) u + (p - r) v + (q + s - 2 \gamma - 2 \delta) = 0.
+\end{equation*}
+\OriginalAnchor{173}
+如前所证，\(u, v, 1\) 线性无关，所以 \(p = r = 0\)。因此 \((u + v)^{2} = q \in \mathbb{R}\)。又因 \(u + v \notin \mathbb{R}\)，所以 \(q < 0\)。\BookMarginHint{41}这说明 \(u + v \in A'\)，故 \(A'\) 是 \(A\) 的子空间。\BookProofEnd{}
+
+\textbf{定理 \ref{book:statement:4:4:theorem:1} 的证明。}对 \(u \in A'\)，令 \(u^2 = -q(u)\)，其中 \(q(u) \in \mathbb{R}\) 且 \(q(u) \geqslant 0\)。还有 \(q(u) = 0 \Longleftrightarrow u = 0\)。显然，\(q(\alpha u) = \alpha^2 q(u)\)，于是
+\begin{equation*}
+f (u, v) := q (u + v) - q (u) - q (v) = - (u v + v u)
+\end{equation*}
+是 \(A'\) 上的对称双线性型，相应的二次型 \(q\) 正定。
+
+若 \(A = \mathbb{R}\)，证明结束。设 \(A \neq \mathbb{R}\)。那么 \(A' \neq 0\)，可选向量 \(\mathbf{i} \in A\) 使 \(q(\mathbf{i}) = 1\)，即 \(\mathbf{i}^2 = -1\)。在同构意义下，有 \(\mathbb{R}[\mathbf{i}] = \mathbb{C} = \mathbb{R} + \mathbb{R}\mathbf{i}\)。若 \(A = \mathbb{C}\)，证明也结束。
+
+设 \(A \supsetneq \mathbb{C}\)。则 \(A' \supsetneq \mathbb{R}\mathbf{i}\)，可选取元素 \(\mathbf{j} \perp \mathbb{R}\mathbf{i}\) 使 \(q(\mathbf{j}) = 1\)。此时 \(\mathbf{j}^2 = -1\) 且 \(\mathbf{ij} + \mathbf{ji} = -f(\mathbf{i}, \mathbf{j}) = 0\)，故 \(\mathbf{ij} = -\mathbf{ji}\)。令 \(\mathbf{k} = \mathbf{ij}\)，则 \(\mathbf{k}^2 = -1\)、\(\mathbf{ik} + \mathbf{ki} = 0 = \mathbf{jk} + \mathbf{kj}\)。所以 \(\mathbf{k} \in A'\) 且 \(\mathbf{k} \perp \mathbf{i}, \mathbf{j}\)。因此 \(\mathbf{1}, \mathbf{i}, \mathbf{j}, \mathbf{k}\) 线性无关，且
+\begin{equation*}
+\mathbb {R} + \mathbb {R} \mathbf {i} + \mathbb {R} \mathbf {j} + \mathbb {R} \mathbf {k} = \mathbb {H}
+\end{equation*}
+是四元数代数。
+
+若 \(A \supsetneq \mathbb{H}\)，则存在 \(\mathbf{l} \in A'\)，满足 \(q(\mathbf{l}) = 1\) 和 \(\mathbf{l} \perp \mathbf{i}, \mathbf{j}, \mathbf{k}\)。换言之，
+\begin{equation*}
+\mathbf{li}=-\mathbf{il},\quad \mathbf{lj}=-\mathbf{jl},\quad \mathbf{lk}=-\mathbf{kl}.
+\end{equation*}
+但由 \(A\) 中乘法的结合性，前两个关系式给出
+\begin{equation*}
+\mathbf {l k} = \mathbf {l} (\mathbf {i j}) = (\mathbf {l i}) \mathbf {j} = - (\mathbf {i l}) \mathbf {j} = - \mathbf {i} (\mathbf {l j}) = \mathbf {i} (\mathbf {j l}) = (\mathbf {i j}) \mathbf {l} = \mathbf {k l}.
+\end{equation*}
+这与第三个关系矛盾。因此 \(A = \mathbb{H}\)。\BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:4:4:remark:unnumbered:p173}{注}\textbf{\BookStatementHead{neutral}{注}。}后来借助深刻的拓扑结果证明，\(R\) 上任一有限维可除代数（允许非结合）的维数只能是 1、2、4 或 8。这四种维数都可以实现。\BookMarginHint{42}
+
+二十世纪初，韦德伯恩\BookOriginalName{Joseph H. M. Wedderburn}证明了有限除环的一个对几何学很重要的结果。现在来证明这个定理，需要用到下一章所建立的分圆多项式 \(\Phi_{n}(X)\) 的一些初等性质。这样做不会造成循环论证。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:4:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}（韦德伯恩）。}每个有限结合除环都是交换的，因而是域。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(D\) 为有限除环，\(Z = Z(D)\) 是其中心。显然，\(Z\) 为域，\(D\) 是 \(Z\) 上的有限维\CJKglue
+\OriginalAnchor{174}%
+向量空间。
+\begin{equation*}
+D = Z e _ {1} \dotplus Z e _ {2} \dotplus \dots \dotplus Z e _ {n}.
+\end{equation*}
+根据第 \ref{book:chapter:5} 章第 \ref{book:section:5:2} 节将要建立的结论，\(Z = \mathbb{F}_q\)，其中 \(q = p^m\)，因此 \(|D| = q^n\)。再设 \(x \in D \setminus Z\)。与 \(x\) 交换的元素构成集合 \(C(x) = \{y \in D \mid yx = xy\}\)，对加法与乘法封闭。换言之，\(C(x)\) 是 \(D\) 的除子代数，并含有 \(Z\)。若 \(q^d\) 是 \(C(x)\) 的元素个数，则 \(d = d(x)\) 是 \(n\) 的因数，且 \(d < n\)。这是因为将 \(D\) 视为左向量空间
+\begin{equation*}
+D = C (x) f _ {1} \dotplus \dots \dotplus C (x) f _ {r}
+\end{equation*}
+（标量取自 \(C(x)\)），便有 \(q^{n}=|C(x)|^{r}=q^{dr}\)。注意，\(Z^{*}\) 是乘法群 \(D^{*}\) 的中心，而 \((q^{n}-1)/(q^{d}-1)=\left(D^{*}:C(x)^{*}\right)\) 是 \(x\) 在 \(D^{*}\) 中的共轭类大小。于是，第 \ref{book:chapter:1} 章第 \ref{book:section:1:3} 节的公式 \eqref{book:equation:1:3:2-prime:1} 化为
+\begin{equation*}\label{book:equation:4:4:star:1}
+q ^ {n} - 1 = | D ^ {*} | = (q - 1) + \sum_ {d} \frac {q ^ {n} - 1}{q ^ {d} - 1},\tag{*}
+\end{equation*}
+右端按非中心共轭类求和。每一项中的 \(d\) 都是 \(n\) 的真因数，在不同的项中可以重复。
+
+分圆多项式 \(\Phi_{n}(X)\) 的性质（见第 \ref{book:chapter:5} 章第 \ref{book:section:5:2} 节习题 \ref{book:statement:5:2:exercise:1}）表明，整数 \(\Phi_{n}(q)\) 同时整除 \(q^{n}-1\) 和 \((q^{n}-1)/(q^{d}-1)\)，后一项中 \(d \mid n\)、\(d < n\)。从等式 \eqref{book:equation:4:4:star:1} 得到 \(\Phi_{n}(q) \mid (q-1)\)，进而由第 \ref{book:chapter:5} 章第 \ref{book:section:5:2} 节习题 \ref{book:statement:5:2:exercise:2} 的估计式得到 \(n = 1\)。\BookMarginHint{43}所以 \(D = Z\) 是交换的。\BookProofEnd{}
+
+\setcounter{subsection}{2}
+\subsection[\BookHeading{群代数及其上的模}{群代数及其上的模}]{群代数及其上的模}
+\label{book:subsection:4:4:3}
+在第 \ref{book:chapter:3} 章第 \ref{book:section:3:1} 节讨论有限群 \(G\) 的正则表示时，引入了向量空间 \(\langle e_g \mid g \in G \rangle\)（底域为 \(K\)）。现在把它变成 \(K\)-代数。规定 \(e_g e_h = e_{gh}\)，再将此规则线性延拓到任意“向量” \(\sum \alpha_g e_g\)，其中 \(\alpha_g \in K\)。为简化记号，通常把 \(e_g\) 写成 \(g\)，再考察集合 \(K[G]\)，其元素是任意形式和 \(\sum \alpha_g g\)，其中 \(\alpha_g \in K\)。按定义，
+\begin{equation*}
+\sum_ {g} \alpha_ {g} g = \sum_ {g} \beta_ {g} g \Longleftrightarrow \alpha_ {g} = \beta_ {g} \quad \forall g \in G.
+\end{equation*}
+在这些形式和上，运算
+\begin{equation}\label{book:equation:4:4:1:1}
+\begin{array}{c} \sum_ {g} \alpha_ {g} g + \sum_ {g} \beta_ {g} g = \sum_ {g} (\alpha_ {g} + \beta_ {g}) g, \\ \lambda \Big (\sum_ {g} \alpha_ {g} g \Big) = \sum_ {g} (\lambda \alpha_ {g}) g, \\ \Big (\sum_ {g} \alpha_ {g} g \Big) \Big (\sum_ {h} \beta_ {h} h \Big) = \sum_ {g, h} \alpha_ {g} \beta_ {h} g h = \sum_ {u} \gamma_ {u} u, \quad \gamma_ {u} = \sum_ {g} \alpha_ {g} \beta_ {g ^ {- 1} u} \end{array}
+\end{equation}
+\OriginalAnchor{175}
+使 \(K[G]\) 成为结合代数。通常称 \(K[G]\) 为有限群 \(G\) 在域 \(K\) 上的\emph{群代数}。空间 \(K[G]\) 的基元素是形式乘积 \(1 \cdot g\)，其中 \(g \in G\)，把这些基元素与群元素 \(g \in G\) 等同，于是 \(\dim_K K[G] = |G|\)。这样就把群 \(G\) 嵌入了代数 \(K[G]\)。群的单位元 \(e \in G\) 也是 \(K[G]\) 的单位元。若 \(K\) 是含幺交换结合环，同样的构造给出\emph{群环} \(K[G]\)，也就是群 \(G\) 在 \(K\) 上的群环。
+
+同一构造也适用于任意群 \(G\)，包括无限群，只要规定和 \(\sum \alpha_{g} g\) 只有有限多个非零系数。也可以把 \(S = \sum \alpha_{g} g\) 视为 \(G\) 上的函数，其值 \(S(g) = \alpha_{g}\) 属于 \(K\)，而且除有限多个点外都为零。这样，式 \eqref{book:equation:4:4:1:1} 中的运算分别对应函数的逐点加法
+\begin{equation*}
+(S _ {1} + S _ {2}) (g) = S _ {1} (g) + S _ {2} (g)
+\end{equation*}
+和函数的卷积
+\begin{equation*}
+S _ {3} = S _ {1} * S _ {2}, \qquad S _ {3} (u) = \sum_ {g} S _ {1} (g) S _ {2} (g ^ {- 1} u).
+\end{equation*}
+群环理论是代数学的一个广阔分支，有自己的研究问题。这里借 \(K[G]\) 说明本章和上一章引入的一般概念。\BookMarginHint{44}
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:4:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}底层为域 \(K\) 上有限维向量空间的 \(K[G]\)-模，与群 \(G\) 在 \(K\) 上的有限维线性表示一一对应。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \((\Phi, V)\) 是群 \(G\) 的表示。把 \(\Phi\) 按线性延拓到 \(K[G]\) 的元素上，规定
+\begin{equation*}
+\widetilde {\Phi} \Bigl (\sum \alpha_ {g} g \Bigr) = \sum \alpha_ {g} \Phi (g),
+\end{equation*}
+并令
+\begin{equation*}
+\left(\sum \alpha_ {g} g\right) \circ v = \sum \alpha_ {g} \Phi (g) v \quad \forall v \in V.
+\end{equation*}
+运算 \(\circ\) 使 \(V\) 成为通常意义下的 \(K[G]\)-模。注意，
+\begin{equation*}
+\begin{array}{c} \Big (\sum \alpha_ {g} g \Big) \circ (\lambda v) = \sum \alpha_ {g} \Phi (g) (\lambda v) = \sum \alpha_ {g} \lambda \Phi (g) v = \\ \qquad \qquad \qquad = \lambda \Big (\sum \alpha_ {g} \Phi (g) v \Big) = \lambda \Big (\Big (\sum \alpha_ {g} g \Big) \circ v \Big), \end{array}
+\end{equation*}
+即 \(V\) 与 \(K[G]\) 中的标量乘法相容。因此，二元组 \((\tilde{\Phi}, V)\) 称为代数 \(K[G]\) 的线性表示。\allowbreak
+\OriginalAnchor{176}%
+反过来，若 \(V\) 是有限维 \(K[G]\)-模，就通过嵌入 \(\lambda\mapsto\lambda e\) 把 \(V\) 看作 \(K\)-向量空间。设模的作用为\footnote{\label{trnote:group-algebra-module-scalar-action}译者注。若 \(V\) 已经给定 \(K\)-向量空间结构，就要求 \((\lambda e)v=\lambda v\)。因为 \(\lambda e\) 在群代数的中心，群代数中每个元素的作用都是 \(K\)-线性的。}
+\begin{equation*}
+\left(\sum \alpha_ {g} g, v\right) \mapsto \left(\sum \alpha_ {g} g\right) \circ v,
+\end{equation*}
+那么令
+\begin{equation*}
+\widetilde {\Phi} \Big (\sum \alpha_ {g} g \Big) v = \Big (\sum \alpha_ {g} g \Big) \circ v,
+\end{equation*}
+便得到同态 \(\widetilde{\Phi}: K[G] \longrightarrow \mathrm{End}_{K}(V)\)，也就是代数 \(K[G]\) 的表示。将其限制为 \(\Phi = \widetilde{\Phi}|_{G}\)，即取其在 \(G\) 上的作用，便得到群 \(G\) 的表示。\BookProofEnd{}
+
+根据定理 \ref{book:statement:4:4:theorem:3}，群 \(G\) 的表示空间 \(V\) 通常称为 \(G\) 的表示模，简称 \(G\)-模。表示论的其他概念也可以改用模的语言表述。
+
+再设 \(G\) 是有限群，\(K = \mathbb{C}\) 是复数域。由第 \ref{book:chapter:3} 章的结果，每个不可约（也称单）\(G\)-模，若底域为 \(\mathbb{C}\)，也就是 \(\mathbb{C}[G]\)-模，且特征标为 \(\chi_i\)，就同构于某个左理想 \(J_i\)，后者是代数 \(\mathbb{C}[G]\) 的左理想（参见第 \ref{book:section:4:3} 节例 4）。若 \(\dim_{\mathbb C}J_i=n_i\)，则 \(\mathbb{C}[G]\) 含有直和
+\begin{equation*}
+A _ {i} = J _ {i, 1} \oplus \dots \oplus J _ {i, n _ {i}}
+\end{equation*}
+其中各个左理想作为 \(\mathbb{C}[G]\)-模均同构于 \(J = J_{i,1}\)。从每类同构的左理想中取一个代表 \(J_i\)，就可以写出分解
+\begin{equation}\label{book:equation:4:4:2:1}
+\mathbb {C} [ G ] = A _ {1} \oplus A _ {2} \oplus \dots \oplus A _ {r},
+\end{equation}
+这正对应 \(G\) 的正则表示的分解。注意，每个分量 \(A_{i}\) 都是唯一确定的。\BookMarginHint{45}
+
+设 \(J\) 是代数 \(\mathbb{C}[G]\) 的极小左理想，且 \(t \in \mathbb{C}[G]\)，则 \(Jt\) 要么是极小左理想，要么为零。因此，映射 \(\varphi: J \longrightarrow Jt\)，由 \(v \mapsto vt\)（\(v \in J\)）定义，要么为零，要么为 \(\mathbb{C}[G]\)-同构。因为 \(xv \in J\) 对任意 \(x \in \mathbb{C}[G]\) 都成立，且 \(\varphi(xv) = (xv)t = x(vt) = x\varphi(v)\)。于是 \(J \subset A_i \Longrightarrow Jt \subset A_i \forall t \in \mathbb{C}[G]\)，所以 \(A_i\) 是 \(\mathbb{C}[G]\) 的双边理想。分解 \eqref{book:equation:4:4:2:1} 是直和，因此
+\begin{equation*}
+i \neq j \Longrightarrow A _ {i} A _ {j} \subset A _ {i} \cap A _ {j} = 0.
+\end{equation*}
+借助第 \ref{book:chapter:3} 章的特征标理论，可以进一步研究分解 \eqref{book:equation:4:4:2:1}。先求中心 \(Z(\mathbb{C}[G])\)，即群代数 \(\mathbb{C}[G]\) 的中心。按定义，
+\begin{equation*}
+z \in Z (\mathbb {C} [ G ]) \Longleftrightarrow z g = g z \forall g \in G.
+\end{equation*}
+\OriginalAnchor{177}
+若 \(z = \sum_{h \in G} \gamma_{h} h\)，则
+\begin{equation*}
+\sum_ {t \in G} \gamma_ {g ^ {- 1} t} t = g \left(\sum_ {h} \gamma_ {h} h\right) = \left(\sum_ {h} \gamma_ {h} h\right) g = \sum_ {t \in G} \gamma_ {t g ^ {- 1}} t,
+\end{equation*}
+从而 \(\gamma_{g^{-1}t} = \gamma_{tg^{-1}} \forall t \in G\)。取 \(t = gh\)，便得到 \(\gamma_{h} = \gamma_{ghg^{-1}}\)。这表明
+\begin{equation*}
+Z (\mathbb {C} [ G ]) = \langle K _ {1}, K _ {2}, \dots , K _ {r} \rangle_ {\mathbb {C}},
+\end{equation*}
+其中
+\begin{equation}\label{book:equation:4:4:3:1}
+K _ {i} = \sum_ {g \in \mathcal {K} _ {i}} g, \quad \mathcal {K} _ {i} = g _ {i} ^ {G}, \quad i = 1, 2, \dots , r
+\end{equation}
+这里 \(g_{1}, g_{2}, \ldots, g_{r}\) 是群 \(G\) 的共轭类代表。显然，\(K_{1}, K_{2}, \ldots, K_{r}\) 线性无关，因此 \(\dim_{\mathbb{C}} Z(\mathbb{C}[G]) = r\)。
+
+给每个元素 \(a \in A_{i}\) 配上线性算子 \(L_{a}^{(i)}\)，它在极小左理想 \(J_{i} = J_{i,1}\) 上的作用为 \(L_{a}^{(i)}(v) = av, \quad v \in J_{i}\)。显然，
+\begin{equation*}
+L _ {\lambda a} ^ {(i)} = \lambda L _ {a} ^ {(i)}, \qquad L _ {a + b} ^ {(i)} = L _ {a} ^ {(i)} + L _ {b} ^ {(i)}, \qquad L _ {a b} ^ {(i)} = L _ {a} ^ {(i)} L _ {b} ^ {(i)},
+\end{equation*}
+所以 \(\varphi\)（\(a \mapsto L_{a}^{(i)}\)）是从代数 \(A_{i}\) 到自同态代数 \(\operatorname{End}_{\mathbb{C}} J_{i} \cong M_{n_{i}}(\mathbb{C})\) 的同态。设 \(0 \neq a \in \operatorname{Ker} \varphi\)，即 \(a J_{i} = 0\)。各左理想 \(J_{i,j}\) 作为 \(\mathbb{C}[G]\)-模同构。若 \(\varphi_{j}\)（\(J_{i} \longrightarrow J_{i,j}\)）是同构，则
+\begin{equation*}
+a J _ {i, j} = a \varphi_ {j} (J _ {i}) = a \varphi_ {j} (e J _ {i}) = \varphi_ {j} (a \cdot e J _ {i}) = \varphi_ {j} (0) = 0.
+\end{equation*}
+所以 \(aA_{i}=aJ_{i,1}+\ldots+aJ_{i,n_{i}}=0\)，进而 \(a\mathbb{C}[G]=0\)，因为 \(a\in A_{i}\Longrightarrow aA_{j}=0\) 对所有 \(j\neq i\) 成立。然而 \(ae=a\neq 0\)，矛盾。这说明 \(\operatorname{Ker}\varphi=0\)，即 \(\varphi\) 是单同态。由于 \(\dim A_{i}=n_{i}^{2}=\dim M_{n_{i}}(\mathbb{C})\)，可知 \(A_{i}\stackrel{\varphi}{\cong}M_{n_{i}}(\mathbb{C})\)。再用本节命题 \ref{book:statement:4:4:proposition:1}，得到群代数 \(\mathbb{C}[G]\) 的下述结构定理。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:4:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}群代数 \(\mathbb{C}[G]\)（\(G\) 为有限群，底域为 \(\mathbb{C}\)）有式 \eqref{book:equation:4:4:2:1} 所给的直和分解。每个直和项都是单的双边理想，并与一个全矩阵代数同构。
+\begin{equation*}
+\mathbb {C} [ G ] \cong M _ {n _ {1}} (\mathbb {C}) \oplus M _ {n _ {2}} (\mathbb {C}) \oplus \dots \oplus M _ {n _ {r}} (\mathbb {C}).
+\end{equation*}
+特别地，\(n\) 阶阿贝尔群在 \(C\) 上的群代数同构于 \(n\) 个 \(C\) 的直和。
+
+\BookStatementStart\BookStatementLabel{book:statement:4:4:corollary:unnumbered:p177}{推论}\textbf{\BookStatementHead{result}{推论}（伯恩赛德定理）。}设 \(\Phi\) 是有限群 \(G\) 在 \(C\) 上的 \(n\) 次不可约矩阵表示。那么矩阵 \(\Phi_{g}\) 中有 \(n^{2}\) 个线性无关，也就是 \(\langle\Phi_{g}| g\in G\rangle_{\mathbb C}=M_{n}(\mathbb{C})\)。\BookProofEnd{}
+
+\OriginalParagraphAnchor{178}%
+中心 \(Z(\mathbb{C}[G])\) 作为 \(\mathbb{C}[G]\) 的交换子代数，其结构完全由下列关系式中的整数 \(n_{ij}^{k}\)（结构常数）确定。
+\begin{equation}\label{book:equation:4:4:4:1}
+K _ {i} K _ {j} = \sum_ {s = 1} ^ {r} n _ {i j} ^ {s} K _ {s}.
+\end{equation}
+由 \eqref{book:equation:4:4:3:1} 中 \(K_i\) 的表达式可见，\(n_{ij}^s\) 等于数对 \((g,h)\) 的数目，其中 \(g \in \mathcal{K}_i\)、\(h \in \mathcal{K}_j\)，且 \(gh = g_s \in \mathcal{K}_s\)。在 \(Z(\mathbb{C}[G])\) 中改取另一组基
+\begin{equation}\label{book:equation:4:4:5:1}
+I _ {i} = \frac {n _ {i}}{| G |} \sum_ {s = 1} ^ {r} \overline {{\chi_ {i} (g _ {s})}} K _ {s} = \frac {n _ {i}}{| G |} \sum_ {g \in G} \overline {{\chi_ {i} (g)}} g, \quad 1 \leqslant i \leqslant r.
+\end{equation}
+与第 \ref{book:chapter:3} 章第 \ref{book:section:3:5} 节一样，\(\chi_{1},\ldots,\allowbreak \chi_{r}\) 是不可约表示的特征标，\(n_{1},\ldots,\allowbreak n_{r}\) 是相应的次数。逆变换由下式给出。
+\begin{equation*}
+K _ {s} = | \mathcal {K} _ {s} | \sum_ {i = 1} ^ {r} \frac {\chi_ {i} (g _ {s})}{n _ {i}} I _ {i}.
+\end{equation*}
+要验证这个公式，可用第 \ref{book:chapter:3} 章第 \ref{book:section:3:5} 节的式 \eqref{book:equation:3:5:4:1}。它也给出
+\begin{equation*}
+\begin{array}{c} \sum_ {i = 1} ^ {r} I _ {i} = \frac {1}{| G |} \sum_ {g \in G} g \sum_ {i} n _ {i} \overline {{\chi_ {i} (g)}} = \frac {1}{| G |} \sum_ {g \in G} g \sum_ {i} \chi_ {i} (e) \overline {{\chi_ {i} (g)}} = \\ \qquad \qquad \qquad \qquad = \frac {1}{| G |} e | C _ {G} (e) | = e. \end{array}
+\end{equation*}
+再应用第 \ref{book:chapter:3} 章第 \ref{book:section:3:4} 节习题 \ref{book:statement:3:4:exercise:1} 的广义正交关系，得到
+\begin{equation*}
+\begin{array}{c} I _ {i} I _ {j} = \frac {n _ {i} n _ {j}}{| G | ^ {2}} \sum_ {g, t \in G} \overline {{\chi_ {i} (g)}} \overline {{\chi_ {j} (t)}} g t = \frac {n _ {i} n _ {j}}{| G |} \sum_ {h \in G} \Bigl \{\frac {1}{| G |} \sum_ {g \in G} \overline {{\chi_ {i} (g)}} \chi_ {j} (h g) \Bigr \} h ^ {- 1} = \\ = \frac {n _ {i} n _ {j}}{| G |} \frac {\delta_ {i j}}{n _ {i}} \sum_ {h \in G} \chi_ {j} (h) h ^ {- 1} = \delta_ {i j} I _ {j}. \end{array}
+\end{equation*}
+因此，由式 \eqref{book:equation:4:4:5:1} 计算出的中心元素 \(I_{i}\) 满足
+\begin{equation}\label{book:equation:4:4:6:1}
+\begin{array}{c} {e = I _ {1} + I _ {2} + \ldots + I _ {r},} \\ {I _ {i} ^ {2} = I _ {i}, \qquad I _ {i} I _ {j} = 0, \quad i \neq j,} \end{array}
+\end{equation}
+所以称它们为群代数 \(\mathbb{C}[G]\) 的\emph{中心正交幂等元}。等式 \(e = I_1 + \ldots + I_r\) 是这组幂等元的完备性条件。令 \(B_i = I_i \mathbb{C}[G]\)，立即可见 \(B_i\) 是 \(\mathbb{C}[G]\) 的双边理想，它的单位元\CJKglue
+\OriginalAnchor{179}%
+为 \(I_{i}\)，并且有直和分解
+\begin{equation}\label{book:equation:4:4:7:1}
+\mathbb {C} [ G ] = B _ {1} \oplus B _ {2} \oplus \dots \oplus B _ {r}.
+\end{equation}
+由 \eqref{book:equation:4:4:5:1} 直接得到
+\begin{equation*}
+\chi_ {j} (I _ {i}) = n _ {i} \frac {1}{| G |} \sum_ {g} \overline {{\chi_ {i} (g)}} \chi_ {j} (g) = n _ {i} \delta_ {i j}.
+\end{equation*}
+由舒尔引理，中心幂等元在每个不可约模上都按标量作用。上式说明，它在第 \(i\) 类不可约模上为恒等，在其他各类上为零。因此 \(B_{i}\) 含有极小左理想 \(J \subset A_{i}\)，它对应于特征标 \(\chi_{i}\)。由于 \(A_{i}\) 是单环，且 \(A_{i}\) 与 \(B_{i}\) 都是双边理想，所以 \(A_{i} \subset B_{i}\)。比较分解 \eqref{book:equation:4:4:2:1} 与 \eqref{book:equation:4:4:7:1}，可知 \(A_{i} = B_{i}\)。这样，就得到定理 \ref{book:statement:4:4:theorem:4} 的一个加强形式。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:4:theorem:5}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}由式 \eqref{book:equation:4:4:5:1} 计算出的元素 \(I_i\)，其中 \(1 \leqslant i \leqslant r\)，是群代数 \(\mathbb{C}[G]\) 的一组完备中心正交幂等元（\(G\) 是有限群）。直和分解中的单分量 \(I_i\mathbb{C}[G]\)，
+\begin{equation*}
+\mathbb {C} [ G ] = I _ {1} \mathbb {C} [ G ] \oplus I _ {2} \mathbb {C} [ G ] \oplus \dots \oplus I _ {r} \mathbb {C} [ G ],
+\end{equation*}
+同构于全矩阵代数 \(M_{n_{i}}(\mathbb{C})\)，含有对应于特征标 \(\chi_{i}\) 的全部极小左理想。
+
+从韦德伯恩–阿廷定理（见第 \ref{book:subsection:4:4:1} 小节）和群代数的一般结构理论出发，也可以建立群表示论。定理 \ref{book:statement:4:4:theorem:4} 和 \ref{book:statement:4:4:theorem:5} 给出了这套结构理论对有限群的结论。我们采取的推导方向相反，主要用到舒尔引理。
+
+最后，证明关于不可约表示的次数及其特征标取值的两个结论。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:4:theorem:6}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}有限群 \(G\) 在 \(C\) 上的不可约表示 \((\Phi,V)\) 的次数 \(n\) 整除群的阶 \(|G|\)。\BookMarginHint{46}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(\widetilde{\Phi}\) 是群代数 \(\mathbb{C}[G]\) 的相应表示。由舒尔引理（第 \ref{book:section:4:3} 节命题 \ref{book:statement:4:3:proposition:2}），线性算子 \(\widetilde{\Phi}(K_i)\) 与所有 \(\Phi(g)\) 交换，其中 \(g \in G\)，所以属于 \(\mathrm{End}_{\mathbb{C}[G]}(V)\)，必是恒等算子的标量倍数，即 \(\widetilde{\Phi}(K_i) = \omega_i \mathcal{E}\)。取迹时，每个不同的共轭元只计一次，因此有
+\begin{equation*}
+n \omega_ {i} = \mathrm{tr} \omega_ {i} \mathcal {E} = \mathrm{tr} \widetilde {\Phi} (K _ {i}) = \sum_ {h} \mathrm{tr} \Phi (h g _ {i} h ^ {- 1}) = | \mathcal {K} _ {i} | \chi_ {\Phi} (g _ {i}),
+\end{equation*}
+从而
+\begin{equation*}
+\omega_ {i} = \frac {| \mathcal {K} _ {i} | \chi_ {\Phi} (g _ {i})}{n}.
+\end{equation*}
+对关系式 \eqref{book:equation:4:4:4:1} 应用 \(\widetilde{\Phi}\)，得到
+\begin{equation*}
+\omega_ {i} \omega_ {j} = \sum_ {k = 1} ^ {r} n _ {i j} ^ {k} \omega_ {k}.
+\end{equation*}
+\OriginalAnchor{180}
+因此 \(\mathbb{Z}[\omega_{i}]\) 是一个有限生成 \(\mathbb{Z}\)-模 \(\mathbb{Z}[\omega_{1},\ldots,\allowbreak \omega_{r}]\) 的子模。由第 \ref{book:section:4:3} 节第 \ref{book:subsection:4:3:3} 小节的结果，\(\omega_{i}\) 是代数整数。\BookMarginHint{47}同样，
+\begin{equation*}
+\begin{array}{c} \frac {| G |}{n} = \frac {| G |}{n} (\chi_ {\Phi} \mid \chi_ {\Phi}) _ {G} = \frac {1}{n} \sum_ {g} \chi_ {\Phi} (g) \overline {{\chi_ {\Phi} (g)}} = \\ \qquad = \frac {1}{n} \sum_ {i = 1} ^ {r} | \mathcal {K} _ {i} | \cdot \chi_ {\Phi} (g _ {i}) \overline {{\chi_ {\Phi} (g _ {i})}} = \sum \omega_ {i} \overline {{\chi_ {\Phi} (g _ {i})}} \end{array}
+\end{equation*}
+是代数整数，所以 \(|G|/n \in \mathbb{Z}\)。\BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:4:4:lemma:2}\textbf{\BookStatementHead{result}{引理 \BookStatementValue}。}设 \(A\) 是循环群，\(\chi\) 是它的特征标，对应的表示可以是可约的。令 \(S = \{a \in A \mid A = \langle a \rangle\}\)。若 \(\chi(s) \neq 0 \forall s \in S\)，则
+\begin{equation*}
+\sum_ {s \in S} | \chi (s) | ^ {2} \geqslant | S |.
+\end{equation*}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(n = |A|\)，\(F\) 是多项式 \(X^n - 1\) 在 \(\mathbb{Q}\) 上的分裂域。下一章将研究伽罗瓦群 \(G = \mathrm{Gal}F / \mathbb{Q}\)，及 \(G\) 对特征标的作用。这里为便于辨认，把作用写成上标。若 \(\sigma \in G\)，且 \(\zeta\) 是一个 \(n\) 次单位根，则 \(\zeta^\sigma = \zeta^m\)，其中 \(\gcd(m,n) = 1\)。再有 \(\chi(s) = \zeta_1 + \ldots + \zeta_k\)，且 \(\zeta_i^n = 1\)。于是按定义，
+\begin{equation*}
+\chi^ {\sigma} (s) = \zeta_ {1} ^ {m} + \dots + \zeta_ {k} ^ {m} = \chi (s ^ {m}).
+\end{equation*}
+群 \(G\) 是阿贝尔群，且复共轭 \(\alpha \mapsto \overline{\alpha}\)（\(\alpha \in F\)）也是 \(G\) 中的元素，因此 \(\overline{\alpha^{\sigma}} = (\overline{\alpha})^{\sigma}\) 对所有 \(\alpha \in F, \sigma \in G\) 成立。于是
+\begin{equation*}
+\left| \alpha^ {\sigma} \right| ^ {2} = \alpha^ {\sigma} \overline {{\alpha^ {\sigma}}} = \alpha^ {\sigma} (\overline {{\alpha}}) ^ {\sigma} = (\alpha \overline {{\alpha}}) ^ {\sigma} = (| \alpha | ^ {2}) ^ {\sigma},
+\end{equation*}
+\begin{equation*}
+(| \chi (s) | ^ {2}) ^ {\sigma} = | \chi (s ^ {m}) | ^ {2}, \quad \gcd (m, n) = 1
+\end{equation*}
+\((m \text{ 只取决于 } \sigma).\)
+
+注意 \(s \in S \Longrightarrow s^m \in S\)，只要 \(\gcd(m,n) = 1\)。此外，\(x \mapsto x^m\) 是 \(A\) 上的一个置换，因而 \(\prod_{s \in S} |\chi(s)|^2\) 在 \(G\) 下不变，是有理数。同时，它也是代数整数，因而属于 \(\mathbb{Z}\)。由题设 \(\chi(s) \neq 0\)，可知 \(\prod_{s \in S} |\chi(s)|^2 \geqslant 1\)。又因为
+\begin{equation*}
+\frac {1}{k} \sum_ {i = 1} ^ {k} r _ {i} \geqslant (\prod_ {i} r _ {i}) ^ {1 / k}
+\end{equation*}
+对任意正实数 \(r_{1},\ldots,\allowbreak r_{k}\) 都成立。应用到这里，就得到
+\begin{equation*}
+\frac {1}{| S |} \sum_ {s \in S} | \chi (s) | ^ {2} \geqslant 1.\hspace{.3em}\square
+\end{equation*}
+\BookStatementStart\OriginalAnchor{181}\BookNumberedStatement{theorem}{book:statement:4:4:theorem:7}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}（W. 伯恩赛德\textnormal{，William Burnside}）。}设 \(G\) 是有限群，\(\chi \in \operatorname{Irr}(G)\)。若 \(\chi(e) > 1\)，则 \(\chi(g) = 0\) 对至少一个 \(g \in G\) 成立。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}若两个元素生成 \(G\) 的同一个循环子群，就称它们等价。按此等价关系把 \(G\) 划分为若干类。假设 \(\chi(g) \neq 0\) 对任意 \(g \in G\) 成立。由引理 \ref{book:statement:4:4:lemma:2} 可知
+\begin{equation*}
+\sum_ {s \in S} | \chi (s) | ^ {2} \geqslant | S |
+\end{equation*}
+对每个等价类 \(S\) 成立。对全体非单位元的等价类求和，得到不等式
+\begin{equation*}
+\sum_ {g \neq e} | \chi (g) | ^ {2} \geqslant | G | - 1.
+\end{equation*}
+于是
+\begin{equation*}
+| G | = \sum_ {g \in G} | \chi (g) | ^ {2} \geqslant | G | - 1 + \chi (e) ^ {2},
+\end{equation*}
+从而 \(\chi(e) \leqslant 1\)，矛盾。\BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:4:4:corollary:unnumbered:p181}{推论}\textbf{\BookStatementHead{result}{推论}。}若群 \(G\) 与其换位子群 \(G'\) 相同，则
+\begin{equation}\label{book:equation:4:4:8:1}
+| G | \cdot \prod_ {i = 1} ^ {r} K _ {i} = \left(\prod_ {i = 1} ^ {r} | \mathcal {K} _ {i} |\right) \sum_ {l = 1} ^ {r} K _ {l}
+\end{equation}
+即中心元素 \(\prod_{i} K_{i}\) 与 \(\sum_{i} K_{i}\) 成比例，二者都属于 \(\mathbb Q[G]\)。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(g_{1},\ldots,\allowbreak g_{r}\) 是共轭类 \(\mathcal K_{1},\ldots,\allowbreak \mathcal K_{r}\) 的代表，\(K_{1},\ldots,\allowbreak K_{r}\) 是各类 \(\mathcal K_{1},\ldots,\allowbreak \mathcal K_{r}\) 中元素的和。由 \eqref{book:equation:4:4:4:1} 知，
+\begin{equation*}
+\begin{array}{c} {K _ {i} K _ {j} = \sum_ {l = 1} ^ {r} n _ {i j} ^ {l} K _ {l},} \\ {\omega (K _ {i}) \omega (K _ {j}) = \sum_ {l} n _ {i j} ^ {l} \omega (K _ {l}),} \end{array}
+\end{equation*}
+其中 \(\omega(K_{i})=\chi(g_{i})|\mathcal{K}_{i}|/\chi(e)\) 是代数整数。把等式
+\begin{equation*}
+\frac {\chi (g _ {i}) \chi (g _ {j})}{\chi (e)} | \mathcal {K} _ {i} | | \mathcal {K} _ {j} | = \sum_ {l} n _ {i j} ^ {l} \chi (g _ {l}) | \mathcal {K} _ {l} |
+\end{equation*}
+两边乘以 \(\overline{\chi(g_{s})}\)，再对 \(\chi\) 求和，即得结构常数的公式\BookMarginHint{48}
+\begin{equation}\label{book:equation:4:4:9:1}
+n _ {i j} ^ {s} = \frac {| \mathcal {K} _ {i} | | \mathcal {K} _ {j} |}{| G |} \sum_ {\chi} \frac {\chi (g _ {i}) \chi (g _ {j}) \overline {{\chi (g _ {s})}}}{\chi (e)}.
+\end{equation}
+\OriginalAnchor{182}
+仿照 \eqref{book:equation:4:4:9:1} 推导。令
+\begin{equation*}
+\prod_ {i = 1} ^ {r} K _ {i} = \sum_ {l = 1} ^ {r} N _ {l} K _ {l},
+\end{equation*}
+则
+\begin{equation*}
+\frac {\chi (g _ {1}) \cdots \chi (g _ {r}) \prod_ {i = 1} ^ {r} | \mathcal {K} _ {i} |}{\chi (e) ^ {r - 1}} = \sum_ {l = 1} ^ {r} N _ {l} \chi (g _ {l}) | \mathcal {K} _ {l} |,
+\end{equation*}
+从而
+\begin{equation*}\label{book:equation:4:4:star:2}
+N _ {s} = \frac {\prod_ {i} | \mathcal {K} _ {i} |}{| G |} \sum_ {\chi} \frac {\chi (g _ {1}) \cdots \chi (g _ {r}) \overline {{\chi (g _ {s})}}}{\chi (e) ^ {r - 1}}.\tag{*}
+\end{equation*}
+若 \(G = G'\)，则除 \(1_G\) 外，各不可约特征标的次数都大于 1（第 \ref{book:chapter:3} 章第 \ref{book:section:3:5} 节定理 \ref{book:statement:3:5:theorem:5}）。由定理 \ref{book:statement:4:4:theorem:7} 可知 \(\chi(g_1)\chi(g_2)\ldots\chi(g_r) = 0\) 对 \(\chi \neq 1_G\) 成立。由公式 \eqref{book:equation:4:4:star:2} 直接得到 \(N_s = \frac{\prod_i |\mathcal{K}_i|}{|G|} \cdot 1 \forall s\)，即所求。\BookProofEnd{}
+
+\BookStatementStart\BookStatementLabel{book:statement:4:4:remark:unnumbered:p182}{注}\textbf{\BookStatementHead{neutral}{注}。}设 \(A\) 是域 \(P\) 上任意维数的代数，允许它非结合。对任意三个元素 \(x, y, z \in A\)，定义它们的\emph{结合子}为 \((x, y, z) = (xy)z - x(yz)\)。给结合子或其他表达式指定不同的恒等式，就得到不同种类的代数。这样的代数类也称原始类或簇。例如，
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\item 
+结合代数满足 \((x,y,z) = 0\)。
+
+\item 
+交错代数满足 \((x, x, y) = 0 = (y, x, x)\)。
+
+\item 
+若尔当代数满足 \((x, y, x^{2}) = 0\)，且 \(xy - yx = 0\)。
+
+\end{enumerate}
+用这种公理化的方法，还能得到许多别的代数类。不过，许多非结合代数是从代数学以外的实际问题中自然产生的。若尔当代数与李代数就是突出的例子。如 \mbox{[IA II]} 所述，前者经物理学家帕斯夸尔·约当\BookOriginalName{Pascual Jordan}的研究，从量子力学进入数学。后者最初用于在一定条件下描述拓扑群的局部结构，创立者索菲斯·李是十九世纪最杰出的数学家之一。本书已经提到李代数，下一节还会继续讨论。
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\OriginalAnchor{183}
+\BookExerciseStart{1}{}{book:statement:4:4:exercise:1}广义四元数代数。证明下列乘法表
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}>{\raggedright\arraybackslash}p{0.17400\linewidth}}
+\textbf{·} & \textbf{1} & \textbf{\(e_{1}\)} & \textbf{\(e_{2}\)} & \textbf{\(e_{3}\)}\\
+\hline
+1 & 1 & \(e_{1}\) & \(e_{2}\) & \(e_{3}\)\\
+\(e_{1}\) & \(e_{1}\) & n & \(e_{3}\) & \(ne_{2}\)\\
+\(e_{2}\) & \(e_{2}\) & \(-e_{3}\) & m & \(-me_{1}\)\\
+\(e_{3}\) & \(e_{3}\) & \(-ne_{2}\) & \(me_{1}\) & -nm\\
+\end{longtable}\endgroup
+\BookExerciseContinue{}在 \(n, m \in \mathbb{Z}\)、\(nm \neq 0\) 时，在四维向量空间 \(\mathbb{H}(n, m) = \langle 1, e_1, e_2, e_3 \rangle_{\mathbb{Q}}\)（底域为 \(\mathbb{Q}\)）上定义了含幺结合代数的结构。证明时可用下列表示。
+\begin{equation*}
+x = x _ {0} + x _ {1} e _ {1} + x _ {2} e _ {2} + x _ {3} e _ {3} \mapsto A _ {x} = \left(\begin{array}{l l} x _ {0} + x _ {1} \sqrt {n} & x _ {2} \sqrt {m} + x _ {3} \sqrt {n m} \\ x _ {2} \sqrt {m} - x _ {3} \sqrt {n m} & x _ {0} - x _ {1} \sqrt {n} \end{array}\right).
+\end{equation*}
+\BookExerciseContinue{}上式中的平方根按 \(\sqrt{nm}=\sqrt n\sqrt m\) 相容选取。行列式 \(\det A_x = x_0^2 - x_1^2 n - x_2^2 m + x_3^2 nm\) 称为元素 \(x\) 的范数。验证，若每个非零 \(x\in\mathbb H(n,m)\) 都满足 \(N(x)\ne0\)，则 \(\mathbb H(n,m)\) 是可除代数。利用第 \ref{book:section:4:2} 节习题 \ref{book:statement:4:2:exercise:7}、\ref{book:statement:4:2:exercise:8} 的结果，证明当素数 \(p \equiv \pm 3 \pmod{8}\) 时，代数 \(\mathbb{H}(2, p)\) 是可除代数。
+
+\BookExerciseStart{2}{}{book:statement:4:4:exercise:2}设 \(A\) 是 \(R\) 上有单位元 1 的代数。在 \(A\) 上给定实线性的共轭运算 \(x \mapsto \overline{x}\)，满足 \(\overline{\overline{x}} = x\)、\(\overline{xy}=\overline y\,\overline x\)。在空间 \(A \oplus A = \{(x, y) \mid x, y \in A\}\) 上定义双线性乘法\footnote{\label{trnote:cayley-doubling-linear-involution}译者注。为使所定义的乘法满足实双线性，共轭运算需为实线性。}\footnote{\label{trnote:cayley-dickson-involution-product-order}译者注。原书右端误把 \(yx\) 整体取共轭。由于共轭是对合，原式将推出 \(xy=yx\)，从而与题中对四元数代数作倍化矛盾。书末解答使用的是上式。}
+\begin{equation*}
+(x, y) (u, v) = (x u - \overline {{v}} y, y \overline {{u}} + v x).
+\end{equation*}
+\BookExerciseContinue{}所得的代数称为 \(A\) 的\emph{倍化}。\BookMarginHint{49}
+
+\BookExerciseContinue{}验证 \(C\) 是 \(R\) 的倍化，而 \(H\) 是 \(C\) 的倍化。\(H\) 的倍化称为凯莱代数 \(Ca\)。
+
+\BookExerciseContinue{}验证凯莱代数 \(Ca\) 既非交换也非结合。写出 \(Ca\) 上的共轭运算的显式公式。
+
+\BookExerciseStart{3}{}{book:statement:4:4:exercise:3}将 \(\mathbb F_{2^{n}}\) （\(n\) 大于 1）视为 \(n\) 维向量空间 \(V\)，底域为 \(\mathbb F_{2}\)。除了从 \(\mathbb F_{2^{n}}\) 继承的加法，在 \(V\) 上定义乘法 \((x,y) \mapsto x \circ y = \sqrt{xy}\)。这里 \(x \mapsto \sqrt{x}\) 是 \(\mathbb F_{2^{n}}\) 的自同构，即 \(x \mapsto x^{2}\) 的逆映射，因而 \(\sqrt{x + y} = \sqrt{x} + \sqrt{y}\)。证明 \((V, +, \circ)\) 是 \(\mathbb F_{2}\) 上的交换非结合代数，且有下列性质。 a) \(V\) 无零因子且无单位元。 b) 方程 \(a \circ x = b\) 在 \(a \neq 0\) 时有唯一解。 c) 自同构群 \(\operatorname{Aut} (V)\) 在 \(V \setminus \{0\}\) 上的作用是传递的。\footnote{\label{trnote:nonassociative-finite-field-exercise-degree}译者注。当 \(n=1\) 时，开平方在 \(\mathbb F_2\) 上是恒等映射，乘法仍是域的原乘法，因而有单位元且满足结合律。}
+
+\BookExerciseStart{4}{}{book:statement:4:4:exercise:4}任一代数的结合子都满足恒等式\BookMarginHint{50}
+\begin{equation*}
+t (x, y, z) + (t, x, y) z = (t x, y, z) - (t, x y, z) + (t, x, y z).
+\end{equation*}
+\BookExerciseContinue{}直接验证此式，并证明若 \(P\) 上有单位元 1 的代数 \(A\) 的所有结合子都满足 \((x,y,z)\in P\cdot1\)，则 \(A\) 是结合代数。
+
+\BookExerciseStart{5}{}{book:statement:4:4:exercise:5}设 \(G\) 和 \(H\) 为有限群，且 \(\mathbb{C}[G] \cong \mathbb{C}[H]\) 是 \(C\)-代数的同构。能否断言 \(G \cong H\)？
+
+\BookExerciseStart{6}{}{book:statement:4:4:exercise:6}设 \(\Phi\) 是有限群 \(G\) 的一个 \(n\) 次复不可约矩阵表示。证明，若
+\begin{equation*}
+\operatorname{tr} \left\{C \Phi_ {x} \right\} = 0 \quad \forall x \in G,
+\end{equation*}
+\BookExerciseContinue{}其中 \(C\) 是常数 \((n \times n)\)-矩阵，则 \(C = 0\)。
+
+\setcounter{section}{4}
+\section[\BookHeading{李代数 \(\mathfrak{sl}(2)\) 的不可约模}{李代数 \texorpdfstring{\ensuremath{\mathfrak{sl}(2)}}{sl(2)} 的不可约模}]{李代数 \(\mathfrak{sl}(2)\) 的不可约模}
+\BookSectionLabel{book:section:4:5}
+\OriginalAnchor{184}
+\setcounter{subsection}{0}
+\subsection[\BookHeading{预备知识}{预备知识}]{预备知识}
+\label{book:subsection:4:5:1}
+在域 \(P\) 上的李代数 \(L\) 中，元素 \(x, y \in L\) 的乘积通常记作 \([x, y]\)，也可简记为 \([xy]\)。按李代数的定义，双线性运算 \((x, y) \mapsto [xy]\) 满足如下两个条件。
+
+\BookHangingLabel{0}{i)}\([xx]=0\)（\([xy]=-[yx]\)，即反交换律）。
+
+\BookHangingLabel{0}{ii)}\([[xy]z]+[[yz]x]+[[zx]y]=0\)（雅可比恒等式）。
+
+由 \mbox{[IA II]} 还知道，若 \(A\) 为域 \(P\) 上的结合代数，可以在向量空间 \(A\) 上定义李代数 \(L(A)\) 的结构，令 \([xy] = xy - yx\)，即取两个元素的交换子。
+
+特别地，设 \(A = \text{End}_{P}(V) = \mathcal{L}(V)\) 是域 \(P\) 上有限维向量空间 \(V\) 的全体线性算子所成的代数。任一同态
+\begin{equation*}
+\varphi \colon L \longrightarrow L (\mathcal {L} (V))
+\end{equation*}
+称为李代数 \(L\) 的表示。沿用前几节的说法，把表示空间 \(V\) 称为 \(L\)-模，即李代数 \(L\) 上的模。\(L\)-模由下列三条公理定义。
+
+L1) \(x(\alpha u + \beta v) = \alpha xu + \beta xv;\)
+
+L2) \((\alpha x + \beta y)v = \alpha xv + \beta yv;\)
+
+L3) \([xy]v = x(yv) - y(xv)\)。
+
+事实上，每个 \(L\)-模都是\emph{泛包络代数} \(U(L)\) 上的模。这个结合代数由 \(L\) 生成。有关它的伯克霍夫–维特定理，这里不作陈述。
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:5:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}设 \(A\) 是域 \(P\) 上任意代数，可以是非结合的。\(A\) 的\emph{导子}是映射 \(\mathcal D\)，它是环 \((A, \cdot)\) 的导子，即
+\begin{equation*}
+\mathcal {D} (u + v) = \mathcal {D} (u) + \mathcal {D} (v), \quad \mathcal {D} (u \cdot v) = \mathcal {D} (u) \cdot v + u \cdot \mathcal {D} (v), \qquad u, v \in A,
+\end{equation*}
+且与 \(P\) 的标量乘法相容，即 \(\mathcal{D}(\lambda a) = \lambda \mathcal{D}(a)\)，其中 \(\lambda \in P\)、\(a \in A\)。乘法
+\begin{equation*}
+\left[ \mathcal {D} _ {1} \mathcal {D} _ {2} \right] = \mathcal {D} _ {1} \mathcal {D} _ {2} - \mathcal {D} _ {2} \mathcal {D} _ {1}
+\end{equation*}
+赋予全体导子组成的向量空间 \(\mathrm{Der}(A)\) 以李代数结构，底域是 \(P\)。
+
+特别地，若 \(A = P[X]\) 是多项式代数，则 \(\mathrm{Der}(A)\) 由导子 \(\mathcal{D}_{u}, u \in A\) 组成，其作用如下。
+\begin{equation*}
+\mathcal {D} _ {u} (f) = u \frac {d f}{d X} = u f ^ {\prime}.
+\end{equation*}
+按定义，
+\begin{equation*}
+\begin{array}{c} [ \mathcal {D} _ {u} \mathcal {D} _ {v} ] (f) = \mathcal {D} _ {u} (\mathcal {D} _ {v} f) - \mathcal {D} _ {v} (\mathcal {D} _ {u} f) = \mathcal {D} _ {u} (v f ^ {\prime}) - \mathcal {D} _ {v} (u f ^ {\prime}) = \\ \qquad = u (v f ^ {\prime}) ^ {\prime} - v (u f ^ {\prime}) ^ {\prime} = u (v ^ {\prime} f ^ {\prime} + v f ^ {\prime \prime}) - v (u ^ {\prime} f ^ {\prime} + u f ^ {\prime \prime}) = (u v ^ {\prime} - u ^ {\prime} v) f ^ {\prime}. \end{array}
+\end{equation*}
+\OriginalAnchor{185}
+所以
+\begin{equation*}
+\left[ \mathcal {D} _ {u} \mathcal {D} _ {v} \right] = \mathcal {D} _ {u v ^ {\prime} - u ^ {\prime} v},
+\end{equation*}
+可见，代数 \(\mathrm{Der}(A)\) 同构于无限维李代数 \((A,[*,*])\)。后者以 \(A\) 为向量空间，李括号为 \([uv]=uv'-u'v\)。令 \(A_{(i)}=\langle X^{i+1}\rangle_{P}\)，就得到 \(A\) 的直和分解
+\begin{equation*}
+A = A _ {(- 1)} \oplus A _ {(0)} \oplus A _ {(1)} \oplus A _ {(2)} \oplus \dots ,
+\end{equation*}
+它满足分次李代数的条件
+\begin{equation*}
+\left( A _ {(i)}, A _ {(j)} \right) \subset A _ {(i + j)}
+\end{equation*}
+见第 \ref{book:section:4:4} 节第 \ref{book:subsection:4:4:1} 小节例 2。李代数 \((A,[*,*])\) 在向量空间 \(A\) 上可以有两种作用。第一种是自然作用，\((a,f)\) 映到 \(af'\)。第二种是伴随作用，\((a,f)\) 映到 \(af'-a'f\)。由此得到两个不同构的 \((A,[*,*])\)-模。\BookMarginHint{51}
+
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:5:example:2}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}三维实向量空间
+\begin{equation*}
+\mathfrak {s u} (2) = \langle \mathbf {k} _ {1}, \mathbf {k} _ {2}, \mathbf {k} _ {3} \rangle_ {\mathbb {R}}
+\end{equation*}
+由迹为零的斜厄米矩阵组成，具有李代数结构。关系
+\begin{equation*}
+\left[ \mathbf {k} _ {1} \mathbf {k} _ {2} \right] = \mathbf {k} _ {3}, \quad \left[ \mathbf {k} _ {2} \mathbf {k} _ {3} \right] = \mathbf {k} _ {1}, \quad \left[ \mathbf {k} _ {3} \mathbf {k} _ {1} \right] = \mathbf {k} _ {2}
+\end{equation*}
+与 \(R^{3}\) 中向量的叉乘法则完全相同。
+
+群 \(\mathrm{SU}(2)\) 单连通，它的有限维连续复不可约表示与其李代数 \(\mathfrak{su}(2)\) 的不可约表示一一对应。直观上，可以通过对群表示求导来理解这一对应。考虑算子 \(\Phi(g_{t})\)，其中 \(g_{t}\) 在 \(\mathrm{SU}(2)\) 中随 \(t \in \mathbb{R}\) 可微变化，且 \(g_{0} = e\)。导数 \(d\Phi(g_{t})/dt|_{t=0}\) 给出 \(\mathfrak{su}(2)\) 的无穷小作用。要验证第 \ref{book:chapter:3} 章第 \ref{book:section:3:6} 节已列出 \(\mathrm{SU}(2)\) 的所有不可约表示，只须证明：对每个正整数 \(n\)，不可约 \(\mathfrak{su}(2)\)-模若维数为 \(n\)、底域为 \(\mathbb{C}\)，就在同构意义下唯一。为此，先将实李代数 \(\mathfrak{su}(2)\) 复化，得到 \(L = \mathfrak{sl}(2) = \mathfrak{su}(2) \otimes_{\mathbb{R}} \mathbb{C}\)。这是全体迹为零的复 \(2\times2\) 矩阵所成的李代数，以下是它的一组基向量。
+\begin{equation*}
+e _ {- 1} = \mathbf {k} _ {1} - i \mathbf {k} _ {2}, \quad e _ {0} = 2 i \mathbf {k} _ {3}, \quad e _ {1} = \mathbf {k} _ {1} + i \mathbf {k} _ {2}
+\end{equation*}
+代数 \(L\) 的这些基元素按下式相乘。
+\begin{equation}\label{book:equation:4:5:1:1}
+\left[ e _ {- 1} e _ {1} \right] = e _ {0}, \quad \left[ e _ {0} e _ {- 1} \right] = - 2 e _ {- 1}, \quad \left[ e _ {0} e _ {1} \right] = 2 e _ {1}.
+\end{equation}
+暂且不考虑 \(L\) 的构造，可以把 \(L = \langle e_{-1}, e_0, e_1 \rangle\) 视为 \(\mathbb{C}\) 上抽象的三维李代数，乘法表由 \eqref{book:equation:4:5:1:1} 给出。容易验证，\(L\) 是单李代数。\BookMarginHint{52}因此，任何维数 \(>1\) 的不可约模都是忠实的。
+
+\setcounter{subsection}{1}
+\subsection[\BookHeading{权与重数}{权与重数}]{权与重数}
+\label{book:subsection:4:5:2}
+\OriginalAnchor{186}
+先取 \(C\) 上任一有限维 \(L\)-模 \(V \neq 0\)。记 \(E_{-1}, E_{0}, E_{1}\) 为 \(V\) 上分别对应于 \(e_{-1}, e_{0}, e_{1}\) 的线性算子。选定基后，也可把这些算子写成矩阵。下面沿用李代数表示论的通行术语。
+
+\BookStatementStart\BookStatementLabel{book:statement:4:5:definition:unnumbered:p186}{定义}\textbf{\BookStatementHead{definition}{定义}。}特征子空间
+\begin{equation*}
+V ^ {\lambda} = \{v \in V | E _ {0} v = \lambda v \}
+\end{equation*}
+是算子 \(E_{0}\) 在 \(V\) 中对应于特征值 \(\lambda \in C\) 的子空间，其中的向量称为权为 \(\lambda\) 的向量。其维数 \(\dim V^{\lambda}\) 称为权 \(\lambda\) 的重数。
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:4:5:lemma:1}\textbf{\BookStatementHead{result}{引理 \BookStatementValue}。}若 \(v \in V^{\lambda}\)，则
+\begin{equation*}
+E _ {1} v \in V ^ {\lambda + 2}, \quad E _ {- 1} v \in V ^ {\lambda - 2}
+\end{equation*}
+其中 \(E_1\) 称为\emph{升算子}，\(E_{-1}\) 称为\emph{降算子}。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由公理 L3)，
+\begin{equation*}
+E _ {0} (E _ {1} v) = [ E _ {0} E _ {1} ] v + E _ {1} (E _ {0} v) = 2 E _ {1} v + E _ {1} (\lambda v) = (\lambda + 2) E _ {1} v,
+\end{equation*}
+所以按定义 \(E_1v \in V^{\lambda + 2}\)。同理，
+\begin{equation*}
+E _ {0} (E _ {- 1} v) = (\lambda - 2) E _ {- 1} v.\hspace{.3em}\square
+\end{equation*}
+\setcounter{subsection}{2}
+\subsection[\BookHeading{最高权向量}{最高权向量}]{最高权向量}
+\label{book:subsection:4:5:3}
+由 \mbox{[IA II]} 知，对应于不同特征值的特征向量线性无关。因此，和
+\begin{equation*}
+W = \sum_ {\lambda} V ^ {\lambda} \subset V
+\end{equation*}
+是直和。由引理 \ref{book:statement:4:5:lemma:1}，\(W\) 也是 \(V\) 的 \(L\)-子模。因为 \(W \neq 0\)，如果 \(L\)-模 \(V\) 不可约，必有 \(W = V\)。
+
+\BookStatementStart\BookStatementLabel{book:statement:4:5:definition:unnumbered:p186:2}{定义}\textbf{\BookStatementHead{definition}{定义}。}向量 \(v_{0} \in V\) 是权为 \(\lambda\) 的\emph{最高权向量}，如果 \(v_{0} \neq 0\) 且
+\begin{equation*}
+E _ {1} v _ {0} = 0, \quad E _ {0} v _ {0} = \lambda v _ {0}.
+\end{equation*}
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:4:5:lemma:2}\textbf{\BookStatementHead{result}{引理 \BookStatementValue}。}每个非零有限维 \(L\)-模 \(V\) 都有最高权向量。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}任取权为 \(\mu\) 的非零向量 \(v\)，构造向量序列 \(v\)、\(E_{1}v\)、\(E_{1}^{2}v\)、\(\ldots\)，其权依次为 \(\mu\)、\(\mu + 2\)、\(\mu + 4\)、\(\ldots\)（见引理 \ref{book:statement:4:5:lemma:1}）。由于 \(\dim V < \infty\)，对某个 \(m\) 有 \(E_{1}^{m+1}v = 0\)。取满足此条件的最小非负整数 \(m\)，置 \(v_{0} = E_{1}^{m}v\) 和 \(\lambda = \mu + 2m\)。\BookProofEnd{}
+
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:4:5:lemma:3}\textbf{\BookStatementHead{result}{引理 \BookStatementValue}。}设 \(V_{n}\) 是维数为 \(n + 1\) 的 \(\mathbb{C}\)-向量空间，固定一组基 \((v_{0}, v_{1}, \ldots, v_{n})\)。令 \(E_{-1},E_0,E_1\) 为\CJKglue
+\OriginalAnchor{187}%
+按下列公式定义的算子。
+\begin{equation}\label{book:equation:4:5:2:1}
+\begin{array}{c} E _ {- 1} v _ {m} = (m + 1) v _ {m + 1}, \\ E _ {0} v _ {m} = (n - 2 m) v _ {m}, \\ E_1v_m=-(n-m+1)v_{m-1}, \end{array}
+\end{equation}
+其中 \(v_{-1}=0=v_{n+1}\)。则 \(V_n\) 是不可约 \(L\)-模。\footnote{\label{trnote:sl2-raising-operator-source-note}译者注。此处及后文的 \(E_1\) 作用按式 \eqref{book:equation:4:5:1:1} 的符号订正。底本在式 \eqref{book:equation:4:5:2:1} 和 \eqref{book:equation:4:5:2-prime:1} 中漏了负号。由于 \([e_{-1},e_1]=e_0\)，对应算子必须满足 \([E_1,E_{-1}]=-E_0\)。}
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}直接计算表明下列关系成立。
+\begin{equation*}
+\begin{array}{c} {E_1(E_{-1}v_m)-E_{-1}(E_1v_m)=-E_0v_m,} \\ {E _ {0} (E _ {- 1} v _ {m}) - E _ {- 1} (E _ {0} v _ {m}) = - 2 E _ {- 1} v _ {m},} \\ {E _ {0} (E _ {1} v _ {m}) - E _ {1} (E _ {0} v _ {m}) = 2 E _ {1} v _ {m},} \end{array}
+\end{equation*}
+这些关系与乘法表 (1) 和 \(L\)-模的公理相容。由于 \(E_1v_0=-(n+1)v_{-1}=0\)、\(E_{0}v_{0} = nv_{0}\)，所以 \(v_{0}\) 是权为 \(n\) 的最高权向量，整个空间 \(V_{n}\) 则是下列直和。
+\begin{equation}\label{book:equation:4:5:3:1}
+V _ {n} = V ^ {n} \oplus V ^ {n - 2} \oplus \dots \oplus V ^ {- n}
+\end{equation}
+各直和项都是一维权空间 \(V^{n-2m} = \langle v_{m} \rangle\)。每个权的重数都是 1。
+
+设 \(U \neq 0\) 是 \(V_n\) 的非零子模，取一个特征向量 \(u \in U\)，对应于算子 \(E_0\)。根据分解 \eqref{book:equation:4:5:3:1}，\(u = \lambda v_m\) 对某个 \(m\) 成立。连续应用升算子 \(E_1\)（见式 \eqref{book:equation:4:5:2:1}），得到 \(v_{m-1} \in U, \ldots, v_0 \in U\)。再用降算子 \(E_{-1}\)，就从最高权向量 \(v_0\) 得到其余所有基向量。于是 \(U = V_n\)，因此 \(V_n\) 是不可约 \(L\)-模。\BookProofEnd{}
+
+注意，\(V_{0}\) 是一维平凡模，\(V_{1}\) 对应于 \(L\) 的自然矩阵表示。在基 \((v_{0}, v_{1})\) 下，算子 \(E_{-1}, E_{0}, E_{1}\) 的矩阵为
+\begin{equation*}
+\left(\begin{array}{c c} 0 & 0 \\ 1 & 0 \end{array}\right), \qquad \left(\begin{array}{c c} 1 & 0 \\ 0 & - 1 \end{array}\right), \qquad\begin{pmatrix}0&-1\\0&0\end{pmatrix}.
+\end{equation*}
+\setcounter{subsection}{3}
+\subsection[\BookHeading{分类定理}{分类定理}]{分类定理}
+\label{book:subsection:4:5:4}
+下面的定理解决了我们的问题。
+
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:5:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}底域 \(C\) 上每个维数为 \(n + 1\) 的不可约 \(L\)-模 \(V\) 都同构于 \(V_{n}\)。
+
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由引理 \ref{book:statement:4:5:lemma:2}，\(V\) 含有某个最高权向量 \(v_{0}\)，权为 \(\lambda\)。令
+\begin{equation*}
+v _ {- 1} = 0, \quad v _ {m} = \frac {1}{m !} E _ {- 1} ^ {m} v _ {0} = \frac {1}{m !} E _ {- 1} (\dots (E _ {- 1} v _ {0}) \dots) \text{ 当 } m \geqslant 0.
+\end{equation*}
+\OriginalAnchor{188}
+我们断言，对任意 \(m \geqslant 0\)，下列公式成立。
+\begin{equation*}\label{book:equation:4:5:2-prime:1}
+\begin{array}{c} E _ {- 1} v _ {m} = (m + 1) v _ {m + 1}, \\ E _ {0} v _ {m} = (\lambda - 2 m) v _ {m}, \\ E_1v_m=-(\lambda-m+1)v_{m-1}. \end{array}\tag{2\ensuremath{^{\prime}}}
+\end{equation*}
+\(m = 0\) 时，式 \eqref{book:equation:4:5:2-prime:1} 就是最高权向量 \(v_{0}\) 与向量 \(v_{1}\) 的定义。下面对 \(m\) 作归纳。
+
+\BookHangingLabel{0}{a)}公式 \(E_{-1}v_{m} = (m + 1)v_{m+1}\) 定义了向量 \(v_{m+1}\)。
+
+\BookHangingLabel{0}{b)}公式 \(E_{0}v_{m} = (\lambda - 2m)v_{m}\) 由引理 \ref{book:statement:4:5:lemma:1} 推出。
+
+\BookHangingLabel{0}{c)}若已经知道 \(E_1v_{m-1}=-(\lambda-m+2)v_{m-2}\)，则将下列等式两边都除以 \(m\)，
+\begin{equation*}
+\begin{array}{c} m E _ {1} v _ {m} = E _ {1} (E _ {- 1} v _ {m - 1}) = [ E _ {1} E _ {- 1} ] v _ {m - 1} + E _ {- 1} (E _ {1} v _ {m - 1}) = \\ \qquad =-E_0v_{m-1}-(\lambda-m+2)E_{-1}v_{m-2} = \\ \qquad =-\{(\lambda-2m+2)+(\lambda-m+2)(m-1)\}v_{m-1}=-m(\lambda-m+1)v_{m-1} \end{array}
+\end{equation*}
+得到 \eqref{book:equation:4:5:2-prime:1} 的最后一式。
+
+若 \(v_{0}, v_{1}, \ldots, v_{r}\) 都非零，那么它们的权互不相同，因而线性无关。另一方面，由于 \(V\) 不可约，向量 \(v_{0}\) 生成的子模就是 \(V\)。\BookMarginHint{53}又因为 \(\dim V = n + 1\)，所以 \(V = \langle v_{0}, v_{1}, \ldots, v_{n} \rangle\) 且 \(v_{n+1} = v_{n+2} = \ldots = 0\)。特别地，
+\begin{equation*}
+0 = E _ {1} v _ {n + 1} =-(\lambda-n)v_n=0 \Longrightarrow \lambda = n
+\end{equation*}
+注意如下蕴含关系：\(\dim V < \infty \Longrightarrow \lambda \in \mathbb{Z}, \lambda \geqslant 0\)。
+
+将 \(\lambda = n\) 代入公式 \eqref{book:equation:4:5:2-prime:1}，便得到式 \eqref{book:equation:4:5:2:1}。该式定义了 \(L\)-模 \(V_{n}\)，由引理 \ref{book:statement:4:5:lemma:3} 它不可约。因此 \(V \cong V_{n}\)。\BookProofEnd{}
+
+\subsubsection*{习题}
+\phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\BookExerciseStart{1}{}{book:statement:4:5:exercise:1}利用式 \eqref{book:equation:4:5:2:1} 在 \(V_{n}\) 上定义 \(\mathfrak{su}(2)\)-模结构。换回下列基向量
+\begin{equation*}
+\mathbf k_1=\frac12(e_{-1}+e_1), \quad \mathbf{k}_2 = \frac {i}{2} (e _ {- 1} - e _ {1}), \quad \mathbf{k}_3 = - \frac {i}{2} e _ {0}
+\end{equation*}
+\BookExerciseContinue{}并分别找出与它们对应的线性算子 \(K_{1}, K_{2}, K_{3}\)。
+
+\BookExerciseStart{2}{}{book:statement:4:5:exercise:2}设 \(L = \langle e_{-1}, e_{0}, e_{1} \rangle\) 是代数闭域 \(F\) 上的单李代数，乘法表为 \eqref{book:equation:4:5:1:1}，其中 \(F\) 的特征 \(p > 2\)。考察\CJKglue
+\OriginalAnchor{189}%
+下列 \(p\) 阶方阵
+\begin{equation*}
+\begin{gathered}E _ {- 1} = \left(\begin{array}{c c c c c c} 0 & \gamma_ {1} & 0 & \dots & 0 & 0 \\ 0 & 0 & \gamma_ {2} & \dots & 0 & 0 \\ \dots & \dots & \dots & \dots & \dots & \dots \\ 0 & 0 & 0 & \dots & \gamma_ {p - 2} & 0 \\ 0 & 0 & 0 & \dots & 0 & \gamma_ {p - 1} \\ \gamma_ {0} & 0 & 0 & \dots & 0 & 0 \end{array}\right), \\ E _ {1} = \left(\begin{array}{c c c c c c} 0 & 0 & \dots & 0 & 0 & \beta \\ 1 & 0 & \dots & 0 & 0 & 0 \\ 0 & 1 & \dots & 0 & 0 & 0 \\ \dots & \dots & \dots & \dots & \dots \\ 0 & 0 & \dots & 1 & 0 & 0 \\ 0 & 0 & \dots & 0 & 1 & 0 \end{array}\right),\end{gathered}
+\end{equation*}
+\begin{equation*}
+E _ {0} = \left[ E _ {- 1}, E _ {1} \right] = \operatorname{diag} (\lambda , \lambda + 2, \dots , \lambda + 2 (p - 2), \lambda + 2 (p - 1)).
+\end{equation*}
+\BookExerciseContinue{}验证对应 \(e_{i} \mapsto E_{i},\quad i = -1, 0, 1\) 给出李代数 \(L\) 的一个矩阵表示，依赖三个参数 \((\lambda, \beta, \gamma_{0})\)。它不可约，当且仅当 \(\beta\ne0\)，或 \(\gamma_k\ne0\) 对所有 \(1\le k\le p-1\) 成立。其中\footnote{\label{trnote:sl2-modular-representation-irreducibility}译者注。底本将不可约性写成无条件成立。各特征值互异，因此子模由一组坐标向量张成。若 \(\beta\ne0\)，升算子遍历全部坐标；若 \(\beta=0\)，唯一可能的非零真子模由连续的末尾坐标向量张成，其首项指标 \(k\) 满足 \(\gamma_k=0\) 时才对降算子封闭。}
+\begin{equation*}
+\gamma_ {k} = \beta \gamma_ {0} + k \lambda + k (k - 1), \quad k = 1, 2, \dots , p - 1.
+\end{equation*}
+\BookExerciseContinue{}这种与前面迥异的情形，是正特征域上表示论的常见现象。

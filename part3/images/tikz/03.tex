@@ -1,0 +1,29 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm,y=1cm,line width=.45pt,
+  directed loop/.style={
+    decoration={markings,mark=at position #1 with {\arrow{Stealth[length=3pt]}}},
+    postaction={decorate}
+  }
+]
+  \filldraw[fill=black!33] (-1.17,0) circle[radius=.36];
+  \filldraw[fill=black!33] (1.17,0) circle[radius=.36];
+  \draw[directed loop=.30] (0,0)
+    arc[start angle=0,end angle=360,x radius=1.54,y radius=.82];
+  \draw[-{Stealth[length=3pt]}] (0,0)
+    arc[start angle=0,end angle=-305,x radius=1.68,y radius=1.07];
+  \draw[densely dashed,directed loop=.66] (0,0)
+    arc[start angle=0,end angle=360,x radius=1.30,y radius=.54];
+  \draw[directed loop=.44] (0,0)
+    arc[start angle=180,end angle=540,x radius=1.54,y radius=.82];
+  \draw[densely dashed,directed loop=.70] (0,0)
+    arc[start angle=180,end angle=-180,x radius=1.30,y radius=.54];
+  \node at (-3.68,.19) {$b^{-1}$};
+  \node at (-2.26,.59) {$b$};
+  \node at (-1.94,-.60) {$b$};
+  \node at (1.91,-.59) {$a$};
+  \node at (3.35,-.40) {$a^{-1}$};
+\end{tikzpicture}
+\end{document}

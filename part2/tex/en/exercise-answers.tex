@@ -138,7 +138,7 @@ and hence \(\mathcal{D}(X)A=AX\). Setting \(C=A^{-1}\) gives \(\mathcal{D}(X)=C^
 \mathcal{A}^pV=\mathcal{A}^{p+1}V=\ldots=\mathcal{A}^{2p}V=\mathcal{A}^p(\mathcal{A}^pV),
 \end{equation*}
 \OriginalAnchor{347}
-whence \(\operatorname{Im}\mathcal{A}^p\cap\operatorname{Ker}\mathcal{A}^p=\mathbf{0}\). By Theorem \ref{book:statement:2:1:theorem:4} of § \ref{book:section:2:1}, this gives the direct sum \(V=\operatorname{Ker}\mathcal{A}^p\oplus\operatorname{Im}\mathcal{A}^p\). The summands are clearly invariant under \(\mathcal{A}\), as noted earlier.
+Thus \(\mathcal A^p\) maps \(\operatorname{Im}\mathcal A^p\) onto itself and is injective there by finite-dimensionality. Hence \(\operatorname{Im}\mathcal{A}^p\cap\operatorname{Ker}\mathcal{A}^p=\mathbf{0}\). By Theorem \ref{book:statement:2:1:theorem:4} of § \ref{book:section:2:1}, this gives the direct sum \(V=\operatorname{Ker}\mathcal{A}^p\oplus\operatorname{Im}\mathcal{A}^p\). The summands are clearly invariant under \(\mathcal{A}\), as noted earlier.
 
 \textbf{2.3.5.} To the monic polynomial \(f(t)=t^m+\sum_{i=1}^m a_it^{m-i}\in\mathbb{C}[t]\) associate its complex conjugate \(\bar{f}(t)=t^m+\sum_{i=1}^m\bar{a}_it^{m-i}\). By the hypotheses, \(\chi_A(t)=f(t)\bar{f}(t)\) is the product of two relatively prime monic polynomials that are complex conjugates of each other. Thus \(\chi_A(t)=p^2+q^2\) for some relatively prime real polynomials \(p(t)\) and \(q(t)\). Choose \(r(t),s(t)\in\mathbb{R}[t]\) such that \(pr-qs=1\), and put \(g=ps+qr\) and \(h=r^2+s^2\). Then
 
@@ -316,7 +316,7 @@ of the space \(\mathbb{R}^n\).
 \textbf{3.1.8.} If the rows are linearly dependent, the determinant vanishes. Otherwise obtain from \((X_{(i)})\) an orthogonal basis \((Y_{(i)})\) of \(\mathbb{R}^n\). Compare \(\|Y_{(i)}\|\) with \(\|X_{(i)}\|\) and \(\det(Y_{(1)},\ldots,\allowbreak Y_{(n)})\) with \(\det(X_{(1)},\ldots,\allowbreak X_{(n)})\), and use the preceding exercise.\footnote{Translator’s note. The original omitted the case of linearly dependent rows and the determinant sign before the second matrix.}
 
 \OriginalAnchor{351}
-\textbf{3.2.1.} No. For example, consider the matrix
+\textbf{3.2.1.} Both inclusions hold for \(n=1\). For \(n=2\), consider the matrix below. For \(n>2\), adjoin an identity block to it.
 
 \begin{equation*}
 A=\begin{pmatrix}i&-\sqrt{2}\\\sqrt{2}&i\end{pmatrix}.
@@ -378,7 +378,7 @@ These relations yield \(x_k=\sigma_k x_1\), where the proportionality coefficien
 \OriginalAnchor{352}
 \textbf{3.3.3.} Yes.
 
-\textbf{3.3.4.} Simultaneously diagonalizable operators \(\mathcal{A},\mathcal{B}\) plainly commute. Conversely, let \(\mathcal{A},\mathcal{B}\) be commuting diagonalizable linear operators. The diagonalizability of \(\mathcal{A}\) means that \(V=V^{\lambda_1}\oplus\ldots\oplus V^{\lambda_p}\), with \(\{\lambda_1,\ldots,\allowbreak \lambda_p\}=\operatorname{Spec}(\mathcal{A})\). By Lemma \ref{book:statement:3:3:lemma:6}, in which \(\mathbb{C}\) may be replaced by any field containing \(\operatorname{Spec}(\mathcal{A})\) and \(\operatorname{Spec}(\mathcal{B})\), each subspace \(V^{\lambda_i}\) is invariant under \(\mathcal{B}\). For any invariant subspace \(W\), the diagonalizability of \(\mathcal{B}\) implies that its restriction to \(W\) is diagonalizable. In particular, in \(V^{\lambda_i}\) we can choose a basis \((\mathbf{e}_1^{(i)},\ldots,\allowbreak \mathbf{e}_{n_i}^{(i)})\) that diagonalizes \(\mathcal{B}\). This holds for \(i=1,\ldots,\allowbreak p\), and since \(\mathcal{A}\mathbf{e}_k^{(i)}=\lambda_i\mathbf{e}_k^{(i)}\), the basis \((\mathbf{e}_1^{(1)},\ldots,\allowbreak \mathbf{e}_{n_1}^{(1)},\mathbf{e}_1^{(2)},\ldots,\allowbreak \mathbf{e}_{n_p}^{(p)})\) diagonalizes both \(\mathcal{A}\) and \(\mathcal{B}\).
+\textbf{3.3.4.} Simultaneously diagonalizable operators \(\mathcal{A},\mathcal{B}\) plainly commute. Conversely, let \(\mathcal{A},\mathcal{B}\) be commuting diagonalizable linear operators. The diagonalizability of \(\mathcal{A}\) means that \(V=V^{\lambda_1}\oplus\ldots\oplus V^{\lambda_p}\), with \(\{\lambda_1,\ldots,\allowbreak \lambda_p\}=\operatorname{Spec}(\mathcal{A})\). By Lemma \ref{book:statement:3:3:lemma:6}, in which \(\mathbb{C}\) may be replaced by any field containing \(\operatorname{Spec}(\mathcal{A})\) and \(\operatorname{Spec}(\mathcal{B})\), each subspace \(V^{\lambda_i}\) is invariant under \(\mathcal{B}\). For any invariant subspace \(W\), the diagonalizability of \(\mathcal{B}\) implies that its restriction to \(W\) is diagonalizable. In particular, in \(V^{\lambda_i}\) we can choose a basis \((\mathbf{e}_1^{(i)},\ldots,\allowbreak \mathbf{e}_{n_i}^{(i)})\) that diagonalizes \(\mathcal{B}\). This holds for \(i=1,\ldots,\allowbreak p\), and since \(\mathcal{A}\mathbf{e}_k^{(i)}=\lambda_i\mathbf{e}_k^{(i)}\), the basis \((\mathbf{e}_1^{(1)},\ldots,\allowbreak \mathbf{e}_{n_1}^{(1)},\mathbf{e}_1^{(2)},\ldots,\allowbreak \mathbf{e}_{n_p}^{(p)})\) diagonalizes both \(\mathcal{A}\) and \(\mathcal{B}\).\footnote{Translator’s note. In infinite dimension, use the algebraic direct sum of eigenspaces. Each vector has only finitely many nonzero \(mathcal B\)-eigencomponents, and interpolation on the associated eigenvalues expresses each component as a polynomial in \(mathcal B\) applied to that vector. Thus the components remain in its \(mathcal A\)-eigenspace, and choosing bases of the common eigenspaces gives the result.}
 
 \textbf{3.3.5.} Since \(\mathcal{A}\mathcal{B}=\mathcal{B}\mathcal{A}\), the fact that \(\mathcal{A}\) and \(\mathcal{B}\) are Hermitian (symmetric) implies that their product is Hermitian. Furthermore, the spectral decomposition theorem shows that \(\sqrt{\mathcal{A}}\) is a polynomial in \(\mathcal{A}\) and \(\sqrt{\mathcal{B}}\) is a polynomial in \(\mathcal{B}\). Therefore
 
@@ -561,7 +561,7 @@ Therefore
 \begin{equation*}
 (1,0)\otimes(0,1)+(0,1)\otimes(1,0).
 \end{equation*}
-Trying to represent it as \((a,b)\otimes(c,d)\) leads to the contradictory relations \(ad=1\), \(bc=1\), \(ac=0\), \(bd=0\).
+Trying to represent it as \((a,b)\otimes(c,d)\) leads to the contradictory relations \(ad=1\), \(bc=1\), \(ac=0\), \(bd=0\).\footnote{Translator’s note. For arbitrary dimensions greater than one, choose a two-dimensional subspace of each factor and extend their bases to bases of the whole spaces. The same two-by-two block of tensor coefficients gives the four inconsistent equations.}
 
 \textbf{6.1.5.} \((A\otimes B)^{-1}=A^{-1}\otimes B^{-1}\).
 

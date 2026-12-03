@@ -1,0 +1,14 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[>={Stealth[length=3pt]},line width=.45pt]
+  \node (a) at (0,1.1) {$\Omega$};
+  \node (b) at (1.8,1.1) {$\Omega'$};
+  \node (c) at (0,0) {$\Omega$};
+  \node (d) at (1.8,0) {$\Omega'$};
+  \draw[->] (a)--node[above] {$\sigma$} (b);
+  \draw[->] (c)--node[above] {$\sigma$} (d);
+  \draw[->] (a)--node[left] {$\Phi_g$} (c);
+  \draw[->] (b)--node[right] {$\Phi_g'$} (d);
+\end{tikzpicture}
+\end{document}

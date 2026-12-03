@@ -1,0 +1,9 @@
+\documentclass[tikz,border=3pt]{standalone}
+\begin{document}
+\begin{tikzpicture}
+  \foreach \inner/\outer in {.56/.70,.84/.98,1.12/1.26} {
+    \path[fill=black!42,draw=black,line width=.4pt,even odd rule]
+      (0,0) circle[radius=\outer] (0,0) circle[radius=\inner];
+  }
+\end{tikzpicture}
+\end{document}

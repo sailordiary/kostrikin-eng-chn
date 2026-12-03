@@ -1664,7 +1664,7 @@ To each complex matrix
 \begin{equation*}
 A=\begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix},\qquad \alpha\delta-\beta\gamma=1,
 \end{equation*}
-that is, to each element of the group \(SL_2(\mathbb{C})\), we assign the transformation \(\Gamma_A\) of the space of Hermitian matrices by setting
+that is, to each element of the group \(\mathrm{SL}_2(\mathbb{C})\), we assign the transformation \(\Gamma_A\) of the space of Hermitian matrices by setting
 
 \begin{equation*}
 \Gamma_A(P_{\mathbf{x}})=A\cdot P_{\mathbf{x}}\cdot A^*.
@@ -1699,7 +1699,7 @@ since \(\det A=\det A^*=1\) by hypothesis. But
 \begin{equation*}
 \det P_{\mathbf{x}}=t^2-x_1^2-x_2^2-x_3^2.
 \end{equation*}
-Thus the linear operator \(\Gamma_A\) preserves the quadratic form \eqref{book:equation:4:4:4:1}. In particular, \(\det\Gamma_A=\pm1\). In fact, elementary topological considerations (the continuity of \(\det\) and the connectedness of the group \(SL_2(\mathbb{C})\)) imply that \(\det\Gamma_A=+1\). We shall take this on faith, although it takes little effort to establish.
+Thus the linear operator \(\Gamma_A\) preserves the quadratic form \eqref{book:equation:4:4:4:1}. In particular, \(\det\Gamma_A=\pm1\). In fact, elementary topological considerations (the continuity of \(\det\) and the connectedness of the group \(\mathrm{SL}_2(\mathbb{C})\)) imply that \(\det\Gamma_A=+1\). We shall take this on faith, although it takes little effort to establish.
 
 The equation
 
@@ -1752,9 +1752,9 @@ The matrices \(P_{\mathbf{x}}\) span all complex matrices of order 2 over the co
 
 We have obtained the following result.
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:4:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The correspondence \(\Gamma\colon A\mapsto\Gamma_A\) between complex matrices of order 2 and determinant 1 and proper Lorentz transformations is a homomorphism from the group \(SL_2(\mathbb{C})\) onto the group \(\mathbf{L}^+\) of all proper Lorentz transformations. To each proper Lorentz transformation there correspond exactly two complex matrices \(A\) and \(-A\), differing only in sign.}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:4:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The correspondence \(\Gamma\colon A\mapsto\Gamma_A\) between complex matrices of order 2 and determinant 1 and proper Lorentz transformations is a homomorphism from the group \(\mathrm{SL}_2(\mathbb{C})\) onto the group \(\mathbf{L}^+\) of all proper Lorentz transformations. To each proper Lorentz transformation there correspond exactly two complex matrices \(A\) and \(-A\), differing only in sign.}
 
-In view of Theorem \ref{book:statement:4:4:theorem:1}, \(SL_2(\mathbb{C})\) is often called the Lorentz group, although it would be more accurate to speak of the quotient group \(SL_2(\mathbb{C})/\{\pm E\}\).
+In view of Theorem \ref{book:statement:4:4:theorem:1}, \(\mathrm{SL}_2(\mathbb{C})\) is often called the Lorentz group, although it would be more accurate to speak of the quotient group \(\mathrm{SL}_2(\mathbb{C})/\{\pm E\}\).
 
 By definition, the form \(q(\mathbf{x})\) is invariant under Lorentz transformations, so they map each surface \(S_c\) onto itself, where the surfaces are given by the equations
 
@@ -1770,7 +1770,7 @@ The upper sheet of the two-sheeted hyperboloid
 \begin{equation*}
 t^2-x_1^2-x_2^2-x_3^2=1,\qquad t>0,
 \end{equation*}
-with its group of motions \(\mathbf{L}^+\) (or \(SL_2(\mathbb{C})\)), is one model of Lobachevsky space \(\Lambda^3\). For now we leave the notion of Lobachevsky space aside and make one observation. A group of motions \(G\) of a space \(S\) is of interest only if, for any two points \(\dot{p}\in S\) and \(\dot{q}\in S\), there is a motion \(g\in G\) such that \(g(\dot{p})=\dot{q}\). Equivalently, every point \(\dot{q}\in S\) is the image under some \(g\in G\) of a fixed point \(\dot{p}_0\in S\). As we noted in § \ref{book:section:4:3}, the group \(\operatorname{Aff}(\mathbb{A})\) acts transitively on the affine space \(\mathbb{A}\), and \(\operatorname{Iso}(\mathbb{E})\) does so on the Euclidean space \(\mathbb{E}\). The group \(O(n)\) clearly acts transitively on the sphere \(S^{n-1}\subset\mathbb{R}^n\) (what is the simplest proof?).
+with its group of motions \(\mathbf{L}^+\) (or \(\mathrm{SL}_2(\mathbb{C})\)), is one model of Lobachevsky space \(\Lambda^3\). For now we leave the notion of Lobachevsky space aside and make one observation. A group of motions \(G\) of a space \(S\) is of interest only if, for any two points \(\dot{p}\in S\) and \(\dot{q}\in S\), there is a motion \(g\in G\) such that \(g(\dot{p})=\dot{q}\). Equivalently, every point \(\dot{q}\in S\) is the image under some \(g\in G\) of a fixed point \(\dot{p}_0\in S\). As we noted in § \ref{book:section:4:3}, the group \(\operatorname{Aff}(\mathbb{A})\) acts transitively on the affine space \(\mathbb{A}\), and \(\operatorname{Iso}(\mathbb{E})\) does so on the Euclidean space \(\mathbb{E}\). The group \(O(n)\) clearly acts transitively on the sphere \(S^{n-1}\subset\mathbb{R}^n\) (what is the simplest proof?).
 
 Let us now show that the proper Lorentz group \(\mathbf{L}^+\) acts transitively on \(\Lambda^3\). As before, associate to each point \(\mathbf{x}=(t,x_1,x_2,x_3)\in\Lambda^3\) the Hermitian matrix \(P_{\mathbf{x}}\) given by equation \eqref{book:equation:4:4:5:1}. This matrix is positive definite and has determinant 1. As we know, any such matrix can be written in the form
 
@@ -1802,7 +1802,7 @@ In other words, \(A\cdot A^*=E\). Since we also have \(\det A=1\), we conclude t
 \BookExerciseStart{3}{}{book:statement:4:4:exercise:3}Prove that the homomorphism
 
 \begin{equation*}
-\Gamma\colon SL_2(\mathbb{C})\to\mathbf{L}^+
+\Gamma\colon \mathrm{SL}_2(\mathbb{C})\to\mathbf{L}^+
 \end{equation*}
 \BookExerciseContinue{}is in fact an epimorphism, that is, a map onto the entire group \(\mathbf{L}^+\).\footnote{Translator’s note. Let \(T\in\mathbf L^+\) and \(e=(1,0,0,0)\). The vector \(T(e)\) is future unit timelike, since \(e\) is the mean of two future null vectors. Thus \(H=P_{T(e)}^{1/2}\) is positive definite with determinant one. The map \(\Gamma_H^{-1}T\) fixes \(e\) and restricts to a rotation on \(e^\perp\). Diagonal matrices in \(SU(2)\) induce rotations about the third spatial axis. Conjugating them gives rotations about any axis: the traceless Hermitian matrix of a unit spatial vector is unitarily conjugate to that of the third axis, with the conjugator rescaled to determinant one. Hence \(\Gamma_H^{-1}T=\Gamma_U\) for some \(U\in SU(2)\), and \(T=\Gamma_{HU}\).}
 

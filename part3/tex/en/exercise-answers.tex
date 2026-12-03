@@ -1,0 +1,373 @@
+\chapter[\BookHeading{Answers and hints for exercises}{Answers and hints for exercises}]{Answers and hints for exercises}
+\OriginalAnchor{254}
+The number \textbf{p.q.r} refers to exercise \textbf{r} in section \textbf{q} of chapter \textbf{p}.
+
+\BookExerciseAnswer{book:statement:1:1:exercise:3}{1.1.3.} \(Q_8\) is isomorphic to this matrix group.
+
+\BookExerciseAnswer{book:statement:1:1:exercise:4}{1.1.4.} No.
+
+\BookExerciseAnswer{book:statement:1:2:exercise:1}{1.2.1.} Choose \(g\in G\setminus H\). Since the index is \(2\), the left coset \(gH\) and the right coset \(Hg\) are both equal to \(G\setminus H\).
+
+\BookExerciseAnswer{book:statement:1:3:exercise:1}{1.3.1.} Take \(H\) to be the stabilizer \(G_1\) of the point \(1\in\Omega\). Use decomposition (3) and set \(\sigma(i)=g_iG_1\).
+
+\BookExerciseAnswer{book:statement:1:3:exercise:3}{1.3.3.} Note that all elements of the group \(P\) have the form \(g=A^iB^jC^k\), where
+
+\begin{equation*}
+A=\begin{pmatrix}1&1&0\\0&1&0\\0&0&1\end{pmatrix},\qquad
+B=\begin{pmatrix}1&0&0\\0&1&1\\0&0&1\end{pmatrix},\qquad
+C=\begin{pmatrix}1&0&1\\0&1&0\\0&0&1\end{pmatrix};
+\end{equation*}
+If \(g\notin Z(P)\), then \(C_P(g)=\langle g\rangle Z(P)\), \(|C_P(g)|=p^2\).
+
+\BookExerciseAnswer{book:statement:1:3:exercise:4}{1.3.4.} If \(\sigma\in S_n\) and \(\pi=\pi_1\ldots\pi_m\), then
+
+\begin{equation*}
+\sigma\pi\sigma^{-1}=\sigma\pi_1\sigma^{-1}\ldots\sigma\pi_m\sigma^{-1};
+\end{equation*}
+furthermore,
+
+\begin{equation*}
+\sigma(i_1i_2\ldots i_k)\sigma^{-1}=\bigl(\sigma(i_1)\sigma(i_2)\ldots\sigma(i_k)\bigr)
+\end{equation*}
+For any cycle \((i_1,i_2,\ldots,\allowbreak i_k)\) of length \(k\).
+
+\BookExerciseAnswer{book:statement:1:3:exercise:8}{1.3.8.} In the sum \(\sum N(g)\) each point \(x\in\Omega\) is counted \(|\operatorname{St}(x)|\) times. Thus all points in the orbit of \(x\) contribute to \(\sum N(g)\) the total
+
+\begin{equation*}
+(G:\operatorname{St}(x))\times|\operatorname{St}(x)|=|G|.
+\end{equation*}
+\noindent \BookExerciseAnswer{book:statement:1:3:exercise:9}{1.3.9.}\par\nopagebreak
+\BookHangingLabel{0}{1)}If \(D(a)\) is a group, then \(e\in D(a)\), so \(ea=a^{-1}e\), i.e., \(a^2=e\) and \(D(a)=C(a)\).
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\theenumi)}
+\setcounter{enumi}{1}
+\item 
+If \(D(a)\) is empty, then \(E(a)=C(a)\cup D(a)\) is a group, so we consider \(D(a)\) to be a nonempty set. We note that \(xa=a^{-1}x\Longrightarrow a^{-1}x^{-1}=x^{-1}a\). Therefore
+
+\end{enumerate}
+\begin{equation*}
+x\in D(a)\Longleftrightarrow x^{-1}\in D(a),\qquad xa=a^{-1}x\Longleftrightarrow ax=xa^{-1}.
+\end{equation*}
+Since \(C(a)\) and \(D(a)\) are closed under taking inverses, so is the set \(E(a)\).
+
+If \(x,y\in C(a)\), then \(xy\in C(a)\). If \(x,y\in D(a)\), then
+
+\begin{equation*}
+axy=xa^{-1}y=xya,
+\end{equation*}
+that is, \(xy\in C(a)\subset E(a)\). The third possibility: \(x\in D(a)\), \(y\in C(a)\). In this case
+
+\begin{equation*}
+axy=xa^{-1}y=xya^{-1},
+\end{equation*}
+\OriginalParagraphAnchor{255}%
+So \(xy\in D(a)\subset E(a)\). It remains to note that \(e\in C(a)\subset E(a)\).
+
+\BookExerciseAnswer{book:statement:1:4:exercise:9}{1.4.9.} Count the number of elements of order 2, or use the result of exercise \ref{book:statement:1:4:exercise:8}.
+
+\BookExerciseAnswer{book:statement:1:4:exercise:12}{1.4.12.} \(aba=ba^2b=ba^{-1}b\Longrightarrow ab^2=aba\cdot a^{-1}b=ba^{-1}b\cdot a^{-1}b=ba^{-1}\cdot aba=b^2a\). Draw the conclusion from this that \(ab=ba\), and consequently, taking into account other relations \(b=e\).
+
+\BookExerciseAnswer{book:statement:1:4:exercise:13}{1.4.13.} Any matrix \(A=(a_{ij})\) of size \(n\times n\) is written as a union of columns \((a_{ij})=(A^{(1)},\ldots,\allowbreak A^{(n)})\). We define a mapping \(f:S_n\longrightarrow GL(n)\), assuming
+
+\begin{equation*}\label{book:equation:0:0:star:2}
+\pi\mapsto f(\pi)=(E^{(\pi 1)},\ldots,E^{(\pi n)}),
+\tag{*}
+\end{equation*}
+where \(E^{(i)}\) is the \(i\)-th column of the identity matrix \(E\). Thus, \(f(\pi)\) is a \(n\times n\)-matrix, in which each row and each column contains exactly one unit, and the remaining places are occupied by zeros (a permutation matrix). It is easy to deduce that \(f(\pi)\in\mathrm{GL}(n)\).
+
+Let \(\sigma,\tau\) be arbitrary permutations, and \(\pi=\sigma\tau\) their product. By definition, in the \(i\)-th row of the matrix \(f(\sigma)=(a_{is})\) and in the \(j\)-th column of the matrix \(f(\tau)=(b_{kl})\), the elements different from zero are respectively \(a_{i,\sigma^{-1}i}=1\) and \(b_{\tau j,j}=1\). Therefore, for the matrix \(f(\sigma)f(\tau)=(c_{ij})\), the condition \(c_{ij}\ne0\) is equivalent to the condition \(\sigma^{-1}i=\tau j\), i.e., \(i=\sigma\tau j=\pi j\), which is precisely what means \(f(\sigma)f(\tau)=f(\sigma\tau)\). Consequently, \(f\) is a homomorphism.
+
+Property \(\operatorname{Ker}f=e\) is obvious, since it is directly implied by \eqref{book:equation:0:0:star:2} that \(f(\pi)=E\Longrightarrow\pi=e\). Therefore, \(f\) is a monomorphism.
+
+Finally, the determinant is a skew-symmetric function of its columns. Therefore, \(g(A^{(1)},\ldots,\allowbreak A^{(n)})=\det A\) is a skew-symmetric function of the arguments \(E^{(1)},\ldots,\allowbreak E^{(n)}\). From \eqref{book:equation:0:0:star:2}, as well as from the definition \(\varepsilon_\pi\) and the action \(S_n\) on \(g\), it follows that
+
+\begin{equation*}
+\begin{aligned}
+\det f(\pi)&=g(E^{(\pi 1)},\ldots,E^{(\pi n)})\\
+&=\varepsilon_\pi\,g(E^{(1)},\ldots,E^{(n)})=\varepsilon_\pi\det E=\varepsilon_\pi.
+\end{aligned}
+\end{equation*}
+Therefore, \(\det f(\pi)=\varepsilon_\pi\).
+
+Random \(n=3\):
+
+\begin{equation*}
+\begin{aligned}
+e&\mapsto\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix},&
+(12)&\mapsto\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix},&
+(13)&\mapsto\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix},\\
+(23)&\mapsto\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix},&
+(123)&\mapsto\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix},&
+(132)&\mapsto\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}.
+\end{aligned}
+\end{equation*}
+\BookExerciseAnswer{book:statement:2:2:exercise:3}{2.2.3.} The group \(S_4\) has trivial center, whereas \(\mathrm{SL}(2,3)\) has center of order 2. The groups \(A_4\) and \(\mathrm{PSL}(2,3)\) are isomorphic.
+
+\BookExerciseAnswer{book:statement:2:2:exercise:4}{2.2.4.} A group \(G\) of order \(pq\), with \(p<q\), has a normal Sylow \(q\)-subgroup, since \(N_q=1+kq\) must divide the order of \(G\).
+
+\OriginalParagraphAnchor{256}%
+This is possible only at \(k=0\). If \(N_p=1\), both Sylow subgroups are normal and have trivial intersection, so \(G\cong C_p\times C_q\cong C_{pq}\). At \(N_p=1+lp=q\) the group is nonabelian. Conversely, if \(p\mid(q-1)\), a nontrivial action of \(C_p\) on \(C_q\) gives a nonabelian semidirect product \(C_q\rtimes C_p\).
+
+\BookExerciseAnswer{book:statement:2:2:exercise:6}{2.2.6.} The most interesting case is \(|G|=30\). A direct check using Sylow theorems shows that at least one of the subgroups \(G_p\) must be normal. Otherwise, \(N_5=6\), \(N_3=10\), and we obtain 24 elements of order 5, 20 elements of order 3, which is obviously absurd.
+
+\BookExerciseAnswer{book:statement:2:3:exercise:9}{2.3.9.} Apply the theorem on compatible bases. If the ranks are equal, also show that \((F_n^{ab}:A)=|\det C|\), where \(C\) is the change-of-basis matrix from the basis of \(F_n^{ab}\) to that of \(A\).
+
+\BookExerciseAnswer{book:statement:2:4:exercise:1}{2.4.1.} For \(t\) near zero, take the local matrix logarithm and set \(\Gamma_t=\log\sigma(t)\). Then \(\Gamma_t\) will be a curve in \(M_n(\mathbb R)\) with \(\sigma(t)=\exp(\Gamma_t)\). If \(\Gamma_0'=A\), then we must show that \(\Gamma_t\) is a straight line in \(M_n(\mathbb R)\) passing through 0, i.e., \(\Gamma_t=tA\). Fixing \(t\), we will have\footnote{\label{trnote:one-parameter-subgroup-local-logarithm}Translator’s note. The matrix logarithm is used only on its local branch near the identity. For \(t,s\) sufficiently close to zero, the matrices \(\sigma(t)\) and \(\sigma(s)\) commute, so the local logarithm of their product is the sum of their local logarithms. Once \(\sigma(t)=\exp(tA)\) holds near zero, apply it to \(t/m\) for a sufficiently large positive integer \(m\) and use \(\sigma(t)=\sigma(t/m)^m\) to obtain the global identity.}
+
+\begin{equation*}
+\begin{aligned}
+\Gamma_t'&=\lim_{s\to0}\frac{\Gamma_{t+s}-\Gamma_t}{s}=\lim_{s\to0}\frac{\log\sigma(t+s)-\log\sigma(t)}{s}\\
+&=\lim_{s\to0}\frac{\log(\sigma(t)\sigma(s))-\log\sigma(t)}{s},
+\end{aligned}
+\end{equation*}
+Since \(\sigma\) is a one-parameter subgroup and \(t+s=s+t\). This shows that
+
+\begin{equation*}
+\Gamma_t'=\lim_{s\to0}\frac{\log\sigma(s)}{s}=\Gamma_0'.
+\end{equation*}
+We see that \(\Gamma_t'\) is independent of \(t\), being a direct line. Thus, any tangent vector to \(\mathrm{GL}(n,\mathbb R)\) coincides with the derivative at 0 of some one-parameter subgroup.
+
+\BookExerciseAnswer{book:statement:2:4:exercise:2}{2.4.2.} Let \(\mathcal D\) be a derivation of the Lie algebra \(L(G)\). Put \(c_t=[(\exp(t\mathcal D))\mathbf a,\allowbreak (\exp(t\mathcal D))\mathbf b]\). Then
+
+\begin{equation*}
+\begin{aligned}
+\frac{d}{dt}c_t&=[\mathcal D(\exp(t\mathcal D))\mathbf a,(\exp(t\mathcal D))\mathbf b]
++[(\exp(t\mathcal D))\mathbf a,\mathcal D(\exp(t\mathcal D))\mathbf b]\\
+&=\mathcal D[(\exp(t\mathcal D))\mathbf a,(\exp(t\mathcal D))\mathbf b]=\mathcal Dc_t.
+\end{aligned}
+\end{equation*}
+But a differential equation
+
+\begin{equation*}
+\frac{d}{dt}c_t=\mathcal Dc_t
+\end{equation*}
+With the initial condition \(c_0=[\mathbf a,\mathbf b]\), it has a unique solution.
+
+\begin{equation*}
+c_t=(\exp(t\mathcal D))[\mathbf a,\mathbf b].
+\end{equation*}
+We see that \(\exp(t\mathcal D)\) is an automorphism.
+
+\BookExerciseAnswer{book:statement:3:1:exercise:2}{3.1.2.} Yes.
+
+\BookExerciseAnswer{book:statement:3:2:exercise:1}{3.2.1.} Differentiate the equality \(e^{i\alpha t}\overline{e^{i\alpha t}}=1\) with respect to \(t\) and set \(t=0\).
+
+\BookExerciseAnswer{book:statement:3:3:exercise:1}{3.3.1.} View the proof of Theorem \ref{book:statement:1:2:theorem:2} in § \ref{book:section:1:2}, Chapter \ref{book:chapter:1}.
+
+\BookExerciseAnswer{book:statement:3:3:exercise:2}{3.3.2.} The involutions form one conjugacy class of size \(15\), so each has centralizer of order \(60/15=4\). As \(\mathbf I\) has no elements of order four, each Sylow \(2\)-subgroup is a Klein four group and is the centralizer of any one of its involutions. Each involution therefore lies in a unique Sylow \(2\)-subgroup, and there are \(15/3=5\) such subgroups (Fig. \ref{book:figure:06}).
+
+\OriginalAnchor{257}
+\begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
+\BookNumberedDiagram{06}{}
+\end{minipage}\end{figure}
+
+These subgroups intersect pairwise only in \(e\). Conjugation gives a nontrivial action of \(\mathbf I\) on the five subgroups, and this action is faithful because \(\mathbf I\) is simple (see Exercise \ref{book:statement:3:3:exercise:1}).
+
+\BookExerciseAnswer{book:statement:3:3:exercise:3}{3.3.3.} Apply the homomorphism theorem to the case \(\Phi:\mathrm{SU}(2)\longrightarrow\mathrm{SO}(3)\).
+
+\BookExerciseAnswer{book:statement:3:3:exercise:7}{3.3.7.} Apply the reasoning used in the calculation of the number of necklaces (Problem 2 at the beginning of the chapter).
+
+\BookExerciseAnswer{book:statement:3:4:exercise:1}{3.4.1.} If \(\Phi\) and \(\Psi\) are equivalent, first choose corresponding bases so that their representation matrices coincide. The characters are independent of the choice of bases. Rewrite relations (4) and (5) in the form
+
+\begin{equation*}
+|G|^{-1}\sum_g\psi_{jj_0}(g)\varphi_{i_0i}(g^{-1})
+=\delta_{\Phi,\Psi}\frac{\delta_{ji}\delta_{j_0i_0}}{\chi_\Phi(e)}.
+\end{equation*}
+Multiply both sides of this equation by \(\psi_{kj}(h)\) and sum over \(j\), taking into account the relation \(\sum_j\psi_{kj}(h)\psi_{jj_0}(g)=\psi_{kj_0}(hg)\). In the resulting relation
+
+\begin{equation*}
+|G|^{-1}\sum_g\psi_{kj_0}(hg)\varphi_{i_0i}(g^{-1})
+=\delta_{\Phi,\Psi}\frac{\psi_{ki}(h)\delta_{j_0i_0}}{\chi_\Phi(e)}
+\end{equation*}
+Place \(j_0=k\), \(i_0=i\), and then sum over \(i\) and \(k\) to proceed to characters.
+
+\BookExerciseAnswer{book:statement:3:4:exercise:3}{3.4.3.} Let \(\Phi\) be an irreducible representation and \(h\) an element of \(G\). Since the group is abelian, \(\Phi(g)\Phi(h)=\Phi(h)\Phi(g)\quad\forall g\in G\). By Schur’s lemma with \(\sigma=\Phi(h)\) we obtain \(\Phi(h)=\lambda_h\mathcal E\). This holds for every \(h\in G\), so irreducibility forces \(\Phi\) to be one-dimensional.
+
+\BookExerciseAnswer{book:statement:3:4:exercise:5}{3.4.5.} Under the condition \(B\Phi_gB^{-1}=\Psi_g\) for some matrix \(B=(b_{ij})\in\mathrm{GL}(n,\mathbb C)\). The operation \(A\mapsto A^*={}^t\overline A\), applied to \(B\Phi_g=\Psi_gB\), yields \(\Phi_g^{-1}B^*=B^*\Psi_g^{-1}\), from which \(\Phi_g^{-1}B^*B=B^*B\Phi_g^{-1}\) follows. By Lemma \(B^*B=\lambda\mathcal E\). Next, \(\lambda=\sum_{k=1}^n|b_{ki}|^2=\mu\overline\mu\), \(\mu\in\mathbb C\), and \(C=\mu^{-1}B\) are the desired unitary matrix.
+
+\BookExerciseAnswer{book:statement:3:4:exercise:6}{3.4.6.} Without loss of generality, we consider \(G\) to be a matrix group: \(G\subset\mathrm{GL}(n,\mathbb C)\), where \(n\) denotes the degree of the representation. Let
+
+\begin{equation*}
+C(G)=\{M\in M_n(\mathbb C)\mid MX=XM\quad\forall X\in G\}
+\end{equation*}
+\OriginalParagraphAnchor{258}%
+the centralizer of \(G\) in \(M_n(\mathbb C)\). By Schur’s lemma over \(\mathbb C\), \(C(G)\) consists of scalar matrices. Hence \(Z(G)\) is isomorphic to a finite subgroup of \(\mathbb C^\times\), which is cyclic by \mbox{[IA I]}.
+
+\BookExerciseAnswer{book:statement:3:4:exercise:7}{3.4.7.} The solution is shorter than the statement of the exercise. One must notice that
+
+\begin{equation*}
+\chi_\Phi(g)=\operatorname{tr}\Phi_g=\operatorname{tr}C_g\Phi_gC_g^{-1}=\operatorname{tr}\Psi_g=\chi_\Psi(g)\quad\forall g\in G,
+\end{equation*}
+that is, the characters of the representations \(\Phi\) and \(\Psi\) coincide. Now it suffices to apply the \hyperref[book:statement:3:4:corollary:unnumbered:p114]{corollary} of Theorem \ref{book:statement:3:4:theorem:2}.
+
+\BookExerciseAnswer{book:statement:3:5:exercise:2}{3.5.2.} From \(a^\tau(\chi_1\chi_2)=a^\tau(\chi_1)a^\tau(\chi_2)\) it follows that \(a^\tau\) is a character of the group \(\widehat A\). Since \((aa')^\tau=a^\tau(a')^\tau\), then \(\tau\) is a homomorphism \(A\) from \(\widehat{\widehat A}\). Next,
+
+\begin{equation*}
+\operatorname{Ker}\tau=\{a\in A\mid a^\tau(\chi)=\chi(a)=1\quad\forall\chi\in\widehat A\}\Longrightarrow\operatorname{Ker}\tau=e,
+\end{equation*}
+a \(|\widehat{\widehat A}|=|\widehat A|=|A|\Longrightarrow\tau\) — isomorphism.
+
+\BookExerciseAnswer{book:statement:3:5:exercise:7}{3.5.7.} 5, 1, \(-1\), 0, 0.
+
+\BookExerciseAnswer{book:statement:3:6:exercise:2}{3.6.2.} Put \(R=x^2+y^2+z^2\). Multiplication by \(R^j\) gives an \(\mathrm{SO}(3)\)-equivariant isomorphism from \(H_{m-2j}\) to \(R^jH_{m-2j}\). These are irreducible subspaces of distinct dimensions, so their sum is direct. Comparing the total dimension with \(\dim P_m\) gives the decomposition.
+
+\begin{equation*}
+P_m=H_m\oplus(x^2+y^2+z^2)H_{m-2}\oplus(x^2+y^2+z^2)^2H_{m-4}\oplus\ldots
+\end{equation*}
+\BookExerciseAnswer{book:statement:3:6:exercise:4}{3.6.4.} Given the simplicity of \(\mathrm{SO}(3)\), non-triviality of \(\tau\) would imply that \(\tau\) is a faithful representation of degree 2. However, \(\mathbf O\cong S_4\) has several elements of order \(2\), whereas \(-E\) is the only element of order \(2\) in \(\mathrm{SU}(2)\). Thus the restriction \(\tau|_{\mathbf O}\) cannot be faithful.
+
+\BookExerciseAnswer{book:statement:4:1:exercise:1}{4.1.1.} It is obvious that \(J\) is a proper ideal in \(Q_M(\mathbb Z)\). If \(c/d\in L\setminus J\), then \(c\notin p\mathbb Z\), and therefore \(d/c\in Q_M(\mathbb Z)\). Any ideal \(L\) containing an element \(c/d\) outside \(J\) contains \(1=(c/d)\odot(d/c)\) and hence equals \(Q_M(\mathbb Z)\). Thus every proper ideal is contained in \(J\), making \(J\) the unique maximal ideal.\footnote{\label{trnote:localization-answer-unique-maximal}Translator’s note. The invertibility argument applies to every element outside \(J\), so it excludes every proper ideal not contained in \(J\).}
+
+\BookExerciseAnswer{book:statement:4:2:exercise:8}{4.2.8.} Consider the primitive 8th root of unity \(\alpha\) in the algebraic closure \(\Omega_p\) of the field \(\mathbb F_p\). Since \(\alpha^4=-1\), then \(\alpha^2+\alpha^{-2}=0\); moreover, \(\alpha^5=-\alpha\), \(\alpha^{-5}=-\alpha^{-1}\), hence \(\alpha^5+\alpha^{-5}=-(\alpha+\alpha^{-1})\). Setting \(\beta=\alpha+\alpha^{-1}\), we obtain \(\beta^2=\alpha^2+\alpha^{-2}+2=2\), so that
+
+\begin{equation*}
+\begin{aligned}
+p\equiv\pm1\pmod8&\Longrightarrow\beta^p=\alpha^p+\alpha^{-p}=\alpha+\alpha^{-1}=\beta\\
+&\Longrightarrow1=\beta^{p-1}=(\beta^2)^{(p-1)/2}=2^{(p-1)/2}\Longrightarrow\left(\frac2p\right)=1.
+\end{aligned}
+\end{equation*}
+Similarly,
+
+\begin{equation*}
+\begin{aligned}
+p\equiv\pm5\pmod8&\Longrightarrow\beta^p=\alpha^p+\alpha^{-p}=\alpha^5+\alpha^{-5}\\
+&=-(\alpha+\alpha^{-1})=-\beta\Longrightarrow-1=\beta^{p-1}=2^{(p-1)/2}\\
+&\Longrightarrow\left(\frac2p\right)=-1.
+\end{aligned}
+\end{equation*}
+\OriginalAnchor{259}
+\BookExerciseAnswer{book:statement:4:2:exercise:9}{4.2.9.} If \(n=1\) and \(f(x)=\sum_{i=0}^m a_ix^i\), \(a_m\ne0\), then\footnote{\label{trnote:multiplicative-polynomial-hint-constant-case}Translator’s note. The sum starts at \(i=0\) to include the constant solution \(f=1\). Multiplicativity and \(f\ne0\) give \(f(E)=1\), so the restriction \(g\) to scalar matrices is also nonzero. Use a formal polynomial identity, or a pointwise identity over an infinite field, as in the note to this exercise based on Li Wenwei's hints.}
+
+\begin{equation*}
+f(xy)=\sum_{i=0}^m a_ix^iy^i=f(x)f(y)=f(x)\left(\sum_{i=0}^m a_iy^i\right),
+\end{equation*}
+where \(x,y\) are independent variables. The equality of the coefficients of \(y^m\) shows that \(a_mx^m=f(x)a_m\) and, consequently, \(f(x)=x^m\). If we now, in general, set \(g(x)=f(x\cdot E)\), then \(g(xy)=g(x)g(y)\). Thus, and from the validity of the assertion at \(n=1\), it follows that \(g(x)=x^s\). Since \(X\cdot X^\vee=(\det X)\cdot E\), then
+
+\begin{equation*}
+f(X)f(X^\vee)=f((\det X)E)=g(\det X)=(\det X)^s.
+\end{equation*}
+But \(f(X)\), \(f(X^\vee)\), and \(\det X\) are polynomials in \(x_{ij}\), \(1\leqslant i,j\leqslant n\), and \(\det X\) is irreducible (see [IA I, § 5, § 3, exercise 7]). By Theorem \ref{book:statement:4:2:theorem:4} on the factoriality of the ring of polynomials in any number of variables \(f(X)=c(\det X)^m\), \(c\), the constant is \(f(XY)=f(X)f(Y)\Longrightarrow c^2=c\), and since \(c\ne0\), then \(c=1\).
+
+\BookExerciseAnswer{book:statement:4:4:exercise:2}{4.4.2.} It is clear that \((1,0)\) is a two-sided unit in \(A\oplus A\). Let \(e=(0,1)\). By definition \(e^2=-1\). Since \((x,0)e=(0,x)\), we identify the element \(x\in A\) with the element \((x,0)\in A\oplus A\) and arrive at the expression \((x,y)=x+ye\). The conjugation operation in \(A\oplus A\) is given by the formula \(\overline{(x,y)}=(\overline x,-y)\), i.e., \(\overline{x+ye}=\overline x-ye\). If now \(a=x+ye\), \(b=u+ve\), then
+
+\begin{equation*}
+\overline{ab}=\overline{xu}+\overline{(ye)u}+\overline{x(ve)}+\overline{(ye)(ve)}
+=\overline u\,\overline x-\overline u(ye)-(ve)\overline x+(ve)(ye)=\overline b\,\overline a.
+\end{equation*}
+Thus, the operation of conjugation is defined correctly. The properties are directly verified.
+
+\begin{equation*}
+ea=\overline a e,\qquad a(be)=(ba)e.
+\end{equation*}
+This implies that doubling of algebra \(A\) is noncommutative if the conjugation operation on \(A\) is not the identity. Doubling is nonassociative if the initial algebra \(A\) is noncommutative. Doubling of a commutative and associative algebra \(A\) is associative. These remarks show, in particular, that the eight-dimensional Cayley algebra \(\mathbb Ca\) is nonassociative.
+
+\BookExerciseAnswer{book:statement:4:4:exercise:5}{4.4.5.} No. By Theorem \ref{book:statement:4:4:theorem:4}, for any two abelian groups of the same order, the structure of their group algebras over \(\mathbb C\) is the same. Much more delicate questions arise in the case of isomorphism of group rings: \(\mathbb Z[G]\cong\mathbb Z[H]\).
+
+\BookExerciseAnswer{book:statement:4:4:exercise:6}{4.4.6.} Apply the \hyperref[book:statement:4:4:corollary:unnumbered:p177]{corollary} to Theorem \ref{book:statement:4:4:theorem:4}, \(\langle\Phi_g\mid g\in G\rangle=M_n(\mathbb C)\). We arrive at the conclusion that \(\operatorname{tr}(CX)=0\) for any matrix \(X\in M_n(\mathbb C)\), i.e., \(C=0\).
+
+\BookExerciseAnswer{book:statement:5:1:exercise:4}{5.1.4.} Consider the splitting field \(F\) of the polynomial \(X^p-a\). Let \(\theta\in F\) be one of the roots, so that \(a=\theta^p\) and \(X^p-a=(X-\theta)^p\). If now \(X^p-a=u(X)v(X)\), where \(u(X)\) is a monic polynomial over \(P\) of positive degree \(m<p\), then by the factoriality \(F[X]\) must satisfy the equality \(u(X)=(X-\theta)^m\). Comparing the coefficients of \(X^{m-1}\) gives \(-m\theta\in P\). Since \(0<m<p\), it follows that \(\theta\in P\).
+
+\BookExerciseAnswer{book:statement:5:1:exercise:5}{5.1.5.} According to the previous exercise, it is sufficient to verify that
+
+\OriginalParagraphAnchor{260}%
+equality
+
+\begin{equation*}
+X^p-Y=\left(X-\frac{g(Y)}{h(Y)}\right)^p
+\end{equation*}
+The equality is impossible for \(g,h\in Z_p[Y]\) with \(h\ne 0\). It would give \(g(Y)^p=Yh(Y)^p\). Both sides are nonzero, but the multiplicity of \(Y\) on the left is a multiple of \(p\), while on the right it is congruent to \(1\) modulo \(p\).
+
+\BookExerciseAnswer{book:statement:5:2:exercise:1}{5.2.1.} According to (8) \(X^d-1=\prod_{e\mid d}\Phi_e(X)\). Therefore
+
+\begin{equation*}
+X^n-1=(X^d-1)\prod_{s\mid n,\ s\nmid d}\Phi_s(X)
+=(X^d-1)\Phi_n(X)\prod_{s\mid n,\ s\nmid d,\ s\ne n}\Phi_s(X).
+\end{equation*}
+It is sufficient to refer to (10).
+
+\BookExerciseAnswer{book:statement:5:2:exercise:2}{5.2.2.} Since \(\Phi_n(X)=\prod(X-\varepsilon)\), where \(\varepsilon\) runs through the primitive roots, it follows that at \(n>1\) all \(\varepsilon\) are not equal to 1, and therefore the distance on the complex plane from point \(q\) to any \(\varepsilon\) is greater than the distance from \(q\) to 1. Thus, \(|\Phi_n(q)|=\prod|q-\varepsilon|>q-1\) and \(q-1\) cannot be divisible by \(\Phi_n(q)\).
+
+\BookExerciseAnswer{book:statement:5:2:exercise:7}{5.2.7.} Pass to the equation \(x^2+y^2-z^2=0\) with \(x,y,z\in\mathbb F_p\). By Chevalley’s theorem (see Part I, Chapter 6, § 1, Exercise 4), the number \(N\) of solutions is divisible by \(p\). Suppose there are no solutions with \(xyz\ne0\). Count \(N\) in two cases. If there is no \(a\in\mathbb F_p\) such that \(a^2+1=0\), the solutions are precisely
+
+\begin{equation*}
+(0,0,0),\ (0,n,\pm n),\ (n,0,\pm n),\qquad n=1,2,\ldots,p-1,
+\end{equation*}
+and therefore \(N=4p-3\equiv0\pmod p\Longrightarrow p=3\). If \(a^2+1=0\) for some \(a\in\mathbb F_p\), then \(N=6p-5\equiv0\pmod p\Longrightarrow p=5\). Both cases contradict \(p>5\). Thus a solution with all coordinates nonzero exists, and division by its third coordinate gives the required point on the circle.
+
+\BookExerciseAnswer{book:statement:5:2:exercise:8}{5.2.8.} In general, no. Take \(u^2=-1\) so that \(\mathbb F_9=\mathbb F_3(u)\), since \(X^2+1\) has no root in \(\mathbb F_3\). Yet \(u\) has multiplicative order \(4\), less than \(|\mathbb F_9^*|=8\).
+
+\BookExerciseAnswer{book:statement:5:3:exercise:2}{5.3.2.} a) \(A_3\); b) \(S_3\); c) \(S_3\); d) \(Z_4\); e) \(D_4\).
+
+\BookExerciseAnswer{book:statement:5:3:exercise:1}{5.3.1.} Put \(K=P(\zeta)\), where \(\zeta\) is a primitive \(p\)th root of unity. For any root \(u\) of \(X^p-a\), the field \(K(u)\) is its splitting field over \(K\). Each automorphism is determined by the image \(u\zeta^j\) of \(u\), so the extension has degree \(1\) or \(p\). Thus \(X^p-a\) either is irreducible or splits into linear factors over \(K\). Suppose it splits. For any root \(u\), we then have \(P\subset P(u)\subset K\). By Theorem \ref{book:statement:5:3:theorem:4}, \(K/P\) has abelian Galois group, so \(P(u)/P\) is Galois. Since \(u\notin P\), its minimal polynomial has a second root \(v\ne u\) in \(P(u)\). The quotient \(u/v\) is a primitive \(p\)th root of unity, giving \(P(u)=K\). Every irreducible factor over \(P\) would therefore have degree \([K:P]\), so \([K:P]\mid p\). Since \([K:P]\leqslant p-1\), this forces \(K=P\). But complete splitting gives \(u\in K\), contrary to the assumption that there is no root in \(P\).
+
+\BookExerciseAnswer{book:statement:5:4:exercise:1}{5.4.1.} Take the normal basis generator \(u=\theta+1\). It and its two Frobenius conjugates give \((\theta+1,\theta^2+1,\theta^2+\theta+1)\). Comparing the coefficients of \(1,\theta,\theta^2\) in a vanishing linear combination forces all three scalars to vanish.
+
+\BookExerciseAnswer{book:statement:5:5:exercise:3}{5.5.3.} Assuming that one of the roots \(\alpha\) can be expressed using real radicals, we must conclude that this is also true for the other two real roots \(\beta,\gamma\), since they satisfy a quadratic equation with coefficients in the field \(P(\alpha)\). According to Theorem \ref{book:statement:5:5:theorem:13}, the order of the Galois group of the splitting field of our polynomial must be a power of two. But this is not the case: the order of the Galois group of an irreducible polynomial of degree 3 is divisible by 3.
+
+\noindent\OriginalAnchor{261} \BookExerciseAnswer{book:statement:5:5:exercise:4}{5.5.4.}\par\nopagebreak
+\BookHangingLabel{0}{a)}It is obvious.
+
+\BookHangingLabel{0}{b)}\(\sigma((\mathcal L(v))^n)=(\sigma(\mathcal L(v)))^n=(\zeta\mathcal L(v))^n=\mathcal L(v)^n\Longrightarrow\mathcal L(v)^n\in P\).
+
+\BookHangingLabel{0}{c)}As a basis for the field \(F\) over \(P\), one may take \((1,u,u^2,\ldots,\allowbreak u^{n-1})\). Let \(u_j=\sigma^j(u)\) and assume for the time being that
+\begin{equation*}
+\mathcal L(u^i)=u_0^i+\zeta^{-1}u_1^i+\ldots+\zeta^{-(n-1)}u_{n-1}^i=0
+\end{equation*}
+For \(i=0,1,\ldots,\allowbreak n-1\), if the rows of the matrix \((u_j^i)\), \(0\leqslant i,j\leqslant n-1\), were linearly dependent, then its determinant \(\det(u_j^i)=\prod_{k>l}(u_k-u_l)\) would be zero. However, this is not the case, since all elements \(u_0,u_1,\ldots,\allowbreak u_{n-1}\) are pairwise distinct.
+
+\BookExerciseAnswer{book:statement:5:6:exercise:2}{5.6.2.} Indeed, suppose the contrary. Then \((g_1,\ldots,\allowbreak g_m)\in S\Longrightarrow(\sigma g_1,\ldots,\allowbreak \sigma g_m)\in S\). Since \(G\) acts transitively on \(S\) by inner conjugation, there exists \(g\in G\) such that \(\sigma g_i=gg_ig^{-1}\quad\forall i\). But \(\langle g_1,\ldots,\allowbreak g_m\rangle=G\) and, hence, \(\sigma\) are inner automorphisms, contrary to the assumption.
+
+\BookExerciseAnswer{book:statement:5:6:exercise:3}{5.6.3.} To prove the strong rigidity of the given triples, it is simplest to compute the size of \(|\widetilde S|\) in each case using formula (5) and the known table of irreducible complex characters.
+
+\begingroup\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}}
+\textbf{\(\cdot\)} & \textbf{\(1A\)} & \textbf{\(2A\)} & \textbf{\(3A\)} & \textbf{\(5A\)} & \textbf{\(5B\)}\\
+\hline
+\(\chi_1\) & 1 & 1 & 1 & 1 & 1\\
+\(\chi_2\) & 3 & \(-1\) & 0 & \(\lambda\) & \(\lambda'\)\\
+\(\chi_3\) & 3 & \(-1\) & 0 & \(\lambda'\) & \(\lambda\)\\
+\(\chi_4\) & 4 & 0 & 1 & \(-1\) & \(-1\)\\
+\(\chi_5\) & 5 & 1 & \(-1\) & 0 & 0\\
+\end{longtable}\endgroup
+Here \(\lambda=(1+\sqrt5)/2\), \(\lambda'=(1-\sqrt5)/2\). The result of the calculations:
+
+\begin{equation*}
+\begin{aligned}
+|\widetilde S(2A,3A,5A)|&=\frac{60^2}{4\cdot3\cdot5}\left(1+0+0+0+0\right)=60,\\
+|\widetilde S(2A,5A,5B)|&=\frac{60^2}{4\cdot5\cdot5}\left(1+\frac13+\frac13+0+0\right)=60,\\
+|\widetilde S(3A,5A,5B)|&=\frac{60^2}{3\cdot5\cdot5}\left(1+0+0+\frac14+0\right)=60.
+\end{aligned}
+\end{equation*}
+Moreover, every triple in \(\widetilde S\) generates \(A_5\).\footnote{\label{trnote:rigidity-hint-generation-a5}Translator’s note. A proper subgroup containing an element of order 5 has order 5 or 10. A subgroup of order 15 would be cyclic, but \(A_5\) has no element of order 15. A subgroup of order 20 or 30 would give a coset action of degree 3 or 2, contradicting simplicity. Orders 5 and 10 are incompatible with an element of order 3. For the remaining triple, the two elements of order 5 in a subgroup of order 10 lie in its unique Sylow 5-subgroup, so their product cannot have order 2.}
+
+\BookExerciseAnswer{book:statement:5:6:exercise:4}{5.6.4.} Obvious remarks: \(K_1(z)\) is an integer, and therefore \(\overline{K_1(z)}=K_1(z)\); \(K_1\) is the central function. We proceed as in the text, i.e., by the Schur lemma we have the equality
+
+\begin{equation*}
+\frac1{|G|}\sum_{x\in G}\Psi_i(xyx^{-1})=\lambda_iE,
+\end{equation*}
+where \(\Psi_i\) is a representation with character \(\chi_i\), \(\lambda_i=\chi_i(y)/\chi_i(e)\). From the equation
+
+\begin{equation*}
+\frac1{|G|}\sum_{x\in G}\Psi_i(xyx^{-1}y^{-1})=\lambda_i\Psi_i(y^{-1})
+\end{equation*}
+\OriginalParagraphAnchor{262}%
+By proceeding to the following and summing according to \(y\), we obtain, using the orthogonality relations,
+
+\begin{equation*}
+\frac1{|G|}\sum_{s=1}^r K_1(g_s)|g_s^G|\chi_i(g_s)
+=\frac1{\chi_i(e)}\sum_y\chi_i(y)\overline{\chi_i(y)}
+=\frac{|G|}{\chi_i(e)}
+\end{equation*}
+(\(g_s\) — representatives of conjugacy classes, written as commutators). Multiply by \(\overline{\chi_i(z)}\) and sum over \(i\):
+
+\begin{equation*}
+\frac1{|G|}\sum_{s=1}^rK_1(g_s)|g_s^G|\sum_{i=1}^r\chi_i(g_s)\overline{\chi_i(z)}
+=|G|\sum_i\frac{\overline{\chi_i(z)}}{\chi_i(e)}.
+\end{equation*}
+However, on the left-hand side of the equation stands \(K_1(z)\), since \(\sum_{i=1}^r\chi_i(g_s)\overline{\chi_i(z)}=0\), if \(g_s^G\ne z^G\), and \(|C(z)|\) otherwise. Thus,
+
+\begin{equation*}
+K_1(z)=\overline{K_1(z)}=|G|\sum_i\frac{\chi_i(z)}{\chi_i(e)}.
+\end{equation*}
+Let \(T=\sum_{z\in G}K_1(z)z\in\mathbb C[G]\). The preceding orthogonality calculation gives \(\operatorname{tr}\Psi_i(T)=|G|^2/\chi_i(e)\). Thus the central element \(T\) acts on \(\Psi_i\) by the scalar \(|G|^2/\chi_i(e)^2\). Since \(K_m(z)\) is the coefficient of \(z\) in \(T^m\), take the \(m\)th power of this scalar and use column orthogonality as above to obtain the formula in the exercise.

@@ -161,21 +161,61 @@
 \newcommand{\BookLabelBox}[2]{%
   \hspace*{#1em}\makebox[\BookLabelWidth][r]{#2}\nobreak\hspace{.38em}%
 }
-% Leave one fixed column for exercise numbers and align the first subpart with later ones.
-\newcommand{\BookExerciseIndent}[1]{%
-  \ifstrempty{#1}{\hangindent=1.88em\relax}{%
-    \BookMeasureLabel{#1}\hangindent=\dimexpr\BookExercisePartIndent em+\BookLabelWidth+.38em\relax}%
-}
+% An exercise list keeps every paragraph and display inside the number column.
+\newenvironment{BookExercises}{%
+  \begin{list}{}{%
+    \setlength{\labelwidth}{1.5em}%
+    \setlength{\labelsep}{.38em}%
+    \setlength{\leftmargin}{\dimexpr\labelwidth+\labelsep\relax}%
+    \setlength{\rightmargin}{0pt}%
+    \setlength{\itemindent}{0pt}%
+    \setlength{\listparindent}{0pt}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\partopsep}{0pt}%
+    \setlength{\itemsep}{\parskip}%
+    \setlength{\parsep}{\parskip}%
+    \renewcommand{\makelabel}[1]{\hfil##1}}%
+  \BookExerciseParagraphs
+}{\end{list}}
 \newcommand{\BookExerciseNumber}[2]{#1}
 \newcommand{\BookExerciseStart}[3]{%
-  \par\noindent\BookStatementLabel{#3}{#1}%
-  \setlength{\BookLabelWidth}{1.5em}\BookLabelBox{0}{\textbf{\BookExerciseNumber{#1.}{#3}}}%
-  \BookExerciseIndent{#2}%
-  \ifstrempty{#2}{}{\hspace{\dimexpr\BookExercisePartIndent em-1.88em\relax}\BookLabelBox{0}{#2}}%
-  \hangafter=1\relax\ignorespaces
+  \item[\textbf{\BookExerciseNumber{#1.}{#3}}]%
+  \leavevmode\BookStatementLabel{#3}{#1}%
+  \ifstrempty{#2}{}{\BookExercisePartStart{#2}}\ignorespaces
+}
+\newlength{\BookExercisePartWidth}
+\makeatletter
+% The enclosing list sets \parshape. Use that same mechanism for a subpart
+% and restore the exercise's ordinary shape when its paragraph ends.
+\newcommand{\BookExercisePartShape}[1]{%
+  \setlength{\BookExercisePartWidth}{1.93em}%
+  \parshape=#1
+    \ifnum#1=2 \@totalleftmargin \linewidth \fi
+    \dimexpr\@totalleftmargin+\BookExercisePartWidth\relax
+    \dimexpr\linewidth-\BookExercisePartWidth\relax
+  \def\BookRestoreExerciseShape{%
+    \parshape=1 \@totalleftmargin \linewidth
+    \let\BookRestoreExerciseShape\relax}%
+}
+\newcommand{\BookExerciseParagraphs}{%
+  \let\BookExerciseSavedPar\par
+  \let\BookRestoreExerciseShape\relax
+  \@setpar{\BookExerciseSavedPar\BookRestoreExerciseShape}%
+}
+\makeatother
+\newcommand{\BookExercisePartStart}[1]{%
+  \BookExercisePartShape{2}%
+  \setlength{\BookLabelWidth}{1.55em}\BookLabelBox{0}{#1}\ignorespaces
+}
+\newcommand{\BookExercisePart}[1]{\par\noindent\BookExercisePartStart{#1}}
+\newcommand{\BookExercisePartDisplay}[2]{%
+  \par\addvspace{.3\baselineskip}\noindent
+  \setlength{\BookLabelWidth}{1.55em}\BookLabelBox{0}{#1}\mbox{$\displaystyle #2$}\par
+  \addvspace{.3\baselineskip}%
 }
 \newcommand{\BookExerciseContinue}[1]{%
-  \par\noindent\BookExerciseIndent{#1}\hangafter=0\relax\ignorespaces}
+  \par\noindent\ifstrempty{#1}{}{\BookExercisePartShape{1}}\ignorespaces
+}
 \newcommand{\BookHangingLabel}[2]{%
   \par\noindent\BookMeasureLabel{#2}%
   \hangindent=\dimexpr #1em+\BookLabelWidth+.38em\relax\hangafter=1\relax

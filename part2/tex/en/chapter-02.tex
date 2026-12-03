@@ -175,6 +175,7 @@ Suppose \(\sum_{i=k+1}^n\lambda_i f(\mathbf{e}_i)=0\). Then \(f\left(\sum_{i=k+1
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:2:1:exercise:1}Write the coordinate column \(X=[x_1,x_2,x_3,x_4]\) as the matrix \(\begin{pmatrix}x_1&x_2\\x_3&x_4\end{pmatrix}\in M_2(\mathfrak{K})\) and take a fixed matrix \(A=\begin{pmatrix}a_1&a_2\\a_3&a_4\end{pmatrix}\in M_2(\mathfrak{K})\). This gives two linear transformations
 
 \begin{equation*}
@@ -193,14 +194,14 @@ M_{f_R}=\begin{pmatrix}a_1&a_3&0&0\\a_2&a_4&0&0\\0&0&a_1&a_3\\0&0&a_2&a_4\end{pm
 \end{equation*}
 \BookExerciseStart{2}{}{book:statement:2:1:exercise:2}Check that the following maps are linear.
 
-\BookHangingLabel{2}{a)}\(V\) is a vector space, \(W=V/L\) is a quotient space, and \(f\) sends each vector \(\mathbf{x}\in V\) to the coset \(\overline{\mathbf{x}}=\mathbf{x}+L\).
+\BookExercisePart{a)}\(V\) is a vector space, \(W=V/L\) is a quotient space, and \(f\) sends each vector \(\mathbf{x}\in V\) to the coset \(\overline{\mathbf{x}}=\mathbf{x}+L\).
 
-\BookHangingLabel{2}{b)}\(f\colon P_n\to P_n\) is the map defined by \(f(u(t))=tu'(t)-u(t)\).
+\BookExercisePart{b)}\(f\colon P_n\to P_n\) is the map defined by \(f(u(t))=tu'(t)-u(t)\).
 
 \BookExerciseContinue{}Find \(\operatorname{Ker}f\) and compute \(\operatorname{rank}f\).
 
 \BookExerciseStart{3}{}{book:statement:2:1:exercise:3}Show that the map \(f_C\colon X\mapsto C^{-1}XC\), defined by a nonsingular matrix \(C\in M_n(\mathfrak{K})\), is linear on \(M_n(\mathfrak{K})\) and satisfies \(f_C(XY)=f_C(X)f_C(Y)\).
-
+\end{BookExercises}
 \section[\BookHeading{The Algebra of Linear Operators}{The Algebra of Linear Operators}]{The Algebra of Linear Operators}
 \BookSectionLabel{book:section:2:2}
 \subsection[\BookHeading{Definitions and Examples}{Definitions and Examples}]{Definitions and Examples}
@@ -535,6 +536,7 @@ The previous argument using \(\operatorname{tr}\) no longer works, and in fact \
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:2:2:exercise:1}Verify that both matrices in \eqref{book:equation:2:2:15:1} are nilpotent, so \(J_p^p=N_p^p=0\).
 
 \BookExerciseStart{2}{}{book:statement:2:2:exercise:2}Show that if \(A\), \(B\), and \(C\) are matrices of sizes \(n\times p\), \(p\times q\), and \(q\times n\), respectively, then \(\operatorname{tr}(ABC)=\operatorname{tr}(BCA)=\operatorname{tr}(CAB)\).
@@ -564,9 +566,9 @@ The previous argument using \(\operatorname{tr}\) no longer works, and in fact \
 
 \BookExerciseStart{9}{}{book:statement:2:2:exercise:9}By analogy with Definition \ref{book:statement:2:2:definition:2}, call \(f(t)\) an \emph{annihilating polynomial} of the operator \(\mathcal{A}\) relative to the vector \(\mathbf{v}\in V\) if \(f(\mathcal{A})\mathbf{v}=\mathbf{0}\). The monic annihilating polynomial of least degree is called the \emph{minimal polynomial of the operator} \(\mathcal{A}\) \emph{relative to} \(\mathbf{v}\). Denote it by \(\mu_{\mathcal{A},\mathbf{v}}(t)\). Let \(V\) be finite-dimensional. Prove the following over any field \(\mathfrak{K}\).
 
-\BookHangingLabel{2}{(a)}\(\mu_{\mathcal{A},\mathbf{v}}(t)\) divides \(\mu_{\mathcal{A}}(t)\).
+\BookExercisePart{(a)}\(\mu_{\mathcal{A},\mathbf{v}}(t)\) divides \(\mu_{\mathcal{A}}(t)\).
 
-\BookHangingLabel{2}{(b)}There exists \(\mathbf{a}\in V\) such that \(\mu_{\mathcal{A},\mathbf{a}}(t)=\mu_{\mathcal{A}}(t)\).
+\BookExercisePart{(b)}There exists \(\mathbf{a}\in V\) such that \(\mu_{\mathcal{A},\mathbf{a}}(t)=\mu_{\mathcal{A}}(t)\).
 
 \BookExerciseStart{10}{}{book:statement:2:2:exercise:10}Let \(V\) be a vector space and let \(U\) and \(W\) be two of its subspaces, with direct sum decompositions
 
@@ -576,19 +578,19 @@ V=V_1\oplus V_2,\qquad W=W_1\oplus W_2
 \BookExerciseContinue{}where \(W_i\subset V_i\) for \(i=1,2\). Further, let \(\mathcal{P}_i\) be the projection of \(V\) onto \(V_i\) along \(V_j\), where \(j\ne i\).
 
 \BookExerciseContinue{}Prove the following.
-\OriginalAnchor{074}
-\BookHangingLabel{2}{(a)}If
+\OriginalAnchor{074}%
+\BookExercisePart{(a)}If
 \begin{equation*}\label{book:equation:2:2:star:1}
 V_1=W_1+U\cap V_1,\qquad V_2=W_2+\mathcal{P}_2(U),\tag{*}
 \end{equation*}
 \BookExerciseContinue{(a)}then \(V=W+U\).
 
-\BookHangingLabel{2}{(b)}If \(V=W+U\) and \(\mathcal{P}_2(U)\cap W_2=\mathbf{0}\), then the decompositions \eqref{book:equation:2:2:star:1} hold for \(V_1\) and \(V_2\), and \(W\cap U=W_1\cap U\).
+\BookExercisePart{(b)}If \(V=W+U\) and \(\mathcal{P}_2(U)\cap W_2=\mathbf{0}\), then the decompositions \eqref{book:equation:2:2:star:1} hold for \(V_1\) and \(V_2\), and \(W\cap U=W_1\cap U\).
 
 \BookExerciseStart{11}{}{book:statement:2:2:exercise:11}Prove that any matrix \(A\in M_n(\mathfrak{K})\) with entries in a field \(\mathfrak{K}\) of characteristic zero and with trace zero is similar to a matrix \(A'\) with zeros on the main diagonal (\(A'=(a_{ij}')\), \(a_{11}'=a_{22}'=\ldots=a_{nn}'=0\)).
 
 \BookExerciseStart{12}{}{book:statement:2:2:exercise:12}Does Exercise \ref{book:statement:2:2:exercise:11} require the assumption \(\operatorname{char}\mathfrak{K}=0\)?
-
+\end{BookExercises}
 \section[\BookHeading{Invariant Subspaces and Eigenvectors}{Invariant Subspaces and Eigenvectors}]{Invariant Subspaces and Eigenvectors}
 \BookSectionLabel{book:section:2:3}
 \subsection[\BookHeading{Projectors}{Projectors}]{Projectors}
@@ -1095,6 +1097,7 @@ The same reasoning applies in the general case.
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:2:3:exercise:1}Let \(\{A_i\mid 1\leqslant i\leqslant m-1\}\) be an orthogonal system of idempotent matrices (see the remark at the end of subsection \ref{book:subsection:2:3:1}). Show that \(A^2=A\) and \(AA_i=A_iA=A_i\) for \(1\leqslant i\leqslant m-1\) when \(A=A_1+A_2+\ldots+A_{m-1}\). Show also that if \(A_m=E-A\), then \(\{A_i\mid 1\leqslant i\leqslant m\}\) is a complete orthogonal system.
 
 \BookExerciseStart{2}{}{book:statement:2:3:exercise:2}Let \(\mathcal{D}\colon M_n(\mathfrak{K})\to M_n(\mathfrak{K})\) be a linear operator on the space of square matrices, other than \(\mathcal{O}\), that satisfies the multiplicative law
@@ -1117,7 +1120,7 @@ V=\langle\mathbf{v},\mathcal{A}\mathbf{v},\mathcal{A}^2\mathbf{v},\ldots,\mathca
 
 \BookExerciseStart{6}{}{book:statement:2:3:exercise:6}Prove that for any \(A,B\in M_n(\mathbb{R})\) the matrices \(AB\) and \(BA\) have the same characteristic polynomial.
 
-\OriginalAnchor{086}
+\OriginalAnchor{086}%
 \BookExerciseStart{7}{}{book:statement:2:3:exercise:7}Find the characteristic roots of the “cyclic” matrix
 
 \begin{equation*}
@@ -1138,7 +1141,7 @@ A=a_0E+a_1B+a_2B^2,\qquad B=\left(\begin{array}{ccc}
 \end{equation*}
 \BookExerciseStart{8}{}{book:statement:2:3:exercise:8}Prove that the space \(\operatorname{SMag}_n(\mathbb{Q})\) of semimagic squares (see Example \ref{book:statement:1:1:example:8} in Chapter \ref{book:chapter:1}, § \ref{book:section:1:1}) is a \(\mathbb{Q}\)-subalgebra of \(M_n(\mathbb{Q})\).
 
-\BookExerciseContinue{}\textbf{9} [Amer. Math. Monthly. — Febr. 1991. — P. 131–133]. Let \(A,B\in M_n(\mathfrak{K})\) with \(\operatorname{char}\mathfrak{K}\ne 2\). Write \(B\sim A\) if \(B=DA\), where \(D=\operatorname{diag}(\theta_1,\ldots,\allowbreak \theta_n)\) and \(\theta_i=\pm1\). Clearly \(\sim\) is an equivalence relation. If \(S(A)\) is the equivalence class represented by \(A\), then \(\operatorname{Card}S(A)\leqslant 2^n\).
+\BookExerciseStart{9}{}{book:statement:2:3:exercise:9}[Amer. Math. Monthly. — Febr. 1991. — P. 131–133]. Let \(A,B\in M_n(\mathfrak{K})\) with \(\operatorname{char}\mathfrak{K}\ne 2\). Write \(B\sim A\) if \(B=DA\), where \(D=\operatorname{diag}(\theta_1,\ldots,\allowbreak \theta_n)\) and \(\theta_i=\pm1\). Clearly \(\sim\) is an equivalence relation. If \(S(A)\) is the equivalence class represented by \(A\), then \(\operatorname{Card}S(A)\leqslant 2^n\).
 
 \BookExerciseContinue{}Prove that at least one matrix in \(S(A)\) does not have the eigenvalue \(1\).
 
@@ -1147,6 +1150,7 @@ A=a_0E+a_1B+a_2B^2,\qquad B=\left(\begin{array}{ccc}
 \begin{equation*}
 \mathcal{A}^2=\mathcal{A}\Longleftrightarrow\operatorname{rank}\mathcal{A}+\operatorname{rank}(\mathcal{E}-\mathcal{A})=n.
 \end{equation*}
+\end{BookExercises}
 \section[\BookHeading{Jordan canonical form}{Jordan canonical form}]{Jordan canonical form}
 \BookSectionLabel{book:section:2:4}
 To understand how a given linear operator \(\mathcal{A}\colon V\to V\) acts, we naturally look for a basis of \(V\) best suited to \(\mathcal{A}\). In other words, in the class of similar matrices \(C^{-1}AC\) representing the operator \(\mathcal{A}\), we seek a matrix with the simplest possible form. The answer clearly depends heavily on the base field \(\mathfrak{K}\) over which the vector space \(V\) is defined. We will take \(\mathfrak{K}=\mathbb{C}\), the field of complex numbers, although in principle \(\mathbb{C}\) could be replaced by any algebraically closed field.
@@ -1663,7 +1667,7 @@ C=\left(\begin{array}{cccc}
 \end{equation*}
 \refstepcounter{subsection}\label{book:subsection:2:4:6}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Other approaches to the JCF.}{6. Other approaches to the JCF.}}
-\textbf{\thesubsection. Other approaches to the JCF.} The general theory of modules over principal ideal rings is quite effective for finding the Jordan canonical form of a matrix and the corresponding Jordan basis. The well-developed method of \(\lambda\)-matrices is one version of this theory. Although the theory is general and leads to other important results, a full account of it
+\textbf{\thesubsection. Other approaches to the JCF.} The general theory of modules over principal ideal domains is quite effective for finding the Jordan canonical form of a matrix and the corresponding Jordan basis. The well-developed method of \(\lambda\)-matrices is one version of this theory. Although the theory is general and leads to other important results, a full account of it
 \OriginalAnchor{097}
 would be rather tedious and hardly appropriate here. The direct geometric method we have followed, on the other hand, is quite intuitive and merits another version that combines Theorems \ref{book:statement:2:4:theorem:3} and \ref{book:statement:2:4:theorem:4} (see, for example, texts [2, 9]).
 
@@ -1826,6 +1830,7 @@ The proof proceeds along the same lines as the proof of the Jordan canonical for
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:2:4:exercise:1}Using the matrix \(S\) from Example \ref{book:statement:2:4:example:4} and the expression for \(J(S)\), compute the determinant of the matrix
 
 \begin{equation*}
@@ -1846,40 +1851,40 @@ A_1=J_2(0)\dotplus J_1(0)\dotplus J_1(0),& A_2=J_2(0)\dotplus J_2(0),\\
 A_3=J_3(0)\dotplus J_1(0),& A_4=J_4(0).
 \end{array}
 \end{equation*}
-\OriginalAnchor{101}
+\OriginalAnchor{101}%
 \BookExerciseContinue{}The matrices
 
 \begin{equation*}
+\begin{gathered}
 \left(\begin{array}{cccc}
 0&0&0&0\\
 1&0&0&1\\
 0&0&0&0\\
 0&0&0&0
-\end{array}\right),\enspace
-\left(\begin{array}{cccc}
+\end{array}\right),\enspace\left(\begin{array}{cccc}
 0&0&1&0\\
 0&0&1&1\\
 0&0&0&0\\
 0&0&0&0
-\end{array}\right),\enspace
+\end{array}\right),\\
 \left(\begin{array}{cccc}
 0&0&0&0\\
 1&0&0&0\\
 1&-1&0&0\\
 1&1&1&0
-\end{array}\right),\enspace
-\left(\begin{array}{cccc}
+\end{array}\right),\enspace\left(\begin{array}{cccc}
 0&0&0&1\\
 0&0&0&0\\
 1&-1&0&0\\
 0&0&0&0
 \end{array}\right),
+\end{gathered}
 \end{equation*}
 \BookExerciseContinue{}are clearly nilpotent. Which of the matrices \(A_i\) is each similar to?
 
 \BookExerciseStart{3}{(a)}{book:statement:2:4:exercise:3}Find \(J(\mathcal{A})\), given that \(\chi_{\mathcal{A}}(t)=(t-3)^4(t+2)\) and \(\operatorname{rank}(\mathcal{A}-3\mathcal{E})=2\).
 
-\BookHangingLabel{2}{(b)}Is \(J(\mathcal{A})\) uniquely determined when \(\operatorname{rank}(\mathcal{A}-3\mathcal{E})=1,3,4\)?
+\BookExercisePart{(b)}Is \(J(\mathcal{A})\) uniquely determined when \(\operatorname{rank}(\mathcal{A}-3\mathcal{E})=1,3,4\)?
 
 \BookExerciseStart{4}{(a)}{book:statement:2:4:exercise:4}Show that the matrices
 
@@ -1897,9 +1902,9 @@ B=\left(\begin{array}{rrr}
 \end{equation*}
 \BookExerciseContinue{(a)}have the same characteristic polynomial.
 
-\BookHangingLabel{2}{(b)}Find \(\mu_A(t)\) and \(\mu_B(t)\).
+\BookExercisePart{(b)}Find \(\mu_A(t)\) and \(\mu_B(t)\).
 
-\BookHangingLabel{2}{(c)}Find \(J(A)\) and \(J(B)\).
+\BookExercisePart{(c)}Find \(J(A)\) and \(J(B)\).
 
 \BookExerciseStart{5}{}{book:statement:2:4:exercise:5}Let \(\mathfrak{K}\) be a field of characteristic \(0\) and \(A\) an \(n\times n\) matrix with entries in \(\mathfrak{K}\). Prove that \(A\) is nilpotent if and only if \(\operatorname{tr}(A^k)=0\) for \(1\leqslant k\leqslant n\).
 
@@ -1955,7 +1960,7 @@ N=\left(\begin{array}{ccc}
 \end{equation*}
 \BookExerciseContinue{}Express \(S\) and \(N\) as polynomials \(s(A)\) and \(n(A)\) in \(A\) (by the Cayley–Hamilton theorem, one may assume that \(\deg s(t)\leqslant2\) and \(\deg n(t)\leqslant2\). As usual, \(A^0=E\)).
 
-\OriginalAnchor{102}
+\OriginalAnchor{102}%
 \BookExerciseStart{11}{}{book:statement:2:4:exercise:11}Let \(V\) be an \(n\)-dimensional complex vector space and \(\mathcal{A}\) a linear operator on \(V\). Prove that \(\mathcal{A}\) can be written uniquely in the form
 
 \begin{equation*}
@@ -1966,4 +1971,4 @@ N=\left(\begin{array}{ccc}
 \BookExerciseStart{12}{}{book:statement:2:4:exercise:12}Compute \(\left(J_n(\lambda)\right)^k\) for any natural number \(k\).
 
 \BookExerciseStart{13}{}{book:statement:2:4:exercise:13}Prove that \([[X,Y]^2,Z]=0\) for any three matrices \(X,Y,Z\in M_2(\mathfrak{K})\). Here \([X,Y]=XY-YX\) is the commutator of the matrices \(X,Y\).
-
+\end{BookExercises}

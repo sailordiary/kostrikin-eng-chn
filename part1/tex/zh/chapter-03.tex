@@ -1,4 +1,3 @@
-\setcounter{chapter}{2}
 \chapter[\BookHeading{行列式}{行列式}]{行列式}
 \label{book:chapter:3}
 \OriginalAnchor{102}
@@ -12,7 +11,7 @@
 \setcounter{subsection}{0}
 \par\noindent\refstepcounter{subsection}\label{book:subsection:3:1:1}
 \addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}几何动机}{几何动机}}
-\textbf{\thesubsection\quad 几何动机}\quad 在引入一般的行列式概念之前，先来看一类最简单的几何图形怎样计算体积，也就是\Term{平行多面体}{parallelepiped}的体积。给定 \(n\) 阶方阵\(A = (a_{ij})\)，取与它对应的平行多面体
+\textbf{\thesubsection\quad 几何动机}\quad 在引入一般的行列式概念之前，先来看一类最简单的几何图形怎样计算体积，也就是平行多面体的体积。给定 \(n\) 阶方阵\(A = (a_{ij})\)，取与它对应的平行多面体
 \begin{equation*}
 \Pi (A) = \Pi (A ^ {(1)}, A ^ {(2)}, \dots , A ^ {(n)}),
 \end{equation*}
@@ -26,7 +25,7 @@ x _ {1} A ^ {(1)} + \dots + x _ {n} A ^ {(n)}, \quad 0 \leqslant x _ {i} \leqsla
 \OriginalAnchor{103}%
 线段（\(n = 1\)）的体积自然就是它的长度，平行四边形（\(n = 2\)）的体积则是它的面积。这里暂且不讨论体积度量的一般理论。
 
-直接计算可知，下列等式至多相差一个符号。\BookMarginHint{21}
+直接计算可知，下列等式至多相差一个符号。\BookMarginHint{29}
 \begin{equation}\label{book:equation:3:1:1:1}
 \begin{array}{c} n = 2: \quad v \big (\Pi (A ^ {(1)}, A ^ {(2)}) \big) = \left| \begin{array}{c c} a _ {1 1} & a _ {1 2} \\ a _ {2 1} & a _ {2 2} \end{array} \right|; \\ n = 3: \quad v \big (\Pi (A ^ {(1)}, A ^ {(2)}, A ^ {(3)}) \big) = \left| \begin{array}{c c c} a _ {1 1} & a _ {1 2} & a _ {1 3} \\ a _ {2 1} & a _ {2 2} & a _ {2 3} \\ a _ {3 1} & a _ {3 2} & a _ {3 3} \end{array} \right| \end{array}
 \end{equation}
@@ -77,7 +76,7 @@ A ^ {(j)} = \varphi_ {A} (E ^ {(j)})
 A = \begin{pmatrix} a_{11} & a_{12} & \dots & a_{1n} \\ a_{21} & a_{22} & \dots & a_{2n} \\ \multicolumn{4}{c}{\dotfill} \\ a_{n1} & a_{n2} & \dots & a_{nn} \end{pmatrix},
 \qquad \det A = \begin{vmatrix} a_{11} & a_{12} & \dots & a_{1n} \\ a_{21} & a_{22} & \dots & a_{2n} \\ \multicolumn{4}{c}{\dotfill} \\ a_{n1} & a_{n2} & \dots & a_{nn} \end{vmatrix},
 \end{equation}
-这些记号我们已经用过，今后也会经常用到，但二者的含义截然不同。\(A\) 是一张方形表，表中各项是系数，通常为数。\(n\) 阶行列式用同一张表加上两侧竖线表示，由下列完全展开公式给出，是矩阵 \(A\) 对应的一个数或表达式。
+这些记号我们已经用过，今后也会经常用到，但二者的含义截然不同。\(A\) 是一张方形表，表中各项是系数，通常为数。\(n\) 阶\Term{行列式}{determinant}用同一张表加上两侧竖线表示，由下列完全展开公式给出，是矩阵 \(A\) 对应的一个数或表达式。\BookMarginHint{30}
 \begin{equation}\label{book:equation:3:1:3:1}
 \det A = \sum_ {\sigma \in S _ {n}} \varepsilon_ {\sigma} a _ {1, \sigma 1} a _ {2, \sigma 2} \dots a _ {n, \sigma n}.
 \end{equation}
@@ -86,7 +85,7 @@ A = \begin{pmatrix} a_{11} & a_{12} & \dots & a_{1n} \\ a_{21} & a_{22} & \dots 
 容易验证，当 \(n = 2\) 和 \(n = 3\) 时，式 \eqref{book:equation:3:1:3:1} 给出我们已经熟悉的表达式。设 \(n = 4\)，并取\(\sigma = (1\ 2)(3\ 4)\)。于是\(\varepsilon_{\sigma} = 1\)，且\(a_{1,\sigma1}a_{2,\sigma2}a_{3,\sigma3}a_{4,\sigma4} = a_{12}a_{21}a_{34}a_{43}\)。
 
 \OriginalParagraphAnchor{105}%
-也就是说，四阶行列式展开式中的项\(a_{12}a_{21}a_{34}a_{43}\)带正号。如果已经熟练掌握第 \ref{book:chapter:1} 章第 \ref{book:section:1:8} 节的内容，不妨把这个行列式的全部 24 项写出来，仔细检查每一项的符号。这是个有益的练习。\BookMarginHint{22}不过，若换作 \(n = 5\)，把 120 项全写出来就没有什么意义了。现在我们希望循着第 \ref{book:subsection:3:1:1} 小节的思路，从原始公式 \eqref{book:equation:3:1:3:1} 导出任意阶行列式所需的全部性质。
+也就是说，四阶行列式展开式中的项\(a_{12}a_{21}a_{34}a_{43}\)带正号。如果已经熟练掌握第 \ref{book:chapter:1} 章第 \ref{book:section:1:8} 节的内容，不妨把这个行列式的全部 24 项写出来，仔细检查每一项的符号。这是个有益的练习。\BookMarginHint{31}不过，若换作 \(n = 5\)，把 120 项全写出来就没有什么意义了。现在我们希望循着第 \ref{book:subsection:3:1:1} 小节的思路，从原始公式 \eqref{book:equation:3:1:3:1} 导出任意阶行列式所需的全部性质。
 
 \setcounter{subsection}{2}
 \par\noindent\refstepcounter{subsection}\label{book:subsection:3:1:3}
@@ -344,6 +343,7 @@ A = \left(\begin{array}{c c c c} a _ {1 1} & a _ {1 2} & \ldots & a _ {1 n} \\ 0
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:3:1:exercise:1}设三元反对称函数 \(\Delta\): \(\mathbb{R}^3 \to \mathbb{R}\) 由下式给出。
 \begin{equation*}
 \Delta (x, y, z) = (y - x) (z - x) (z - y)
@@ -352,16 +352,17 @@ A = \left(\begin{array}{c c c c} a _ {1 1} & a _ {1 2} & \ldots & a _ {1 n} \\ 0
 
 \BookExerciseStart{2}{}{book:statement:3:1:exercise:2}设 \(A = (a_{ij})\)、\(A' = (a'_{ij})\) 是两个 \(n \times n\) 矩阵，\(\Delta\)、\(\Delta'\) 分别是它们的行列式。比较下列各情形中的 \(\Delta\) 与 \(\Delta'\)。
 
-\BookHangingLabel{3}{a)}\(a_{ij}^{\prime} = 2^{i - j}a_{ij}\)。
+\BookExercisePart{a)}\(a_{ij}^{\prime} = 2^{i - j}a_{ij}\)。
 
-\BookHangingLabel{3}{b)}\(a_{ij}^{\prime} = a_{n + 1 - i,j}\)。
+\BookExercisePart{b)}\(a_{ij}^{\prime} = a_{n + 1 - i,j}\)。
 
-\BookHangingLabel{3}{c)}\(a_{ij}^{\prime} = a_{n + 1 - i,n + 1 - j}\)。
+\BookExercisePart{c)}\(a_{ij}^{\prime} = a_{n + 1 - i,n + 1 - j}\)。
 
 \BookExerciseStart{3}{}{book:statement:3:1:exercise:3}\OriginalAnchor{113}证明
 \begin{equation*}
 \left| \begin{array}{c c c c c c} 1 & 1 & 1 & \dots & 1 & 1 \\ 1 & 2 & 1 & \dots & 1 & 1 \\ 1 & 1 & 3 & \dots & 1 & 1 \\ 1 & 1 & 1 & \dots & n & 1 \\ 1 & 1 & 1 & \dots & 1 & n + 1 \end{array} \right| = n!.
 \end{equation*}
+\end{BookExercises}
 \setcounter{section}{1}
 \section[\BookHeading{行列式的进一步性质}{行列式的进一步性质}]{行列式的进一步性质}
 \BookSectionLabel{book:section:3:2}
@@ -560,6 +561,7 @@ A = \left(\begin{array}{c c c} a _ {1 1} & \dots & a _ {1 n} \\ \dots \dots \\ a
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:3:2:exercise:1}整数 1798、2139、3255、4867 都能被 31 整除。不计算下面四阶行列式的值，证明它
 \begin{equation*}
 \left| \begin{array}{c c c c} 1 & 7 & 9 & 8 \\ 2 & 1 & 3 & 9 \\ 3 & 2 & 5 & 5 \\ 4 & 8 & 6 & 7 \end{array} \right|
@@ -627,7 +629,7 @@ A _ {n} = \left(\begin{array}{c c c c c c c c} 2 & - 1 & 0 & 0 & \dots & 0 & 0 &
 \begin{equation*}
 \det \left(\begin{array}{c c} A & B \\ B & A \end{array}\right) = \det (A + B) \cdot \det (A - B).
 \end{equation*}
-\BookExerciseStart{9}{}{book:statement:3:2:exercise:9}设 \(X\) 是 \(n \times k\) 矩阵，\(Y\) 是 \(k \times n\) 矩阵。证明
+\BookExerciseStart{9}{}{book:statement:3:2:exercise:9}设 \(X\) 是 \(n \times k\) 矩阵，\(Y\) 是 \(k \times n\) 矩阵。证明\BookMarginHint{32}
 \begin{equation*}
 \det (E _ {n} + X Y) = \det (E _ {k} + Y X).
 \end{equation*}
@@ -635,6 +637,7 @@ A _ {n} = \left(\begin{array}{c c c c c c c c} 2 & - 1 & 0 & 0 & \dots & 0 & 0 &
 \begin{equation*}
 \left(\begin{array}{cc}E_{k} + YX & 0\\ X & E_{n} \end{array}\right)\left(\begin{array}{cc}E_{k} & Y\\ 0 & E_{n} \end{array}\right) = \left(\begin{array}{cc}E_{k} & Y\\ 0 & E_{n} \end{array}\right)\left(\begin{array}{cc}E_{k} & 0\\ X & E_{n} + XY \end{array}\right) .
 \end{equation*}
+\end{BookExercises}
 \setcounter{section}{2}
 \section[\BookHeading{行列式的应用}{行列式的应用}]{行列式的应用}
 \BookSectionLabel{book:section:3:3}
@@ -829,13 +832,14 @@ A ^ {(j)} = \lambda_ {1} A ^ {(1)} + \lambda_ {2} A ^ {(2)} + \dots + \lambda_ {
 \begin{equation*}
 A = B \left(\begin{array}{c c} E _ {r} & 0 \\ 0 & 0 \end{array}\right) C,
 \end{equation*}
-其中 \(B\) 和 \(C\) 分别是 \(m\) 阶和 \(n\) 阶非奇异矩阵，都可写成初等矩阵的乘积。矩阵 \(\left(\begin{array}{cc}E_{r}&0\\ 0&0\end{array}\right)\) 有一个非零的 \(r\) 阶子式 \(M = |E_{r}| = 1\)，而更高阶的子式全为零。初等行变换和初等列变换都保持这一性质，所求结论随之成立。\BookMarginHint{23}\BookProofEnd{}
+其中 \(B\) 和 \(C\) 分别是 \(m\) 阶和 \(n\) 阶非奇异矩阵，都可写成初等矩阵的乘积。矩阵 \(\left(\begin{array}{cc}E_{r}&0\\ 0&0\end{array}\right)\) 有一个非零的 \(r\) 阶子式 \(M = |E_{r}| = 1\)，而更高阶的子式全为零。初等行变换和初等列变换都保持这一性质，所求结论随之成立。\BookMarginHint{33}\BookProofEnd{}
 
 加边子式法颇为实用。它既能给出秩，又能指出 \(A\) 中哪些行、列可组成向量个数最多的线性无关组。初等变换会丢失关于原矩阵这些行或列的信息。
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
-\OriginalAnchor{128}
+\begin{BookExercises}
+\OriginalAnchor{128}%
 \BookExerciseStart{1}{}{book:statement:3:3:exercise:1}证明下列关系。
 \begin{equation*}
 \begin{array}{c} (A B) ^ {\vee} = B ^ {\vee} A ^ {\vee}; \qquad (^ {t} A) ^ {\vee} = ^ {t} (A ^ {\vee}); \qquad (\lambda A) ^ {\vee} = \lambda^ {n - 1} A ^ {\vee}; \\ (A ^ {\vee}) ^ {\vee} = (\det A) ^ {n - 2} A. \end{array}
@@ -926,7 +930,7 @@ M \left( \begin{array}{c c c} i _ {1} & \dots & i _ {k} \\ j _ {1} & \dots & j _
 \begin{equation*}
 \left(\begin{array}{c c} A & C \\ 0 & B \end{array}\right) ^ {- 1} = \left(\begin{array}{c c} A ^ {- 1} & - A ^ {- 1} C B ^ {- 1} \\ 0 & B ^ {- 1} \end{array}\right).
 \end{equation*}
-\BookExerciseStart{10}{}{book:statement:3:3:exercise:10}证明当 \(A, B, C, D \in M_n(\mathbb{R})\) 且 \(\det A \neq 0\) 时，有
+\BookExerciseStart{10}{}{book:statement:3:3:exercise:10}证明当 \(A, B, C, D \in M_n(\mathbb{R})\) 且 \(\det A \neq 0\) 时，有\BookMarginHint{34}
 \begin{equation*}
 \det \left(\begin{array}{c c} A & B \\ C & D \end{array}\right) = \det (A D - A C A ^ {- 1} B) = (\det A) \cdot \det (D - C A ^ {- 1} B).
 \end{equation*}
@@ -934,6 +938,7 @@ M \left( \begin{array}{c c c} i _ {1} & \dots & i _ {k} \\ j _ {1} & \dots & j _
 \begin{equation*}
 \det \left(\begin{array}{c c} A & B \\ C & D \end{array}\right) = \left\{ \begin{array}{l l} \det (A D - C B), & \IfLabel\; \quad A C = C A, \\ \det (D A - C B), & \IfLabel\; \quad A B = B A. \end{array} \right.
 \end{equation*}
+\end{BookExercises}
 \setcounter{section}{3}
 \section[\BookHeading{行列式理论的构造}{行列式理论的构造}]{行列式理论的构造}
 \BookSectionLabel{book:section:3:4}
@@ -950,7 +955,7 @@ M \left( \begin{array}{c c c} i _ {1} & \dots & i _ {k} \\ j _ {1} & \dots & j _
 
 1.3) \(\mathcal{D}(E) = 1\)。
 
-我们已经看到，条件 1.1)–1.3) 唯一确定了函数 \(D\)，它就是第 \ref{book:section:3:1} 节的完全展开公式 \eqref{book:equation:3:1:3:1} 所定义的函数 \(\det\)。现在只需给出 \(\mathcal{D}({}^{t}A)=\mathcal{D}(A)\) 的独立证明。若有兴趣，第 \ref{book:section:3:1} 节的公式 \eqref{book:equation:3:1:3:1} 本身也可以从这些条件推出。\BookMarginHint{24}
+我们已经看到，条件 1.1)–1.3) 唯一确定了函数 \(D\)，它就是第 \ref{book:section:3:1} 节的完全展开公式 \eqref{book:equation:3:1:3:1} 所定义的函数 \(\det\)。现在只需给出 \(\mathcal{D}({}^{t}A)=\mathcal{D}(A)\) 的独立证明。若有兴趣，第 \ref{book:section:3:1} 节的公式 \eqref{book:equation:3:1:3:1} 本身也可以从这些条件推出。\BookMarginHint{35}
 
 \setcounter{subsection}{1}
 \par\noindent\refstepcounter{subsection}\label{book:subsection:3:4:2}
@@ -964,7 +969,7 @@ M \left( \begin{array}{c c c} i _ {1} & \dots & i _ {k} \\ j _ {1} & \dots & j _
 
 2.3) \(\mathcal{D}(E) = 1\)。
 
-依次验证以下结论。\BookMarginHint{25}
+依次验证以下结论。\BookMarginHint{36}
 
 \BookHangingLabel{0}{a)}对矩阵 \(A\) 的行施行第 (II) 类初等变换，\(\mathcal{D}(A)\) 的值保持不变。
 
@@ -983,7 +988,7 @@ M \left( \begin{array}{c c c} i _ {1} & \dots & i _ {k} \\ j _ {1} & \dots & j _
 \end{equation*}
 这里 \(M_{ij}\) 是矩阵 \(A\) 中元素 \(a_{ij}\) 对应的子式，即行列式 \(\mathcal{D}(\bar{A})\)，其中矩阵 \(\overline{A}\) 的阶数为 \(n-1\)，由 \(A\) 删去第 \(i\) 行和第 \(j\) 列而得。这样就以沿第一列展开的公式作为出发点，该公式是第 \ref{book:section:3:2} 节定理 \ref{book:statement:3:2:theorem:1} 的特例。
 
-对 \(n\) 作归纳。由低阶行列式 \(M_{ij}\) 满足性质 1.1)–1.3)，证明函数 \(D\) 对 \(n\) 阶矩阵也满足这些性质。这个论证并不复杂，可以借此练习正确使用归纳法。\BookMarginHint{26}详情可参阅 1977 年出版的教材《代数学引论》。
+对 \(n\) 作归纳。由低阶行列式 \(M_{ij}\) 满足性质 1.1)–1.3)，证明函数 \(D\) 对 \(n\) 阶矩阵也满足这些性质。这个论证并不复杂，可以借此练习正确使用归纳法。\BookMarginHint{37}详情可参阅 1977 年出版的教材《代数学引论》。
 
 \setcounter{subsection}{3}
 \par\noindent\refstepcounter{subsection}\label{book:subsection:3:4:4}
@@ -1038,17 +1043,21 @@ A = P \left(\begin{array}{c c} E _ {r} & 0 \\ 0 & 0 \end{array}\right) Q, \qquad
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
-\OriginalAnchor{133}
+\begin{BookExercises}
+\OriginalAnchor{133}%
 \BookExerciseStart{1}{}{book:statement:3:4:exercise:1}（J. Browkin，波兰）\footnote{\label{trnote:browkin-determinant-source}译者注。 J. Browkin 是波兰数学家 Jerzy Browkin。柯斯特利金 1994 年版第 154 页已将本题署于他名下。本题把行列式在对角矩阵上的取值推广为任意函数。相关讨论见 J. Browkin，\textquotedblleft{}O wprowadzeniu pojęcia wyznacznika na wykładzie algebry liniowej\textquotedblright{}，\emph{Wiadomości Matematyczne} 22（1979），第 115–123 页。尚未核实本题是否曾以同样的形式单独发表。}设 \(f: \mathbb{R} \to \mathbb{R}\) 是满足 \(f(0) = 0\) 的任意函数。
 
 \BookExerciseContinue{}证明存在唯一的函数 \(\mathcal{D}: M_{n}(\mathbb{R}) \to \mathbb{R}\)，具有以下性质。
 
-\BookHangingLabel{3}{i)}若 \(A\) 有一列全为零，则 \(\mathcal{D}(A)=0;\)
+\BookExercisePart{i)}若 \(A\) 有一列全为零，则 \(\mathcal{D}(A)=0;\)
 
-\BookHangingLabel{3}{ii)}若 \(A'\) 由 \(A\) 经一次第 (II) 类初等列变换得到，则 \(\mathcal{D}(A') = \mathcal{D}(A)\)。
+\BookExercisePart{ii)}若 \(A'\) 由 \(A\) 经一次第 (II) 类初等列变换得到，则 \(\mathcal{D}(A') = \mathcal{D}(A)\)。
 
-\BookHangingLabel{3}{iii)}若 \(A = \operatorname{diag}(\lambda, 1, 1, \dots, 1)\) 是对角矩阵，则 \(\mathcal{D}(A) = f(\lambda)\)。
+\BookExercisePart{iii)}若 \(A = \operatorname{diag}(\lambda, 1, 1, \dots, 1)\) 是对角矩阵，则 \(\mathcal{D}(A) = f(\lambda)\)。
 
 \BookExerciseContinue{}取 \(f(\lambda) = \lambda\) 就得到 \(\mathcal{D}=\det\)。允许自由选取 \(f\)，在其他应用中也很有用。
 
 \BookExerciseStart{2}{}{book:statement:3:4:exercise:2}请给出函数 \(\det\) 的其他公理化刻画，并证明这些刻画成立。
+
+\setcounter{chapter}{3}
+\end{BookExercises}

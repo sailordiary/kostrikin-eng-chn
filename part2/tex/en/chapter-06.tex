@@ -519,6 +519,7 @@ Formulas \eqref{book:equation:6:1:21:1} and \eqref{book:equation:6:1:22:1} are u
 
 \subsubsection*{EXERCISES}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{EXERCISES}{EXERCISES}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:6:1:exercise:1}\emph{Kronecker delta.} Verify that \(\delta_i^j\) is the element of \(\mathbb{T}_1^1(V)\) that represents the identity map from \(V\) to itself.
 
 \BookExerciseStart{2}{}{book:statement:6:1:exercise:2}\emph{Metric tensor.} Let \(V=\langle\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\rangle_{\mathbb{R}}\) be a Euclidean vector space with inner product given by the positive definite bilinear form
@@ -548,7 +549,7 @@ Formulas \eqref{book:equation:6:1:21:1} and \eqref{book:equation:6:1:22:1} are u
 \BookExerciseContinue{}defines an isomorphism of \(\mathbb{C}\otimes V\) with \(V^{\mathbb{C}}\).\footnote{Translator’s note. The original printed \(\mathbb R\otimes V\) in place of \(\mathbb C\otimes_{\mathbb R}V\) as the domain of the displayed map.}
 
 \BookExerciseContinue{}More generally, let \(\mathfrak{K}\) be a subfield of the field \(\mathfrak{L}\), and let \(V\) be a vector space over \(\mathfrak{K}\). First regard \(\mathfrak{L}\) as a vector space over \(\mathfrak{K}\) and form the tensor
-\OriginalAnchor{272}
+\OriginalAnchor{272}%
 product \(\mathfrak{L}\otimes_{\mathfrak{K}}V\). Then give it the structure of a vector space over \(\mathfrak{L}\) by defining multiplication by scalars \(a\in\mathfrak{L}\) by the formula
 
 \begin{equation*}
@@ -573,7 +574,7 @@ a(b\otimes\mathbf{x})=(ab)\otimes\mathbf{x},\qquad a,b\in\mathfrak{L},\qquad\mat
 \BookExerciseContinue{}with the block matrix (20).
 
 \BookExerciseStart{7}{}{book:statement:6:1:exercise:7}Prove formula \eqref{book:equation:6:1:22:1} for square matrices \(A\) and \(B\) of orders \(n\) and \(m\), respectively, with complex entries, using the fact that they can be put in triangular form.
-
+\end{BookExercises}
 \section[\BookHeading{Contraction, symmetrization, and alternation of tensors}{Contraction, symmetrization, and alternation of tensors}]{Contraction, symmetrization, and alternation of tensors}
 \BookSectionLabel{book:section:6:2}
 \refstepcounter{subsection}\label{book:subsection:6:2:1}
@@ -1230,6 +1231,7 @@ In general, the subspaces in \eqref{book:equation:6:2:8:2} are not closed under 
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:6:2:exercise:1}\emph{Raising and lowering indices.} As before, let \((V,g)\) be a Euclidean vector space and let \(T\) be a tensor of type \((p,q)\) with coordinates \(T_{i_1 i_2\ldots i_p}^{j_1 j_2\ldots j_q}\). Form the tensor with coordinates \(\sum_k g^{ik}T_{k i_2\ldots i_p}^{j_1 j_2\ldots j_q}\), relabel the index \(i\) of those coordinates as \(i_1\), and set
 
 \begin{equation*}
@@ -1237,7 +1239,7 @@ T_{i_2\ldots i_p}^{i_1 j_1 j_2\ldots j_q}
 =\sum_k g^{i_1 k}T_{k i_2\ldots i_p}^{j_1 j_2\ldots j_q}.
 \end{equation*}
 \BookExerciseContinue{}The tensor on the left-hand side is said to be obtained from \(T\) by \emph{raising the index} \(i_1\). The operation of \emph{lowering an index} using
-\OriginalAnchor{285}
+\OriginalAnchor{285}%
 the metric tensor \(G\) is defined analogously. For example,
 
 \begin{equation*}
@@ -1272,7 +1274,7 @@ g^{ik}g^{jl}g_{kl}=g^{ij},\qquad g_{ik}g_{jl}g^{kl}=g_{ij}.
 \BookExerciseStart{2}{}{book:statement:6:2:exercise:2}Let \(\dim V>1\). Show that \(\mathbb{T}(V)\) is a noncommutative ring without zero divisors. The only invertible elements of \(\mathbb{T}(V)\) are the nonzero scalars.
 
 \BookExerciseStart{3}{}{book:statement:6:2:exercise:3}Compute the tensor invariants \(J_2\) and \(J_3\) in Example \ref{book:statement:6:2:example:2} explicitly.
-
+\end{BookExercises}
 \section[\BookHeading{Exterior algebra}{Exterior algebra}]{Exterior algebra}
 \BookSectionLabel{book:section:6:3}
 \refstepcounter{subsection}\label{book:subsection:6:3:1}
@@ -1847,6 +1849,7 @@ Now let \(\mathbb{P}^3=\mathbb{P}(V)\) be the three-dimensional projective space
 \OriginalAnchor{296}
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:6:3:exercise:1}Let \(V=\mathbb{R}^n\) be the real vector space spanned by the column vectors \(A^{(1)},\ldots,\allowbreak A^{(n)}\), and let \(B\) be an arbitrary column vector. Show that the components \(\lambda_k\) of the solution to the vector equation
 
 \begin{equation*}
@@ -1874,9 +1877,9 @@ Z=\sum_{k=0}^{n}Z_k\qquad (Z_k\in\Lambda^k(V))
 
 \BookExerciseContinue{}Prove the following.
 
-\BookHangingLabel{2}{(a)}The element \(Z\) is invertible, meaning that \(Z^{-1}\) exists, if and only if \(Z_{(0)}\ne 0\).
+\BookExercisePart{(a)}The element \(Z\) is invertible, meaning that \(Z^{-1}\) exists, if and only if \(Z_{(0)}\ne 0\).
 
-\BookLabelledDisplay{2}{(b)}{%
+\BookExercisePartDisplay{(b)}{%
 Z\in\mathcal{Z}\bigl(\Lambda(V)\bigr)\Longleftrightarrow
 \begin{cases}
 Z_{2i-1}=0\ \ForLabel\ i=1,\ldots,m,\ \IfLabel\ n=2m,\\
@@ -1913,8 +1916,8 @@ B_p(\mathbf{x}_1\wedge\ldots\wedge\mathbf{x}_p,\,
 
 \BookExerciseStart{5}{}{book:statement:6:3:exercise:5}An \emph{orientation} of an \(n\)-dimensional Euclidean vector space \((V,(*\mid *))\) is an element \(d\in\Lambda^n(V)\) such that \((d\mid d)^{\wedge n}=1\).
 
-\OriginalAnchor{297}
+\OriginalAnchor{297}%
 \BookExerciseContinue{}Now let \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) and \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\) be two bases of \(V\). They are said to have \emph{the same orientation} if the determinant of the change-of-basis matrix from one to the other is positive. The order of the basis vectors matters here. The ordered bases of \(V\) fall into exactly two classes, with the same orientation within each class and different, or opposite, orientations across classes. The choice of one of these classes is called an \emph{orientation} of \(V\).
 
 \BookExerciseContinue{}Is there any connection between these two definitions of orientation?
-
+\end{BookExercises}

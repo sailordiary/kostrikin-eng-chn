@@ -1,7 +1,7 @@
 \chapter[\BookHeading{线性算子}{线性算子}]{线性算子}
 \label{book:chapter:2}
 \OriginalAnchor{060}
-研究向量空间，往往要从它们之间的线性映射着手。物理三维空间 \(\mathbb{R}_{\Phi}^{3}\) 中的旋转、反射和\Term{位似}{homothety}，以及分析中的微分和积分运算，都是例子。我们先来研究线性映射最一般的性质。
+研究向量空间，往往要从它们之间的线性映射着手。物理三维空间 \(\mathbb{R}_{\Phi}^{3}\) 中的旋转、反射和位似，以及分析中的微分和积分运算，都是例子。我们先来研究线性映射最一般的性质。
 
 \section[\BookHeading{向量空间的线性映射}{向量空间的线性映射}]{向量空间的线性映射}
 \BookSectionLabel{book:section:2:1}
@@ -9,7 +9,7 @@
 \label{book:subsection:2:1:1}
 我们知道（见 [IA~I，第 2 章第 3 节]），每个 \(m\times n\) 矩阵 \(A\) 都对应一个线性映射 \(\varphi_A\colon\mathbb{R}^n\to\mathbb{R}^m\)。把该映射的基本性质抽象出来，就得到下面的一般定义。
 
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:2:1:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 设 \(V,W\) 是两个向量空间，维数分别为 \(n,m\)，二者都定义在同一个域 \(\mathfrak{K}\) 上。若映射 \(f\colon V\to W\) 满足下列等式，就称它为线性映射。
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:2:1:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 设 \(V,W\) 是两个向量空间，维数分别为 \(n,m\)，二者都定义在同一个域 \(\mathfrak{K}\) 上。若映射 \(f\colon V\to W\) 满足下列等式，就称它为\Term{线性映射}{linear map}。
 \begin{equation*}
 f(\mathbf{x}+\mathbf{y})=f(\mathbf{x})+f(\mathbf{y}),\qquad f(\lambda\mathbf{x})=\lambda f(\mathbf{x}).
 \end{equation*}
@@ -25,7 +25,7 @@ f(\mathbf{x}+\mathbf{y})=f(\mathbf{x})+f(\mathbf{y}),\qquad f(\lambda\mathbf{x})
 \begin{equation*}
 \operatorname{Ker}f=\{\mathbf{v}\in V\mid f(\mathbf{v})=\mathbf{0}\}
 \end{equation*}
-另一个是它的\Term{像}{image}
+另一个是它的像
 \begin{equation*}
 \operatorname{Im}f=\{\mathbf{w}\in W\mid \mathbf{w}=f(\mathbf{v})\ \ForSome\ \mathbf{v}\in V\}.
 \end{equation*}
@@ -134,7 +134,7 @@ M_{f\circ g}=M_f M_g.
 \label{book:subsection:2:1:3}
 下列定理成立。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:1:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设 \(V\) 是域 \(\mathfrak{K}\) 上的\Term{有限维向量空间}{finite-dimensional vector space}，\(f\colon V\to W\) 为线性映射。那么 \(\operatorname{Ker}f\) 和 \(\operatorname{Im}f\) 都是有限维的，并且}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:1:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设 \(V\) 是域 \(\mathfrak{K}\) 上的有限维向量空间，\(f\colon V\to W\) 为线性映射。那么 \(\operatorname{Ker}f\) 和 \(\operatorname{Im}f\) 都是有限维的，并且\BookMarginHint{10}}
 \begin{equation*}
 \dim\operatorname{Ker}f+\dim\operatorname{Im}f=\dim V.
 \end{equation*}
@@ -159,7 +159,8 @@ f\biggl(\sum_{i=1}^n\alpha_i\mathbf{e}_i\biggr)=\sum_{i=k+1}^n\alpha_i f(\mathbf
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
-\BookExerciseNumber{2.1.1}{\textbf{1.}} 把坐标列 \(X=[x_1,x_2,x_3,x_4]\) 写成矩阵 \(\begin{pmatrix}x_1&x_2\\x_3&x_4\end{pmatrix}\in M_2(\mathfrak{K})\)，再取一个固定的矩阵 \(A=\begin{pmatrix}a_1&a_2\\a_3&a_4\end{pmatrix}\in M_2(\mathfrak{K})\)，就可定义下列两个线性变换。
+\begin{BookExercises}
+\BookExerciseStart{1}{}{book:statement:2:1:exercise:1}把坐标列 \(X=[x_1,x_2,x_3,x_4]\) 写成矩阵 \(\begin{pmatrix}x_1&x_2\\x_3&x_4\end{pmatrix}\in M_2(\mathfrak{K})\)，再取一个固定的矩阵 \(A=\begin{pmatrix}a_1&a_2\\a_3&a_4\end{pmatrix}\in M_2(\mathfrak{K})\)，就可定义下列两个线性变换。
 \begin{equation*}
 f_L\colon X\mapsto A\begin{pmatrix}x_1&x_2\\x_3&x_4\end{pmatrix}=\begin{pmatrix}x'_1&x'_2\\x'_3&x'_4\end{pmatrix}=X',
 \end{equation*}
@@ -173,25 +174,25 @@ f_R\colon X\mapsto\begin{pmatrix}x_1&x_2\\x_3&x_4\end{pmatrix}A=\begin{pmatrix}x
 M_{f_L}=\begin{pmatrix}a_1&0&a_2&0\\0&a_1&0&a_2\\a_3&0&a_4&0\\0&a_3&0&a_4\end{pmatrix},\qquad
 M_{f_R}=\begin{pmatrix}a_1&a_3&0&0\\a_2&a_4&0&0\\0&0&a_1&a_3\\0&0&a_2&a_4\end{pmatrix}.
 \end{equation*}
-\BookExerciseNumber{2.1.2}{\textbf{2.}} 验证下列映射均为线性映射。
+\BookExerciseStart{2}{}{book:statement:2:1:exercise:2}验证下列映射均为线性映射。
 
-\BookHangingLabel{3}{a)}\(V\) 是向量空间，\(W=V/L\) 是商空间，\(f\) 把每个向量 \(\mathbf{x}\in V\) 映到陪集 \(\overline{\mathbf{x}}=\mathbf{x}+L\)。
+\BookExercisePart{a)}\(V\) 是向量空间，\(W=V/L\) 是商空间，\(f\) 把每个向量 \(\mathbf{x}\in V\) 映到陪集 \(\overline{\mathbf{x}}=\mathbf{x}+L\)。
 
-\BookHangingLabel{3}{b)}\(f\colon P_n\to P_n\) 是由 \(f(u(t))=tu'(t)-u(t)\) 定义的映射。
+\BookExercisePart{b)}\(f\colon P_n\to P_n\) 是由 \(f(u(t))=tu'(t)-u(t)\) 定义的映射。
 
 求 \(\operatorname{Ker}f\)，并计算 \(\operatorname{rank}f\)。
 
-\BookExerciseNumber{2.1.3}{\textbf{3.}} 设 \(f_C\colon X\mapsto C^{-1}XC\) 由非奇异矩阵 \(C\in M_n(\mathfrak{K})\) 定义。证明它是 \(M_n(\mathfrak{K})\) 上的线性映射，并且具有性质 \(f_C(XY)=f_C(X)f_C(Y)\)。
-
+\BookExerciseStart{3}{}{book:statement:2:1:exercise:3}设 \(f_C\colon X\mapsto C^{-1}XC\) 由非奇异矩阵 \(C\in M_n(\mathfrak{K})\) 定义。证明它是 \(M_n(\mathfrak{K})\) 上的线性映射，并且具有性质 \(f_C(XY)=f_C(X)f_C(Y)\)。
+\end{BookExercises}
 \section[\BookHeading{线性算子代数}{线性算子代数}]{线性算子代数}
 \BookSectionLabel{book:section:2:2}
 \subsection[\BookHeading{定义与例子}{定义与例子}]{定义与例子}
 \label{book:subsection:2:2:1}
-暂且设基域 \(\mathfrak{K}\) 是任意的。当 \(W=V\) 时，向量空间 \(\mathcal{L}(V,W)\) 自然可以记作 \(\mathcal{L}(V)\)（也可记作 \(\operatorname{End}V\)），它的元素通常称为线性算子或线性变换。鉴于“线性变换”一词有多种含义（它更多地与\CJKglue
+暂且设基域 \(\mathfrak{K}\) 是任意的。当 \(W=V\) 时，向量空间 \(\mathcal{L}(V,W)\) 自然可以记作 \(\mathcal{L}(V)\)（也可记作 \(\operatorname{End}V\)），它的元素通常称为\Term{线性算子}{linear operator}或线性变换。鉴于“线性变换”一词有多种含义（它更多地与\CJKglue
 \OriginalAnchor{065}%
 向量的坐标有关，而较少涉及向量空间本身），我们采用前一个术语。下文用大写花体拉丁字母 \(\mathcal{A}\)、\(\mathcal{B}\)、\(\mathcal{C}\)、\(\mathcal{D}\)、……表示线性算子，在某组基 \((\mathbf{e}_i)\)（取自空间 \(V\)）下与之对应的矩阵，则用大写印刷体字母 \(A\)、\(B\)、\(C\)、\(D\)、……表示。改用另一组（带撇的）基 \((\mathbf{e}'_i)\) 下，同样的算子 \(\mathcal{A}\)、\(\mathcal{B}\)、……对应于矩阵 \(A'\)、\(B'\)、……。线性算子 \(\mathcal{E}=\mathrm{Id}\) 的矩阵为 \(E=(\delta_{ij})\)，它始终表示\emph{恒等}（\emph{单位}）映射 \(\mathbf{x}\mapsto\mathbf{x}\)。通常，算子 \(\mathcal{A}\) 作用于向量 \(\mathbf{x}\) 的结果直接记作 \(\mathcal{A}\mathbf{x}\)（较少写作 \(\mathcal{A}(\mathbf{x})\)）。
 
-如果线性算子 \(\mathcal{B}\) 与算子 \(\mathcal{A}\) 满足 \(\mathcal{AB}=\mathcal{BA}=\mathcal{E}\)，就称前者为后者的\Term{逆算子}{inverse operator}。由已知的一般结果（见 [IA~I，第 1 章第 5 节]），\(\mathcal{A}\) 的逆算子若存在，便是唯一的，记为 \(\mathcal{A}^{-1}\)。在有限维情形，根据第 \ref{book:section:2:1} 节定理 \ref{book:statement:2:1:theorem:4} 的\hyperref[book:statement:2:1:corollary:unnumbered]{推论}，\(\mathcal{A}^{-1}\) 存在当且仅当 \(\operatorname{Ker}\mathcal{A}=0\)，也等价于 \(\dim V=\dim\operatorname{Im}\mathcal{A}\)。一般地，核的维数 \(\dim\operatorname{Ker}\mathcal{A}\) 称为算子 \(\mathcal{A}\) 的\Term{核的维数}{nullity}。因此，在有限维空间上，算子可逆当且仅当其核的维数为零。例如，在有限维情形下，若方程 \(\mathcal{A}\mathbf{x}=\mathbf{b}\) 对每个 \(\mathbf{b}\) 都有解，那么算子 \(\mathcal{A}\) 就有逆算子。再回顾一下，在有限维情形下，\(\operatorname{rank}\mathcal{A}=\dim\operatorname{Im}\mathcal{A}=\dim V-\dim\operatorname{Ker}\mathcal{A}\) 就是算子 \(\mathcal{A}\) 的秩。用矩阵的语言来表述时，这些概念和条件我们已经熟悉。不过，线性算子的概念更为基本，因为它与基的选取无关。
+如果线性算子 \(\mathcal{B}\) 与算子 \(\mathcal{A}\) 满足 \(\mathcal{AB}=\mathcal{BA}=\mathcal{E}\)，就称前者为后者的\Term{逆算子}{inverse operator}。由已知的一般结果（见 [IA~I，第 1 章第 5 节]），\(\mathcal{A}\) 的逆算子若存在，便是唯一的，记为 \(\mathcal{A}^{-1}\)。在有限维情形，根据第 \ref{book:section:2:1} 节定理 \ref{book:statement:2:1:theorem:4} 的\hyperref[book:statement:2:1:corollary:unnumbered]{推论}，\(\mathcal{A}^{-1}\) 存在当且仅当 \(\operatorname{Ker}\mathcal{A}=0\)，也等价于 \(\dim V=\dim\operatorname{Im}\mathcal{A}\)。一般地，核的维数 \(\dim\operatorname{Ker}\mathcal{A}\) 称为算子 \(\mathcal{A}\) 的核的维数。因此，在有限维空间上，算子可逆当且仅当其核的维数为零。例如，在有限维情形下，若方程 \(\mathcal{A}\mathbf{x}=\mathbf{b}\) 对每个 \(\mathbf{b}\) 都有解，那么算子 \(\mathcal{A}\) 就有逆算子。再回顾一下，在有限维情形下，\(\operatorname{rank}\mathcal{A}=\dim\operatorname{Im}\mathcal{A}=\dim V-\dim\operatorname{Ker}\mathcal{A}\) 就是算子 \(\mathcal{A}\) 的秩。用矩阵的语言来表述时，这些概念和条件我们已经熟悉。不过，线性算子的概念更为基本，因为它与基的选取无关。
 
 下面举几个线性算子的例子。
 
@@ -208,7 +209,7 @@ M_{f_R}=\begin{pmatrix}a_1&a_3&0&0\\a_2&a_4&0&0\\0&0&a_1&a_3\\0&0&a_2&a_4\end{pm
 \end{equation*}
 \BookStatementStart\BookNumberedStatement{example}{book:statement:2:2:example:4}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。} 设 \(V=U\oplus W\) 是向量子空间的直和。设 \(\mathbf{x}=\mathbf{x}_U+\mathbf{x}_W\) 是一个向量的分解，其分量满足 \(\mathbf{x}_U\in U\)、\(\mathbf{x}_W\in W\)，且 \(\mathcal{P}\mathbf{x}=\mathbf{x}_U\)，则称 \(\mathcal{P}\) 为到向量子空间 \(U\) 的\Term{投影算子}{projection operator}，或称\emph{投影}，方向平行于 \(W\)（或说\emph{沿着} \(W\)）。注意 \(\mathcal{P}^2=\mathcal{P}\)。
 
-\BookStatementStart\BookNumberedStatement{example}{book:statement:2:2:example:5}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。} \(P_n=\langle 1,t,\ldots,\allowbreak t^{n-1}\rangle\) 是次数 \(\leqslant n-1\) 的多项式在 \(\mathfrak{K}\) 上构成的空间，\(\mathcal{D}_t=d/dt\) 是对 \(t\) 求导的\Term{微分算子}{differentiation operator}，其作用为 \(\mathcal{D}_t\cdot f(t)=f'(t)\)。
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:2:example:5}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。} \(P_n=\langle 1,t,\ldots,\allowbreak t^{n-1}\rangle\) 是次数 \(\leqslant n-1\) 的多项式在 \(\mathfrak{K}\) 上构成的空间，\(\mathcal{D}_t=d/dt\) 是对 \(t\) 求导的微分算子，其作用为 \(\mathcal{D}_t\cdot f(t)=f'(t)\)。
 
 对公式
 \begin{equation}\label{book:equation:2:2:1:1}
@@ -250,9 +251,9 @@ M_{f_R}=\begin{pmatrix}a_1&a_3&0&0\\a_2&a_4&0&0\\0&0&a_1&a_3\\0&0&a_2&a_4\end{pm
 \begin{equation*}\label{book:equation:2:2:3-prime-prime-prime:1}
 \lambda(\mathcal{AB})=(\lambda\mathcal{A})\mathcal{B}=\mathcal{A}(\lambda\mathcal{B}).\tag{3\ensuremath{^{\prime\prime\prime}}}
 \end{equation*}
-可见，线性算子的集合 \(\mathcal{L}(V)\) 既是域 \(\mathfrak{K}\) 上的向量空间（\eqref{book:equation:2:2:3-prime:1} 中的前四个关系），又是\Term{结合环}{associative ring}（接下来的三个关系 \eqref{book:equation:2:2:3-prime-prime:1}）。最后一个混合关系 \eqref{book:equation:2:2:3-prime-prime-prime:1} 还说明了数乘与\Term{算子复合}{composition of operators}之间的联系。
+可见，线性算子的集合 \(\mathcal{L}(V)\) 既是域 \(\mathfrak{K}\) 上的向量空间（\eqref{book:equation:2:2:3-prime:1} 中的前四个关系），又是结合环（接下来的三个关系 \eqref{book:equation:2:2:3-prime-prime:1}）。最后一个混合关系 \eqref{book:equation:2:2:3-prime-prime-prime:1} 还说明了数乘与算子复合之间的联系。
 
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:2:2:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 设环 \(K\) 同时是域 \(\mathfrak{K}\) 上的向量空间，且等式 \(\lambda(ab)=(\lambda a)b=a(\lambda b)\) 对所有 \(\lambda\in\mathfrak{K}\) 和 \(a,b\in K\) 成立，则称此环为 \(\mathfrak{K}\) 上的\emph{代数}。\(K\) 作为向量空间的维数称为\emph{代数 \(K\) 在 \(\mathfrak{K}\) 上的维数}。任何向量子空间 \(L\subset K\)，若对 \(K\) 中的乘法封闭（\(L\cdot L\subseteq L\)），就称为代数 \(K\) 的\Term{子代数}{subalgebra}。
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:2:2:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 设环 \(K\) 同时是域 \(\mathfrak{K}\) 上的向量空间，且等式 \(\lambda(ab)=(\lambda a)b=a(\lambda b)\) 对所有 \(\lambda\in\mathfrak{K}\) 和 \(a,b\in K\) 成立，则称此环为 \(\mathfrak{K}\) 上的\Term{代数}{algebra}。\(K\) 作为向量空间的维数称为\emph{代数 \(K\) 在 \(\mathfrak{K}\) 上的维数}。任何向量子空间 \(L\subset K\)，若对 \(K\) 中的乘法封闭（\(L\cdot L\subseteq L\)），就称为代数 \(K\) 的\Term{子代数}{subalgebra}。
 
 说到代数，通常指满足 \((ab)c=a(bc)\) 的\Term{结合代数}{associative algebra}，并带有单位元 \(1\)，即 \(1\cdot x=x\) 对 \(x\in K\) 成立。代数 \(\mathcal{L}(V)\) 由 \(V\) 上的线性算子构成，正是这种代数。代数的矩阵版本 \(M_n(\mathfrak{K})\)（对应于 \(\mathcal{L}(V)\)）曾在 [IA~I，第 2 章第 3 节] 中出现，\allowbreak
 \OriginalAnchor{067}%
@@ -276,7 +277,7 @@ M_{f_R}=\begin{pmatrix}a_1&a_3&0&0\\a_2&a_4&0&0\\0&0&a_1&a_3\\0&0&a_2&a_4\end{pm
 \end{equation*}
 即 \(c_{ij}=\sum_k a_{ik}b_{kj}\)，且 \((c_{ij})=AB\)。
 
-在应用中最值得关注的环是代数。多项式代数 \(\mathfrak{K}[t]\) 是无限维结合代数最简单的例子。由式 \eqref{book:equation:2:2:2:1} 可知，结合代数 \(\mathcal{L}(V)\) 的维数为 \(n^2\)，其中 \(n=\dim V\)。在这个代数中，尤其值得一提的是由单个算子生成的子代数。具体地说，如果 \(\mathcal{A}\) 是线性算子，则由它生成的子代数 \(\mathfrak{K}[\mathcal{A}]\) 是同时包含 \(\mathcal{A}\) 和\Term{单位算子}{identity operator} \(\mathcal{E}\) 的最小子代数。子代数 \(\mathfrak{K}[\mathcal{A}]\) 的元素是算子 \(\mathcal{A}\) 的所有幂\footnote{译者注。 原书在定义生成子代数时遗漏了单位算子。按前面的定义，当 \(\mathcal A=0\) 时，零子代数也包含 \(\mathcal A\)，但 \(\mathfrak K[0]\) 含有 \(\mathcal E\)。}
+在应用中最值得关注的环是代数。多项式代数 \(\mathfrak{K}[t]\) 是无限维结合代数最简单的例子。由式 \eqref{book:equation:2:2:2:1} 可知，结合代数 \(\mathcal{L}(V)\) 的维数为 \(n^2\)，其中 \(n=\dim V\)。在这个代数中，尤其值得一提的是由单个算子生成的子代数。具体地说，如果 \(\mathcal{A}\) 是线性算子，则由它生成的子代数 \(\mathfrak{K}[\mathcal{A}]\) 是同时包含 \(\mathcal{A}\) 和单位算子 \(\mathcal{E}\) 的最小子代数。子代数 \(\mathfrak{K}[\mathcal{A}]\) 的元素是算子 \(\mathcal{A}\) 的所有幂\footnote{译者注。 原书在定义生成子代数时遗漏了单位算子。按前面的定义，当 \(\mathcal A=0\) 时，零子代数也包含 \(\mathcal A\)，但 \(\mathfrak K[0]\) 含有 \(\mathcal E\)。}
 \begin{equation*}
 \mathcal{A}^0=\mathcal{E},\quad \mathcal{A},\quad \mathcal{A}^2=\mathcal{AA},\quad
 \ldots,\quad \mathcal{A}^k=\underbrace{\mathcal{AA}\ldots\mathcal{A}}_{k},\quad \ldots,
@@ -298,44 +299,44 @@ f(\mathcal{A})\mathbf{x}=a_0\mathcal{A}^m\mathbf{x}+a_1\mathcal{A}^{m-1}\mathbf{
 f(\mathcal{A})\cdot g(\mathcal{A})=g(\mathcal{A})\cdot f(\mathcal{A})
 \end{equation*}
 \OriginalAnchor{068}
-（这是各次幂可交换的结果：\(\mathcal{A}^k\cdot\mathcal{A}^l=\mathcal{A}^{k+l}=\mathcal{A}^l\cdot\mathcal{A}^k\)）。它的维数是多少？\BookMarginHint{8}后面将看到，总有
+（这是各次幂可交换的结果：\(\mathcal{A}^k\cdot\mathcal{A}^l=\mathcal{A}^{k+l}=\mathcal{A}^l\cdot\mathcal{A}^k\)）。它的维数是多少？\BookMarginHint{11}后面将看到，总有
 \begin{equation}\label{book:equation:2:2:5:1}
 \dim\mathfrak{K}[\mathcal{A}]\leqslant\dim V.
 \end{equation}
 这是一个比较微妙的结果。我们先作几点初步说明。
 
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:2:2:definition:2}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 如果多项式 \(f(t)\) 对线性算子 \(\mathcal{A}\) 满足 \(f(\mathcal{A})=\mathcal{O}\)，就说前者\emph{零化}后者。首一的（即首项系数为 \(1\) 的）多项式中，零化 \(\mathcal{A}\) 且次数最小的，称为算子 \(\mathcal{A}\) 的\Term{最小多项式}{minimal polynomial}。
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:2:2:definition:2}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 如果多项式 \(f(t)\) 对线性算子 \(\mathcal{A}\) 满足 \(f(\mathcal{A})=\mathcal{O}\)，就说前者\emph{零化}后者。首一的（即首项系数为 \(1\) 的）多项式中，零化 \(\mathcal{A}\) 且次数最小的，称为算子 \(\mathcal{A}\) 的\textbf{极小多项式}（minimal polynomial，又称最小多项式）。
 
 设
 \begin{equation}\label{book:equation:2:2:6:1}
 \mu_{\mathcal{A}}(t)=t^m+\mu_1t^{m-1}+\ldots+\mu_{m-1}t+\mu_m
 \end{equation}
-是线性算子 \(\mathcal{A}\) 的最小多项式。那么各算子 \(\mathcal{E},\mathcal{A},\mathcal{A}^2,\ldots,\allowbreak \mathcal{A}^{m-1}\) 线性无关，因为若存在非平凡关系 \(\sum_{i=0}^{m-1}\lambda_i\mathcal{A}^i=\mathcal{O}\)，就意味着多项式 \(\sum_{i=0}^{m-1}\lambda_it^i\) 零化 \(\mathcal{A}\)，尽管它的次数小于 \(m\)。反过来，如果 \(\mathcal{E},\mathcal{A},\mathcal{A}^2,\ldots,\allowbreak \mathcal{A}^{m-1}\) 作为空间 \(\mathcal{L}(V)\) 中的向量是线性无关的，而算子 \(\mathcal{A}^m\) 已能由它们线性表出，那么 \(m\) 就是 \(\mathcal{A}\) 的最小多项式的次数。\(m\) 的存在性可由包含关系 \(\mathfrak{K}[\mathcal{A}]\subset\mathcal{L}(V)\) 直接看出。由于 \(\dim\mathcal{L}(V)=n^2\)，所以 \(m\leqslant n^2\)。这样就证明了下述结论的一部分。
+是线性算子 \(\mathcal{A}\) 的极小多项式。那么各算子 \(\mathcal{E},\mathcal{A},\mathcal{A}^2,\ldots,\allowbreak \mathcal{A}^{m-1}\) 线性无关，因为若存在非平凡关系 \(\sum_{i=0}^{m-1}\lambda_i\mathcal{A}^i=\mathcal{O}\)，就意味着多项式 \(\sum_{i=0}^{m-1}\lambda_it^i\) 零化 \(\mathcal{A}\)，尽管它的次数小于 \(m\)。反过来，如果 \(\mathcal{E},\mathcal{A},\mathcal{A}^2,\ldots,\allowbreak \mathcal{A}^{m-1}\) 作为空间 \(\mathcal{L}(V)\) 中的向量是线性无关的，而算子 \(\mathcal{A}^m\) 已能由它们线性表出，那么 \(m\) 就是 \(\mathcal{A}\) 的极小多项式的次数。\(m\) 的存在性可由包含关系 \(\mathfrak{K}[\mathcal{A}]\subset\mathcal{L}(V)\) 直接看出。由于 \(\dim\mathcal{L}(V)=n^2\)，所以 \(m\leqslant n^2\)。这样就证明了下述结论的一部分。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:2:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{每个线性算子 \(\mathcal{A}\) 都有最小多项式 \(\mu_{\mathcal{A}}(t)\)。它的次数等于代数 \(\mathfrak{K}[\mathcal{A}]\) 的维数。算子 \(\mathcal{A}\) 可逆当且仅当多项式 \eqref{book:equation:2:2:6:1} 的常数项 \(\mu_m\) 非零。}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:2:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{每个线性算子 \(\mathcal{A}\) 都有极小多项式 \(\mu_{\mathcal{A}}(t)\)。它的次数等于代数 \(\mathfrak{K}[\mathcal{A}]\) 的维数。算子 \(\mathcal{A}\) 可逆当且仅当多项式 \eqref{book:equation:2:2:6:1} 的常数项 \(\mu_m\) 非零。}
 
 定理后一部分也可直接\textbf{证明}。具体地说，若 \(\mu_m=0\)，则
 \begin{equation*}
 \mathcal{O}=\mu_{\mathcal{A}}(\mathcal{A})
 =\mathcal{A}(\mathcal{A}^{m-1}+\mu_1\mathcal{A}^{m-2}+\ldots+\mu_{m-1}\mathcal{E}).
 \end{equation*}
-这表明，\(\mathcal{A}\) 与算子 \(\mathcal{A}^{m-1}+\mu_1\mathcal{A}^{m-2}+\ldots+\mu_{m-1}\mathcal{E}\ne\mathcal{O}\) 的乘积为零。由 \(\mu_{\mathcal{A}}(t)\) 的最小性，后一算子非零，所以原算子是\Term{零因子}{zero divisor}。环中的零因子不可能可逆。反过来，若 \(\mu_m\ne 0\)，则关系
+这表明，\(\mathcal{A}\) 与算子 \(\mathcal{A}^{m-1}+\mu_1\mathcal{A}^{m-2}+\ldots+\mu_{m-1}\mathcal{E}\ne\mathcal{O}\) 的乘积为零。由 \(\mu_{\mathcal{A}}(t)\) 的最小性，后一算子非零，所以原算子是零因子。环中的零因子不可能可逆。反过来，若 \(\mu_m\ne 0\)，则关系
 \begin{equation*}
 \mathcal{A}\left(-\mu_m^{-1}\mathcal{A}^{m-1}-\mu_m^{-1}\mu_1\mathcal{A}^{m-2}
 -\ldots-\mu_m^{-1}\mu_{m-1}\mathcal{E}\right)=\mathcal{E},
 \end{equation*}
 由 \(\mu_{\mathcal{A}}(\mathcal{A})=\mathcal{O}\) 得出，并显式给出了 \(\mathcal{A}\) 的逆算子。\BookProofEnd{}
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:2:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{任何多项式 \(f(t)\)，只要它零化算子 \(\mathcal{A}\)，就能被该算子的最小多项式 \(\mu_{\mathcal{A}}(t)\) 整除。}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:2:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{任何多项式 \(f(t)\)，只要它零化算子 \(\mathcal{A}\)，就能被该算子的极小多项式 \(\mu_{\mathcal{A}}(t)\) 整除。}
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}按假设，线性算子 \(f(\mathcal{A})\) 由式 \eqref{book:equation:2:2:4:1} 给出，它等于零算子 \(\mathcal{O}\)。若 \(f(t)=q(t)\mu_{\mathcal{A}}(t)+r(t)\) 是将 \(f(t)\) 除以 \(\mu_{\mathcal{A}}(t)\) 后所得的带余除法等式，余式为 \(r(t)\)，则
 \begin{equation*}
 \mathcal{O}=f(\mathcal{A})=q(\mathcal{A})\cdot\mathcal{O}+r(\mathcal{A}),
 \end{equation*}
 \OriginalAnchor{069}
-从而 \(r(\mathcal{A})=\mathcal{O}\)。但 \(\deg r(t)<\deg\mu_{\mathcal{A}}(t)\)，因而按最小多项式的定义，\(r(t)=0\)。\BookProofEnd{}
+从而 \(r(\mathcal{A})=\mathcal{O}\)。但 \(\deg r(t)<\deg\mu_{\mathcal{A}}(t)\)，因而按极小多项式的定义，\(r(t)=0\)。\BookProofEnd{}
 
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:2:2:definition:3}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 如果线性算子 \(\mathcal{A}\) 对某个指数满足 \(\mathcal{A}^m=\mathcal{O}\)，其中 \(m>0\)，就称它为\emph{幂零算子}。满足此条件的最小自然数 \(m\) 称为\Term{幂零指数}{index of nilpotency}。
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:2:2:definition:3}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 如果线性算子 \(\mathcal{A}\) 对某个指数满足 \(\mathcal{A}^m=\mathcal{O}\)，其中 \(m>0\)，就称它为\Term{幂零算子}{nilpotent operator}。满足此条件的最小自然数 \(m\) 称为\Term{幂零指数}{index of nilpotency}。
 
 显然，\(\mu_{\mathcal{A}}(t)=t^m\) 适用于幂零指数为 \(m\) 的算子，而 \(\mu_{\mathcal{A}}(t)=t^2-t\) 则适用于非平凡算子 \(\mathcal{A}\)，条件是 \(\mathcal{A}^2=\mathcal{A}\)。此外，\(\mu_{\mathcal{O}}(t)=t\)，且 \(\mu_{\mathcal{E}}(t)=t-1\)。在次数至多为 \(n-1\) 的多项式空间 \(P_n\) 上，微分算子 \(\mathcal{D}_t\) 在特征零时的幂零指数为 \(n\)，在特征 \(p>0\) 时为 \(\min(n,p)\)。投影算子 \(\mathcal{P}\)（第 \ref{book:subsection:2:2:1} 小节例 \ref{book:statement:2:2:example:4}）具有性质 \(\mathcal{P}^2=\mathcal{P}\)。后面会经常用到这些例子。\footnote{译者注。 原书未加特征条件，一律写成 \(n\)。特征为 \(p\) 时，连续 \(p\) 次求导的系数含有 \(p\) 的倍数。取 \(m=\min(n,p)\)，则 \(\mathcal D^m=0\)，且 \(\mathcal D^{m-1}(t^{m-1})=(m-1)!\ne0\)。}
 
@@ -384,13 +385,13 @@ ABX'=AX=Y=BY'=BA'X'.
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:2:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{矩阵 \(A'\) 表示线性算子 \(\mathcal{A}\) 在基 \((\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_n')\) 下的作用。按公式 \eqref{book:equation:2:2:11:1}，可由矩阵 \(A\)（即同一算子 \(\mathcal{A}\) 在基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 下的表示）求得它，其中 \(B\) 是从 \((\mathbf{e}_i)\) 到 \((\mathbf{e}_i')\) 的换基矩阵。}
 
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:2:2:definition:4}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 称矩阵 \(A'\) 与矩阵 \(A\) \emph{相似}，记作 \(A'\sim A\)，条件是存在非奇异矩阵 \(B\)，使 \(A\) 和 \(A'\) 满足 \eqref{book:equation:2:2:11:1}。这里假定所有矩阵都是同阶方阵，系数取自同一个域 \(\mathfrak{K}\)。
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:2:2:definition:4}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 称矩阵 \(A'\) 与矩阵 \(A\) \Term{相似}{similar}，记作 \(A'\sim A\)，条件是存在非奇异矩阵 \(B\)，使 \(A\) 和 \(A'\) 满足 \eqref{book:equation:2:2:11:1}。这里假定所有矩阵都是同阶方阵，系数取自同一个域 \(\mathfrak{K}\)。
 
-显然总有 \(A\sim A\)（取 \(B=E\)）。把 \eqref{book:equation:2:2:11:1} 改写成 \(A=B_1^{-1}A'B_1\)，其中 \(B_1=B^{-1}\)，就看出\Term{相似关系}{similarity relation}具有对称性，即 \(A'\sim A\Longrightarrow A\sim A'\)。相似关系也具有\Term{传递性}{transitivity}。若 \(A'=B^{-1}AB\)、\(A''=C^{-1}A'C\)，则 \(A''=(BC)^{-1}A(BC)\)，也就是说，\(A''\sim A'\) 和 \(A'\sim A\Longrightarrow A''\sim A\)。因此，相似关系是等价关系，所有 \(n\) 阶方阵划分为互不相交的\Term{相似类}{similarity class}（可与 [IA~I，第 2 章第 3 节第 6 小节] 中矩阵的等价类比较）。由定理 \ref{book:statement:2:2:theorem:3}，每个线性算子恰好对应一个相似类，而相似的矩阵表示同一个线性算子在不同基下的作用。
+显然总有 \(A\sim A\)（取 \(B=E\)）。把 \eqref{book:equation:2:2:11:1} 改写成 \(A=B_1^{-1}A'B_1\)，其中 \(B_1=B^{-1}\)，就看出相似关系具有对称性，即 \(A'\sim A\Longrightarrow A\sim A'\)。相似关系也具有传递性。若 \(A'=B^{-1}AB\)、\(A''=C^{-1}A'C\)，则 \(A''=(BC)^{-1}A(BC)\)，也就是说，\(A''\sim A'\) 和 \(A'\sim A\Longrightarrow A''\sim A\)。因此，相似关系是等价关系，所有 \(n\) 阶方阵划分为互不相交的\Term{相似类}{similarity class}（可与 [IA~I，第 2 章第 3 节第 6 小节] 中矩阵的等价类比较）。由定理 \ref{book:statement:2:2:theorem:3}，每个线性算子恰好对应一个相似类，而相似的矩阵表示同一个线性算子在不同基下的作用。
 
 线性算子的语言便于理论研究，但具体计算大多采用矩阵形式。因此，将矩阵按相似关系分类，有很大的实际意义。比如，我们需要计算幂 \(A^k\)，其中矩阵 \(A\) 的阶数为\CJKecglue
 \OriginalAnchor{071}%
-\(n>1\)（甚至 \(n>100\)），指数很大，为 \(k\geqslant1000\)（实际中也会遇到这类问题），自然会想找一个矩阵 \(A'\sim A\)，使它的幂 \((A')^k\) 容易计算。最简单的选择是对角矩阵 \(A'=\operatorname{diag}(\lambda_1,\ldots,\allowbreak \lambda_n)\)，只要以 \(A\) 为代表的相似类中确实存在这样的矩阵。此时 \(A=BA'B^{-1}\)，且 \(A^k=B\operatorname{diag}(\lambda_1^k,\ldots,\allowbreak \lambda_n^k)B^{-1}\)。这方面一个颇具代表性的矩阵是 \(A=\begin{pmatrix}0&1\\1&1\end{pmatrix}\)，它与\Term{斐波那契数}{Fibonacci numbers}有直接关系，也是 [IA~I，第 2 章第 3 节第 5 小节，例 \ref{book:statement:2:2:example:3}] 中的「主角」。再补充一点，会计算幂 \(A^k\)，就能求出下式的值。
+\(n>1\)（甚至 \(n>100\)），指数很大，为 \(k\geqslant1000\)（实际中也会遇到这类问题），自然会想找一个矩阵 \(A'\sim A\)，使它的幂 \((A')^k\) 容易计算。最简单的选择是对角矩阵 \(A'=\operatorname{diag}(\lambda_1,\ldots,\allowbreak \lambda_n)\)，只要以 \(A\) 为代表的相似类中确实存在这样的矩阵。此时 \(A=BA'B^{-1}\)，且 \(A^k=B\operatorname{diag}(\lambda_1^k,\ldots,\allowbreak \lambda_n^k)B^{-1}\)。这方面一个颇具代表性的矩阵是 \(A=\begin{pmatrix}0&1\\1&1\end{pmatrix}\)，它与斐波那契数有直接关系，也是 [IA~I，第 2 章第 3 节第 5 小节，例 \ref{book:statement:2:2:example:3}] 中的「主角」。再补充一点，会计算幂 \(A^k\)，就能求出下式的值。
 \begin{equation*}
 f(A)=a_0 A^m+a_1 A^{m-1}+\ldots+a_{m-1}A+a_m E
 \end{equation*}
@@ -412,11 +413,11 @@ f(A)=a_0 A^m+a_1 A^{m-1}+\ldots+a_{m-1}A+a_m E
 \begin{equation*}
 \operatorname{tr}(B^{-1}AB)=\operatorname{tr}(B\cdot B^{-1}A)=\operatorname{tr}A.
 \end{equation*}
-所以，算子的迹\Term{定义明确}{well-defined}，也就是说，它与在 \(V\) 中选取的基无关。与 \eqref{book:equation:2:2:12:1} 类似的关系式是
+所以，算子的迹定义明确，也就是说，它与在 \(V\) 中选取的基无关。与 \eqref{book:equation:2:2:12:1} 类似的关系式是
 \begin{equation*}\label{book:equation:2:2:12-prime:1}
 \operatorname{tr}\mathcal{AB}=\operatorname{tr}\mathcal{BA}.\tag{12\ensuremath{^\prime}}
 \end{equation*}
-刚引入的两个函数 \(\det\) 和 \(\operatorname{tr}\colon\mathcal{L}(V)\to\mathfrak{K}\) 都很重要。函数 \(\det\) 具有\Term{乘法性}{multiplicativity}（\(\det\mathcal{AB}=(\det\mathcal{A})(\det\mathcal{B})\)），利用这一性质，可把群 \(\operatorname{Aut}V\)，即空间 \(V\) 的自同构群，表示为 \(V\) 上行列式非零的线性算子所成的群。不难看出，在 \(V\) 中任取一组基，都能把群 \(\operatorname{Aut}V\) 对应到 [IA~I] 中已见过的一般\Term{线性群}{linear group} \(GL_n(\mathfrak{K})\)，其中矩阵的阶数为 \(n=\dim_{\mathfrak{K}}V\)。确切地说，有群同构 \(\operatorname{Aut}V\cong GL_n(\mathfrak{K})\)。
+刚引入的两个函数 \(\det\) 和 \(\operatorname{tr}\colon\mathcal{L}(V)\to\mathfrak{K}\) 都很重要。函数 \(\det\) 具有乘法性（\(\det\mathcal{AB}=(\det\mathcal{A})(\det\mathcal{B})\)），利用这一性质，可把群 \(\operatorname{Aut}V\)，即空间 \(V\) 的自同构群，表示为 \(V\) 上行列式非零的线性算子所成的群。不难看出，在 \(V\) 中任取一组基，都能把群 \(\operatorname{Aut}V\) 对应到 [IA~I] 中已见过的一般线性群 \(GL_n(\mathfrak{K})\)，其中矩阵的阶数为 \(n=\dim_{\mathfrak{K}}V\)。确切地说，有群同构 \(\operatorname{Aut}V\cong GL_n(\mathfrak{K})\)。
 
 \OriginalAnchor{072}
 函数 \(\operatorname{tr}\) 是线性的。
@@ -427,11 +428,11 @@ f(A)=a_0 A^m+a_1 A^{m-1}+\ldots+a_{m-1}A+a_m E
 
 \BookStatementStart\BookNumberedStatement{example}{book:statement:2:2:example:6}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}}（\textbf{李代数}，Lie algebra）。代数和环一样，乘法不一定满足结合律。非结合代数的一个重要例子是李代数（又称李氏代数）\(L\)，得名于索菲斯·李（Sophus Lie，1842–1899 年）。其中，乘法运算 \((\mathbf{x},\mathbf{y})\mapsto\mathbf{x}*\mathbf{y}\) 满足两条公理。
 
-\BookHangingLabel{0}{i)}\((\mathbf{x}*\mathbf{x})=\mathbf{0}\)。于是 \((\mathbf{x}+\mathbf{y})*(\mathbf{x}+\mathbf{y})=\mathbf{0}\implies\mathbf{x}*\mathbf{y}=-\mathbf{y}*\mathbf{x}\)，即\Term{反交换性}{anticommutativity}。
+\BookHangingLabel{0}{i)}\((\mathbf{x}*\mathbf{x})=\mathbf{0}\)。于是 \((\mathbf{x}+\mathbf{y})*(\mathbf{x}+\mathbf{y})=\mathbf{0}\implies\mathbf{x}*\mathbf{y}=-\mathbf{y}*\mathbf{x}\)，即反交换性。
 
 \BookHangingLabel{0}{ii)}\((\mathbf{x}*\mathbf{y})*\mathbf{z}+(\mathbf{y}*\mathbf{z})*\mathbf{x}+(\mathbf{z}*\mathbf{x})*\mathbf{y}=\mathbf{0}\)（\textbf{雅可比恒等式}，Jacobi identity）。
 
-运算 \(\mathbf{x}*\mathbf{y}\) 更常记作 \([\mathbf{x},\mathbf{y}]\)，称为\Term{括号运算}{bracket operation}。向量空间 \(L=\mathbb{R}^3=\langle\mathbf{e}_i\rangle\) 是一个三维李代数，它的乘法是向量的\Term{叉积}{cross product}（或外积）。如果
+运算 \(\mathbf{x}*\mathbf{y}\) 更常记作 \([\mathbf{x},\mathbf{y}]\)，称为\Term{括号运算}{bracket operation}。向量空间 \(L=\mathbb{R}^3=\langle\mathbf{e}_i\rangle\) 是一个三维李代数，它的乘法是向量的叉积（或外积）。如果
 \begin{equation*}
 \mathbf{x}=x_1\mathbf{e}_1+x_2\mathbf{e}_2+x_3\mathbf{e}_3,\qquad
 \mathbf{y}=y_1\mathbf{e}_1+y_2\mathbf{e}_2+y_3\mathbf{e}_3,
@@ -440,19 +441,19 @@ f(A)=a_0 A^m+a_1 A^{m-1}+\ldots+a_{m-1}A+a_m E
 \begin{equation*}
 [\mathbf{x},\mathbf{y}]=(x_2y_3-x_3y_2)\mathbf{e}_1+(x_3y_1-x_1y_3)\mathbf{e}_2+(x_1y_2-x_2y_1)\mathbf{e}_3.
 \end{equation*}
-还容易验证（每个数学家一生中至少应该亲自验证一次），若在集合 \(L=\mathcal{L}(V)\) 上按下式定义一种新的乘法\BookMarginHint{9}
+还容易验证（每个数学家一生中至少应该亲自验证一次），若在集合 \(L=\mathcal{L}(V)\) 上按下式定义一种新的乘法\BookMarginHint{12}
 \begin{equation}\label{book:equation:2:2:13:1}
 [\mathcal{A},\mathcal{B}]=\mathcal{AB}-\mathcal{BA},
 \end{equation}
 那么公理 i) 和 ii) 都成立，因此可以把 \(\mathcal{L}(V)\) 看成李代数，通常记作 \(\mathfrak{gl}_n(\mathfrak{K})\)。有一个深刻的定理说，\(\mathfrak{K}\) 上的每个有限维李代数都是李代数 \((\mathcal{L}(V);[\,,\,])\) 的子代数，其中 \(V\) 是 \(\mathfrak{K}\) 上的某个有限维向量空间（回顾一下，子代数是 \(\mathcal{L}(V)\) 中对运算 \([\,,\,]\) 封闭的向量子空间）。
 
-有限维和无限维李代数在量子力学中都起着相当重要的作用（见补充阅读书目中的教材 [2]）。量子理论中所谓的动力学变量服从非交换代数的规律，式 \eqref{book:equation:2:2:13:1} 中的\Term{交换子}{commutator}恰能描述运算偏离交换律的程度。取 \(V\) 为 \(\mathfrak{K}\) 上全体多项式构成的无限维向量空间，就能得到一个非平凡的、在某种意义上接近量子理论的对易关系实例。设 \(\mathcal{D}_t=d/dt\) 是关于 \(t\) 的微分算子，\(\mathcal{F}_t\) 是乘以 \(t\) 的算子，即 \(\mathcal{D}_t(f)=f'\)、\(\mathcal{F}_t(f)=t\cdot f\)。容易验证，\BookMarginHint{10}
+有限维和无限维李代数在量子力学中都起着相当重要的作用（见补充阅读书目中的教材 [2]）。量子理论中所谓的动力学变量服从非交换代数的规律，式 \eqref{book:equation:2:2:13:1} 中的\Term{交换子}{commutator}恰能描述运算偏离交换律的程度。取 \(V\) 为 \(\mathfrak{K}\) 上全体多项式构成的无限维向量空间，就能得到一个非平凡的、在某种意义上接近量子理论的对易关系实例。设 \(\mathcal{D}_t=d/dt\) 是关于 \(t\) 的微分算子，\(\mathcal{F}_t\) 是乘以 \(t\) 的算子，即 \(\mathcal{D}_t(f)=f'\)、\(\mathcal{F}_t(f)=t\cdot f\)。容易验证，\BookMarginHint{13}
 \begin{equation}\label{book:equation:2:2:14:1}
 [\mathcal{D}_t,\mathcal{F}_t]=\mathcal{D}_t\mathcal{F}_t-\mathcal{F}_t\mathcal{D}_t=\mathcal{E}
 \end{equation}
 是 \(V=\mathfrak{K}[t]\) 上的单位算子。
 
-现在的问题是，形如 \eqref{book:equation:2:2:14:1} 的关系 \([\mathcal{A},\mathcal{B}]=\mathcal{E}\) 能在有限维代数 \(\mathcal{L}(V)\) 中成立吗？\BookMarginHint{11}答案取决于基域的特征。若 \(\mathfrak{K}=\mathbb{C}\) 或 \(\mathfrak{K}=\mathbb{R}\)（这是最值得注意的两种情形），就立即得到一个矛盾。
+现在的问题是，形如 \eqref{book:equation:2:2:14:1} 的关系 \([\mathcal{A},\mathcal{B}]=\mathcal{E}\) 能在有限维代数 \(\mathcal{L}(V)\) 中成立吗？\BookMarginHint{14}答案取决于基域的特征。若 \(\mathfrak{K}=\mathbb{C}\) 或 \(\mathfrak{K}=\mathbb{R}\)（这是最值得注意的两种情形），就立即得到一个矛盾。
 \begin{equation*}
 0=\operatorname{tr}\mathcal{AB}-\operatorname{tr}\mathcal{BA}=\operatorname{tr}[\mathcal{A},\mathcal{B}]=\operatorname{tr}\mathcal{E}=n=\dim V.
 \end{equation*}
@@ -479,56 +480,57 @@ N_p=\left(\begin{array}{ccccc}
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
-\BookExerciseNumber{2.2.1}{\textbf{1.}} 验证 \eqref{book:equation:2:2:15:1} 中的两个矩阵都是幂零的，即 \(J_p^p=N_p^p=0\)。
+\begin{BookExercises}
+\BookExerciseStart{1}{}{book:statement:2:2:exercise:1}验证 \eqref{book:equation:2:2:15:1} 中的两个矩阵都是幂零的，即 \(J_p^p=N_p^p=0\)。
 
-\BookExerciseNumber{2.2.2}{\textbf{2.}} 证明，若 \(A\)、\(B\)、\(C\) 是大小分别为 \(n\times p\)、\(p\times q\)、\(q\times n\) 的矩阵，则 \(\operatorname{tr}(ABC)=\operatorname{tr}(BCA)=\operatorname{tr}(CAB)\)。
+\BookExerciseStart{2}{}{book:statement:2:2:exercise:2}证明，若 \(A\)、\(B\)、\(C\) 是大小分别为 \(n\times p\)、\(p\times q\)、\(q\times n\) 的矩阵，则 \(\operatorname{tr}(ABC)=\operatorname{tr}(BCA)=\operatorname{tr}(CAB)\)。
 
-\BookExerciseNumber{2.2.3}{\textbf{3.}} 将 \(GL_n(\mathbb{F}_p)\) 看作自同构群 \(\operatorname{Aut}V\)，其中向量空间 \(V\) 的维数为 \(n\)，所用的有限域 \(\mathbb{F}_p\) 有 \(p\) 个元素。求群的阶 \(|GL_n(\mathbb{F}_p)|\)。
+\BookExerciseStart{3}{}{book:statement:2:2:exercise:3}将 \(GL_n(\mathbb{F}_p)\) 看作自同构群 \(\operatorname{Aut}V\)，其中向量空间 \(V\) 的维数为 \(n\)，所用的有限域 \(\mathbb{F}_p\) 有 \(p\) 个元素。求群的阶 \(|GL_n(\mathbb{F}_p)|\)。
 
-\BookExerciseNumber{2.2.4}{\textbf{4.}} 证明，由迹为零的线性算子组成的集合 \(\mathfrak{sl}_n(\mathfrak{K})\) 是余维数为 \(1\) 的子代数，位于李代数 \(\mathfrak{gl}_n(\mathfrak{K})=\mathcal{L}(V)\) 中。
+\BookExerciseStart{4}{}{book:statement:2:2:exercise:4}证明，由迹为零的线性算子组成的集合 \(\mathfrak{sl}_n(\mathfrak{K})\) 是余维数为 \(1\) 的子代数，位于李代数 \(\mathfrak{gl}_n(\mathfrak{K})=\mathcal{L}(V)\) 中。
 
-\BookExerciseNumber{2.2.5}{\textbf{5.}} 证明，对任意线性算子 \(\mathcal{A}\)、\(\mathcal{B}\)，只要它们作用在 \(V\) 上，就有下列等式。\footnote{译者注。 原书把 \(\operatorname{rank}(\mathcal B\mathcal A)\) 误作 \(\operatorname{rank}\mathcal B\)。对 \(\mathcal B\) 在 \(\operatorname{Im}\mathcal A\) 上的限制应用秩与核维数公式即可。}
+\BookExerciseStart{5}{}{book:statement:2:2:exercise:5}证明，对任意线性算子 \(\mathcal{A}\)、\(\mathcal{B}\)，只要它们作用在 \(V\) 上，就有下列等式。\footnote{译者注。 原书把 \(\operatorname{rank}(\mathcal B\mathcal A)\) 误作 \(\operatorname{rank}\mathcal B\)。对 \(\mathcal B\) 在 \(\operatorname{Im}\mathcal A\) 上的限制应用秩与核维数公式即可。}
 \begin{equation*}
 \operatorname{rank}\mathcal{A}=\operatorname{rank}(\mathcal{B}\mathcal{A})+\dim(\operatorname{Im}\mathcal{A}\cap\operatorname{Ker}\mathcal{B}).
 \end{equation*}
-\BookExerciseNumber{2.2.6}{\textbf{6.}} 利用习题 5 证明，若任意线性算子 \(\mathcal{A}\)、\(\mathcal{B}\)、\(\mathcal{C}\) 都作用在 \(V\) 上，则下列\Term{弗罗贝尼乌斯不等式}{Frobenius inequality}成立。
+\BookExerciseStart{6}{}{book:statement:2:2:exercise:6}利用习题 5 证明，若任意线性算子 \(\mathcal{A}\)、\(\mathcal{B}\)、\(\mathcal{C}\) 都作用在 \(V\) 上，则下列\Term{弗罗贝尼乌斯不等式}{Frobenius inequality}成立。
 \begin{equation*}
 \operatorname{rank}\mathcal{BA}+\operatorname{rank}\mathcal{AC}\leqslant\operatorname{rank}\mathcal{A}+\operatorname{rank}\mathcal{BAC}.
 \end{equation*}
-\BookExerciseNumber{2.2.7}{\textbf{7.}} 证明，对于任意线性算子 \(\mathcal{A}\colon V\to V\) 和任意 \(i\geqslant1\)，下式成立。
+\BookExerciseStart{7}{}{book:statement:2:2:exercise:7}证明，对于任意线性算子 \(\mathcal{A}\colon V\to V\) 和任意 \(i\geqslant1\)，下式成立。
 \begin{equation*}
 \dim(\operatorname{Im}\mathcal{A}^{i-1}\cap\operatorname{Ker}\mathcal{A})=\dim\operatorname{Ker}\mathcal{A}^i-\dim\operatorname{Ker}\mathcal{A}^{i-1}
 \end{equation*}
 （当 \(i=1\) 时，公式显然成立。注意，按定义总有 \(\mathcal{A}^0=\mathcal{E}\)。）
 
-\BookExerciseNumber{2.2.8}{\textbf{8.}} 证明，两个矩阵 \(A,B\in M_n(\mathbb{R})\) 若在复数域上相似，则在实数域上也相似。
+\BookExerciseStart{8}{}{book:statement:2:2:exercise:8}证明，两个矩阵 \(A,B\in M_n(\mathbb{R})\) 若在复数域上相似，则在实数域上也相似。
 
-\BookExerciseNumber{2.2.9}{\textbf{9.}} 仿照定义 \ref{book:statement:2:2:definition:2}，若多项式 \(f(t)\) 对于算子 \(\mathcal{A}\) 和向量 \(\mathbf{v}\in V\) 满足 \(f(\mathcal{A})\mathbf{v}=\mathbf{0}\)，就称它是该算子关于该向量的\Term{零化多项式}{annihilating polynomial}。次数最低的首一零化多项式称为算子 \(\mathcal{A}\) 关于 \(\mathbf{v}\) 的最小多项式，记作 \(\mu_{\mathcal{A},\mathbf{v}}(t)\)。设 \(V\) 有限维。证明以下两点对任意域 \(\mathfrak{K}\) 都成立。
+\BookExerciseStart{9}{}{book:statement:2:2:exercise:9}仿照定义 \ref{book:statement:2:2:definition:2}，若多项式 \(f(t)\) 对于算子 \(\mathcal{A}\) 和向量 \(\mathbf{v}\in V\) 满足 \(f(\mathcal{A})\mathbf{v}=\mathbf{0}\)，就称它是该算子关于该向量的\Term{零化多项式}{annihilating polynomial}。次数最低的首一零化多项式称为算子 \(\mathcal{A}\) 关于 \(\mathbf{v}\) 的极小多项式，记作 \(\mu_{\mathcal{A},\mathbf{v}}(t)\)。设 \(V\) 有限维。证明以下两点对任意域 \(\mathfrak{K}\) 都成立。
 
-\BookHangingLabel{3}{a)}\(\mu_{\mathcal{A},\mathbf{v}}(t)\) 整除 \(\mu_{\mathcal{A}}(t)\)。
+\BookExercisePart{a)}\(\mu_{\mathcal{A},\mathbf{v}}(t)\) 整除 \(\mu_{\mathcal{A}}(t)\)。
 
-\BookHangingLabel{3}{b)}存在 \(\mathbf{a}\in V\)，使得 \(\mu_{\mathcal{A},\mathbf{a}}(t)=\mu_{\mathcal{A}}(t)\)。
+\BookExercisePart{b)}存在 \(\mathbf{a}\in V\)，使得 \(\mu_{\mathcal{A},\mathbf{a}}(t)=\mu_{\mathcal{A}}(t)\)。
 
-\BookExerciseNumber{2.2.10}{\textbf{10.}} 设 \(V\) 是向量空间，\(U\)、\(W\) 是它的两个向量子空间，并且有下列直和分解。
+\BookExerciseStart{10}{}{book:statement:2:2:exercise:10}设 \(V\) 是向量空间，\(U\)、\(W\) 是它的两个向量子空间，并且有下列直和分解。
 \begin{equation*}
 V=V_1\oplus V_2,\qquad W=W_1\oplus W_2
 \end{equation*}
 其中 \(W_i\subset V_i\)，\(i=1,2\)。再令 \(\mathcal{P}_i\) 为把 \(V\) 投影到 \(V_i\) 的投影算子，投影沿 \(V_j\) 进行，其中 \(j\ne i\)。
 
 证明以下两点。
-\OriginalAnchor{074}
-\BookHangingLabel{3}{a)}若
+\OriginalAnchor{074}%
+\BookExercisePart{a)}若
 \begin{equation*}\label{book:equation:2:2:star:1}
 V_1=W_1+U\cap V_1,\qquad V_2=W_2+\mathcal{P}_2(U),\tag{*}
 \end{equation*}
-则 \(V=W+U\)。
+\BookExerciseContinue{a)}则 \(V=W+U\)。
 
-\BookHangingLabel{3}{b)}若 \(V=W+U\) 且 \(\mathcal{P}_2(U)\cap W_2=\mathbf{0}\)，则 (*) 给出的 \(V_1\)、\(V_2\) 的分解成立，且 \(W\cap U=W_1\cap U\)。
+\BookExercisePart{b)}若 \(V=W+U\) 且 \(\mathcal{P}_2(U)\cap W_2=\mathbf{0}\)，则 (*) 给出的 \(V_1\)、\(V_2\) 的分解成立，且 \(W\cap U=W_1\cap U\)。
 
-\BookExerciseNumber{2.2.11}{\textbf{11.}} 证明，对任意矩阵 \(A\in M_n(\mathfrak{K})\)，若其系数取自域 \(\mathfrak{K}\)，且该域的特征与该矩阵的矩阵的迹均为零，则它与\Term{主对角线}{main diagonal}全为零的矩阵 \(A'\) 相似（\(A'=(a_{ij}')\)，\(a_{11}'=a_{22}'=\ldots=a_{nn}'=0\)）。
+\BookExerciseStart{11}{}{book:statement:2:2:exercise:11}证明，对任意矩阵 \(A\in M_n(\mathfrak{K})\)，若其系数取自域 \(\mathfrak{K}\)，且该域的特征与该矩阵的矩阵的迹均为零，则它与主对角线全为零的矩阵 \(A'\) 相似（\(A'=(a_{ij}')\)，\(a_{11}'=a_{22}'=\ldots=a_{nn}'=0\)）。
 
-\BookExerciseNumber{2.2.12}{\textbf{12.}} 习题 11 中的限制 \(\operatorname{char}\mathfrak{K}=0\) 是否必不可少？
-
+\BookExerciseStart{12}{}{book:statement:2:2:exercise:12}习题 11 中的限制 \(\operatorname{char}\mathfrak{K}=0\) 是否必不可少？
+\end{BookExercises}
 \section[\BookHeading{不变子空间与特征向量}{不变子空间与特征向量}]{不变子空间与特征向量}
 \BookSectionLabel{book:section:2:3}
 \subsection[\BookHeading{投影算子}{投影算子}]{投影算子}
@@ -608,7 +610,7 @@ P=\left(\begin{array}{cc}E_r&0\\0&0\end{array}\right),\qquad r=\operatorname{ran
 W_{i_1}\oplus W_{i_2}\oplus\ldots\oplus W_{i_k},\qquad
 \{i_1,\ldots,i_k\}\subseteq\{1,2,\ldots,m\},
 \end{equation*}
-同时在每个算子 \(\mathcal{P}_1,\ldots,\allowbreak \mathcal{P}_m\) 的作用下保持不变。这里用到一个显然的事实，在 \(V\) 中，若一组向量子空间都在线性算子 \(\mathcal{A}\) 下不变，则由它们形成的\Term{子空间的和}{sum of subspaces}和交空间也不变。
+同时在每个算子 \(\mathcal{P}_1,\ldots,\allowbreak \mathcal{P}_m\) 的作用下保持不变。这里用到一个显然的事实，在 \(V\) 中，若一组向量子空间都在线性算子 \(\mathcal{A}\) 下不变，则由它们形成的子空间的和和交空间也不变。
 
 第 \ref{book:section:2:2} 节末尾给出的矩阵 \(J_p\)、\(N_p\) 提供了相反的例子。相应的算子作用在 \(p\) 维空间 \(V=\mathfrak{K}^p\) 上（所取域为 \(\mathfrak{K}\)，其特征为 \(p>0\)），没有共同的非平凡不变子空间。事实上，若 \(W\) 在两者作用下都不变，把 \([J_p,N_p]=E_p\) 限制到 \(W\) 后取迹，就得到 \((\dim W)\cdot1_{\mathfrak{K}}=0\)。因此 \(\dim W\) 只能为 \(0\) 或 \(p\)。
 
@@ -624,7 +626,7 @@ A=\left(\begin{array}{cc}A_1&A_0\\0&A_2\end{array}\right),
 \begin{equation}\label{book:equation:2:3:5:1}
 \mathcal{A}=\mathcal{A}_U\dotplus\mathcal{A}_W,
 \end{equation}
-为\emph{算子的直和}，它对应于分解 \(V=U\oplus W\)，即分解成不变子空间的直和。算子直和的矩阵呈\Term{分块对角形}{block diagonal form}：
+为\emph{算子的直和}，它对应于分解 \(V=U\oplus W\)，即分解成不变子空间的直和。算子直和的矩阵呈分块对角形：
 \begin{equation*}\label{book:equation:2:3:5-prime:1}
 A=\left(\begin{array}{cc}A_U&0\\0&A_W\end{array}\right)=A_U\dotplus A_W.\tag{5'}
 \end{equation*}
@@ -796,7 +798,7 @@ A=\left(\begin{array}{cccc}
 \OriginalAnchor{081}
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 由题设，多项式 \(\chi_{\mathcal{A}}(t)\) 在基域 \(\mathfrak{K}\) 中有 \(n=\dim V\) 个互不相同的根 \(\lambda_1,\ldots,\allowbreak \lambda_n\)，相应的特征向量为 \(\mathbf{e}_i\)，\(i=1,\ldots,\allowbreak n\)。根据引理 \ref{book:statement:2:3:lemma:1}，这些向量线性无关。所以 \(V=\langle\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\rangle\)，又因为 \(\mathcal{A}\mathbf{e}_i=\lambda_i\mathbf{e}_i\)，所以 \(\mathcal{A}\) 在这组基下的矩阵为 \(\operatorname{diag}(\lambda_1,\ldots,\allowbreak \lambda_n)\)。\BookProofEnd{}
 
-特征多项式在基域上分裂为互不相同的一次因子，是算子具有\Term{可对角化性}{diagonalizability}的充分条件。例如，根据式 \eqref{book:equation:2:3:2:1}，幂等算子可对角化，尽管当 \(n>2\) 时它的谱并不简单。下面的定理在一定程度上解释了其中的原因。\footnote{译者注。 原书将定理 \ref{book:statement:2:3:theorem:5} 的条件简述为谱简单，遗漏了特征多项式须在基域上分裂。例如实平面上转过 \(\pi/2\) 的旋转，实谱为空，也没有实特征基。}
+特征多项式在基域上分裂为互不相同的一次因子，是算子具有可对角化性的充分条件。例如，根据式 \eqref{book:equation:2:3:2:1}，幂等算子可对角化，尽管当 \(n>2\) 时它的谱并不简单。下面的定理在一定程度上解释了其中的原因。\footnote{译者注。 原书将定理 \ref{book:statement:2:3:theorem:5} 的条件简述为谱简单，遗漏了特征多项式须在基域上分裂。例如实平面上转过 \(\pi/2\) 的旋转，实谱为空，也没有实特征基。}
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:6}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设 \(\mathcal{A}\) 是有限维向量空间 \(V\) 上的线性算子，该空间以 \(\mathfrak{K}\) 为域。\(\mathcal{A}\) 可对角化的充要条件是满足以下两条。}
 
@@ -836,7 +838,7 @@ A=\operatorname{diag}\left(\underbrace{\lambda_1,\ldots,\lambda_1}_{l_1};\ldots;
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 由于特征多项式 \(\chi_{\mathcal{A}}(t)\) 在 \(\mathbb{C}\) 中至少有一个根，求特征向量的通常方法一定能给出原空间 \(V\) 的一个一维不变子空间。
 
-在实数域 \(\mathbb{R}\) 的情形下，考虑最小多项式 \(\mu_{\mathcal{A}}(t)\)，它对应于算子 \(\mathcal{A}\)（见 § \ref{book:section:2:2} 定义 \ref{book:statement:2:2:definition:2}）。它的系数都在 \(\mathbb{R}\) 中。如果 \(\mu_{\mathcal{A}}(t)\) 有一个实根 \(\alpha\)，则
+在实数域 \(\mathbb{R}\) 的情形下，考虑极小多项式 \(\mu_{\mathcal{A}}(t)\)，它对应于算子 \(\mathcal{A}\)（见 § \ref{book:section:2:2} 定义 \ref{book:statement:2:2:definition:2}）。它的系数都在 \(\mathbb{R}\) 中。如果 \(\mu_{\mathcal{A}}(t)\) 有一个实根 \(\alpha\)，则
 \begin{equation*}
 \mu_{\mathcal{A}}(t)=(t-\alpha)g(t),\qquad g(t)\in\mathbb{R}[t].
 \end{equation*}
@@ -883,7 +885,7 @@ A=\operatorname{diag}\left(\underbrace{\lambda_1,\ldots,\lambda_1}_{l_1};\ldots;
 \end{equation*}
 故 \(\mathcal{A}^*\in\mathcal{L}(V^*)\)。
 
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:2:3:definition:8}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 由关系式 \eqref{book:equation:2:3:14:1} 给出的线性算子 \(\mathcal{A}^*\) 作用在 \(V^*\) 上，称为 \(\mathcal{A}\in\mathcal{L}(V)\) 的\emph{对偶算子}。
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:2:3:definition:8}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 由关系式 \eqref{book:equation:2:3:14:1} 给出的线性算子 \(\mathcal{A}^*\) 作用在 \(V^*\) 上，称为 \(\mathcal{A}\in\mathcal{L}(V)\) 的\Term{对偶算子}{adjoint linear operator}。
 
 于是我们得到映射 \(\mathcal{L}(V)\to\mathcal{L}(V^*)\)，即 \(*\colon\mathcal{A}\mapsto\mathcal{A}^*\)。由定义直接推出它有以下性质。
 \begin{equation}\label{book:equation:2:3:15:1}
@@ -930,7 +932,7 @@ A=\operatorname{diag}\left(\underbrace{\lambda_1,\ldots,\lambda_1}_{l_1};\ldots;
 
 同时考察两对对象 \((V,\mathcal{A})\)、\((V^*,\mathcal{A}^*)\)，往往能得到适于实际计算或证明的结论。下面这个命题的证明就是一个例子。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:9}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{每个复线性算子 \(\mathcal{A}\) 在非零有限维空间 \(V\) 上都有一个\Term{不变超平面}{invariant hyperplane}。}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:9}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{每个复线性算子 \(\mathcal{A}\) 在非零有限维空间 \(V\) 上都有一个不变超平面。}
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 设 \(\dim V=n\)。我们知道，\(\dim\operatorname{Ker}f=n-1\) 对任意线性泛函 \(f\ne0\)（定义在 \(V\) 上）成立。现在取 \(f\) 为线性算子 \(\mathcal{A}^*\) 在 \(V^*\) 上的一个特征向量。由定理 \ref{book:statement:2:3:theorem:7}，这样的特征向量存在。如果 \(\lambda\) 是对应的特征值，则由定义等式 \eqref{book:equation:2:3:14:1} 可得 \(\mathbf{x}\in\operatorname{Ker}f\implies 0=\lambda(f,\mathbf{x})=(\lambda f,\mathbf{x})=(\mathcal{A}^*f,\mathbf{x})=(f,\mathcal{A}\mathbf{x})\implies\mathcal{A}\mathbf{x}\in\operatorname{Ker}f\)。这说明 \(\operatorname{Ker}f\) 就是所求的超平面。\BookProofEnd{}
 
@@ -940,7 +942,7 @@ A=\operatorname{diag}\left(\underbrace{\lambda_1,\ldots,\lambda_1}_{l_1};\ldots;
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:2:3:definition:9}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 关系式 \(\overline{\mathcal{A}}\cdot\overline{\mathbf{x}}=\overline{\mathcal{A}\mathbf{x}}\) 在 \(\overline{V}\) 上定义了一个\Term{商算子}{quotient operator}。换句话说，\(\overline{\mathcal{A}}(\mathbf{x}+L)=\mathcal{A}\mathbf{x}+L\)。
 
-这个定义与\Term{陪集代表元}{coset representative} \(\mathbf{x}\) 的选取无关。若 \(\mathbf{x}+L=\mathbf{x}'+L\)，则 \(\mathbf{x}-\mathbf{x}'=\mathbf{y}\in L\)，且 \(\mathcal{A}\mathbf{x}-\mathcal{A}\mathbf{x}'=\mathcal{A}(\mathbf{x}-\mathbf{x}')=\mathcal{A}\mathbf{y}\in L\)（因为 \(L\) 在 \(\mathcal{A}\) 下不变）。由此得到 \(\mathcal{A}\mathbf{x}+L=\mathcal{A}\mathbf{x}'+L\)。如果 \(L\) 对 \(\mathcal{A}\) 并非不变，则商算子 \(\overline{\mathcal{A}}\) 的上述定义将依赖于代表元的选取。
+这个定义与陪集代表元 \(\mathbf{x}\) 的选取无关。若 \(\mathbf{x}+L=\mathbf{x}'+L\)，则 \(\mathbf{x}-\mathbf{x}'=\mathbf{y}\in L\)，且 \(\mathcal{A}\mathbf{x}-\mathcal{A}\mathbf{x}'=\mathcal{A}(\mathbf{x}-\mathbf{x}')=\mathcal{A}\mathbf{y}\in L\)（因为 \(L\) 在 \(\mathcal{A}\) 下不变）。由此得到 \(\mathcal{A}\mathbf{x}+L=\mathcal{A}\mathbf{x}'+L\)。如果 \(L\) 对 \(\mathcal{A}\) 并非不变，则商算子 \(\overline{\mathcal{A}}\) 的上述定义将依赖于代表元的选取。
 
 假设 \(V=L\oplus M\) 是各不变子空间的直和，它们在 \(\mathcal{A}\) 下不变。我们知道，此时 \(\mathcal{A}=\mathcal{A}_L\dotplus\mathcal{A}_M\) 是限制算子的直和，这些算子分别是 \(\mathcal{A}\) 在 \(L\) 和 \(M\) 上的限制。如果 \(f\colon\mathbf{u}\mapsto\mathbf{u}+L\) 是 \(M\) 与 \(\overline{V}=V/L\) 之间的同构（第 \ref{book:chapter:1} 章 § \ref{book:section:1:2} 定理 \ref{book:statement:1:2:theorem:10}），则
 \begin{equation*}
@@ -957,7 +959,7 @@ f\cdot\mathcal{A}_M=\overline{\mathcal{A}}\cdot f.
 \OriginalAnchor{085}
 因此，\(\overline{\mathcal{A}}\) 在 \(\overline{V}\) 上的作用，与 \(\mathcal{A}_M\) 在 \(M\) 上的作用在上述同构下相对应。我们说，等式 \eqref{book:equation:2:3:17:1} 建立了 \(\overline{\mathcal{A}}\) 与 \(\mathcal{A}_M\) 之间的\emph{等价}（相似关系）。
 
-\BookStatementStart\BookStatementLabel{book:statement:2:3:example:unnumbered}{例}\textbf{\BookStatementHead{neutral}{例}。}众所周知，设线性算子 \(\mathcal{B}\) 作用在二维向量空间 \(V=\langle\mathbf{e}_1,\mathbf{e}_2\rangle\) 上，且有特征向量 \(\mathbf{e}_1\)，则它对应于\Term{三角矩阵}{triangular matrix} \(\left(\begin{array}{cc}\lambda&\sigma\\0&\mu\end{array}\right)\)。在 \(\overline{V}=V/\langle\mathbf{e}_1\rangle=\langle\overline{\mathbf{e}_2}\rangle\) 上，有 \(\overline{\mathcal{B}}\overline{\mathbf{e}_2}=\mu\overline{\mathbf{e}_2}\)。\footnote{译者注。 原书在本例中将商算子 \(\overline{\mathcal B}\) 误作 \(\overline{\mathcal A}\)。}
+\BookStatementStart\BookStatementLabel{book:statement:2:3:example:unnumbered}{例}\textbf{\BookStatementHead{neutral}{例}。}众所周知，设线性算子 \(\mathcal{B}\) 作用在二维向量空间 \(V=\langle\mathbf{e}_1,\mathbf{e}_2\rangle\) 上，且有特征向量 \(\mathbf{e}_1\)，则它对应于三角矩阵 \(\left(\begin{array}{cc}\lambda&\sigma\\0&\mu\end{array}\right)\)。在 \(\overline{V}=V/\langle\mathbf{e}_1\rangle=\langle\overline{\mathbf{e}_2}\rangle\) 上，有 \(\overline{\mathcal{B}}\overline{\mathbf{e}_2}=\mu\overline{\mathbf{e}_2}\)。\footnote{译者注。 原书在本例中将商算子 \(\overline{\mathcal B}\) 误作 \(\overline{\mathcal A}\)。}
 
 现在设 \(V=\langle\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3\rangle\) 是 \(\mathbb{C}\) 上的三维向量空间，且 \(\mathcal{A}\colon V\to V\) 是具有特征向量 \(\mathbf{e}_1\) 的线性算子（\(\mathcal{A}\mathbf{e}_1=\alpha\mathbf{e}_1\)，\(\alpha\in\mathbb{C}\)）。于是，在二维空间 \(\overline{V}=V/\langle\mathbf{e}_1\rangle=\langle\overline{\mathbf{e}_2},\overline{\mathbf{e}_3}\rangle\) 上有商算子 \(\overline{\mathcal{A}}\)。由前面的讨论，它在适当的基下对应于三角矩阵 \(\left(\begin{array}{cc}\beta&\delta\\0&\gamma\end{array}\right)\)。为简单起见，设所取的基就是 \((\overline{\mathbf{e}_2},\overline{\mathbf{e}_3})\)。于是
 \begin{equation*}
@@ -978,28 +980,29 @@ A=\left(\begin{array}{ccc}
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
-\BookExerciseNumber{2.3.1}{\textbf{1.}} 设 \(\{A_i\mid 1\leqslant i\leqslant m-1\}\) 是由\Term{幂等矩阵}{idempotent matrix}构成的正交组（见小节 1 末尾的注）。证明，\(A^2=A\)，且 \(AA_i=A_iA=A_i\)（\(1\leqslant i\leqslant m-1\)），其中 \(A=A_1+A_2+\ldots+A_{m-1}\)。若令 \(A_m=E-A\)，则 \(\{A_i\mid 1\leqslant i\leqslant m\}\) 构成完备正交组。
+\begin{BookExercises}
+\BookExerciseStart{1}{}{book:statement:2:3:exercise:1}设 \(\{A_i\mid 1\leqslant i\leqslant m-1\}\) 是由幂等矩阵构成的正交组（见小节 1 末尾的注）。证明，\(A^2=A\)，且 \(AA_i=A_iA=A_i\)（\(1\leqslant i\leqslant m-1\)），其中 \(A=A_1+A_2+\ldots+A_{m-1}\)。若令 \(A_m=E-A\)，则 \(\{A_i\mid 1\leqslant i\leqslant m\}\) 构成完备正交组。
 
-\BookExerciseNumber{2.3.2}{\textbf{2.}} 设 \(\mathcal{D}\colon M_n(\mathfrak{K})\to M_n(\mathfrak{K})\) 是方矩阵空间上的线性算子，且不恒等于零算子 \(\mathcal{O}\)。设它具有乘法性，即
+\BookExerciseStart{2}{}{book:statement:2:3:exercise:2}设 \(\mathcal{D}\colon M_n(\mathfrak{K})\to M_n(\mathfrak{K})\) 是方矩阵空间上的线性算子，且不恒等于零算子 \(\mathcal{O}\)。设它具有乘法性，即
 \begin{equation*}
 \mathcal{D}(AB)=\mathcal{D}(A)\mathcal{D}(B)
 \end{equation*}
 对所有 \(A,B\in M_n(\mathfrak{K})\) 都成立。证明 \(\mathcal{D}=f_C\)，其中 \(n\times n\) 的非奇异矩阵 \(C\) 可适当选取（见第 \ref{book:section:2:1} 节习题 3）。
 
-\BookExerciseNumber{2.3.3}{\textbf{3.}} 设 \(\mathcal{A}\colon V\to V\) 是有限维空间 \(V\) 上的线性算子，并且 \(\operatorname{Im}\mathcal{A}^p=\operatorname{Im}\mathcal{A}^{p+1}\) 对某个自然数 \(p\) 成立。证明，此时 \(V=\operatorname{Ker}\mathcal{A}^p\oplus\operatorname{Im}\mathcal{A}^p\) 是两个 \(\mathcal{A}\)-不变子空间的直和。\footnote{译者注。 原书遗漏了有限维条件。在可数基上，左移算子 \(Ae_0=0\)、\(Ae_{j+1}=e_j\) 的像是全空间，核却非零。}
+\BookExerciseStart{3}{}{book:statement:2:3:exercise:3}设 \(\mathcal{A}\colon V\to V\) 是有限维空间 \(V\) 上的线性算子，并且 \(\operatorname{Im}\mathcal{A}^p=\operatorname{Im}\mathcal{A}^{p+1}\) 对某个自然数 \(p\) 成立。证明，此时 \(V=\operatorname{Ker}\mathcal{A}^p\oplus\operatorname{Im}\mathcal{A}^p\) 是两个 \(\mathcal{A}\)-不变子空间的直和。\BookMarginHint{15}\footnote{译者注。 原书遗漏了有限维条件。在可数基上，左移算子 \(Ae_0=0\)、\(Ae_{j+1}=e_j\) 的像是全空间，核却非零。}
 
-\BookExerciseNumber{2.3.4}{\textbf{4.}} 设线性算子 \(\mathcal{E},\mathcal{A},\mathcal{A}^2,\ldots,\allowbreak \mathcal{A}^{n-1}\) 作用在向量空间 \(V\) 上，该空间的维数为 \(n\)。证明，若这些算子线性无关，则存在向量 \(\mathbf{v}\in V\)，使
+\BookExerciseStart{4}{}{book:statement:2:3:exercise:4}设线性算子 \(\mathcal{E},\mathcal{A},\mathcal{A}^2,\ldots,\allowbreak \mathcal{A}^{n-1}\) 作用在向量空间 \(V\) 上，该空间的维数为 \(n\)。证明，若这些算子线性无关，则存在向量 \(\mathbf{v}\in V\)，使
 \begin{equation*}
 V=\langle\mathbf{v},\mathcal{A}\mathbf{v},\mathcal{A}^2\mathbf{v},\ldots,\mathcal{A}^{n-1}\mathbf{v}\rangle
 \end{equation*}
 （此时称 \(V\) 为\textbf{循环空间}，cyclic space）。
 
-\BookExerciseNumber{2.3.5}{\textbf{5.}} 设 \(A\) 是没有实特征值的 \(n\times n\) 实矩阵。特别地，\(n\) 为偶数，且 \(A\) 可逆。证明，存在实矩阵 \(B\)，使得 \(AB=BA\)，且 \(B^2=-E\)，即其平方为单位矩阵的相反数（D. 德约科维奇，D. Đoković）。
+\BookExerciseStart{5}{}{book:statement:2:3:exercise:5}设 \(A\) 是没有实特征值的 \(n\times n\) 实矩阵。特别地，\(n\) 为偶数，且 \(A\) 可逆。证明，存在实矩阵 \(B\)，使得 \(AB=BA\)，且 \(B^2=-E\)，即其平方为单位矩阵的相反数（D. 德约科维奇，D. Đoković）。
 
-\BookExerciseNumber{2.3.6}{\textbf{6.}} 证明，对任意 \(A,B\in M_n(\mathbb{R})\)，矩阵 \(AB\) 和 \(BA\) 的特征多项式相同。
+\BookExerciseStart{6}{}{book:statement:2:3:exercise:6}证明，对任意 \(A,B\in M_n(\mathbb{R})\)，矩阵 \(AB\) 和 \(BA\) 的特征多项式相同。\BookMarginHint{16}
 
-\OriginalAnchor{086}
-\BookExerciseNumber{2.3.7}{\textbf{7.}} 求“循环”矩阵
+\OriginalAnchor{086}%
+\BookExerciseStart{7}{}{book:statement:2:3:exercise:7}求“循环”矩阵
 \begin{equation*}
 A=\left(\begin{array}{ccc}
 a_0&a_1&a_2\\
@@ -1015,18 +1018,19 @@ A=a_0E+a_1B+a_2B^2,\qquad B=\left(\begin{array}{ccc}
 1&0&0
 \end{array}\right).
 \end{equation*}
-\BookExerciseNumber{2.3.8}{\textbf{8.}} 证明，半幻方（见第 \ref{book:chapter:1} 章第 \ref{book:section:1:1} 节例 \ref{book:statement:1:1:example:8}）构成的空间 \(\operatorname{SMag}_n(\mathbb{Q})\) 是 \(\mathbb{Q}\) 上 \(M_n(\mathbb{Q})\) 的子代数。
+\BookExerciseStart{8}{}{book:statement:2:3:exercise:8}证明，半幻方（见第 \ref{book:chapter:1} 章第 \ref{book:section:1:1} 节例 \ref{book:statement:1:1:example:8}）构成的空间 \(\operatorname{SMag}_n(\mathbb{Q})\) 是 \(\mathbb{Q}\) 上 \(M_n(\mathbb{Q})\) 的子代数。
 
-\BookExerciseNumber{2.3.9}{\textbf{9.}} 设 \(A,B\in M_n(\mathfrak{K})\)，\(\operatorname{char}\mathfrak{K}\ne 2\)。记 \(B\sim A\) 的条件是 \(B=DA\)，其中 \(D=\operatorname{diag}(\theta_1,\ldots,\allowbreak \theta_n)\)，\(\theta_i=\pm1\)。显然，\(\sim\) 是等价关系。设 \(S(A)\) 是以 \(A\) 为代表元的等价类，则 \(\operatorname{Card}S(A)\leqslant 2^n\)。
+\BookExerciseStart{9}{}{book:statement:2:3:exercise:9}设 \(A,B\in M_n(\mathfrak{K})\)，\(\operatorname{char}\mathfrak{K}\ne 2\)。记 \(B\sim A\) 的条件是 \(B=DA\)，其中 \(D=\operatorname{diag}(\theta_1,\ldots,\allowbreak \theta_n)\)，\(\theta_i=\pm1\)。显然，\(\sim\) 是等价关系。设 \(S(A)\) 是以 \(A\) 为代表元的等价类，则 \(\operatorname{Card}S(A)\leqslant 2^n\)。
 
 证明，\(S(A)\) 中至少有一个矩阵没有特征值 \(1\)。
 
 参见 Liebeck H, Osborne A. The generation of all rational orthogonal matrices[J]. The American Mathematical Monthly, 1991, 98 (2): 131-133.
 
-\BookExerciseNumber{2.3.10}{\textbf{10.}} 设 \(\mathcal{A}\) 是 \(n\) 维向量空间 \(V\) 上的线性算子。证明
+\BookExerciseStart{10}{}{book:statement:2:3:exercise:10}设 \(\mathcal{A}\) 是 \(n\) 维向量空间 \(V\) 上的线性算子。证明
 \begin{equation*}
 \mathcal{A}^2=\mathcal{A}\Longleftrightarrow\operatorname{rank}\mathcal{A}+\operatorname{rank}(\mathcal{E}-\mathcal{A})=n.
 \end{equation*}
+\end{BookExercises}
 \section[\BookHeading{若尔当标准形}{若尔当标准形}]{若尔当标准形}
 \BookSectionLabel{book:section:2:4}
 要弄清给定的线性算子 \(\mathcal{A}\colon V\to V\) 如何作用，自然会想到在 \(V\) 中寻找与 \(\mathcal{A}\) 最为相配的基。换句话说，在由 \(C^{-1}AC\) 构成、与算子 \(\mathcal{A}\) 对应的相似类中，要找出形式尽可能简单的矩阵。不难看出，这个问题的答案取决于基域 \(\mathfrak{K}\)，这里的向量空间 \(V\) 就定义在该域上。下文取 \(\mathfrak{K}=\mathbb{C}\)，即复数域，不过原则上 \(\mathbb{C}\) 可以换成任何具有代数闭性的域。
@@ -1035,7 +1039,7 @@ A=a_0E+a_1B+a_2B^2,\qquad B=\left(\begin{array}{ccc}
 \label{book:subsection:2:4:1}
 下面这条简单的结论很有用。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:4:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{线性算子 \(\mathcal{A}\) 的矩阵总可以通过\Term{相似变换}{similarity transformation}化为三角矩阵。}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:4:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{线性算子 \(\mathcal{A}\) 的矩阵总可以通过相似变换化为三角矩阵。\BookMarginHint{17}}
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}最简单的证明方法是归纳法。由第 \ref{book:section:2:3} 节定理 \ref{book:statement:2:3:theorem:9}，空间 \(V\) 含有关于 \(\mathcal{A}\) 不变的超平面 \(U\)，即 \(\mathcal{A}U\subset U\)。由归纳假设，可以在 \(U\) 中选取基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_{n-1})\)，使得 \(\mathcal{A}\mathbf{e}_i=\lambda_i\mathbf{e}_i+\mathbf{v}_i\)，其中 \(\mathbf{v}_i\in\langle\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_{i-1}\rangle\)。有 \(V=\langle U,\mathbf{e}_n\rangle\)，这里 \(\mathbf{e}_n\) 是任取的一个不属于 \(U\) 的向量。设 \(\mathcal{A}\mathbf{e}_n=\lambda_n\mathbf{e}_n+\mathbf{u}\)，其中 \(\mathbf{u}\in U\)。因此，在基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_{n-1},\mathbf{e}_n)\) 下，\allowbreak
 \OriginalAnchor{087}%
@@ -1074,7 +1078,7 @@ V=V_0\supset V_1\supset\ldots\supset V_{n-1}\supset V_n=\mathbf{0},
 \end{equation*}
 而 \(\chi_{\mathcal{A}}(\mathcal{A})V=\mathbf{0}\Longleftrightarrow\chi_{\mathcal{A}}(\mathcal{A})=\mathcal{O}\)。\BookProofEnd{}\footnote{译者注。 包含链的最后一步为 \((A-\lambda_1 I)V_{n-1}\subseteq V_n=\{0\}\)。对任意基域，可先在 \(\chi_A\) 的分裂域上作同样的三角化论证。由于 \(\chi_A(A)\) 的各项均在原域中，它们在扩域中为零，也就在原域中为零。}
 
-\BookStatementStart\BookStatementLabel{book:statement:2:4:corollary:unnumbered:p87}{推论}\textbf{\BookStatementHead{result}{推论}。}\emph{线性算子的最小多项式 \(\mu_{\mathcal{A}}\) 整除其特征多项式 \(\chi_{\mathcal{A}}(t)\)，且本身能被所有一次因子 \(t-\lambda\)（\(\lambda\in\operatorname{Spec}(\mathcal{A})\)）整除。}
+\BookStatementStart\BookStatementLabel{book:statement:2:4:corollary:unnumbered:p87}{推论}\textbf{\BookStatementHead{result}{推论}。}\emph{线性算子的极小多项式 \(\mu_{\mathcal{A}}\) 整除其特征多项式 \(\chi_{\mathcal{A}}(t)\)，且本身能被所有一次因子 \(t-\lambda\)（\(\lambda\in\operatorname{Spec}(\mathcal{A})\)）整除。}
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由定义，\(\mu_{\mathcal{A}}(\mathcal{A})=\mathcal{O}\)，而由定理 \ref{book:statement:2:4:theorem:2}，\(\chi_{\mathcal{A}}(\mathcal{A})=\mathcal{O}\)。由第 \ref{book:section:2:2} 节定理 \ref{book:statement:2:2:theorem:2}，\(\chi_{\mathcal{A}}(t)\) 能被 \(\mu_{\mathcal{A}}(t)\) 整除。
 
@@ -1084,12 +1088,12 @@ V=V_0\supset V_1\supset\ldots\supset V_{n-1}\supset V_n=\mathbf{0},
 \end{equation*}
 这里用的是第 \ref{book:section:2:3} 节证明蕴含式 \eqref{book:equation:2:3:7:1} 的思路。\BookProofEnd{}
 
-\BookStatementStart\BookStatementLabel{book:statement:2:4:remark:unnumbered}{注}\textbf{\BookStatementHead{neutral}{注}。}乍看之下，似乎有 \(\det(tE-A)|_{t=A}=\det(AE-A)=\det0=0\)，凯莱–哈密顿定理也就证成了。然而，这个推理完全错误。请想一想原因。\BookMarginHint{12}
+\BookStatementStart\BookStatementLabel{book:statement:2:4:remark:unnumbered}{注}\textbf{\BookStatementHead{neutral}{注}。}乍看之下，似乎有 \(\det(tE-A)|_{t=A}=\det(AE-A)=\det0=0\)，凯莱–哈密顿定理也就证成了。然而，这个推理完全错误。请想一想原因。\BookMarginHint{18}
 
 \OriginalAnchor{088}
 凯莱–哈密顿定理的应用很多，这里先作最直接的应用。
 
-\BookStatementStart\BookNumberedStatement{example}{book:statement:2:4:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}设 \(\mathcal{A}\colon V\to V\) 是一个\Term{幂零算子}{nilpotent operator}，其幂零指数为 \(m\)（见第 \ref{book:section:2:2} 节定义 \ref{book:statement:2:2:definition:3}），于是 \(\mu_{\mathcal{A}}(t)=t^m\)。
+\BookStatementStart\BookNumberedStatement{example}{book:statement:2:4:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}设 \(\mathcal{A}\colon V\to V\) 是一个幂零算子，其幂零指数为 \(m\)（见第 \ref{book:section:2:2} 节定义 \ref{book:statement:2:2:definition:3}），于是 \(\mu_{\mathcal{A}}(t)=t^m\)。
 
 设 \(\mathcal{A}^{m-1}\mathbf{v}\ne\mathbf{0}\)。那么向量 \(\mathbf{v},\mathcal{A}\mathbf{v},\ldots,\allowbreak \mathcal{A}^{m-1}\mathbf{v}\) 线性无关。
 
@@ -1107,12 +1111,12 @@ V=V_0\supset V_1\supset\ldots\supset V_{n-1}\supset V_n=\mathbf{0},
 \mathbf{e}_{n-1}=\mathcal{A}\mathbf{e},\quad
 \mathbf{e}_n=\mathbf{e}.
 \end{equation*}
-于是 \(\mathcal{A}\mathbf{e}_1=\mathbf{0}\)，\(\mathcal{A}\mathbf{e}_k=\mathbf{e}_{k-1}\)（\(k>1\)），所以算子 \(\mathcal{A}\) 在基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 下的矩阵就是下面要定义的\Term{若尔当块}{Jordan block} \(J_n(\lambda)\)，其中 \(\lambda=0\)。
+于是 \(\mathcal{A}\mathbf{e}_1=\mathbf{0}\)，\(\mathcal{A}\mathbf{e}_k=\mathbf{e}_{k-1}\)（\(k>1\)），所以算子 \(\mathcal{A}\) 在基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 下的矩阵就是下面要定义的若尔当块 \(J_n(\lambda)\)，其中 \(\lambda=0\)。
 
 例如，若 \(V=\langle 1,t,\ldots,\allowbreak t^{n-1}\rangle\) 是次数 \(<n\) 的多项式在 \(\mathbb{C}\) 上构成的空间，且 \(\mathcal{D}=\frac{d}{dt}\) 是关于 \(t\) 的微分算子，那么该算子在基 \((\mathbf{e}_i)\)（\(\mathbf{e}_i=\frac{1}{i!}t^i\)）下的矩阵正是若尔当块 \(J_n(0)\)。
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:2:4:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}\par\nopagebreak
-\BookHangingLabel{0}{a)}我们所称的\footnote{为纪念法国数学家卡米尔·若尔当（Camille Jordan，1838–1922）而命名。}（\emph{上}）若尔当块，是指大小为 \(m\times m\)（即 \(m\) 阶）、对应于特征值 \(\lambda\) 的如下矩阵。
+\BookHangingLabel{0}{a)}我们所称的\footnote{为纪念法国数学家卡米尔·若尔当（Camille Jordan，1838–1922）而命名。}（\emph{上}）\Term{若尔当块}{Jordan block}，是指大小为 \(m\times m\)（即 \(m\) 阶）、对应于特征值 \(\lambda\) 的如下矩阵。
 \begin{equation*}
 J_m(\lambda)=\left(\begin{array}{cccccc}
 \lambda&1&0&\ldots&0&0\\
@@ -1130,12 +1134,12 @@ J_{m_1}(\lambda_1)&\ldots&0\\
 0&\ldots&J_{m_s}(\lambda_s)
 \end{array}\right).
 \end{equation}
-\BookHangingLabel{0}{c)}对于线性算子 \(\mathcal{A}\colon V\to V\)，所谓\emph{若尔当基}是空间 \(V\) 的一组基，在这组基下，算子 \(\mathcal{A}\) 的矩阵是若尔当矩阵，也就是说，它具有\textbf{若尔当标准形}（Jordan canonical form，简称 JCF） \(J(\mathcal{A})\)。
+\BookHangingLabel{0}{c)}对于线性算子 \(\mathcal{A}\colon V\to V\)，所谓\Term{若尔当基}{Jordan basis}是空间 \(V\) 的一组基，在这组基下，算子 \(\mathcal{A}\) 的矩阵是若尔当矩阵，也就是说，它具有\textbf{若尔当标准形}（Jordan canonical form，简称 JCF） \(J(\mathcal{A})\)。
 
 \OriginalAnchor{089}
 \BookHangingLabel{0}{d)}\emph{把}方矩阵 \(A\) \emph{化为若尔当标准形}，就是求解形如 \(X^{-1}AX=J(A)\) 的矩阵方程，其中 \(X\) 是待定的非奇异矩阵，\(J(A)\) 是待定的若尔当矩阵。
 
-注意，\(J_m(\lambda)-\lambda E=J_m(0)\) 是幂零矩阵。特别地，\((t-\lambda)^m\) 是若尔当块 (2) 的最小多项式，\(\lambda\) 是它唯一的特征值，即 \(\operatorname{Spec}J_m(\lambda)=\{\lambda\}\)。
+注意，\(J_m(\lambda)-\lambda E=J_m(0)\) 是幂零矩阵。特别地，\((t-\lambda)^m\) 是若尔当块 (2) 的极小多项式，\(\lambda\) 是它唯一的特征值，即 \(\operatorname{Spec}J_m(\lambda)=\{\lambda\}\)。
 
 \BookStatementStart\BookNumberedStatement{example}{book:statement:2:4:example:2}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}设 \(D_n(\lambda)\) 是形如 \(e^{\lambda t}f(t)\) 的复函数构成的向量空间，其中 \(\lambda\in\mathbb{C}\)，\(f(t)\) 取遍次数 \(\leqslant n-1\) 的多项式。由于
 \begin{equation*}
@@ -1164,11 +1168,11 @@ f(\lambda)&f'(\lambda)/1!&f''(\lambda)/2!&\ldots&f^{(m-1)}(\lambda)/(m-1)!\\
 \label{book:subsection:2:4:2}
 下面给出主要结论及其推论。
 
-\textbf{主定理。}\emph{设方阵 \(A\) 的阶数为 \(n\)，定义在\Term{代数闭域}{algebraically closed field} \(\mathfrak{K}\) 上（特别是在 \(\mathbb{C}\) 上），则它可以化为若尔当标准形。具体而言，存在非奇异矩阵 \(C\)，使 \(C^{-1}AC=J(A)=J\) 为 \eqref{book:equation:2:4:2:1} 所示的矩阵。若不计若尔当块的排列次序，矩阵的若尔当标准形是唯一的。}
+\textbf{主定理。}\emph{设方阵 \(A\) 的阶数为 \(n\)，定义在代数闭域 \(\mathfrak{K}\) 上（特别是在 \(\mathbb{C}\) 上），则它可以化为若尔当标准形。具体而言，存在非奇异矩阵 \(C\)，使 \(C^{-1}AC=J(A)=J\) 为 \eqref{book:equation:2:4:2:1} 所示的矩阵。若不计若尔当块的排列次序，矩阵的若尔当标准形是唯一的。}
 
 即使域 \(\mathfrak{K}\) 不具有代数闭性，只要一个矩阵的特征根全都属于 \(\mathfrak{K}\)，定理对它仍然成立。
 
-\Term{相似矩阵}{similar matrices}的最小多项式相同。因此，根据主定理及前面对若尔当块 \(J_m(\lambda)\) 的讨论，可以得到
+相似矩阵的极小多项式相同。因此，根据主定理及前面对若尔当块 \(J_m(\lambda)\) 的讨论，可以得到
 \begin{equation}\label{book:equation:2:4:3:1}
 \mu_A(t)=(t-\lambda_{i_1})^{m_{i_1}}\ldots(t-\lambda_{i_p})^{m_{i_p}},
 \end{equation}
@@ -1177,7 +1181,7 @@ f(\lambda)&f'(\lambda)/1!&f''(\lambda)/2!&\ldots&f^{(m-1)}(\lambda)/(m-1)!\\
 
 显然，矩阵 \(A\) 具有可对角化性（即与矩阵 \(\operatorname{diag}(\lambda_1,\ldots,\allowbreak \lambda_n)\) 相似）的充要条件是 \(J(A)\) 中没有阶数 \(>1\) 的块。由 \eqref{book:equation:2:4:3:1} 得到下面这个实用的判据。
 
-\BookStatementStart\BookStatementLabel{book:statement:2:4:corollary:unnumbered:p90}{推论}\textbf{\BookStatementHead{result}{推论}。}\emph{方阵 \(A\) 在 \(\mathbb{C}\) 上可对角化，当且仅当它的最小多项式 \(\mu_A(t)\) 没有\Term{重根}{multiple root}。}
+\BookStatementStart\BookStatementLabel{book:statement:2:4:corollary:unnumbered:p90}{推论}\textbf{\BookStatementHead{result}{推论}。}\emph{方阵 \(A\) 在 \(\mathbb{C}\) 上可对角化，当且仅当它的极小多项式 \(\mu_A(t)\) 没有重根。}
 
 这个判据可以直接使用，因为计算 \(\mu_A(t)\) 时无须把矩阵 \(A\) 化为若尔当标准形。
 
@@ -1275,7 +1279,7 @@ V(\lambda_i)=\chi_i(\mathcal{A})f_i(\mathcal{A})V,
 \begin{equation*}
 (\mathcal{A}-\lambda_i\mathcal{E})^n V(\lambda_i)=\mathbf{0}.
 \end{equation*}
-算子 \(\mathcal{A}\) 在 \(V(\lambda_i)\) 上的最小多项式是多项式 \((t-\lambda_i)^{n_i}\) 的一个因子。首先由此可知，\(\lambda_i\) 是算子 \(\mathcal{A}|_{V(\lambda_i)}\) 的唯一特征值。其次，选取由各空间 \(V(\lambda_i)\) 的基合并而成的基，则算子 \(\mathcal{A}\) 在此基下的矩阵为
+算子 \(\mathcal{A}\) 在 \(V(\lambda_i)\) 上的极小多项式是多项式 \((t-\lambda_i)^{n_i}\) 的一个因子。首先由此可知，\(\lambda_i\) 是算子 \(\mathcal{A}|_{V(\lambda_i)}\) 的唯一特征值。其次，选取由各空间 \(V(\lambda_i)\) 的基合并而成的基，则算子 \(\mathcal{A}\) 在此基下的矩阵为
 \begin{equation*}
 A=\left(\begin{array}{ccc}
 A_1&\ldots&0\\
@@ -1306,7 +1310,7 @@ A_1&\ldots&0\\
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由例 \ref{book:statement:2:4:example:1} 和定义 \ref{book:statement:2:4:definition:1} 可知，每个循环空间都对应一个若尔当块。我们要证明：若向量空间 \(V\) 上的幂零算子 \(\mathcal{B}\) 由矩阵 \(B\) 表示，则这个空间可以分解为若干适当选取的循环空间的直和。对 \(n=\dim V\) 用归纳法。\(n=1\) 时结论显然。设 \(n>1\)。
 
-由定理 \ref{book:statement:2:4:theorem:1}，矩阵 \(B\) 可化为对角线上全为零的上三角矩阵。这就是说，线性生成空间 \(U\)（由前 \(n-1\) 个基向量生成）在 \(\mathcal{B}\) 下不变。从这个三角形矩阵也可看出，\(\mathcal{B}V\subset U\)。根据归纳假设，可以在 \(U\) 中为 \(\mathcal{B}\) 选取一个\Term{若尔当基}{Jordan basis}，也就是说，\footnote{译者注。 归纳只需要一个包含 \(\operatorname{Im} B\) 的超平面 \(U\)。非零有限维空间上的幂零算子必为奇异算子，因此在任意域上都能选取这样的 \(U\)。由 \(B(U)\subseteq B(V)\subseteq U\)，它在 \(B\) 下不变。}
+由定理 \ref{book:statement:2:4:theorem:1}，矩阵 \(B\) 可化为对角线上全为零的上三角矩阵。这就是说，线性生成空间 \(U\)（由前 \(n-1\) 个基向量生成）在 \(\mathcal{B}\) 下不变。从这个三角形矩阵也可看出，\(\mathcal{B}V\subset U\)。根据归纳假设，可以在 \(U\) 中为 \(\mathcal{B}\) 选取一个若尔当基，也就是说，\footnote{译者注。 归纳只需要一个包含 \(\operatorname{Im} B\) 的超平面 \(U\)。非零有限维空间上的幂零算子必为奇异算子，因此在任意域上都能选取这样的 \(U\)。由 \(B(U)\subseteq B(V)\subseteq U\)，它在 \(B\) 下不变。}
 \begin{equation}\label{book:equation:2:4:7:1}
 U=\mathfrak{K}[\mathcal{B}]\mathbf{e}_1\oplus\ldots\oplus\mathfrak{K}[\mathcal{B}]\mathbf{e}_s,
 \end{equation}
@@ -1425,11 +1429,11 @@ m\geqslant1,\qquad r_t=\operatorname{rank}(\mathcal{A}-\lambda\mathcal{E})^t,\qq
 J(A)=C^{-1}AC,
 \end{equation*}
 \OriginalAnchor{096}
-此前几乎没有讨论过。不过，现在 \(A\) 和 \(J(A)\) 都是已知矩阵，可以由下列\Term{矩阵方程}{matrix equation}求出 \(C=(c_{ij})\)
+此前几乎没有讨论过。不过，现在 \(A\) 和 \(J(A)\) 都是已知矩阵，可以由下列矩阵方程求出 \(C=(c_{ij})\)
 \begin{equation*}
 XJ(A)-AX=0,
 \end{equation*}
-这一方程在定义 \ref{book:statement:2:4:definition:1} 的 d) 中提到过，等价于一个 \(n^2\) 阶齐次线性方程组。设 \(C_1,\ldots,\allowbreak C_r\) 是该方程组的一个\Term{基础解系}{fundamental system of solutions}。一般而言，\(C_i\) 未必全是非奇异矩阵，但由于若尔当标准形 \(J(A)\) 存在，所以
+这一方程在定义 \ref{book:statement:2:4:definition:1} 的 d) 中提到过，等价于一个 \(n^2\) 阶齐次线性方程组。设 \(C_1,\ldots,\allowbreak C_r\) 是该方程组的一个基础解系。一般而言，\(C_i\) 未必全是非奇异矩阵，但由于若尔当标准形 \(J(A)\) 存在，所以
 \begin{equation*}
 \det(t_1C_1+\ldots+t_rC_r)\ne0
 \end{equation*}
@@ -1447,7 +1451,7 @@ S=\sum_{i,j}E_{ij}=\left(\begin{array}{ccc}
 1&\ldots&1
 \end{array}\right),
 \end{equation*}
-满足关系 \(S^2=nS\)，显然其最小多项式为 \(\mu_S(t)=t^2-nt\)。所以，\(\lambda_1=n\)、\(\lambda_2=0\) 是矩阵 \(S\) 的特征值，重数分别为 1 和 \(n-1\)。又因为 \(\operatorname{rank}S=1\)，且 \(S\) 的最小多项式表明它不可能是\Term{幂零矩阵}{nilpotent matrix}，所以其若尔当标准形只有一种可能，即 \(J(S)=\operatorname{diag}(n,0,\ldots,\allowbreak 0)\)。这是自然的，因为 \(P=\frac{1}{n}S\) 是投影算子的矩阵。下列矩阵方程\footnote{译者注。 当 \(n\geqslant2\) 时，任意域上的全一矩阵 \(S\) 都满足 \(S^2=nS\)，且 \(S\) 不是数量矩阵，故最小多项式为 \(t(t-n)\)。本例的对角形及投影 \(S/n\) 要求 \(n\) 在域中非零。若 \(n\) 在域中为零，则 \(S^2=0\) 且 \(\operatorname{rank}S=1\)，若尔当标准形由一个 \(J_2(0)\) 和 \(n-2\) 个 \(J_1(0)\) 组成。\(n=1\) 时，最小多项式为 \(t-1\)。}
+满足关系 \(S^2=nS\)，显然其极小多项式为 \(\mu_S(t)=t^2-nt\)。所以，\(\lambda_1=n\)、\(\lambda_2=0\) 是矩阵 \(S\) 的特征值，重数分别为 1 和 \(n-1\)。又因为 \(\operatorname{rank}S=1\)，且 \(S\) 的极小多项式表明它不可能是幂零矩阵，所以其若尔当标准形只有一种可能，即 \(J(S)=\operatorname{diag}(n,0,\ldots,\allowbreak 0)\)。这是自然的，因为 \(P=\frac{1}{n}S\) 是投影算子的矩阵。下列矩阵方程\footnote{译者注。 当 \(n\geqslant2\) 时，任意域上的全一矩阵 \(S\) 都满足 \(S^2=nS\)，且 \(S\) 不是数量矩阵，故极小多项式为 \(t(t-n)\)。本例的对角形及投影 \(S/n\) 要求 \(n\) 在域中非零。若 \(n\) 在域中为零，则 \(S^2=0\) 且 \(\operatorname{rank}S=1\)，若尔当标准形由一个 \(J_2(0)\) 和 \(n-2\) 个 \(J_1(0)\) 组成。\(n=1\) 时，极小多项式为 \(t-1\)。}
 \begin{equation*}
 \left(\begin{array}{ccc}
 x_{11}&\ldots&x_{1n}\\
@@ -1481,7 +1485,7 @@ C=\left(\begin{array}{cccc}
 \end{equation*}
 \refstepcounter{subsection}\label{book:subsection:2:4:6}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 求若尔当标准形的其他方法}{6 求若尔当标准形的其他方法}}
-\textbf{\thesubsection\quad 求若尔当标准形的其他方法}\quad 要求出矩阵的若尔当标准形和相应的若尔当基，\Term{主理想环}{principal ideal ring}上的\Term{模}{module}的一般理论颇为有效。已发展得相当完善的 \(\lambda\) 矩阵方法就是其中一种。虽然这一理论适用范围很广，并且能推出其他重要结论，但详细介绍它\CJKglue
+\textbf{\thesubsection\quad 求若尔当标准形的其他方法}\quad 要求出矩阵的若尔当标准形和相应的若尔当基，主理想整环上的模的一般理论颇为有效。已发展得相当完善的 \(\lambda\) 矩阵方法就是其中一种。虽然这一理论适用范围很广，并且能推出其他重要结论，但详细介绍它\CJKglue
 \OriginalAnchor{097}%
 颇为冗长，在这里也不大合适。前面采用的几何方法更直观，这里再介绍一种同类方法，把定理 \ref{book:statement:2:4:theorem:3} 和定理 \ref{book:statement:2:4:theorem:4} 合在一起证明（例如可参见教材 [2, 9]）。
 
@@ -1582,7 +1586,7 @@ N(m,0)=\dim V_m-\dim V_{m+1}=\\
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 其他标准形}{7 其他标准形}}
 \textbf{\thesubsection\quad 其他标准形}\quad 本小节简要介绍矩阵的其他标准形，它们特别适用于并非代数闭的域。
 
-\BookHangingLabel{0}{a)}\emph{循环空间与\Term{循环块}{cyclic block}。}我们推广定义 \ref{book:statement:2:4:definition:3}。设向量空间 \(V\) 的维数为 \(n\)，定义在域 \(\mathfrak{K}\) 上。给定线性算子 \(\mathcal{A}\colon V\to V\)，称这个空间为循环空间，如果在 \(V\) 中存在一个向量 \(\mathbf{v}\)（也称为\textbf{循环向量}，cyclic vector），使得
+\BookHangingLabel{0}{a)}\emph{循环空间与循环块。}我们推广定义 \ref{book:statement:2:4:definition:3}。设向量空间 \(V\) 的维数为 \(n\)，定义在域 \(\mathfrak{K}\) 上。给定线性算子 \(\mathcal{A}\colon V\to V\)，称这个空间为循环空间，如果在 \(V\) 中存在一个向量 \(\mathbf{v}\)（也称为\textbf{循环向量}，cyclic vector），使得
 \begin{equation*}
 V=\langle\mathbf{e}_1,\mathbf{e}_2,\ldots,\mathbf{e}_n\rangle,
 \end{equation*}
@@ -1594,7 +1598,7 @@ V=\langle\mathbf{e}_1,\mathbf{e}_2,\ldots,\mathbf{e}_n\rangle,
 \begin{equation*}
 \mathcal{A}^n\mathbf{v}=\sum_{i=0}^{n-1}\alpha_i\mathcal{A}^{i}\mathbf{v}
 \end{equation*}
-其中系数 \(\alpha_i\in\mathfrak{K}\) 由等式唯一确定。因此，算子 \(\mathcal{A}\) 在这组基下对应的矩阵称为循环块，形如
+其中系数 \(\alpha_i\in\mathfrak{K}\) 由等式唯一确定。因此，算子 \(\mathcal{A}\) 在这组基下对应的矩阵称为\Term{循环块}{cyclic block}，形如
 \begin{equation}\label{book:equation:2:4:12:1}
 A=\left(\begin{array}{cccccc}
 \alpha_{n-1}&1&0&\ldots&0&0\\
@@ -1608,7 +1612,7 @@ A=\left(\begin{array}{cccccc}
 
 下面证明，\(\mathcal{A}\) 所对应的循环块的形式与初始循环向量的选取无关。为此，只需\CJKglue
 \OriginalAnchor{100}%
-验证循环块 (12) 的第一列中的各数，依次是线性算子 \(\mathcal{A}\) 的最小多项式中非首项系数的相反数，即
+验证循环块 (12) 的第一列中的各数，依次是线性算子 \(\mathcal{A}\) 的极小多项式中非首项系数的相反数，即
 \begin{equation*}
 \mu_{\mathcal{A}}(t)=f(t)=t^n-\sum_{i=0}^{n-1}\alpha_i t^i.
 \end{equation*}
@@ -1618,15 +1622,16 @@ f(\mathcal{A})[\mathcal{A}^i\mathbf{v}]=\mathcal{A}^i[f(\mathcal{A})\mathbf{v}]=
 \end{equation*}
 而向量 \(\mathcal{A}^i\mathbf{v}\) 生成 \(V\)。另一方面，\(g(\mathcal{A})\neq\mathcal{O}\) 对任意非零多项式 \(g(t)\) 都成立，只要其次数 \(<n\)。否则，将线性算子 \(g(\mathcal{A})=\mathcal{O}\) 作用于循环向量 \(\mathbf{v}\)，便会在基向量 \(\mathcal{A}^i\mathbf{v}\) 之间得到一个非平凡的线性关系。
 
-\BookHangingLabel{0}{b)}\emph{判定循环空间的条件。}由前面的讨论可知，若 \(V\) 关于 \(\mathcal{A}\) 是循环空间，则其维数 \(n\) 等于线性算子 \(\mathcal{A}\) 的最小多项式的次数，因此最小多项式与特征多项式相同。反过来，这也是循环空间的充分条件（见第 \ref{book:section:2:3} 节习题 4）。
+\BookHangingLabel{0}{b)}\emph{判定循环空间的条件。}由前面的讨论可知，若 \(V\) 关于 \(\mathcal{A}\) 是循环空间，则其维数 \(n\) 等于线性算子 \(\mathcal{A}\) 的极小多项式的次数，因此极小多项式与特征多项式相同。反过来，这也是循环空间的充分条件（见第 \ref{book:section:2:3} 节习题 4）。
 
-\BookHangingLabel{0}{c)}\emph{在适当的基下，任一线性算子的矩阵都可化为循环块的直和。}\footnote{译者注。 原书漏写了“的幂”。这些幂 \(p(t)^e\) 称为初等因子。若只准 \(e=1\)，便会排除最小多项式为 \(t^2\) 的 \(J_2(0)\)。}
+\BookHangingLabel{0}{c)}\emph{在适当的基下，任一线性算子的矩阵都可化为循环块的直和。}\footnote{译者注。 原书漏写了“的幂”。这些幂 \(p(t)^e\) 称为初等因子。若只准 \(e=1\)，便会排除极小多项式为 \(t^2\) 的 \(J_2(0)\)。}
 
-证明可仿照若尔当标准形定理的证明。将特征多项式的因子 \((t-\lambda_i)^{n_i}\) 换成因子 \(p_i(t)^{r_i}\)，其中 \(p_i(t)\) 是特征多项式在域 \(\mathfrak{K}\) 上的不可约因子。若要求每个循环块的最小多项式均为首一不可约多项式的幂，则这种分解存在，且除排列次序外唯一。去掉这一限制，唯一性便不再成立，因为一个循环空间可能是两个\Term{循环子空间}{cyclic subspace}的直和，两者的最小多项式互素。\BookMarginHint{13}
+证明可仿照若尔当标准形定理的证明。将特征多项式的因子 \((t-\lambda_i)^{n_i}\) 换成因子 \(p_i(t)^{r_i}\)，其中 \(p_i(t)\) 是特征多项式在域 \(\mathfrak{K}\) 上的不可约因子。若要求每个循环块的极小多项式均为首一不可约多项式的幂，则这种分解存在，且除排列次序外唯一。去掉这一限制，唯一性便不再成立，因为一个循环空间可能是两个循环子空间的直和，两者的极小多项式互素。\BookMarginHint{19}
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
-\BookExerciseNumber{2.4.1}{\textbf{1.}} 利用例 \ref{book:statement:2:4:example:4} 中的矩阵 \(S\) 和 \(J(S)\) 的表达式，计算下列矩阵的行列式
+\begin{BookExercises}
+\BookExerciseStart{1}{}{book:statement:2:4:exercise:1}利用例 \ref{book:statement:2:4:example:4} 中的矩阵 \(S\) 和 \(J(S)\) 的表达式，计算下列矩阵的行列式
 \begin{equation*}
 A=\left(\begin{array}{cccc}
 m&-1&\ldots&-1\\
@@ -1637,50 +1642,48 @@ m&-1&\ldots&-1\\
 \end{equation*}
 并将其写成 \(\det A=\chi_S(m+1)\) 的形式。
 
-\BookExerciseNumber{2.4.2}{\textbf{2.}} 按相似关系分类，非零 \(4\times4\) 幂零矩阵的各类代表恰为
+\BookExerciseStart{2}{}{book:statement:2:4:exercise:2}按相似关系分类，非零 \(4\times4\) 幂零矩阵的各类代表恰为
 \begin{equation*}
 \begin{array}{rl}
 A_1=J_2(0)\dotplus J_1(0)\dotplus J_1(0),& A_2=J_2(0)\dotplus J_2(0),\\
 A_3=J_3(0)\dotplus J_1(0),& A_4=J_4(0).
 \end{array}
 \end{equation*}
-\OriginalAnchor{101}
+\OriginalAnchor{101}%
 下列矩阵
 \begin{equation*}
+\begin{gathered}
 \left(\begin{array}{cccc}
 0&0&0&0\\
 1&0&0&1\\
 0&0&0&0\\
 0&0&0&0
-\end{array}\right),\enspace
-\left(\begin{array}{cccc}
+\end{array}\right),\enspace\left(\begin{array}{cccc}
 0&0&1&0\\
 0&0&1&1\\
 0&0&0&0\\
 0&0&0&0
-\end{array}\right),\enspace
+\end{array}\right),\\
 \left(\begin{array}{cccc}
 0&0&0&0\\
 1&0&0&0\\
 1&-1&0&0\\
 1&1&1&0
-\end{array}\right),\enspace
-\left(\begin{array}{cccc}
+\end{array}\right),\enspace\left(\begin{array}{cccc}
 0&0&0&1\\
 0&0&0&0\\
 1&-1&0&0\\
 0&0&0&0
 \end{array}\right),
+\end{gathered}
 \end{equation*}
 显然都是幂零矩阵。它们分别与哪个矩阵 \(A_i\) 相似？
 
-\indent \BookExerciseNumber{2.4.3}{\textbf{3.}}\par\nopagebreak
-\BookHangingLabel{3}{a)}求 \(J(\mathcal{A})\)，已知 \(\chi_{\mathcal{A}}(t)=(t-3)^4(t+2)\) 且 \(\operatorname{rank}(\mathcal{A}-3\mathcal{E})=2\)。
+\BookExerciseStart{3}{a)}{book:statement:2:4:exercise:3}求 \(J(\mathcal{A})\)，已知 \(\chi_{\mathcal{A}}(t)=(t-3)^4(t+2)\) 且 \(\operatorname{rank}(\mathcal{A}-3\mathcal{E})=2\)。
 
-\BookHangingLabel{3}{b)}\(J(\mathcal{A})\) 在 \(\operatorname{rank}(\mathcal{A}-3\mathcal{E})=1,3,4\) 的情形下是否唯一确定？
+\BookExercisePart{b)}\(J(\mathcal{A})\) 在 \(\operatorname{rank}(\mathcal{A}-3\mathcal{E})=1,3,4\) 的情形下是否唯一确定？
 
-\indent \BookExerciseNumber{2.4.4}{\textbf{4.}}\par\nopagebreak
-\BookHangingLabel{3}{a)}证明矩阵
+\BookExerciseStart{4}{a)}{book:statement:2:4:exercise:4}证明矩阵
 \begin{equation*}
 A=\left(\begin{array}{rrr}
 6&2&-2\\
@@ -1693,19 +1696,19 @@ B=\left(\begin{array}{rrr}
 0&0&2
 \end{array}\right)
 \end{equation*}
-具有相同的特征多项式。
+\BookExerciseContinue{a)}具有相同的特征多项式。
 
-\BookHangingLabel{3}{b)}求 \(\mu_A(t)\) 和 \(\mu_B(t)\)。
+\BookExercisePart{b)}求 \(\mu_A(t)\) 和 \(\mu_B(t)\)。
 
-\BookHangingLabel{3}{c)}求 \(J(A)\) 和 \(J(B)\)。
+\BookExercisePart{c)}求 \(J(A)\) 和 \(J(B)\)。
 
-\BookExerciseNumber{2.4.5}{\textbf{5.}} 设 \(\mathfrak{K}\) 是特征为 \(0\) 的域，\(A\) 是一个 \(n\times n\) 矩阵，其系数取自 \(\mathfrak{K}\)。证明 \(A\) 为幂零矩阵的充要条件是 \(\operatorname{tr}(A^k)=0\) 对所有 \(1\leqslant k\leqslant n\) 成立。
+\BookExerciseStart{5}{}{book:statement:2:4:exercise:5}设 \(\mathfrak{K}\) 是特征为 \(0\) 的域，\(A\) 是一个 \(n\times n\) 矩阵，其系数取自 \(\mathfrak{K}\)。证明 \(A\) 为幂零矩阵的充要条件是 \(\operatorname{tr}(A^k)=0\) 对所有 \(1\leqslant k\leqslant n\) 成立。
 
-\BookExerciseNumber{2.4.6}{\textbf{6.}} 证明矩阵 \(A\in M_n(\mathbb{C})\) 与 \({}^t A\) 总是互为相似矩阵。
+\BookExerciseStart{6}{}{book:statement:2:4:exercise:6}证明矩阵 \(A\in M_n(\mathbb{C})\) 与 \({}^t A\) 总是互为相似矩阵。
 
-\BookExerciseNumber{2.4.7}{\textbf{7.}} 等式 \(A^N=E\) 对矩阵 \(A\in M_n(\mathbb{C})\) 成立，当且仅当 \(A\) 具有可对角化性，且每个特征值的 \(N\) 次幂都等于 \(1\)。
+\BookExerciseStart{7}{}{book:statement:2:4:exercise:7}等式 \(A^N=E\) 对矩阵 \(A\in M_n(\mathbb{C})\) 成立，当且仅当 \(A\) 具有可对角化性，且每个特征值的 \(N\) 次幂都等于 \(1\)。
 
-\BookExerciseNumber{2.4.8}{\textbf{8.}} 直接验证可知，\(A^2\notin\mathrm{Mag}_3(\mathbb{Q})\)，其中矩阵
+\BookExerciseStart{8}{}{book:statement:2:4:exercise:8}直接验证可知，\(A^2\notin\mathrm{Mag}_3(\mathbb{Q})\)，其中矩阵
 \begin{equation*}
 A=\left(\begin{array}{ccc}
 1&2&0\\
@@ -1719,7 +1722,7 @@ A=\left(\begin{array}{ccc}
 
 利用凯莱–哈密顿定理证明这一命题。
 
-\BookExerciseNumber{2.4.9}{\textbf{9.}} 验证对任意 \(m\geqslant2\)，矩阵 \(A^m\)，其中
+\BookExerciseStart{9}{}{book:statement:2:4:exercise:9}验证对任意 \(m\geqslant2\)，矩阵 \(A^m\)，其中
 \begin{equation*}
 A=\left(\begin{array}{cccc}
 2&0&0&0\\
@@ -1730,7 +1733,7 @@ A=\left(\begin{array}{cccc}
 \end{equation*}
 均非幻方。利用矩阵 \(A\) 证明，对任意 \(n\geqslant4\)，都存在一个 \(n\times n\) 矩阵，它是幻方，而其 \(m\) 次幂均非幻方（\(m\geqslant2\)）。
 
-\BookExerciseNumber{2.4.10}{\textbf{10.}} 将矩阵 \(A=J_1(\lambda)\dotplus J_2(\mu)\)（\(\lambda\neq\mu\)）写成 \(A=S+N\)，其中 \(S=\operatorname{diag}(\lambda,\mu,\mu)\)。具体来说，
+\BookExerciseStart{10}{}{book:statement:2:4:exercise:10}将矩阵 \(A=J_1(\lambda)\dotplus J_2(\mu)\)（\(\lambda\neq\mu\)）写成 \(A=S+N\)，其中 \(S=\operatorname{diag}(\lambda,\mu,\mu)\)。具体来说，
 \begin{equation*}
 A=\left(\begin{array}{ccc}
 \lambda&0&0\\
@@ -1750,14 +1753,14 @@ N=\left(\begin{array}{ccc}
 \end{equation*}
 把 \(S\) 和 \(N\) 写成多项式 \(s(A)\) 和 \(n(A)\)，以 \(A\) 为自变量（由凯莱–哈密顿定理，可设 \(\deg s(t)\leqslant2\) 且 \(\deg n(t)\leqslant2\)。照例，\(A^0=E\)）。
 
-\OriginalAnchor{102}
-\BookExerciseNumber{2.4.11}{\textbf{11.}} 设 \(V\) 是 \(n\) 维复向量空间，\(\mathcal{A}\) 是 \(V\) 上的线性算子。证明 \(\mathcal{A}\) 可唯一地写成
+\OriginalAnchor{102}%
+\BookExerciseStart{11}{}{book:statement:2:4:exercise:11}设 \(V\) 是 \(n\) 维复向量空间，\(\mathcal{A}\) 是 \(V\) 上的线性算子。证明 \(\mathcal{A}\) 可唯一地写成\BookMarginHint{20}
 \begin{equation*}
 \mathcal{A}=\mathcal{S}+\mathcal{N},\qquad \mathcal{S}\mathcal{N}=\mathcal{N}\mathcal{S},
 \end{equation*}
 其中 \(\mathcal{S}\) 可对角化，\(\mathcal{N}\) 是幂零算子，而且 \(\mathcal{S}\) 和 \(\mathcal{N}\) 均可表示为以 \(\mathcal{A}\) 为自变量的多项式（\(\mathcal{S}\) 和 \(\mathcal{N}\) 分别称为线性算子 \(\mathcal{A}\) 的\textbf{半单分量}，semisimple component和\textbf{幂零分量}，nilpotent component）。
 
-\BookExerciseNumber{2.4.12}{\textbf{12.}} 计算 \(\left(J_n(\lambda)\right)^k\)，其中 \(k\) 是任意自然数。
+\BookExerciseStart{12}{}{book:statement:2:4:exercise:12}计算 \(\left(J_n(\lambda)\right)^k\)，其中 \(k\) 是任意自然数。
 
-\BookExerciseNumber{2.4.13}{\textbf{13.}} 证明 \([[X,Y]^2,Z]=0\) 对任意三个矩阵 \(X,Y,Z\in M_2(\mathfrak{K})\) 成立。这里 \([X,Y]=XY-YX\) 是矩阵 \(X,Y\) 的交换子。
-
+\BookExerciseStart{13}{}{book:statement:2:4:exercise:13}证明 \([[X,Y]^2,Z]=0\) 对任意三个矩阵 \(X,Y,Z\in M_2(\mathfrak{K})\) 成立。这里 \([X,Y]=XY-YX\) 是矩阵 \(X,Y\) 的交换子。\BookMarginHint{21}
+\end{BookExercises}

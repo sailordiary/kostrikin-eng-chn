@@ -1,17 +1,17 @@
 \chapter[\BookHeading{仿射点空间与欧几里得点空间}{仿射点空间与欧几里得点空间}]{仿射点空间与欧几里得点空间}
 \label{book:chapter:4}
 \OriginalAnchor{173}
-我们生活在三维物理世界（记作 \(\mathbb{R}^3_{\text{\BookOriginalScript{Ф}}}\)）中，点、直线和平面彼此间有许多种位置关系。这些关系不依赖于某个选作坐标原点的点。在一般情形下，我们自然也希望考虑将过原点的直线和平面平移后所得的几何对象。换言之，暂且撇开度量，我们希望借助平移扩大向量空间的自同构群，使这个空间成为齐性空间，从而让所有向量（现在是新的“\textbf{仿射空间}，affine space”中的“点”）彼此等价。本章将给出一切必要的定义，并证明仿射空间的若干最基本的性质。
+我们生活在三维物理世界（记作 \(\mathbb{R}^3_{\text{\BookOriginalScript{Ф}}}\)）中，点、直线和平面彼此间有许多种位置关系。这些关系不依赖于某个选作坐标原点的点。在一般情形下，我们自然也希望考虑将过原点的直线和平面平移后所得的几何对象。换言之，暂且撇开度量，我们希望借助平移扩大向量空间的自同构群，使这个空间成为齐性空间，从而让所有向量（现在是新的“仿射空间”中的“点”）彼此等价。本章将给出一切必要的定义，并证明仿射空间的若干最基本的性质。
 
 \section[\BookHeading{仿射空间}{仿射空间}]{仿射空间}
 \BookSectionLabel{book:section:4:1}
 \refstepcounter{subsection}\label{book:subsection:4:1:1}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 仿射空间的定义}{1 仿射空间的定义}}
-\textbf{\thesubsection\quad 仿射空间的定义}\quad 如前所述，在任意向量空间中，与零向量相对应的坐标原点都起着特殊的作用。空间的一切自同构都保持零向量不动。只有把空间的平移（平行移动）纳入\Term{一般线性群}{general linear group}，使群得到扩充，所有向量才具有同等地位（也就是彼此等价）。为了准确表述这些想法，我们引入几个定义。
+\textbf{\thesubsection\quad 仿射空间的定义}\quad 如前所述，在任意向量空间中，与零向量相对应的坐标原点都起着特殊的作用。空间的一切自同构都保持零向量不动。只有把空间的平移（平行移动）纳入一般线性群，使群得到扩充，所有向量才具有同等地位（也就是彼此等价）。为了准确表述这些想法，我们引入几个定义。
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:4:1:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 设 \(\mathbb{A}\) 是一个非空集合，其元素称为\emph{点}，记作\footnote{特别是在力学和微分方程理论中，符号 \(\dot{p}\) 常用来表示可微函数的导数 \(dp/dt\)，其中 \(p=p(t)\)。本书不会在这一意义上使用这个记号。} \(\dot{p}\)、\(\dot{q}\)、\(\dot{r}\)、……
 
-再设 \(V\) 是域 \(\mathfrak{K}\) 上的向量空间。要使集合 \(\mathbb{A}\)（更精确地说，有序对 \((\mathbb{A},V)\)）成为与 \(V\) 关联（或相联系）的仿射空间，须给定映射 \((\dot{p},\mathbf{v})\mapsto\dot{p}+\mathbf{v}\)。它把笛卡儿积 \(\mathbb{A}\times V\) 映入 \(\mathbb{A}\)，并满足以下性质：
+再设 \(V\) 是域 \(\mathfrak{K}\) 上的向量空间。要使集合 \(\mathbb{A}\)（更精确地说，有序对 \((\mathbb{A},V)\)）成为与 \(V\) 关联（或相联系）的\Term{仿射空间}{affine space}，须给定映射 \((\dot{p},\mathbf{v})\mapsto\dot{p}+\mathbf{v}\)。它把笛卡儿积 \(\mathbb{A}\times V\) 映入 \(\mathbb{A}\)，并满足以下性质：
 
 \BookHangingLabel{0}{i)}等式 \(\dot{p}+\mathbf{0}=\dot{p}\) 和 \((\dot{p}+\mathbf{u})+\mathbf{v}=\dot{p}+(\mathbf{u}+\mathbf{v})\) 对任意点 \(\dot{p}\in\mathbb{A}\) 及任意向量 \(\mathbf{u},\mathbf{v}\in V\) 都成立（\(\mathbf{0}\) 是空间 \(V\) 的零向量）；
 
@@ -28,7 +28,7 @@ t_{\mathbf{v}}\colon \dot{p}\to\dot{p}+\mathbf{v}=t_{\mathbf{v}}(\dot{p}),\qquad
 \begin{equation*}
 t_{\mathbf{u}}\cdot t_{\mathbf{v}}=t_{\mathbf{u}+\mathbf{v}},\qquad t_{\mathbf{v}}\cdot t_{-\mathbf{v}}=e
 \end{equation*}
-（\(e:=t_{\mathbf{0}}\) 为\textbf{恒等映射}，identity map），即 \(t_{-\mathbf{v}}\) 是 \(t_{\mathbf{v}}\) 的逆平移。因此，全体平移构成一个群，与空间 \(V\) 的加法群同构。若规定
+（\(e:=t_{\mathbf{0}}\) 为恒等映射），即 \(t_{-\mathbf{v}}\) 是 \(t_{\mathbf{v}}\) 的逆平移。因此，全体平移构成一个群，与空间 \(V\) 的加法群同构。若规定
 \begin{equation*}
 \alpha t_{\mathbf{u}}+\beta t_{\mathbf{v}}:=t_{\alpha\mathbf{u}+\beta\mathbf{v}},
 \end{equation*}
@@ -196,7 +196,7 @@ X'=A^{-1}X+B',\qquad B'=\begin{pmatrix}b_1'\\ \vdots\\ b_n'\end{pmatrix}=-A^{-1}
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:4:1:definition:5}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 方向为同一个子空间 \(U\) 的任意两个平面称为\emph{平行的}。
 
-两个\Term{平行平面}{parallel planes} \(\dot{p}+U\) 和 \(\dot{q}+U\) 显然恰在 \(\overrightarrow{pq}\in U\) 时重合。无论是否重合，都有
+两个平行平面 \(\dot{p}+U\) 和 \(\dot{q}+U\) 显然恰在 \(\overrightarrow{pq}\in U\) 时重合。无论是否重合，都有
 \begin{equation*}
 \dot{q}+U=t_{\overrightarrow{pq}}(\dot{p}+U),
 \end{equation*}
@@ -260,13 +260,13 @@ X'=A^{-1}X+B',\qquad B'=\begin{pmatrix}b_1'\\ \vdots\\ b_n'\end{pmatrix}=-A^{-1}
 \end{equation*}
 则称点组 \(\{\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_n\}\) 为 \(\mathbb{A}\) 的\Term{重心坐标系}{barycentric coordinate system}，称数 \(x_0,\ldots,\allowbreak x_n\) 为点 \(\dot{p}\) 的\Term{重心坐标}{barycentric coordinates}。
 
-将 \(\dot{p}\) 改写为 \(\dot{p}=\dot{p}_0+\sum_{i=1}^{n}x_i(\dot{p}_i-\dot{p}_0)\)，可见重心组合的唯一性等价于 \(\{\dot{p}_0;\dot{p}_1-\dot{p}_0,\ldots,\allowbreak \dot{p}_n-\dot{p}_0\}\) 是 \(\mathbb{A}\) 的\Term{仿射坐标系}{affine coordinate system}。也就是说，点 \(\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_n\) 处于一般位置，而向量组 \((\dot{p}_1-\dot{p}_0,\ldots,\allowbreak \dot{p}_n-\dot{p}_0)\) 是 \(V\) 的一组基。已知坐标 \(x_1,\ldots,\allowbreak x_n\)，便可由相应的向量 \(\mathbf{x}\) 唯一确定点 \(\dot{p}_0+\mathbf{x}\) 的重心坐标，即 \(1-\sum_{i=1}^{n}x_i=x_0,x_1,\ldots,\allowbreak x_n\)。
+将 \(\dot{p}\) 改写为 \(\dot{p}=\dot{p}_0+\sum_{i=1}^{n}x_i(\dot{p}_i-\dot{p}_0)\)，可见重心组合的唯一性等价于 \(\{\dot{p}_0;\dot{p}_1-\dot{p}_0,\ldots,\allowbreak \dot{p}_n-\dot{p}_0\}\) 是 \(\mathbb{A}\) 的仿射坐标系。也就是说，点 \(\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_n\) 处于一般位置，而向量组 \((\dot{p}_1-\dot{p}_0,\ldots,\allowbreak \dot{p}_n-\dot{p}_0)\) 是 \(V\) 的一组基。已知坐标 \(x_1,\ldots,\allowbreak x_n\)，便可由相应的向量 \(\mathbf{x}\) 唯一确定点 \(\dot{p}_0+\mathbf{x}\) 的重心坐标，即 \(1-\sum_{i=1}^{n}x_i=x_0,x_1,\ldots,\allowbreak x_n\)。
 
 下面换一种写法。设 \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) 是 \(n\) 维仿射空间 \(\mathbb{A}\) 的一个标架，\(\Pi_m\) 是唯一的 \(m\) 维平面，经过处于一般位置的各点 \(\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_m\)，\(x_1^i,\ldots,\allowbreak x_n^i\)（\(0\leqslant i\leqslant m\)）是这些点的坐标。那么，坐标 \(x_1,\ldots,\allowbreak x_n\) 对于任一点 \(\dot{p}\in\Pi_m\) 都可唯一表示为
 \begin{equation}\label{book:equation:4:1:7:1}
 x_j=x_j^0+\lambda_1(x_j^1-x_j^0)+\ldots+\lambda_m(x_j^m-x_j^0),\qquad j=1,2,\ldots,n.
 \end{equation}
-这些方程给出了平面 \(\Pi_m\) 的\Term{参数表示}{parametric description}。引入参数 \(\lambda_0\)，使它与 \(\lambda_1,\ldots,\allowbreak \lambda_m\) 满足关系 \(\lambda_0+\lambda_1+\ldots+\lambda_m=1\)，就可将 \eqref{book:equation:4:1:7:1} 改写为更对称的形式
+这些方程给出了平面 \(\Pi_m\) 的参数表示。引入参数 \(\lambda_0\)，使它与 \(\lambda_1,\ldots,\allowbreak \lambda_m\) 满足关系 \(\lambda_0+\lambda_1+\ldots+\lambda_m=1\)，就可将 \eqref{book:equation:4:1:7:1} 改写为更对称的形式
 \begin{equation*}\label{book:equation:4:1:7-prime:1}
 x_j=\lambda_0 x_j^0+\lambda_1 x_j^1+\ldots+\lambda_m x_j^m,\qquad j=1,2,\ldots,n.\tag{7'}
 \end{equation*}
@@ -306,7 +306,7 @@ f\Bigl(\sum x_i\dot{p}_i\Bigr)=\sum x_i\dot{q}_i.
 \end{equation*}
 其中 \(Df\colon V\to V'\) 是将 \(\dot{p}_i-\dot{p}_0\) 映为 \(\dot{q}_i-\dot{q}_0\) 的线性映射（对所有 \(i=1,\ldots,\allowbreak n\)）。这个映射存在，因为按假设，\((\dot{p}_1-\dot{p}_0,\ldots,\allowbreak \dot{p}_n-\dot{p}_0)\) 是向量空间 \(V\) 的一组基。 \BookProofEnd{}
 
-\BookStatementStart\BookNumberedStatement{example}{book:statement:4:1:example:3:p182}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。} 在实\Term{仿射平面}{affine plane} \(\mathbb{A}\) 中，任意非退化三角形的顶点都可取作标架。例如，若 \((1,0,0)\)、\((0,1,0)\)、\((0,0,1)\) 分别是三角形三个顶点的重心坐标，则 \((1/3,1/3,1/3)\) 是其重心的重心坐标。
+\BookStatementStart\BookNumberedStatement{example}{book:statement:4:1:example:3:p182}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。} 在实仿射平面 \(\mathbb{A}\) 中，任意非退化三角形的顶点都可取作标架。例如，若 \((1,0,0)\)、\((0,1,0)\)、\((0,0,1)\) 分别是三角形三个顶点的重心坐标，则 \((1/3,1/3,1/3)\) 是其重心的重心坐标。
 
 \OriginalAnchor{183}
 \refstepcounter{subsection}\label{book:subsection:4:1:6}
@@ -447,24 +447,25 @@ k+l-i+1, & \IfLabel\quad \Pi'\cap\Pi''=\varnothing.
 \end{minipage}\end{figure}
 
 
-试想象四维实仿射空间中维数分别为 1 和 2 的两个异面平面。\BookMarginHint{27}
+试想象四维实仿射空间中维数分别为 1 和 2 的两个异面平面。\BookMarginHint{42}
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
-\BookExerciseNumber{4.1.1}{\textbf{1.}} 验证 \(\Pi'=\dot{p}+U'\) 与 \(\Pi''=\dot{q}+U''\) \emph{相交}，即至少有一个公共点，当且仅当 \(\overrightarrow{pq}\in U'+U''\)（与定理 \ref{book:statement:4:1:theorem:4} 的\hyperref[book:statement:4:1:corollary:unnumbered]{推论}比较）。
+\begin{BookExercises}
+\BookExerciseStart{1}{}{book:statement:4:1:exercise:1}验证 \(\Pi'=\dot{p}+U'\) 与 \(\Pi''=\dot{q}+U''\) \emph{相交}，即至少有一个公共点，当且仅当 \(\overrightarrow{pq}\in U'+U''\)（与定理 \ref{book:statement:4:1:theorem:4} 的\hyperref[book:statement:4:1:corollary:unnumbered]{推论}比较）。
 
-\BookExerciseNumber{4.1.2}{\textbf{2.}} 设 \(A(\Pi_1,\ldots,\allowbreak \Pi_m)\) 是直线 \(\Pi_1,\ldots,\allowbreak \Pi_m\) 在实 \(n\) 维仿射空间 \(\mathbb{A}\) 中的仿射包。\(m\) 最小取何值时，等式 \(A(\Pi^1,\ldots,\allowbreak \Pi^m)=\mathbb{A}\) 成立？
+\BookExerciseStart{2}{}{book:statement:4:1:exercise:2}设 \(A(\Pi_1,\ldots,\allowbreak \Pi_m)\) 是直线 \(\Pi_1,\ldots,\allowbreak \Pi_m\) 在实 \(n\) 维仿射空间 \(\mathbb{A}\) 中的仿射包。\(m\) 最小取何值时，等式 \(A(\Pi^1,\ldots,\allowbreak \Pi^m)=\mathbb{A}\) 成立？
 
-\BookExerciseNumber{4.1.3}{\textbf{3.}} 设 \((\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_n)\) 是仿射空间 \(\mathbb{A}\) 的一个仿射标架，其维数为 \(n\)，而 \((\dot{p}'_0,\dot{p}'_1,\ldots,\allowbreak \dot{p}'_n)\) 是由 \(n+1\) 个点组成的点组，这些点属于仿射空间 \(\mathbb{A}'\)。证明\CJKglue
+\BookExerciseStart{3}{}{book:statement:4:1:exercise:3}设 \((\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_n)\) 是仿射空间 \(\mathbb{A}\) 的一个仿射标架，其维数为 \(n\)，而 \((\dot{p}'_0,\dot{p}'_1,\ldots,\allowbreak \dot{p}'_n)\) 是由 \(n+1\) 个点组成的点组，这些点属于仿射空间 \(\mathbb{A}'\)。证明\CJKglue
 \OriginalAnchor{187}%
 恰有一个仿射映射 \(f\colon\mathbb{A}\to\mathbb{A}'\) 满足 \(f(\dot{p}_i)=\dot{p}'_i\)，\(i=0,1,\ldots,\allowbreak n\)。
 
-\BookExerciseNumber{4.1.4}{\textbf{4.}} 验证，取点 \(\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_n\) 的有限多个重心组合，再取这些组合的重心组合，所得结果仍是这些点的重心组合。
+\BookExerciseStart{4}{}{book:statement:4:1:exercise:4}验证，取点 \(\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_n\) 的有限多个重心组合，再取这些组合的重心组合，所得结果仍是这些点的重心组合。
 
-\BookExerciseNumber{4.1.5}{\textbf{5.}} 设 \(\mathbb{A}\) 是一个 \(n\) 维仿射空间。证明，映射 \(f\colon\mathbb{A}\to\mathbb{A}\) 若保持 \(\mathbb{A}\) 中各点的任意重心组合，就是仿射变换（命题 \ref{book:statement:4:1:proposition:2} 中断言 i) 的逆命题）。
+\BookExerciseStart{5}{}{book:statement:4:1:exercise:5}设 \(\mathbb{A}\) 是一个 \(n\) 维仿射空间。证明，映射 \(f\colon\mathbb{A}\to\mathbb{A}\) 若保持 \(\mathbb{A}\) 中各点的任意重心组合，就是仿射变换（命题 \ref{book:statement:4:1:proposition:2} 中断言 i) 的逆命题）。
 
-\BookExerciseNumber{4.1.6}{\textbf{6.}} 利用仿射变换的性质，证明一个熟知的定理：实仿射平面内任意三角形的三条中线交于一点。
-
+\BookExerciseStart{6}{}{book:statement:4:1:exercise:6}利用仿射变换的性质，证明一个熟知的定理：实仿射平面内任意三角形的三条中线交于一点。
+\end{BookExercises}
 \section[\BookHeading{欧几里得点空间}{欧几里得点空间}]{欧几里得点空间}
 \BookSectionLabel{book:section:4:2}
 \refstepcounter{subsection}\label{book:subsection:4:2:1}
@@ -491,7 +492,7 @@ k+l-i+1, & \IfLabel\quad \Pi'\cap\Pi''=\varnothing.
 \begin{equation*}
 \cos\varphi=\frac{|(\overrightarrow{pq}\mid\overrightarrow{rs})|}{\|\overrightarrow{pq}\|\cdot\|\overrightarrow{rs}\|}.
 \end{equation*}
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:2:definition:3}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 给定坐标系 \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\)（位于欧几里得空间 \((\mathbb{E},V)\) 中），若 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是欧几里得向量空间 \(V\) 的标准正交基，则称该坐标系为\emph{直角}（或\emph{笛卡儿}）坐标系，此时有 \((\mathbf{e}_i\mid\mathbf{e}_j)=\delta_{ij}\)，\(i,j=1,2,\ldots,\allowbreak n\)。
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:2:definition:3}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 给定坐标系 \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\)（位于欧几里得空间 \((\mathbb{E},V)\) 中），若 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是欧几里得向量空间 \(V\) 的规范正交基，则称该坐标系为\emph{直角}（或\emph{笛卡儿}）坐标系，此时有 \((\mathbf{e}_i\mid\mathbf{e}_j)=\delta_{ij}\)，\(i,j=1,2,\ldots,\allowbreak n\)。
 
 设 \(\dot{p},\dot{q}\) 是 \(\mathbb{E}\) 中的两点，在直角坐标系中的坐标分别为 \(x_1,x_2,\ldots,\allowbreak x_n\) 和 \(y_1,y_2,\ldots,\allowbreak y_n\)。那么\CJKglue
 \OriginalAnchor{188}%
@@ -530,7 +531,7 @@ f(\dot{o})=\dot{o}',\qquad
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 点到平面的距离}{2 点到平面的距离}}
 \textbf{\thesubsection\quad 点到平面的距离}\quad 设 \(\Pi\) 是一个 \(m\) 维平面，所在的欧几里得空间 \(\mathbb{E}\) 的维数为 \(n\)。设 \(\dot{p}\) 是 \(\mathbb{E}\) 中位于平面 \(\Pi\) 外的一点，\(\dot{q}\) 是 \(\Pi\) 中的一点。
 
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:2:definition:5}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 若等式 \((\overrightarrow{pq}\mid\overrightarrow{rs})=0\) 对任意两点 \(\dot{r},\dot{s}\in\Pi\) 均成立，则称\emph{直线} \(\Pi_{\dot{p},\dot{q}}\) \emph{垂直于平面} \(\Pi\)，记作 \(\Pi_{\dot{p},\dot{q}}\perp\Pi\)。这时，\(\rho(\dot{p},\dot{q})\) 称为\emph{点} \(\dot{p}\) \emph{到平面} \(\Pi\) \emph{的距离}（若 \(\dot{p}\in\Pi\)，则该距离为零），线段 \(\dot{p}\dot{q}\)（连接 \(\dot{p}\) 和 \(\dot{q}\)）称为从点 \(\dot{p}\) 到 \(\Pi\) 的\Term{垂线段}{perpendicular}。也记作 \(\dot{p}\dot{q}\perp\Pi\)。
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:2:definition:5}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 若等式 \((\overrightarrow{pq}\mid\overrightarrow{rs})=0\) 对任意两点 \(\dot{r},\dot{s}\in\Pi\) 均成立，则称\emph{直线} \(\Pi_{\dot{p},\dot{q}}\) \emph{垂直于平面} \(\Pi\)，记作 \(\Pi_{\dot{p},\dot{q}}\perp\Pi\)。这时，\(\rho(\dot{p},\dot{q})\) 称为\emph{点} \(\dot{p}\) \emph{到平面} \(\Pi\) \emph{的距离}（若 \(\dot{p}\in\Pi\)，则该距离为零），线段 \(\dot{p}\dot{q}\)（连接 \(\dot{p}\) 和 \(\dot{q}\)）称为从点 \(\dot{p}\) 到 \(\Pi\) 的垂线段。也记作 \(\dot{p}\dot{q}\perp\Pi\)。
 
 \OriginalAnchor{189}
 垂线段的长度就是点 \(\dot{p}\) 到 \(\Pi\) 的最短距离，即 \(\rho(\dot{p},\dot{r})>\rho(\dot{p},\dot{q})\) 对任意点 \(\dot{r}\in\Pi\) 成立，只要它异于 \(\dot{q}\)。
@@ -595,7 +596,7 @@ x_i=\frac{1}{G(\mathbf{e}_1,\ldots,\mathbf{e}_m)}
 (\mathbf{e}_m\mid\mathbf{e}_1)&\ldots&(\mathbf{e}_m\mid\mathbf{v})&\ldots&(\mathbf{e}_m\mid\mathbf{e}_m)
 \end{vmatrix}},\quad \mathbf{v}=\overrightarrow{op}.
 \end{equation*}
-\emph{若 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是标准正交基，则 \(x_i=(\mathbf{e}_i\mid\overrightarrow{op})\)。}
+\emph{若 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是规范正交基，则 \(x_i=(\mathbf{e}_i\mid\overrightarrow{op})\)。}
 
 \refstepcounter{subsection}\label{book:subsection:4:2:3}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 平面之间的距离}{3 平面之间的距离}}
@@ -634,7 +635,7 @@ x_i=\frac{1}{G(\mathbf{e}_1,\ldots,\mathbf{e}_m)}
 
 \refstepcounter{subsection}\label{book:subsection:4:2:4}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 格拉姆行列式与平行多面体的体积}{4 格拉姆行列式与平行多面体的体积}}
-\textbf{\thesubsection\quad 格拉姆行列式与平行多面体的体积}\quad 在第 \ref{book:subsection:4:2:2} 小节求垂线时，我们顺便得到一个结论。只要向量组 \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m\) 线性无关，由式 \eqref{book:equation:4:2:8:1} 算出的格拉姆行列式 \(G(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)\) 就非零。也可以把 \(G(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)\) 看作矩阵的最后一个\Term{主子式}{principal minor} \(\Delta_m\)，该矩阵对应的正定二次型 \(q(\mathbf{v})=(\mathbf{v}\mid\mathbf{v})\) 定义在方向子空间 \(U\) 上，该子空间属于平面 \(\Pi\)。由西尔维斯特判据（第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节定理 \ref{book:statement:1:4:theorem:8}）可知 \(G(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)=\Delta_m>0\)。
+\textbf{\thesubsection\quad 格拉姆行列式与平行多面体的体积}\quad 在第 \ref{book:subsection:4:2:2} 小节求垂线时，我们顺便得到一个结论。只要向量组 \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m\) 线性无关，由式 \eqref{book:equation:4:2:8:1} 算出的格拉姆行列式 \(G(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)\) 就非零。也可以把 \(G(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)\) 看作矩阵的最后一个主子式 \(\Delta_m\)，该矩阵对应的正定二次型 \(q(\mathbf{v})=(\mathbf{v}\mid\mathbf{v})\) 定义在方向子空间 \(U\) 上，该子空间属于平面 \(\Pi\)。由西尔维斯特判据（第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节定理 \ref{book:statement:1:4:theorem:8}）可知 \(G(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)=\Delta_m>0\)。
 
 如果 \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m\) 线性相关，例如 \(\mathbf{e}_m=\alpha_1\mathbf{e}_1+\ldots+\alpha_{m-1}\mathbf{e}_{m-1}\)（这里已无须考虑向量子空间 \(U\) 的基），则
 \begin{equation*}
@@ -646,11 +647,11 @@ x_i=\frac{1}{G(\mathbf{e}_1,\ldots,\mathbf{e}_m)}
 \OriginalAnchor{192}%
 \emph{当 \(m=2\) 时，它就化为柯西–布尼亚科夫斯基不等式。}
 
-格拉姆行列式 \(G(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)\) 可解释为体积的平方 \(v_m^2\)。这里的体积是\Term{平行多面体}{parallelepiped} \(P(\dot{o}\dot{p}_1,\ldots,\allowbreak \dot{o}\dot{p}_m)\) 的体积，其棱为 \(\dot{o}\dot{p}_1,\ldots,\allowbreak \dot{o}\dot{p}_m\)，其中 \(\dot{p}_i=\dot{o}+\mathbf{e}_i\)（\(i=1,\ldots,\allowbreak m\)）。
+格拉姆行列式 \(G(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)\) 可解释为体积的平方 \(v_m^2\)。这里的体积是平行多面体 \(P(\dot{o}\dot{p}_1,\ldots,\allowbreak \dot{o}\dot{p}_m)\) 的体积，其棱为 \(\dot{o}\dot{p}_1,\ldots,\allowbreak \dot{o}\dot{p}_m\)，其中 \(\dot{p}_i=\dot{o}+\mathbf{e}_i\)（\(i=1,\ldots,\allowbreak m\)）。
 \begin{equation}\label{book:equation:4:2:10:1}
 P(\dot{o}\dot{p}_1,\ldots,\dot{o}\dot{p}_m)=\{t_1\dot{o}\dot{p}_1+\ldots+t_m\dot{o}\dot{p}_m\mid 0\leqslant t_i\leqslant1\}.
 \end{equation}
-设 \((\mathbf{f}_1,\ldots,\allowbreak \mathbf{f}_m)\) 是向量空间 \(U\) 的一组标准正交基。该空间包含向量 \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m\)，这些向量可能线性相关。设
+设 \((\mathbf{f}_1,\ldots,\allowbreak \mathbf{f}_m)\) 是向量空间 \(U\) 的一组规范正交基。该空间包含向量 \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m\)，这些向量可能线性相关。设
 \begin{equation*}
 \mathbf{e}_j=\sum_{i=1}^{m}a_{ij}\mathbf{f}_i.
 \end{equation*}
@@ -681,7 +682,7 @@ a_{m1}&\cdots&a_{mm}
 \widetilde{a}_{ij}=\sum_{k=1}^{m}a_{ki}a_{kj}=(\mathbf{e}_i\mid\mathbf{e}_j),
 \end{aligned}
 \end{equation*}
-其中最后一个等号成立是因为 \((\mathbf{f}_1,\ldots,\allowbreak \mathbf{f}_m)\) 是标准正交基。由此可得
+其中最后一个等号成立是因为 \((\mathbf{f}_1,\ldots,\allowbreak \mathbf{f}_m)\) 是规范正交基。由此可得
 \begin{equation*}
 (v_m)^2=
 \begin{vmatrix}
@@ -697,11 +698,12 @@ a_{m1}&\cdots&a_{mm}
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
-\BookExerciseNumber{4.2.1}{\textbf{1.}} 求点 \(\dot{p}=(2,1,-3,4)\) 到下列平面的距离。
+\begin{BookExercises}
+\BookExerciseStart{1}{}{book:statement:4:2:exercise:1}求点 \(\dot{p}=(2,1,-3,4)\) 到下列平面的距离。
 \begin{equation*}
 \Pi\colon 2x_1-4x_2-8x_3+13x_4+19=0,\quad x_1+x_2-x_3+2x_4-1=0.
 \end{equation*}
-\BookExerciseNumber{4.2.2}{\textbf{2.}} 求下列两个平面之间的距离。
+\BookExerciseStart{2}{}{book:statement:4:2:exercise:2}求下列两个平面之间的距离。
 \begin{equation*}
 \begin{aligned}
 \Pi_1\colon{}&x_1+x_3+x_4-2x_5-2=0,\quad x_2+x_3-x_4-x_5-3=0,\\
@@ -709,13 +711,13 @@ a_{m1}&\cdots&a_{mm}
 \Pi_2\colon{}&(1,-2,5,8,2)+\langle(0,1,2,1,2),(2,1,2,-1,1)\rangle.
 \end{aligned}
 \end{equation*}
-\OriginalAnchor{193}
-\BookExerciseNumber{4.2.3}{\textbf{3.}} 证明平行多面体 \eqref{book:equation:4:2:10:1} 的体积 \(v_m\) 可用下式计算
+\OriginalAnchor{193}%
+\BookExerciseStart{3}{}{book:statement:4:2:exercise:3}证明平行多面体 \eqref{book:equation:4:2:10:1} 的体积 \(v_m\) 可用下式计算
 \begin{equation*}
 v_m=\|\overrightarrow{op_1}\cdot l_1\ldots l_{m-1}\|,
 \end{equation*}
 其中 \(l_k\) 是从点 \(\dot{p}_{k+1}\) 向仿射包 \(A(\dot{o},\dot{p}_1,\ldots,\allowbreak \dot{p}_k)\) 所作垂线段的长度。\footnote{译者注。 原题在每个仿射包的末尾都写成了 \(p_m\)，这会使所有 \(l_k\) 为零。末点改为 \(p_k\) 后，\(l_k\) 是 \(p_{k+1}-o\) 在前 \(k\) 条棱张成空间的正交补上的分量的长度。逐次乘上这些长度就是格拉姆–施密特正交化的体积公式。}
-
+\end{BookExercises}
 \section[\BookHeading{群与几何}{群与几何}]{群与几何}
 \BookSectionLabel{book:section:4:3}
 \refstepcounter{subsection}\label{book:subsection:4:3:1}
@@ -730,11 +732,11 @@ v_m=\|\overrightarrow{op_1}\cdot l_1\ldots l_{m-1}\|,
 \begin{equation}\label{book:equation:4:3:2:1}
 \Phi_{\alpha,\beta}\cdot\Phi_{\sigma,\tau}=\Phi_{\alpha\sigma,\alpha\tau+\beta}
 \end{equation}
-对于任意两个变换 \(\Phi_{\alpha,\beta},\Phi_{\sigma,\tau}\in A_1\)，这一复合仍属于 \(A_1\)。又因为 \(\mathcal{E}=\Phi_{1,0}\in A_1\)，且 \(\Phi_{\alpha^{-1},-\alpha^{-1}\beta}\) 是 \(\Phi_{\alpha,\beta}\) 的逆变换，所以集合 \(A_1\) 配以自然的乘法运算 \eqref{book:equation:4:3:2:1} 构成一个群（见［IA~I，第 4 章第 2 节］），称为\emph{一维实\Term{仿射群}{affine group}}。由 \eqref{book:equation:4:3:2:1} 可知 \(A_1\) 是\Term{非阿贝尔群}{nonabelian group}，而映射
+对于任意两个变换 \(\Phi_{\alpha,\beta},\Phi_{\sigma,\tau}\in A_1\)，这一复合仍属于 \(A_1\)。又因为 \(\mathcal{E}=\Phi_{1,0}\in A_1\)，且 \(\Phi_{\alpha^{-1},-\alpha^{-1}\beta}\) 是 \(\Phi_{\alpha,\beta}\) 的逆变换，所以集合 \(A_1\) 配以自然的乘法运算 \eqref{book:equation:4:3:2:1} 构成一个群（见［IA~I，第 4 章第 2 节］），称为\emph{一维实\Term{仿射群}{affine group}}。由 \eqref{book:equation:4:3:2:1} 可知 \(A_1\) 是非阿贝尔群，而映射
 \begin{equation*}
 \pi\colon\Phi_{\alpha,\beta}\mapsto\alpha
 \end{equation*}
-是\Term{满同态}{epimorphism} \(A_1\to\mathbb{R}^*\)，其中\Term{乘法群}{multiplicative group} \(\mathbb{R}^*\) 由所有不等于 \(0\) 的实数组成。显然，\(\operatorname{Ker}\pi=\{\Phi_{1,\beta}\mid\beta\in\mathbb{R}\}\) 是 \(A_1\) 的平移子群，与实数的加法群 \(\mathbb{R}^+=\{\mathbb{R},+\}\) 同构。由此得到群\Term{同态}{homomorphism}的\Term{短正合列}{short exact sequence}
+是满同态 \(A_1\to\mathbb{R}^*\)，其中乘法群 \(\mathbb{R}^*\) 由所有不等于 \(0\) 的实数组成。显然，\(\operatorname{Ker}\pi=\{\Phi_{1,\beta}\mid\beta\in\mathbb{R}\}\) 是 \(A_1\) 的平移子群，与实数的加法群 \(\mathbb{R}^+=\{\mathbb{R},+\}\) 同构。由此得到群同态的\Term{短正合列}{short exact sequence}
 \begin{equation*}
 0\to\mathbb{R}^+\to A_1\to\mathbb{R}^*\to1.
 \end{equation*}
@@ -761,9 +763,9 @@ h(\dot{p}+\mathbf{v})&=f\bigl(g(\dot{p}+\mathbf{v})\bigr)=f\bigl(g(\dot{p})+\mat
 =(f\cdot g)(\dot{p})+\mathcal{F}\mathcal{G}\mathbf{v}=h(\dot{p})+\mathcal{H}\mathbf{v}.
 \end{aligned}
 \end{equation*}
-全体仿射自同构的集合 \(\operatorname{Aff}(\mathbb{A})=A_n(\mathfrak{K})\) 上的乘法满足结合律，因为\Term{映射的复合}{composition of maps}在任意映射 \(\mathbb{A}\to\mathbb{A}\) 的集合上满足结合律（见［IA~I］）。因此 \(\operatorname{Aff}(\mathbb{A})\) 是一个群，称为 \emph{\(n\) 维仿射群}，对应的（仿射）空间是 \(\mathbb{A}\)。我们已经证明了下述结论的一部分。
+全体仿射自同构的集合 \(\operatorname{Aff}(\mathbb{A})=A_n(\mathfrak{K})\) 上的乘法满足结合律，因为映射的复合在任意映射 \(\mathbb{A}\to\mathbb{A}\) 的集合上满足结合律（见［IA~I］）。因此 \(\operatorname{Aff}(\mathbb{A})\) 是一个群，称为 \emph{\(n\) 维仿射群}，对应的（仿射）空间是 \(\mathbb{A}\)。我们已经证明了下述结论的一部分。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{集合 \(A_n(\mathfrak{K})\) 由 \(n\) 维空间 \((\mathbb{A},V)\) 在域 \(\mathfrak{K}\) 上的全体仿射自同构组成。这个集合构成一个群。固定给定点 \(\dot{o}\in\mathbb{A}\) 的全体仿射自同构构成子群 \(A_n(\mathfrak{K})_{\dot{o}}\subset A_n(\mathfrak{K})\)，它同构于一般线性群 \(GL(V)=GL_n(\mathfrak{K})\)。子群 \(T=\{t_{\mathbf{v}}\mid\mathbf{v}\in V\}\) 由空间 \(\mathbb{A}\) 的平移组成，是 \(A_n(\mathfrak{K})\) 的\Term{正规子群}{normal subgroup}，也是下列\Term{正合列}{exact sequence}中满同态 \(D\) 的核}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{集合 \(A_n(\mathfrak{K})\) 由 \(n\) 维空间 \((\mathbb{A},V)\) 在域 \(\mathfrak{K}\) 上的全体仿射自同构组成。这个集合构成一个群。固定给定点 \(\dot{o}\in\mathbb{A}\) 的全体仿射自同构构成子群 \(A_n(\mathfrak{K})_{\dot{o}}\subset A_n(\mathfrak{K})\)，它同构于一般线性群 \(GL(V)=GL_n(\mathfrak{K})\)。子群 \(T=\{t_{\mathbf{v}}\mid\mathbf{v}\in V\}\) 由空间 \(\mathbb{A}\) 的平移组成，是 \(A_n(\mathfrak{K})\) 的正规子群，也是下列\Term{正合列}{exact sequence}中满同态 \(D\) 的核}
 \begin{equation*}
 e\to T\xrightarrow{\varphi} A_n(\mathfrak{K})\xrightarrow{D} GL_n(\mathfrak{K})\to\bar{e}.
 \end{equation*}
@@ -946,7 +948,7 @@ V=L\oplus L^\perp,
 \end{equation*}
 \refstepcounter{subsection}\label{book:subsection:4:3:3}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 等距群}{3 等距群}}
-\textbf{\thesubsection\quad 等距群}\quad 仿射变换构成一个群（定理 \ref{book:statement:4:3:theorem:1}），正交算子也构成一个群（第 \ref{book:chapter:3} 章 § \ref{book:section:3:2} 的定理 \ref{book:statement:3:2:theorem:2}）。再由定理 \ref{book:statement:4:3:theorem:3} 可知，欧几里得空间 \(\mathbb{E}\) 的全体运动也构成一个群。称它为空间 \(\mathbb{E}\) 的\Term{等距群}{isometry group}，记作 \(\operatorname{Iso}(\mathbb{E})\)。由于维数相同的两个欧几里得空间彼此同构（§ \ref{book:section:4:2} 的定理 \ref{book:statement:4:2:theorem:1}），所以在同构意义下，每个维数只有一个等距群。显然，\(\operatorname{Iso}(\mathbb{E})\) 是仿射群 \(\operatorname{Aff}(\mathbb{E})\) 的子群。\(\operatorname{Iso}(\mathbb{E})\) 含有由平移组成的子群 \(T\)，它与向量空间 \(V\) 的加法群同构。使某一固定点 \(\dot{o}\in\mathbb{E}\) 保持不动的全体运动所成的子群，与正交群 \(O(n)\) 同构，其中 \(n=\dim\mathbb{E}\)。如果 \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) 是 \(\mathbb{E}\) 中的\Term{直角坐标系}{rectangular coordinate system}，则运动 \(f\) 可写成
+\textbf{\thesubsection\quad 等距群}\quad 仿射变换构成一个群（定理 \ref{book:statement:4:3:theorem:1}），正交算子也构成一个群（第 \ref{book:chapter:3} 章 § \ref{book:section:3:2} 的定理 \ref{book:statement:3:2:theorem:2}）。再由定理 \ref{book:statement:4:3:theorem:3} 可知，欧几里得空间 \(\mathbb{E}\) 的全体运动也构成一个群。称它为空间 \(\mathbb{E}\) 的\Term{等距群}{isometry group}，记作 \(\operatorname{Iso}(\mathbb{E})\)。由于维数相同的两个欧几里得空间彼此同构（§ \ref{book:section:4:2} 的定理 \ref{book:statement:4:2:theorem:1}），所以在同构意义下，每个维数只有一个等距群。显然，\(\operatorname{Iso}(\mathbb{E})\) 是仿射群 \(\operatorname{Aff}(\mathbb{E})\) 的子群。\(\operatorname{Iso}(\mathbb{E})\) 含有由平移组成的子群 \(T\)，它与向量空间 \(V\) 的加法群同构。使某一固定点 \(\dot{o}\in\mathbb{E}\) 保持不动的全体运动所成的子群，与正交群 \(O(n)\) 同构，其中 \(n=\dim\mathbb{E}\)。如果 \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) 是 \(\mathbb{E}\) 中的直角坐标系，则运动 \(f\) 可写成
 \begin{equation}\label{book:equation:4:3:13:1}
 Y=FX+A,
 \end{equation}
@@ -1008,7 +1010,7 @@ y&=\eta+y_0 &(y'&=\eta'+y_0),
 \end{equation*}
 这样就证明了下面的定理。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:5}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{平面的任意保向运动，要么是平移，要么是绕某一点的旋转。因此，使某个点保持不动的保向运动就是绕该点的旋转。平面的\Term{反向运动}{improper motion}可化为关于某一直线（这里为横轴 \(\xi\)）的反射与沿该直线的平移的复合。反向运动只要有一个\Term{不动点}{fixed point}，就存在一条直线，其上每一点都是不动点。}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:5}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{平面的任意保向运动，要么是平移，要么是绕某一点的旋转。因此，使某个点保持不动的保向运动就是绕该点的旋转。平面的反向运动可化为关于某一直线（这里为横轴 \(\xi\)）的反射与沿该直线的平移的复合。反向运动只要有一个不动点，就存在一条直线，其上每一点都是不动点。}
 
 \(n=3\) 的情形。再次应用第 \ref{book:chapter:3} 章 § \ref{book:section:3:3} 的定理 \ref{book:statement:3:3:theorem:10}，在三维欧几里得空间 \(\mathbb{E}\) 中选取直角坐标系 \(\{\dot{o};\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3\}\)，使线性部分 \(\mathcal{F}\)（属于运动 \(f\)）化为典范形。于是 \(f\) 的坐标形式只有下列几种可能。
 \begin{equation*}
@@ -1066,7 +1068,7 @@ z=\mu+c/2; & z'=\mu'+c/2,
 
 \emph{反向运动是关于某个平面 \(\Pi\) 的反射，再与以下两种变换之一复合：沿与该平面 \(\Pi\) 共面的向量作平移，或旋转角 \(\varphi\)，旋转轴为垂直于平面 \(\Pi\) 的直线（当 \(\varphi=\pi\) 时，得到关于一点的中心对称）。}
 
-定理 \ref{book:statement:4:3:theorem:6} 有两个特例。一个是\emph{欧拉定理}（1776 年），它指出，固定一点 \(\dot{o}\) 的刚体的任何位移，都是绕某条轴（经过点 \(\dot{o}\)）的旋转。另一个是\emph{沙勒定理}（Michel Chasles，1830 年），它指出，刚体的任何位移都可通过沿某个方向的平移与绕同一方向的轴的旋转来实现。
+定理 \ref{book:statement:4:3:theorem:6} 有两个特例。一个是\emph{欧拉定理}（1776 年），它指出，固定一点 \(\dot{o}\) 的刚体的任何位移，都是绕某条轴（经过点 \(\dot{o}\)）的旋转。另一个是 1830 年的\emph{沙勒}（Michel Chasles）\emph{定理}，它指出，刚体的任何位移都可通过沿某个方向的平移与绕同一方向的轴的旋转来实现。
 
 \refstepcounter{subsection}\label{book:subsection:4:3:4}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 与群对应的线性几何}{4 与群对应的线性几何}}
@@ -1088,13 +1090,13 @@ z=\mu+c/2; & z'=\mu'+c/2,
 传递性（因为 \(\Phi_1=g(\Phi_2)\)，\(\Phi_2=h(\Phi_3)\Longrightarrow\Phi_1=(gh)(\Phi_3)\)）。
 
 \end{enumerate}
-因此，全等图形的各个类互不相交。线性几何所讨论的空间 \(\Gamma\) 或者是线性空间（向量空间），或者是由线性空间导出的空间。我们最熟悉的例子是\Term{欧几里得几何}{Euclidean geometry}（\(\Gamma=\mathbb{E},\ G=\mathrm{Iso}(\mathbb{E})\)）和\Term{仿射几何}{affine geometry}（\(\Gamma=\mathbb{A},\ G=\mathrm{Aff}(\mathbb{A})\)）。这两种几何所研究的图形也各有不同。初等平面欧几里得几何研究直线、角、三角形、圆等，以及各种图形的线性要素与角度要素之间的关系。在仿射几何中，凡是依赖于点间距离的内容都得舍去。下面来看仿射几何和欧几里得几何中图形的一些最简单的性质。
+因此，全等图形的各个类互不相交。线性几何所讨论的空间 \(\Gamma\) 或者是线性空间（向量空间），或者是由线性空间导出的空间。我们最熟悉的例子是欧几里得几何（\(\Gamma=\mathbb{E},\ G=\mathrm{Iso}(\mathbb{E})\)）和仿射几何（\(\Gamma=\mathbb{A},\ G=\mathrm{Aff}(\mathbb{A})\)）。这两种几何所研究的图形也各有不同。初等平面欧几里得几何研究直线、角、三角形、圆等，以及各种图形的线性要素与角度要素之间的关系。在仿射几何中，凡是依赖于点间距离的内容都得舍去。下面来看仿射几何和欧几里得几何中图形的一些最简单的性质。
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:7}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设 \((\mathbb{E},V,\rho)\) 是一个欧几里得点空间。任意两个平面 \(\Pi,\ \Pi'\in\mathbb{E}\) 关于 \(G\) 全等（\(G=\mathrm{Iso}(\mathbb{E})\)），当且仅当 \(\dim\Pi=\dim\Pi'\)。特别地，所有点彼此全等。对于仿射空间 \((\mathbb{A},V)\) 和仿射群 \(G=\mathrm{Aff}(\mathbb{A})\)，同样的结论也成立。}
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 的确，若 \(\Pi=\dot{p}+U\)、\(\Pi'=\dot{p}'+U'\)，且 \(f(\Pi)=\Pi'\)，其中 \(f\in G\)，则 \(Df(U)=U'\)。由于 \(\det f:=\det Df\ne0\)，所以 \(\dim U=\dim U'\)，由定义便得 \(\dim\Pi=\dim\Pi'\)。
 
-反过来，设 \(\dim\Pi=\dim\Pi'=m\)。在 \(U\) 中（相应地，在 \(U'\) 中）取一个标准正交基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)\)（相应地，\((\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_m')\)），并将其扩充成标准正交基 \(\mathbf{e}_i\)（相应地，\(\mathbf{e}_i'\)），使之成为整个向量空间 \(V\) 的基。存在正交算子 \(\mathcal{F}\colon V\to V\)，使得 \(\mathcal{F}\mathbf{e}_i=\mathbf{e}_i'\)。运动 \(f\) 满足 \(f(\dot{p})=\dot{p}'\) 与 \(Df=\mathcal{F}\)，会把 \(\Pi\) 映到 \(\Pi'\)。
+反过来，设 \(\dim\Pi=\dim\Pi'=m\)。在 \(U\) 中（相应地，在 \(U'\) 中）取一个规范正交基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)\)（相应地，\((\mathbf{e}_1',\ldots,\allowbreak \mathbf{e}_m')\)），并将其扩充成规范正交基 \(\mathbf{e}_i\)（相应地，\(\mathbf{e}_i'\)），使之成为整个向量空间 \(V\) 的基。存在正交算子 \(\mathcal{F}\colon V\to V\)，使得 \(\mathcal{F}\mathbf{e}_i=\mathbf{e}_i'\)。运动 \(f\) 满足 \(f(\dot{p})=\dot{p}'\) 与 \(Df=\mathcal{F}\)，会把 \(\Pi\) 映到 \(\Pi'\)。
 
 对于仿射空间 \((\mathbb{A},V)\)，论证完全类似，只须略去有关标准正交性与正交性的要求。\BookProofEnd{}
 
@@ -1112,7 +1114,7 @@ z=\mu+c/2; & z'=\mu'+c/2,
 \overrightarrow{rs}=\lambda\overrightarrow{pq}\Longrightarrow
 \overrightarrow{f(r)f(s)}=\lambda\overrightarrow{f(p)f(q)}\quad\forall\lambda\in\mathbb{R}
 \end{equation}
-（这里的域 \(\mathbb{R}\) 可换成任意其他域。）从几何上说，这意味着 \(f\) 将\Term{共线点}{collinear points}映为共线点，换句话说，将一条仿射直线映到另一条仿射直线上。\footnote{译者注。 式 \eqref{book:equation:4:3:15:1} 还要求保持同一个标量 \(\lambda\)。仅保持共线性是较弱的条件。例如，逐坐标取复共轭会把复仿射直线映为复仿射直线，却会把单比 \(i\) 变为 \(-i\)。}
+（这里的域 \(\mathbb{R}\) 可换成任意其他域。）从几何上说，这意味着 \(f\) 将共线点映为共线点，换句话说，将一条仿射直线映到另一条仿射直线上。\footnote{译者注。 式 \eqref{book:equation:4:3:15:1} 还要求保持同一个标量 \(\lambda\)。仅保持共线性是较弱的条件。例如，逐坐标取复共轭会把复仿射直线映为复仿射直线，却会把单比 \(i\) 变为 \(-i\)。}
 
 令 \(\mathcal{F}(\overrightarrow{pq})=\overrightarrow{f(p)f(q)}\)。由 \(\lambda=1\) 时的情形可知，映射 \(\mathcal{F}\colon V\to V\) 与点 \(\dot{r},\dot{s}\in\mathbb{A}\) 的选取无关，只要 \(\overrightarrow{rs}=\overrightarrow{pq}\)。它完全由向量 \(\overrightarrow{pq}\) 本身确定。下面证明这样定义的映射 \(\mathcal{F}\) 是线性的。条件 \(\mathcal{F}(\lambda\mathbf{v})=\lambda\mathcal{F}(\mathbf{v})\) 由 \(\mathcal{F}\) 的定义与条件 \eqref{book:equation:4:3:15:1} 得出。任意两个向量 \(\mathbf{u},\mathbf{v}\in V\) 都可以写成 \(\mathbf{u}=\overrightarrow{pq},\ \mathbf{v}=\overrightarrow{qr}\)，其中取适当的点 \(\dot{p},\dot{q},\dot{r}\in\mathbb{A}\)，因此 \(\mathbf{u}+\mathbf{v}=\overrightarrow{pq}+\overrightarrow{qr}=\overrightarrow{pr}\)，并且
 \begin{equation*}
@@ -1146,7 +1148,7 @@ f(\dot{q})=f(\dot{p})+\overrightarrow{f(p)f(q)},\qquad
 
 \refstepcounter{subsection}\label{book:subsection:4:3:5}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 欧几里得点空间的仿射变换}{5 欧几里得点空间的仿射变换}}
-\textbf{\thesubsection\quad 欧几里得点空间的仿射变换}\quad 在我们周围随处可见仿射变换的效果，最简单的例子就是拉伸橡皮带。下面再精确地说明几个事实。在第 \ref{book:section:4:2} 节第 \ref{book:subsection:4:2:4} 小节中，我们约定这样定义体积 \(v_n\)：对平行多面体 \(P(\dot{o}\dot{p}_1,\ldots,\allowbreak \dot{o}\dot{p}_n)\)，若其各棱为 \(\dot{o}\dot{p}_1,\ldots,\allowbreak \dot{o}\dot{p}_n\)，则 \(v_n=|\det(a_{ij})|_1^n\)，其中 \((a_{ij})\) 是从标准正交基 \((\mathbf{f}_1,\ldots,\allowbreak \mathbf{f}_n)\)（属于欧几里得向量空间 \(V\)）到基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 的换基矩阵，且 \(\mathbf{e}_i=\overrightarrow{op_i},\ i=1,\ldots,\allowbreak n\)。另一方面，若 \(g\) 是一个仿射自同构，其线性部分为 \(\mathcal{G}\)，则由向量 \(\mathcal{G}\mathbf{e}_1,\ldots,\allowbreak \mathcal{G}\mathbf{e}_n\)（更确切地说，由与这些向量等同的线段）张成的平行多面体的体积为 \(v_n'=|\det(b_{jk})|\)，其中矩阵 \((b_{jk})\) 按以下规则计算。设
+\textbf{\thesubsection\quad 欧几里得点空间的仿射变换}\quad 在我们周围随处可见仿射变换的效果，最简单的例子就是拉伸橡皮带。下面再精确地说明几个事实。在第 \ref{book:section:4:2} 节第 \ref{book:subsection:4:2:4} 小节中，我们约定这样定义体积 \(v_n\)：对平行多面体 \(P(\dot{o}\dot{p}_1,\ldots,\allowbreak \dot{o}\dot{p}_n)\)，若其各棱为 \(\dot{o}\dot{p}_1,\ldots,\allowbreak \dot{o}\dot{p}_n\)，则 \(v_n=|\det(a_{ij})|_1^n\)，其中 \((a_{ij})\) 是从规范正交基 \((\mathbf{f}_1,\ldots,\allowbreak \mathbf{f}_n)\)（属于欧几里得向量空间 \(V\)）到基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 的换基矩阵，且 \(\mathbf{e}_i=\overrightarrow{op_i},\ i=1,\ldots,\allowbreak n\)。另一方面，若 \(g\) 是一个仿射自同构，其线性部分为 \(\mathcal{G}\)，则由向量 \(\mathcal{G}\mathbf{e}_1,\ldots,\allowbreak \mathcal{G}\mathbf{e}_n\)（更确切地说，由与这些向量等同的线段）张成的平行多面体的体积为 \(v_n'=|\det(b_{jk})|\)，其中矩阵 \((b_{jk})\) 按以下规则计算。设
 \begin{equation*}
 \mathcal{G}\mathbf{f}_i=\sum_{j=1}^n g_{ji}\mathbf{f}_j.
 \end{equation*}
@@ -1186,7 +1188,7 @@ v_n'=|\det(b_{jk})|=|\det G|\cdot v_n=|\det g|\cdot v_n.
 \emph{仿射变换 \(h\)，是 \(n\) 次压缩（拉伸）的映射的复合。这些变换各沿一条轴，所有轴两两垂直并交于点 \(\dot{o}\)。}
 
 \end{enumerate}
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 由定理 \ref{book:statement:4:3:theorem:2}，\(f=t_{\mathbf{a}}\cdot g\)，其中 \(g(\dot{o})=\dot{o}\) 对某点 \(\dot{o}\) 成立。设 \(\mathcal{G}\) 是变换 \(g\) 的线性部分，则由第 \ref{book:chapter:3} 章第 \ref{book:section:3:3} 节定理 \ref{book:statement:3:3:theorem:15}，\(\mathcal{G}=\mathcal{D}\mathcal{H}\)，其中 \(\mathcal{D}\) 是 \(V\) 上的正交算子，\(\mathcal{H}\) 是对称算子，也是正定算子。由第 \ref{book:chapter:3} 章第 \ref{book:section:3:3} 节定理 \ref{book:statement:3:3:theorem:6}，可在 \(\mathbb{E}\) 中选取直角坐标系 \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\)，使算子 \(\mathcal{H}\) 具有如下典范形。
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 由定理 \ref{book:statement:4:3:theorem:2}，\(f=t_{\mathbf{a}}\cdot g\)，其中 \(g(\dot{o})=\dot{o}\) 对某点 \(\dot{o}\) 成立。设 \(\mathcal{G}\) 是变换 \(g\) 的线性部分，则由第 \ref{book:chapter:3} 章第 \ref{book:section:3:3} 节定理 \ref{book:statement:3:3:theorem:15}，\(\mathcal{G}=\mathcal{D}\mathcal{H}\)，其中 \(\mathcal{D}\) 是 \(V\) 上的正交算子，\(\mathcal{H}\) 是对称算子，也是正定算子。由第 \ref{book:chapter:3} 章第 \ref{book:section:3:3} 节定理 \ref{book:statement:3:3:theorem:6}，可在 \(\mathbb{E}\) 中选取直角坐标系 \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\)，使算子 \(\mathcal{H}\) 具有如下典范形。\BookMarginHint{43}
 \begin{equation*}
 \mathcal{H}\mathbf{e}_i=\lambda_i\mathbf{e}_i,\qquad \lambda_i>0,\qquad i=1,\ldots,n.
 \end{equation*}
@@ -1237,7 +1239,7 @@ h=h_1h_2\ldots h_n.
 
 反过来，若 \(\dot{p}=\lambda_0\dot{p}_0+\lambda_1\dot{p}_1+\lambda_2\dot{p}_2\)，且 \(\lambda_0+\lambda_1+\lambda_2=1\)、\(\lambda_i>0\)（\(i=0,1,2\)），则 \(\dot{p}=\lambda_0\dot{p}_0+\lambda\dot{q}\)，其中 \(\lambda=\lambda_1+\lambda_2>0\)、\(\lambda_0+\lambda=1\)，而 \(\dot{q}=\alpha_1\dot{p}_1+\alpha_2\dot{p}_2\)、\(\alpha_1=\lambda_1/(\lambda_1+\lambda_2)\)、\(\alpha_2=\lambda_2/(\lambda_1+\lambda_2)\)。于是 \(\alpha_1>0\)、\(\alpha_2>0\)，且 \(\alpha_1+\alpha_2=1\)。因此，\(\dot{q}\) 是线段 \(\dot{p}_1\dot{p}_2\) 的内点，\(\dot{p}\) 是以 \(\dot{p}_0,\dot{p}_1,\dot{p}_2\) 为顶点的三角形的内点（见图 \ref{book:figure:08}）。
 
-同理，当 \(m=3\) 时得到四面体，对任意 \(m\leqslant n\) 则得到\Term{单纯形}{simplex}。具体定义如下。
+同理，当 \(m=3\) 时得到四面体，对任意 \(m\leqslant n\) 则得到单纯形。具体定义如下。
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:4:3:definition:3}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} \emph{开 \(m\) 维单纯形}由选定的顶点确定。给定处于一般位置的点 \(\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_m\)，形如 \eqref{book:equation:4:3:18:1} 且重心坐标 \(\lambda_0,\lambda_1,\ldots,\allowbreak \lambda_m\) 全为正的各点构成以它们为顶点的开单纯形。相对于点组 \(\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_m\) 的重心坐标全为非负的点构成以 \(\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_m\) 为顶点的\Term{闭单纯形}{closed simplex}。
 
@@ -1293,18 +1295,19 @@ f(\dot{s})=(1-\lambda)f(\dot{p}_m)+\lambda f(\dot{q})
 \leqslant\max\{f(\dot{p}_m),f(\dot{q})\}
 \leqslant\max_{i\leqslant m}f(\dot{p}_i).\quad\square
 \end{equation*}
-定理 \ref{book:statement:4:3:theorem:13} 的结论虽简单，却可用于\Term{线性规划}{linear programming}中的实际问题。
+定理 \ref{book:statement:4:3:theorem:13} 的结论虽简单，却可用于线性规划中的实际问题。
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
-\BookExerciseNumber{4.3.1}{\textbf{1.}} 设群 \(A_1(\mathbb{F}_p)\) 由含 \(p\) 个元素的域（\(p\) 为素数）上的仿射直线的全体自同构组成。验证该群的阶为 \(p(p-1)\)。什么熟悉的群与 \(A_1(\mathbb{F}_3)\) 同构？
+\begin{BookExercises}
+\BookExerciseStart{1}{}{book:statement:4:3:exercise:1}设群 \(A_1(\mathbb{F}_p)\) 由含 \(p\) 个元素的域（\(p\) 为素数）上的仿射直线的全体自同构组成。验证该群的阶为 \(p(p-1)\)。什么熟悉的群与 \(A_1(\mathbb{F}_3)\) 同构？
 
-\BookExerciseNumber{4.3.2}{\textbf{2.}} 欧几里得平面的保向运动 \(f\) 满足下式，试给出它的几何描述。
+\BookExerciseStart{2}{}{book:statement:4:3:exercise:2}欧几里得平面的保向运动 \(f\) 满足下式，试给出它的几何描述。
 \begin{equation*}
 Df=\frac{1}{\sqrt{2}}\begin{pmatrix}1&-1\\1&1\end{pmatrix},\qquad f(\dot{o})=(1,1).
 \end{equation*}
-\BookExerciseNumber{4.3.3}{\textbf{3.}} 对四维欧几里得点空间的保向运动进行分类。
-
+\BookExerciseStart{3}{}{book:statement:4:3:exercise:3}对四维欧几里得点空间的保向运动进行分类。
+\end{BookExercises}
 \section[\BookHeading{带不定度量的空间}{带不定度量的空间}]{带不定度量的空间}
 \BookSectionLabel{book:section:4:4}
 \refstepcounter{subsection}\label{book:subsection:4:4:1}
@@ -1313,7 +1316,7 @@ Df=\frac{1}{\sqrt{2}}\begin{pmatrix}1&-1\\1&1\end{pmatrix},\qquad f(\dot{o})=(1,
 \begin{equation*}
 q(\mathbf{x})=f(\mathbf{x},\mathbf{x})=\sum_{i,j}a_{ij}x_i x_j.
 \end{equation*}
-我们已经较详细地讨论了与正定型 \(q\)（普通型或厄米型）对应的欧几里得向量空间和厄米向量空间（酉空间）。与\Term{不定型}{indefinite form} \(q\) 对应的空间也很重要，这类空间带有所谓的\Term{不定度量}{indefinite metric}。由第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节可知，适当选取基 \((\mathbf{e}_i)\) 后，空间 \(V\) 上的非退化型 \(q\)\CJKecglue
+我们已经较详细地讨论了与正定型 \(q\)（普通型或厄米型）对应的欧几里得向量空间和厄米向量空间（酉空间）。与不定型 \(q\) 对应的空间也很重要，这类空间带有所谓的\Term{不定度量}{indefinite metric}。由第 \ref{book:chapter:1} 章第 \ref{book:section:1:4} 节可知，适当选取基 \((\mathbf{e}_i)\) 后，空间 \(V\) 上的非退化型 \(q\)\CJKecglue
 \OriginalAnchor{209}%
 可写成如下标准形
 \begin{equation}\label{book:equation:4:4:1:1}
@@ -1331,11 +1334,11 @@ q(\mathbf{x})=x_1^2+\ldots+x_s^2-x_{s+1}^2-\ldots-x_n^2
 \end{equation*}
 式中的两点为 \(\dot{p}(x_1,\ldots,\allowbreak x_n)\)、\(\dot{q}(y_1,\ldots,\allowbreak y_n)\in\mathbb{E}\)。
 
-二次型 \((\mathbf{x}\mid\mathbf{x})\) 也称为向量空间 \(V\) 的\Term{度量型}{metric form}，而 \(\rho^2(\dot{p},\dot{q})\) 称为仿射空间 \(\mathbb{E}\) 的度量型。当 \(1\leqslant s\leqslant n-1\) 时，空间 \(\mathbb{E}\) 称为\Term{伪欧几里得空间}{pseudo-Euclidean space}。当 \(s=1\) 时，又称为\Term{闵可夫斯基空间}{Minkowski space}（有时也把 \(s=n-1\) 的情形包括在内，这只是把型 \(q\) 换成 \(-q\)）。当 \(n=4\) 时，闵可夫斯基空间对应于物理学中的时空连续体，在所有与\Term{狭义相对论}{special relativity}有关的问题中都起着重要作用。
+二次型 \((\mathbf{x}\mid\mathbf{x})\) 也称为向量空间 \(V\) 的\Term{度量型}{metric form}，而 \(\rho^2(\dot{p},\dot{q})\) 称为仿射空间 \(\mathbb{E}\) 的度量型。当 \(1\leqslant s\leqslant n-1\) 时，空间 \(\mathbb{E}\) 称为\Term{伪欧几里得空间}{pseudo-Euclidean space}。当 \(s=1\) 时，又称为\Term{闵可夫斯基空间}{Minkowski space}（有时也把 \(s=n-1\) 的情形包括在内，这只是把型 \(q\) 换成 \(-q\)）。当 \(n=4\) 时，闵可夫斯基空间对应于物理学中的时空连续体，在所有与狭义相对论有关的问题中都起着重要作用。
 
 \refstepcounter{subsection}\label{book:subsection:4:4:2}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 伪欧几里得运动}{2 伪欧几里得运动}}
-\textbf{\thesubsection\quad 伪欧几里得运动}\quad 按照第 \ref{book:section:4:3} 节第 \ref{book:subsection:4:3:4} 小节阐述的一般观点，伪欧几里得空间的几何由\Term{伪欧几里得运动}{pseudo-Euclidean motion}群 \(G\) 决定。它由平移子群 \(T\) 和某个固定点的\Term{稳定子群}{stabilizer subgroup} \(O(s,n-s)\) 生成。设这个固定点为 \(\dot{o}\in\mathbb{E}\)，则稳定子群中的元素使 \(\dot{o}\) 保持不动。当 \(s=n\) 时，得到正交群 \(O(n)=O(n,0)\)。一般地，“伪正交”群 \(O(s,n-s)\) 由保持型 (1) 的线性算子 \(\mathcal{F}\colon V\to V\) 组成。我们也称 \(O(s,n-s)\) 为\emph{型 \(q\) 的自同构群}。
+\textbf{\thesubsection\quad 伪欧几里得运动}\quad 按照第 \ref{book:section:4:3} 节第 \ref{book:subsection:4:3:4} 小节阐述的一般观点，伪欧几里得空间的几何由伪欧几里得运动群 \(G\) 决定。它由平移子群 \(T\) 和某个固定点的稳定子群 \(O(s,n-s)\) 生成。设这个固定点为 \(\dot{o}\in\mathbb{E}\)，则稳定子群中的元素使 \(\dot{o}\) 保持不动。当 \(s=n\) 时，得到正交群 \(O(n)=O(n,0)\)。一般地，“伪正交”群 \(O(s,n-s)\) 由保持型 (1) 的线性算子 \(\mathcal{F}\colon V\to V\) 组成。我们也称 \(O(s,n-s)\) 为\emph{型 \(q\) 的自同构群}。
 
 在所选的典范基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 下，空间 \(V\) 上的型 (1) 的矩阵为
 \begin{equation*}
@@ -1390,7 +1393,7 @@ F=\begin{pmatrix}
 \dfrac{\alpha-\beta}{2}&\dfrac{\alpha+\beta}{2}
 \end{pmatrix}
 \end{equation*}
-对应于算子 \(\mathcal{F}\)，其行列式为 \(\det F=\alpha\beta\)。以下先讨论保向\Term{洛伦兹变换}{Lorentz transformation}，也就是假设 \(\alpha\beta=1\)。\allowbreak
+对应于算子 \(\mathcal{F}\)，其行列式为 \(\det F=\alpha\beta\)。以下先讨论保向洛伦兹变换，也就是假设 \(\alpha\beta=1\)。\allowbreak
 \OriginalAnchor{211}%
 坐标变换给出\footnote{译者注。 这里的矩阵是上一页取 \(\beta=\alpha^{-1}\) 所得矩阵 \(F\) 的逆。若把基向量主动变换为 \(F\mathbf e_i\)，被动换算同一向量的坐标时就应使用 \(F^{-1}\)。}
 \begin{equation*}
@@ -1431,7 +1434,7 @@ t'=\frac{t-vx/c^2}{\sqrt{1-v^2/c^2}},\qquad x'=\frac{x-vt}{\sqrt{1-v^2/c^2}}.
 \end{equation*}
 它们对应于二次型 \(c^2t^2-x^2\)。为简单起见，我们采用式 \eqref{book:equation:4:4:3:1}。值得注意的是，麦克斯韦（James Clerk Maxwell）的电动力学方程在洛伦兹变换下保持不变。爱因斯坦（Albert Einstein）沿着数学家亨利·庞加莱（Henri Poincaré）最先提出的思路，推测所有物理定律在洛伦兹变换下（\(n=4\) 时）都应保持不变。\emph{狭义相对论}由此发端。这里暂且略过式 \eqref{book:equation:4:4:3:1} 的物理解释及其推论。只需指出，当速度 \(v\) 接近\CJKglue
 \OriginalAnchor{212}%
-零（与光速相比很小）时，式 \eqref{book:equation:4:4:3:1} 的变换呈现为伽利略变换（Galileo Galilei）：
+零（与光速相比很小）时，式 \eqref{book:equation:4:4:3:1} 的变换呈现为伽利略（Galileo Galilei）变换：
 \begin{equation*}
 t'=t,\qquad x'=x-vt.
 \end{equation*}
@@ -1511,19 +1514,19 @@ A=\begin{pmatrix}\alpha&\beta\\\gamma&\delta\end{pmatrix},\qquad \alpha\delta-\b
 \begin{equation*}
 \det P_{\mathbf{x}}=t^2-x_1^2-x_2^2-x_3^2.
 \end{equation*}
-所以线性算子 \(\Gamma_A\) 保持二次型 \eqref{book:equation:4:4:4:1} 不变。特别地，\(\det\Gamma_A=\pm1\)。实际上，由简单的拓扑理由（函数 \(\det\) 的连续性及群 \(SL_2(\mathbb{C})\) 的连通性）可知 \(\det\Gamma_A=+1\)。这一事实的证明留作本节习题。\BookMarginHint{28}
+所以线性算子 \(\Gamma_A\) 保持二次型 \eqref{book:equation:4:4:4:1} 不变。特别地，\(\det\Gamma_A=\pm1\)。实际上，由简单的拓扑理由（函数 \(\det\) 的连续性及群 \(SL_2(\mathbb{C})\) 的连通性）可知 \(\det\Gamma_A=+1\)。这一事实的证明留作本节习题。\BookMarginHint{44}
 
 方程
 \begin{equation}\label{book:equation:4:4:6:1}
 t^2-x_1^2-x_2^2-x_3^2=0
 \end{equation}
-在 \(\mathbb{R}^4\) 中定义了一个\Term{锥面}{cone}。它是一种特殊的二次曲面（下一章将称之为\textbf{二次超曲面}，quadric）。经过原点和曲面上任意一点的整条直线都在曲面上。条件 \(t>0\) 选出锥面 \eqref{book:equation:4:4:6:1} 的所谓\emph{上半叶}。
+在 \(\mathbb{R}^4\) 中定义了一个锥面。它是一种特殊的二次曲面（下一章将称之为二次超曲面）。经过原点和曲面上任意一点的整条直线都在曲面上。条件 \(t>0\) 选出锥面 \eqref{book:equation:4:4:6:1} 的所谓\emph{上半叶}。
 
 此外，不等式
 \begin{equation*}
 t>0,\qquad t^2-x_1^2-x_2^2-x_3^2>0
 \end{equation*}
-给出了矩阵 \(P_x\) 成为\Term{正定矩阵}{positive definite matrix}的充要条件，也等价于相应二次型成为正定型的充要条件（见第 \ref{book:chapter:1} 章 § \ref{book:section:1:4} 第 \ref{book:subsection:1:4:8} 小节）。\allowbreak
+给出了矩阵 \(P_x\) 成为正定矩阵的充要条件，也等价于相应二次型成为正定型的充要条件（见第 \ref{book:chapter:1} 章 § \ref{book:section:1:4} 第 \ref{book:subsection:1:4:8} 小节）。\allowbreak
 \OriginalAnchor{214}%
 显然，对以下矩阵，这些判定正定性的条件仍然成立
 \begin{equation*}
@@ -1555,19 +1558,19 @@ P_{\mathbf{x}}=A\cdot P_{\mathbf{x}}\cdot A^*
 \begin{equation*}
 AP_{\mathbf{x}}=P_{\mathbf{x}}A.
 \end{equation*}
-这些矩阵 \(P_{\mathbf{x}}\) 的复线性生成空间是全体二阶复矩阵，所以与它们都可交换的矩阵只能是标量矩阵，即 \(A=\alpha E\)。\BookMarginHint{29}由于 \(\det A=1\)，便有 \(\alpha=\pm1\)。于是 \(\operatorname{Ker}\Gamma=\{\pm E\}\)。
+这些矩阵 \(P_{\mathbf{x}}\) 的复线性生成空间是全体二阶复矩阵，所以与它们都可交换的矩阵只能是标量矩阵，即 \(A=\alpha E\)。\BookMarginHint{45}由于 \(\det A=1\)，便有 \(\alpha=\pm1\)。于是 \(\operatorname{Ker}\Gamma=\{\pm E\}\)。
 
 由此我们得到下面的结论。
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:4:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{行列式为 1 的二阶复矩阵与保向洛伦兹变换之间的对应 \(\Gamma\colon A\mapsto\Gamma_A\)，是群 \(SL_2(\mathbb{C})\) 到全体保向洛伦兹变换构成的群 \(\mathbf{L}^+\) 的满同态。每个保向洛伦兹变换都恰好对应于两个仅相差一个符号的复矩阵 \(A\) 和 \(-A\)。}
 
-根据定理 \ref{book:statement:4:4:theorem:1}，\(SL_2(\mathbb{C})\) 通常也称为洛伦兹群，尽管更准确的说法是\Term{商群}{quotient group} \(SL_2(\mathbb{C})/\{\pm E\}\)。
+根据定理 \ref{book:statement:4:4:theorem:1}，\(SL_2(\mathbb{C})\) 通常也称为洛伦兹群，尽管更准确的说法是商群 \(SL_2(\mathbb{C})/\{\pm E\}\)。
 
 按定义，二次型 \(q(\mathbf{x})\) 在洛伦兹变换下保持不变，因此洛伦兹变换把由下列方程所定义的各个曲面 \(S_c\) 都映到自身
 \begin{equation*}
 t^2-x_1^2-x_2^2-x_3^2=c,\qquad c\in\mathbb{R}.
 \end{equation*}
-如果 \(c>0\)，\(S_c\) 就是\Term{双叶双曲面}{two-sheeted hyperboloid}。如果 \(c<0\)，\(S_c\) 就是\Term{单叶双曲面}{one-sheeted hyperboloid}。最后，\(S_0\) 是锥面。（这些术语来自三维空间的解析几何，下一章会经常用到。）在上述每个曲面上（对于\textbf{双曲面}，hyperboloid或锥面，每一叶单独考虑），\(\Gamma_A\) 都是一个运动，\allowbreak
+如果 \(c>0\)，\(S_c\) 就是双叶双曲面。如果 \(c<0\)，\(S_c\) 就是单叶双曲面。最后，\(S_0\) 是锥面。（这些术语来自三维空间的解析几何，下一章会经常用到。）在上述每个曲面上（对于双曲面或锥面，每一叶单独考虑），\(\Gamma_A\) 都是一个运动，\allowbreak
 \OriginalAnchor{215}%
 其含义与 \(\mathbb{R}^n\) 上的正交算子在球面 \(S^{n-1}\) 上所确定的运动相同（运动就是保持点间距离的变换）。\footnote{译者注。 上半单位双曲面上的距离是双曲距离 \(d(x,y)=\operatorname{arcosh}\langle x,y\rangle_{1,3}\)，其中括号表示符号特征为 \((1,3)\) 的对称双线性型。洛伦兹变换保持该型，因而保持此距离。}
 
@@ -1575,7 +1578,7 @@ t^2-x_1^2-x_2^2-x_3^2=c,\qquad c\in\mathbb{R}.
 \begin{equation*}
 t^2-x_1^2-x_2^2-x_3^2=1,\qquad t>0,
 \end{equation*}
-连同在其上定义的运动群 \(\mathbf{L}^+\)（或 \(SL_2(\mathbb{C})\)），构成了\Term{罗巴切夫斯基空间}{Lobachevsky space} \(\Lambda^3\) 的一种模型。我们暂且不详述罗巴切夫斯基空间本身的概念，只指出一点。设运动群 \(G\) 作用于空间 \(S\)。若对任意两点 \(\dot{p}\in S\) 和 \(\dot{q}\in S\)，总有一个运动 \(g\in G\) 使 \(g(\dot{p})=\dot{q}\)，就称这个作用是传递的。等价地，任意一点 \(\dot{q}\in S\) 都是某个 \(g\in G\) 作用于固定点 \(\dot{p}_0\in S\) 所得的像。我们在 § \ref{book:section:4:3} 已指出，群 \(\operatorname{Aff}(\mathbb{A})\) 在仿射空间 \(\mathbb{A}\) 上的作用是传递的，而 \(\operatorname{Iso}(\mathbb{E})\) 在欧几里得空间 \(\mathbb{E}\) 上的作用也是传递的。显然，群 \(O(n)\) 在球面 \(S^{n-1}\subset\mathbb{R}^n\) 上的作用是传递的（怎样说明最简单？）。\BookMarginHint{30}
+连同在其上定义的运动群 \(\mathbf{L}^+\)（或 \(SL_2(\mathbb{C})\)），构成了\Term{罗巴切夫斯基空间}{Lobachevsky space} \(\Lambda^3\) 的一种模型。我们暂且不详述罗巴切夫斯基空间本身的概念，只指出一点。设运动群 \(G\) 作用于空间 \(S\)。若对任意两点 \(\dot{p}\in S\) 和 \(\dot{q}\in S\)，总有一个运动 \(g\in G\) 使 \(g(\dot{p})=\dot{q}\)，就称这个作用是传递的。等价地，任意一点 \(\dot{q}\in S\) 都是某个 \(g\in G\) 作用于固定点 \(\dot{p}_0\in S\) 所得的像。我们在 § \ref{book:section:4:3} 已指出，群 \(\operatorname{Aff}(\mathbb{A})\) 在仿射空间 \(\mathbb{A}\) 上的作用是传递的，而 \(\operatorname{Iso}(\mathbb{E})\) 在欧几里得空间 \(\mathbb{E}\) 上的作用也是传递的。显然，群 \(O(n)\) 在球面 \(S^{n-1}\subset\mathbb{R}^n\) 上的作用是传递的（怎样说明最简单？）。\BookMarginHint{46}
 
 现在证明保向洛伦兹群 \(\mathbf{L}^+\) 在 \(\Lambda^3\) 上的作用是传递的。为此，仍像前面一样，对点 \(\mathbf{x}=(t,x_1,x_2,x_3)\in\Lambda^3\) 配上厄米矩阵 \(P_{\mathbf{x}}\)，见式 \eqref{book:equation:4:4:5:1}。这是一个行列式为 1 的正定矩阵。我们知道，任意这样的矩阵都可以表示为
 \begin{equation*}
@@ -1596,15 +1599,16 @@ A\begin{pmatrix}1&0\\0&1\end{pmatrix}A^*=\begin{pmatrix}1&0\\0&1\end{pmatrix}.
 \OriginalAnchor{216}
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
-\BookExerciseNumber{4.4.1}{\textbf{1.}} 详细考察算子 \(\mathcal{F}\in\mathbf{L}_1\) 的第二种作用情形。
+\begin{BookExercises}
+\BookExerciseStart{1}{}{book:statement:4:4:exercise:1}详细考察算子 \(\mathcal{F}\in\mathbf{L}_1\) 的第二种作用情形。
 
-\BookExerciseNumber{4.4.2}{\textbf{2.}} 证明 \(\det\Gamma_A=1\)，其中 \(\Gamma_A\) 是第 \ref{book:subsection:4:4:4} 小节定义的线性算子。
+\BookExerciseStart{2}{}{book:statement:4:4:exercise:2}证明 \(\det\Gamma_A=1\)，其中 \(\Gamma_A\) 是第 \ref{book:subsection:4:4:4} 小节定义的线性算子。
 
-\BookExerciseNumber{4.4.3}{\textbf{3.}} 证明同态
+\BookExerciseStart{3}{}{book:statement:4:4:exercise:3}证明同态
 \begin{equation*}
 \Gamma\colon SL_2(\mathbb{C})\to\mathbf{L}^+
 \end{equation*}
 是到整个群 \(\mathbf{L}^+\) 上的满同态。\footnote{译者注。 任取 \(T\in\mathbf L^+\)，令 \(e=(1,0,0,0)\)。由于 \(e\) 是两个未来指向的类光向量的平均，\(T(e)\) 是未来指向的单位类时向量。于是 \(H=P_{T(e)}^{1/2}\) 正定，且行列式为一。\(\Gamma_H^{-1}T\) 固定 \(e\)，在 \(e^\perp\) 上是一个旋转。\(SU(2)\) 的对角矩阵给出绕第三条空间坐标轴的旋转。任一单位空间向量的无迹厄米矩阵都与该轴的矩阵酉相似，相似矩阵可乘以单位复数使其行列式为一。因此，经共轭可得到绕任意轴的旋转。于是 \(\Gamma_H^{-1}T=\Gamma_U\) 对某个 \(U\in SU(2)\) 成立，从而 \(T=\Gamma_{HU}\)。}
 
-\BookExerciseNumber{4.4.4}{\textbf{4.}} 参照教材 [2] 第 2 部分第 12 节，进一步研究闵可夫斯基空间和洛伦兹群的物理意义。
-
+\BookExerciseStart{4}{}{book:statement:4:4:exercise:4}参照教材 [2] 第 2 部分第 12 节，进一步研究闵可夫斯基空间和洛伦兹群的物理意义。
+\end{BookExercises}

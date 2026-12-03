@@ -101,15 +101,15 @@ f_C(X)f_C(Y)=C^{-1}X(CC^{-1})YC=C^{-1}(XY)C=f_C(XY).
 
 \BookSolution{2.2.9}
 \BookHangingLabel{1}{a)}
-若多项式 \(f\) 零化 \(\mathbf v\)，将 \(f\) 除以 \(\mu_{\mathcal A,\mathbf v}\)。余式也零化 \(\mathbf v\)，而次数比最小多项式低，故只能为零。取 \(f=\mu_{\mathcal A}\)，得所求整除关系。
+若多项式 \(f\) 零化 \(\mathbf v\)，将 \(f\) 除以 \(\mu_{\mathcal A,\mathbf v}\)。余式也零化 \(\mathbf v\)，而次数比极小多项式低，故只能为零。取 \(f=\mu_{\mathcal A}\)，得所求整除关系。
 
 \BookHangingLabel{1}{b)}
-零空间中取 \(\mathbf a=0\)，此时两个最小多项式均为 \(1\)。其余情形下，写 \(\mu_{\mathcal A}=\mu=\prod_j q_j\)，其中 \(q_j=p_j^{e_j}\)，各 \(p_j\) 为互异的首一不可约多项式。令 \(m_j=\mu/q_j\)。由于 \((\mu/p_j)(\mathcal A)\ne0\)，可取 \(w_j\) 使 \((\mu/p_j)(\mathcal A)w_j\ne0\)。置 \(v_j=m_j(\mathcal A)w_j\)，则
+零空间中取 \(\mathbf a=0\)，此时两个极小多项式均为 \(1\)。其余情形下，写 \(\mu_{\mathcal A}=\mu=\prod_j q_j\)，其中 \(q_j=p_j^{e_j}\)，各 \(p_j\) 为互异的首一不可约多项式。令 \(m_j=\mu/q_j\)。由于 \((\mu/p_j)(\mathcal A)\ne0\)，可取 \(w_j\) 使 \((\mu/p_j)(\mathcal A)w_j\ne0\)。置 \(v_j=m_j(\mathcal A)w_j\)，则
 \[
 q_j(\mathcal A)v_j=0,\qquad
 (q_j/p_j)(\mathcal A)v_j\ne0.
 \]
-最小多项式整除 \(q_j\)，却不整除 \(q_j/p_j\)，故 \(\mu_{\mathcal A,v_j}=q_j\)。
+极小多项式整除 \(q_j\)，却不整除 \(q_j/p_j\)，故 \(\mu_{\mathcal A,v_j}=q_j\)。
 
 令 \(\mathbf a=\sum_jv_j\)。若 \(f(\mathcal A)\mathbf a=0\)，对等式施加 \(m_j(\mathcal A)\)。由于 \(q_k\mid m_j\) 对 \(k\ne j\) 成立，得 \(m_j(\mathcal A)f(\mathcal A)v_j=0\)。又 \(q_j(\mathcal A)f(\mathcal A)v_j=0\)，而 \(q_j,m_j\) 互素。对它们的贝祖等式代入 \(\mathcal A\) 即得 \(f(\mathcal A)v_j=0\)。所以每个 \(q_j\) 都整除 \(f\)，从而其乘积 \(\mu\) 整除 \(f\)。这就给出了所求向量。
 
@@ -156,13 +156,13 @@ A w_2'=(\beta-\lambda)v+\lambda w_2'+w_1.
 令 \(W=\operatorname{Im}\mathcal A^p\)。由假设，\(\mathcal A(W)=W\)，所以有限维空间上的限制 \(\mathcal A|_W\) 可逆，\(\mathcal A^p|_W\) 也可逆。从而 \(W\cap\operatorname{Ker}\mathcal A^p=\{0\}\)。秩与零化度之和等于 \(\dim V\)，故两个子空间的直和为 \(V\)。其中 \(W\) 由 \(\mathcal A\) 保持，而 \(\mathcal A^px=0\) 蕴含 \(\mathcal A^p(\mathcal A x)=0\)，故核也不变。
 
 \BookSolution{2.3.4}
-设 \(\mu(t)\) 是 \(\mathcal A\) 的最小多项式。题设的线性无关性排除了次数小于 \(n\) 的非零零化多项式，而凯莱–哈密顿定理给出次数为 \(n\) 的零化多项式，故 \(\deg\mu=n\)。下面在任意基域上构造相对最小多项式恰为 \(\mu\) 的向量。
+设 \(\mu(t)\) 是 \(\mathcal A\) 的极小多项式。题设的线性无关性排除了次数小于 \(n\) 的非零零化多项式，而凯莱–哈密顿定理给出次数为 \(n\) 的零化多项式，故 \(\deg\mu=n\)。下面在任意基域上构造相对极小多项式恰为 \(\mu\) 的向量。
 
 写 \(\mu=\prod_i q_i\)，\(q_i=p_i^{a_i}\)，其中 \(p_i\) 是互异的首一不可约多项式。因为 \((\mu/p_i)(\mathcal A)\ne0\)，可取 \(w_i\) 使 \((\mu/p_i)(\mathcal A)w_i\ne0\)。置 \(v_i=(\mu/q_i)(\mathcal A)w_i\)，则
 \[
 q_i(\mathcal A)v_i=0,\qquad (q_i/p_i)(\mathcal A)v_i\ne0.
 \]
-故 \(v_i\) 的相对最小多项式为 \(q_i\)。由中国剩余定理，存在多项式 \(r_i\)，它模 \(q_i\) 为 \(1\)，模其他 \(q_j\) 为 \(0\)。令 \(v=\sum_i v_i\)，就有 \(r_i(\mathcal A)v=v_i\)。若 \(g(\mathcal A)v=0\)，对上式作用 \(g(\mathcal A)\) 可知 \(g(\mathcal A)v_i=0\) 对每个 \(i\) 成立，故 \(\mu\mid g\)。于是 \(v,\mathcal A v,\ldots,\mathcal A^{n-1}v\) 线性无关，在 \(n\) 维空间中构成一组基。
+故 \(v_i\) 的相对极小多项式为 \(q_i\)。由中国剩余定理，存在多项式 \(r_i\)，它模 \(q_i\) 为 \(1\)，模其他 \(q_j\) 为 \(0\)。令 \(v=\sum_i v_i\)，就有 \(r_i(\mathcal A)v=v_i\)。若 \(g(\mathcal A)v=0\)，对上式作用 \(g(\mathcal A)\) 可知 \(g(\mathcal A)v_i=0\) 对每个 \(i\) 成立，故 \(\mu\mid g\)。于是 \(v,\mathcal A v,\ldots,\mathcal A^{n-1}v\) 线性无关，在 \(n\) 维空间中构成一组基。
 
 \BookSolution{2.3.5}
 由于 \(\chi_A\) 的根都成非实共轭对出现，\(n\) 为偶数，且 \(0\) 不是特征值。将 \(\chi_A\) 写成 \(p_+\overline{p_+}\)，其中 \(p_+\) 收入虚部为正的根及其重数。两个因子互素。中国剩余定理给出唯一一个次数小于 \(n\) 的多项式 \(r\in\mathbb C[t]\)，使
@@ -257,7 +257,7 @@ R_mJ_m(\lambda)R_m=J_m(\lambda)^t.
 这是因为反序把超对角线变为次对角线，主对角线不变。把这些 \(R_m\) 按若尔当块作直和，可知 \(J(A)\) 与 \(J(A)^t\) 相似。如果 \(A=PJ(A)P^{-1}\)，则 \(A^t=(P^{-1})^tJ(A)^tP^t\)，从而 \(A\) 与 \(A^t\) 相似。
 
 \BookSolution{2.4.7}
-设 \(N\ge1\)。若 \(A^N=E\)，则最小多项式整除 \(t^N-1\)。该多项式在 \(\mathbb C\) 上一切根都是单根，因为导数 \(Nt^{N-1}\) 在这些根处非零。因此所有若尔当块均为一阶，特征值都是 \(N\) 次单位根。反之，若 \(A=P\operatorname{diag}(\lambda_i)P^{-1}\) 且 \(\lambda_i^N=1\)，逐项取幂即得 \(A^N=E\)。
+设 \(N\ge1\)。若 \(A^N=E\)，则极小多项式整除 \(t^N-1\)。该多项式在 \(\mathbb C\) 上一切根都是单根，因为导数 \(Nt^{N-1}\) 在这些根处非零。因此所有若尔当块均为一阶，特征值都是 \(N\) 次单位根。反之，若 \(A=P\operatorname{diag}(\lambda_i)P^{-1}\) 且 \(\lambda_i^N=1\)，逐项取幂即得 \(A^N=E\)。
 
 \BookSolution{2.4.8}
 对题给的矩阵，记 \(T\) 为三阶循环移位矩阵 \(B\)（见习题 2.3.7）。题中 \(A=E+2T\) 的公共行列和及两条对角线和均为 \(3\)。\(A^2=E+4T+4T^2\) 的公共行列和为 \(9\)，但主对角线和为 \(3\)，因此 \(A^2\) 不是幻方。

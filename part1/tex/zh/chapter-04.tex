@@ -1,4 +1,3 @@
-\setcounter{chapter}{3}
 \chapter[\BookHeading{群、环与域}{群、环与域}]{群、环与域}
 \label{book:chapter:4}
 \OriginalAnchor{134}
@@ -43,7 +42,7 @@ n * m = - n - m,
 \end{equation*}
 所以它不满足结合律。另一方面，在 \(n > 1\) 阶方阵的集合\(M_{n}(\mathbb{R})\)上，矩阵乘法满足结合律而不满足交换律，见第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节第 \ref{book:subsection:2:3:2} 小节。
 
-元素\(e \in X\)称为二元运算 \(\ast\) 的单位元，也叫中性元，条件是\(e * x = x * e = x\)对每个\(x \in X\)都成立。若\(e'\)也是单位元，则由定义有\(e' = e' * e = e\)。因此，代数结构\((X, *)\)至多有一个单位元。
+元素\(e \in X\)称为二元运算 \(\ast\) 的\Term{单位元}{identity element}，也叫中性元，条件是\(e * x = x * e = x\)对每个\(x \in X\)都成立。若\(e'\)也是单位元，则由定义有\(e' = e' * e = e\)。因此，代数结构\((X, *)\)至多有一个单位元。
 
 带有满足结合律的二元运算的集合 \(X\) 称为\Term{半群}{semigroup}。有单位元的半群称为\Term{幺半群}{monoid}，也叫带单位元的半群。
 
@@ -167,7 +166,8 @@ n (x _ {1} + \dots + x _ {m}) = n x _ {1} + \dots + n x _ {m}, \quad n = 0, 1, 2
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
-\OriginalAnchor{139}
+\begin{BookExercises}
+\OriginalAnchor{139}%
 \BookExerciseStart{1}{}{book:statement:4:1:exercise:1}第 \ref{book:subsection:4:1:2} 小节在整数集上给出了二元运算 \(\ast\) 的例子，定义为\(n * m = -n - m\)。它满足交换律，但不满足结合律。在代数结构\((\mathbb{Z}, *)\)中，\((n * m) * m = n\)且\(m * (m * n) = n\)。现设\((X, *)\)为任意代数结构，其中\((x * y) * y = x\)和\(y * (y * x) = x\)对任意\(x, y \in X\)都成立。证明\(x * y = y * x\)，即 \(\ast\) 满足交换律。这是书中最没用的习题之一，所以不提供提示。还是试一试吧！
 
 \BookExerciseStart{2}{}{book:statement:4:1:exercise:2}证明集合
@@ -179,7 +179,7 @@ M _ {n} ^ {0} (\mathbb {R}) = \left\{A = (a _ {i j}) \in M _ {n} (\mathbb {R}) \
 \BookExerciseStart{3}{}{book:statement:4:1:exercise:3}从乘法幺半群 \(M\) 中任取元素 \(t\)，以\(x * y = xty\)定义新运算 \(\ast\)。证明\((M, *)\)是半群，且 \(t\) 在 \(M\) 中可逆当且仅当\((M, *)\)是以\(t^{-1}\)为单位元的幺半群。
 
 \BookExerciseStart{4}{}{book:statement:4:1:exercise:4}在整数集上以\(n \circ m = n + m + nm = (1 + n) \times (1 + m) - 1\)定义运算 \(o\)。证明它使整数集成为交换幺半群。\((\mathbb{Z}, \circ)\)的单位元是什么？求\((\mathbb{Z}, \circ)\)中所有的可逆元。
-
+\end{BookExercises}
 \setcounter{section}{1}
 \section[\BookHeading{群}{群}]{群}
 \BookSectionLabel{book:section:4:2}
@@ -190,7 +190,7 @@ M _ {n} ^ {0} (\mathbb {R}) = \left\{A = (a _ {i j}) \in M _ {n} (\mathbb {R}) \
 
 集合\(\mathrm{GL}_{n}(\mathbb{R})\)连同二元运算\((A,B)\mapsto AB\)，称为实数域上 \(n\) 阶的\Term{一般线性群}{general linear group}。用第 \ref{book:section:4:1} 节的术语，它是幺半群\((M_{n}(\mathbb{R}),\cdot,E)\)的全体可逆元组成的子幺半群。这个子幺半群很重要，值得给它一个专门的名称。这也引出了下面的一般定义。
 
-\BookStatementStart\BookStatementLabel{book:statement:4:2:definition:unnumbered:p139}{定义}\textbf{\BookStatementHead{definition}{定义}。}若幺半群 \(G\) 的每个元素都可逆，就称它为群。换言之，群满足下列公理。
+\BookStatementStart\BookStatementLabel{book:statement:4:2:definition:unnumbered:p139}{定义}\textbf{\BookStatementHead{definition}{定义}。}若幺半群 \(G\) 的每个元素都可逆，就称它为\Term{群}{group}。换言之，群满足下列公理。
 
 G0) 在 \(G\) 上定义了二元运算\((x, y) \mapsto xy\)。
 
@@ -208,7 +208,7 @@ G3) 对任意\(x \in G\)，都有逆元\(x^{-1}\)，满足
 
 运算满足交换律的群自然可以称作交换群。为纪念挪威数学家阿贝尔，更常称它为\Term{阿贝尔群}{abelian group}。「群」这一术语来自法国数学家伽罗瓦，他是群论的创立者。早在伽罗瓦之前，群论的一些思想已在酝酿之中，许多基础数学思想都经历过这样的过程。拉格朗日已经证明过其中若干定理的早期形式。伽罗瓦的杰出工作起初未能得到理解，直到 1870 年卡米尔·若尔当出版《置换论与代数方程论》，人们才重新关注这些工作。\footnote{译者注。若尔当的著作是传播伽罗瓦思想的重要里程碑。早在 1846 年，约瑟夫·刘维尔（Joseph Liouville）就已经发表了伽罗瓦的数学著作。\href{https://www.numdam.org/item/JMPA\_1846\_1\_11\_\_381\_0/}{1846 年出版原件}。} 正如费利克斯·克莱因在《十九世纪数学发展史讲义》中所说，直到十九世纪末，群论才「彻底放下想象，转而细致地剖析其逻辑骨架」。
 
-群\(G\)的元素个数，准确地说是它的基数，可以用 \(\operatorname{Card} G\)、\(|G|\)或\((G:e)\)表示。第 \ref{book:section:4:1} 节关于幺半群的讨论几乎都适用于群，只需相应地调整术语。特别地，子集\(H \subset G\)称为\(G\)的子群，条件是\(e \in H\)、\(h_1, h_2 \in H \Longrightarrow h_1 h_2 \in H\)以及\(h \in H \Longrightarrow h^{-1} \in H\)。按本书的约定，若子群\(H \subset G\)满足\(H \neq \{e\}\)和\(H \neq G\)，就称 \(H\) 为\Term{真子群}{proper subgroup}。\footnote{译者注。这里沿用作者的约定。通行的术语中，真子群只要求\(H\neq G\)，所以\(H=\{e\}\)也是 \(G\) 的真子群，只要\(G\ne\{e\}\)。}
+群\(G\)的元素个数，准确地说是它的基数，可以用 \(\operatorname{Card} G\)、\(|G|\)或\((G:e)\)表示。第 \ref{book:section:4:1} 节关于幺半群的讨论几乎都适用于群，只需相应地调整术语。特别地，子集\(H \subset G\)称为\(G\)的\Term{子群}{subgroup}，条件是\(e \in H\)、\(h_1, h_2 \in H \Longrightarrow h_1 h_2 \in H\)以及\(h \in H \Longrightarrow h^{-1} \in H\)。按本书的约定，若子群\(H \subset G\)满足\(H \neq \{e\}\)和\(H \neq G\)，就称 \(H\) 为\Term{真子群}{proper subgroup}。\footnote{译者注。这里沿用作者的约定。通行的术语中，真子群只要求\(H\neq G\)，所以\(H=\{e\}\)也是 \(G\) 的真子群，只要\(G\ne\{e\}\)。}
 
 下面再给出一些群的例子。
 
@@ -275,7 +275,7 @@ a ^ {m} a ^ {n} = (a ^ {- 1}) ^ {m ^ {\prime}} a ^ {n} = (\underbrace {a ^ {- 1}
 
 \(m > 0\) 且 \(n < 0\) 的情形同理。等式\((a^{m})^{n} = a^{mn}\)可由前一等式和幂的定义直接推出。\BookProofEnd{}
 
-最简单的循环群是整数加法群\((\mathbb{Z}, +, 0)\)，它由 1 或 \(-1\) 生成。也容易验证，矩阵\(\left(\begin{matrix}1 & 1 \\ 0 & 1\end{matrix}\right)\)在\(\mathrm{SL}_{2}(\mathbb{Z})\)中生成一个无限循环子群。\BookMarginHint{27}集合\(\{1, -1\}\)在乘法下组成一个 2 阶循环群。
+最简单的循环群是整数加法群\((\mathbb{Z}, +, 0)\)，它由 1 或 \(-1\) 生成。也容易验证，矩阵\(\left(\begin{matrix}1 & 1 \\ 0 & 1\end{matrix}\right)\)在\(\mathrm{SL}_{2}(\mathbb{Z})\)中生成一个无限循环子群。\BookMarginHint{38}集合\(\{1, -1\}\)在乘法下组成一个 2 阶循环群。
 
 另一个例子来自平面上绕一点 \(O\) 的旋转。给定以 \(O\) 为中心的正\(n\)边形\(P_n\)，其中\(n\ge 3\)，取所有使它与自身重合的旋转。以旋转的复合为乘法，这些旋转构成一个群。这个群\(C_{n}\)由逆时针旋转\(\varphi_{0}, \varphi_{1}, \ldots, \varphi_{n-1}\)组成，角度依次为\(0, 2\pi/n, \ldots, (n-1)2\pi/n\)。其中\(\varphi_{s} = \varphi_{1}^{s}\)。从几何上看，\(\varphi_{s}^{-1} = \varphi_{1}^{n-s}\)，而\(\varphi_{1}^{n} = \varphi_{0}\)是恒等变换。因此\(|C_{n}| = n\)，且\(C_{n} = \langle \varphi_{1} \rangle\)。循环群\(C_{n}\)是群\(D_{n}\)的真子群。后者由正 \(n\) 边形\(P_{n}\)的所有对称变换组成，这些变换都使\(P_{n}\)与自身重合。
 
@@ -303,7 +303,7 @@ a ^ {m} a ^ {n} = (a ^ {- 1}) ^ {m ^ {\prime}} a ^ {n} = (\underbrace {a ^ {- 1}
 \begin{equation*}
 a ^ {k} = e \Longleftrightarrow k = l q, \quad l \in \mathbb {Z}.
 \end{equation*}
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}元素的阶为无限时，结论由定义立即可得。设\(a\)的阶为\(q\)。由阶的定义，\(e, a, a^{2}, \ldots, a^{q-1}\)互不相同。任意其他的幂\(a^{k}\)都等于这 \(q\) 个元素中的一个，因此\(\langle a \rangle = \{e, a, \ldots, a^{q-1}\}\)。事实上，由\(\mathbb{Z}\)中的\Term{带余除法}{division algorithm}，见第 \ref{book:chapter:1} 章第 \ref{book:section:1:9} 节第 \ref{book:subsection:1:9:3} 小节，可以把指数\(k\)写成\footnote{译者注。原版把余数的上界误写为\(r-1\)。除数为\(q\)时，余数至多为\(q-1\)。}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}元素的阶为无限时，结论由定义立即可得。设\(a\)的阶为\(q\)。由阶的定义，\(e, a, a^{2}, \ldots, a^{q-1}\)互不相同。任意其他的幂\(a^{k}\)都等于这 \(q\) 个元素中的一个，因此\(\langle a \rangle = \{e, a, \ldots, a^{q-1}\}\)。事实上，由\(\mathbb{Z}\)中的带余除法，见第 \ref{book:chapter:1} 章第 \ref{book:section:1:9} 节第 \ref{book:subsection:1:9:3} 小节，可以把指数\(k\)写成\footnote{译者注。原版把余数的上界误写为\(r-1\)。除数为\(q\)时，余数至多为\(q-1\)。}
 \begin{equation*}
 k = l q + r, \quad 0\leqslant r\leqslant q-1,
 \end{equation*}
@@ -352,7 +352,7 @@ g_n&g_ng_1&g_ng_2&\cdots&g_ng_n&\cdots\\
 
 \BookHangingLabel{0}{ii)}\(f\) 是双射。
 
-这样的映射称为同构。两群同构常记作\(G \cong G'\)。
+这样的映射称为\Term{同构}{isomorphism}。两群同构常记作\(G \cong G'\)。
 
 下面列出同构的三个基本性质。
 
@@ -376,7 +376,7 @@ g_n&g_ng_1&g_ng_2&\cdots&g_ng_n&\cdots\\
 由 ii) 知逆映射\(f^{-1} \colon G' \to G\)存在，它也是同构。由第 \ref{book:chapter:1} 章第 \ref{book:section:1:5} 节定理 \ref{book:statement:1:5:theorem:2} 的\hyperref[book:statement:1:5:corollary:unnumbered]{推论}，只需验证 i) 对\(f^{-1}\)成立。设\(a', b' \in G'\)。由于\(f\)是双射，可写成\(a' = f(a), b' = f(b)\)，其中\(a, b \in G\)。由于\(f\)是同构，\(a' \circ b' = f(a) \circ f(b) = f(a * b)\)。所以\(a * b = f^{-1}(a' \circ b')\)。再由\(a = f^{-1}(a'), b = f^{-1}(b')\)，得到\(f^{-1}(a' \circ b') = f^{-1}(a') * f^{-1}(b')\)。
 
 \end{enumerate}
-\BookStatementStart\BookStatementLabel{book:statement:4:2:remark:unnumbered}{注}\textbf{\BookStatementHead{neutral}{注}。}直接验证可知，我们给出的对应\(\sim\)是群\(D_{3}\)到群\(S_{3}\)的同构。\BookMarginHint{28}
+\BookStatementStart\BookStatementLabel{book:statement:4:2:remark:unnumbered}{注}\textbf{\BookStatementHead{neutral}{注}。}直接验证可知，我们给出的对应\(\sim\)是群\(D_{3}\)到群\(S_{3}\)的同构。\BookMarginHint{39}
 
 映射\(f\)给出了从正实数乘法群\((\mathbb{R}_{+}, \cdot)\)到实数加法群\((\mathbb{R}, +)\)的同构，具体定义为\(f := \ln\)。熟知的对数等式\(\ln ab = \ln a + \ln b\)恰好体现了同构定义的条件 i)。\(f\)的逆映射为\(x \mapsto e^{x}\)。
 
@@ -416,7 +416,7 @@ a g _ {i} = a g _ {j} \Longrightarrow a ^ {- 1} (a g _ {i}) = a ^ {- 1} (a g _ {
 
 \hyperref[book:statement:4:2:theorem:4]{凯莱定理}虽然简单，却在群论中很重要。它给出了一个通用的群族，即对称群族\(\{S_{n} \mid n = 1, 2, \ldots\}\)。在同构的意义下，每个有限群都出现在这个群族中。「在同构的意义下」体现了群论的一项基本做法，即把所有同构的群归在同一类。这种抽象也贯穿于整个数学。
 
-在同构的定义中取\(G' = G\)，得到一个同构\(\varphi : G \to G\)，它是\(G\)到自身的同构，称为\(G\)的自同构。恒等映射\(e_{G} : g \mapsto g\)是一个自同构，以下简记为 1。一般说来，\(G\)还有非平凡的自同构。由同构的性质 3) 可知，自同构的逆也是自同构。再设\(\varphi, \psi\)是群\(G\)的自同构，则\((\varphi \circ \psi)(ab) = \varphi(\psi(ab))\)
+在同构的定义中取\(G' = G\)，得到一个同构\(\varphi : G \to G\)，它是\(G\)到自身的同构，称为\(G\)的\Term{自同构}{automorphism}。恒等映射\(e_{G} : g \mapsto g\)是一个自同构，以下简记为 1。一般说来，\(G\)还有非平凡的自同构。由同构的性质 3) 可知，自同构的逆也是自同构。再设\(\varphi, \psi\)是群\(G\)的自同构，则\((\varphi \circ \psi)(ab) = \varphi(\psi(ab))\)
 \OriginalAnchor{147}
 \(=\varphi(\psi(a)\psi(b)) = (\varphi \circ \psi)(a) \cdot (\varphi \circ \psi)(b)\)对任意\(a, b \in G\)都成立。因此，全体自同构组成一个群 \(\operatorname{Aut} (G)\)。对于群\(G\)，这是群\(S(G)\)的一个子群，后者由形如\(G \to G\)的全体双射组成。
 
@@ -427,7 +427,7 @@ a g _ {i} = a g _ {j} \Longrightarrow a ^ {- 1} (a g _ {i}) = a ^ {- 1} (a g _ {
 \begin{equation*}
 I _ {a} \colon g \mapsto a g a ^ {- 1}.
 \end{equation*}
-不难验证，\(I_{a}\)确实是自同构，且\(I_{a}^{-1}=I_{a^{-1}}\)，\(I_{e}=1\)为恒等自同构。\BookMarginHint{29}此外，还满足\(I_{a}\circ I_{b}=I_{ab}\)（因为\((I_{a}\circ I_{b})(g)=I_{a}(I_{b}(g))=I_{a}(bgb^{-1})=abgb^{-1}a^{-1}=abg(ab)^{-1}=I_{ab}(g)\)）。
+不难验证，\(I_{a}\)确实是自同构，且\(I_{a}^{-1}=I_{a^{-1}}\)，\(I_{e}=1\)为恒等自同构。\BookMarginHint{40}此外，还满足\(I_{a}\circ I_{b}=I_{ab}\)（因为\((I_{a}\circ I_{b})(g)=I_{a}(I_{b}(g))=I_{a}(bgb^{-1})=abgb^{-1}a^{-1}=abg(ab)^{-1}=I_{ab}(g)\)）。
 
 由最后一个等式可知，下列满射
 \begin{equation*}
@@ -497,6 +497,7 @@ a \neq e \Longrightarrow \varphi (a) \neq a.
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:4:2:exercise:1}证明交集\(\bigcap_{i\in I}H_{i}\)仍是群 \(G\) 的子群，其中\(\{H_{i}\mid i\in I\}\)是 \(G\) 的任意一族子群。
 
 \BookExerciseStart{2}{}{book:statement:4:2:exercise:2}设 \(S\) 是群 \(G\) 的一个子集。如果包含 \(S\) 的所有子群 \(H\) 的交集恰为 \(G\)，就称 \(G\) 由 \(S\) 生成，记作\(G = \langle S \rangle\)。换言之，任何满足\(H\ne G\)的子群都不包含 \(S\)。证明当\(G = \langle S \rangle\)时，每个元素\(g \in G\)都可写成\(g = t_{1}t_{2}\ldots t_{n}, n = 0, 1, 2, \ldots\)，其中或者\(t_{i} \in S\)，或者\(t_{i}^{-1} \in S, 1 \leqslant i \leqslant n\)。\footnote{译者注。\(n=0\)时的空乘积等于\(e\)。这也包含\(S=\varnothing\)的情形，此时\(\langle S\rangle=\{e\}\)。}
@@ -571,14 +572,14 @@ L_2&=\left\{
 \BookExerciseContinue{}显式写出同构\(U \rightarrow L_{1}\)和\(V_{4} \rightarrow L_{2}\)。
 
 \BookExerciseContinue{}提示。若\(x^{2}=e\)对每个元素\(x\in G\)成立，则\(abab=e\Longrightarrow ab=b^{-1}a^{-1}=b(b^{-1})^{2}(a^{-1})^{2}a=beea=ba\)。
-
+\end{BookExercises}
 \setcounter{section}{2}
 \section[\BookHeading{环与域}{环与域}]{环与域}
 \BookSectionLabel{book:section:4:3}
 \setcounter{subsection}{0}
 \par\noindent\refstepcounter{subsection}\label{book:subsection:4:3:1}
 \addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}环的定义与一般性质}{环的定义与一般性质}}
-\textbf{\thesubsection\quad 环的定义与一般性质}\quad 代数结构\((\mathbb{Z}, +)\)和\((\mathbb{Z}, \cdot)\)是我们最先遇到的幺半群，后来又把\((\mathbb{Z}, +)\)看作加法阿贝尔群，事实上还是循环群。在日常运算中，人们通常把这两个结构合在一起，这就在数学上得到了环。初等算术中的一项重要性质是\Term{分配律}{distributive law}\((a + b)c = ac + bc\)，只是因为太过熟悉，我们才会觉得它理所当然。比如，若把\((\mathbb{Z}, +)\)和\((\mathbb{Z}, \circ)\)合在一起，其中\(n \circ m = n + m + nm\)，这两种二元运算就没有那样协调了。在介绍更多例子之前，我们先给出环的准确定义。
+\textbf{\thesubsection\quad 环的定义与一般性质}\quad 代数结构\((\mathbb{Z}, +)\)和\((\mathbb{Z}, \cdot)\)是我们最先遇到的幺半群，后来又把\((\mathbb{Z}, +)\)看作加法阿贝尔群，事实上还是循环群。在日常运算中，人们通常把这两个结构合在一起，这就在数学上得到了环。初等算术中的一项重要性质是分配律\((a + b)c = ac + bc\)，只是因为太过熟悉，我们才会觉得它理所当然。比如，若把\((\mathbb{Z}, +)\)和\((\mathbb{Z}, \circ)\)合在一起，其中\(n \circ m = n + m + nm\)，这两种二元运算就没有那样协调了。在介绍更多例子之前，我们先给出环的准确定义。
 
 \BookStatementStart\OriginalAnchor{152}\BookStatementLabel{book:statement:4:3:definition:unnumbered:p152}{定义}\textbf{\BookStatementHead{definition}{定义}。}设 \(K\) 是非空集合，其上给定两个二元代数运算，即加法 \(+\) 和乘法 \(\cdot\)，满足以下条件。
 
@@ -592,7 +593,7 @@ K3) 加法和乘法满足分配律，即
 \end{equation*}
 上述等式对所有\(a, b, c \in K\)成立。
 
-那么\((K, +, \cdot)\)称为环。
+那么\((K, +, \cdot)\)称为\Term{环}{ring}。
 
 结构\((K, +)\)称为环的加法群，\((K, \cdot)\)称为环的乘法半群。若\((K, \cdot)\)是幺半群，则称\((K, +, \cdot)\)为\Term{含幺环}{ring with identity}。
 
@@ -859,7 +860,7 @@ K2\ensuremath{{}^{\prime}}) 集合\(K^* = K \setminus \{0\}\)在乘法下构成�
 
 现在再给出域的定义。
 
-\BookStatementStart\BookStatementLabel{book:statement:4:3:definition:unnumbered:p159}{定义}\textbf{\BookStatementHead{definition}{定义}。}域 \(P\) 是一个乘法单位元满足\(1 \neq 0\)的交换环，且其中每个元素\(a \neq 0\)都可逆。群\(P^{*} = U(P)\)称为域 \(P\) 的乘法群。
+\BookStatementStart\BookStatementLabel{book:statement:4:3:definition:unnumbered:p159}{定义}\textbf{\BookStatementHead{definition}{定义}。}\Term{域}{field} \(P\) 是一个乘法单位元满足\(1 \neq 0\)的交换环，且其中每个元素\(a \neq 0\)都可逆。群\(P^{*} = U(P)\)称为域 \(P\) 的乘法群。
 
 域的加法群和乘法群都是阿贝尔群，分配律把两种运算联系起来。由于乘法交换，只须一条分配律。
 
@@ -882,7 +883,7 @@ d b x = d a, b d y = b c \Longrightarrow b d (x + y) = d a + b c \Longrightarrow
 这就是方程 \(bdt = da + bc\) 的唯一解。
 
 \OriginalParagraphAnchor{160}%
-若域 \(P\) 的子环 \(F\) 本身也是域，就称 \(F\) 为 \(P\) 的子域。例如，有理数域\(\mathbb{Q}\)是实数域\(\mathbb{R}\)的子域。
+若域 \(P\) 的子环 \(F\) 本身也是域，就称 \(F\) 为 \(P\) 的\Term{子域}{subfield}。例如，有理数域\(\mathbb{Q}\)是实数域\(\mathbb{R}\)的子域。
 
 若\(F \subset P\)，也称\(P\)是其子域\(F\)的\Term{域扩张}{field extension}。由子域的定义可知，\(P\)的零元和乘法单位元也属于\(F\)，并且分别是\(F\)的零元和乘法单位元。在\(P\)中，把\(F_1\)定义为所有同时包含\(F\)和给定元素\(a \in P\)的子域的交集，其中 \(a\) 不属于\(F\)。这样，\(F_1\)就是\(P\)中包含\(F\cup\{a\}\)的最小子域。理由与第 \ref{book:section:4:2} 节习题 \ref{book:statement:4:2:exercise:1} 中对群的论证相同。
 
@@ -986,7 +987,7 @@ f ^ {*} \colon \bar {k} = \{k \} _ {m} \mapsto f (k),
 \begin{equation*}
 \mathrm{GF}(4):\quad \begin{array}{c|cccc} + & 0 & 1 & \alpha & \beta \\ \hline 0 & 0 & 1 & \alpha & \beta \\ 1 & 1 & 0 & \beta & \alpha \\ \alpha & \alpha & \beta & 0 & 1 \\ \beta & \beta & \alpha & 1 & 0 \end{array} \qquad \begin{array}{c|cccc} \cdot & 0 & 1 & \alpha & \beta \\ \hline 0 & 0 & 0 & 0 & 0 \\ 1 & 0 & 1 & \alpha & \beta \\ \alpha & 0 & \alpha & \beta & 1 \\ \beta & 0 & \beta & 1 & \alpha \end{array}
 \end{equation*}
-至于\(\alpha\)和\(\beta\)具体是什么，目前还用不着知道。建议读者验证分配律成立。\BookMarginHint{30}
+至于\(\alpha\)和\(\beta\)具体是什么，目前还用不着知道。建议读者验证分配律成立。\BookMarginHint{41}
 
 零特征有时也称为无限特征，因为这时 1 在域 \(P\) 的加法群中有无限阶。同样，在有限特征 \(p\) 下，加法群中每个非零元素的阶都是 \(p\)，因为
 \begin{equation*}
@@ -1060,6 +1061,7 @@ S _ {0} = \bigl\{ & \text{\BookOriginalScript{М}} = (0, 0, 1, 1, 0), \quad \tex
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:4:3:exercise:1}延伸第 \ref{book:section:4:1} 节例 \ref{book:statement:4:1:example:2} 的思路，证明集合\(\mathcal{P}(\Omega)\)配备运算
 \begin{equation*}
 A+B=(A\cup B)\setminus(A\cap B),\quad AB=A\cap B,\quad A,B\in\mathcal P(\Omega),
@@ -1074,7 +1076,7 @@ A+B=(A\cup B)\setminus(A\cap B),\quad AB=A\cap B,\quad A,B\in\mathcal P(\Omega),
 
 \BookExerciseStart{5}{}{book:statement:4:3:exercise:5}证明任何有限整环 \(K\) 都是域。
 
-\BookExerciseStart{6}{}{book:statement:4:3:exercise:6}设 \(p\) 为素数，\(K\) 为含幺交换环，且对每个\(x \in K\)都有 \(px = 0\)。证明此时
+\BookExerciseStart{6}{}{book:statement:4:3:exercise:6}设 \(p\) 为素数，\(K\) 为含幺交换环，且对每个\(x \in K\)都有 \(px = 0\)。证明此时\BookMarginHint{42}
 \begin{equation*}
 (x + y) ^ {p ^ {m}} = x ^ {p ^ {m}} + y ^ {p ^ {m}}, \qquad m = 1, 2, \dots
 \end{equation*}
@@ -1084,9 +1086,9 @@ A+B=(A\cup B)\setminus(A\cap B),\quad AB=A\cap B,\quad A,B\in\mathcal P(\Omega),
 
 \BookExerciseStart{8}{}{book:statement:4:3:exercise:8}对于环 \(K\) 中的非零元素\(x \neq 0\)，若\(x^{n} = 0\)对某个\(n \in \mathbb{N}\)成立，就称 \(x\) 为幂零元。证明下列结论。
 
-\BookHangingLabel{3}{1)}\OriginalAnchor{166}在任意含幺环中，若 \(x\) 为幂零元，则 \(1 - x\) 可逆。
+\BookExercisePart{1)}\OriginalAnchor{166}在任意含幺环中，若 \(x\) 为幂零元，则 \(1 - x\) 可逆。
 
-\BookHangingLabel{3}{2)}环\(\mathbb{Z}_{m} = \mathbb{Z} / mZ\)含有幂零元，当且仅当 \(m\) 可被某个大于 1 的整数的平方整除。
+\BookExercisePart{2)}环\(\mathbb{Z}_{m} = \mathbb{Z} / mZ\)含有幂零元，当且仅当 \(m\) 可被某个大于 1 的整数的平方整除。
 
 \BookExerciseStart{9}{}{book:statement:4:3:exercise:9}证明，若含幺环\(K\)的基数\(|K|\)为无穷，则其非零不可逆元的个数不可能是有限正整数\(n\geqslant 1\)。\footnote{译者注。原书印作\(n\leqslant1\)。无限域的非零不可逆元个数为零。题中的提示排除了这个数是任意有限正整数的情形。}
 
@@ -1096,8 +1098,11 @@ A+B=(A\cup B)\setminus(A\cap B),\quad AB=A\cap B,\quad A,B\in\mathcal P(\Omega),
 \begin{equation*}
 (1 - a b) c = 1 = c (1 - a b) \Longrightarrow (1 - b a) d = 1 = d (1 - b a),
 \end{equation*}
-\BookExerciseContinue{}其中\(d = 1 + bca\)。也就是说，\(1 - ab\)在\(K\)中可逆，就能推出\(1 - ba\)可逆。\(1 + adb\)等于什么？
+\BookExerciseContinue{}其中\(d = 1 + bca\)。也就是说，\(1 - ab\)在\(K\)中可逆，就能推出\(1 - ba\)可逆。\BookMarginHint{43}\(1 + adb\)等于什么？
 
 \BookExerciseStart{11}{}{book:statement:4:3:exercise:11}证明所有形如\(\begin{pmatrix}a&b\\ -b&a\end{pmatrix}\)的矩阵，其中\(a,b\in\mathbb Z_{3}\)，组成一个有九个元素的域，且该域的乘法群是八阶循环群。
 
 \BookExerciseStart{12}{}{book:statement:4:3:exercise:12}本节末尾例 \ref{book:statement:4:3:example:8} 中的码\(S_{0}\)能纠正两位错误吗？
+
+\setcounter{chapter}{4}
+\end{BookExercises}

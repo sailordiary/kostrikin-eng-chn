@@ -13,21 +13,6 @@
 \csdef{BookEnglishStatementStyle@definition}#1{#1}
 \csdef{BookEnglishStatementStyle@neutral}#1{#1}
 \csdef{BookEnglishStatementStyle@proof}#1{{\normalfont\itshape #1}}
-% Leave one fixed column for exercise numbers and align the first subpart with later ones.
-\newcommand{\BookExerciseIndent}[1]{%
-  \ifstrempty{#1}{\hangindent=1.88em\relax}{%
-    \BookMeasureLabel{#1}\hangindent=\dimexpr2em+\BookLabelWidth+.38em\relax}%
-}
-\newcommand{\BookExerciseStart}[3]{%
-  \par\noindent\BookStatementLabel{#3}{#1}%
-  \setlength{\BookLabelWidth}{1.5em}\BookLabelBox{0}{\textbf{#1.}}%
-  \BookExerciseIndent{#2}%
-  \ifstrempty{#2}{}{\hspace{.12em}\BookLabelBox{0}{#2}}%
-  \hangafter=1\relax\ignorespaces
-}
-\newcommand{\BookExerciseContinue}[1]{%
-  \par\noindent\BookExerciseIndent{#1}\hangafter=0\relax\ignorespaces}
-
 \definecolor{AlgebraCoverYellow}{HTML}{FFED94}
 \definecolor{AlgebraCoverPanel}{HTML}{F7D46A}
 \definecolor{AlgebraCoverSpine}{HTML}{DFA426}

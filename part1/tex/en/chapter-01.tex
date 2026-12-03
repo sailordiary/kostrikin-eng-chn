@@ -590,7 +590,8 @@ Repeating the argument for \(x_{2}, x_{3}, x_{4}\) gives formulas analogous to \
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
-\OriginalAnchor{033}
+\begin{BookExercises}
+\OriginalAnchor{033}%
 \BookExerciseStart{1}{}{book:statement:1:4:exercise:1}Formula \eqref{book:equation:1:4:8:1} is easier to remember with the following visual sign rule for writing the products in the expansion of a determinant of order three:
 
 \begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
@@ -606,6 +607,7 @@ Repeating the argument for \(x_{2}, x_{3}, x_{4}\) gives formulas analogous to \
 \begin{equation*}
 \left| \begin{array}{c c c} a _ {1 1} & a _ {1 2} & a _ {1 3} \\ a _ {2 1} & a _ {2 2} & a _ {2 3} \\ a _ {3 1} & a _ {3 2} & a _ {3 3} \end{array} \right| = \left| \begin{array}{c c c} a _ {1 1} & a _ {2 1} & a _ {3 1} \\ a _ {1 2} & a _ {2 2} & a _ {3 2} \\ a _ {1 3} & a _ {2 3} & a _ {3 3} \end{array} \right|, \quad \left| \begin{array}{c c c} 0 & a & b \\ - a & 0 & c \\ - b & - c & 0 \end{array} \right| = 0.
 \end{equation*}
+\end{BookExercises}
 \setcounter{section}{4}
 \section[\BookHeading{Sets and Mappings}{Sets and Mappings}]{Sets and Mappings}
 \BookSectionLabel{book:section:1:5}
@@ -900,6 +902,7 @@ A few words about cardinality. Two sets \(X\) and \(Y\) are said to have the sam
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:1:5:exercise:1}Let \(\Omega = \{+, -, ++, +-, -+, --, +++, \ldots\}\) be the set of all finite sequences of plus and minus signs, and let \(f : \Omega \to \Omega\) be the map that sends \(\omega = \omega_1 \omega_2 \ldots \omega_n \in \Omega\) to \(\omega' = \omega_1 \dot{\omega}_1 \omega_2 \dot{\omega}_2 \ldots \omega_n \dot{\omega}_n\). Here \(\dot{\omega}_k = -\) if \(\omega_k = +\), and \(\dot{\omega}_k = +\) if \(\omega_k = -\). Show that in \(f(f\omega)\) every segment of length \(>4\) contains \(++\) or \(--\).
 
 \BookExerciseStart{2}{}{book:statement:1:5:exercise:2}Does the map \(f: \mathbb{N} \to \mathbb{N}\) given by \(n \mapsto n^{2}\) have a right inverse? Give two left inverses for \(f\).
@@ -934,7 +937,7 @@ f ^ {- 1} (b) = f ^ {- 1} (f (a)) = \{x \mid f (x) = f (a) \}
 \BookExerciseStart{6}{}{book:statement:1:5:exercise:6}Show that a finite Cartesian power of a countable set is countable.
 
 \BookExerciseStart{7}{}{book:statement:1:5:exercise:7}The symmetric difference of two sets \(S\) and \(T\) is denoted by \(S\triangle T\). It is defined by \(S\triangle T = (S \setminus T) \cup (T \setminus S)\), as in Fig. \ref{book:figure:06}. Show that \(S \triangle T = (S \cup T) \setminus (S \cap T)\).\footnote{\label{trnote:symmetric-difference}Translator’s note. The original prints \(S\setminus T\) on the left of the final identity in Exercise \ref{book:statement:1:5:exercise:7}. The right side includes both \(S\setminus T\) and \(T\setminus S\) and is therefore \(S\triangle T\).}
-
+\end{BookExercises}
 \setcounter{section}{5}
 \section[\BookHeading{Equivalence Relations. Factorization of Maps}{Equivalence Relations. Factorization of Maps}]{Equivalence Relations. Factorization of Maps}
 \BookSectionLabel{book:section:1:6}
@@ -1082,6 +1085,7 @@ The theory of partially ordered algebraic systems, such as Boolean algebras and 
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:1:6:exercise:1}Show that the quotient set \(\mathbb{R}^{2}/\sim\) arising from Fig. \ref{book:figure:08} is in bijection with any straight line \(l\) with exactly one point in common with the \(x\)-axis.
 
 \BookExerciseStart{2}{}{book:statement:1:6:exercise:2}For points in the real coordinate plane, define \(P(x,y) \sim P(x',y')\) in \(\mathbb{R}^2\) precisely when \(x' - x \in \mathbb{Z}\) and \(y' - y \in \mathbb{Z}\). Prove that \(\sim\) is an equivalence relation and that the quotient set \(\mathbb{R}^2 / \sim\) can be represented geometrically by points on a torus, the surface of a doughnut. See Fig. \ref{book:figure:11}.
@@ -1101,10 +1105,10 @@ x \sim x ^ {\prime} \Longrightarrow f (x) = f (x ^ {\prime}).
 
 \BookExerciseStart{5}{}{book:statement:1:6:exercise:5}Draw diagrams for the following partially ordered sets.
 
-\BookHangingLabel{2}{1)}\(\mathcal{P}(\{a,b,c,d\})\)
+\BookExercisePart{1)}\(\mathcal{P}(\{a,b,c,d\})\)
 
-\BookHangingLabel{2}{2)}The set of all positive divisors of 24. Use the orders given in the text.
-
+\BookExercisePart{2)}The set of all positive divisors of 24. Use the orders given in the text.
+\end{BookExercises}
 \setcounter{section}{6}
 \section[\BookHeading{The Principle of Mathematical Induction}{The Principle of Mathematical Induction}]{The Principle of Mathematical Induction}
 \BookSectionLabel{book:section:1:7}
@@ -1252,6 +1256,7 @@ Then \(Y(m,n)\) holds for all natural numbers \(m\) and \(n\).\footnote{\label{t
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:1:7:exercise:1}Set
 
 \begin{equation*}
@@ -1269,14 +1274,14 @@ s (n) = \frac {\sin (n \varphi / 2) \sin ((n + 1) \varphi / 2)}{\sin (\varphi / 
 
 \BookExerciseStart{2}{}{book:statement:1:7:exercise:2}The following formulas hold:
 
-\BookLabelledDisplay{2}{a)}{%
+\BookExercisePartDisplay{a)}{%
 \sum_ {k = 1} ^ {n} \cot ^ {2} \left(\frac {k \pi}{2 n + 1}\right) = \frac {n (2 n - 1)}{3};
 }
-\BookLabelledDisplay{2}{b)}{%
+\BookExercisePartDisplay{b)}{%
 \sum_ {k = 0} ^ {n} \binom{2 k}{k} \binom{2 n - 2 k}{n - k} = 4 ^ {n}.
 }
 \BookExerciseContinue{b)}Verify them at least for \(n \leqslant 5\).
-
+\end{BookExercises}
 \setcounter{section}{7}
 \section[\BookHeading{Permutations}{Permutations}]{Permutations}
 \BookSectionLabel{book:section:1:8}
@@ -1734,6 +1739,7 @@ which gives \eqref{book:equation:1:8:8:1}. \BookProofEnd{}
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:1:8:exercise:1}In analysis one proves Stirling's formula
 
 \begin{equation*}
@@ -1778,7 +1784,7 @@ m ^ {\prime} = n - \sum_ {k = 1} ^ {m} l _ {k}
 \tau_ {k} \tau_ {k - 1} \dots \tau_ {1} \sigma = e
 \end{equation*}
 \BookExerciseContinue{}is the identity permutation. Hence \(\sigma = \tau_{1} \ldots \tau_{k-1} \tau_{k}\), and \(\operatorname{sgn} \sigma = (-1)^{k} = \varepsilon_{\sigma}\). This gives two notations for the same invariant of a permutation. The abbreviation \(\operatorname{sgn}\) comes from the Latin \emph{signum}, meaning “sign.” This gives another convenient way to determine the sign of a permutation. For example, the inversions of \eqref{book:equation:1:8:4:1} are the five pairs (1, 5), (2, 5), (3, 5), (4, 5), and (6, 7), so \(\operatorname{sgn} \pi = -1\). In practice, in the bottom row of \(\pi\), count the entries \(j\) greater than \(i\) that precede \(i\), for each \(i = 1, 2, \ldots, n - 1\).
-
+\end{BookExercises}
 \setcounter{section}{8}
 \section[\BookHeading{Arithmetic of the Integers}{Arithmetic of the Integers}]{Arithmetic of the Integers}
 \BookSectionLabel{book:section:1:9}
@@ -1914,6 +1920,7 @@ The proof of \eqref{book:equation:1:9:4:1} and \eqref{book:equation:1:9:4-prime:
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:1:9:exercise:1}Every odd prime is of the form \(4k + 1\) or \(4k-1\). Use the closure of \(S\) under multiplication, as shown in Subsection \ref{book:subsection:1:9:1}, to prove that there are infinitely many primes of the form \(4k-1\).
 
 \BookExerciseStart{2}{}{book:statement:1:9:exercise:2}Prove that there are infinitely many primes of the form \(4k + 1\). Use the following nontrivial result.
@@ -1930,3 +1937,6 @@ The proof of \eqref{book:equation:1:9:4:1} and \eqref{book:equation:1:9:4-prime:
 \BookExerciseContinue{}Verify the formula for the values of \(\varphi(n)\) when \(n \leqslant 25\), and also when \(n = p^{m}\).\footnote{\label{trnote:totient-at-one}Translator’s note. The original Exercise \ref{book:statement:1:9:exercise:3} counts positive integers strictly below \(n\), which disagrees with the product formula for \(n=1\). Counting up to and including \(n\) gives \(\varphi(1)=1\).}
 
 \BookExerciseStart{4}{}{book:statement:1:9:exercise:4}Using the binomial formula, prove by induction on \(n\) that for any prime \(p\), \(n^{p} - n\) is divisible by \(p\) for every \(n \in \mathbb Z\).
+
+\setcounter{chapter}{1}
+\end{BookExercises}

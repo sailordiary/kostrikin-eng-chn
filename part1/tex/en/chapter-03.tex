@@ -1,4 +1,3 @@
-\setcounter{chapter}{2}
 \chapter[\BookHeading{Determinants}{Determinants}]{Determinants}
 \label{book:chapter:3}
 \OriginalAnchor{102}
@@ -386,6 +385,7 @@ We omitted the normalization condition \(\mathcal{D}(E)=1\) from Theorem \ref{bo
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:3:1:exercise:1}Express the skew-symmetric function \(\Delta\): \(\mathbb{R}^3 \to \mathbb{R}\) of three variables given by
 
 \begin{equation*}
@@ -395,17 +395,18 @@ We omitted the normalization condition \(\mathcal{D}(E)=1\) from Theorem \ref{bo
 
 \BookExerciseStart{2}{}{book:statement:3:1:exercise:2}Let \(A = (a_{ij})\) and \(A' = (a'_{ij})\) be two \(n \times n\) matrices with determinants \(\Delta\) and \(\Delta'\). Compare \(\Delta\) and \(\Delta'\) in the following cases.
 
-\BookHangingLabel{2}{a)}\(a_{ij}^{\prime} = 2^{i - j}a_{ij}\);
+\BookExercisePart{a)}\(a_{ij}^{\prime} = 2^{i - j}a_{ij}\);
 
-\BookHangingLabel{2}{b)}\(a_{ij}^{\prime} = a_{n + 1 - i,j}\);
+\BookExercisePart{b)}\(a_{ij}^{\prime} = a_{n + 1 - i,j}\);
 
-\BookHangingLabel{2}{c)}\(a_{ij}^{\prime} = a_{n + 1 - i,n + 1 - j}\).
+\BookExercisePart{c)}\(a_{ij}^{\prime} = a_{n + 1 - i,n + 1 - j}\).
 
 \BookExerciseStart{3}{}{book:statement:3:1:exercise:3}\OriginalAnchor{113}Show that
 
 \begin{equation*}
 \left| \begin{array}{c c c c c c} 1 & 1 & 1 & \dots & 1 & 1 \\ 1 & 2 & 1 & \dots & 1 & 1 \\ 1 & 1 & 3 & \dots & 1 & 1 \\ 1 & 1 & 1 & \dots & n & 1 \\ 1 & 1 & 1 & \dots & 1 & n + 1 \end{array} \right| = n!.
 \end{equation*}
+\end{BookExercises}
 \setcounter{section}{1}
 \section[\BookHeading{Further Properties of Determinants}{Further Properties of Determinants}]{Further Properties of Determinants}
 \BookSectionLabel{book:section:3:2}
@@ -632,6 +633,7 @@ Theorem \ref{book:statement:3:2:theorem:3} is fairly easy to verify directly for
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:3:2:exercise:1}The integers 1798, 2139, 3255, and 4867 are divisible by 31. Without calculating the determinant, show that the fourth-order determinant
 
 \begin{equation*}
@@ -715,6 +717,7 @@ A _ {n} = \left(\begin{array}{c c c c c c c c} 2 & - 1 & 0 & 0 & \dots & 0 & 0 &
 \begin{equation*}
 \left(\begin{array}{cc}E_{k} + YX & 0\\ X & E_{n} \end{array}\right)\left(\begin{array}{cc}E_{k} & Y\\ 0 & E_{n} \end{array}\right) = \left(\begin{array}{cc}E_{k} & Y\\ 0 & E_{n} \end{array}\right)\left(\begin{array}{cc}E_{k} & 0\\ X & E_{n} + XY \end{array}\right) .
 \end{equation*}
+\end{BookExercises}
 \setcounter{section}{2}
 \section[\BookHeading{Applications of Determinants}{Applications of Determinants}]{Applications of Determinants}
 \BookSectionLabel{book:section:3:3}
@@ -942,7 +945,8 @@ The method of bordering minors is practical when we want to find the rank togeth
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
-\OriginalAnchor{128}
+\begin{BookExercises}
+\OriginalAnchor{128}%
 \BookExerciseStart{1}{}{book:statement:3:3:exercise:1}Show that the following identities hold.
 
 \begin{equation*}
@@ -1058,6 +1062,7 @@ M \left( \begin{array}{c c c} i _ {1} & \dots & i _ {k} \\ j _ {1} & \dots & j _
 \begin{equation*}
 \det \left(\begin{array}{c c} A & B \\ C & D \end{array}\right) = \left\{ \begin{array}{l l} \det (A D - C B), & \IfLabel\; \quad A C = C A, \\ \det (D A - C B), & \IfLabel\; \quad A B = B A. \end{array} \right.
 \end{equation*}
+\end{BookExercises}
 \setcounter{section}{3}
 \section[\BookHeading{Approaches to the Theory of Determinants}{Approaches to the Theory of Determinants}]{Approaches to the Theory of Determinants}
 \BookSectionLabel{book:section:3:4}
@@ -1171,17 +1176,21 @@ where \(P\) and \(Q\) are products of elementary matrices. See the discussion pr
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
-\OriginalAnchor{133}
+\begin{BookExercises}
+\OriginalAnchor{133}%
 \BookExerciseStart{1}{}{book:statement:3:4:exercise:1}(J. Browkin, Poland).\footnote{\label{trnote:browkin-determinant-source}Translator’s note. J. Browkin is the Polish mathematician Jerzy Browkin. Kostrikin already credits him with this exercise on p. 154 of the 1994 edition. The exercise generalizes the usual normalization of the determinant on diagonal matrices by allowing an arbitrary function. For a related discussion, see J. Browkin, “O wprowadzeniu pojęcia wyznacznika na wykładzie algebry liniowej,” \emph{Wiadomości Matematyczne} 22 (1979), pp. 115–123. A separate publication of this exact formulation has not been verified.} Let \(f: \mathbb{R} \to \mathbb{R}\) be any function with \(f(0) = 0\).
 
 \BookExerciseContinue{}Prove that there is a unique function \(\mathcal{D}: M_{n}(\mathbb{R}) \to \mathbb{R}\) with the following properties.
 
-\BookHangingLabel{2}{i)}If \(A\) has a zero column, then \(\mathcal{D}(A)=0;\)
+\BookExercisePart{i)}If \(A\) has a zero column, then \(\mathcal{D}(A)=0;\)
 
-\BookHangingLabel{2}{ii)}If \(A'\) is obtained from \(A\) by an elementary column operation of type (II), then \(\mathcal{D}(A') = \mathcal{D}(A)\).
+\BookExercisePart{ii)}If \(A'\) is obtained from \(A\) by an elementary column operation of type (II), then \(\mathcal{D}(A') = \mathcal{D}(A)\).
 
-\BookHangingLabel{2}{iii)}If \(A = \operatorname{diag}(\lambda, 1, 1, \dots, 1)\) is a diagonal matrix, then \(\mathcal{D}(A) = f(\lambda)\).
+\BookExercisePart{iii)}If \(A = \operatorname{diag}(\lambda, 1, 1, \dots, 1)\) is a diagonal matrix, then \(\mathcal{D}(A) = f(\lambda)\).
 
 \BookExerciseContinue{}Taking \(f(\lambda) = \lambda\) gives \(\mathcal{D}=\det\), but allowing other choices of \(f\) is useful in other applications.
 
 \BookExerciseStart{2}{}{book:statement:3:4:exercise:2}Propose and justify your own axiomatic descriptions of the determinant.
+
+\setcounter{chapter}{3}
+\end{BookExercises}

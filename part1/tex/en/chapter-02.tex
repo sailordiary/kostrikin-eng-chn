@@ -1,4 +1,3 @@
-\setcounter{chapter}{1}
 \chapter[\BookHeading{Matrices}{Matrices}]{Matrices}
 \label{book:chapter:2}
 \OriginalAnchor{065}
@@ -246,7 +245,8 @@ For \(V = \{0\}\), we set \(\dim V = 0\).
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
-\OriginalAnchor{072}
+\begin{BookExercises}
+\OriginalAnchor{072}%
 \BookExerciseStart{1}{}{book:statement:2:1:exercise:1}The linear span \(\langle U \cup V \rangle\) is called the sum of the subspaces \(U\) and \(V\).
 
 \begin{equation*}
@@ -271,7 +271,7 @@ U + V = \left\langle U \cup V \right\rangle = \{u + v \mid u \in U, v \in V \}.
 \BookExerciseStart{7}{}{book:statement:2:1:exercise:7}Let \(U\) and \(V\) be subspaces of \(\mathbb{R}^{n}\). Prove that if \(U \cap V = 0\), then \(\dim (U + V) = \dim U + \dim V\).
 
 \BookExerciseStart{8}{}{book:statement:2:1:exercise:8}Find the rank of the family of vectors \((0,1,1)\), \((1,0,1)\), and \((1,1,0)\).
-
+\end{BookExercises}
 \setcounter{section}{1}
 \section[\BookHeading{The Rank of a Matrix}{The Rank of a Matrix}]{The Rank of a Matrix}
 \BookSectionLabel{book:section:2:2}
@@ -335,15 +335,15 @@ Other types of sums will be explained as they arise.
 \setcounter{subsection}{1}
 \par\noindent\refstepcounter{subsection}\label{book:subsection:2:2:2}
 \addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}The Rank of a Matrix}{The Rank of a Matrix}}
-\textbf{\thesubsection. The Rank of a Matrix.} The column space of a rectangular matrix \(A\) of size \(m \times n\), shown in \eqref{book:equation:2:2:3:1}, is the span \(V = \langle A^{(1)}, A^{(2)}, \ldots, A^{(n)} \rangle\) introduced above. We now denote \(V\) by \(V_{\mathrm{B}}(A)\), or simply by \(V_{\mathrm{B}}\). The subscript stands for the Russian word for “vertical.” The dimension \(r_{\mathrm{B}}(A) = \dim V_{\mathrm{B}}\) is called the column rank of \(A\). The row rank is defined similarly by \(r_{\Gamma}(A) = \dim V_{\Gamma}\), where \(V_{\Gamma} = \langle A_{(1)}, A_{(2)}, \ldots, A_{(m)} \rangle\) is the row space of \(A\), the span in \(\mathbb{R}^{n}\) of the row vectors \(A_{(i)} = (a_{i1}, a_{i2}, \ldots, a_{in})\) for \(i = 1, 2, \ldots, m\). The subscript stands for the Russian word for “horizontal.” In other words,
+\textbf{\thesubsection. The Rank of a Matrix.} The column space of a rectangular matrix \(A\) of size \(m \times n\), shown in \eqref{book:equation:2:2:3:1}, is the span \(V = \langle A^{(1)}, A^{(2)}, \ldots, A^{(n)} \rangle\) introduced above. We now denote \(V\) by \(V_{\mathrm{c}}(A)\), or simply by \(V_{\mathrm{c}}\). The dimension \(r_{\mathrm{c}}(A) = \dim V_{\mathrm{c}}\) is called the column rank of \(A\). The row rank is defined similarly by \(r_{\mathrm{r}}(A) = \dim V_{\mathrm{r}}\), where \(V_{\mathrm{r}} = \langle A_{(1)}, A_{(2)}, \ldots, A_{(m)} \rangle\) is the row space of \(A\), the span in \(\mathbb{R}^{n}\) of the row vectors \(A_{(i)} = (a_{i1}, a_{i2}, \ldots, a_{in})\) for \(i = 1, 2, \ldots, m\). In other words,
 
 \begin{equation*}
-r _ {\mathrm{B}} (A) = \operatorname{rank} \left\{A ^ {(1)}, A ^ {(2)}, \dots , A ^ {(n)} \right\},
+r _ {\mathrm{c}} (A) = \operatorname{rank} \left\{A ^ {(1)}, A ^ {(2)}, \dots , A ^ {(n)} \right\},
 \end{equation*}
 \begin{equation*}
-r _ {\Gamma} (A) = \operatorname{rank} \left\{A _ {(1)}, A _ {(2)}, \dots , A _ {(m)} \right\}
+r _ {\mathrm{r}} (A) = \operatorname{rank} \left\{A _ {(1)}, A _ {(2)}, \dots , A _ {(m)} \right\}
 \end{equation*}
-are the ranks of the families of column vectors and row vectors, respectively. By Theorem \ref{book:statement:2:1:theorem:2} of § \ref{book:section:2:1}, the quantities \(r_{\mathrm{B}}(A)\) and \(r_{\Gamma}(A)\) are well-defined.
+are the ranks of the families of column vectors and row vectors, respectively. By Theorem \ref{book:statement:2:1:theorem:2} of § \ref{book:section:2:1}, the quantities \(r_{\mathrm{c}}(A)\) and \(r_{\mathrm{r}}(A)\) are well-defined.
 
 Following the terminology introduced in § \ref{book:section:1:3} of Chapter \ref{book:chapter:1}, we say that \(A'\) is obtained from \(A\) by an elementary operation of type (I) if \(A'_{(s)} = A_{(t)}\) and \(A'_{(t)} = A_{(s)}\) for some pair of indices \(s \neq t\), while \(A'_{(i)} = A_{(i)}\) for \(i \neq s, t\). If \(A'_{(i)} = A_{(i)}\) for every \(i \neq s\) and \(A'_{(s)} = A_{(s)} + \lambda A_{(t)}, s \neq t, \lambda \in \mathbb{R}\), we say that an elementary operation of type (II) has been applied to \(A\). These elementary operations act on the rows of \(A\).
 
@@ -351,9 +351,9 @@ Both types of elementary operation are reversible. Thus, if \(A'\) is obtained f
 
 \BookStatementStart\BookStatementLabel{book:statement:2:2:lemma:unnumbered}{Lemma}\textbf{\BookStatementHead{result}{Lemma.}} If \(A'\) is obtained from a rectangular matrix \(A\) by a finite sequence of elementary row operations, then
 
-\BookHangingLabel{0}{i)}\(r_{\Gamma}(A') = r_{\Gamma}(A);\)
+\BookHangingLabel{0}{i)}\(r_{\mathrm{r}}(A') = r_{\mathrm{r}}(A);\)
 
-\BookHangingLabel{0}{ii)}\(r_{\mathrm{B}}(A') = r_{\mathrm{B}}(A).\)
+\BookHangingLabel{0}{ii)}\(r_{\mathrm{c}}(A') = r_{\mathrm{c}}(A).\)
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} It suffices to consider the case in which \(A'\) is obtained from \(A\) by a single elementary operation.
 
@@ -362,7 +362,7 @@ Both types of elementary operation are reversible. Thus, if \(A'\) is obtained f
 \langle A _ {(1)}, \dots , A _ {(s)}, \dots , A _ {(t)}, \dots , A _ {(m)} \rangle = \langle A _ {(1)}, \dots , A _ {(t)}, \dots , A _ {(s)}, \dots , A _ {(m)} \rangle ,
 \end{equation*}
 \OriginalAnchor{075}
-an operation of type (I) leaves \(r_{\Gamma}(A)\) unchanged. Furthermore,
+an operation of type (I) leaves \(r_{\mathrm{r}}(A)\) unchanged. Furthermore,
 
 \begin{equation*}
 A _ {(s)} ^ {\prime} = A _ {(s)} + \lambda A _ {(t)} \Longrightarrow A _ {(s)} = A _ {(s)} ^ {\prime} - \lambda A _ {(t)},
@@ -372,7 +372,7 @@ and consequently
 \begin{equation*}
 \begin{array}{c} \langle A _ {(1)}, \ldots , A _ {(s)} + \lambda A _ {(t)}, \ldots , A _ {(t)}, \ldots , A _ {(m)} \rangle = \\ = \langle A _ {(1)}, \ldots , A _ {(s)}, \ldots , A _ {(t)}, \ldots , A _ {(m)} \rangle , \end{array}
 \end{equation*}
-so an elementary operation of type (II) also leaves \(r_{\Gamma}(A)\) unchanged.
+so an elementary operation of type (II) also leaves \(r_{\mathrm{r}}(A)\) unchanged.
 
 \BookHangingLabel{0}{ii)}Let \(A^{\prime(j)}\), for \(1 \leqslant j \leqslant n\), be the columns of \(A'\). We shall prove that
 \begin{equation}\label{book:equation:2:2:4:1}
@@ -385,11 +385,11 @@ To do so, consider two homogeneous linear systems \(\mathcal{S}\) and \(\mathcal
 \end{equation*}
 The matrices \(A\) and \(A'\) are such that \(\mathcal{S}'\) is obtained from \(\mathcal{S}\) by an elementary operation of type (I) or (II). By Theorem \ref{book:statement:1:3:theorem:1} of § \ref{book:section:1:3} in Chapter \ref{book:chapter:1}, \(\mathcal{S}\) and \(\mathcal{S}'\) are equivalent. Every solution \((\lambda_1, \lambda_2, \ldots, \lambda_n)\) of either system is thus a solution of the other, which gives precisely the equivalence (4).
 
-Any linearly independent family of columns of one matrix therefore corresponds to a linearly independent family of columns with the same indices in the other matrix. This applies in particular to maximal linearly independent families, so \(r_{\mathrm{B}}(A') = r_{\mathrm{B}}(A)\). \BookProofEnd{}
+Any linearly independent family of columns of one matrix therefore corresponds to a linearly independent family of columns with the same indices in the other matrix. This applies in particular to maximal linearly independent families, so \(r_{\mathrm{c}}(A') = r_{\mathrm{c}}(A)\). \BookProofEnd{}
 
 The main result of this section is the following theorem.
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:2:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} For every rectangular \(m \times n\) matrix \(A\), we have \(r_{\mathrm{B}}(A) = r_{\Gamma}(A)\). This number is called the rank of \(A\) and is denoted by \(\operatorname{rank} A\).
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:2:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue.}} For every rectangular \(m \times n\) matrix \(A\), we have \(r_{\mathrm{c}}(A) = r_{\mathrm{r}}(A)\). This number is called the rank of \(A\) and is denoted by \(\operatorname{rank} A\).
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By Theorem \ref{book:statement:1:3:theorem:2} of § \ref{book:section:1:3} in Chapter \ref{book:chapter:1}, a finite sequence of elementary operations on the rows \(A_{(i)}\) reduces the matrix \(A\) to echelon form.\footnote{Translator’s note. Display (5) illustrates the case where the first pivot is in column one. For a nonzero matrix, the argument uses the actual pivot columns \(j_1<\cdots<j_r\), including when the first columns vanish. The zero matrix has both row and column rank zero.}
 
@@ -400,9 +400,9 @@ The main result of this section is the following theorem.
 Here \(\bar{a}_{11}\bar{a}_{2k}\bar{a}_{3l}\ldots\bar{a}_{rs}\neq0\). By the lemma,
 
 \begin{equation*}
-r _ {\mathrm{B}} (A) = r _ {\mathrm{B}} (\bar {A}), \qquad r _ {\Gamma} (A) = r _ {\Gamma} (\bar {A}),
+r _ {\mathrm{c}} (A) = r _ {\mathrm{c}} (\bar {A}), \qquad r _ {\mathrm{r}} (A) = r _ {\mathrm{r}} (\bar {A}),
 \end{equation*}
-so it suffices to prove that \(r_{\mathrm{B}}(\bar{A}) = r_{\Gamma}(\bar{A})\).
+so it suffices to prove that \(r_{\mathrm{c}}(\bar{A}) = r_{\mathrm{r}}(\bar{A})\).
 
 We call the columns of \(A\) and \(\bar A\) indexed by \(1,k,l,\ldots,\allowbreak s\) the basis columns. These columns correspond to the leading unknowns \(x_{1}, x_{k}, x_{l}, \ldots, x_{s}\) of the linear system \eqref{book:equation:2:2:2:1}. To justify the name, suppose there is a relation
 
@@ -419,7 +419,7 @@ of the matrix (5). It follows that
 \begin{equation*}
 \lambda_ {s} \bar {a} _ {r s} = 0, \quad \ldots , \quad \lambda_ {l} \bar {a} _ {3 l} = 0, \quad \lambda_ {k} \bar {a} _ {2 k} = 0, \quad \lambda_ {1} \bar {a} _ {1 1} = 0,
 \end{equation*}
-Since \(\bar{a}_{11}\bar{a}_{2k}\bar{a}_{3l}\ldots\bar{a}_{rs}\neq0\), we have \(\lambda_{1}=\lambda_{k}=\lambda_{l}=\ldots=\lambda_{s}=0\). Thus \(\operatorname{rank} \{\overline{A}^{(1)},\allowbreak \overline{A}^{(k)},\allowbreak \overline{A}^{(l)},\ldots,\allowbreak \overline{A}^{(s)}\}=r\) and \(r_{\mathrm{B}}(\overline{A})\geqslant r\). The space \(\overline{V}_{\mathrm{B}}\) spanned by the columns of \(\overline{A}\) can be identified with the column space of the matrix obtained by deleting the last \(m - r\) zero rows from \(\overline{A}\). Hence \(r_{\mathrm{B}}(\overline{A})=\dim\overline{V}_{\mathrm{B}}\leqslant\dim\mathbb{R}^{r}=r\). Combining the two inequalities gives \(r_{\mathrm{B}}(\overline{A})=r\). The inequality \(r_{\mathrm{B}}(\overline{A})\leqslant r\) also follows because every column of \(\overline{A}\) is a linear combination of the basis columns. Verify this as an exercise.
+Since \(\bar{a}_{11}\bar{a}_{2k}\bar{a}_{3l}\ldots\bar{a}_{rs}\neq0\), we have \(\lambda_{1}=\lambda_{k}=\lambda_{l}=\ldots=\lambda_{s}=0\). Thus \(\operatorname{rank} \{\overline{A}^{(1)},\allowbreak \overline{A}^{(k)},\allowbreak \overline{A}^{(l)},\ldots,\allowbreak \overline{A}^{(s)}\}=r\) and \(r_{\mathrm{c}}(\overline{A})\geqslant r\). The space \(\overline{V}_{\mathrm{c}}\) spanned by the columns of \(\overline{A}\) can be identified with the column space of the matrix obtained by deleting the last \(m - r\) zero rows from \(\overline{A}\). Hence \(r_{\mathrm{c}}(\overline{A})=\dim\overline{V}_{\mathrm{c}}\leqslant\dim\mathbb{R}^{r}=r\). Combining the two inequalities gives \(r_{\mathrm{c}}(\overline{A})=r\). The inequality \(r_{\mathrm{c}}(\overline{A})\leqslant r\) also follows because every column of \(\overline{A}\) is a linear combination of the basis columns. Verify this as an exercise.
 
 On the other hand, all nonzero rows of \(\overline{A}\) are linearly independent. As with the columns, any proposed relation
 
@@ -431,7 +431,7 @@ gives, in succession,
 \begin{equation*}
 \lambda_ {1} \bar {a} _ {1 1} = 0, \quad \lambda_ {2} \bar {a} _ {2 k} = 0, \quad \dots , \quad \lambda_ {r} \bar {a} _ {r s} = 0,
 \end{equation*}
-so \(\lambda_{1}=\lambda_{2}=\ldots=\lambda_{r}=0\). Therefore \(r_{\Gamma}(\bar{A})=r=r_{\mathrm{B}}(\bar{A})\). \BookProofEnd{}
+so \(\lambda_{1}=\lambda_{2}=\ldots=\lambda_{r}=0\). Therefore \(r_{\mathrm{r}}(\bar{A})=r=r_{\mathrm{c}}(\bar{A})\). \BookProofEnd{}
 
 \setcounter{subsection}{2}
 \par\noindent\refstepcounter{subsection}\label{book:subsection:2:2:3}
@@ -447,22 +447,23 @@ In the next chapter we will obtain an efficient method for computing the rank of
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:2:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue} (Kronecker–Capelli).} The system of linear equations \eqref{book:equation:2:2:2:1} is consistent if and only if the rank of its coefficient matrix equals the rank of its augmented matrix. See \eqref{book:equation:2:2:3:1}.
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} As we saw at the beginning of this section, the consistency of \eqref{book:equation:2:2:2:1}, written in the form \eqref{book:equation:2:2:1:1}, amounts to asking whether the column \(B\) of constant terms can be written as a linear combination of the columns \(A^{(j)}\) of \(A\). If it can, so that \eqref{book:equation:2:2:2:1} is consistent, then \(B \in \langle A^{(1)}, \ldots, A^{(n)} \rangle\) and \(\operatorname{rank}\{A^{(1)}, \ldots, A^{(n)}\} = \operatorname{rank}\{A^{(1)}, \ldots, A^{(n)}, B\}\). It follows from Theorem \ref{book:statement:2:2:theorem:1} that \(\operatorname{rank} A = r_{\mathrm{B}}(A) = r_{\mathrm{B}}((A\mid B)) = \operatorname{rank}(A\mid B)\).
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} As we saw at the beginning of this section, the consistency of \eqref{book:equation:2:2:2:1}, written in the form \eqref{book:equation:2:2:1:1}, amounts to asking whether the column \(B\) of constant terms can be written as a linear combination of the columns \(A^{(j)}\) of \(A\). If it can, so that \eqref{book:equation:2:2:2:1} is consistent, then \(B \in \langle A^{(1)}, \ldots, A^{(n)} \rangle\) and \(\operatorname{rank}\{A^{(1)}, \ldots, A^{(n)}\} = \operatorname{rank}\{A^{(1)}, \ldots, A^{(n)}, B\}\). It follows from Theorem \ref{book:statement:2:2:theorem:1} that \(\operatorname{rank} A = r_{\mathrm{c}}(A) = r_{\mathrm{c}}((A\mid B)) = \operatorname{rank}(A\mid B)\).
 
 Conversely, suppose the ranks of \(A\) and \((A\mid B)\) agree. If \(\{A^{(j_1)},\ldots,\allowbreak  A^{(j_r)}\}\) is a maximal linearly independent family of columns of \(A\), then the enlarged family \(\{A^{(j_1)},\ldots,\allowbreak A^{(j_r)},B\}\) is linearly dependent. By Theorem \ref{book:statement:2:1:theorem:1}(v) of § \ref{book:section:2:1}, this means that \(B\) is a linear combination of the basis columns and hence of the full family of columns \(A^{(j)}\). Therefore the system \eqref{book:equation:2:2:2:1} is consistent. \BookProofEnd{}
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:2:2:exercise:1}Prove Theorem \ref{book:statement:2:2:theorem:1} without reducing the \(m \times n\) matrix \(A = (a_{ij})\) to echelon form.
 
-\BookExerciseContinue{}Hint. Let \(\dim V_{\Gamma}(A)=r,\dim V_{\mathrm{B}}(A)=s\). Choose \(r\) basis rows. Without loss of generality, suppose they are the first \(r\) rows, \(A_{(1)}, A_{(2)}, \ldots, A_{(r)}\). Consider the shortened \(r \times n\) matrix \(\widetilde{A}=(A_{(1)}, A_{(2)}, \ldots, A_{(r)})\) consisting of the first \(r\) rows of \(A\). Choose \(t\) basis columns of \(\widetilde{A}\), where \(t=\dim V_{\mathrm{B}}(\widetilde{A})\). After renumbering the columns, call them \(\widetilde{A}^{(1)}, \ldots, \widetilde{A}^{(t)}\). Since \(V_{\mathrm{B}}(\widetilde{A}) \subset \mathbb{R}^{r}\), we have \(t \leqslant r\). For each column \(A^{(k)}, k > t\), we must find scalars \(\lambda_{1}, \ldots, \lambda_{t} \in \mathbb{R}\) such that \(A^{(k)} = \lambda_{1}A^{(1)} + \ldots + \lambda_{t}A^{(t)}\), that is, \(a_{ik} = \sum_{p=1}^{t} \lambda_{p}a_{ip}, 1 \leqslant i \leqslant m\). For \(i \leqslant r\), this is clear from the relation \(\widetilde{A}^{(k)} = \lambda_{1}\widetilde{A}^{(1)} + \ldots + \lambda_{t}\widetilde{A}^{(t)}\) among the shortened columns. For \(i > r\), express the \(i\)th row in terms of the first \(r\) rows as \(A_{(i)} = \mu_{1}A_{(1)} + \ldots + \mu_{r}A_{(r)}\). It follows that \(a_{ik} = \sum_{l=1}^{r} \mu_{l}a_{lk} = \sum_{l=1}^{r} \mu_{l} \sum_{p=1}^{t} \lambda_{p}a_{lp} = \sum_{p=1}^{t} \lambda_{p} \sum_{l=1}^{r} \mu_{l}a_{lp} = \sum_{p=1}^{t} \lambda_{p}a_{ip}\). The linear dependence of the columns thus established
-\OriginalAnchor{078}
+\BookExerciseContinue{}Hint. Let \(\dim V_{\mathrm{r}}(A)=r,\dim V_{\mathrm{c}}(A)=s\). Choose \(r\) basis rows. Without loss of generality, suppose they are the first \(r\) rows, \(A_{(1)}, A_{(2)}, \ldots, A_{(r)}\). Consider the shortened \(r \times n\) matrix \(\widetilde{A}=(A_{(1)}, A_{(2)}, \ldots, A_{(r)})\) consisting of the first \(r\) rows of \(A\). Choose \(t\) basis columns of \(\widetilde{A}\), where \(t=\dim V_{\mathrm{c}}(\widetilde{A})\). After renumbering the columns, call them \(\widetilde{A}^{(1)}, \ldots, \widetilde{A}^{(t)}\). Since \(V_{\mathrm{c}}(\widetilde{A}) \subset \mathbb{R}^{r}\), we have \(t \leqslant r\). For each column \(A^{(k)}, k > t\), we must find scalars \(\lambda_{1}, \ldots, \lambda_{t} \in \mathbb{R}\) such that \(A^{(k)} = \lambda_{1}A^{(1)} + \ldots + \lambda_{t}A^{(t)}\), that is, \(a_{ik} = \sum_{p=1}^{t} \lambda_{p}a_{ip}, 1 \leqslant i \leqslant m\). For \(i \leqslant r\), this is clear from the relation \(\widetilde{A}^{(k)} = \lambda_{1}\widetilde{A}^{(1)} + \ldots + \lambda_{t}\widetilde{A}^{(t)}\) among the shortened columns. For \(i > r\), express the \(i\)th row in terms of the first \(r\) rows as \(A_{(i)} = \mu_{1}A_{(1)} + \ldots + \mu_{r}A_{(r)}\). It follows that \(a_{ik} = \sum_{l=1}^{r} \mu_{l}a_{lk} = \sum_{l=1}^{r} \mu_{l} \sum_{p=1}^{t} \lambda_{p}a_{lp} = \sum_{p=1}^{t} \lambda_{p} \sum_{l=1}^{r} \mu_{l}a_{lp} = \sum_{p=1}^{t} \lambda_{p}a_{ip}\). The linear dependence of the columns thus established
+\OriginalAnchor{078}%
 shows that \(s \leqslant t\). Since \(t \leqslant r\), we have \(s \leqslant r\). Now consider the transpose
 
 \begin{equation*}
 {}^t\!A = \left(\begin{array}{c c c c} a _ {1 1} & a _ {2 1} & \dots & a _ {m 1} \\ a _ {1 2} & a _ {2 2} & \dots & a _ {m 2} \\ a _ {1 n} & a _ {2 n} & \dots & a _ {m n} \end{array}\right)
 \end{equation*}
-\BookExerciseContinue{}of size \(n \times m\). We have \(r_{\Gamma}(^{t}A) = r_{\mathrm{B}}(A)\) and \(r_{\mathrm{B}}(^{t}A) = r_{\Gamma}(A)\), so the inequality already proved gives \(r \leqslant s\). Therefore \(r = s\).
+\BookExerciseContinue{}of size \(n \times m\). We have \(r_{\mathrm{r}}(^{t}A) = r_{\mathrm{c}}(A)\) and \(r_{\mathrm{c}}(^{t}A) = r_{\mathrm{r}}(A)\), so the inequality already proved gives \(r \leqslant s\). Therefore \(r = s\).
 
 \BookExerciseStart{2}{}{book:statement:2:2:exercise:2}As with rows, interchanging columns \(s\) and \(t\) of a matrix \(A\) is called an elementary operation of type (I), and adding the \(t\)th column multiplied by a scalar \(\lambda\) to the \(s\)th is called an elementary operation of type (II).
 
@@ -486,7 +487,7 @@ A = \left(\begin{array}{c c c c c c} 0 & 0 & \dots & 0 & 0 & a _ {0} \\ 1 & 0 & 
 A = \left(\begin{array}{c c c c} \alpha_ {1} & \alpha_ {2} & \ldots & \alpha_ {n} \\ \beta_ {1} & \beta_ {2} & \ldots & \beta_ {n} \end{array}\right), \qquad B = \left(\begin{array}{c c c c} \alpha_ {1} & \alpha_ {2} & \ldots & \alpha_ {n} \\ \beta_ {1} & \beta_ {2} & \ldots & \beta_ {n} \\ \gamma_ {1} & \gamma_ {2} & \ldots & \gamma_ {n} \end{array}\right)
 \end{equation*}
 \BookExerciseContinue{}have equal rank as a geometric property of a family of \(n\) lines in the plane.
-
+\end{BookExercises}
 \setcounter{section}{2}
 \section[\BookHeading{Linear Maps and Matrix Operations}{Linear Maps and Matrix Operations}]{Linear Maps and Matrix Operations}
 \BookSectionLabel{book:section:2:3}
@@ -1418,7 +1419,7 @@ Thus the span
 
 \begin{equation*}
 \begin{aligned}
-V_{\mathrm{B}}(A)
+V_{\mathrm{c}}(A)
 &=\langle A^{(1)},\ldots,A^{(n)}\rangle\\
 &=\langle x_1 A^{(1)}+\cdots+x_n A^{(n)}\mid x_i\in\mathbb{R}\rangle\\
 &=\langle AX\mid X\in\mathbb{R}^{n}\rangle\subset\mathbb{R}^{m},
@@ -1426,7 +1427,7 @@ V_{\mathrm{B}}(A)
 \end{equation*}
 called the column space of \(A\) in § \ref{book:section:2:2}, is equal to the span \(\langle AX^{(s+1)},\ldots,\allowbreak AX^{(n)}\rangle\).\footnote{Translator’s note. The printed edition gives the coefficients \(x_i\) the condition \(x_i\in\mathbb{R}^{n}\). The coefficients satisfy \(x_i\in\mathbb{R}\) and form the entries of the vector \(X\in\mathbb{R}^{n}\).}
 
-In particular, \(r = \dim V_{\mathrm{B}}(A) \leqslant n - s\). The vectors \(AX^{(s+1)}, \ldots, AX^{(n)}\) are linearly independent. Indeed,
+In particular, \(r = \dim V_{\mathrm{c}}(A) \leqslant n - s\). The vectors \(AX^{(s+1)}, \ldots, AX^{(n)}\) are linearly independent. Indeed,
 
 \begin{equation*}
 0 = \sum_ {k \geqslant s + 1} \beta_ {k} A X ^ {(k)} = A \Big (\sum_ {k \geqslant s + 1} \beta_ {k} X ^ {(k)} \Big)
@@ -1436,7 +1437,7 @@ implies that \(\sum_{k\geqslant s+1}\beta_{k}X^{(k)}\in V_{A}\). By the choice o
 \BookStatementStart\BookStatementLabel{book:statement:2:3:remark:unnumbered:p97}{Remark}\textbf{\BookStatementHead{neutral}{Remark}.} In the language of linear maps, as in Subsection \ref{book:subsection:2:3:1} of § \ref{book:section:2:3},
 
 \begin{equation*}
-V _ {A} = \operatorname{Ker} \varphi_ {A}, \quad V _ {\mathrm{B}} (A) = \operatorname{Im} \varphi_ {A}
+V _ {A} = \operatorname{Ker} \varphi_ {A}, \quad V _ {\mathrm{c}} (A) = \operatorname{Im} \varphi_ {A}
 \end{equation*}
 are the kernel and image of the map \(\varphi_{A}: \mathbb{R}^{n} \rightarrow \mathbb{R}^{m}\) associated with \(A\). Here this approach serves primarily to motivate the matrix concepts.
 
@@ -1460,6 +1461,7 @@ A basis of the solution space of a homogeneous system \(AX = 0\) of rank \(r\) i
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:2:3:exercise:1}Consider the maps
 
 \begin{equation*}
@@ -1488,11 +1490,11 @@ X = [ x _ {1}, \dots , x _ {n} ], \qquad x _ {i} \geqslant 0, \qquad \sum_ {i = 
 \end{equation*}
 \BookExerciseContinue{}\OriginalAnchor{099}These definitions arise from problems in the natural sciences. The following claims show how the definitions fit together. Prove them at least for \(n = 2\).
 
-\BookHangingLabel{2}{a)}A matrix \(P \in M_{n}(\mathbb{R})\) is Markov if and only if it sends every probability vector \(X\) to a probability vector \(PX\). Here \(PX = \varphi_{P}(X)\).
+\BookExercisePart{a)}A matrix \(P \in M_{n}(\mathbb{R})\) is Markov if and only if it sends every probability vector \(X\) to a probability vector \(PX\). Here \(PX = \varphi_{P}(X)\).
 
-\BookHangingLabel{2}{b)}If \(P\) is a positive Markov matrix \((\forall i, j p_{ij} > 0)\), then for every probability vector \(X\), the vector \(PX\) is a positive probability vector. All its components are strictly positive.
+\BookExercisePart{b)}If \(P\) is a positive Markov matrix \((\forall i, j p_{ij} > 0)\), then for every probability vector \(X\), the vector \(PX\) is a positive probability vector. All its components are strictly positive.
 
-\BookHangingLabel{2}{c)}If \(P\) and \(Q\) are Markov matrices, then \(PQ\) is Markov. In particular, every nonnegative integer power \(P^{k}\) of a Markov matrix is Markov.
+\BookExercisePart{c)}If \(P\) and \(Q\) are Markov matrices, then \(PQ\) is Markov. In particular, every nonnegative integer power \(P^{k}\) of a Markov matrix is Markov.
 
 \BookExerciseStart{5}{}{book:statement:2:3:exercise:5}Find \(^{t}H \cdot H\) if
 
@@ -1610,3 +1612,6 @@ T = \left(\begin{array}{c c c c c} 1 & t _ {1 2} & t _ {1 3} & \dots & t _ {1 n}
 T X = \left(\begin{array}{c} X _ {(1)} + t _ {1 2} X _ {(2)} + \dots + t _ {1 n} X _ {(n)} \\ X _ {(2)} + \dots + t _ {2 n} X _ {(n)} \\ \dots \\ X _ {(n)} \end{array}\right)
 \end{equation*}
 \BookExerciseContinue{}is obtained from \(X\) by a sequence of elementary row operations of type (II).
+
+\setcounter{chapter}{2}
+\end{BookExercises}

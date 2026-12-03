@@ -503,17 +503,18 @@ The operator \(\mathcal{J}\), which satisfies \(\mathcal{J}^2=-\mathcal{E}\), al
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:3:1:exercise:1}In the space \(P_3\) of real polynomials \(f(t)\) of degree \(<3\), the vectors \(1,t\) are orthogonal with respect to the inner product given by \((f\mid g)=\int_{-1}^{1}f(t)g(t)\,dt\), a special case of formula \eqref{book:equation:3:1:2:1}. Find both of the following.
 
-\BookHangingLabel{2}{a)}The subspace \(\langle 1,t\rangle^\perp\).
+\BookExercisePart{a)}The subspace \(\langle 1,t\rangle^\perp\).
 
-\BookHangingLabel{2}{b)}An orthonormal basis for \(P_3\).
+\BookExercisePart{b)}An orthonormal basis for \(P_3\).
 
 \BookExerciseStart{2}{}{book:statement:3:1:exercise:2}Let \((V,(*\mid *))\) be a three-dimensional Euclidean vector space with \(\|\mathbf{x}\|^2=(\mathbf{x}\mid\mathbf{x})=3x_1^2+2x_2^2+x_3^2-4x_1x_2-2x_1x_3+2x_2x_3\). Verify that this form is positive definite, then find both of the following.
 
-\BookHangingLabel{2}{a)}The angle \(\alpha\) between the vectors \(\mathbf{x}=[1,1,1]\) and \(\mathbf{y}=[2,2,1]\).
+\BookExercisePart{a)}The angle \(\alpha\) between the vectors \(\mathbf{x}=[1,1,1]\) and \(\mathbf{y}=[2,2,1]\).
 
-\BookHangingLabel{2}{b)}All vectors orthogonal to \(\mathbf{x}\).
+\BookExercisePart{b)}All vectors orthogonal to \(\mathbf{x}\).
 
 \BookExerciseStart{3}{}{book:statement:3:1:exercise:3}Use Gram–Schmidt orthogonalization to prove that every nonsingular matrix \(A=(a_{ij})\in M_n(\mathbb{R})\) can be written as a product \(A=BC\) of an orthogonal matrix \(B\) and an upper triangular matrix \(C\) with \(\det C=\pm\det A\).\footnote{Translator’s note. The original printed \(\det B\) in place of \(\det C\).}
 
@@ -531,7 +532,7 @@ K=(E+A)^{-1}(E-A),\qquad A=(E+K)^{-1}(E-K),
 \end{equation}
 \BookExerciseContinue{}where we must remove from \(O(n)\) the “hypersurface” given by \(\det(A+E)=0\), or equivalently the orthogonal matrices with \(-1\in\operatorname{Spec}(A)\).
 
-\OriginalAnchor{117}
+\OriginalAnchor{117}%
 \BookExerciseContinue{}Verify that the correspondence \eqref{book:equation:3:1:19:1} holds.
 
 \BookExerciseStart{5}{}{book:statement:3:1:exercise:5}Verify that the orthogonal matrices obtained from skew-symmetric matrices by the Cayley transforms \eqref{book:equation:3:1:18:1} and \eqref{book:equation:3:1:19:1} have determinants \((-1)^n\) and \(1\), respectively. The group of all determinant-one orthogonal matrices is denoted by \(SO(n)\).\footnote{Translator’s note. The original gave determinant \(1\) for both transforms. Transposition gives \(\det(E-K)=\det(E+K)\), and the minus sign in \eqref{book:equation:3:1:18:1} gives the factor \((-1)^n\). The image of \eqref{book:equation:3:1:19:1} consists of the elements of \(SO(n)\) without eigenvalue \(-1\).}
@@ -554,7 +555,7 @@ t^n\chi_A(1/t)=\pm\chi_A(t).
 |\det X|\leqslant\|X_{(1)}\|\cdot\|X_{(2)}\|\cdots\|X_{(n)}\|
 \end{equation*}
 \BookExerciseContinue{}(Hadamard’s inequality).
-
+\end{BookExercises}
 \section[\BookHeading{Hermitian Vector Spaces}{Hermitian Vector Spaces}]{Hermitian Vector Spaces}
 \BookSectionLabel{book:section:3:2}
 \refstepcounter{subsection}\label{book:subsection:3:2:1}
@@ -911,6 +912,7 @@ The linear structure makes it possible to define a notion of convergence for a s
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:3:2:exercise:1}The formula \(\mathbb{C}O(n)=\{A\in M_n(\mathbb{C})\mid{}^{t}A\cdot A=E\}\) defines the complex orthogonal group. Clearly \(O(n)\subset\mathbb{C}O(n)\) and \(SO(n)\subset S\mathbb{C}O(n)\) (the subgroups of \(O(n)\) and \(\mathbb{C}O(n)\) consisting of elements with determinant \(1\)). Can we assert the inclusions \(\mathbb{C}O(n)\subset U(n)\) and \(S\mathbb{C}O(n)\subset U(n)\) by analogy with Theorem \ref{book:statement:3:2:theorem:2}?
 
 \BookExerciseStart{2}{}{book:statement:3:2:exercise:2}For \(n\geqslant2\), show that the metrics \(d_1\) and \(d_2\) of subsection \ref{book:subsection:3:2:5} cannot be induced by any inner product on \(\mathbb{R}^n\) (and likewise on \(\mathbb{C}^n\)).\footnote{Translator’s note. The original omitted the restriction on dimension. In dimension one both metrics are the usual distance.}
@@ -927,14 +929,14 @@ The linear structure makes it possible to define a notion of convergence for a s
 \end{equation*}
 \BookExerciseContinue{}We can then formally write \(d_1(\mathbf{x},\mathbf{y})=\|\mathbf{x}-\mathbf{y}\|_\infty\) (clearly, \(d_2(\mathbf{x},\mathbf{y})=\|\mathbf{x}-\mathbf{y}\|_1\) and \(d(\mathbf{x},\mathbf{y})=\|\mathbf{x}-\mathbf{y}\|_2\)).
 
-\OriginalAnchor{126}
+\OriginalAnchor{126}%
 \BookExerciseContinue{}The vector space \(C(0,1)\) of continuous functions \(f\colon[0,1]\to\mathbb{R}\) has analogues of the norms above.
 
 \begin{equation*}
 \|f\|_\infty=\max_{0\leqslant t\leqslant 1}|f(t)|,\qquad \|f\|_1=\int_0^1|f(t)|\,dt.
 \end{equation*}
 \BookExerciseContinue{}More generally, \(\|f\|_p=\left(\int_0^1|f(t)|^p\,dt\right)^{1/p}\) (this exercise is optional).
-
+\end{BookExercises}
 \section[\BookHeading{Linear Operators on Inner Product Spaces}{Linear Operators on Inner Product Spaces}]{Linear Operators on Inner Product Spaces}
 \BookSectionLabel{book:section:3:3}
 \refstepcounter{subsection}\label{book:subsection:3:3:1}
@@ -1697,6 +1699,7 @@ But if \(\mathcal{Q}\) commutes with \(\mathcal{P}^2\), then \(\mathcal{Q}\) com
 \OriginalAnchor{146}
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:3:3:exercise:1}When can a unitary \(n\times n\) matrix \(A\) be written as a (multiplicative) commutator \(A=XYX^{-1}Y^{-1}\) with unitary matrices \(X\) and \(Y\)? The condition \(\det A=1\) is clearly necessary. Prove that it is also sufficient. In other words, every element of the group \(SU(n)\) is a commutator.
 
 \BookExerciseStart{2}{}{book:statement:3:3:exercise:2}A \emph{Jacobi matrix} is a real matrix of the form
@@ -1745,7 +1748,7 @@ C^{-1}\mathfrak{S}C=\{C^{-1}A_jC\mid j\in J\}
 \end{equation*}
 \BookExerciseContinue{}consists of commuting upper triangular matrices.
 
-\OriginalAnchor{147}
+\OriginalAnchor{147}%
 \BookExerciseStart{11}{}{book:statement:3:3:exercise:11}As usual, let \(E\) be the identity matrix of order \(n\), and let \(E_{ij}\), \(1\leqslant i,j\leqslant n\), be the matrix units. Verify that the family\footnote{Translator’s note. The original put \([n^2/2]\) in the two bounds. With \(k=\lfloor n/2\rfloor\), there are \(k(n-k)=\lfloor n^2/4\rfloor\) matrix units in the off-diagonal block.}
 
 \begin{equation*}
@@ -1765,7 +1768,7 @@ C^{-1}\mathfrak{S}C=\{C^{-1}A_jC\mid j\in J\}
 f(\mathbf{x},\mathbf{y})=(\mathbf{x}_1\mid\mathcal{A}\mathbf{y}_2)-(\mathbf{x}_2\mid\mathcal{A}\mathbf{y}_1).
 \end{equation*}
 \BookExerciseContinue{}\emph{Here \(\mathbf{x}=\mathbf{x}_1+\mathbf{x}_2\), \(\mathbf{y}=\mathbf{y}_1+\mathbf{y}_2\), \(\mathbf{x}_i,\mathbf{y}_i\in V_i\), and \(i=1,2\).}
-
+\end{BookExercises}
 \section[\BookHeading{Complexification and Realification}{Complexification and Realification}]{Complexification and Realification}
 \BookSectionLabel{book:section:3:4}
 As we have seen several times, reducing the matrix of a linear operator \(\mathcal{A}:V\to V\) to canonical form depends on whether the base field \(\mathfrak{K}\) is algebraically closed (\(\mathfrak{K}=\mathbb{C}\)) or fails to be so (\(\mathfrak{K}=\mathbb{R}\)). This applies in particular to isometries, that is, to unitary and orthogonal operators. Over the complex numbers the algebra becomes simpler, at some cost to geometric intuition. One therefore often applies the operation (or functor) of complexification to real spaces and operators, then uses the realification functor to return to a real setting. The original space embeds as a real subspace of the realified complexification. Let us examine this in more detail.
@@ -2165,6 +2168,7 @@ The definitions immediately show that \(V^{1,0}\) consists of vectors of the for
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:3:4:exercise:1}Verify that an orthogonal operator \(\mathcal{A}\) on a Euclidean vector space \(V\) with no eigenvectors (possible only when \(\dim V=2m\)) is the realification of a unitary operator \(\mathcal{B}\colon U\to U\) on a complex vector space \(U\) of dimension \(m\) associated with \(V\). Observe that realifying a unitary space produces a Euclidean space of twice the dimension.
 
 \BookExerciseStart{2}{}{book:statement:3:4:exercise:2}Prove the formula in Proposition \ref{book:statement:3:4:proposition:3} by choosing a basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) of the complex space \(U\) in which the matrix \(A\) of the operator \(\mathcal{A}\colon U\to U\) is upper triangular with diagonal entries \(\lambda_1,\ldots,\allowbreak \lambda_n\).
@@ -2172,9 +2176,9 @@ The definitions immediately show that \(V^{1,0}\) consists of vectors of the for
 \BookExerciseStart{3}{}{book:statement:3:4:exercise:3}Let \(U\) be a vector space over \(\mathbb{C}\). What space is the complexification \(U^{\mathbb{C}}\) isomorphic to?
 
 \BookExerciseStart{4}{}{book:statement:3:4:exercise:4}Let \(\bigl(V,(*\mid *)\bigr)\) be a Euclidean space, let \(V^{\mathbb{C}}\) be its complexification, and let \(\mathcal{A}\) be the map on \(V^{\mathbb{C}}\) defined by the rule \(\mathcal{A}(\mathbf{u}+i\mathbf{v})=\mathbf{u}-i\mathbf{v}\) for\footnote{Translator’s note. The original called this map linear on the complex space. It is conjugate-linear and, after realification, real-linear.}
-\OriginalAnchor{156}
+\OriginalAnchor{156}%
 all \(\mathbf{u},\mathbf{v}\in V\). Is \(\mathcal{A}\) a linear operator on the realification \({}^{\mathbb{R}}V^{\mathbb{C}}\), and if so, is \(\mathcal{A}\) symmetric, orthogonal, or idempotent?
-
+\end{BookExercises}
 \section[\BookHeading{Orthogonal Polynomials}{Orthogonal Polynomials}]{Orthogonal Polynomials}
 \BookSectionLabel{book:section:3:5}
 \refstepcounter{subsection}\label{book:subsection:3:5:1}
@@ -2863,13 +2867,14 @@ This completes the proof.
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:3:5:exercise:1}The trigonometric series \(\sum_{k=1}^{\infty}\frac{\sin kt}{\sqrt{k}}\) converges on \(\mathbb{R}\). Use Bessel's inequality to show that it is not the Fourier series of any function \(f\in C_2(-\pi,\pi)\).
 
 \BookExerciseStart{2}{}{book:statement:3:5:exercise:2}Obtain the recurrence formulas:
 
-\BookHangingLabel{2}{a)}for the Legendre polynomials, \(P_{n+1}(t)=\frac{2n+1}{n+1}tP_n(t)-\frac{n}{n+1}P_{n-1}(t)\);
-\BookHangingLabel{2}{b)}for the Chebyshev polynomials, \(T_{n+1}(t)=2tT_n(t)-T_{n-1}(t)\);
-\BookHangingLabel{2}{c)}for the Hermite polynomials, \(H_{n+1}(t)=2tH_n(t)-2nH_{n-1}(t)\).
+\BookExercisePart{a)}for the Legendre polynomials, \(P_{n+1}(t)=\frac{2n+1}{n+1}tP_n(t)-\frac{n}{n+1}P_{n-1}(t)\);
+\BookExercisePart{b)}for the Chebyshev polynomials, \(T_{n+1}(t)=2tT_n(t)-T_{n-1}(t)\);
+\BookExercisePart{c)}for the Hermite polynomials, \(H_{n+1}(t)=2tH_n(t)-2nH_{n-1}(t)\).
 
 \BookExerciseStart{3}{}{book:statement:3:5:exercise:3}Prove directly that the differential operator \(\mathcal{S}\) from subsection \ref{book:subsection:3:5:6} is symmetric on the stated domain, without using the general formula \eqref{book:equation:3:5:starstar:1} from subsection \ref{book:subsection:3:5:5}.
 
@@ -2877,7 +2882,7 @@ This completes the proof.
 
 \BookExerciseStart{5}{}{book:statement:3:5:exercise:5}Prove that \(\max_{-1\leqslant t\leqslant1}\left|\frac{1}{2^{n-1}}T_n(t)\right|=\frac{1}{2^{n-1}}\).
 
-\OriginalAnchor{172}
+\OriginalAnchor{172}%
 \BookExerciseStart{6}{}{book:statement:3:5:exercise:6}Prove that the Chebyshev polynomials of the second kind
 
 \begin{equation*}
@@ -2893,4 +2898,4 @@ U_n(t):=\frac{1}{n+1}\frac{dT_{n+1}(t)}{dt}=\sum_{m=0}^{[n/2]}\binom{n+1}{2m+1}t
 \end{cases}
 \end{equation*}
 \BookExerciseStart{7}{}{book:statement:3:5:exercise:7}Prove that all the zeros of the polynomials \(T_n(t)\) and \(U_n(t)\) are real, pairwise distinct, and lie in the interior of the interval \([-1,1]\). Give these zeros explicitly.
-
+\end{BookExercises}

@@ -505,12 +505,13 @@ Try to visualize skew planes of dimensions 1 and 2 in four-dimensional real affi
 
 \subsubsection*{EXERCISES}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{EXERCISES}{EXERCISES}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:4:1:exercise:1}Verify that the planes \(\Pi'=\dot{p}+U'\), \(\Pi''=\dot{q}+U''\) are \emph{intersecting}, meaning they have at least one point in common, precisely when \(\overrightarrow{pq}\in U'+U''\) (compare the \hyperref[book:statement:4:1:corollary:unnumbered]{corollary} to Theorem \ref{book:statement:4:1:theorem:4}).
 
 \BookExerciseStart{2}{}{book:statement:4:1:exercise:2}Let \(A(\Pi_1,\ldots,\allowbreak \Pi_m)\) be the affine hull of the lines \(\Pi_1,\ldots,\allowbreak \Pi_m\) in the real \(n\)-dimensional affine space \(\mathbb{A}\). What is the smallest \(m\) for which \(A(\Pi^1,\ldots,\allowbreak \Pi^m)=\mathbb{A}\) can hold?
 
 \BookExerciseStart{3}{}{book:statement:4:1:exercise:3}Let \((\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_n)\) be a frame of an affine space \(\mathbb{A}\) of dimension \(n\), and let \((\dot{p}'_0,\dot{p}'_1,\ldots,\allowbreak \dot{p}'_n)\) be a list of \(n+1\) points in an affine space \(\mathbb{A}'\). Prove
-\OriginalAnchor{187}
+\OriginalAnchor{187}%
 that there is exactly one affine map \(f\colon\mathbb{A}\to\mathbb{A}'\) for which \(f(\dot{p}_i)=\dot{p}'_i\) for \(i=0,1,\ldots,\allowbreak n\).
 
 \BookExerciseStart{4}{}{book:statement:4:1:exercise:4}Verify that a barycentric combination of finitely many barycentric combinations of the points \(\dot{p}_0,\dot{p}_1,\ldots,\allowbreak \dot{p}_n\) is itself a barycentric combination of these points.
@@ -518,7 +519,7 @@ that there is exactly one affine map \(f\colon\mathbb{A}\to\mathbb{A}'\) for whi
 \BookExerciseStart{5}{}{book:statement:4:1:exercise:5}Let \(\mathbb{A}\) be an \(n\)-dimensional affine space. Prove that any map \(f\colon\mathbb{A}\to\mathbb{A}\) that preserves all barycentric combinations of points in \(\mathbb{A}\) is an affine transformation (the converse of statement i) in Proposition \ref{book:statement:4:1:proposition:2}).
 
 \BookExerciseStart{6}{}{book:statement:4:1:exercise:6}Use the properties of affine transformations to prove the familiar theorem that the medians of any triangle in the real affine plane meet at one point.
-
+\end{BookExercises}
 \section[\BookHeading{Euclidean (point) spaces}{Euclidean (point) spaces}]{Euclidean (point) spaces}
 \BookSectionLabel{book:section:4:2}
 \refstepcounter{subsection}\label{book:subsection:4:2:1}
@@ -776,6 +777,7 @@ For a more detailed discussion of the volumes of figures in Euclidean space, see
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:4:2:exercise:1}Find the distance from the point \(\dot{p}=(2,1,-3,4)\) to the plane
 
 \begin{equation*}
@@ -790,14 +792,14 @@ For a more detailed discussion of the volumes of figures in Euclidean space, see
 \Pi_2\colon{}&(1,-2,5,8,2)+\langle(0,1,2,1,2),(2,1,2,-1,1)\rangle.
 \end{aligned}
 \end{equation*}
-\OriginalAnchor{193}
+\OriginalAnchor{193}%
 \BookExerciseStart{3}{}{book:statement:4:2:exercise:3}Show that the volume \(v_m\) of the parallelepiped (10) is given by the formula
 
 \begin{equation*}
 v_m=\|\overrightarrow{op_1}\cdot l_1\ldots l_{m-1}\|,
 \end{equation*}
 \BookExerciseContinue{}where \(l_k\) is the length of the perpendicular from the point \(\dot{p}_{k+1}\) to the affine hull \(A(\dot{o},\dot{p}_1,\ldots,\allowbreak \dot{p}_k)\).\footnote{Translator’s note. The original exercise used \(p_m\) as the last point in every hull, which would make every \(l_k\) zero. With \(p_k\) as the last point, the height is the norm of the component of \(p_{k+1}-o\) orthogonal to the span of the preceding edge vectors. Multiplying these heights is the Gram–Schmidt volume formula.}
-
+\end{BookExercises}
 \section[\BookHeading{Groups and geometries}{Groups and geometries}]{Groups and geometries}
 \BookSectionLabel{book:section:4:3}
 \refstepcounter{subsection}\label{book:subsection:4:3:1}
@@ -1447,6 +1449,7 @@ Theorem \ref{book:statement:4:3:theorem:13} is a simple result used in linear pr
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:4:3:exercise:1}Verify that the group \(A_1(\mathbb{F}_p)\) of automorphisms of the affine line over the field of \(p\) elements (\(p\) prime) has order \(p(p-1)\). Which group is isomorphic to \(A_1(\mathbb{F}_3)\)?
 
 \BookExerciseStart{2}{}{book:statement:4:3:exercise:2}Describe geometrically the proper motion \(f\) of the Euclidean plane given by
@@ -1455,7 +1458,7 @@ Theorem \ref{book:statement:4:3:theorem:13} is a simple result used in linear pr
 Df=\frac{1}{\sqrt{2}}\begin{pmatrix}1&-1\\1&1\end{pmatrix},\qquad f(\dot{o})=(1,1).
 \end{equation*}
 \BookExerciseStart{3}{}{book:statement:4:3:exercise:3}Classify the proper motions of four-dimensional Euclidean point space.
-
+\end{BookExercises}
 \section[\BookHeading{Spaces with an indefinite metric}{Spaces with an indefinite metric}]{Spaces with an indefinite metric}
 \BookSectionLabel{book:section:4:4}
 \refstepcounter{subsection}\label{book:subsection:4:4:1}
@@ -1791,6 +1794,7 @@ In other words, \(A\cdot A^*=E\). Since we also have \(\det A=1\), we conclude t
 \OriginalAnchor{216}
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:4:4:exercise:1}Examine in detail the second possibility for the action of the operator \(\mathcal{F}\in\mathbf{L}_1\).
 
 \BookExerciseStart{2}{}{book:statement:4:4:exercise:2}Prove that \(\det\Gamma_A=1\) for the linear operator \(\Gamma_A\) defined in subsection \ref{book:subsection:4:4:4}.
@@ -1803,4 +1807,4 @@ In other words, \(A\cdot A^*=E\). Since we also have \(\det A=1\), we conclude t
 \BookExerciseContinue{}is in fact an epimorphism, that is, a map onto the entire group \(\mathbf{L}^+\).\footnote{Translator’s note. Let \(T\in\mathbf L^+\) and \(e=(1,0,0,0)\). The vector \(T(e)\) is future unit timelike, since \(e\) is the mean of two future null vectors. Thus \(H=P_{T(e)}^{1/2}\) is positive definite with determinant one. The map \(\Gamma_H^{-1}T\) fixes \(e\) and restricts to a rotation on \(e^\perp\). Diagonal matrices in \(SU(2)\) induce rotations about the third spatial axis. Conjugating them gives rotations about any axis: the traceless Hermitian matrix of a unit spatial vector is unitarily conjugate to that of the third axis, with the conjugator rescaled to determinant one. Hence \(\Gamma_H^{-1}T=\Gamma_U\) for some \(U\in SU(2)\), and \(T=\Gamma_{HU}\).}
 
 \BookExerciseStart{4}{}{book:statement:4:4:exercise:4}Study the physical significance of Minkowski space and the Lorentz group in more detail using § 12 of Part 2 of the textbook [2].
-
+\end{BookExercises}

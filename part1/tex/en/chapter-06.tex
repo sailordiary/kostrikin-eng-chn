@@ -1,4 +1,3 @@
-\setcounter{chapter}{5}
 \chapter[\BookHeading{Roots of Polynomials}{Roots of Polynomials}]{Roots of Polynomials}
 \label{book:chapter:6}
 \OriginalAnchor{208}
@@ -354,6 +353,7 @@ and is known as \emph{Wilson’s theorem}. It gives a necessary and sufficient c
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:6:1:exercise:1}Is the ring of polynomial functions over a field with \(p\) elements an integral domain?
 
 \BookExerciseStart{2}{}{book:statement:6:1:exercise:2}Let \(P\) be an infinite field and let \(f\) be a nonzero polynomial in \(P[X_1, \ldots, X_n]\). Use Theorem \ref{book:statement:6:1:theorem:3} and induction on \(n\) to prove that there exist \(a_1, \ldots, a_n \in P\) with \(f(a_1, \ldots, a_n) \neq 0\). This gives an isomorphism from \(P[X_1, \ldots, X_n]\) to the ring of polynomial functions of \(n\) variables over \(P\).
@@ -381,7 +381,7 @@ f (X _ {1}, \dots , X _ {n}) = \sum_ {i = 1} ^ {n} g _ {i} (X _ {1}, \dots , X _
 \begin{equation*}
 f (x _ {1}, \dots , x _ {n}) \equiv 0 (\mathrm{mod} p)
 \end{equation*}
-\OriginalAnchor{219}
+\OriginalAnchor{219}%
 \BookExerciseContinue{}has a solution that is nonzero modulo \(p\). Check that all solutions of \(x^{2} - 2y^{2} \equiv 0 (\bmod 5)\) are trivial, so the condition \(r < n\) is essential.
 
 \BookExerciseStart{6}{}{book:statement:6:1:exercise:6}Show that \(\gcd(f',f)=1\) if \(\operatorname{char}P=0\), \(f\) is irreducible over \(P\), and \(f'\) is its derivative.
@@ -395,20 +395,20 @@ T _ {u} \colon f \mapsto u f ^ {\prime}, \quad u \in P [ X ].
 \end{equation*}
 \BookExerciseContinue{}Establish the following assertions.
 
-\BookHangingLabel{2}{i)}The constants, meaning the elements sent to zero by derivations, form a subring of \(P[X]\).
+\BookExercisePart{i)}The constants, meaning the elements sent to zero by derivations, form a subring of \(P[X]\).
 
-\BookHangingLabel{2}{ii)}The product \(T_{u}T_{v}\) need not be a derivation, but if \(\operatorname{char} P = p > 0\), then the power \((T_{u})^{p}\) is a derivation.
+\BookExercisePart{ii)}The product \(T_{u}T_{v}\) need not be a derivation, but if \(\operatorname{char} P = p > 0\), then the power \((T_{u})^{p}\) is a derivation.
 
-\BookHangingLabel{2}{iii)}The commutator \([T_{u}, T_{v}] = T_{u} T_{v} - T_{v} T_{u}\) is always a derivation of the form \(T_{w}\), where \(w = uv' - u'v\).
+\BookExercisePart{iii)}The commutator \([T_{u}, T_{v}] = T_{u} T_{v} - T_{v} T_{u}\) is always a derivation of the form \(T_{w}\), where \(w = uv' - u'v\).
 
 \BookExerciseStart{9}{}{book:statement:6:1:exercise:9}For the polynomial ring \(P[X_{1},\ldots,\allowbreak X_{n}]\) in \(n\) variables, it is natural to introduce partial differentiation with respect to the \(k\)th variable.
 
 \begin{equation*}
 \frac {\partial}{\partial X _ {k}}: X _ {1} ^ {i _ {1}} \dots X _ {k} ^ {i _ {k}} \dots X _ {n} ^ {i _ {n}} \mapsto i _ {k} X _ {1} ^ {i _ {1}} \dots X _ {k} ^ {i _ {k} - 1} \dots X _ {n} ^ {i _ {n}}.
 \end{equation*}
-\BookHangingLabel{2}{i)}Show that the constants for \(\frac{\partial}{\partial X_{k}}\) form the polynomial ring \(P[X_{1},\ldots,\allowbreak \hat{X}_{k},\ldots,\allowbreak X_{n}]\) in \(n - 1\) variables when \(\operatorname{char} P = 0\).
+\BookExercisePart{i)}Show that the constants for \(\frac{\partial}{\partial X_{k}}\) form the polynomial ring \(P[X_{1},\ldots,\allowbreak \hat{X}_{k},\ldots,\allowbreak X_{n}]\) in \(n - 1\) variables when \(\operatorname{char} P = 0\).
 
-\BookHangingLabel{2}{ii)}Let \(f(X_{1},\ldots,\allowbreak X_{n})\) be a form, or homogeneous polynomial, of degree \(m\). Verify Euler’s identity.
+\BookExercisePart{ii)}Let \(f(X_{1},\ldots,\allowbreak X_{n})\) be a form, or homogeneous polynomial, of degree \(m\). Verify Euler’s identity.
 \begin{equation*}
 \sum_ {k = 1} ^ {n} X _ {k} \frac {\partial f}{\partial X _ {k}} = m \cdot f (X _ {1}, \ldots , X _ {n}).
 \end{equation*}
@@ -441,7 +441,7 @@ X ^ {5} - X - 1 \equiv (X ^ {3} + X ^ {2} + 1) (X ^ {2} + X + 1) (\mathrm{mod} 2
 \BookExerciseContinue{}Hint. Apply the \hyperref[book:statement:5:3:corollary:unnumbered:p199]{corollary to Gauss’s lemma} in § \ref{book:section:5:3} of Chapter \ref{book:chapter:5} and the preceding exercise, using unique factorization in \(\mathbb{Z}_{2}[X]\).
 
 \BookExerciseContinue{}Similarly, prove that \(X^{5}-X-1\) is irreducible over \(\mathbb{Q}\) by reducing modulo 3. This is much easier.
-
+\end{BookExercises}
 \setcounter{section}{1}
 \section[\BookHeading{Symmetric Polynomials}{Symmetric Polynomials}]{Symmetric Polynomials}
 \BookSectionLabel{book:section:6:2}
@@ -863,6 +863,7 @@ Formula \eqref{book:equation:6:2:20:1} gives an explicit expression for the disc
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:6:2:exercise:1}Let \(p\) be a prime. Use Newton’s identities \eqref{book:equation:6:2:8:1} and \eqref{book:equation:6:2:9:1} to show that
 
 \begin{equation*}
@@ -894,7 +895,7 @@ D (f g) = D (f) D (g) [ \operatorname{Res} (f, g) ] ^ {2}.
 \BookExerciseStart{8}{}{book:statement:6:2:exercise:8}Show that \(D(X^n + a) = (-1)^{n(n-1)/2} n^n a^{n-1}\).
 
 \BookExerciseStart{9}{}{book:statement:6:2:exercise:9}Let \(f(X) = X^{n-1} + X^{n-2} + \ldots + 1\). Use \(X^n - 1 = (X-1)f(X)\) and the preceding exercises to show that \(D(f) = (-1)^{(n-1)(n-2)/2} \times n^{n-2}\).
-
+\end{BookExercises}
 \setcounter{section}{2}
 \section[\BookHeading{Algebraic Closedness of the Complex Field}{Algebraic Closedness of the Complex Field}]{Algebraic Closedness of the Complex Field}
 \BookSectionLabel{book:section:6:3}
@@ -1728,6 +1729,7 @@ must also be integers. Suppose \(d\in\mathbb Z\), \(d\ne\pm1\), and \(d\mid a_n\
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:6:4:exercise:1}Let \(f(X) = a_{0}X^{n} + a_{1}X^{n-1} + \ldots + a_{n}\) be a real polynomial of degree \(n\). Show how upper bounds for the positive roots of \(f(X)\), \(X^{n}f(1/X)\), \(f(-X)\), and \(X^{n}f(-1/X)\) give lower and upper bounds on both the positive and the negative roots of \(f(X)\).
 
 \BookExerciseStart{2}{}{book:statement:6:4:exercise:2}In the notation of Exercise \ref{book:statement:6:4:exercise:1}, let \(a_{0} > 0\), let \(m\) be the least index with \(a_{m} < 0\), and let \(B\) be the maximum absolute value among the negative coefficients. Show that
@@ -1802,9 +1804,10 @@ m P _ {m} (X) - (2 m - 1) X P _ {m - 1} (X) + (m - 1) P _ {m - 2} (X) = 0.
 \end{equation*}
 \BookExerciseContinue{}Show the following.
 
-\BookLabelledDisplay{2}{a)}{%
+\BookExercisePartDisplay{a)}{%
 P _ {n} (1) = 1, P _ {n} (- 1) = (- 1) ^ {n};
 }
-\BookHangingLabel{2}{b)}\(\{P_n, P_{n-1}, \ldots, P_0\}\) is a Sturm sequence for \(P_n(X)\) on \([-1, 1]\).
+\BookExercisePart{b)}\(\{P_n, P_{n-1}, \ldots, P_0\}\) is a Sturm sequence for \(P_n(X)\) on \([-1, 1]\).
 
-\BookHangingLabel{2}{c)}\(P_{n}(X)\) has \(n\) distinct roots in the interval \((-1, 1)\).
+\BookExercisePart{c)}\(P_{n}(X)\) has \(n\) distinct roots in the interval \((-1, 1)\).
+\end{BookExercises}

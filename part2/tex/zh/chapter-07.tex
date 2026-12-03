@@ -9,7 +9,7 @@
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 线性算子范数}{1 线性算子范数}}
 \textbf{\thesubsection\quad 线性算子范数}\quad 设 \(V\) 是定义在 \(\mathbb{R}\) 或 \(\mathbb{C}\) 上的赋范向量空间，其中范数的定义见第 \ref{book:chapter:3} 章 § \ref{book:section:3:2} 第 \ref{book:subsection:3:2:5} 小节。这个空间可以是无限维的。如果 \(\|*\|\) 是 \(V\) 上的范数，自然会问，向量空间 \(\mathcal{L}(V)\)（它的元素是 \(V\) 上的线性算子）是否也能赋予范数。以下两种定义在 \(V\) 上的有界算子空间 \(\mathcal{B}(V)\) 上给出同一范数。若 \(V\) 有限维，则 \(\mathcal{B}(V)=\mathcal{L}(V)\)。
 
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:1:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 我们把 \(\|\mathcal{A}\|_s\) 称为线性算子 \(\mathcal{A}\colon V\to V\) 的范数，它是函数 \(\mathbf{v}\mapsto\|\mathcal{A}\mathbf{v}\|\) 在单位向量 \(\mathbf{v}\in V\) 上的取值的\Term{上确界}{supremum}。
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:1:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 我们把 \(\|\mathcal{A}\|_s\) 称为线性算子 \(\mathcal{A}\colon V\to V\) 的\Term{范数}{operator norm}，它是函数 \(\mathbf{v}\mapsto\|\mathcal{A}\mathbf{v}\|\) 在单位向量 \(\mathbf{v}\in V\) 上的取值的上确界。
 \begin{equation}\label{book:equation:7:1:1:1}
 \|\mathcal{A}\|_s=\sup_{\|\mathbf{v}\|=1}\|\mathcal{A}\mathbf{v}\|.
 \end{equation}
@@ -32,7 +32,7 @@
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:1:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{如果 \(V\) 是非零有限维向量空间，则上确界 \(\|\mathcal{A}\|_s\) 存在。}\footnote{译者注。 原书遗漏了 \(V=0\) 的情形。此时单位球面为空，按定义 \ref{book:statement:7:1:definition:2}，唯一算子的范数为零。}
 
 \OriginalAnchor{299}
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由范数和线性算子的定义可知，函数 \(\mathbf{v}\mapsto\|\mathcal{A}\mathbf{v}\|\) 是两个连续函数 \(\mathbf{v}\mapsto\mathcal{A}\mathbf{v}\) 与 \(\mathcal{A}\mathbf{v}\mapsto\|\mathcal{A}\mathbf{v}\|\) 的复合，因此也是关于坐标 \(\alpha_1,\ldots,\allowbreak \alpha_n\) 的连续函数，其中 \(\mathbf{v}\) 是用这组坐标表示的向量，\(n=\dim V\)。根据熟知的\Term{波尔查诺–魏尔斯特拉斯定理}{Bolzano–Weierstrass theorem}，连续函数 \(\mathbf{v}\mapsto\|\mathcal{A}\mathbf{v}\|\) 在有界闭集上（这里是单位球面 \(\|\mathbf{v}\|=1\)）有界。由于有界集合总有上确界，\(\|\mathcal{A}\|_s\) 存在。而且，在球面 \(\|\mathbf{v}\|=1\) 上还存在一点（向量 \(\mathbf{v}_0\)），函数 \(\|\mathcal{A}\mathbf{v}\|\) 在该点达到其上确界。\BookProofEnd{}\footnote{译者注。 原书将单位球面一律称为 \((n-1)\) 维。这里 \(n=\dim V\) 按基域计。在实、复两种情形，单位球面的实维数分别为 \(n-1\)、\(2n-1\)。}
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由范数和线性算子的定义可知，函数 \(\mathbf{v}\mapsto\|\mathcal{A}\mathbf{v}\|\) 是两个连续函数 \(\mathbf{v}\mapsto\mathcal{A}\mathbf{v}\) 与 \(\mathcal{A}\mathbf{v}\mapsto\|\mathcal{A}\mathbf{v}\|\) 的复合，因此也是关于坐标 \(\alpha_1,\ldots,\allowbreak \alpha_n\) 的连续函数，其中 \(\mathbf{v}\) 是用这组坐标表示的向量，\(n=\dim V\)。根据熟知的波尔查诺–魏尔斯特拉斯定理，连续函数 \(\mathbf{v}\mapsto\|\mathcal{A}\mathbf{v}\|\) 在有界闭集上（这里是单位球面 \(\|\mathbf{v}\|=1\)）有界。由于有界集合总有上确界，\(\|\mathcal{A}\|_s\) 存在。而且，在球面 \(\|\mathbf{v}\|=1\) 上还存在一点（向量 \(\mathbf{v}_0\)），函数 \(\|\mathcal{A}\mathbf{v}\|\) 在该点达到其上确界。\BookProofEnd{}\footnote{译者注。 原书将单位球面一律称为 \((n-1)\) 维。这里 \(n=\dim V\) 按基域计。在实、复两种情形，单位球面的实维数分别为 \(n-1\)、\(2n-1\)。}
 
 因此我们还证明了，等式 \(\|\mathcal{A}\|_s=\|\mathcal{A}\mathbf{v}_0\|\) 对至少一个单位向量 \(\mathbf{v}_0\in V\) 成立。具有这一性质的向量有时称为线性算子 \(\mathcal{A}\) 的\Term{最大向量}{maximal vector}。
 
@@ -81,7 +81,7 @@
 \begin{equation}\label{book:equation:7:1:3:1}
 \|\mathcal{A}\mathbf{v}\|\leqslant N\cdot\|\mathbf{v}\|
 \end{equation}
-对每个向量 \(\mathbf{v}\in V\) 都成立，就称该算子为\Term{有界算子}{bounded operator}。使不等式 \eqref{book:equation:7:1:3:1} 成立的全体常数的\Term{下确界}{infimum} \(\inf N\) 称为算子 \(\mathcal{A}\) 的范数，记作 \(\|\mathcal{A}\|_i\)。
+对每个向量 \(\mathbf{v}\in V\) 都成立，就称该算子为\Term{有界算子}{bounded operator}。使不等式 \eqref{book:equation:7:1:3:1} 成立的全体常数的下确界 \(\inf N\) 称为算子 \(\mathcal{A}\) 的范数，记作 \(\|\mathcal{A}\|_i\)。
 
 \OriginalAnchor{300}
 上面的例 \ref{book:statement:7:1:example:1} 表明，算子 \(\mathcal{D}_t\) 是无界的。在有限维情形，由不等式 \eqref{book:equation:7:1:2:1} 可得到不等式 \eqref{book:equation:7:1:3:1}，其中 \(N=\|\mathcal{A}\|_s\)。因此有下列定理。
@@ -108,7 +108,7 @@
 \begin{equation*}
 \mathcal{A}\mathbf{e}_i=\lambda_i\mathbf{e}_i,\qquad 1\leqslant i\leqslant n,
 \end{equation*}
-其中 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是 \(V\) 中的标准正交基。不妨设
+其中 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是 \(V\) 中的规范正交基。不妨设
 \begin{equation*}
 |\lambda_1|\geqslant|\lambda_2|\geqslant\ldots\geqslant|\lambda_n|.
 \end{equation*}
@@ -124,7 +124,7 @@
 \end{equation*}
 所以 \(\|\mathcal{A}\mathbf{v}\|\leqslant|\lambda_1|\cdot\|\mathbf{v}\|\)，从而 \(\|\mathcal{A}\|\leqslant|\lambda_1|\)。由于 \(\|\mathcal{A}\mathbf{e}_1\|=\|\lambda_1\mathbf{e}_1\|=|\lambda_1|\)，实际上 \(\|\mathcal{A}\|=|\lambda_1|\)，且 \(\mathbf{e}_1\) 是 \(\mathcal{A}\) 的最大向量。
 
-\Term{线性算子范数}{operator norm}的另一个重要性质涉及算子复合。
+线性算子范数的另一个重要性质涉及算子复合。
 
 \OriginalAnchor{301}
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:1:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设 \(\mathcal{A},\mathcal{B}\) 是赋范向量空间 \(V\) 上的两个有界线性算子。则 \(\mathcal{AB}\) 是有界算子，并且}
@@ -162,11 +162,11 @@
 
 \refstepcounter{subsection}\label{book:subsection:7:1:2}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 线性算子（矩阵）的函数}{2 线性算子（矩阵）的函数}}
-\textbf{\thesubsection\quad 线性算子（矩阵）的函数}\quad 前面已经遇到过以算子为自变量的多项式 \(f(\mathcal{A})\)。有了 \(\mathcal{B}(V)\) 上的范数，就可以把\Term{函数项级数}{series of functions}理论直接推广到取值于 \(\mathcal{B}(V)\) 的函数（即线性算子）。若 \(V\) 是巴拿赫空间，则 \(\mathcal{B}(V)\) 完备。事实上，若 \((A_j)\) 是算子范数下的柯西序列，由 \(V\) 的完备性可定义逐点极限 \(Av=\lim_jA_jv\)。柯西估计在单位球上一致成立，取极限可知 \(A\) 有界，且 \(A_j\) 依算子范数收敛到 \(A\)。设级数 \(\sum_{i\geqslant0}\mathcal{A}_i\) 由线性算子 \(\mathcal{A}_i\) 构成，且收敛于 \(\mathcal{A}\)。若 \(V\) 有限维，任取一组基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 作为 \(V\) 的基，所对应的矩阵 \(A=\sum_{i\geqslant0}A_i\) 表示 \(\mathcal{A}\)，它是各矩阵 \(A_i\)（分别表示算子 \(\mathcal{A}_i\)）之和。反过来，每个收敛的矩阵级数都可以对应一个收敛的线性算子级数。\footnote{译者注。 原书遗漏了 \(V\) 的完备性条件，在无限维时也未把 \(\mathcal L(V)\) 限于有界算子。}
+\textbf{\thesubsection\quad 线性算子（矩阵）的函数}\quad 前面已经遇到过以算子为自变量的多项式 \(f(\mathcal{A})\)。有了 \(\mathcal{B}(V)\) 上的范数，就可以把函数项级数理论直接推广到取值于 \(\mathcal{B}(V)\) 的函数（即线性算子）。若 \(V\) 是巴拿赫空间，则 \(\mathcal{B}(V)\) 完备。事实上，若 \((A_j)\) 是算子范数下的柯西序列，由 \(V\) 的完备性可定义逐点极限 \(Av=\lim_jA_jv\)。柯西估计在单位球上一致成立，取极限可知 \(A\) 有界，且 \(A_j\) 依算子范数收敛到 \(A\)。设级数 \(\sum_{i\geqslant0}\mathcal{A}_i\) 由线性算子 \(\mathcal{A}_i\) 构成，且收敛于 \(\mathcal{A}\)。若 \(V\) 有限维，任取一组基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 作为 \(V\) 的基，所对应的矩阵 \(A=\sum_{i\geqslant0}A_i\) 表示 \(\mathcal{A}\)，它是各矩阵 \(A_i\)（分别表示算子 \(\mathcal{A}_i\)）之和。反过来，每个收敛的矩阵级数都可以对应一个收敛的线性算子级数。\footnote{译者注。 原书遗漏了 \(V\) 的完备性条件，在无限维时也未把 \(\mathcal L(V)\) 限于有界算子。}
 
-与通常的数值函数一样，可以表示为\Term{幂级数}{power series}的算子函数尤为重要。由依范数收敛的定义以及所谓的\CJKglue
+与通常的数值函数一样，可以表示为幂级数的算子函数尤为重要。由依范数收敛的定义以及所谓的\CJKglue
 \OriginalAnchor{302}%
-\Term{魏尔斯特拉斯判别法}{Weierstrass criterion}可知，级数 \(\sum_{i\geqslant0}\alpha_i\mathcal{X}^{i}\) 在集合
+魏尔斯特拉斯判别法可知，级数 \(\sum_{i\geqslant0}\alpha_i\mathcal{X}^{i}\) 在集合
 \begin{equation*}
 \Omega\subset\mathcal{B}(V),\qquad\Omega=\{\mathcal{A}\mid\|\mathcal{A}\|\leqslant a\},
 \end{equation*}
@@ -176,7 +176,7 @@
 \begin{equation*}
 (\mathcal{E}-\mathcal{A})^{-1}=\mathcal{E}+\mathcal{A}+\cdots+\mathcal{A}^{m-1},
 \end{equation*}
-直接验证即可。\BookMarginHint{39}现在设 \(V\) 是任意巴拿赫空间，\(\mathcal{A}\colon V\to V\) 是范数满足 \(\|\mathcal{A}\|<1\) 的线性算子。此时算子 \(\mathcal{E}-\mathcal{A}\) 在 \(\mathcal{B}(V)\) 中仍然可逆，且 \((\mathcal{E}-\mathcal{A})^{-1}=\sum_{i\geqslant0}\mathcal{A}^i\)。事实上，级数 \(\sum_{i\geqslant0}\mathcal{A}^i\) 的收敛性来自\Term{几何级数}{geometric series} \(\sum_{i\geqslant0}\|\mathcal{A}\|^i\) 的收敛性。这里 \(\mathcal{A}^0\) 表示单位算子 \(\mathcal{E}\)。这个几何级数的各项分别给出级数 \(\sum_{i\geqslant0}\|\mathcal{A}^i\|\) 各项的上界。设 \(\mathcal{B}\) 是级数 \(\sum_{i\geqslant0}\mathcal{A}^i\) 的和。那么 \(\mathcal{BA}=\mathcal{AB}\) 是级数 \(\sum_{i\geqslant1}\mathcal{A}^i\) 的和。这意味着
+直接验证即可。\BookMarginHint{56}现在设 \(V\) 是任意巴拿赫空间，\(\mathcal{A}\colon V\to V\) 是范数满足 \(\|\mathcal{A}\|<1\) 的线性算子。此时算子 \(\mathcal{E}-\mathcal{A}\) 在 \(\mathcal{B}(V)\) 中仍然可逆，且 \((\mathcal{E}-\mathcal{A})^{-1}=\sum_{i\geqslant0}\mathcal{A}^i\)。事实上，级数 \(\sum_{i\geqslant0}\mathcal{A}^i\) 的收敛性来自几何级数 \(\sum_{i\geqslant0}\|\mathcal{A}\|^i\) 的收敛性。这里 \(\mathcal{A}^0\) 表示单位算子 \(\mathcal{E}\)。这个几何级数的各项分别给出级数 \(\sum_{i\geqslant0}\|\mathcal{A}^i\|\) 各项的上界。设 \(\mathcal{B}\) 是级数 \(\sum_{i\geqslant0}\mathcal{A}^i\) 的和。那么 \(\mathcal{BA}=\mathcal{AB}\) 是级数 \(\sum_{i\geqslant1}\mathcal{A}^i\) 的和。这意味着
 \begin{equation*}
 \mathcal{B}(\mathcal{E}-\mathcal{A})=(\mathcal{E}-\mathcal{A})\mathcal{B}=\mathcal{E},
 \end{equation*}
@@ -184,7 +184,7 @@
 
 \refstepcounter{subsection}\label{book:subsection:7:1:3}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 算子指数与矩阵指数}{3 算子指数与矩阵指数}}
-\textbf{\thesubsection\quad 算子指数与矩阵指数}\quad 设线性算子 \(\mathcal{A}\colon V\to V\)，其中 \(V\) 为有限维赋范空间，或者在 \(\mathcal{A}\) 为有界算子时为任意巴拿赫空间。对每个这样的算子，最常用的\Term{正规收敛}{normal convergence}级数是 \(\sum_{k=0}^{\infty}\frac{1}{k!}\mathcal{A}^{k}\)。它之所以收敛，是因为各项的范数所成的级数 \(\sum_{k\geqslant0}\frac{1}{k!}\|\mathcal{A}^{k}\|\) 受到下列收敛级数的逐项控制。
+\textbf{\thesubsection\quad 算子指数与矩阵指数}\quad 设线性算子 \(\mathcal{A}\colon V\to V\)，其中 \(V\) 为有限维赋范空间，或者在 \(\mathcal{A}\) 为有界算子时为任意巴拿赫空间。对每个这样的算子，最常用的正规收敛级数是 \(\sum_{k=0}^{\infty}\frac{1}{k!}\mathcal{A}^{k}\)。它之所以收敛，是因为各项的范数所成的级数 \(\sum_{k\geqslant0}\frac{1}{k!}\|\mathcal{A}^{k}\|\) 受到下列收敛级数的逐项控制。
 \begin{equation*}
 \sum_{k\geqslant0}\frac{1}{k!}\|\mathcal{A}\|^{k}=\exp\|\mathcal{A}\|
 \end{equation*}
@@ -212,7 +212,7 @@ E+A+\frac{1}{2!}A^{2}+\frac{1}{3!}A^{3}+\cdots,
 \end{equation*}
 由这 \(n^2\) 个一致收敛的数项级数组成，因此本身也一致收敛。
 
-\BookStatementStart\BookNumberedStatement{example}{book:statement:7:1:example:4}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。} 设 \(V\) 是由次数 \(\leqslant n-1\) 的实多项式所成的空间，变量为 \(t\)，\(\mathcal{D}_{t}\) 是微分算子。多项式的\Term{泰勒公式}{Taylor\textquoteright{}s formula}指出，若 \(f(t+a)\) 是次数 \(\leqslant n-1\) 的多项式，且由 \(f(t)\) 中以 \(t+a\)（\(a\in\mathbb{R}\)）代替 \(t\) 得到，则
+\BookStatementStart\BookNumberedStatement{example}{book:statement:7:1:example:4}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。} 设 \(V\) 是由次数 \(\leqslant n-1\) 的实多项式所成的空间，变量为 \(t\)，\(\mathcal{D}_{t}\) 是微分算子。多项式的泰勒公式指出，若 \(f(t+a)\) 是次数 \(\leqslant n-1\) 的多项式，且由 \(f(t)\) 中以 \(t+a\)（\(a\in\mathbb{R}\)）代替 \(t\) 得到，则
 \begin{equation*}
 f(t+a)=f(t)+\frac{a}{1!}f^{(1)}(t)+\cdots+\frac{a^{n-1}}{(n-1)!}f^{(n-1)}(t).
 \end{equation*}
@@ -224,7 +224,7 @@ f(t+a)&=\left\{\mathcal{E}+\frac{1}{1!}a\mathcal{D}_{t}+\frac{1}{2!}(a\mathcal{D
 &=(\exp a\mathcal{D}_{t})f(t).
 \end{aligned}
 \end{equation*}
-由于 \(a\mathcal{D}_{t}\) 在 \(V\) 上幂零，\(\exp a\mathcal{D}_{t}\) 的级数在有限项后终止，可写成有限和。这是幂零算子的一般性质。这里 \(\exp a\mathcal{D}_{t}=\mathcal{H}_{a}\) 是平移量为 \(a\in\mathbb{R}\) 的\Term{平移算子}{shift operator}，将 \(f(t)\) 变为 \(f(t+a)\)。它的线性性可直接验证。\BookMarginHint{40}
+由于 \(a\mathcal{D}_{t}\) 在 \(V\) 上幂零，\(\exp a\mathcal{D}_{t}\) 的级数在有限项后终止，可写成有限和。这是幂零算子的一般性质。这里 \(\exp a\mathcal{D}_{t}=\mathcal{H}_{a}\) 是平移量为 \(a\in\mathbb{R}\) 的\Term{平移算子}{shift operator}，将 \(f(t)\) 变为 \(f(t+a)\)。它的线性性可直接验证。\BookMarginHint{57}
 
 我们已经知道，在基\footnote{译者注。 原书将基向量误作 \(t^i/(n-i)!\)。修正后的基满足 \(D_te_1=0\)，且当 \(i\geqslant2\) 时有 \(D_te_i=e_{i-1}\)。}
 \begin{equation*}
@@ -267,7 +267,7 @@ A=\begin{pmatrix}x&-y\\y&x\end{pmatrix}.
 \end{equation*}
 \textbf{结论。}指数 \(\exp\mathcal{A}\) 给出一个几何变换，其中 \(\mathcal{A}\) 是乘以复数 \(z=x+iy\) 的算子。这个几何变换是旋转角 \(y\) 与按因子 \(e^x\) 缩放的算子复合。
 
-利用\Term{绝对收敛级数}{absolutely convergent series}相乘所得级数的各项可以重排这一事实，我们来证明以下命题。
+利用绝对收敛级数相乘所得级数的各项可以重排这一事实，我们来证明以下命题。
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:1:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{若矩阵 \(A\) 和 \(B\) 的大小均为 \(n\times n\) 且可交换，则}
 \begin{equation*}
@@ -294,7 +294,7 @@ A=\begin{pmatrix}x&-y\\y&x\end{pmatrix}.
 \begin{equation*}
 \sum_{s=0}^k\binom{k}{s}A^{s}B^{k-s}=(A+B)^k,
 \end{equation*}
-它在任意\Term{交换环}{commutative ring}中都成立，特别是在环 \(\mathbb{Z}[A,B]\) 中成立。
+它在任意交换环中都成立，特别是在环 \(\mathbb{Z}[A,B]\) 中成立。
 
 将论证归结到数项级数的情形，就能说明上述逐项相乘是成立的。事实上，
 \begin{equation*}
@@ -345,9 +345,9 @@ A=\begin{pmatrix}x&-y\\y&x\end{pmatrix}.
 &\hfill=\varphi_A(s+t),
 \end{aligned}
 \end{equation*}
-也就是说，\(\varphi_A\) 是一个同态 \(\mathbb{R}^+\to GL_n(\mathfrak{K})\)。它的连续性由\Term{矩阵指数映射}{exponential}的定义给出。\BookProofEnd{}
+也就是说，\(\varphi_A\) 是一个同态 \(\mathbb{R}^+\to GL_n(\mathfrak{K})\)。它的连续性由矩阵指数映射的定义给出。\BookProofEnd{}
 
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:1:definition:4}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}通常把集合 \(\{\exp(tA)\mid t\in\mathbb{R}\}\) 称为\emph{单参数线性算子群}，其算子作用在 \(V\) 上（固定基后，称为单参数矩阵群）。
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:1:definition:4}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}通常把集合 \(\{\exp(tA)\mid t\in\mathbb{R}\}\) 称为\Term{单参数线性算子群}{one-parameter group of linear operators}，其算子作用在 \(V\) 上（固定基后，称为单参数矩阵群）。
 
 \BookStatementStart\BookNumberedStatement{example}{book:statement:7:1:example:6}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}若 \(A=a\) 为实数，则 \(\{\exp(ta)\mid t\in\mathbb{R}\}\) 在 \(a\ne0\) 时是正实数乘法群，在 \(a=0\) 时是平凡群 \(\{1\}\)。若 \(A=\sqrt{-1}=i\)，则 \(\{\exp(ti)\mid t\in\mathbb{R}\}\) 是一个圆。\footnote{译者注。 原书误称该像为实数乘法群，遗漏了正值限制及 \(a=0\) 的情形。}
 
@@ -355,7 +355,7 @@ A=\begin{pmatrix}x&-y\\y&x\end{pmatrix}.
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:1:theorem:6}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{设 \(\lambda_1,\lambda_2,\ldots,\allowbreak \lambda_n\) 是矩阵 \(A\in M_n(\mathbb{C})\) 的特征根，各根按其代数重数计入（即 \(\lambda_i\) 可以有重复）。}
 
-\emph{那么矩阵 \(\exp A\) 的特征根为}
+\emph{那么矩阵 \(\exp A\) 的特征根为\BookMarginHint{58}}
 \begin{equation*}
 \exp\lambda_1,\ \exp\lambda_2,\ \ldots,\ \exp\lambda_n.
 \end{equation*}
@@ -458,7 +458,7 @@ X\mapsto{}^tX,\qquad X\mapsto X^*,\qquad X\mapsto\operatorname{tr}X,
 再列出几类常见的经典群及其记号。
 
 \BookHangingLabel{0}{1\ensuremath{{}^{\prime}})}\(GL(n,\mathfrak{K})=GL_n(\mathfrak{K})\) 表示次数为 \(n\) 的一般线性群，定义在 \(\mathfrak{K}=\mathbb{R}\) 或 \(\mathfrak{K}=\mathbb{C}\) 上。
-\BookHangingLabel{0}{2\ensuremath{{}^{\prime}})}\(SL(n,\mathfrak{K})=SL_n(\mathfrak{K})\) 表示由 \(M_n(\mathfrak{K})\) 中行列式为 \(1\) 的矩阵构成的\Term{特殊线性群}{special linear group}。
+\BookHangingLabel{0}{2\ensuremath{{}^{\prime}})}\(SL(n,\mathfrak{K})=SL_n(\mathfrak{K})\) 表示由 \(M_n(\mathfrak{K})\) 中行列式为 \(1\) 的矩阵构成的特殊线性群。
 \BookHangingLabel{0}{3\ensuremath{{}^{\prime}})}\(SO(n)=SO(n,\mathbb{R})=SO_n(\mathbb{R})\)（或 \(SO(n,\mathbb{C})\)）表示由行列式为 \(1\) 的实或复正交矩阵构成的群。
 \BookHangingLabel{0}{4\ensuremath{{}^{\prime}})}\(U(n)=U_n\) 表示由 \(n\) 阶酉矩阵构成的酉群。
 
@@ -509,7 +509,7 @@ J_2(-1)=\begin{pmatrix}
 \begin{equation*}
 \lambda_1=\lambda_2,\ \lambda_1+\lambda_2=0\Longrightarrow\lambda_i=0,\quad i=1,2.
 \end{equation*}
-然而，\(\mu_i:=\exp\lambda_i=\exp 0=1\) 是矩阵 \(J_2(-1)\) 的特征根（定理 \ref{book:statement:7:1:theorem:6}），但实际却有 \(\mu_i=-1\)。这就说明矩阵 \(A\) 不存在。换句话说，群 \(SL(2,\mathbb{C})\) 的元素并非都属于某个\Term{单参数子群}{one-parameter subgroup}。
+然而，\(\mu_i:=\exp\lambda_i=\exp 0=1\) 是矩阵 \(J_2(-1)\) 的特征根（定理 \ref{book:statement:7:1:theorem:6}），但实际却有 \(\mu_i=-1\)。这就说明矩阵 \(A\) 不存在。换句话说，群 \(SL(2,\mathbb{C})\) 的元素并非都属于某个单参数子群。
 
 \refstepcounter{subsection}\label{book:subsection:7:1:5}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 谱半径}{5 谱半径}}
@@ -528,7 +528,7 @@ r(\mathcal{A})=\max_{j=1,\ldots,n}|\lambda_j|
 \end{equation*}
 这个不等式可以严格成立。\footnote{译者注。 原书误称任意可对角化算子均取等号。矩阵的两行为 \((1,1)\)、\((0,0)\) 时，特征值为 \(0,1\)，但 \(r(A)=1\)、\(\|A\|_2=\sqrt2\)。原书还将 \(|\lambda|=r(A)\) 误作 \(\lambda=r(A)\)。}
 
-\BookStatementStart\BookNumberedStatement{example}{book:statement:7:1:example:8}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}考虑线性算子 \(\mathcal{A}\)，它的矩阵为 \(A=J_n(\lambda)\)，所用的标准正交基 \((\mathbf{e}_i)\) 属于空间 \(V\)。该空间赋有如下标准内积
+\BookStatementStart\BookNumberedStatement{example}{book:statement:7:1:example:8}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}考虑线性算子 \(\mathcal{A}\)，它的矩阵为 \(A=J_n(\lambda)\)，所用的规范正交基 \((\mathbf{e}_i)\) 属于空间 \(V\)。该空间赋有如下标准内积
 \begin{equation*}
 (\mathbf{x}\mid\mathbf{y})=\sum_i x_i\bar{y}_i\qquad
 \left(\mathbf{x}=\sum_i x_i\mathbf{e}_i,\quad \mathbf{y}=\sum_i y_i\mathbf{e}_i\right).
@@ -552,14 +552,14 @@ J_n(\lambda)^k=\lambda^k\sum_{j=0}^{\min(k,n-1)}\binom{k}{j}\lambda^{-j}N^j.
 \begin{enumerate}
 \renewcommand{\labelenumi}{\theenumi)}
 \item 
-\(r(\mathcal{A})=\lim_{k\to\infty}\|\mathcal{A}^k\|^{1/k}\)。
+\(r(\mathcal{A})=\lim_{k\to\infty}\|\mathcal{A}^k\|^{1/k}\)。\BookMarginHint{59}
 
 \item 
 \(r(\mathcal{A})\leqslant\|\mathcal{A}^k\|^{1/k}\leqslant\|\mathcal{A}\|\)（见定理 \ref{book:statement:7:1:theorem:3} 的\hyperref[book:statement:7:1:corollary:unnumbered:p301]{推论}）。
 
 \end{enumerate}
 \OriginalAnchor{311}
-利用 [2，第 1 部分，第 10 节] 中关于有限维空间上\Term{范数等价性}{equivalence of norms}的定理 \ref{book:statement:7:1:theorem:7}，我们还可以得到下面的不等式。这里的有限维空间必为巴拿赫空间。
+利用 [2，第 1 部分，第 10 节] 中关于有限维空间上范数等价性的定理 \ref{book:statement:7:1:theorem:7}，我们还可以得到下面的不等式。这里的有限维空间必为巴拿赫空间。
 
 \BookHangingLabel{0}{3)}\(r(\mathcal{A})\leqslant\max_k\sum_{j=1}^n|a_{jk}|\)，\(r(\mathcal{A})\leqslant\max_j\sum_{k=1}^n|a_{jk}|\)，对任意矩阵 \(A\in M_n(\mathbb{C})\) 成立。
 
@@ -567,15 +567,16 @@ J_n(\lambda)^k=\lambda^k\sum_{j=0}^{\min(k,n-1)}\binom{k}{j}\lambda^{-j}N^j.
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
-\BookExerciseNumber{7.1.1}{\textbf{1.}} 验证
+\begin{BookExercises}
+\BookExerciseStart{1}{}{book:statement:7:1:exercise:1}验证
 \begin{equation*}
 \dim\mathfrak{sl}(n,\mathfrak{K})=n^2-1,\quad
 \dim\mathfrak{so}(n,\mathfrak{K})=n(n-1)/2,\quad
 \dim\mathfrak{su}(n)=n^2-1.
 \end{equation*}
-\BookExerciseNumber{7.1.2}{\textbf{2.}} 构造群 \(U(1)\) 与 \(SO(2,\mathbb{R})\) 的同构。
+\BookExerciseStart{2}{}{book:statement:7:1:exercise:2}构造群 \(U(1)\) 与 \(SO(2,\mathbb{R})\) 的同构。
 
-\BookExerciseNumber{7.1.3}{\textbf{3.}} 在 \(\mathbb{C}\) 上的下列矩阵称为\Term{泡利矩阵}{Pauli matrix}。
+\BookExerciseStart{3}{}{book:statement:7:1:exercise:3}在 \(\mathbb{C}\) 上的下列矩阵称为\Term{泡利矩阵}{Pauli matrix}。
 \begin{equation*}
 \sigma_0=\begin{pmatrix}1&0\\0&1\end{pmatrix},\quad
 \sigma_1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
@@ -599,25 +600,26 @@ T_3=\frac12 i\sigma_3.
 \begin{equation*}
 [T_1,T_2]=T_3,\qquad [T_3,T_1]=T_2,\qquad [T_2,T_3]=T_1.
 \end{equation*}
-\BookExerciseNumber{7.1.4}{\textbf{4.}} 在三维欧几里得向量空间中，向量关于叉积构成李代数。建立李代数 \(\mathfrak{so}(3,\mathbb{R})\) 和 \(\mathfrak{su}(2)\) 分别与这个李代数的同构。
+\BookExerciseStart{4}{}{book:statement:7:1:exercise:4}在三维欧几里得向量空间中，向量关于叉积构成李代数。建立李代数 \(\mathfrak{so}(3,\mathbb{R})\) 和 \(\mathfrak{su}(2)\) 分别与这个李代数的同构。
 
-\BookExerciseNumber{7.1.5}{\textbf{5.}} 设 \(A,B\) 是 \(n\times n\) 矩阵，且 \(\det B\ne 0\)。证明
+\BookExerciseStart{5}{}{book:statement:7:1:exercise:5}设 \(A,B\) 是 \(n\times n\) 矩阵，且 \(\det B\ne 0\)。证明
 \begin{equation*}
 \exp(B^{-1}AB)=B^{-1}(\exp A)B.
 \end{equation*}
-\BookExerciseNumber{7.1.6}{\textbf{6.}} 对下列矩阵求 \(\exp A\)
+\BookExerciseStart{6}{}{book:statement:7:1:exercise:6}对下列矩阵求 \(\exp A\)
 \begin{equation*}
 A=\begin{pmatrix}1&1\\1&1\end{pmatrix}.
 \end{equation*}
-\BookExerciseNumber{7.1.7}{\textbf{7.}} 证明每个酉算子 \(\mathcal{A}\) 都可以表示为 \(\mathcal{A}=e^{i\mathcal{B}}\)，其中 \(\mathcal{B}\) 是厄米算子。
+\BookExerciseStart{7}{}{book:statement:7:1:exercise:7}证明每个酉算子 \(\mathcal{A}\) 都可以表示为 \(\mathcal{A}=e^{i\mathcal{B}}\)，其中 \(\mathcal{B}\) 是厄米算子。
 
-\BookExerciseNumber{7.1.8}{\textbf{8.}} 证明 \(\|\mathcal{AB}\|=\|\mathcal{B}\|\)，其中 \(\mathcal{A}\) 是酉算子，\(\mathcal{B}\) 是任意线性算子。
+\BookExerciseStart{8}{}{book:statement:7:1:exercise:8}证明 \(\|\mathcal{AB}\|=\|\mathcal{B}\|\)，其中 \(\mathcal{A}\) 是酉算子，\(\mathcal{B}\) 是任意线性算子。
 
-\BookExerciseNumber{7.1.9}{\textbf{9.}} 证明等式 \(\|\mathcal{A}^k\|=\|\mathcal{A}\|^k\)（\(k=1,2,3,\ldots\)）对每个正规算子 \(\mathcal{A}\) 都成立。
+\BookExerciseStart{9}{}{book:statement:7:1:exercise:9}证明等式 \(\|\mathcal{A}^k\|=\|\mathcal{A}\|^k\)（\(k=1,2,3,\ldots\)）对每个正规算子 \(\mathcal{A}\) 都成立。
 
-\BookExerciseNumber{7.1.10}{\textbf{10.}} 证明 \(\lim_{k\to\infty}\mathcal{A}^k=\mathcal{O}\iff r(\mathcal{A})<1\)。
+\BookExerciseStart{10}{}{book:statement:7:1:exercise:10}证明 \(\lim_{k\to\infty}\mathcal{A}^k=\mathcal{O}\iff r(\mathcal{A})<1\)。
 
-\OriginalAnchor{312}
+\OriginalAnchor{312}%
+\end{BookExercises}
 \section[\BookHeading{线性微分方程}{线性微分方程}]{线性微分方程}
 \BookSectionLabel{book:section:7:2}
 \refstepcounter{subsection}\label{book:subsection:7:2:1}
@@ -679,11 +681,11 @@ z_2'&=a_{21}z_1+a_{22}z_2+\ldots+a_{2n}z_n,\\
 z_n'&=a_{n1}z_1+a_{n2}z_2+\ldots+a_{nn}z_n
 \end{aligned}
 \end{equation}
-是一个常系数一阶齐次\Term{线性微分方程组}{system of linear differential equations}，可以简记为
+是一个常系数一阶齐次线性微分方程组，可以简记为
 \begin{equation*}\label{book:equation:7:2:2-prime:1}
 \frac{d\mathbf{z}}{dt}=A\mathbf{z}.\tag{\ensuremath{2'}}
 \end{equation*}
-这里，\(\mathbf{z}=[z_1,z_2,\ldots,\allowbreak z_n]\) 是列向量。它的分量 \(z_i=z_i(t)\)（\(1\leqslant i\leqslant n\)）是 \(t\) 的未知可微函数，在某个区间 \(r_1<t<r_2\) 上定义，并满足\Term{初始条件}{initial condition} \(z_i(0)=z_i^0\)，这里取 \(r_1<0<r_2\)。
+这里，\(\mathbf{z}=[z_1,z_2,\ldots,\allowbreak z_n]\) 是列向量。它的分量 \(z_i=z_i(t)\)（\(1\leqslant i\leqslant n\)）是 \(t\) 的未知可微函数，在某个区间 \(r_1<t<r_2\) 上定义，并满足初始条件 \(z_i(0)=z_i^0\)，这里取 \(r_1<0<r_2\)。
 
 微分方程的一般理论\footnote{例如，见\emph{庞特里亚金（\BookOriginalScript{Л. С. Понтрягин}）}，《常微分方程》，莫斯科，物理数学文献出版社，1961 年。} 保证 \(\mathbf{z}=\mathbf{z}(t)\) 存在且唯一。由 \eqref{book:equation:7:2:2:1} 和 \eqref{book:equation:7:2:2-prime:1} 还可看出，对应不同初始条件的解构成一个向量空间，而所谓的\Term{基本解}{fundamental solution}组成这个空间的一组基。
 
@@ -749,7 +751,7 @@ t^ke^{\lambda_jt},\quad 1\leqslant j\leqslant m,\quad 0\leqslant k\leqslant k_j-
 \end{equation*}
 \emph{组成复解空间的一组基础解系。}
 
-这里略去证明，读者可参阅前面提到的庞特里亚金的教材。如果所有根都是\Term{单根}{simple root}（即对所有根都有 \(k_j=1\)），证明很简单。有重根时，可以用若尔当标准形证明（见第 \ref{book:chapter:2} 章）。\footnote{译者注。 上式给出复解空间的一组基。系数为实数时，对每对非实共轭根取相应解的实部与虚部，即得实解空间的一组基。也可直接计算 \((D-\lambda)^j(e^{\lambda t}p(t))=e^{\lambda t}p^{(j)}(t)\)，再利用多项式因子两两互素及贝祖等式，将各因子的核作直和。}
+这里略去证明，读者可参阅前面提到的庞特里亚金的教材。如果所有根都是单根（即对所有根都有 \(k_j=1\)），证明很简单。有重根时，可以用若尔当标准形证明（见第 \ref{book:chapter:2} 章）。\footnote{译者注。 上式给出复解空间的一组基。系数为实数时，对每对非实共轭根取相应解的实部与虚部，即得实解空间的一组基。也可直接计算 \((D-\lambda)^j(e^{\lambda t}p(t))=e^{\lambda t}p^{(j)}(t)\)，再利用多项式因子两两互素及贝祖等式，将各因子的核作直和。}
 
 以上是线性代数方法在初等微分方程理论中的应用。
 
@@ -770,7 +772,7 @@ f_1(\dot{a})\geqslant 0,\quad \ldots,\quad f_m(\dot{a})\geqslant 0,
 \textbf{\thesubsection\quad 动机}\quad 考虑下面这个描述生产过程的数学模型。设某企业使用 \(m\) 种不同的资源，生产 \(n\) 种不同的产品。资源和产品分别用各自的单位计量，数值为非负实数。我们略去数量为整数的情形，例如汽车的台数。当产量和资源消耗量很大时，连续模型能够很好地近似这种情形。
 
 \OriginalAnchor{316}
-一家企业各类产品的产量自然可以用\Term{生产向量}{production vector} \((x_1,x_2,\ldots,\allowbreak x_n)\in\mathbb{R}^n\) 描述。以下关于资源消耗的线性模型应用广泛。设第 \(i\) 类资源（\(i=1,2,\ldots,\allowbreak m\)）在生产一单位第 \(j\) 类产品（\(j=1,2,\ldots,\allowbreak n\)）时要消耗 \(a_{ij}\geqslant0\) 单位，且第 \(i\) 类资源的供应量至多为 \(b_i\)。换言之，\footnote{译者注。 原书写反了资源指标 \(i\) 和产品指标 \(j\) 的取值范围。}
+一家企业各类产品的产量自然可以用生产向量 \((x_1,x_2,\ldots,\allowbreak x_n)\in\mathbb{R}^n\) 描述。以下关于资源消耗的线性模型应用广泛。设第 \(i\) 类资源（\(i=1,2,\ldots,\allowbreak m\)）在生产一单位第 \(j\) 类产品（\(j=1,2,\ldots,\allowbreak n\)）时要消耗 \(a_{ij}\geqslant0\) 单位，且第 \(i\) 类资源的供应量至多为 \(b_i\)。换言之，\footnote{译者注。 原书写反了资源指标 \(i\) 和产品指标 \(j\) 的取值范围。}
 \begin{equation*}
 f_i(x_1,\ldots,x_n)=b_i-\sum_{j=1}^{n}a_{ij}x_j\geqslant0,\qquad 1\leqslant i\leqslant m,
 \end{equation*}
@@ -788,11 +790,11 @@ x_j\geqslant0,\qquad j=1,2,\ldots,n,
 \begin{equation}\label{book:equation:7:3:3:1}
 f(x_1,\ldots,x_n)=\sum_{j=1}^{n}\pi_jx_j.
 \end{equation}
-在线性规划中，函数 \eqref{book:equation:7:3:3:1} 通常称为\Term{目标函数}{objective function}。使目标函数 \eqref{book:equation:7:3:3:1} 取到最大值的\Term{可行生产向量}{feasible production vector}称为利润\emph{最优}的生产向量。企业希望获得最大利润，即通过合理配置现有资源，得到最优生产向量。可见，这一问题是第 \ref{book:subsection:7:3:1} 小节所述问题的一个特例。
+在线性规划中，函数 \eqref{book:equation:7:3:3:1} 通常称为\Term{目标函数}{objective function}。使目标函数 \eqref{book:equation:7:3:3:1} 取到最大值的可行生产向量称为利润\emph{最优}的生产向量。企业希望获得最大利润，即通过合理配置现有资源，得到最优生产向量。可见，这一问题是第 \ref{book:subsection:7:3:1} 小节所述问题的一个特例。
 
 在进一步讨论一般线性规划问题的几何解释之前，先来看一个具体的经济实例。
 
-\BookStatementStart\BookStatementLabel{book:statement:7:3:example:unnumbered}{例}\textbf{\BookStatementHead{neutral}{例}。} 假设有一家名为 MBRB 的公司，生产机动艇和水上巴士两类产品，分别简称 MB 和 RB。公司有四类设备，产能各自固定，分别用于组装 MB、组装 RB、组装发动机及冲压金属板材。问题是，公司应当生产多少艘机动艇和多少艘水上巴士？\BookMarginHint{41}MB 或 RB 带来的利润取决于相应产品的市场价格以及公司的固定\CJKglue
+\BookStatementStart\BookStatementLabel{book:statement:7:3:example:unnumbered}{例}\textbf{\BookStatementHead{neutral}{例}。} 假设有一家名为 MBRB 的公司，生产机动艇和水上巴士两类产品，分别简称 MB 和 RB。公司有四类设备，产能各自固定，分别用于组装 MB、组装 RB、组装发动机及冲压金属板材。问题是，公司应当生产多少艘机动艇和多少艘水上巴士？\BookMarginHint{60}MB 或 RB 带来的利润取决于相应产品的市场价格以及公司的固定\CJKglue
 \OriginalAnchor{317}%
 成本。假设在合理的产量范围内，市场价格和平均可变生产成本（经济学中的两个常见概念）都不随产量变动。具体来说，设一艘机动艇的市场价格为 70 000 卢布，一艘水上巴士的市场价格为 125 000 卢布。MB 的平均可变生产成本为 65 500 卢布，RB 的平均可变生产成本为 120 000 卢布。
 
@@ -819,7 +821,7 @@ f(x_1,\ldots,x_n)=\sum_{j=1}^{n}\pi_jx_j.
 可行区域是闭多边形 \(OABCDE\)。图中虚线表示收益相同的产量组合。最优点 \(C\) 是两条斜约束线的交点，产量为 \((N_{mb},N_{rb})=(125/21,25/7)\)，扣除固定成本前的收益为每日 \(312500/7\) 卢布，约为 \(44\,642.86\) 卢布。\footnote{译者注。 原书先把产量舍入为 \((5.95,3.57)\)，因而误将最优收益写成 \(44\,625\) 卢布。目标函数是 \(C\) 处两条紧约束左端的正线性组合，因为 \(4500x+5000y=(1125/7)(12x+8y)+(2000/7)(9x+13y)\)。所以在这两条约束的可行交点取到最优值。}
 
 \OriginalAnchor{318}
-在上述例子中，目标函数 \eqref{book:equation:7:3:4:1} 在\Term{凸多边形}{convex polygon}的顶点 \(C\) 处取到最大值。下面将说明这是一个普遍现象。在线性规划的实际应用中，要靠具体算法求最优生产向量，可以手算，也可以用计算机计算。下面讨论这些算法所依据的几何原理。
+在上述例子中，目标函数 \eqref{book:equation:7:3:4:1} 在凸多边形的顶点 \(C\) 处取到最大值。下面将说明这是一个普遍现象。在线性规划的实际应用中，要靠具体算法求最优生产向量，可以手算，也可以用计算机计算。下面讨论这些算法所依据的几何原理。
 
 \refstepcounter{subsection}\label{book:subsection:7:3:3}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 基本几何概念}{3 基本几何概念}}
@@ -895,11 +897,13 @@ S=\{\dot{a}\mid f_i(\dot{a})\geqslant0;\;1\leqslant i\leqslant m\}
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
-\BookExerciseNumber{7.3.1}{\textbf{1.}} 证明每个\Term{有界多面体}{bounded polyhedron}都是其顶点集的凸包。
+\begin{BookExercises}
+\BookExerciseStart{1}{}{book:statement:7:3:exercise:1}证明每个有界多面体都是其顶点集的凸包。\BookMarginHint{61}
 
-\BookExerciseNumber{7.3.2}{\textbf{2.}} 利用习题 1 和第 \ref{book:chapter:4} 章第 \ref{book:section:4:3} 节的定理 \ref{book:statement:4:3:theorem:13}，证明有界多面体上的线性泛函在该多面体的某个顶点取到最大值。
+\BookExerciseStart{2}{}{book:statement:7:3:exercise:2}利用习题 1 和第 \ref{book:chapter:4} 章第 \ref{book:section:4:3} 节的定理 \ref{book:statement:4:3:theorem:13}，证明有界多面体上的线性泛函在该多面体的某个顶点取到最大值。
 
-\OriginalAnchor{321}
+\OriginalAnchor{321}%
+\end{BookExercises}
 \section[\BookHeading{非负矩阵}{非负矩阵}]{非负矩阵}
 \BookSectionLabel{book:section:7:4}
 \refstepcounter{subsection}\label{book:subsection:7:4:1}
@@ -918,9 +922,9 @@ y_j=x_j-\sum_{k=1}^{n}a_{jk}x_k
 \begin{equation}\label{book:equation:7:4:2:1}
 \mathbf{x}\geqslant\mathbf{0},\quad \mathbf{y}\geqslant\mathbf{0},\quad A\geqslant 0
 \end{equation}
-表示实分量（系数）均非负的向量和矩阵，简称为\emph{非负的}。若这些不等式均为严格不等式，就称这些向量和矩阵为\emph{正的}（勿与正定矩阵混淆）。
+表示实分量（系数）均非负的向量和矩阵，分别称为非负向量和\Term{非负矩阵}{nonnegative matrix}。若这些不等式均为严格不等式，就称这些向量和矩阵为\emph{正的}（勿与正定矩阵混淆）。
 
-现在利用第 \ref{book:section:7:1} 节第 \ref{book:subsection:7:1:5} 小节关于矩阵（或与之等同的 \(\mathbb{R}^n\) 上的线性算子）的谱半径的初等结果。若 \(r(A)<1\)，取 \(r(A)<q<1\)，由谱半径公式，对充分大的 \(k\) 有 \(\|A^k\|\leqslant q^k\)。因此诺伊曼级数收敛。其部分和乘以 \(E-A\) 得 \(E-A^{k+1}\to E\)，故 \(E-A\) 是\Term{可逆矩阵}{invertible matrix}，且 \((E-A)^{-1}=\sum_{k\geqslant 0}A^k\)。按定义，\(A\) 是\Term{非负矩阵}{nonnegative matrix}，故任意幂 \(A^k\) 都是非负的，因此 \((E-A)^{-1}\) 也是非负矩阵。于是，满足矩阵关系式 \eqref{book:equation:7:4:1-prime:1} 的所求解 \(\mathbf{x}\geqslant 0\) 由下式给出\footnote{译者注。 原书只引了第 \ref{book:section:7:1} 节的例 \ref{book:statement:7:1:example:3}，其中的条件是 \(\|A\|<1\)。对实矩阵 \(A\)，这里的 \(r(A)\) 按所有复特征根的模计算。}
+现在利用第 \ref{book:section:7:1} 节第 \ref{book:subsection:7:1:5} 小节关于矩阵（或与之等同的 \(\mathbb{R}^n\) 上的线性算子）的谱半径的初等结果。若 \(r(A)<1\)，取 \(r(A)<q<1\)，由谱半径公式，对充分大的 \(k\) 有 \(\|A^k\|\leqslant q^k\)。因此诺伊曼级数收敛。其部分和乘以 \(E-A\) 得 \(E-A^{k+1}\to E\)，故 \(E-A\) 是可逆矩阵，且 \((E-A)^{-1}=\sum_{k\geqslant 0}A^k\)。按定义，\(A\) 是非负矩阵，故任意幂 \(A^k\) 都是非负的，因此 \((E-A)^{-1}\) 也是非负矩阵。于是，满足矩阵关系式 \eqref{book:equation:7:4:1-prime:1} 的所求解 \(\mathbf{x}\geqslant 0\) 由下式给出\footnote{译者注。 原书只引了第 \ref{book:section:7:1} 节的例 \ref{book:statement:7:1:example:3}，其中的条件是 \(\|A\|<1\)。对实矩阵 \(A\)，这里的 \(r(A)\) 按所有复特征根的模计算。}
 \begin{equation*}
 \mathbf{x}=(E-A)^{-1}\mathbf{y}.
 \end{equation*}
@@ -950,7 +954,7 @@ P=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}.
 \end{equation*}
 显然，\(^tP=P^{-1}\)。相似变换 \(A\mapsto P^{-1}AP\) 同时对矩阵 \(A\in M_n(\mathbb{R})\) 的行和列施行置换。
 
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:4:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}设 \(n>1\)，且存在一个\Term{置换矩阵}{permutation matrix} \(P\)，使得
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:4:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}设 \(n>1\)，且存在一个置换矩阵 \(P\)，使得
 \begin{equation*}
 P^{-1}AP=\begin{pmatrix}A_{11}&A_{12}\\0&A_{22}\end{pmatrix},
 \end{equation*}
@@ -994,7 +998,7 @@ A_{k1}&0&0&\ldots&0
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 随机矩阵}{3 随机矩阵}}
 \textbf{\thesubsection\quad 随机矩阵}\quad 回顾下面的定义（见 [IA~I，第 2 章第 3 节习题 4]）。
 
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:4:definition:2}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}若矩阵 \(P=(p_{ij})\in M_n(\mathbb{R})\) 满足下列条件，就称它为\Term{随机矩阵}{stochastic matrix}。
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:4:definition:2}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}若矩阵 \(P=(p_{ij})\in M_n(\mathbb{R})\) 满足下列条件，就称它为随机矩阵。
 \begin{equation*}
 P\geqslant 0,\qquad \sum_{j=1}^{n}p_{ij}=1,\qquad i=1,2,\ldots,n.
 \end{equation*}
@@ -1066,7 +1070,7 @@ P^\infty=\lim_{k\to\infty}P^k.
 1/n&1/n&\ldots&1/n
 \end{pmatrix}.
 \end{equation*}
-行随机矩阵 \(P\) 把行\Term{概率向量}{probability vector} \(\mathbf x\) 映为行概率向量 \(\mathbf xP\)，因为 \(P\mathbf1=\mathbf1\)。若 \(P>0\)，则 \(\mathbf xP\) 的各分量均为正。设系统的状态为 \(s_1,\ldots,\allowbreak s_n\)，观测时刻为 \(t_0<t_1<\cdots\)，并以行向量 \(\mathbf p_k=[p_1(t_k),\ldots,\allowbreak p_n(t_k)]\) 表示各状态的无条件概率。假定给定当前状态 \(s_i\) 后，下一步转入 \(s_j\) 的条件概率为 \(p_{ij}\)，且与更早的历史及步数无关。因此 \(P=(p_{ij})\) 的各行和均为一。由全概率公式得\footnote{译者注。 原书混用了行随机矩阵与概率列向量，并遗漏了给定当前状态后转移概率与更早历史无关的条件。若改用 \(p_{ij}=\Pr(s_i\mid s_j)\)，所得矩阵为列随机矩阵，应左乘概率列向量。}
+行随机矩阵 \(P\) 把行概率向量 \(\mathbf x\) 映为行概率向量 \(\mathbf xP\)，因为 \(P\mathbf1=\mathbf1\)。若 \(P>0\)，则 \(\mathbf xP\) 的各分量均为正。设系统的状态为 \(s_1,\ldots,\allowbreak s_n\)，观测时刻为 \(t_0<t_1<\cdots\)，并以行向量 \(\mathbf p_k=[p_1(t_k),\ldots,\allowbreak p_n(t_k)]\) 表示各状态的无条件概率。假定给定当前状态 \(s_i\) 后，下一步转入 \(s_j\) 的条件概率为 \(p_{ij}\)，且与更早的历史及步数无关。因此 \(P=(p_{ij})\) 的各行和均为一。由全概率公式得\footnote{译者注。 原书混用了行随机矩阵与概率列向量，并遗漏了给定当前状态后转移概率与更早历史无关的条件。若改用 \(p_{ij}=\Pr(s_i\mid s_j)\)，所得矩阵为列随机矩阵，应左乘概率列向量。}
 \begin{equation*}
 p_j(t_k)=\sum_{i=1}^{n}p_i(t_{k-1})p_{ij}.
 \end{equation*}
@@ -1162,7 +1166,7 @@ y_1^2+y_2^2+\ldots+y_n^2<1,\tag{2'}
 \begin{equation}\label{book:equation:7:5:3:1}
 V_{\mathbf{e}}=\{\mathbf{x}\in V\mid f(\mathbf{e},\mathbf{x})=0\},
 \end{equation}
-其中 \(f\) 是与 \(q\) 极化对应的双线性型。因此 \(V_{\mathbf{e}}\) 是 \(\mathbf{e}\) 的\Term{伪正交补}{pseudo-orthogonal complement}。再令
+其中 \(f\) 是与 \(q\) 极化对应的双线性型。因此 \(V_{\mathbf{e}}\) 是 \(\mathbf{e}\) 的伪正交补。再令
 \begin{equation*}
 \mathbb{E}_{\mathbf{e}}=\mathbf{e}+V_{\mathbf{e}}.
 \end{equation*}
@@ -1206,7 +1210,7 @@ q(\mathcal{A}\mathbf{x})=q(\mathbf{x})\qquad\forall\mathbf{x}\in V.
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(\widetilde{\mathbf{c}}\)、\(\widetilde{\mathbf{e}}\) 是空间 \(\widetilde{\Lambda}\) 中任意两点。由前面的讨论，不妨设 \(q(\mathbf{c})=q(\mathbf{e})=-1\)。在向量超平面 \(V_{\mathbf{c}}\) 和 \(V_{\mathbf{e}}\) 中\CJKglue
 \OriginalAnchor{330}%
-根据式 \eqref{book:equation:7:5:3:1} 分别选取标准正交基 \((\mathbf{c}'_i)\)、\((\mathbf{e}'_i)\)，其中 \(1\leqslant i\leqslant n\)（分别关于内积 \((*\mid*)_{\mathbf{c}}\) 和 \((*\mid*)_{\mathbf{e}}\) 正交归一）。矩阵 \(F\) 是与 \(q\) 极化对应的双线性型的矩阵，在基 \((\mathbf{c},\mathbf{c}'_i)\)、\((\mathbf{e},\mathbf{e}'_i)\)（均为空间 \(V\) 的基）中具有同一形式 \(\operatorname{diag}(-1,1,1,\ldots,\allowbreak 1)\)。因此，线性算子 \(\mathcal{A}\) 若由等式 \(\mathcal{A}\mathbf{c}=\mathbf{e}\)、\(\mathcal{A}\mathbf{c}'_i=\mathbf{e}'_i\)（\(1\leqslant i\leqslant n\)）定义，显然是型 \(q\)（或 \(f\)）的自同构，即 \(\mathcal{A}\in O(q)\)。此时 \(\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{c}}=\widetilde{\mathcal{A}\mathbf{c}}=\widetilde{\mathbf{e}}\)，所以 \(\widetilde{\mathcal{A}}\) 是罗巴切夫斯基空间中把点 \(\widetilde{\mathbf{c}}\) 变为点 \(\widetilde{\mathbf{e}}\) 的运动。\BookProofEnd{}
+根据式 \eqref{book:equation:7:5:3:1} 分别选取规范正交基 \((\mathbf{c}'_i)\)、\((\mathbf{e}'_i)\)，其中 \(1\leqslant i\leqslant n\)（分别关于内积 \((*\mid*)_{\mathbf{c}}\) 和 \((*\mid*)_{\mathbf{e}}\) 正交归一）。矩阵 \(F\) 是与 \(q\) 极化对应的双线性型的矩阵，在基 \((\mathbf{c},\mathbf{c}'_i)\)、\((\mathbf{e},\mathbf{e}'_i)\)（均为空间 \(V\) 的基）中具有同一形式 \(\operatorname{diag}(-1,1,1,\ldots,\allowbreak 1)\)。因此，线性算子 \(\mathcal{A}\) 若由等式 \(\mathcal{A}\mathbf{c}=\mathbf{e}\)、\(\mathcal{A}\mathbf{c}'_i=\mathbf{e}'_i\)（\(1\leqslant i\leqslant n\)）定义，显然是型 \(q\)（或 \(f\)）的自同构，即 \(\mathcal{A}\in O(q)\)。此时 \(\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{c}}=\widetilde{\mathcal{A}\mathbf{c}}=\widetilde{\mathbf{e}}\)，所以 \(\widetilde{\mathcal{A}}\) 是罗巴切夫斯基空间中把点 \(\widetilde{\mathbf{c}}\) 变为点 \(\widetilde{\mathbf{e}}\) 的运动。\BookProofEnd{}
 
 下述定理给出了群 \(\widetilde{O(q)}\) 的一些信息。
 
@@ -1319,7 +1323,7 @@ S^{n-1}\colon y_1^2+y_2^2+\cdots+y_n^2=1
 \OriginalAnchor{333}
 其中 \(\Delta\) 是由关系式 \eqref{book:equation:7:5:7:1} 给出的函数。
 
-对数的底可取任意大于 \(1\) 的数，因为这只改变距离的尺度。根据已经证明的 \(\Delta\) 的性质，可得\Term{罗巴切夫斯基度量}{Lobachevsky metric} \(\rho\) 的下列性质。
+对数的底可取任意大于 \(1\) 的数，因为这只改变距离的尺度。根据已经证明的 \(\Delta\) 的性质，可得罗巴切夫斯基度量 \(\rho\) 的下列性质。
 
 \BookHangingLabel{0}{1)}\(\rho(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2)=\rho(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)\quad\forall\,\widetilde{\mathcal{A}}\in\widetilde{O(q)}\)。
 
@@ -1329,7 +1333,7 @@ S^{n-1}\colon y_1^2+y_2^2+\cdots+y_n^2=1
 
 \BookHangingLabel{0}{4)}\(\rho(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_3)=\rho(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)+\rho(\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3)\)，条件是 \(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3\) 共线，且 \(\Phi_0(\widetilde{\mathbf{a}}_2)\) 位于 \(\Phi_0(\widetilde{\mathbf{a}}_1)\) 和 \(\Phi_0(\widetilde{\mathbf{a}}_3)\) 之间。
 
-证明最后一条，只需验证等式\BookMarginHint{42}
+证明最后一条，只需验证等式\BookMarginHint{62}
 \begin{equation*}
 \Delta(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_3)=
 \Delta(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)\cdot
@@ -1350,7 +1354,7 @@ S^{n-1}\colon y_1^2+y_2^2+\cdots+y_n^2=1
 
 仍设 \(\text{\BookOriginalScript{У}}\) 是顶点为 \(\widetilde{\mathbf{e}}\) 的角，\(\widetilde{\mathcal{A}}\) 是任意罗巴切夫斯基运动，并令 \(\text{\BookOriginalScript{У}}'=\widetilde{\mathcal{A}}(\text{\BookOriginalScript{У}})\)。按定义，\(\widetilde{\Lambda}\) 中角 \(\text{\BookOriginalScript{У}}'\) 的大小就是 \(\mathbb{E}\) 中的大小，即在仿射坐标卡中量得的 \(\widetilde{\mathcal{A}}'(\text{\BookOriginalScript{У}}')\) 的欧几里得角度。其中 \(\widetilde{\mathcal{A}}'\) 是一个 \(\widetilde{\Lambda}\) 的运动，把顶点 \(\widetilde{\mathcal{A}}\widetilde{\mathbf{e}}\)（角 \(\text{\BookOriginalScript{У}}'\) 的顶点）映到 \(\widetilde{\mathbf{e}}_0\)。因此运动 \(\widetilde{\mathcal{A}}'\widetilde{\mathcal{A}}\) 把 \(\widetilde{\mathbf{e}}\) 映到 \(\widetilde{\mathbf{e}}_0\)，角 \(\text{\BookOriginalScript{У}}\) 的大小等于在仿射坐标卡中测得的 \((\widetilde{\mathcal{A}}'\widetilde{\mathcal{A}})(\text{\BookOriginalScript{У}})\) 的大小。因为 \((\widetilde{\mathcal{A}}'\widetilde{\mathcal{A}})(\text{\BookOriginalScript{У}})=\widetilde{\mathcal{A}}'(\widetilde{\mathcal{A}}(\text{\BookOriginalScript{У}}))=\widetilde{\mathcal{A}}'(\text{\BookOriginalScript{У}}')\)，所以角的大小在罗巴切夫斯基运动下不变。\footnote{译者注。 原书将变换后角的顶点仍写为 \(\widetilde e\)，遗漏了 \(\widetilde{\mathcal A}\) 的作用。}
 
-在欧几里得空间中成立的任一关于共顶点角的命题，在罗巴切夫斯基空间中也成立。特别地，\Term{平角}{straight angle}等于 \(\pi\)。\allowbreak
+在欧几里得空间中成立的任一关于共顶点角的命题，在罗巴切夫斯基空间中也成立。特别地，平角等于 \(\pi\)。\allowbreak
 \OriginalAnchor{334}%
 若角 \(\dot{p}\dot{q}\dot{r}\) 和 \(\dot{r}\dot{q}\dot{s}\) 共面，且共有边 \(\dot{q}\dot{r}\)，该边介于 \(\dot{q}\dot{p}\) 和 \(\dot{q}\dot{s}\) 之间，则两角之和等于角 \(\dot{p}\dot{q}\dot{s}\)。
 
@@ -1362,7 +1366,7 @@ f(x)=\log\frac{1-x}{1+x}
 \end{equation*}
 给出 \(\widetilde{\Lambda}\) 到实直线的满射，其中 \(\widetilde{\Lambda}\) 中的距离变为欧几里得距离，\(\widetilde{\Lambda}\) 中的运动变为欧几里得运动。
 
-我们稍详细地讨论二维罗巴切夫斯基空间。由第 \ref{book:chapter:4} 章可知，欧几里得平面上以 \(\dot{e}\) 为不动点的任一运动，或者是绕 \(\dot{e}\) 旋转某个角度，或者是关于一条经过 \(\dot{e}\) 的直线的反射。相应的术语也适用于\Term{罗巴切夫斯基平面}{Lobachevsky plane}。
+我们稍详细地讨论二维罗巴切夫斯基空间。由第 \ref{book:chapter:4} 章可知，欧几里得平面上以 \(\dot{e}\) 为不动点的任一运动，或者是绕 \(\dot{e}\) 旋转某个角度，或者是关于一条经过 \(\dot{e}\) 的直线的反射。相应的术语也适用于罗巴切夫斯基平面。
 
 下列命题也同样成立。
 
@@ -1396,9 +1400,9 @@ f(x)=\log\frac{1-x}{1+x}
 
 与欧几里得几何中一样，垂线的唯一性由第 \hyperref[ref:lobachevsky-exterior-angle]{3} 条性质得出。\BookProofEnd{}
 
-由 6) 不难看出，垂线段比斜线段短。作为练习，请在 \(\widetilde{\Lambda}\) 中求点 \((a,b)\)（位于圆盘 \(x^2+y^2<1\) 内）到 \(x\) 轴的距离，再写出到 \(x\) 轴距离相同的点的轨迹方程。\BookMarginHint{43}
+由 6) 不难看出，垂线段比斜线段短。作为练习，请在 \(\widetilde{\Lambda}\) 中求点 \((a,b)\)（位于圆盘 \(x^2+y^2<1\) 内）到 \(x\) 轴的距离，再写出到 \(x\) 轴距离相同的点的轨迹方程。\BookMarginHint{63}
 
-因此，二维欧几里得几何中的许多定理，在二维罗巴切夫斯基几何中也成立。欧几里得平面上关于图形构形的所有定理，都由少数几条公理推出。这些公理表述点和直线最简单的性质，例如过任意两点有且仅有一条直线，直线上任取三点，有且仅有一点位于另外两点之间。可以逐条考察其中哪些公理在罗巴切夫斯基几何中依然成立。若每条公理都成立，由它们逻辑地推出的欧几里得几何中的所有定理，在罗巴切夫斯基几何中便也都成立。然而，罗巴切夫斯基几何遵循欧几里得几何的所有公理，只有\Term{平行公理}{parallel postulate}例外。平行公理说，过一点 \(\dot{e}\)，若该点不在直线 \(\ell\) 上，至多能作一条不与 \(\ell\) 相交的直线。但从图 \ref{book:figure:26} 可以看到，平行公理在罗巴切夫斯基几何中不成立。因此，通常的证明依赖这条公理的定理，在罗巴切夫斯基几何中可能不成立。罗巴切夫斯基几何的存在及其无矛盾性，说明平行公理无法从欧几里得几何的其余公理推出。
+因此，二维欧几里得几何中的许多定理，在二维罗巴切夫斯基几何中也成立。欧几里得平面上关于图形构形的所有定理，都由少数几条公理推出。这些公理表述点和直线最简单的性质，例如过任意两点有且仅有一条直线，直线上任取三点，有且仅有一点位于另外两点之间。可以逐条考察其中哪些公理在罗巴切夫斯基几何中依然成立。若每条公理都成立，由它们逻辑地推出的欧几里得几何中的所有定理，在罗巴切夫斯基几何中便也都成立。然而，罗巴切夫斯基几何遵循欧几里得几何的所有公理，只有平行公理例外。平行公理说，过一点 \(\dot{e}\)，若该点不在直线 \(\ell\) 上，至多能作一条不与 \(\ell\) 相交的直线。但从图 \ref{book:figure:26} 可以看到，平行公理在罗巴切夫斯基几何中不成立。因此，通常的证明依赖这条公理的定理，在罗巴切夫斯基几何中可能不成立。罗巴切夫斯基几何的存在及其无矛盾性，说明平行公理无法从欧几里得几何的其余公理推出。
 
 下面是一条体现罗巴切夫斯基几何与欧几里得几何区别的定理。
 
@@ -1568,7 +1572,7 @@ cA+dC=(c-d)A+d(A+C),\\
 cB+dD=(a-d)(A-D)-(a-c)(A+B)+a(B+D)-(c-d)A
 \end{gathered}
 \end{equation*}
-可以看出，两个 \(2\times2\) 矩阵相乘时，元素任意（元素本身也可以是矩阵），只做 \(7\) 次乘法即可（通常需 \(8\) 次），代价是加法增至 \(18\) 次（通常为 \(4\) 次）。把 \(n=2^k\) 阶矩阵各分为四个 \(2^{k-1}\times 2^{k-1}\) 的块，应用同一方法，再对 \(k\) 作简单归纳，不难证明乘积可用 \(7^k\) 次乘法和 \(6(7^k-4^k)\) 次加法求出。\BookMarginHint{44}现在令 \(n\) 为任意大的自然数。在 \(n\) 阶矩阵中补零，把阶数向上补到最小的 \(2^k\)，可知两矩阵相乘只需 \(O(n^{\log_2 7})\) 次运算，其中 \(\log_2 7\approx 2.81\)（V. Strassen，1969 年）。
+可以看出，两个 \(2\times2\) 矩阵相乘时，元素任意（元素本身也可以是矩阵），只做 \(7\) 次乘法即可（通常需 \(8\) 次），代价是加法增至 \(18\) 次（通常为 \(4\) 次）。把 \(n=2^k\) 阶矩阵各分为四个 \(2^{k-1}\times 2^{k-1}\) 的块，应用同一方法，再对 \(k\) 作简单归纳，不难证明乘积可用 \(7^k\) 次乘法和 \(6(7^k-4^k)\) 次加法求出。\BookMarginHint{64}现在令 \(n\) 为任意大的自然数。在 \(n\) 阶矩阵中补零，把阶数向上补到最小的 \(2^k\)，可知两矩阵相乘只需 \(O(n^{\log_2 7})\) 次运算，其中 \(\log_2 7\approx 2.81\)（V. Strassen，1969 年）。
 
 后来，科珀史密斯（Don Coppersmith）和维诺格拉德（Shmuel Winograd，1982 年）证明，只需 \(O(n^{2.50})\) 次运算。以下猜想仍未解决。
 
@@ -1602,7 +1606,7 @@ cB+dD=(a-d)(A-D)-(a-c)(A+B)+a(B+D)-(c-d)A
 \begin{equation*}
 \mathcal{H}_0=\Bigl\langle\operatorname{diag}(\lambda_1,\ldots,\lambda_n)\Bigm|\sum\lambda_i=0\Bigr\rangle
 \end{equation*}
-是非退化的。该子空间由 \(\mathcal{L}\) 中的所有对角矩阵构成。对任何\Term{共轭子代数}{conjugate subalgebra}也有同样的结论
+是非退化的。该子空间由 \(\mathcal{L}\) 中的所有对角矩阵构成。对任何共轭子代数也有同样的结论
 \begin{equation*}
 \mathcal{H}=X^{-1}\mathcal{H}_0X,\qquad \det X\ne 0
 \end{equation*}
@@ -1617,16 +1621,16 @@ cB+dD=(a-d)(A-D)-(a-c)(A+B)+a(B+D)-(c-d)A
 \end{equation*}
 是适当选取的非奇异矩阵。由此提出以下问题。
 
-\textbf{问题。}\emph{能否选取这样的\Term{共轭矩阵}{conjugating matrix} \(X_i\)，使分解 \eqref{book:equation:7:6:1:1} 中的向量子空间 \(\mathcal{H}_i\) 两两正交？}
+\textbf{问题。}\emph{能否选取这样的共轭矩阵 \(X_i\)，使分解 \eqref{book:equation:7:6:1:1} 中的向量子空间 \(\mathcal{H}_i\) 两两正交？}
 
-若能做到，就称李代数 \(\mathcal{L}\) 有一个\textbf{正交分解}（orthogonal decomposition，简称 OD）。OD 的存在性关系到有限群和\Term{整格}{integral lattice}等理论中的应用。参见 Kostrikin A I, Tiep P H. Orthogonal decompositions and integral lattices[M]. Berlin: Walter de Gruyter, 1994.
+若能做到，就称李代数 \(\mathcal{L}\) 有一个\textbf{正交分解}（orthogonal decomposition，简称 OD）。OD 的存在性关系到有限群和整格等理论中的应用。参见 Kostrikin A I, Tiep P H. Orthogonal decompositions and integral lattices[M]. Berlin: Walter de Gruyter, 1994.
 
-\BookStatementStart\BookStatementLabel{book:statement:7:6:conjecture:unnumbered:p341}{猜想}\textbf{\BookStatementHead{neutral}{猜想}。}\emph{李代数 \(\mathcal{L}=\mathfrak{sl}(n,\mathbb{C})\) 存在 OD，当且仅当 \(n=p^k\) 是某个素数 \(p\) 的幂。}
+\BookStatementStart\BookStatementLabel{book:statement:7:6:conjecture:unnumbered:p341}{猜想}\textbf{\BookStatementHead{neutral}{猜想}。}\emph{李代数 \(\mathcal{L}=\mathfrak{sl}(n,\mathbb{C})\) 存在 OD，当且仅当 \(n=p^k\) 是某个素数 \(p\) 的幂。\BookMarginHint{65}}
 
 猜想的一个方向已经证明。对每个 \(n=p^k\) 都已经构造出 OD。尚需证明，当 \(n\neq p^k\) 时无法构造 OD。显然，\(n=6\) 是仍需证明或否定该猜想的最小整数。那么，是否存在 7 个两两正交的 5 维向量子空间 \(\mathcal{H}_i\)，使它们在 \(\mathfrak{sl}(6,\mathbb{C})\) 中满足条件 \eqref{book:equation:7:6:1:1}？这个问题看起来相当具体，却至今未能解决。
 
 \begin{quote}
-\textbf{译者注（截至 2026 年 12 月 1 日）}　2026 年的计算机辅助证明表明，\(\mathbb{C}^6\) 中两两互无偏的标准正交基至多有三组，且三组可以达到。 两组这样的基之间，任取各一单位向量，其内积的模平方恒为 \(1/6\)。 Jaswal 独立实现了带认证的计算，Cárdenes Wuttig 和 Tindall 又用拓扑与认证区间算术对这些基所构成的三元组作了完整分类。 对应到本书的问题，若每个卡当子代数都在同一共轭转置下封闭，则两两正交的卡当子代数至多有三个。 原题允许任意可逆共轭矩阵。 这一条件下的 \(n=6\) 个案和素数幂必要性仍是开放问题。 参见 Boykin 等，arXiv quant-ph/0506089、Jaswal，DOI 10.5281/zenodo.23255857、Cárdenes Wuttig 和 Tindall，arXiv 2611.06917.
+\textbf{译者注（截至 2026 年 12 月 1 日）}　2026 年的计算机辅助证明表明，\(\mathbb{C}^6\) 中两两互无偏的规范正交基至多有三组，且三组可以达到。 两组这样的基之间，任取各一单位向量，其内积的模平方恒为 \(1/6\)。 Jaswal 独立实现了带认证的计算，Cárdenes Wuttig 和 Tindall 又用拓扑与认证区间算术对这些基所构成的三元组作了完整分类。 对应到本书的问题，若每个卡当子代数都在同一共轭转置下封闭，则两两正交的卡当子代数至多有三个。 原题允许任意可逆共轭矩阵。 这一条件下的 \(n=6\) 个案和素数幂必要性仍是开放问题。 参见 Boykin 等，arXiv quant-ph/0506089、Jaswal，DOI 10.5281/zenodo.23255857、Cárdenes Wuttig 和 Tindall，arXiv 2611.06917.
 
 \end{quote}
 \refstepcounter{subsection}\label{book:subsection:7:6:3}
@@ -1664,7 +1668,7 @@ P3. \emph{存在四个点，其中任意三点均不共线。}
 
 [IA~III] 将证明，对任意素数 \(p\) 和任意正整数 \(k\)，都存在域 \(\mathbb{F}_q=GF(q)\)，其中有 \(q=p^k\) 个元素（当 \(k=1\) 时我们已经知道这一点）。若 \(V\) 是 \(\mathbb{F}_q\) 上的三维向量空间，则 \(\mathbb{F}_q\mathbb{P}^2=\mathbb{P}(V)\) 是\Term{德萨格射影平面}{Desarguesian projective plane}（见 [2]），其阶为 \(q\)。对某些 \(k>1\) 的素数幂 \(q=p^k\)，也存在 \(q\) 阶\Term{非德萨格射影平面}{non-Desarguesian projective plane}。最引人注目的是，迄今还未构造出任何阶为 \(n\neq p^k\) 的射影平面。\footnote{译者注。 原书未说明这里仅指某些素数幂阶。例如，四阶射影平面均为德萨格平面。}
 
-\BookStatementStart\BookStatementLabel{book:statement:7:6:conjecture:unnumbered:p342}{猜想}\textbf{\BookStatementHead{neutral}{猜想}。}\emph{任意\Term{有限射影平面}{finite projective plane}的阶都是某个素数 \(p\) 的幂。}
+\BookStatementStart\BookStatementLabel{book:statement:7:6:conjecture:unnumbered:p342}{猜想}\textbf{\BookStatementHead{neutral}{猜想}。}\emph{任意有限射影平面的阶都是某个素数 \(p\) 的幂。}
 
 这个猜想的表述与第 \ref{book:subsection:7:6:2} 小节的猜想相似，两者确实有某种潜在的联系，不过射影平面问题的历史更为悠久。已有成果仍相当有限。
 
@@ -1684,7 +1688,7 @@ P3. \emph{存在四个点，其中任意三点均不共线。}
 
 \emph{每组基 \(B_i\) 都可以重排，记为 \(B_i=(\mathbf{b}_{i1},\mathbf{b}_{i2},\ldots,\allowbreak \mathbf{b}_{in})\)，使向量组 \(C_j=(\mathbf{b}_{1j},\mathbf{b}_{2j},\ldots,\allowbreak \mathbf{b}_{nj})\)（\(1\leqslant j\leqslant n\)）也都是 \(V\) 的基。}
 
-换句话说，适当重排以后，矩阵 \(B=(\mathbf{b}_{ij})\) 的每一行和每一列都由一组基向量组成。只取 \(n=3\) 就得到一道小习题。\BookMarginHint{45}对任意 \(n\)，这个与\Term{不变量理论}{invariant theory}有关的猜想\CJKglue
+换句话说，适当重排以后，矩阵 \(B=(\mathbf{b}_{ij})\) 的每一行和每一列都由一组基向量组成。只取 \(n=3\) 就得到一道小习题。\BookMarginHint{66}对任意 \(n\)，这个与不变量理论有关的猜想\CJKglue
 \OriginalAnchor{343}%
 仍未得到证明。不过已经知道，在特征零的域上，对每个偶数 \(n\)，均可由下面的猜想 \ref{book:statement:7:6:conjecture:2} 推出猜想 \ref{book:statement:7:6:conjecture:1}。猜想 \ref{book:statement:7:6:conjecture:2} 涉及另一种由来已久的组合对象。\footnote{译者注。 原书遗漏了这个推论的域特征条件。在正特征下，同一论证要求拉丁方的符号和在基域中仍非零。}
 

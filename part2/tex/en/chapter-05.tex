@@ -335,17 +335,15 @@ This gives the desired equality \(\mu'=\mu\) because \(\mu'\) and \(\mu\) are po
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
-\begin{enumerate}
-\item 
-Assuming \(2s\geqslant r>0\), find the number of equivalence classes of noncentral quadratic functions on an \(n\)-dimensional real affine space.
+\begin{BookExercises}
+\BookExerciseStart{1}{}{book:statement:5:1:exercise:1}Assuming \(2s\geqslant r>0\), find the number of equivalence classes of noncentral quadratic functions on an \(n\)-dimensional real affine space.
 
-\item 
-Find \(C(Q)\) for the quadratic function \(Q\) over \(\mathbb{R}\) of the form
+\BookExerciseStart{2}{}{book:statement:5:1:exercise:2}Find \(C(Q)\) for the quadratic function \(Q\) over \(\mathbb{R}\) of the form
 
 \begin{equation*}
 x_1^2+2\sum_{1\leqslant i<j\leqslant n}x_ix_j+2\sum_{i=1}^nx_i+1.
 \end{equation*}
-\end{enumerate}
+\end{BookExercises}
 \section[\BookHeading{Quadrics in Affine and Euclidean Spaces}{Quadrics in Affine and Euclidean Spaces}]{Quadrics in Affine and Euclidean Spaces}
 \BookSectionLabel{book:section:5:2}
 \refstepcounter{subsection}\label{book:subsection:5:2:1}
@@ -756,6 +754,7 @@ which occurs in relativity theory, consists of two connected components lying in
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:5:2:exercise:1}Verify that in a three-dimensional affine space \(\mathbb{A}\) over \(\mathbb{R}\), any quadric can be given by one of the following equations in a suitable coordinate system.\footnote{Translator’s note. These are standard equations of positive quadratic rank. Entries 6, 9, and 16 all have empty real zero sets. Counting real point sets up to affine equivalence therefore gives fourteen nonempty classes and one empty class.}
 
 \begin{enumerate}
@@ -819,11 +818,11 @@ which occurs in relativity theory, consists of two connected components lying in
 \end{equation*}
 \BookExerciseContinue{}we call this a frame of \emph{principal directions} of the quadric \(S\) (recall the “principal axes” of a quadratic form). Find the principal directions of the following quadrics.
 
-\BookHangingLabel{2}{a)}\(2x^2+y^2-3z^2+12xy+4xz+8yz+18=0\);
+\BookExercisePart{a)}\(2x^2+y^2-3z^2+12xy+4xz+8yz+18=0\);
 
-\BookHangingLabel{2}{b)}\(6x^2+5y^2+7z^2+4xy-4xz-8x-10y+14z-6=0\).
+\BookExercisePart{b)}\(6x^2+5y^2+7z^2+4xy-4xz-8x-10y+14z-6=0\).
 
-\OriginalAnchor{236}
+\OriginalAnchor{236}%
 \BookExerciseStart{3}{}{book:statement:5:2:exercise:3}Exercise \hyperref[book:statement:3:3:exercise:8]{3.3.8}, on the extreme values of a real quadratic form \(q(\mathbf{x})\), can be given a more geometric interpretation. Recall that we are considering the values of \(q(\mathbf{v})\) for \(\|\mathbf{v}\|=1\), or equivalently, the values of \(q(\mathbf{v})/\|\mathbf{v}\|^2\). Suppose \(q\) has a positive value on the unit sphere. Verify that
 
 \begin{equation*}
@@ -848,7 +847,7 @@ x_1^2+5x_2^2+x_3^2+2x_1x_2+2x_2x_3+6x_1x_3-2x_1+6x_2+2x_3=0
 \BookExerciseStart{6}{}{book:statement:5:2:exercise:6}When do two hyperboloids have the same asymptotic cone as a subset of affine space?
 
 \BookExerciseStart{7}{}{book:statement:5:2:exercise:7}Which quadric does the Shukhov Tower in Moscow (Fig. \ref{book:figure:17}) resemble?
-
+\end{BookExercises}
 \section[\BookHeading{Projective spaces}{Projective spaces}]{Projective spaces}
 \BookSectionLabel{book:section:5:3}
 The development of projective geometry, especially in the first half of the nineteenth century, had a substantial influence on all of mathematics. We will touch on only a few facts about it and refer the reader to the textbook [2] and the specialist literature for details.
@@ -1616,6 +1615,7 @@ Theorem \ref{book:statement:5:3:theorem:5} now implies that \(\widetilde{\mathbf
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:5:3:exercise:1}The famous \emph{Hamming code} \(H\) of length 7 is based on the configuration of seven points and seven lines in the projective plane \(\mathbb{F}_2\mathbb{P}^2\) (\(7=2^2+2+1\)). This configuration is shown schematically in Fig. \ref{book:figure:21}.
 
 \BookExerciseContinue{}Every row of the incidence matrix \(J\) contains three ones, corresponding to the three points on a single line. Each row is also a codeword of \(H\) of weight 3. The codewords of weight 4 form the matrix \(\widetilde{J}\).
@@ -1641,7 +1641,7 @@ J=\begin{pmatrix}
 0&0&1&0&1&1&1
 \end{pmatrix}.
 \end{equation*}
-\OriginalAnchor{254}
+\OriginalAnchor{254}%
 \begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
 \BookNumberedDiagram{21}
 \end{minipage}\end{figure}
@@ -1654,22 +1654,22 @@ J=\begin{pmatrix}
 
 \BookExerciseContinue{}The matrix \(\widetilde{J}\) is obtained from \(J\) by replacing 0 with 1 and 1 with 0. There are 16 codewords in \(H\). We have listed 14 of them. The remaining two are \((0\,0\,0\,0\,0\,0\,0)\) and \((1\,1\,1\,1\,1\,1\,1)\).
 
-\BookHangingLabel{2}{a)}Verify that the code \(H\) is a four-dimensional vector subspace of \(\mathbb{F}_2^7\) defined by the linear system
+\BookExercisePart{a)}Verify that the code \(H\) is a four-dimensional vector subspace of \(\mathbb{F}_2^7\) defined by the linear system
 \begin{equation*}
 x_1+x_3+x_4+x_5=0,\qquad x_1+x_2+x_3+x_6=0,\qquad x_2+x_3+x_4+x_7=0
 \end{equation*}
 \BookExerciseContinue{a)}(In each equation, the variables are those in one of the three circles in Fig. \ref{book:figure:22}.)
 
-\BookHangingLabel{2}{b)}Prove that \(PGL(\mathbb{F}_2\mathbb{P}^2)\) is a nonabelian group of order 168 and can be realized by permutations of degree 7 acting on the set of points of the projective plane.
+\BookExercisePart{b)}Prove that \(PGL(\mathbb{F}_2\mathbb{P}^2)\) is a nonabelian group of order 168 and can be realized by permutations of degree 7 acting on the set of points of the projective plane.
 
-\BookHangingLabel{2}{c)}Prove that
+\BookExercisePart{c)}Prove that
 \begin{equation*}
 PGL(\mathbb{F}_2\mathbb{P}^2)=\operatorname{Aut}(H):=\{\sigma\in S_7\mid\sigma(H)=H\}.
 \end{equation*}
 \BookExerciseStart{2}{}{book:statement:5:3:exercise:2}Let \(\Pi=\mathbb{F}_2\mathbb{P}^2\) be the projective plane with seven points, and let \(\widetilde{p}\) and \(\widetilde{q}\) be two distinct points of \(\Pi\). How many automorphisms take \(\widetilde{p}\) to \(\widetilde{q}\)?
 
 \BookExerciseStart{3}{}{book:statement:5:3:exercise:3}Prove that over the field \(\mathbb{C}\) every projective transformation has at least one fixed point.
-
+\end{BookExercises}
 \section[\BookHeading{Quadrics in projective space}{Quadrics in projective space}]{Quadrics in projective space}
 \BookSectionLabel{book:section:5:4}
 \refstepcounter{subsection}\label{book:subsection:5:4:1}
@@ -1809,6 +1809,7 @@ has exactly one solution.
 \OriginalAnchor{259}
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:5:4:exercise:1}Verify that in \(\mathbb{RP}^3\) there are exactly eight projective equivalence classes of real zero sets of nonzero quadratic forms, including the empty set, degenerate quadrics, and double subspaces. In a suitable homogeneous coordinate system the representatives of these classes are given by the following equations.
 
 \begin{equation*}
@@ -1820,4 +1821,4 @@ has exactly one solution.
 \end{array}
 \end{equation*}
 \BookExerciseStart{2}{}{book:statement:5:4:exercise:2}Using Exercise \ref{book:statement:5:4:exercise:1} and Exercise \hyperref[book:statement:5:2:exercise:1]{5.2.1}, give the affine images of quadrics of types 1–3.
-
+\end{BookExercises}

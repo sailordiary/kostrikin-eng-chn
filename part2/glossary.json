@@ -1737,12 +1737,15 @@
     {
       "id": "minimal-polynomial",
       "source": "минимальный многочлен",
-      "zh": "最小多项式",
+      "zh": "极小多项式",
       "en": "minimal polynomial",
       "aliases": [
         "минимального многочлена"
       ],
-      "category": "term"
+      "category": "term",
+      "zh_aliases": [
+        "最小多项式"
+      ]
     },
     {
       "id": "monic-polynomial",
@@ -1976,13 +1979,18 @@
     {
       "id": "orthonormal-basis",
       "source": "ортонормированный базис",
-      "zh": "标准正交基",
+      "zh": "规范正交基",
       "en": "orthonormal basis",
       "aliases": [
         "ортонормированные базисы",
         "ортонормированного базиса"
       ],
-      "category": "term"
+      "category": "term",
+      "zh_aliases": [
+        "标准正交基",
+        "幺正基",
+        "单位正交基"
+      ]
     },
     {
       "id": "pairing",
@@ -6638,6 +6646,23 @@
       "en": "well-defined",
       "aliases": [],
       "category": "term"
+    },
+    {
+      "id": "principal-ideal-domain",
+      "source": "кольцо главных идеалов",
+      "zh": "主理想整环",
+      "en": "principal ideal domain",
+      "category": "term",
+      "aliases": []
+    },
+    {
+      "id": "group-commutator",
+      "source": "коммутатор элементов группы",
+      "zh": "换位子",
+      "en": "commutator",
+      "category": "term",
+      "aliases": [],
+      "zh_gloss_note": "群论"
     }
   ]
 }

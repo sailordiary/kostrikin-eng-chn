@@ -6,10 +6,22 @@
     "kind": "gap"
   },
   {
+    "page": 16,
+    "anchor": "在 \\(n > 4\\) 时不能用根式求解。",
+    "body": "\\textbf{阿贝尔–鲁菲尼定理}（Abel–Ruffini theorem）。这里讨论的是系数作为参数的一般方程。",
+    "kind": "name"
+  },
+  {
     "page": 19,
     "anchor": "如果能，板内各点的温度分布是否唯一？",
     "body": "先把边界温度取为零。若一个内点的温度绝对值非零且最大，平均关系迫使四邻与它同温。沿一个方向把同一温度传到边界，便得矛盾。故齐次系统只有零解，而系数矩阵是方阵，所以给定边界温度时解存在且唯一。",
     "kind": "prompt"
+  },
+  {
+    "page": 26,
+    "anchor": "也叫逐次消元法。",
+    "body": "\\textbf{LU 分解}（LU factorization）。方阵消元时若无须换行，将消元乘子存入单位下三角矩阵 \\(L\\)，即可将所得上三角矩阵 \\(U\\) 与 \\(L\\) 合成 \\(A=LU\\)。有换行时则写成 \\(PA=LU\\)，其中 \\(P\\) 是行置换矩阵。",
+    "kind": "gap"
   },
   {
     "page": 28,
@@ -30,6 +42,12 @@
     "kind": "prompt"
   },
   {
+    "page": 33,
+    "anchor": "借此更容易记住公式 \\eqref{book:equation:1:4:8:1}。",
+    "body": "\\textbf{萨吕斯法则}（\\mbox{Sarrus\\textquoteright{}s} rule）。六条对角线分别给出三阶行列式的三个正号项和三个负号项。",
+    "kind": "name"
+  },
+  {
     "page": 34,
     "anchor": "这些恒等式留给读者验证。",
     "body": "第一式两边都表示元素属于 \\(R\\)，且在 \\(S,T\\) 中至少属于一个。第二式两边都表示元素属于 \\(R\\)，或同时属于 \\(S\\) 和 \\(T\\)。",
@@ -40,6 +58,12 @@
     "anchor": "都成立，这很容易验证。",
     "body": "对任意 \\(x\\in X\\)，\\(e_X(x)=x\\)，故 \\((fe_X)(x)=f(x)\\)。又因 \\(f(x)\\in Y\\)，有 \\((e_Yf)(x)=f(x)\\)。",
     "kind": "prompt"
+  },
+  {
+    "page": 40,
+    "anchor": "上的纤维。",
+    "body": "把矩形 \\(X\\) 沿竖直方向投影到线段 \\(Y\\)，即 \\(f(u,v)=u\\)。映到 \\(b\\) 的点合成竖直线段 \\(f^{-1}(b)\\)。整个矩形就像一束并排的细丝，每根细丝对应一个点的原像，故称\\textbf{纤维}（fiber）。\\par\\smallskip\\centerline{\\input{images/tikz/margin-fiber-projection.tex}}",
+    "kind": "name"
   },
   {
     "page": 48,
@@ -84,6 +108,12 @@
     "kind": "prompt"
   },
   {
+    "page": 77,
+    "anchor": "见式 \\eqref{book:equation:2:2:3:1}。",
+    "body": "本定理又称\\textbf{鲁歇–卡佩利定理}（Rouché–Capelli theorem）。法语和西语文献还分别用 Rouché–Fontené 和 Rouché–Frobenius。",
+    "kind": "name"
+  },
+  {
     "page": 83,
     "anchor": "中的第二条分配律可用同样的方法验证。",
     "body": "把第 \\((i,j)\\) 项 \\(\\sum_k d_{ik}(a_{kj}+b_{kj})\\) 按实数的分配律拆成两和，分别是 \\(DA\\) 与 \\(DB\\) 的第 \\((i,j)\\) 项。",
@@ -114,10 +144,28 @@
     "kind": "prompt"
   },
   {
+    "page": 91,
+    "anchor": "可得第 \\(m\\) 个斐波那契数",
+    "body": "\\textbf{比内公式}（\\mbox{Binet\\textquoteright{}s} formula）。它用两个特征值的幂写出斐波那契数的通项。",
+    "kind": "name"
+  },
+  {
     "page": 96,
     "anchor": "抑或同时作这两次变换？",
     "body": "记原来两行为 \\(R,S\\)。按所列两种顺序，所得行对分别为 \\((R+S,R+2S)\\) 与 \\((2R+S,R+S)\\)。若各自都使用原来的行，则得到 \\((R+S,R+S)\\)。",
     "kind": "prompt"
+  },
+  {
+    "page": 97,
+    "anchor": "\\(r + s = n\\)。",
+    "body": "\\textbf{秩–零化度定理}（rank–nullity theorem）的矩阵形式。一般线性映射的形式见 [IA~II] 第 2 章第 1 节定理 4。",
+    "kind": "name"
+  },
+  {
+    "page": 99,
+    "anchor": "和任意 \\(s \\times n\\) 矩阵 \\(B\\)，都有",
+    "body": "\\textbf{西尔维斯特秩不等式}（\\mbox{Sylvester\\textquoteright{}s} rank inequality）。它用矩阵的秩和公共维数给出乘积秩的下界。",
+    "kind": "name"
   },
   {
     "page": 103,
@@ -126,10 +174,22 @@
     "kind": "gap"
   },
   {
+    "page": 104,
+    "anchor": "是矩阵 \\(A\\) 对应的一个数或表达式。",
+    "body": "\\textbf{莱布尼茨公式}（Leibniz formula）。展开式对全部置换求和，每项按置换的符号取正负。",
+    "kind": "name"
+  },
+  {
     "page": 105,
     "anchor": "仔细检查每一项的符号。这是个有益的练习。",
     "body": "先选第一、二行所用的两个列号，把这两个列号及余下两个列号分别按升序排列。六种选法各给出一个基本项，按列号序列的逆序数定号。各对列号内可分别交换或不交换，每交换一对就变号，恰得 \\(6\\cdot 4=24\\) 项。",
     "kind": "prompt"
+  },
+  {
+    "page": 121,
+    "anchor": "设 \\(X\\) 是 \\(n \\times k\\) 矩阵，\\(Y\\) 是 \\(k \\times n\\) 矩阵。证明",
+    "body": "\\textbf{西尔维斯特行列式定理}（\\mbox{Sylvester\\textquoteright{}s} determinant theorem）。两个单位矩阵的阶数分别与 \\(XY\\) 和 \\(YX\\) 相同。",
+    "kind": "name"
   },
   {
     "page": 127,
@@ -142,6 +202,12 @@
     "anchor": "本身也可以从这些条件推出。",
     "body": "把各行按标准基展开，多线性给出所有乘积。有重复基向量的项为零，其余项由反对称性和 \\(\\mathcal D(E)=1\\) 定号，得到式 (3)。转置后把求和中的置换换成其逆，符号不变，故行列式不变。",
     "kind": "prompt"
+  },
+  {
+    "page": 130,
+    "anchor": "\\(\\det A \\neq 0\\) 时，有",
+    "body": "\\textbf{舒尔补行列式公式}（\\mbox{Schur\\textquoteright{}s} determinant formula）。第一式中的 \\(D-CA^{-1}B\\) 是块 \\(A\\) 的舒尔补。",
+    "kind": "name"
   },
   {
     "page": 131,
@@ -180,6 +246,18 @@
     "kind": "prompt"
   },
   {
+    "page": 165,
+    "anchor": "都有 \\(px = 0\\)。证明此时",
+    "body": "英语里戏称 \\(m=1\\) 的等式为 \\textbf{\\mbox{freshman\\textquoteright{}s} dream}。它在特征 \\(p\\) 的交换环中成立，表达弗罗贝尼乌斯映射的可加性。",
+    "kind": "name"
+  },
+  {
+    "page": 166,
+    "anchor": "\\(1 - ba\\)可逆。",
+    "body": "\\textbf{雅各布森引理}（\\mbox{Jacobson\\textquoteright{}s} lemma）。它还给出 \\(1-ba\\) 的逆元 \\(1+b(1-ab)^{-1}a\\)。",
+    "kind": "name"
+  },
+  {
     "page": 176,
     "anchor": "是域\\(\\mathbb{Q}(\\sqrt{d})\\)的一个自同构，类似于复共轭。",
     "body": "由式 (18)，把 \\(\\sqrt d\\) 换成 \\(-\\sqrt d\\) 与加法、乘法相容，且保持 \\(1\\)。换两次即得原式，所以映射可逆。",
@@ -210,6 +288,12 @@
     "kind": "prompt"
   },
   {
+    "page": 195,
+    "anchor": "可以求出\\(u, v \\in K\\)，使得",
+    "body": "\\textbf{贝祖等式}（\\mbox{Bézout\\textquoteright{}s} identity）。最大公因子可写成原来两个元素的线性组合。",
+    "kind": "name"
+  },
+  {
     "page": 196,
     "anchor": "读者不难将定理 \\ref{book:statement:5:3:theorem:3} 推广到欧几里得整环中的任意有限个元素。",
     "body": "先取前两个元素的最大公因子，再与下一个元素求最大公因子，依次做下去，保留的恰是全部元素的公因子。最小公倍数照样迭代。逐次代回二元贝祖等式，可将最后的最大公因子写成原元素的线性组合。",
@@ -234,6 +318,12 @@
     "kind": "gap"
   },
   {
+    "page": 236,
+    "anchor": "\\(r = \\frac{A}{|a_{0}|} + 1\\)。",
+    "body": "\\textbf{柯西根界}（\\mbox{Cauchy\\textquoteright{}s} root bound）。在这个半径之外，首项支配其余项，故所有根都在闭圆盘内。",
+    "kind": "name"
+  },
+  {
     "page": 249,
     "anchor": "全部成立。",
     "body": "区间不含 \\(0\\)，所以 \\(f_2=-x^n/n!\\) 无根，且按选取两端都不是 \\(f_0\\) 的根。若 \\(f_1(c)=0\\)，则 \\(f_2(c)=-f_0(c)\\ne0\\)。若 \\(f_0(c)=0\\)，则 \\(f_1(c)=f_2(c)\\ne0\\)，此时 \\(f_0(x)f_1(x)/(x-c)\\) 趋于 \\(f_1(c)^2>0\\)，得 iv)。",
@@ -246,9 +336,39 @@
     "kind": "gap"
   },
   {
+    "page": 254,
+    "anchor": "区分等模根还需其他步骤。",
+    "body": "书中的罗巴切夫斯基法在数值分析文献中也称\\textbf{格雷费迭代}（Graeffe iteration）。其基本步骤是将各根平方。",
+    "kind": "name"
+  },
+  {
     "page": 255,
     "anchor": "其余情形留给读者自行分析。",
     "body": "记 \\(N(x)\\) 为牛顿迭代的下一点。若 \\(x\\ne c\\)，泰勒公式给出 \\(N(x)-c\\) 与 \\(f''(\\xi)/f'(x)\\) 同号，其中 \\(\\xi\\) 在 \\(x,c\\) 之间。故两阶导数同号时下一点在根右侧，异号时在左侧。",
     "kind": "prompt"
+  },
+  {
+    "page": 256,
+    "anchor": "的一个根。",
+    "body": "\\textbf{有理根定理}（rational root theorem）。根写成既约分数时，分子整除常数项，分母整除首项系数。",
+    "kind": "name"
+  },
+  {
+    "page": 260,
+    "anchor": "这种归约有时会增加变量的个数\\(n\\)。",
+    "body": "这是雅可比猜想的\\textbf{三次齐次降阶}，见 Bass、Connell 与 Wright，\\emph{Bull. Amer. Math. Soc.} 7（1982），287–330。 Yagzhev 也独立得到此归约。",
+    "kind": "name"
+  },
+  {
+    "page": 262,
+    "anchor": "它也包含该多项式导数的所有零点。",
+    "body": "这是\\textbf{高斯–卢卡斯定理}（Gauss–Lucas theorem）的圆盘推论。一般而言，导数的零点位于原多项式零点的凸包内。",
+    "kind": "name"
+  },
+  {
+    "page": 262,
+    "anchor": "次数为\\(n\\)的复系数多项式，且\\(f(0)=0\\)、\\(f'(0)\\neq 0\\)，则",
+    "body": "\\textbf{斯梅尔中值猜想}（\\mbox{Smale\\textquoteright{}s} mean value conjecture）的精确常数版本。现状见本节第（b）项译者注。",
+    "kind": "name"
   }
 ]

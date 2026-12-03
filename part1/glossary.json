@@ -2332,12 +2332,15 @@
     {
       "id": "unique-factorization-domain",
       "source": "факториальное кольцо",
-      "zh": "唯一分解整环",
+      "zh": "唯一因子分解整环",
       "en": "unique factorization domain",
       "category": "term",
       "aliases": [
         "кольцо с однозначным разложением на простые множители",
         "факториальном кольце"
+      ],
+      "zh_aliases": [
+        "唯一分解整环"
       ]
     },
     {

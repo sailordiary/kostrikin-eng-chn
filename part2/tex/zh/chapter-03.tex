@@ -1,7 +1,7 @@
 \chapter[\BookHeading{带内积的向量空间}{带内积的向量空间}]{带内积的向量空间}
 \label{book:chapter:3}
 \OriginalAnchor{103}
-我们在第 \ref{book:chapter:1} 章研究双线性型理论，目的之一是从一般的向量空间过渡到性质更丰富、或许也更熟悉的\Term{度量空间}{metric space}。三维几何之所以有如此丰富的结论，很大程度上得益于向量代数中引入的两个概念，即向量的长度和两个向量的夹角。线性是一种纯定性的性质，与基域的选取无关。当我们转而考察向量空间中各对象之间的定量关系时，主要考察两个标量域 \(\mathbb{R}\) 和 \(\mathbb{C}\)。复向量空间的几何既十分重要，又涉及一类新的型，所以下面单独讨论。
+我们在第 \ref{book:chapter:1} 章研究双线性型理论，目的之一是从一般的向量空间过渡到性质更丰富、或许也更熟悉的度量空间。三维几何之所以有如此丰富的结论，很大程度上得益于向量代数中引入的两个概念，即向量的长度和两个向量的夹角。线性是一种纯定性的性质，与基域的选取无关。当我们转而考察向量空间中各对象之间的定量关系时，主要考察两个标量域 \(\mathbb{R}\) 和 \(\mathbb{C}\)。复向量空间的几何既十分重要，又涉及一类新的型，所以下面单独讨论。
 
 \section[\BookHeading{欧几里得向量空间}{欧几里得向量空间}]{欧几里得向量空间}
 \BookSectionLabel{book:section:3:1}
@@ -35,7 +35,7 @@
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:3:1:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 设实向量空间 \(V\) 上指定了一个对称双线性型 \((\mathbf{x},\mathbf{y})\mapsto(\mathbf{x}\mid\mathbf{y})\)。若相应的二次型 \(\mathbf{x}\mapsto(\mathbf{x}\mid\mathbf{x})\)（或简记为 \((\mathbf{x}\mid\mathbf{x})\)）是正定型，则称该空间为\Term{欧几里得向量空间}{Euclidean vector space}。
 
-一般地，\((\mathbf{x}\mid\mathbf{y})\) 是对称双线性型 \((*\mid *)\) 在向量 \(\mathbf{x},\mathbf{y}\in V\) 上的取值，称为这两个向量的内积。我们用 \((\mathbf{x}\mid\mathbf{y})\) 代替通常的 \(f(\mathbf{x},\mathbf{y})\)，是为了强调，这里选定了其中一个型，并以此定义欧几里得向量空间。既然要用 \((\mathbf{x}\mid\mathbf{y})\) 引入长度和夹角的概念，选定内积，类似于在直线上选定测量线段长度的单位。内积也常记为 \((\mathbf{x},\mathbf{y})\) 或 \(\langle\mathbf{x},\mathbf{y}\rangle\)。本书用 \((\mathbf{x},\mathbf{y})\) 表示一对向量（笛卡儿积 \(V\times V\) 的一个元素），用 \(\langle\mathbf{x},\mathbf{y}\rangle\) 表示由 \(\mathbf{x}\) 和 \(\mathbf{y}\) 张成的向量子空间。以后，我们把双线性型 \((*\mid *)\)（作为空间 \(\mathcal{L}_2(V,\mathbb{R})\) 的元素）与它在一般向量上的表达式 \((\mathbf{x}\mid\mathbf{y})\) 等同起来，其中向量 \(\mathbf{x}\) 和 \(\mathbf{y}\) 可任意选取。
+一般地，\((\mathbf{x}\mid\mathbf{y})\) 是对称双线性型 \((*\mid *)\) 在向量 \(\mathbf{x},\mathbf{y}\in V\) 上的取值，称为这两个向量的\Term{内积}{inner product}。我们用 \((\mathbf{x}\mid\mathbf{y})\) 代替通常的 \(f(\mathbf{x},\mathbf{y})\)，是为了强调，这里选定了其中一个型，并以此定义欧几里得向量空间。既然要用 \((\mathbf{x}\mid\mathbf{y})\) 引入长度和夹角的概念，选定内积，类似于在直线上选定测量线段长度的单位。内积也常记为 \((\mathbf{x},\mathbf{y})\) 或 \(\langle\mathbf{x},\mathbf{y}\rangle\)。本书用 \((\mathbf{x},\mathbf{y})\) 表示一对向量（笛卡儿积 \(V\times V\) 的一个元素），用 \(\langle\mathbf{x},\mathbf{y}\rangle\) 表示由 \(\mathbf{x}\) 和 \(\mathbf{y}\) 张成的向量子空间。以后，我们把双线性型 \((*\mid *)\)（作为空间 \(\mathcal{L}_2(V,\mathbb{R})\) 的元素）与它在一般向量上的表达式 \((\mathbf{x}\mid\mathbf{y})\) 等同起来，其中向量 \(\mathbf{x}\) 和 \(\mathbf{y}\) 可任意选取。
 
 因此，按照定义 \ref{book:statement:3:1:definition:1}，欧几里得向量空间是一个二元组 \((V,(*\mid *))\)，其中 \(V\) 是 \(\mathbb{R}\) 上的向量空间，\((*\mid *)\) 是 \(V\) 上固定的对称双线性型。我们再列出内积的基本性质。
 
@@ -79,7 +79,7 @@
 \begin{equation}\label{book:equation:3:1:5:1}
 \lambda^2(\mathbf{x}\mid\mathbf{x})-2\lambda(\mathbf{x}\mid\mathbf{y})+(\mathbf{y}\mid\mathbf{y})=(\lambda\mathbf{x}-\mathbf{y}\mid\lambda\mathbf{x}-\mathbf{y})\geqslant 0,
 \end{equation}
-其中 \(\lambda\) 为任意实数。固定向量 \(\mathbf{x},\mathbf{y}\in V\)，将式 \eqref{book:equation:3:1:5:1} 的左边看作\Term{二次三项式}{quadratic trinomial} \(f\)。由于 \(f(\lambda)\geqslant 0\) 对所有 \(\lambda\in\mathbb{R}\) 均成立，其\Term{判别式}{discriminant} \(D(f)=\bigl(2(\mathbf{x}\mid\mathbf{y})\bigr)^2-4(\mathbf{x}\mid\mathbf{x})\cdot(\mathbf{y}\mid\mathbf{y})\) 必须满足 \(D(f)\leqslant 0\)。于是
+其中 \(\lambda\) 为任意实数。固定向量 \(\mathbf{x},\mathbf{y}\in V\)，将式 \eqref{book:equation:3:1:5:1} 的左边看作二次三项式 \(f\)。由于 \(f(\lambda)\geqslant 0\) 对所有 \(\lambda\in\mathbb{R}\) 均成立，其判别式 \(D(f)=\bigl(2(\mathbf{x}\mid\mathbf{y})\bigr)^2-4(\mathbf{x}\mid\mathbf{x})\cdot(\mathbf{y}\mid\mathbf{y})\) 必须满足 \(D(f)\leqslant 0\)。于是
 \begin{equation}\label{book:equation:3:1:6:1}
 (\mathbf{x}\mid\mathbf{y})^2\leqslant(\mathbf{x}\mid\mathbf{x})\cdot(\mathbf{y}\mid\mathbf{y}).
 \end{equation}
@@ -114,11 +114,11 @@
 \begin{equation*}
 \mathbf{x}\perp\mathbf{y}\implies\|\mathbf{x}+\mathbf{y}\|^2=\|\mathbf{x}\|^2+\|\mathbf{y}\|^2
 \end{equation*}
-这就是\Term{勾股定理}{Pythagorean theorem}。在这里，这个初等几何结论由内积的形式性质推出。对于两两正交的向量 \(\mathbf{x},\mathbf{y},\mathbf{z},\mathbf{u},\ldots\)，勾股定理可以推广如下。
+这就是勾股定理。在这里，这个初等几何结论由内积的形式性质推出。对于两两正交的向量 \(\mathbf{x},\mathbf{y},\mathbf{z},\mathbf{u},\ldots\)，勾股定理可以推广如下。
 \begin{equation*}
 \|\mathbf{x}+\mathbf{y}+\mathbf{z}+\mathbf{u}+\ldots\|^2=\|\mathbf{x}\|^2+\|\mathbf{y}\|^2+\|\mathbf{z}\|^2+\|\mathbf{u}\|^2+\ldots
 \end{equation*}
-作为练习，请验证下式恒成立\BookMarginHint{14}
+作为练习，请验证下式恒成立\BookMarginHint{22}
 \begin{equation*}
 \|\mathbf{x}\|=\|\mathbf{y}\|\implies(\mathbf{x}+\mathbf{y})\perp(\mathbf{x}-\mathbf{y})
 \end{equation*}
@@ -147,9 +147,9 @@
 \label{book:subsection:3:1:3}
 在带有内积 \eqref{book:equation:3:1:1:1} 的标准空间 \(\mathbb{R}^n\) 中，向量 \(\mathbf{e}_i=(0,\ldots,\allowbreak 1,\ldots,\allowbreak 0)\)（\(i=1,\ldots,\allowbreak n\)）两两正交，并构成一组基。这提示我们在任意欧几里得向量空间 \(V\) 中寻找同样具有这种性质的基。
 
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:3:1:definition:4}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 设 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是欧几里得向量空间 \(V\) 的一组基。若 \((\mathbf{e}_i\mid\mathbf{e}_j)=0\) 对于 \(i\ne j\) 均成立，其中 \(i,j=1,2,\ldots,\allowbreak n\)，就称它是\Term{正交基}{orthogonal basis}。若此外 \((\mathbf{e}_i\mid\mathbf{e}_i)=1\) 对 \(i=1,2,\ldots,\allowbreak n\) 均成立，则称它为\textbf{标准正交基}（orthonormal basis，也称\emph{单位正交基}）。
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:3:1:definition:4}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 设 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是欧几里得向量空间 \(V\) 的一组基。若 \((\mathbf{e}_i\mid\mathbf{e}_j)=0\) 对于 \(i\ne j\) 均成立，其中 \(i,j=1,2,\ldots,\allowbreak n\)，就称它是\Term{正交基}{orthogonal basis}。若此外 \((\mathbf{e}_i\mid\mathbf{e}_i)=1\) 对 \(i=1,2,\ldots,\allowbreak n\) 均成立，则称它为\textbf{规范正交基}（orthonormal basis，又称标准正交基或单位正交基）。
 
-换句话说，在标准正交基中，所有向量 \(\mathbf{e}_i\) 的长度都是 1。对任意一组正交基，将其中的每个向量 \(\mathbf{e}_i\) 单位化，就可得到一组标准正交基。
+换句话说，在规范正交基中，所有向量 \(\mathbf{e}_i\) 的长度都是 1。对任意一组正交基，将其中的每个向量 \(\mathbf{e}_i\) 单位化，就可得到一组规范正交基。
 
 注意下面这个几乎显然的事实。
 
@@ -171,7 +171,7 @@
 
 实际构造正交基时要用到定理 \ref{book:statement:3:1:theorem:4}。下面先证明这种基确实存在。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:1:theorem:5}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{任意 \(n\) 维欧几里得向量空间 \(V\) 都有标准正交基。}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:1:theorem:5}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{任意 \(n\) 维欧几里得向量空间 \(V\) 都有规范正交基。}
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}二次型 \(q\) 由下式给出
 \begin{equation*}
@@ -181,17 +181,17 @@ q(\mathbf{x})=(\mathbf{x}\mid\mathbf{x})=\|\mathbf{x}\|^2,
 \begin{equation*}
 q(\mathbf{x})=x_1^2+x_2^2+\ldots+x_n^2
 \end{equation*}
-\((\mathbf{x}=x_1\mathbf{e}_1+\ldots+x_n\mathbf{e}_n)\)。向量 \(\mathbf{x}\) 与 \(\mathbf{y}\) 的内积由式 \eqref{book:equation:3:1:1:1} 给出。这就是说，\((\mathbf{e}_i\mid\mathbf{e}_j)=\delta_{ij}\)，因此 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是一组标准正交基（也称归一正交基）。\BookProofEnd{}
+\((\mathbf{x}=x_1\mathbf{e}_1+\ldots+x_n\mathbf{e}_n)\)。向量 \(\mathbf{x}\) 与 \(\mathbf{y}\) 的内积由式 \eqref{book:equation:3:1:1:1} 给出。这就是说，\((\mathbf{e}_i\mid\mathbf{e}_j)=\delta_{ij}\)，因此 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是一组规范正交基（也称归一正交基）。\BookProofEnd{}
 
-注意，在标准正交基下，向量 \(\mathbf{x}\) 的坐标等于 \(\mathbf{x}\) 与相应基向量的内积
+注意，在规范正交基下，向量 \(\mathbf{x}\) 的坐标等于 \(\mathbf{x}\) 与相应基向量的内积
 \setcounter{equation}{9}\begin{equation}\label{book:equation:3:1:10:2}
 (\mathbf{x}\mid\mathbf{e}_i)=x_i.
 \end{equation}
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:3:1:definition:5}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}内积 \((\mathbf{x}\mid\mathbf{e})\)（其中 \(\mathbf{e}\) 是长度为 1 的单位向量）称为向量 \(\mathbf{x}\) 在直线 \(\langle\mathbf{e}\rangle_{\mathbb{R}}\) 上的\Term{投影}{projection}。
 
-因此，可以说，向量 \(\mathbf{x}\) 在标准正交基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 下的坐标，就是 \(\mathbf{x}\) 在各“坐标轴” \(\langle\mathbf{e}_i\rangle_{\mathbb{R}}\) 上的投影。实际构造标准正交基采用所谓的\Term{格拉姆–施密特正交化}{Gram–Schmidt orthogonalization}过程，这一过程见于\CJKglue
+因此，可以说，向量 \(\mathbf{x}\) 在规范正交基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 下的坐标，就是 \(\mathbf{x}\) 在各“坐标轴” \(\langle\mathbf{e}_i\rangle_{\mathbb{R}}\) 上的投影。实际构造规范正交基采用所谓的\Term{格拉姆–施密特正交化}{Gram–Schmidt orthogonalization}过程，这一过程见于\CJKglue
 \OriginalAnchor{109}%
-分析学和几何学的许多问题。先来看一个事实。与给定向量 \(\mathbf{v}\) 正交的所有向量构成一个向量子空间，称为 \(\mathbf{v}\) 的\Term{正交补}{orthogonal complement}。确实，若 \(\mathbf{x}\perp\mathbf{v}\)，\(\mathbf{y}\perp\mathbf{v}\)，即 \((\mathbf{x}\mid\mathbf{v})=(\mathbf{y}\mid\mathbf{v})=0\)，则有
+分析学和几何学的许多问题。先来看一个事实。与给定向量 \(\mathbf{v}\) 正交的所有向量构成一个向量子空间，称为 \(\mathbf{v}\) 的正交补。确实，若 \(\mathbf{x}\perp\mathbf{v}\)，\(\mathbf{y}\perp\mathbf{v}\)，即 \((\mathbf{x}\mid\mathbf{v})=(\mathbf{y}\mid\mathbf{v})=0\)，则有
 \begin{equation*}
 (\alpha\mathbf{x}+\beta\mathbf{y}\mid\mathbf{v})=\alpha(\mathbf{x}\mid\mathbf{v})+\beta(\mathbf{y}\mid\mathbf{v})=0\qquad\forall\alpha,\beta\in\mathbb{R}.
 \end{equation*}
@@ -199,7 +199,7 @@ q(\mathbf{x})=x_1^2+x_2^2+\ldots+x_n^2
 
 最后给出下面的定义。
 
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:3:1:definition:6}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}全体向量 \(\mathbf{x}\in V\) 中，与向量子空间 \(U\subset V\) 正交的那些构成向量子空间 \(U^\perp\)（因为条件 \(\mathbf{x}\perp U\) 是线性的），称为 \(U\) 的正交补。
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:3:1:definition:6}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}全体向量 \(\mathbf{x}\in V\) 中，与向量子空间 \(U\subset V\) 正交的那些构成向量子空间 \(U^\perp\)（因为条件 \(\mathbf{x}\perp U\) 是线性的），称为 \(U\) 的\Term{正交补}{orthogonal complement}。
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:1:theorem:6}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}（\textbf{正交化过程}，orthogonalization）。}\emph{设 \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m\) 是由 \(m\) 个线性无关的向量组成的向量组，位于欧几里得向量空间 \(V\) 中。}
 
@@ -221,7 +221,7 @@ q(\mathbf{x})=x_1^2+x_2^2+\ldots+x_n^2
 因此，取 \(\lambda_j=(\mathbf{e}_{k+1}\mid\mathbf{e}'_j)\)，就得到向量 \(\mathbf{v}\ne\mathbf{0}\)，它与 \(L'_k\) 正交。令 \(\mathbf{e}'_{k+1}=\mu\mathbf{v}\)，其中 \(\mu=\|\mathbf{v}\|^{-1}\)，便得到标准正交向量组 \(\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_{k+1}\)，并且 \(L_{k+1}=L'_{k+1}\)。最终得到所求的向量组 \(\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_m\)。\BookProofEnd{}
 
 \OriginalAnchor{110}
-\BookStatementStart\BookStatementLabel{book:statement:3:1:corollary:unnumbered:p110}{推论}\textbf{\BookStatementHead{result}{推论}。}\emph{有限维欧几里得向量空间 \(V\) 中的任意标准正交向量组都可以扩充为 \(V\) 的一组标准正交基。}\footnote{译者注。 原书遗漏了有限维条件。例如，在有限支撑序列空间中，坐标和为零的子空间的正交补是零。该子空间的标准正交基无法扩充为按有限线性组合张成全空间的标准正交基。}
+\BookStatementStart\BookStatementLabel{book:statement:3:1:corollary:unnumbered:p110}{推论}\textbf{\BookStatementHead{result}{推论}。}\emph{有限维欧几里得向量空间 \(V\) 中的任意标准正交向量组都可以扩充为 \(V\) 的一组规范正交基。}\footnote{译者注。 原书遗漏了有限维条件。例如，在有限支撑序列空间中，坐标和为零的子空间的正交补是零。该子空间的规范正交基无法扩充为按有限线性组合张成全空间的规范正交基。}
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}根据第 \ref{book:chapter:1} 章第 \ref{book:section:1:2} 节定理 \ref{book:statement:1:2:theorem:3}，可以把给定的标准正交向量组 \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m\) 扩充为一组基 \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m,\mathbf{e}_{m+1},\ldots,\allowbreak \mathbf{e}_n\)。对这组基施行定理 \ref{book:statement:3:1:theorem:6} 所述的正交化过程，保持前 \(m\) 个向量不变。\BookProofEnd{}
 
@@ -231,7 +231,7 @@ q(\mathbf{x})=x_1^2+x_2^2+\ldots+x_n^2
 \begin{equation}\label{book:equation:3:1:11:1}
 V=L\oplus L^\perp,\qquad L^{\perp\perp}=L.
 \end{equation}
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}在 \(L\) 中任取一组标准正交基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)\)。设 \(\mathbf{w}\in V\)。考虑向量
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}在 \(L\) 中任取一组规范正交基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m)\)。设 \(\mathbf{w}\in V\)。考虑向量
 \begin{equation*}
 \mathbf{v}=\mathbf{w}-\sum_{i=1}^m(\mathbf{w}\mid\mathbf{e}_i)\mathbf{e}_i.
 \end{equation*}
@@ -243,7 +243,7 @@ V=L\oplus L^\perp,\qquad L^{\perp\perp}=L.
 
 \subsection[\BookHeading{欧几里得向量空间的同构}{欧几里得向量空间的同构}]{欧几里得向量空间的同构}
 \label{book:subsection:3:1:4}
-我们已经看到，在欧几里得向量空间 \(V\) 中选定一组标准正交基，就可以把内积 \((\mathbf{x}\mid\mathbf{y})\) 写成式 \eqref{book:equation:3:1:1:1} 所给的标准内积形式。这实质上表明，空间 \(V\) 与 \(\mathbb{R}^n\) 在度量性质上无法区分。更准确的说法见下列定理。
+我们已经看到，在欧几里得向量空间 \(V\) 中选定一组规范正交基，就可以把内积 \((\mathbf{x}\mid\mathbf{y})\) 写成式 \eqref{book:equation:3:1:1:1} 所给的标准内积形式。这实质上表明，空间 \(V\) 与 \(\mathbb{R}^n\) 在度量性质上无法区分。更准确的说法见下列定理。
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:1:theorem:8}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{任意两个欧几里得向量空间 \(V\)、\(V'\)，若具有相同的有限维数，则彼此同构。也就是说，存在向量空间的同构映射 \(f\colon V\to V'\)（见第 \ref{book:chapter:1} 章第 \ref{book:section:1:2} 节第 \ref{book:subsection:1:2:3} 小节的定义），它保持}\CJKglue
 \OriginalAnchor{111}%
@@ -253,7 +253,7 @@ V=L\oplus L^\perp,\qquad L^{\perp\perp}=L.
 \end{equation}
 \emph{（\((*\mid *)'\) 是 \(V'\) 上的内积。）}
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}取标准正交基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 作为 \(V\) 的一组基，再取标准正交基 \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\) 作为 \(V'\) 的一组基。以下对应
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}取规范正交基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 作为 \(V\) 的一组基，再取规范正交基 \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\) 作为 \(V'\) 的一组基。以下对应
 \begin{equation*}
 f\colon\mathbf{x}=x_1\mathbf{e}_1+\ldots+x_n\mathbf{e}_n\mapsto\mathbf{x}'=x_1\mathbf{e}'_1+\ldots+x_n\mathbf{e}'_n,
 \end{equation*}
@@ -269,7 +269,7 @@ f\colon\mathbf{x}=x_1\mathbf{e}_1+\ldots+x_n\mathbf{e}_n\mapsto\mathbf{x}'=x_1\m
 \end{equation*}
 即 \((\mathbf{v}\mid *)\in V^*\)。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:1:theorem:9}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{设 \(V\) 有限维。映射 \(\Phi\colon\mathbf{v}\mapsto(\mathbf{v}\mid *)=\Phi_{\mathbf{v}}\) 是向量空间 \(V\) 与 \(V^*\) 之间的自然同构。在这一同构下，标准正交基 \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\)（属于欧几里得向量空间 \(V\)）与其对偶基 \(f_1,\ldots,\allowbreak f_n\)（属于空间 \(V^*\)）等同。}\footnote{译者注。 原书遗漏了有限维条件。例如，有限支撑序列空间上的线性泛函 \(x\mapsto\sum_jx_j\) 若由标准内积表示，就需要一个每个坐标都等于 \(1\) 的表示向量。}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:1:theorem:9}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{设 \(V\) 有限维。映射 \(\Phi\colon\mathbf{v}\mapsto(\mathbf{v}\mid *)=\Phi_{\mathbf{v}}\) 是向量空间 \(V\) 与 \(V^*\) 之间的自然同构。在这一同构下，规范正交基 \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\)（属于欧几里得向量空间 \(V\)）与其对偶基 \(f_1,\ldots,\allowbreak f_n\)（属于空间 \(V^*\)）等同。\BookMarginHint{23}}\footnote{译者注。 原书遗漏了有限维条件。例如，有限支撑序列空间上的线性泛函 \(x\mapsto\sum_jx_j\) 若由标准内积表示，就需要一个每个坐标都等于 \(1\) 的表示向量。}
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由于内积 \((\mathbf{v}\mid\mathbf{x})\) 关于 \(\mathbf{v}\) 是线性的，映射 \(\Phi\) 也是线性的。
 \begin{equation*}
@@ -282,7 +282,7 @@ f\colon\mathbf{x}=x_1\mathbf{e}_1+\ldots+x_n\mathbf{e}_n\mapsto\mathbf{x}'=x_1\m
 \Phi_{\mathbf{e}_i}=(\mathbf{e}_i\mid *)=\sum_{j=1}^n a_{ij}e^j,\qquad i=1,\ldots,n.
 \end{equation*}
 \OriginalAnchor{112}
-由于 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是标准正交基，所以
+由于 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是规范正交基，所以
 \begin{equation*}
 a_{ij}=\sum_{k=1}^{n}a_{ik}\delta_{jk}=\sum_{k=1}^{n}a_{ik}e^k(\mathbf{e}_j)=(\mathbf{e}_i\mid\mathbf{e}_j)=\delta_{ij},
 \end{equation*}
@@ -292,15 +292,15 @@ a_{ij}=\sum_{k=1}^{n}a_{ik}\delta_{jk}=\sum_{k=1}^{n}a_{ik}e^k(\mathbf{e}_j)=(\m
 \end{equation}
 这就证明了 \(\Phi\) 的满射性，因而它也是双射。等式 \eqref{book:equation:3:1:13:1} 同时证明了定理的最后一个断言。 \BookProofEnd{}
 
-因此，\emph{在欧几里得向量空间 \(V\) 中，每个向量 \(\mathbf{v}\in V\) 也可以看成一个线性泛函 \(\mathbf{v}\colon V\to\mathbb{R}\)。}在这一对应下，\(V\) 的标准正交基就是它自身的对偶基（互易基）。研究线性算子时，我们会用到这个自然同构（可与通常向量空间的同构 \(V\simeq V^{**}\) 比较）。要使同构 \(\Phi\) 成为定理 (\ref{book:statement:3:1:theorem:8}) 意义下的度量同构，只需在 \(V^*\) 上按下式定义内积
+因此，\emph{在欧几里得向量空间 \(V\) 中，每个向量 \(\mathbf{v}\in V\) 也可以看成一个线性泛函 \(\mathbf{v}\colon V\to\mathbb{R}\)。}在这一对应下，\(V\) 的规范正交基就是它自身的对偶基（互易基）。研究线性算子时，我们会用到这个自然同构（可与通常向量空间的同构 \(V\simeq V^{**}\) 比较）。要使同构 \(\Phi\) 成为定理 (\ref{book:statement:3:1:theorem:8}) 意义下的度量同构，只需在 \(V^*\) 上按下式定义内积
 \begin{equation*}
 \bigl((\mathbf{u}\mid *)\mid(\mathbf{v}\mid *)\bigr)^*:=(\mathbf{u}\mid\mathbf{v}).
 \end{equation*}
-内积的各条公理都成立（请验证）。\BookMarginHint{15}
+内积的各条公理都成立（请验证）。\BookMarginHint{24}
 
-\subsection[\BookHeading{标准正交基与正交矩阵}{标准正交基与正交矩阵}]{标准正交基与正交矩阵}
+\subsection[\BookHeading{规范正交基与正交矩阵}{规范正交基与正交矩阵}]{规范正交基与正交矩阵}
 \label{book:subsection:3:1:5}
-在欧几里得向量空间 \(V\) 中，标准正交基有特殊作用，所以自然要考察从一个标准正交基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 换到另一组标准正交基 \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\) 的公式。照例写出
+在欧几里得向量空间 \(V\) 中，规范正交基有特殊作用，所以自然要考察从一个规范正交基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 换到另一组规范正交基 \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\) 的公式。照例写出
 \begin{equation}\label{book:equation:3:1:14:1}
 \mathbf{e}'_j=a_{1j}\mathbf{e}_1+a_{2j}\mathbf{e}_2+\ldots+a_{nj}\mathbf{e}_n,\qquad 1\leqslant j\leqslant n,
 \end{equation}
@@ -338,11 +338,11 @@ a_{i1}a_{j1}+a_{i2}a_{j2}+\ldots+a_{in}a_{jn}=
 \end{equation*}
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:3:1:definition:7}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 满足等价条件 \eqref{book:equation:3:1:15:1}、\eqref{book:equation:3:1:15-prime:1}、\eqref{book:equation:3:1:16:1}、\eqref{book:equation:3:1:16-prime:1} 中任意一个的方阵 \(A=(a_{ij})\) 称为\Term{正交矩阵}{orthogonal matrix}。所有 \(n\) 阶正交矩阵组成的集合记作 \(O(n)\)。
 
-直接验证可知（后文还会讨论），\(O(n)\) 是一个群，称为\Term{正交群}{orthogonal group}。若 \(A\) 是任意正交矩阵，则向量组 \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\) 由标准正交基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 按公式 \eqref{book:equation:3:1:14:1} 得到时，也构成标准正交基。
+直接验证可知（后文还会讨论），\(O(n)\) 是一个群，称为\Term{正交群}{orthogonal group}。若 \(A\) 是任意正交矩阵，则向量组 \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\) 由规范正交基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 按公式 \eqref{book:equation:3:1:14:1} 得到时，也构成规范正交基。
 
 于是得到以下结论。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:1:theorem:10}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{从一个标准正交基到另一个标准正交基的换基矩阵是正交矩阵，任意正交矩阵都可以作为这样的换基矩阵。}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:1:theorem:10}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{从一个规范正交基到另一个规范正交基的换基矩阵是正交矩阵，任意正交矩阵都可以作为这样的换基矩阵。}
 
 由公式 \eqref{book:equation:3:1:14:1} 和这些向量的标准正交性，可以解释元素 \(a_{ij}\) 在正交矩阵 \(A\) 中的几何意义。事实上，
 \begin{equation}\label{book:equation:3:1:17:1}
@@ -380,7 +380,7 @@ x'_i=\sum_j a_{ji}x_j,\qquad i=1,2,\ldots,n.
 \begin{equation*}
 1=\operatorname{Pf}(J_0)=\operatorname{Pf}({}^t A\cdot J_0\cdot A)=(\det A)\operatorname{Pf}(J_0)=\det A.
 \end{equation*}
-直接验证即可看出，集合 \(\mathrm{Sp}(2m)\) 确实是一个群，即它对通常的运算 \((A,B)\mapsto AB\) 和 \(A\mapsto A^{-1}\) 封闭。\BookMarginHint{16}
+直接验证即可看出，集合 \(\mathrm{Sp}(2m)\) 确实是一个群，即它对通常的运算 \((A,B)\mapsto AB\) 和 \(A\mapsto A^{-1}\) 封闭。\BookMarginHint{25}
 
 当 \(m=1\) 时，我们有同构 \(\mathrm{Sp}(2)\cong\mathrm{SL}(2,\mathbb{R})\)。事实上，对于 \(\alpha,\beta,\gamma,\delta\in\mathbb{R}\)，从关系式
 \begin{equation*}
@@ -395,7 +395,7 @@ x'_i=\sum_j a_{ji}x_j,\qquad i=1,2,\ldots,n.
 \end{equation*}
 可得 \(\alpha\delta-\beta\gamma=1\)。 \BookProofEnd{}
 
-在第 \ref{book:subsection:3:1:5} 小节中，我们已经看到，正交群的元素与欧几里得向量空间的标准正交基之间存在双射。类似地，线性算子 \(\mathcal{A}\colon\mathbb{R}^{2m}\to\mathbb{R}^{2m}\) 是辛算子，当且仅当它把辛基映为辛基（而且任给一对辛基，总存在把一个映为另一个的算子）。
+在第 \ref{book:subsection:3:1:5} 小节中，我们已经看到，正交群的元素与欧几里得向量空间的规范正交基之间存在双射。类似地，线性算子 \(\mathcal{A}\colon\mathbb{R}^{2m}\to\mathbb{R}^{2m}\) 是辛算子，当且仅当它把辛基映为辛基（而且任给一对辛基，总存在把一个映为另一个的算子）。
 
 下面的定理说明，辛算子（辛矩阵）的谱具有若干有趣的性质。
 
@@ -437,33 +437,34 @@ x'_i=\sum_j a_{ji}x_j,\qquad i=1,2,\ldots,n.
 [\mathbf{x}\mid\mathbf{y}]=(\mathbf{x}\mid\mathcal{J}\mathbf{y}).
 \end{equation*}
 \OriginalAnchor{116}
-\([\mathbf{x}\mid\mathbf{y}]\) 的反对称性蕴含算子 \(\mathcal{J}\) 的反对称性。事实上，它在所选基下的矩阵就是 \(J_0\)。显然，\(\mathcal{J}\in\mathrm{Sp}(V)\) 且 \(\mathcal{J}^2=-\mathcal{E}\)。从几何上看，算子 \(\mathcal{J}\) 可视为在每个\Term{辛平面}{symplectic plane}（双曲平面）内旋转 \(\pi/2\)。
+\([\mathbf{x}\mid\mathbf{y}]\) 的反对称性蕴含算子 \(\mathcal{J}\) 的反对称性。事实上，它在所选基下的矩阵就是 \(J_0\)。显然，\(\mathcal{J}\in\mathrm{Sp}(V)\) 且 \(\mathcal{J}^2=-\mathcal{E}\)。从几何上看，算子 \(\mathcal{J}\) 可视为在每个辛平面（双曲平面）内旋转 \(\pi/2\)。
 
-若平面 \(\Pi\subset V\) 满足 \([\Pi\mid\Pi]=0\)，即 \([\mathbf{x}\mid\mathbf{y}]=0\ \forall\mathbf{x},\mathbf{y}\in\Pi\)（辛正交），则称它为\Term{全迷向平面}{null plane}。由算子 \(\mathcal{J}\) 的定义可知，平面 \(\Pi\) 是全迷向平面，当且仅当平面 \(\Pi\) 和 \(\mathcal{J}(\Pi)\) 在欧几里得意义下正交。由于 \(\mathcal{J}\) 是\Term{非奇异算子}{nonsingular operator}，故 \(\dim\Pi=\dim\mathcal{J}(\Pi)\)，因此 \(\Pi\) 在 \(V=\mathbb{R}^{2m}\) 中作为全迷向平面的维数不超过 \(m\)。\footnote{译者注。 原书将 \(\Pi\subset V\) 误作 \(\Pi\in V\)。}
+若平面 \(\Pi\subset V\) 满足 \([\Pi\mid\Pi]=0\)，即 \([\mathbf{x}\mid\mathbf{y}]=0\ \forall\mathbf{x},\mathbf{y}\in\Pi\)（辛正交），则称它为\Term{全迷向平面}{null plane}。由算子 \(\mathcal{J}\) 的定义可知，平面 \(\Pi\) 是全迷向平面，当且仅当平面 \(\Pi\) 和 \(\mathcal{J}(\Pi)\) 在欧几里得意义下正交。由于 \(\mathcal{J}\) 是非奇异算子，故 \(\dim\Pi=\dim\mathcal{J}(\Pi)\)，因此 \(\Pi\) 在 \(V=\mathbb{R}^{2m}\) 中作为全迷向平面的维数不超过 \(m\)。\footnote{译者注。 原书将 \(\Pi\subset V\) 误作 \(\Pi\in V\)。}
 
-算子 \(\mathcal{J}\) 满足条件 \(\mathcal{J}^2=-\mathcal{E}\)，因此还可以在辛空间 \(V\) 上引入\Term{复结构}{complex structure}。§ \ref{book:section:3:4} 将说明这是什么意思。
+算子 \(\mathcal{J}\) 满足条件 \(\mathcal{J}^2=-\mathcal{E}\)，因此还可以在辛空间 \(V\) 上引入复结构。§ \ref{book:section:3:4} 将说明这是什么意思。
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
-\BookExerciseNumber{3.1.1}{\textbf{1.}} 在空间 \(P_3\) 中，实多项式 \(f(t)\) 的次数均 \(<3\)。两向量 \(1,t\) 关于 \((f\mid g)=\int_{-1}^{1}f(t)g(t)\,dt\) 定义的内积彼此正交。这里所用的内积是式 \eqref{book:equation:3:1:2:1} 的特例。求下列两项。
+\begin{BookExercises}
+\BookExerciseStart{1}{}{book:statement:3:1:exercise:1}在空间 \(P_3\) 中，实多项式 \(f(t)\) 的次数均 \(<3\)。两向量 \(1,t\) 关于 \((f\mid g)=\int_{-1}^{1}f(t)g(t)\,dt\) 定义的内积彼此正交。这里所用的内积是式 \eqref{book:equation:3:1:2:1} 的特例。求下列两项。
 
-\BookHangingLabel{3}{a)}向量子空间 \(\langle 1,t\rangle^\perp\)。
+\BookExercisePart{a)}向量子空间 \(\langle 1,t\rangle^\perp\)。
 
-\BookHangingLabel{3}{b)}\(P_3\) 的一组标准正交基。
+\BookExercisePart{b)}\(P_3\) 的一组规范正交基。
 
-\BookExerciseNumber{3.1.2}{\textbf{2.}} 设 \((V,(*\mid *))\) 为三维欧几里得向量空间，满足 \(\|\mathbf{x}\|^2=(\mathbf{x}\mid\mathbf{x})=3x_1^2+2x_2^2+x_3^2-4x_1x_2-2x_1x_3+2x_2x_3\)。验证该型是正定型，并求下列两项。
+\BookExerciseStart{2}{}{book:statement:3:1:exercise:2}设 \((V,(*\mid *))\) 为三维欧几里得向量空间，满足 \(\|\mathbf{x}\|^2=(\mathbf{x}\mid\mathbf{x})=3x_1^2+2x_2^2+x_3^2-4x_1x_2-2x_1x_3+2x_2x_3\)。验证该型是正定型，并求下列两项。
 
-\BookHangingLabel{3}{a)}两向量的夹角 \(\alpha\)，这两个向量分别为 \(\mathbf{x}=[1,1,1]\) 和 \(\mathbf{y}=[2,2,1]\)。
+\BookExercisePart{a)}两向量的夹角 \(\alpha\)，这两个向量分别为 \(\mathbf{x}=[1,1,1]\) 和 \(\mathbf{y}=[2,2,1]\)。
 
-\BookHangingLabel{3}{b)}与 \(\mathbf{x}\) 正交的所有向量。
+\BookExercisePart{b)}与 \(\mathbf{x}\) 正交的所有向量。
 
-\BookExerciseNumber{3.1.3}{\textbf{3.}} 利用格拉姆–施密特正交化证明，任意非奇异矩阵 \(A=(a_{ij})\in M_n(\mathbb{R})\) 都能写成乘积 \(A=BC\)，其中 \(B\) 是正交矩阵，\(C\) 是上三角矩阵，且 \(\det C=\pm\det A\)。\footnote{译者注。 原书将 \(\det C\) 误作 \(\det B\)。}
+\BookExerciseStart{3}{}{book:statement:3:1:exercise:3}利用格拉姆–施密特正交化证明，任意非奇异矩阵 \(A=(a_{ij})\in M_n(\mathbb{R})\) 都能写成乘积 \(A=BC\)\BookMarginHint{26}，其中 \(B\) 是正交矩阵，\(C\) 是上三角矩阵，且 \(\det C=\pm\det A\)。\footnote{译者注。 原书将 \(\det C\) 误作 \(\det B\)。}
 
-\BookExerciseNumber{3.1.4}{\textbf{4.}} 将集合 \(M_n(\mathbb{R})\) 看成带有标准内积的 \(n^2\) 维欧几里得向量空间。它包含由正交矩阵构成的群 \(O(n)\)，这些矩阵由 \(n(n+1)/2\) 个关系式 \eqref{book:equation:3:1:15:1} 或 \eqref{book:equation:3:1:15-prime:1} 确定（\(O(n)\) 即正交群）。因此，\(O(n)\) 可看成维数为 \(n^2-n(n+1)/2=n(n-1)/2=\dim\mathfrak{o}(n)\) 的“\Term{代数簇}{algebraic variety}”，其中 \(\mathfrak{o}(n)\) 是所有 \(n\) 阶反对称矩阵构成的向量空间。我们自然会期待集合 \(O(n)\) 和 \(\mathfrak{o}(n)\) 之间存在某种良好的对应关系。\Term{凯莱变换}{Cayley transform}就是这样的一个例子。\footnote{译者注。 原书误列式 \eqref{book:equation:3:1:18:1} 的逆变换，并写反了 \eqref{book:equation:3:1:19:1} 后的排除条件。由 \eqref{book:equation:3:1:18:1} 解得 \(A=-(E+K)^{-1}(E-K)\)。式 \eqref{book:equation:3:1:19:1} 排除有特征值 \(-1\) 的矩阵。}
+\BookExerciseStart{4}{}{book:statement:3:1:exercise:4}将集合 \(M_n(\mathbb{R})\) 看成带有标准内积的 \(n^2\) 维欧几里得向量空间。它包含由正交矩阵构成的群 \(O(n)\)，这些矩阵由 \(n(n+1)/2\) 个关系式 \eqref{book:equation:3:1:15:1} 或 \eqref{book:equation:3:1:15-prime:1} 确定（\(O(n)\) 即正交群）。因此，\(O(n)\) 可看成维数为 \(n^2-n(n+1)/2=n(n-1)/2=\dim\mathfrak{o}(n)\) 的“代数簇”，其中 \(\mathfrak{o}(n)\) 是所有 \(n\) 阶反对称矩阵构成的向量空间。我们自然会期待集合 \(O(n)\) 和 \(\mathfrak{o}(n)\) 之间存在某种良好的对应关系。\Term{凯莱变换}{Cayley transform}就是这样的一个例子。\footnote{译者注。 原书误列式 \eqref{book:equation:3:1:18:1} 的逆变换，并写反了 \eqref{book:equation:3:1:19:1} 后的排除条件。由 \eqref{book:equation:3:1:18:1} 解得 \(A=-(E+K)^{-1}(E-K)\)。式 \eqref{book:equation:3:1:19:1} 排除有特征值 \(-1\) 的矩阵。}
 \begin{equation}\label{book:equation:3:1:18:1}
 K=(E-A)^{-1}(E+A),\qquad A=-(E+K)^{-1}(E-K).
 \end{equation}
-证明若 \(A\in O(n)\) 且 \(\det(E-A)\ne 0\)，则 \(K\in\mathfrak{o}(n)\)。反过来也成立。每个矩阵 \(K\in\mathfrak{o}(n)\) 都对应一个 \(A\in O(n)\)，满足 \(1\notin\operatorname{Spec}(A)\)。为得到上述对应关系，须从“代数簇” \(O(n)\) 中除去由方程 \(\det(E-A)=0\) 定义的“\Term{超曲面}{hypersurface}”。
+证明若 \(A\in O(n)\) 且 \(\det(E-A)\ne 0\)，则 \(K\in\mathfrak{o}(n)\)。反过来也成立。每个矩阵 \(K\in\mathfrak{o}(n)\) 都对应一个 \(A\in O(n)\)，满足 \(1\notin\operatorname{Spec}(A)\)。为得到上述对应关系，须从“代数簇” \(O(n)\) 中除去由方程 \(\det(E-A)=0\) 定义的“超曲面”。
 
 也可给出另一种凯莱变换
 \begin{equation}\label{book:equation:3:1:19:1}
@@ -471,27 +472,27 @@ K=(E+A)^{-1}(E-A),\qquad A=(E+K)^{-1}(E-K),
 \end{equation}
 此时须从 \(O(n)\) 中除去由方程 \(\det(A+E)=0\) 定义的“超曲面”，也就是除去满足 \(-1\in\operatorname{Spec}(A)\) 的正交矩阵。
 
-\OriginalAnchor{117}
+\OriginalAnchor{117}%
 验证对应关系 \eqref{book:equation:3:1:19:1} 成立。
 
-\BookExerciseNumber{3.1.5}{\textbf{5.}} 验证由反对称矩阵通过 \eqref{book:equation:3:1:18:1} 和 \eqref{book:equation:3:1:19:1} 中的凯莱变换得到的正交矩阵，其行列式分别为 \((-1)^n\) 和 \(1\)。所有行列式为 \(1\) 的正交矩阵组成的群记作 \(SO(n)\)。\footnote{译者注。 原书误作两式的行列式均为 \(1\)。由转置得 \(\det(E-K)=\det(E+K)\)，式 \eqref{book:equation:3:1:18:1} 的整体负号带来因子 \((-1)^n\)。式 \eqref{book:equation:3:1:19:1} 的像是 \(SO(n)\) 中没有特征值 \(-1\) 的元素。}
+\BookExerciseStart{5}{}{book:statement:3:1:exercise:5}验证由反对称矩阵通过 \eqref{book:equation:3:1:18:1} 和 \eqref{book:equation:3:1:19:1} 中的凯莱变换得到的正交矩阵，其行列式分别为 \((-1)^n\) 和 \(1\)。所有行列式为 \(1\) 的正交矩阵组成的群记作 \(SO(n)\)。\footnote{译者注。 原书误作两式的行列式均为 \(1\)。由转置得 \(\det(E-K)=\det(E+K)\)，式 \eqref{book:equation:3:1:18:1} 的整体负号带来因子 \((-1)^n\)。式 \eqref{book:equation:3:1:19:1} 的像是 \(SO(n)\) 中没有特征值 \(-1\) 的元素。}
 
-\BookExerciseNumber{3.1.6}{\textbf{6.}} 证明下式，其中特征多项式 \(\chi_A(t)\) 对应于 \(n\times n\) 正交矩阵 \(A\)。
+\BookExerciseStart{6}{}{book:statement:3:1:exercise:6}证明下式，其中特征多项式 \(\chi_A(t)\) 对应于 \(n\times n\) 正交矩阵 \(A\)。
 \begin{equation*}
 t^n\chi_A(1/t)=\pm\chi_A(t).
 \end{equation*}
-\BookExerciseNumber{3.1.7}{\textbf{7.}} 设 \(A=(A_{(1)},\ldots,\allowbreak A_{(n)})\) 是任意一个各行两两正交的矩阵。证明
+\BookExerciseStart{7}{}{book:statement:3:1:exercise:7}设 \(A=(A_{(1)},\ldots,\allowbreak A_{(n)})\) 是任意一个各行两两正交的矩阵。证明
 \begin{equation*}
 |\det A|=\|A_{(1)}\|\cdot\|A_{(2)}\|\cdots\|A_{(n)}\|
 \end{equation*}
 （这里用的是 \(\mathbb{R}^n\) 中向量的标准范数）。
 
-\BookExerciseNumber{3.1.8}{\textbf{8.}} 设 \(X=(X_{(1)},\ldots,\allowbreak X_{(n)})\) 是 \(M_n(\mathbb{R})\) 中任意一个矩阵。证明
+\BookExerciseStart{8}{}{book:statement:3:1:exercise:8}设 \(X=(X_{(1)},\ldots,\allowbreak X_{(n)})\) 是 \(M_n(\mathbb{R})\) 中任意一个矩阵。证明
 \begin{equation*}
 |\det X|\leqslant\|X_{(1)}\|\cdot\|X_{(2)}\|\cdots\|X_{(n)}\|
 \end{equation*}
 （\textbf{阿达马不等式}，Hadamard\textquoteright{}s inequality）。
-
+\end{BookExercises}
 \section[\BookHeading{厄米向量空间}{厄米向量空间}]{厄米向量空间}
 \BookSectionLabel{book:section:3:2}
 \refstepcounter{subsection}\label{book:subsection:3:2:1}
@@ -508,7 +509,7 @@ t^n\chi_A(1/t)=\pm\chi_A(t).
 
 \BookHangingLabel{0}{i)}\(f(\alpha\mathbf{x}+\beta\mathbf{y},\mathbf{z})=\alpha f(\mathbf{x},\mathbf{z})+\beta f(\mathbf{y},\mathbf{z})\ \forall\alpha,\beta\in\mathbb{C},\ \mathbf{x},\mathbf{y},\mathbf{z}\in V\)，即固定第二个变量时，\(f\) 关于第一个变量是线性的。
 
-\BookHangingLabel{0}{ii)}\(f(\mathbf{x},\alpha\mathbf{y}+\beta\mathbf{z})=\bar{\alpha}f(\mathbf{x},\mathbf{y})+\bar{\beta}f(\mathbf{x},\mathbf{z})\)，其中 \(\alpha,\beta\) 上方的横线表示通常的\Term{复共轭}{complex conjugation}。固定第一个变量时，该型关于第二个变量是\Term{共轭线性}{conjugate-linearity}的。
+\BookHangingLabel{0}{ii)}\(f(\mathbf{x},\alpha\mathbf{y}+\beta\mathbf{z})=\bar{\alpha}f(\mathbf{x},\mathbf{y})+\bar{\beta}f(\mathbf{x},\mathbf{z})\)，其中 \(\alpha,\beta\) 上方的横线表示通常的复共轭。固定第一个变量时，该型关于第二个变量是\Term{共轭线性}{conjugate-linearity}的。
 
 如果半双线性型 \(f\) 满足
 \begin{equation}\label{book:equation:3:2:1:1}
@@ -632,15 +633,15 @@ f(\mathbf{x},\mathbf{y})=g(\mathbf{x},\mathbf{y})+i h(\mathbf{x},\mathbf{y})
 
 \refstepcounter{subsection}\label{book:subsection:3:2:3}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 正交性}{3 正交性}}
-\textbf{\thesubsection\quad 正交性}\quad 与实数情形一样，考虑厄米向量空间中的一组向量 \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m\)，空间记作 \((V,(*\mid *))\)。如果 \((\mathbf{e}_i\mid\mathbf{e}_j)=\delta_{ij}\)，则称该向量组为\emph{归一化正交组}（或标准正交向量组）。这组向量线性无关，并且可以扩充成空间 \(V\) 的一组标准正交基。要验证这一点，可再次使用格拉姆–施密特正交化（见 § \ref{book:section:3:1} 第 \ref{book:subsection:3:1:3} 小节），为每个向量 \(\mathbf{u}\) 配上向量 \(\mathbf{v}=\mathbf{u}-\sum_i^m(\mathbf{u}\mid\mathbf{e}_i)\mathbf{e}_i\)，并注意到 \(\mathbf{v}\in\langle\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m\rangle^\perp\)。每次取张成空间外的向量，使所得向量 \(\mathbf{v}\) 非零，归一化后便可继续这一过程。顺便指出，
+\textbf{\thesubsection\quad 正交性}\quad 与实数情形一样，考虑厄米向量空间中的一组向量 \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m\)，空间记作 \((V,(*\mid *))\)。如果 \((\mathbf{e}_i\mid\mathbf{e}_j)=\delta_{ij}\)，则称该向量组为\emph{归一化正交组}（或标准正交向量组）。这组向量线性无关，并且可以扩充成空间 \(V\) 的一组规范正交基。要验证这一点，可再次使用格拉姆–施密特正交化（见 § \ref{book:section:3:1} 第 \ref{book:subsection:3:1:3} 小节），为每个向量 \(\mathbf{u}\) 配上向量 \(\mathbf{v}=\mathbf{u}-\sum_i^m(\mathbf{u}\mid\mathbf{e}_i)\mathbf{e}_i\)，并注意到 \(\mathbf{v}\in\langle\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_m\rangle^\perp\)。每次取张成空间外的向量，使所得向量 \(\mathbf{v}\) 非零，归一化后便可继续这一过程。顺便指出，
 \begin{equation}\label{book:equation:3:2:6:1}
 V=W\oplus W^\perp,\qquad W^{\perp\perp}=W,
 \end{equation}
 对任意向量子空间 \(W\subset V\) 成立。
 
-作为一个小练习，请证明下列命题。\BookMarginHint{17}
+作为一个小练习，请证明下列命题。\BookMarginHint{27}
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:2:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是厄米向量空间（或欧几里得向量空间） \((V,(*\mid *))\) 的一组标准正交基。}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:2:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是厄米向量空间（或欧几里得向量空间） \((V,(*\mid *))\) 的一组规范正交基。}
 
 \emph{则}
 
@@ -651,7 +652,7 @@ V=W\oplus W^\perp,\qquad W^{\perp\perp}=W,
 \BookHangingLabel{0}{iii)}\(\mathbf{x}\in V\implies\|\mathbf{x}\|^2=\sum_i|(\mathbf{x}\mid\mathbf{e}_i)|^2\)。
 
 \OriginalAnchor{121}
-设 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是厄米向量空间 \(V\) 的一组标准正交基。定理 \ref{book:statement:3:2:theorem:1} 用到了下面的事实。对任意向量 \(\mathbf{x}=\sum_i x_i\mathbf{e}_i\)，由内积对第一个变量的线性性可得
+设 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是厄米向量空间 \(V\) 的一组规范正交基。定理 \ref{book:statement:3:2:theorem:1} 用到了下面的事实。对任意向量 \(\mathbf{x}=\sum_i x_i\mathbf{e}_i\)，由内积对第一个变量的线性性可得
 \begin{equation*}
 (\mathbf{x}\mid\mathbf{e}_j)=\left(\sum_i x_i\mathbf{e}_i\mid\mathbf{e}_j\right)=\sum_i x_i(\mathbf{e}_i\mid\mathbf{e}_j)=x_j.
 \end{equation*}
@@ -659,13 +660,13 @@ V=W\oplus W^\perp,\qquad W^{\perp\perp}=W,
 \begin{equation*}
 (\mathbf{x}\mid\mathbf{y})=\sum_{i,j} x_i\overline{y_j}(\mathbf{e}_i\mid\mathbf{e}_j)=x_1\overline{y_1}+\ldots+x_n\overline{y_n},
 \end{equation*}
-也就是说，在厄米向量空间 \(V\) 中选定一组标准正交基以后，向量的内积可以按 \(\mathbb{C}^n\) 中标准内积的公式 \eqref{book:equation:3:2:3:1} 计算。这样就确定了厄米向量空间之间的同构 \(\mathbb{C}^n\cong V\)。映射 \((x_1,\ldots,\allowbreak x_n)\mapsto\sum_i x_i\mathbf{e}_i\) 是保持内积的双射。欧几里得向量空间可以与其对偶空间等同，厄米向量空间则不能这样做。除了线性泛函，还需要考虑如下定义所说的\Term{共轭线性函数}{conjugate-linear function}。
+也就是说，在厄米向量空间 \(V\) 中选定一组规范正交基以后，向量的内积可以按 \(\mathbb{C}^n\) 中标准内积的公式 \eqref{book:equation:3:2:3:1} 计算。这样就确定了厄米向量空间之间的同构 \(\mathbb{C}^n\cong V\)。映射 \((x_1,\ldots,\allowbreak x_n)\mapsto\sum_i x_i\mathbf{e}_i\) 是保持内积的双射。欧几里得向量空间可以与其对偶空间等同，厄米向量空间则不能这样做。除了线性泛函，还需要考虑如下定义所说的共轭线性函数。
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:3:2:definition:3}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}设 \(f\) 是复向量空间 \(V\) 上的线性泛函。与 \(f\) 共轭的函数称为 \(V\) 上的共轭线性泛函，记为 \(\overline{f}\colon V\to\mathbb{C}\)，定义为 \(\overline{f}(\mathbf{x})=\overline{f(\mathbf{x})}\)。它满足\footnote{译者注。 原书遗漏了定义式 \(\overline f(x)=\overline{f(x)}\)，并在下文等式的第一个求和中遗漏了因子 \(\overline f(e_i)\)。}
 \begin{equation*}
 \overline{f}(\mathbf{x}+\mathbf{y})=\overline{f}(\mathbf{x})+\overline{f}(\mathbf{y}),\qquad \overline{f}(\lambda\mathbf{x})=\overline{\lambda}\,\overline{f}(\mathbf{x}).
 \end{equation*}
-若 \((V,(*\mid *))\) 是厄米向量空间，则 \(f\) 可以表示为 \(f(\mathbf{x})=(\mathbf{x}\mid\mathbf{a})\)，其中向量 \(\mathbf{a}\) 唯一确定（比较第 \ref{book:section:3:1} 节定理 \ref{book:statement:3:1:theorem:9}），但 \(f\) 与 \(\mathbf{a}\) 之间的对应不是线性的。现在设 \(\overline{f}\) 是共轭线性函数，取 \((\mathbf{e}_i)\) 作为 \(V\) 的一组标准正交基，并令 \(\mathbf{a}=\sum_i\overline{f}(\mathbf{e}_i)\mathbf{e}_i\)，则对任意向量 \(\mathbf{x}=\sum_j x_j\mathbf{e}_j\)，有
+若 \((V,(*\mid *))\) 是厄米向量空间，则 \(f\) 可以表示为 \(f(\mathbf{x})=(\mathbf{x}\mid\mathbf{a})\)，其中向量 \(\mathbf{a}\) 唯一确定（比较第 \ref{book:section:3:1} 节定理 \ref{book:statement:3:1:theorem:9}），但 \(f\) 与 \(\mathbf{a}\) 之间的对应不是线性的。\BookMarginHint{28}现在设 \(\overline{f}\) 是共轭线性函数，取 \((\mathbf{e}_i)\) 作为 \(V\) 的一组规范正交基，并令 \(\mathbf{a}=\sum_i\overline{f}(\mathbf{e}_i)\mathbf{e}_i\)，则对任意向量 \(\mathbf{x}=\sum_j x_j\mathbf{e}_j\)，有
 \begin{equation*}
 (\mathbf{a}\mid\mathbf{x})=\sum_i\overline{f}(\mathbf{e}_i)\left(\mathbf{e}_i\mid\sum_j x_j\mathbf{e}_j\right)=\sum_i\overline{f}(\mathbf{e}_i)\overline{x_i}=\overline{f}(\mathbf{x}).
 \end{equation*}
@@ -676,7 +677,7 @@ V=W\oplus W^\perp,\qquad W^{\perp\perp}=W,
 \OriginalAnchor{122}
 \refstepcounter{subsection}\label{book:subsection:3:2:4}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 酉矩阵}{4 酉矩阵}}
-\textbf{\thesubsection\quad 酉矩阵}\quad 在欧几里得向量空间中，两组标准正交基之间的换基矩阵是正交矩阵（第 \ref{book:section:3:1} 节定理 \ref{book:statement:3:1:theorem:10}）。厄米向量空间也有类似的结论。设 \((\mathbf{e}_i)\) 和 \((\mathbf{e}'_j)\) 是厄米向量空间 \((V,(*\mid *))\) 的两组标准正交基，相应的换基矩阵为 \(A=(a_{ij})\)，即 \(\mathbf{e}'_j=\sum_i a_{ij}\mathbf{e}_i\)。于是\footnote{译者注。 原书遗漏了最后一个求和式中 \(a_{ik}\) 上的共轭横线。}
+\textbf{\thesubsection\quad 酉矩阵}\quad 在欧几里得向量空间中，两组规范正交基之间的换基矩阵是正交矩阵（第 \ref{book:section:3:1} 节定理 \ref{book:statement:3:1:theorem:10}）。厄米向量空间也有类似的结论。设 \((\mathbf{e}_i)\) 和 \((\mathbf{e}'_j)\) 是厄米向量空间 \((V,(*\mid *))\) 的两组规范正交基，相应的换基矩阵为 \(A=(a_{ij})\)，即 \(\mathbf{e}'_j=\sum_i a_{ij}\mathbf{e}_i\)。于是\footnote{译者注。 原书遗漏了最后一个求和式中 \(a_{ik}\) 上的共轭横线。}
 \begin{equation*}
 \delta_{jk}=(\mathbf{e}'_j\mid\mathbf{e}'_k)=\sum_{i,s}a_{ij}\overline{a_{sk}}(\mathbf{e}_i\mid\mathbf{e}_s)=\sum_i a_{ij}\overline{a_{ik}}.
 \end{equation*}
@@ -702,7 +703,7 @@ A\cdot A^*=E=A^*\cdot A,
 
 \BookHangingLabel{0}{i)}\emph{全体 \(n\) 阶酉矩阵构成酉群 \(U(n)\)。}
 
-\BookHangingLabel{0}{ii)}\emph{\Term{酉群}{unitary group} \(U(n)\) 包含（正交）群 \(O(n)\) 作为\Term{子群}{subgroup}，后者由所有 \(n\) 阶实正交矩阵组成。}
+\BookHangingLabel{0}{ii)}\emph{酉群 \(U(n)\) 包含（正交）群 \(O(n)\) 作为子群，后者由所有 \(n\) 阶实正交矩阵组成。}
 
 \BookHangingLabel{0}{iii)}\emph{行列式为 \(1\) 的正交矩阵（相应地，酉矩阵）构成\Term{特殊正交群}{special orthogonal group} \(SO(n)\)（相应地，\textbf{特殊酉群}，special unitary group \(SU(n)\)）。}
 
@@ -725,7 +726,7 @@ SO(n)=O(n)\cap SL(n)\subset SU(n)=U(n)\cap SL(\mathbb{C}).
 
 \BookHangingLabel{0}{iii)}\(d(u,w)\leqslant d(u,v)+d(v,w)\)（三角不等式）。
 
-具有这些性质的函数 \(d\) 称为\Term{度量}{metric}，而二元组 \((E,d)\) 称为度量空间。
+具有这些性质的函数 \(d\) 称为\Term{度量}{metric}，而二元组 \((E,d)\) 称为\Term{度量空间}{metric space}。
 
 \BookStatementStart\BookNumberedStatement{example}{book:statement:3:2:example:3}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}在向量空间 \(V\) 中，给定内积就确定了范数 \(\|\mathbf{x}\|\)。把向量 \(\mathbf{x},\mathbf{y}\) 间的距离定义为 \(d(\mathbf{x},\mathbf{y}):=\|\mathbf{x}-\mathbf{y}\|\)。例如，当 \(V=C_2(a,b)\) 时，度量为
 \begin{equation*}
@@ -758,7 +759,7 @@ d(\mathbf{x},\mathbf{y})=\left(\sum_{i=1}^{n}|x_i-y_i|^2\right)^{1/2},
 \begin{equation*}
 d_1(\mathbf{x},\mathbf{y})=\max(|x_i-y_i|),\qquad d_2(\mathbf{x},\mathbf{y})=\sum_{i=1}^{n}|x_i-y_i|
 \end{equation*}
-都是完备的。（请验证 \(d_1\) 和 \(d_2\) 是度量。对于 \(d\)，这一点可由例 \ref{book:statement:3:2:example:3} 得出。）\BookMarginHint{18}
+都是完备的。（请验证 \(d_1\) 和 \(d_2\) 是度量。对于 \(d\)，这一点可由例 \ref{book:statement:3:2:example:3} 得出。）\BookMarginHint{29}
 
 现在设 \(V\) 是带有度量 \(d\) 的实或复向量空间。下面着重考虑 \(d\) 还满足下列两个条件的情形。
 
@@ -801,7 +802,7 @@ d_1(\mathbf{x},\mathbf{y})=\max(|x_i-y_i|),\qquad d_2(\mathbf{x},\mathbf{y})=\su
 \begin{equation*}
 |(\mathbf{x}_k-\mathbf{x}\mid\mathbf{y})|\leqslant\|\mathbf{x}_k-\mathbf{x}\|\cdot\|\mathbf{y}\|\to0.
 \end{equation*}
-\BookHangingLabel{0}{ii)}\(\Longrightarrow\) i)。在 \(V\) 中取一组标准正交基 \((\mathbf{e}_1,\ldots\mathbf{e}_n)\)。如果 ii) 成立，那么 \((\mathbf{x}_k-\mathbf{x}\mid\mathbf{e}_i)\to0\) 对每个 \(i=1,2,\ldots,\allowbreak n\) 都成立。于是由等式
+\BookHangingLabel{0}{ii)}\(\Longrightarrow\) i)。在 \(V\) 中取一组规范正交基 \((\mathbf{e}_1,\ldots\mathbf{e}_n)\)。如果 ii) 成立，那么 \((\mathbf{x}_k-\mathbf{x}\mid\mathbf{e}_i)\to0\) 对每个 \(i=1,2,\ldots,\allowbreak n\) 都成立。于是由等式
 \begin{equation*}
 \|\mathbf{x}_k-\mathbf{x}\|^2=\sum_{i=1}^{n}|(\mathbf{x}_k-\mathbf{x}\mid\mathbf{e}_i)|^2
 \end{equation*}
@@ -811,11 +812,12 @@ d_1(\mathbf{x},\mathbf{y})=\max(|x_i-y_i|),\qquad d_2(\mathbf{x},\mathbf{y})=\su
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
-\BookExerciseNumber{3.2.1}{\textbf{1.}} \(\mathbb{C}O(n)=\{A\in M_n(\mathbb{C})\mid{}^{t}A\cdot A=E\}\) 定义了\Term{复正交群}{complex orthogonal group}。显然，\(O(n)\subset\mathbb{C}O(n)\) 且 \(SO(n)\subset S\mathbb{C}O(n)\)（即 \(O(n)\) 和 \(\mathbb{C}O(n)\) 中由行列式为 \(1\) 的元素构成的子群）。仿照定理 \ref{book:statement:3:2:theorem:2}，能否说有包含关系 \(\mathbb{C}O(n)\subset U(n)\) 和 \(S\mathbb{C}O(n)\subset U(n)\)？
+\begin{BookExercises}
+\BookExerciseStart{1}{}{book:statement:3:2:exercise:1}\(\mathbb{C}O(n)=\{A\in M_n(\mathbb{C})\mid{}^{t}A\cdot A=E\}\) 定义了\Term{复正交群}{complex orthogonal group}。显然，\(O(n)\subset\mathbb{C}O(n)\) 且 \(SO(n)\subset S\mathbb{C}O(n)\)（即 \(O(n)\) 和 \(\mathbb{C}O(n)\) 中由行列式为 \(1\) 的元素构成的子群）。仿照定理 \ref{book:statement:3:2:theorem:2}，能否说有包含关系 \(\mathbb{C}O(n)\subset U(n)\) 和 \(S\mathbb{C}O(n)\subset U(n)\)？
 
-\BookExerciseNumber{3.2.2}{\textbf{2.}} 设 \(n\geqslant2\)。证明度量 \(d_1\) 和 \(d_2\)（见第 \ref{book:subsection:3:2:5} 小节）均无法由 \(\mathbb{R}^n\) 上的任何内积诱导（\(\mathbb{C}^n\) 上同理）。\footnote{译者注。 原书遗漏了维数限制。在一维情形，两种度量都等于通常的距离。}
+\BookExerciseStart{2}{}{book:statement:3:2:exercise:2}设 \(n\geqslant2\)。证明度量 \(d_1\) 和 \(d_2\)（见第 \ref{book:subsection:3:2:5} 小节）均无法由 \(\mathbb{R}^n\) 上的任何内积诱导（\(\mathbb{C}^n\) 上同理）。\footnote{译者注。 原书遗漏了维数限制。在一维情形，两种度量都等于通常的距离。}
 
-\BookExerciseNumber{3.2.3}{\textbf{3.}} 用泛函分析的方法验证，公式
+\BookExerciseStart{3}{}{book:statement:3:2:exercise:3}用泛函分析的方法验证，公式
 \begin{equation*}
 \|\mathbf{x}\|_p=\left(\sum_{i=1}^{n}|x_i|^p\right)^{1/p}
 \end{equation*}
@@ -825,18 +827,18 @@ d_1(\mathbf{x},\mathbf{y})=\max(|x_i-y_i|),\qquad d_2(\mathbf{x},\mathbf{y})=\su
 \end{equation*}
 这样就可以形式地写成 \(d_1(\mathbf{x},\mathbf{y})=\|\mathbf{x}-\mathbf{y}\|_\infty\)（显然，\(d_2(\mathbf{x},\mathbf{y})=\|\mathbf{x}-\mathbf{y}\|_1\)，\(d(\mathbf{x},\mathbf{y})=\|\mathbf{x}-\mathbf{y}\|_2\)）。
 
-\OriginalAnchor{126}
+\OriginalAnchor{126}%
 向量空间 \(C(0,1)\) 由连续函数 \(f\colon[0,1]\to\mathbb{R}\) 构成。这个空间上也有类似的范数。
 \begin{equation*}
 \|f\|_\infty=\max_{0\leqslant t\leqslant 1}|f(t)|,\qquad \|f\|_1=\int_0^1|f(t)|\,dt.
 \end{equation*}
 更一般地，有 \(\|f\|_p=\left(\int_0^1|f(t)|^p\,dt\right)^{1/p}\)（本练习为选做题）。
-
+\end{BookExercises}
 \section[\BookHeading{内积空间上的线性算子}{内积空间上的线性算子}]{内积空间上的线性算子}
 \BookSectionLabel{book:section:3:3}
 \refstepcounter{subsection}\label{book:subsection:3:3:1}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 线性算子与 \(\theta\)-线性型的关系}{1 线性算子与 θ-线性型的关系}}
-\textbf{\thesubsection\quad 线性算子与 \(\theta\)-线性型的关系}\quad 所谓 \(\theta\)-线性型，在向量空间 \(V\) 上有两种情形。\(\theta=2\) 时是双线性型，此时 \(V\) 是实向量空间。\(\theta=3/2\) 时是半双线性型，此时 \(V\) 是复向量空间。现在设 \(V\) 为 \(\mathbb{R}\) 上的欧几里得向量空间（相应地，\(\mathbb{C}\) 上的厄米向量空间），带有内积 \((*\mid *)\)。再设 \(\mathcal{A}\) 是 \(V\) 上任意一个线性算子。第 \ref{book:chapter:2} 章 § \ref{book:section:2:3} 第 \ref{book:subsection:2:3:6} 小节引入了\Term{对偶线性算子}{adjoint linear operator} \(\mathcal{A}^*\)，它与 \(\mathcal{A}\) 对偶，作用在 \(V^*\) 上。在带内积的空间中，线性算子与 \(\theta\)-线性型之间存在一种间接的类比。这反映了 \(V\) 与 \(V^*\) 之间存在自然同构（至少在实数情形下），也将体现在 \(\mathcal{A}^*\) 直接作用于 \(V\) 这一点上。下面具体说明。考虑映射
+\textbf{\thesubsection\quad 线性算子与 \(\theta\)-线性型的关系}\quad 所谓 \(\theta\)-线性型，在向量空间 \(V\) 上有两种情形。\(\theta=2\) 时是双线性型，此时 \(V\) 是实向量空间。\(\theta=3/2\) 时是半双线性型，此时 \(V\) 是复向量空间。现在设 \(V\) 为 \(\mathbb{R}\) 上的欧几里得向量空间（相应地，\(\mathbb{C}\) 上的厄米向量空间），带有内积 \((*\mid *)\)。再设 \(\mathcal{A}\) 是 \(V\) 上任意一个线性算子。第 \ref{book:chapter:2} 章 § \ref{book:section:2:3} 第 \ref{book:subsection:2:3:6} 小节引入了对偶线性算子 \(\mathcal{A}^*\)，它与 \(\mathcal{A}\) 对偶，作用在 \(V^*\) 上。在带内积的空间中，线性算子与 \(\theta\)-线性型之间存在一种间接的类比。这反映了 \(V\) 与 \(V^*\) 之间存在自然同构（至少在实数情形下），也将体现在 \(\mathcal{A}^*\) 直接作用于 \(V\) 这一点上。下面具体说明。考虑映射
 \begin{equation*}
 f_{\mathcal{A}}\colon V\times V\to\mathfrak{K}\quad(\mathfrak{K}=\mathbb{R}\ \OrLabel\ \mathfrak{K}=\mathbb{C}),
 \end{equation*}
@@ -853,7 +855,7 @@ f_{\mathcal{A}}(\mathbf{x},\mathbf{y}):=(\mathcal{A}\mathbf{x}\mid\mathbf{y}).
 f(\mathbf{x},\mathbf{y})=(\mathcal{A}_f\mathbf{x}\mid\mathbf{y}).
 \end{equation}
 \OriginalAnchor{127}
-构造如下。设 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是 \(V\) 的一个标准正交基，\(F\) 是 \(\theta\)-线性型 \(f(\mathbf{x},\mathbf{y})\) 在这个基下的矩阵。照例用 \(X=[x_1,\ldots,\allowbreak x_n]\) 表示向量 \(\mathbf{x}=\sum_i x_i\mathbf{e}_i\) 的坐标列。由于这个基是标准正交的，向量 \(\mathbf{x}\) 与向量 \(\mathbf{y}=\sum_j y_j\mathbf{e}_j\) 的内积可以写成行向量 \(^{t}X\) 与列 \(\overline{Y}\) 的乘积，即 \((\mathbf{x}\mid\mathbf{y})={}^t X\cdot\overline{Y}\)。
+构造如下。设 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是 \(V\) 的一个规范正交基，\(F\) 是 \(\theta\)-线性型 \(f(\mathbf{x},\mathbf{y})\) 在这个基下的矩阵。照例用 \(X=[x_1,\ldots,\allowbreak x_n]\) 表示向量 \(\mathbf{x}=\sum_i x_i\mathbf{e}_i\) 的坐标列。由于这个基是标准正交的，向量 \(\mathbf{x}\) 与向量 \(\mathbf{y}=\sum_j y_j\mathbf{e}_j\) 的内积可以写成行向量 \(^{t}X\) 与列 \(\overline{Y}\) 的乘积，即 \((\mathbf{x}\mid\mathbf{y})={}^t X\cdot\overline{Y}\)。
 
 令 \(\mathcal{A}_f\) 为在所选基下以矩阵 \(^{t}F\) 表示的线性算子。这个算子在坐标列上对应于线性变换 \(X\mapsto{}^t FX\)，这里使用的基是 \((\mathbf{e}_i)\)。用上述坐标记号直接计算，就得到定义式 \eqref{book:equation:3:3:2:1}。
 \begin{equation*}
@@ -873,7 +875,7 @@ f_{\mathcal{A}}(\mathbf{x},\mathbf{y})=(\mathcal{A}\mathbf{x}\mid\mathbf{y}),\qq
 \end{equation}
 \emph{都在 \(\theta\)-线性型与 \(V\) 上的线性算子之间建立了双射。公式 \eqref{book:equation:3:3:3:1} 合在一起，唯一确定线性算子 \(\mathcal{A}^*\colon V\to V\)，即 \(\mathcal{A}\) 的\Term{伴随算子}{adjoint operator}。}
 
-\emph{在标准正交基下，算子 \(\mathcal{A}^*\) 的矩阵由算子 \(\mathcal{A}\) 的矩阵经转置和复共轭（在 \(\mathfrak{K}=\mathbb{C}\) 时）得到。}
+\emph{在规范正交基下，算子 \(\mathcal{A}^*\) 的矩阵由算子 \(\mathcal{A}\) 的矩阵经转置和复共轭（在 \(\mathfrak{K}=\mathbb{C}\) 时）得到。}
 
 定义
 \begin{equation}\label{book:equation:3:3:4:1}
@@ -883,7 +885,7 @@ f_{\mathcal{A}}(\mathbf{x},\mathbf{y})=(\mathcal{A}\mathbf{x}\mid\mathbf{y}),\qq
 
 值得指出的是，若向量空间没有欧几里得结构或厄米结构，那么，取 \(\theta\)-线性型 \(f\) 在某个基下的矩阵 \(F\)，再将这个型对应到矩阵为 \(A={}^t F\) 的线性算子，这样定义的对应就取决于所选的基。事实上，用换基矩阵 \(B\) 换到一个新基后，\(\theta\)-线性型的矩阵变为 \(F'={}^t BF\overline{B}\)，于是 \(A'={}^t F'=B^*\,{}^t FB\)。另一方面，按照第 \ref{book:chapter:2} 章 § \ref{book:section:2:2} 的定理 \ref{book:statement:2:2:theorem:3}，我们\CJKglue
 \OriginalAnchor{128}%
-必须有 \(A'=B^{-1}AB=B^{-1}\,{}^t FB\)。\(A'\) 的这两个表达式一般互不相同。然而，在厄米（欧几里得）空间中，矩阵 \(B\) 是两组标准正交基之间的换基矩阵，因而是酉（相应地，正交）矩阵。对于酉矩阵，\(B^*=B^{-1}\)，所以两式完全一致。
+必须有 \(A'=B^{-1}AB=B^{-1}\,{}^t FB\)。\(A'\) 的这两个表达式一般互不相同。然而，在厄米（欧几里得）空间中，矩阵 \(B\) 是两组规范正交基之间的换基矩阵，因而是酉（相应地，正交）矩阵。对于酉矩阵，\(B^*=B^{-1}\)，所以两式完全一致。
 
 回顾一下映射 \(\mathcal{A}\mapsto\mathcal{A}^*\) 的已知性质。
 \begin{equation}\label{book:equation:3:3:5:1}
@@ -907,7 +909,7 @@ f_{\mathcal{A}}(\mathbf{x},\mathbf{y})=(\mathcal{A}\mathbf{x}\mid\mathbf{y}),\qq
 \end{equation*}
 由于 \((*\mid *)\) 是厄米型，所以 \(\overline{(\mathcal{A}\mathbf{y}\mid\mathbf{x})}=(\mathbf{x}\mid\mathcal{A}\mathbf{y})\)。这就证明了上述两个条件等价。
 
-采用空间 \(V\) 的标准正交基时，算子 \(\mathcal{A}\) 的自伴（厄米）条件用矩阵表示为等式 \(^{t}\overline{A}-A=0\)。我们先前正是把这样的矩阵称为厄米矩阵，在实数情形下称为对称矩阵。
+采用空间 \(V\) 的规范正交基时，算子 \(\mathcal{A}\) 的自伴（厄米）条件用矩阵表示为等式 \(^{t}\overline{A}-A=0\)。我们先前正是把这样的矩阵称为厄米矩阵，在实数情形下称为对称矩阵。
 
 每个实矩阵 \(A\) 都是一个对称矩阵与一个反对称矩阵之和（见第 \ref{book:chapter:1} 章 § \ref{book:section:1:4} 第 \ref{book:subsection:1:4:4} 小节）。为了在复数情形下得到类似的性质，引入以下定义。
 
@@ -944,7 +946,7 @@ f_{\mathcal{A}}(\mathbf{x},\mathbf{y})=(\mathcal{A}\mathbf{x}\mid\mathbf{y}),\qq
 \begin{equation*}
 \mathcal{A}\circ\mathcal{B}=\frac12(\mathcal{A}\mathcal{B}+\mathcal{B}\mathcal{A}),
 \end{equation*}
-它显然满足交换律，还满足\Term{若尔当恒等式}{Jordan identity} \((\mathcal{A}^2\circ\mathcal{B})\circ\mathcal{A}=\mathcal{A}^2\circ(\mathcal{B}\circ\mathcal{A})\)（请验证！）。\BookMarginHint{19}迄今已发展出丰富的\Term{若尔当代数}{Jordan algebra}理论，其中也包括无限维情形。
+它显然满足交换律，还满足\Term{若尔当恒等式}{Jordan identity} \((\mathcal{A}^2\circ\mathcal{B})\circ\mathcal{A}=\mathcal{A}^2\circ(\mathcal{B}\circ\mathcal{A})\)（请验证！）。\BookMarginHint{30}迄今已发展出丰富的\Term{若尔当代数}{Jordan algebra}理论，其中也包括无限维情形。
 
 \BookStatementStart\BookNumberedStatement{example}{book:statement:3:3:example:2}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。} 以通常的交换子为李括号，反厄米算子构成 \(\mathbb{R}\) 上的李代数（见第 \ref{book:chapter:2} 章 § \ref{book:section:2:2} 的例 \ref{book:statement:2:2:example:6}）。具体来说，若 \(\mathcal{A}\) 和 \(\mathcal{B}\) 都是反厄米算子，它们的交换子 \([\mathcal{A},\mathcal{B}]=\mathcal{A}\mathcal{B}-\mathcal{B}\mathcal{A}\) 也是反厄米算子。
 
@@ -984,7 +986,7 @@ f_{\mathcal{A}}(\mathbf{x},\mathbf{y})=(\mathcal{A}\mathbf{x}\mid\mathbf{y}),\qq
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:3:3:definition:3}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 带内积的向量空间上的线性算子 \(\mathcal{A}\) 若满足 \(\mathcal{A}^*\cdot\mathcal{A}=\mathcal{E}=\mathcal{A}\cdot\mathcal{A}^*\)，就称为\Term{酉算子}{unitary operator}（在欧几里得情形下称为\textbf{正交算子}，orthogonal operator）。
 
-当 \(n=1\) 时，有 \(z\cdot\bar z=1\)，也就是说，酉算子类似于模等于 1 的复数。在标准正交基下，酉性条件的矩阵表示是 § \ref{book:section:3:2} 的等式 \eqref{book:equation:3:2:7:1}。我们正是把这样的矩阵称为酉矩阵（在实数情形下称为正交矩阵）。它们自然地出现为从一个标准正交基换到另一个标准正交基的换基矩阵。与这一事实相应的是酉算子的一种更丰富的几何解释。
+当 \(n=1\) 时，有 \(z\cdot\bar z=1\)，也就是说，酉算子类似于模等于 1 的复数。在规范正交基下，酉性条件的矩阵表示是 § \ref{book:section:3:2} 的等式 \eqref{book:equation:3:2:7:1}。我们正是把这样的矩阵称为酉矩阵（在实数情形下称为正交矩阵）。它们自然地出现为从一个规范正交基换到另一个规范正交基的换基矩阵。与这一事实相应的是酉算子的一种更丰富的几何解释。
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:3:3:definition:4}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 若线性算子 \(\mathcal{A}\colon V\to V\) 保持距离（度量），即
 \begin{equation*}
@@ -1015,7 +1017,7 @@ f_{\mathcal{A}}(\mathbf{x},\mathbf{y})=(\mathcal{A}\mathbf{x}\mid\mathbf{y}),\qq
 
 \refstepcounter{subsection}\label{book:subsection:3:3:3}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 厄米算子的典范形}{3 厄米算子的典范形}}
-\textbf{\thesubsection\quad 厄米算子的典范形}\quad 每个厄米算子都存在\Term{特征基}{eigenbasis}，这一性质乍看并不显然。事实上，设矩阵 \(A\)、\(A'\) 对应同一个对称算子 \(\mathcal{A}\colon V\to V\)（其中 \(\mathfrak{K}=\mathbb{R}\)），所用的标准正交基分别为 \((\mathbf{e}_i)\)、\((\mathbf{e}'_i)\)，两矩阵满足关系式 \(A'=B^{-1}AB\)，其中 \(B\) 是正交矩阵。我们知道，选择合适的非奇异矩阵 \(B\)，可以将实对称矩阵化为对角形。实际上，由 \(\mathcal{A}\) 的自伴性可知，还可以选取正交的换基矩阵。
+\textbf{\thesubsection\quad 厄米算子的典范形}\quad 每个厄米算子都存在特征基，这一性质乍看并不显然。事实上，设矩阵 \(A\)、\(A'\) 对应同一个对称算子 \(\mathcal{A}\colon V\to V\)（其中 \(\mathfrak{K}=\mathbb{R}\)），所用的规范正交基分别为 \((\mathbf{e}_i)\)、\((\mathbf{e}'_i)\)，两矩阵满足关系式 \(A'=B^{-1}AB\)，其中 \(B\) 是正交矩阵。我们知道，选择合适的非奇异矩阵 \(B\)，可以将实对称矩阵化为对角形。实际上，由 \(\mathcal{A}\) 的自伴性可知，还可以选取正交的换基矩阵。
 
 \BookStatementStart\BookNumberedStatement{lemma}{book:statement:3:3:lemma:1}\textbf{\BookStatementHead{result}{引理 \BookStatementValue}。} \emph{厄米算子的特征值都是实数。}
 
@@ -1032,7 +1034,7 @@ f_{\mathcal{A}}(\mathbf{x},\mathbf{y})=(\mathcal{A}\mathbf{x}\mid\mathbf{y}),\qq
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}和其他实算子一样，\(\mathcal{A}\) 有一个一维或二维的不变子空间（第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节定理 \ref{book:statement:2:3:theorem:7}）。若有一维不变子空间，其中任一非零向量都是特征向量。现在考虑 \(L\) 为二维不变子空间的情形。算子 \(\mathcal{A}\) 在 \(L\) 上诱导出一个对称线性算子 \(\mathcal{A}_L\)，因为对称条件 \((\mathcal{A}\mathbf{x}\mid\mathbf{y})=(\mathbf{x}\mid\mathcal{A}\mathbf{y})\) 限制到 \(\mathbf{x},\mathbf{y}\in L\) 时仍然成立，此时 \(\mathcal{A}\mathbf{x}\in L\)、\(\mathcal{A}\mathbf{y}\in L\)。
 
-在 \(L\) 中选取标准正交基 \((\mathbf{e}_1,\mathbf{e}_2)\)。算子 \(\mathcal{A}_L\) 在这组基下的矩阵是一个 \(2\times2\) 对称矩阵，
+在 \(L\) 中选取规范正交基 \((\mathbf{e}_1,\mathbf{e}_2)\)。算子 \(\mathcal{A}_L\) 在这组基下的矩阵是一个 \(2\times2\) 对称矩阵，
 \begin{equation*}
 A_L=\begin{pmatrix}a&b\\b&d\end{pmatrix}
 \end{equation*}
@@ -1054,13 +1056,13 @@ D_\chi=(a+d)^2-4(ad-b^2)=(a-d)^2+4b^2\geqslant0,
 
 现在可以证明主要定理了。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:3:theorem:6}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{带有内积的有限维空间 \(V\) 存在一组标准正交基，使自伴算子 \(\mathcal{A}\) 的矩阵为对角形，并且 \(\operatorname{Spec}(\mathcal{A})\) 只含实数。}\footnote{译者注。 原书遗漏了有限维条件。无限维情形可参看第 \ref{book:section:3:5} 节中乘以自变量的算子。}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:3:theorem:6}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{带有内积的有限维空间 \(V\) 存在一组规范正交基，使自伴算子 \(\mathcal{A}\) 的矩阵为对角形，并且 \(\operatorname{Spec}(\mathcal{A})\) 只含实数。}\footnote{译者注。 原书遗漏了有限维条件。无限维情形可参看第 \ref{book:section:3:5} 节中乘以自变量的算子。}
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}根据引理 \ref{book:statement:3:3:lemma:1} 和引理 \ref{book:statement:3:3:lemma:2}，线性算子 \(\mathcal{A}\) 有一个特征向量 \(\mathbf{e}_1\)，其特征值为 \(\lambda_1\in\mathbb{R}\)。不失一般性，可设 \(\|\mathbf{e}_1\|=1\)。正交补 \(V'\) 对应于一维向量子空间 \(\langle\mathbf{e}_1\rangle\)，其维数为 \(\dim V-1\)。根据引理 \ref{book:statement:3:3:lemma:3}，它在 \(\mathcal{A}\) 下不变。考察\CJKglue
 \OriginalAnchor{133}%
 算子 \(\mathcal{A}\) 在 \(V'\) 上的限制，重复上述论证，便可找到特征向量 \(\mathbf{e}_2\)，满足 \(\mathcal{A}\mathbf{e}_2=\lambda_2\mathbf{e}_2\)、\(\|\mathbf{e}_2\|=1\)、\(\lambda_2\in\mathbb{R}\)。线性生成空间 \(\langle\mathbf{e}_1,\mathbf{e}_2\rangle\) 在 \(\mathcal{A}\) 下不变，它的正交补也因此不变，维数为 \(\dim V-2\)。依此类推。对 \(\dim V\) 作归纳，或者直接将上述步骤重复所需的次数，就能得到所求的 \(n=\dim V\) 个相互正交的单位向量 \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\)。\BookProofEnd{}
 
-\BookStatementStart\BookNumberedStatement{remark}{book:statement:3:3:remark:2}\textbf{\BookStatementHead{neutral}{注 \BookStatementValue}。} 由刚才的证明可知，任意对称矩阵 \(A\in M_n(\mathbb{R})\) 的特征方程只有实根。因此，可用 [IA~I] 中的笛卡尔定理（Descartes）、布丹–傅里叶定理（Budan–Fourier）和斯图姆定理（Sturm）研究这些根的相对位置。对于 \(\lambda\)（方程 \(\chi_A(t)=0\) 的任一根），其几何重数与代数重数相等，这直接来自定理 \ref{book:statement:3:3:theorem:6} 和第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节的定理 \ref{book:statement:2:3:theorem:6}。
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:3:3:remark:2}\textbf{\BookStatementHead{neutral}{注 \BookStatementValue}。} 由刚才的证明可知，任意对称矩阵 \(A\in M_n(\mathbb{R})\) 的特征方程只有实根。因此，可用 [IA~I] 中的笛卡尔（Descartes）定理、布丹–傅里叶（Budan–Fourier）定理和斯图姆（Sturm）定理研究这些根的相对位置。对于 \(\lambda\)（方程 \(\chi_A(t)=0\) 的任一根），其几何重数与代数重数相等，这直接来自定理 \ref{book:statement:3:3:theorem:6} 和第 \ref{book:chapter:2} 章第 \ref{book:section:2:3} 节的定理 \ref{book:statement:2:3:theorem:6}。
 
 \BookStatementStart\BookNumberedStatement{remark}{book:statement:3:3:remark:3}\textbf{\BookStatementHead{neutral}{注 \BookStatementValue}。} 根据定理 \ref{book:statement:3:3:theorem:6}，每个自伴算子 \(\mathcal{A}\colon V\to V\) 都有 \(n=\dim V\) 个两两正交的特征方向。算子 \(\mathcal{A}\) 可以归结为沿第 \(k\) 个方向伸缩 \(|\lambda_k|\) 倍，其中 \(\lambda_k\) 为相应的特征值。若 \(\lambda_k<0\)，还要关于垂直于第 \(k\) 个方向的超平面作一次反射。
 
@@ -1070,7 +1072,7 @@ D_\chi=(a+d)^2-4(ad-b^2)=(a-d)^2+4b^2\geqslant0,
 \begin{equation*}
 f(\mathbf{x},\mathbf{y})=(\mathcal{A}\mathbf{x}\mid\mathbf{y}).
 \end{equation*}
-根据定理 \ref{book:statement:3:3:theorem:6}，存在一组标准正交基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\)，它是空间 \(V\) 的一组基，由算子 \(\mathcal{A}\) 的特征向量组成，满足 \(\mathcal{A}\mathbf{e}_i=\lambda_i\mathbf{e}_i\)。若把向量 \(\mathbf{x},\mathbf{y}\) 写在这个坐标系下，
+根据定理 \ref{book:statement:3:3:theorem:6}，存在一组规范正交基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\)，它是空间 \(V\) 的一组基，由算子 \(\mathcal{A}\) 的特征向量组成，满足 \(\mathcal{A}\mathbf{e}_i=\lambda_i\mathbf{e}_i\)。若把向量 \(\mathbf{x},\mathbf{y}\) 写在这个坐标系下，
 \begin{equation*}
 \mathbf{x}=x_1\mathbf{e}_1+\cdots+x_n\mathbf{e}_n,\qquad
 \mathbf{y}=y_1\mathbf{e}_1+\cdots+y_n\mathbf{e}_n,
@@ -1081,12 +1083,12 @@ f(\mathbf{x},\mathbf{y})=\sum_{i,j}f(\mathbf{e}_i,\mathbf{e}_j)x_i\overline{y_j}
 \end{equation*}
 因为 \(f(\mathbf{e}_i,\mathbf{e}_j)=(\mathcal{A}\mathbf{e}_i\mid\mathbf{e}_j)=(\lambda_i\mathbf{e}_i\mid\mathbf{e}_j)=\lambda_i\delta_{ij}\)。令 \(\mathbf{x}=\mathbf{y}\)，便得到以下结论。\footnote{译者注。 原书在推导中多排了 \((\lambda_i\mid e_j)\)，其中 \(\lambda_i\) 是标量。下式原书重复编号为 \eqref{book:equation:3:3:9:1}，这里改为 \eqref{book:equation:3:3:9-prime:1}。}
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:3:theorem:7}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}}（化为\textbf{主轴}，principal axes形式）。\emph{对于任一厄米二次型 \(q(\mathbf{x})\)，如果它定义在 \(n\) 维带有内积的向量空间上，则存在一组标准正交基，使 \(q(\mathbf{x})\) 具有以下形式。}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:3:theorem:7}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}}（化为\textbf{主轴}，principal axes形式）。\emph{对于任一厄米二次型 \(q(\mathbf{x})\)，如果它定义在 \(n\) 维带有内积的向量空间上，则存在一组规范正交基，使 \(q(\mathbf{x})\) 具有以下形式。}
 \begin{equation*}\label{book:equation:3:3:9-prime:1}
 q(\mathbf{x})=\sum_{i=1}^n\lambda_i|x_i|^2.\tag{9$'$}
 \end{equation*}
 \OriginalAnchor{134}
-\BookStatementStart\BookNumberedStatement{example}{book:statement:3:3:example:3}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。} 当 \(\mathfrak{K}=\mathbb{R}\) 且 \(n=2\) 时，二次型 \(q\) 可用来描述有心\Term{圆锥曲线}{conic section}。向量 \(\mathbf{x}\) 在这条曲线上，当且仅当 \(q(\mathbf{x})=1\)。在标准正交基 \((\mathbf{e}_1,\mathbf{e}_2)\) 下，\(q(\mathbf{x})\) 具有 \eqref{book:equation:3:3:9-prime:1} 的形式，因而得到 \(\lambda_1 x_1^2+\lambda_2 x_2^2=1\)。向量 \(\mathbf{e}_1\)、\(\mathbf{e}_2\) 确定\Term{椭圆}{ellipse}（\(\lambda_1,\lambda_2>0\)）或\Term{双曲线}{hyperbola}（\(\lambda_1\lambda_2<0\)）的主轴方向。而 \(\lambda_1\) 和 \(\lambda_2\) 则可以用来表示\Term{半轴}{semiaxis}的长度。\footnote{译者注。 原书将椭圆条件误作 \(\lambda_1\lambda_2>0\)，并在下文二次型的求和式中遗漏了第二个求和指标。两系数都为负时，\(q(x)=1\) 无解。}
+\BookStatementStart\BookNumberedStatement{example}{book:statement:3:3:example:3}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。} 当 \(\mathfrak{K}=\mathbb{R}\) 且 \(n=2\) 时，二次型 \(q\) 可用来描述有心圆锥曲线。向量 \(\mathbf{x}\) 在这条曲线上，当且仅当 \(q(\mathbf{x})=1\)。在规范正交基 \((\mathbf{e}_1,\mathbf{e}_2)\) 下，\(q(\mathbf{x})\) 具有 \eqref{book:equation:3:3:9-prime:1} 的形式，因而得到 \(\lambda_1 x_1^2+\lambda_2 x_2^2=1\)。向量 \(\mathbf{e}_1\)、\(\mathbf{e}_2\) 确定椭圆（\(\lambda_1,\lambda_2>0\)）或双曲线（\(\lambda_1\lambda_2<0\)）的主轴方向。而 \(\lambda_1\) 和 \(\lambda_2\) 则可以用来表示半轴的长度。\footnote{译者注。 原书将椭圆条件误作 \(\lambda_1\lambda_2>0\)，并在下文二次型的求和式中遗漏了第二个求和指标。两系数都为负时，\(q(x)=1\) 无解。}
 
 用矩阵的语言表述，定理 \ref{book:statement:3:3:theorem:6} 和定理 \ref{book:statement:3:3:theorem:7} 是同一个结论。
 
@@ -1100,7 +1102,7 @@ q(\mathbf{x})=\sum_{i,j=1}^n a_{ij}x_i x_j
 \begin{equation*}
 (\mathbf{x}\mid\mathbf{y})=\sum_{i=1}^n x_iy_i,
 \end{equation*}
-于是 \(\mathbf{e}_1=(1,0,\ldots,\allowbreak 0),\ldots,\allowbreak \mathbf{e}_n=(0,\ldots,\allowbreak 0,1)\) 构成 \(V\) 的一组标准正交基。计算特征多项式 \(\chi_A(t)=\det(tE-A)\)，其中 \(A=(a_{ij})\)，并求出它的根。通常这一步计算最繁琐。对每个根 \(\lambda_i\)，求解齐次线性方程组
+于是 \(\mathbf{e}_1=(1,0,\ldots,\allowbreak 0),\ldots,\allowbreak \mathbf{e}_n=(0,\ldots,\allowbreak 0,1)\) 构成 \(V\) 的一组规范正交基。计算特征多项式 \(\chi_A(t)=\det(tE-A)\)，其中 \(A=(a_{ij})\)，并求出它的根。通常这一步计算最繁琐。对每个根 \(\lambda_i\)，求解齐次线性方程组
 \begin{equation*}
 \begin{array}{l}
 (a_{11}-\lambda_i)x_1+a_{12}x_2+\cdots+a_{1n}x_n=0,\\
@@ -1109,12 +1111,12 @@ a_{21}x_1+(a_{22}-\lambda_i)x_2+\cdots+a_{2n}x_n=0,\\
 a_{n1}x_1+a_{n2}x_2+\cdots+(a_{nn}-\lambda_i)x_n=0.
 \end{array}
 \end{equation*}
-这个方程组的解空间的维数等于根 \(\lambda_i\) 的代数重数，这是矩阵 \(A\) 的对称性所致。对基础解系应用格拉姆–施密特正交化，再将不同的 \(\lambda_i\) 所对应的向量组合并，就得到空间 \(V\) 的一组标准正交基
+这个方程组的解空间的维数等于根 \(\lambda_i\) 的代数重数，这是矩阵 \(A\) 的对称性所致。对基础解系应用格拉姆–施密特正交化，再将不同的 \(\lambda_i\) 所对应的向量组合并，就得到空间 \(V\) 的一组规范正交基
 \begin{equation*}
 \mathbf{e}'_j=b_{1j}\mathbf{e}_1+b_{2j}\mathbf{e}_2+\cdots+b_{nj}\mathbf{e}_n,\qquad 1\leqslant j\leqslant n.
 \end{equation*}
 \OriginalAnchor{135}
-这里用到了对称算子的一个已知性质。更一般地，设自伴算子 \(\mathcal{A}\) 的矩阵为 \(A=(a_{ij})\)，所用的标准正交基为 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\)。算子的特征向量 \(\mathbf{u}\)、\(\mathbf{v}\)，若对应于不同的特征值 \(\lambda\) 和 \(\mu\)，就彼此正交。事实上，\((\mathcal{A}\mathbf{u}\mid\mathbf{v})=(\mathbf{u}\mid\mathcal{A}\mathbf{v})\Longrightarrow(\lambda\mathbf{u}\mid\mathbf{v})=(\mathbf{u}\mid\mu\mathbf{v})\Longrightarrow(\lambda-\mu)(\mathbf{u}\mid\mathbf{v})=0\Longrightarrow(\mathbf{u}\mid\mathbf{v})=0\)。这里 \(\lambda\) 和 \(\mu\) 必须是实数。\footnote{译者注。 原书在最后一个蕴涵号前遗漏了 \(=0\)。}
+这里用到了对称算子的一个已知性质。更一般地，设自伴算子 \(\mathcal{A}\) 的矩阵为 \(A=(a_{ij})\)，所用的规范正交基为 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\)。算子的特征向量 \(\mathbf{u}\)、\(\mathbf{v}\)，若对应于不同的特征值 \(\lambda\) 和 \(\mu\)，就彼此正交。事实上，\((\mathcal{A}\mathbf{u}\mid\mathbf{v})=(\mathbf{u}\mid\mathcal{A}\mathbf{v})\Longrightarrow(\lambda\mathbf{u}\mid\mathbf{v})=(\mathbf{u}\mid\mu\mathbf{v})\Longrightarrow(\lambda-\mu)(\mathbf{u}\mid\mathbf{v})=0\Longrightarrow(\mathbf{u}\mid\mathbf{v})=0\)。这里 \(\lambda\) 和 \(\mu\) 必须是实数。\footnote{译者注。 原书在最后一个蕴涵号前遗漏了 \(=0\)。}
 
 联系两组标准正交向量组的矩阵 \((b_{ij})\) 是正交矩阵（这里 \(\mathfrak{K}=\mathbb{R}\)）。因此，\(x'_1,\ldots,\allowbreak x'_n\) 是向量 \(\mathbf{x}\) 的新坐标，它们满足
 \begin{equation*}
@@ -1134,7 +1136,7 @@ q(\mathbf{x})=\sum_{i=1}^n\lambda_i(x'_i)^2,
 \begin{equation*}
 (\mathbf{x}\mid\mathbf{y}):=g(\mathbf{x},\mathbf{y}).
 \end{equation*}
-这样定义是可行的，因为 \(r(\mathbf{x})\) 是正定型。根据定理 \ref{book:statement:3:3:theorem:7}，在带有上述厄米度量的 \(V\) 中，存在一组标准正交基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\)，使 \(q(\mathbf{x})\) 具有 \eqref{book:equation:3:3:9-prime:1} 的典范形。在同一组基下，向量与自身的内积为
+这样定义是可行的，因为 \(r(\mathbf{x})\) 是正定型。根据定理 \ref{book:statement:3:3:theorem:7}，在带有上述厄米度量的 \(V\) 中，存在一组规范正交基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\)，使 \(q(\mathbf{x})\) 具有 \eqref{book:equation:3:3:9-prime:1} 的典范形。在同一组基下，向量与自身的内积为
 \begin{equation*}
 (\mathbf{x}\mid\mathbf{x})=g(\mathbf{x},\mathbf{x})=r(\mathbf{x})=\sum_{i=1}^n|x_i|^2.
 \end{equation*}
@@ -1178,7 +1180,7 @@ C=B^{-1}AB=\operatorname{diag}\{\lambda_1,\ldots,\lambda_n\}
 
 实际上，利用酉算子的几何意义来证明更方便。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:3:theorem:9}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{每个酉算子（\(\mathfrak{K}=\mathbb{C}\)）都可以对角化。换句话说，对每个酉算子 \(\mathcal{A}\colon V\to V\)，当 \(\dim V=n\) 时，都存在一组标准正交基，使算子的矩阵为}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:3:theorem:9}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{每个酉算子（\(\mathfrak{K}=\mathbb{C}\)）都可以对角化。换句话说，对每个酉算子 \(\mathcal{A}\colon V\to V\)，当 \(\dim V=n\) 时，都存在一组规范正交基，使算子的矩阵为}
 \begin{equation}\label{book:equation:3:3:10:1}
 A=\operatorname{diag}\{\lambda_1,\ldots,\lambda_n\},\qquad|\lambda_i|=1.
 \end{equation}
@@ -1199,13 +1201,13 @@ e^{i\varphi_1} & & & \\
 & & &e^{i\varphi_n}
 \end{pmatrix},
 \end{equation*}
-这里用到了\Term{欧拉公式}{Euler\textquoteright{}s formula} \(e^{i\varphi}=\cos\varphi+i\sin\varphi\)。
+这里用到了欧拉公式 \(e^{i\varphi}=\cos\varphi+i\sin\varphi\)。
 
 \textbf{B) 正交算子。}如前所述，引理 \ref{book:statement:3:3:lemma:4} 和引理 \ref{book:statement:3:3:lemma:5} 对正交算子 \(\mathcal{A}\colon V\to V\) 也成立，此时特征值等于 \(\pm1\)。接下来的论证要稍作调整，因为正交算子可能没有特征向量。和其他实线性算子一样，\(\mathcal{A}\) 有一个一维或二维的不变子空间。借助引理 \ref{book:statement:3:3:lemma:5}，可将 \(V\) 分解为若干个两两正交的一维或二维不变子空间的直和
 \begin{equation}\label{book:equation:3:3:11:1}
 V=V_1\oplus V_2\oplus\ldots\oplus V_m,
 \end{equation}
-在每个这样的向量子空间上，\(\mathcal{A}\) 都诱导出一个正交线性算子。将 \(V_i\)（\(i=1,\ldots,\allowbreak m\)）各自的标准正交基合并起来，就得到 \(V\) 的一组标准正交基。如果分解 \eqref{book:equation:3:3:11:1} 中的每个二维向量子空间都不能再分解为一维不变子空间的直和，那么所得的基称为正交线性算子 \(\mathcal{A}\) 的典范基。我们总能做到这一点，以下就假定分解 \eqref{book:equation:3:3:11:1} 满足此条件。
+在每个这样的向量子空间上，\(\mathcal{A}\) 都诱导出一个正交线性算子。将 \(V_i\)（\(i=1,\ldots,\allowbreak m\)）各自的规范正交基合并起来，就得到 \(V\) 的一组规范正交基。如果分解 \eqref{book:equation:3:3:11:1} 中的每个二维向量子空间都不能再分解为一维不变子空间的直和，那么所得的基称为正交线性算子 \(\mathcal{A}\) 的典范基。我们总能做到这一点，以下就假定分解 \eqref{book:equation:3:3:11:1} 满足此条件。
 
 现在来看算子 \(\mathcal{A}\) 在典范基下的矩阵。设 \(A_i:=\operatorname{Mat}(\mathcal{A}|_{V_i})\) 是算子 \(\mathcal{A}\) 在 \(V_i\) 上的限制的矩阵，则
 \begin{equation*}
@@ -1219,15 +1221,15 @@ A_1 & & & \\
 \end{equation*}
 因此，只需考虑 \(V\) 没有非零的真不变子空间且 \(\dim V=1\) 或 \(\dim V=2\) 的情形。若 \(\dim V=1\)\footnote{译者注。 原书遗漏了“非零的真”。零空间和全空间始终不变。}\allowbreak
 \OriginalAnchor{138}%
-且 \(V=\langle\mathbf{e}\rangle\)，其中 \(\|\mathbf{e}\|=1\)，则 \(\mathcal{A}\mathbf{e}=\lambda\mathbf{e}\)，\(\lambda=\pm1\)（引理 \ref{book:statement:3:3:lemma:4}）。若 \(\dim V=2\)，且 \(V=\langle\mathbf{e}_1,\mathbf{e}_2\rangle\)、\((\mathbf{e}_i\mid\mathbf{e}_j)=\delta_{ij}\)，则在这组标准正交基下有
+且 \(V=\langle\mathbf{e}\rangle\)，其中 \(\|\mathbf{e}\|=1\)，则 \(\mathcal{A}\mathbf{e}=\lambda\mathbf{e}\)，\(\lambda=\pm1\)（引理 \ref{book:statement:3:3:lemma:4}）。若 \(\dim V=2\)，且 \(V=\langle\mathbf{e}_1,\mathbf{e}_2\rangle\)、\((\mathbf{e}_i\mid\mathbf{e}_j)=\delta_{ij}\)，则在这组规范正交基下有
 \begin{equation*}
 A=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad a,b,c,d\in\mathbb{R}.
 \end{equation*}
-假设 \(\det A=ad-bc=-1\)。那么特征多项式 \(\chi_A(t)=t^2-(a+d)t-1\) 有两个实根，因而算子 \(\mathcal{A}\) 有特征向量。这与对 \(V\) 所作的假设矛盾，因此 \(\det A=1\)。用通常的公式求\Term{逆矩阵}{inverse matrix} \(A^{-1}\)，得到
+假设 \(\det A=ad-bc=-1\)。那么特征多项式 \(\chi_A(t)=t^2-(a+d)t-1\) 有两个实根，因而算子 \(\mathcal{A}\) 有特征向量。这与对 \(V\) 所作的假设矛盾，因此 \(\det A=1\)。用通常的公式求逆矩阵 \(A^{-1}\)，得到
 \begin{equation*}
 A^{-1}=\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.
 \end{equation*}
-另一方面，由\Term{正交性}{orthogonality}可得
+另一方面，由正交性可得
 \begin{equation*}
 A^{-1}={}^tA=\begin{pmatrix}a&c\\b&d\end{pmatrix}.
 \end{equation*}
@@ -1246,7 +1248,7 @@ A=\begin{pmatrix}
 
 在分解 \eqref{book:equation:3:3:11:1} 中，设前 \(r\) 个直和项 \(V_1,\ldots,\allowbreak V_r\) 是不可分解的二维不变子空间，其余的直和项都是一维的。只要适当调整基向量的编号，总能做到这一点。若 \(\varphi_1,\ldots,\allowbreak \varphi_r\) 是相应的旋转角，则由以上分析可知，矩阵 \(A\) 具有下述定理给出的形式。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:3:theorem:10}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{任取正交线性算子 \(\mathcal{A}\)，设它作用于 \(V\)。则 \(V\) 存在一组标准正交基，使算子的矩阵为}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:3:theorem:10}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{任取正交线性算子 \(\mathcal{A}\)，设它作用于 \(V\)。则 \(V\) 存在一组规范正交基，使算子的矩阵为}
 \begin{equation*}
 \begin{pmatrix}
 \cos\varphi_1&-\sin\varphi_1&&&&&\\
@@ -1267,7 +1269,7 @@ A=\begin{pmatrix}
 \begin{equation}\label{book:equation:3:3:12:1}
 \mathcal{A}\cdot\mathcal{A}^*=\mathcal{A}^*\cdot\mathcal{A},
 \end{equation}
-则称它为\Term{正规算子}{normal operator}。它在标准正交基下的矩阵也称为\emph{正规矩阵}。\footnote{译者注。 原书误作“在任一基下”。按本书约定，\(G_{ij}=(e_i\mid e_j)\)，坐标列的内积为 \(x^tG\overline y\)。若 \(B\) 是伴随算子的矩阵，则 \(A^tG=G\overline B\)，所以 \(B=(\overline G)^{-1}\overline A^{\,t}\overline G\)。算子的正规性等价于 \(A\) 与 \(B\) 可交换。}
+则称它为\Term{正规算子}{normal operator}。它在规范正交基下的矩阵也称为\emph{正规矩阵}。\footnote{译者注。 原书误作“在任一基下”。按本书约定，\(G_{ij}=(e_i\mid e_j)\)，坐标列的内积为 \(x^tG\overline y\)。若 \(B\) 是伴随算子的矩阵，则 \(A^tG=G\overline B\)，所以 \(B=(\overline G)^{-1}\overline A^{\,t}\overline G\)。算子的正规性等价于 \(A\) 与 \(B\) 可交换。}
 
 回顾由 \eqref{book:equation:3:3:5:1} 得出的两个关系式
 \begin{equation*}
@@ -1285,15 +1287,15 @@ A=\begin{pmatrix}
 \begin{equation}\label{book:equation:3:3:13:1}
 \mathcal{A}\mathbf{x}=\lambda\mathbf{x}\Longleftrightarrow\mathcal{A}^*\mathbf{x}=\overline{\lambda}\mathbf{x}.
 \end{equation}
-显然，\(\mathcal{A}^*=\mathcal{A}\) 或 \(\mathcal{A}^*=\mathcal{A}^{-1}\) 中的任一条件都能推出 \eqref{book:equation:3:3:12:1}。不过，要找出既非厄米算子（也非反厄米算子）、又非酉算子的正规算子并不难，例如矩阵为 \(A=\operatorname{diag}(2i,2,1,\ldots,\allowbreak 1)\) 的算子。正规算子的定义也能推广到无限维\Term{希尔伯特空间}{Hilbert space}，并在其中有许多应用。这里我们要准确刻画厄米向量空间上可在标准正交基下对角化的线性算子。
+显然，\(\mathcal{A}^*=\mathcal{A}\) 或 \(\mathcal{A}^*=\mathcal{A}^{-1}\) 中的任一条件都能推出 \eqref{book:equation:3:3:12:1}。不过，要找出既非厄米算子（也非反厄米算子）、又非酉算子的正规算子并不难，例如矩阵为 \(A=\operatorname{diag}(2i,2,1,\ldots,\allowbreak 1)\) 的算子。正规算子的定义也能推广到无限维希尔伯特空间，并在其中有许多应用。这里我们要准确刻画厄米向量空间上可在规范正交基下对角化的线性算子。
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:3:theorem:11}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{下列条件等价。}
 
-\BookHangingLabel{0}{a)}\emph{\(\mathcal{A}\colon V\to V\) 可以在空间 \(V\) 的一组标准正交基下对角化。}
+\BookHangingLabel{0}{a)}\emph{\(\mathcal{A}\colon V\to V\) 可以在空间 \(V\) 的一组规范正交基下对角化。}
 
 \BookHangingLabel{0}{b)}\emph{\(\mathcal{A}\) 是正规算子。}
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} a) \(\Longrightarrow\) b)。设 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是一组满足 \(\mathcal{A}\mathbf{e}_i=\lambda_i\mathbf{e}_i\) 的标准正交基。由 \eqref{book:equation:3:3:13:1} 有 \(\mathcal{A}^*\mathbf{e}_i=\overline{\lambda_i}\mathbf{e}_i\)，所以 \([\mathcal{A},\mathcal{A}^*]=\mathcal{O}\)，从而由 a) 推出 b)。
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} a) \(\Longrightarrow\) b)。设 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 是一组满足 \(\mathcal{A}\mathbf{e}_i=\lambda_i\mathbf{e}_i\) 的规范正交基。由 \eqref{book:equation:3:3:13:1} 有 \(\mathcal{A}^*\mathbf{e}_i=\overline{\lambda_i}\mathbf{e}_i\)，所以 \([\mathcal{A},\mathcal{A}^*]=\mathcal{O}\)，从而由 a) 推出 b)。
 
 为证明逆向命题 b) \(\Longrightarrow\) a)，取一个特征值 \(\lambda\)，并照例定义算子 \(\mathcal{A}\) 的相应向量子空间
 \begin{equation*}
@@ -1388,7 +1390,7 @@ f_i(\mathcal{A})=\sum_j f_i(\lambda_j)\mathcal{P}_j=f_i(\lambda_i)\mathcal{P}_i=
 \end{equation*}
 即 \(\mathcal{A}\) 是正规算子。
 
-暂且放下正规算子，来看\Term{可交换算子}{commuting operators}，也称互相对易的算子，所起的作用。
+暂且放下正规算子，来看可交换算子，也称互相对易的算子，所起的作用。
 
 \BookStatementStart\BookNumberedStatement{lemma}{book:statement:3:3:lemma:6}\textbf{\BookStatementHead{result}{引理 \BookStatementValue}。} \emph{设 \(\mathcal{A}\)、\(\mathcal{B}\) 是复向量空间 \(V\) 上两个可交换的算子，则 \(\mathcal{A}\) 和 \(\mathcal{B}\) 有公共特征向量。}
 
@@ -1400,15 +1402,15 @@ f_i(\mathcal{A})=\sum_j f_i(\lambda_j)\mathcal{P}_j=f_i(\lambda_i)\mathcal{P}_i=
 
 线性算子 \(\mathcal{B}\) 在 \(V^\lambda\) 上的限制有特征向量 \(\mathbf{y}\in V^\lambda\)，满足 \(\mathcal{B}\mathbf{y}=\mu\mathbf{y}\)，其中 \(\mu\in\operatorname{Spec}(\mathcal{B})\)。因此 \(\mathcal{A}\mathbf{y}=\lambda\mathbf{y}\) 且 \(\mathcal{B}\mathbf{y}=\mu\mathbf{y}\)，即 \(\mathbf{y}\) 是公共特征向量。 \BookProofEnd{}
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:3:theorem:13}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{两个厄米算子 \(\mathcal{A}\)、\(\mathcal{B}\)，或两个等距映射 \(\mathcal{A}\)、\(\mathcal{B}\)，在同一个 \(n\) 维厄米向量空间 \(V\) 上，能在某组标准正交基下同时对角化，当且仅当它们可交换。}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:3:theorem:13}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{两个厄米算子 \(\mathcal{A}\)、\(\mathcal{B}\)，或两个等距映射 \(\mathcal{A}\)、\(\mathcal{B}\)，在同一个 \(n\) 维厄米向量空间 \(V\) 上，能在某组规范正交基下同时对角化，当且仅当它们可交换。}
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}假设 \(\mathcal{A}\) 和 \(\mathcal{B}\) 能在同一组标准正交基下对角化，则它们在这组基下的矩阵 \(A\)、\(B\) 可交换。在任意其他基下，这两个算子的矩阵分别为 \(C^{-1}AC\)、\(C^{-1}BC\)。由于
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}假设 \(\mathcal{A}\) 和 \(\mathcal{B}\) 能在同一组规范正交基下对角化，则它们在这组基下的矩阵 \(A\)、\(B\) 可交换。在任意其他基下，这两个算子的矩阵分别为 \(C^{-1}AC\)、\(C^{-1}BC\)。由于
 \begin{equation*}
 C^{-1}AC\cdot C^{-1}BC=C^{-1}ABC=C^{-1}BAC=C^{-1}BC\cdot C^{-1}AC,
 \end{equation*}
 这两个算子本身也可交换。
 
-反过来，设 \(\mathcal{A}\mathcal{B}=\mathcal{B}\mathcal{A}\)。由引理 \ref{book:statement:3:3:lemma:6}，算子 \(\mathcal{A}\)、\(\mathcal{B}\) 有一个公共特征向量 \(\mathbf{e}_1\)。不失一般性，可设 \(\|\mathbf{e}_1\|=1\)。向量子空间 \(W=\langle\mathbf{e}_1\rangle^\perp\) 的维数为 \(n-1\)，而且对 \(\mathcal{A}\) 和 \(\mathcal{B}\) 都不变，因为这两个算子都是厄米的（引理 \ref{book:statement:3:3:lemma:3}）或都是酉的（引理 \ref{book:statement:3:3:lemma:5}）。\(\mathcal{A}\) 和 \(\mathcal{B}\) 在 \(W\) 上的限制是可交换的厄米算子（或相应地是可交换的酉算子）。对维数归纳，就能显式构造一组标准正交基，使 \(\mathcal{A}\) 和 \(\mathcal{B}\) 在这组基下都具有对角形式。 \BookProofEnd{}
+反过来，设 \(\mathcal{A}\mathcal{B}=\mathcal{B}\mathcal{A}\)。由引理 \ref{book:statement:3:3:lemma:6}，算子 \(\mathcal{A}\)、\(\mathcal{B}\) 有一个公共特征向量 \(\mathbf{e}_1\)。不失一般性，可设 \(\|\mathbf{e}_1\|=1\)。向量子空间 \(W=\langle\mathbf{e}_1\rangle^\perp\) 的维数为 \(n-1\)，而且对 \(\mathcal{A}\) 和 \(\mathcal{B}\) 都不变，因为这两个算子都是厄米的（引理 \ref{book:statement:3:3:lemma:3}）或都是酉的（引理 \ref{book:statement:3:3:lemma:5}）。\(\mathcal{A}\) 和 \(\mathcal{B}\) 在 \(W\) 上的限制是可交换的厄米算子（或相应地是可交换的酉算子）。对维数归纳，就能显式构造一组规范正交基，使 \(\mathcal{A}\) 和 \(\mathcal{B}\) 在这组基下都具有对角形式。 \BookProofEnd{}
 
 \OriginalAnchor{143}
 \BookStatementStart\BookNumberedStatement{remark}{book:statement:3:3:remark:4}\textbf{\BookStatementHead{neutral}{注 \BookStatementValue}。} 回顾定理 \ref{book:statement:3:3:theorem:3}，厄米算子 \(\mathcal{A}\) 和 \(\mathcal{B}\) 可交换，当且仅当 \(\mathcal{A}\mathcal{B}\) 是厄米算子。
@@ -1419,7 +1421,7 @@ C^{-1}AC\cdot C^{-1}BC=C^{-1}ABC=C^{-1}BAC=C^{-1}BC\cdot C^{-1}AC,
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:3:3:definition:6}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 对于厄米算子（或线性对称算子）\(\mathcal{A}\)，若不等式 \((\mathcal{A}\mathbf{x}\mid\mathbf{x})>0\) 对每个向量 \(\mathbf{x}\ne\mathbf{0}\)（来自 \(V\)）都成立，就称该算子为\Term{正定算子}{positive definite operator}。
 
-定理 \ref{book:statement:3:3:theorem:6} 及其后的附注表明，对任意正定算子 \(\mathcal{A}\)，空间 \(V\) 都有一组标准正交基，使它的矩阵 \(A\) 具有对角形式
+定理 \ref{book:statement:3:3:theorem:6} 及其后的附注表明，对任意正定算子 \(\mathcal{A}\)，空间 \(V\) 都有一组规范正交基，使它的矩阵 \(A\) 具有对角形式
 \begin{equation}\label{book:equation:3:3:14:1}
 A=\begin{pmatrix}
 \lambda_1 & & \\
@@ -1427,7 +1429,7 @@ A=\begin{pmatrix}
 & & \lambda_n
 \end{pmatrix}
 \end{equation}
-其中特征值 \(\lambda_1,\ldots,\allowbreak \lambda_n\in\mathbb{R}\) 都是正数。反过来，把形如 \eqref{book:equation:3:3:14:1} 的任意矩阵 \(A\) 看成一个厄米算子（或对称算子）\(\mathcal{A}\) 在空间 \(V\) 的某组标准正交基下的矩阵，就可看出条件 \(\lambda_1>0,\ldots,\allowbreak \lambda_n>0\) 保证了 \(\mathcal{A}\) 的正定性。我们用 \(\mathcal{A}>0\) 表示这一性质。
+其中特征值 \(\lambda_1,\ldots,\allowbreak \lambda_n\in\mathbb{R}\) 都是正数。反过来，把形如 \eqref{book:equation:3:3:14:1} 的任意矩阵 \(A\) 看成一个厄米算子（或对称算子）\(\mathcal{A}\) 在空间 \(V\) 的某组规范正交基下的矩阵，就可看出条件 \(\lambda_1>0,\ldots,\allowbreak \lambda_n>0\) 保证了 \(\mathcal{A}\) 的正定性。我们用 \(\mathcal{A}>0\) 表示这一性质。
 
 还可以定义\Term{半正定算子}{positive semidefinite operator} \(\mathcal{A}\)（记为 \(\mathcal{A}\geqslant0\)），即 \(\lambda_1\geqslant0,\ldots,\allowbreak \lambda_n\geqslant0\)。对于两个厄米算子（或对称算子）\(\mathcal{A}\)、\(\mathcal{B}\)，记号 \(\mathcal{A}\geqslant\mathcal{B}\) 表示 \(\mathcal{A}-\mathcal{B}\geqslant0\)。\footnote{译者注。 原书误加了存在零特征值的条件。该条件刻画的是奇异的正半定算子。}
 
@@ -1439,7 +1441,7 @@ A=\begin{pmatrix}
 
 \BookStatementStart\BookNumberedStatement{proposition}{book:statement:3:3:proposition:1}\textbf{\BookStatementHead{result}{命题 \BookStatementValue}。} \emph{任意正定算子 \(\mathcal{A}\) 都可以写成另一正定算子的平方 \(\mathcal{A}=\mathcal{B}^2\)，且平方根 \(\mathcal{B}:=\sqrt{\mathcal{A}}\) 唯一。}
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}只需把算子 \(\mathcal{A}\) 的矩阵化为对角形式 \eqref{book:equation:3:3:14:1}，取 \(B=\operatorname{diag}(\sqrt{\lambda_1},\ldots,\allowbreak \sqrt{\lambda_n})\)，其中 \(\sqrt{\lambda_i}>0\)。算子 \(\mathcal{B}\) 在这组标准正交基下的矩阵为 \(B\)，所以它是正定的。关系式 \(A=B^2\)\CJKecglue
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}只需把算子 \(\mathcal{A}\) 的矩阵化为对角形式 \eqref{book:equation:3:3:14:1}，取 \(B=\operatorname{diag}(\sqrt{\lambda_1},\ldots,\allowbreak \sqrt{\lambda_n})\)，其中 \(\sqrt{\lambda_i}>0\)。算子 \(\mathcal{B}\) 在这组规范正交基下的矩阵为 \(B\)，所以它是正定的。关系式 \(A=B^2\)\CJKecglue
 \OriginalAnchor{144}%
 在换基后仍成立，因为 \(C^{-1}AC=(C^{-1}BC)^2\)。因此 \(\mathcal{A}=\mathcal{B}^2\)。
 
@@ -1513,9 +1515,10 @@ A=\begin{pmatrix}
 \OriginalAnchor{146}
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
-\BookExerciseNumber{3.3.1}{\textbf{1.}} 何时能将 \(n\times n\) 酉矩阵 \(A\) 写成（乘法）交换子 \(A=XYX^{-1}Y^{-1}\)，其中 \(X\)、\(Y\) 都是酉矩阵？条件 \(\det A=1\) 显然是必要的。证明它也是充分的。换言之，群 \(SU(n)\) 的每个元素都是交换子。
+\begin{BookExercises}
+\BookExerciseStart{1}{}{book:statement:3:3:exercise:1}何时能将 \(n\times n\) 酉矩阵 \(A\) 写成换位子 \(A=XYX^{-1}Y^{-1}\)，其中 \(X\)、\(Y\) 都是酉矩阵？条件 \(\det A=1\) 显然是必要的。证明它也是充分的。换言之，群 \(SU(n)\) 的每个元素都是换位子。\BookMarginHint{31}
 
-\BookExerciseNumber{3.3.2}{\textbf{2.}} \Term{雅可比矩阵}{Jacobi matrix}是指如下形式的实矩阵
+\BookExerciseStart{2}{}{book:statement:3:3:exercise:2}\Term{雅可比矩阵}{Jacobi matrix}是指如下形式的实矩阵
 \begin{equation*}
 J=\begin{pmatrix}
 a_1&-b_1&0&\dots&0&0\\
@@ -1526,29 +1529,29 @@ a_1&-b_1&0&\dots&0&0\\
 0&0&0&\dots&-c_{n-1}&a_n
 \end{pmatrix},\qquad b_ic_i>0,\quad 1\leqslant i\leqslant n-1.
 \end{equation*}
-证明 \(\operatorname{Spec}(J)\) 总是实的，且为\Term{简单谱}{simple spectrum}。
+证明 \(\operatorname{Spec}(J)\) 总是实的，且为简单谱。
 
-\BookExerciseNumber{3.3.3}{\textbf{3.}} 当 \(\mathcal{A}\)、\(\mathcal{B}\) 两个算子一个是厄米算子，另一个是等距映射时，定理 \ref{book:statement:3:3:theorem:13} 的类似结论是否成立？
+\BookExerciseStart{3}{}{book:statement:3:3:exercise:3}当 \(\mathcal{A}\)、\(\mathcal{B}\) 两个算子一个是厄米算子，另一个是等距映射时，定理 \ref{book:statement:3:3:theorem:13} 的类似结论是否成立？
 
-\BookExerciseNumber{3.3.4}{\textbf{4.}} 设 \(\mathcal{A}\)、\(\mathcal{B}\) 是向量空间 \(V\) 上任意两个可交换的线性算子，其标量域为 \(\mathfrak{K}\)。证明，若 \(\mathcal{A}\)、\(\mathcal{B}\) 均具有可对角化性，则它们可同时对角化。也就是说，\(V\) 有一组基，其中每个向量都是 \(\mathcal{A}\) 和 \(\mathcal{B}\) 的共同特征向量。
+\BookExerciseStart{4}{}{book:statement:3:3:exercise:4}设 \(\mathcal{A}\)、\(\mathcal{B}\) 是向量空间 \(V\) 上任意两个可交换的线性算子，其标量域为 \(\mathfrak{K}\)。证明，若 \(\mathcal{A}\)、\(\mathcal{B}\) 均具有可对角化性，则它们可同时对角化。也就是说，\(V\) 有一组基，其中每个向量都是 \(\mathcal{A}\) 和 \(\mathcal{B}\) 的共同特征向量。
 
-\BookExerciseNumber{3.3.5}{\textbf{5.}} 证明，若 \(\mathcal{A}\)、\(\mathcal{B}\) 都是正定线性算子，且 \(\mathcal{AB}=\mathcal{BA}\)，则 \(\mathcal{AB}\) 也是正定算子。
+\BookExerciseStart{5}{}{book:statement:3:3:exercise:5}证明，若 \(\mathcal{A}\)、\(\mathcal{B}\) 都是正定线性算子，且 \(\mathcal{AB}=\mathcal{BA}\)，则 \(\mathcal{AB}\) 也是正定算子。
 
-\BookExerciseNumber{3.3.6}{\textbf{6.}} 证明，若实矩阵 \(A\) 满足 \(^{t}A=-A\)，则 \(A^2\) 是半负定的对称矩阵。特别地，反对称矩阵的非零特征值都是纯虚数。\footnote{译者注。 原书遗漏了矩阵为实矩阵的条件。特征值在复数域上讨论。}
+\BookExerciseStart{6}{}{book:statement:3:3:exercise:6}证明，若实矩阵 \(A\) 满足 \(^{t}A=-A\)，则 \(A^2\) 是半负定的对称矩阵。特别地，反对称矩阵的非零特征值都是纯虚数。\footnote{译者注。 原书遗漏了矩阵为实矩阵的条件。特征值在复数域上讨论。}
 
-\BookExerciseNumber{3.3.7}{\textbf{7.}} 设 \(\mathcal{A}\) 和 \(\mathcal{B}\) 都是厄米算子（对称算子），其中一个（比如 \(\mathcal{A}\)）是正定的。证明谱 \(\operatorname{Spec}(\mathcal{AB})\) 为实数集。
+\BookExerciseStart{7}{}{book:statement:3:3:exercise:7}设 \(\mathcal{A}\) 和 \(\mathcal{B}\) 都是厄米算子（对称算子），其中一个（比如 \(\mathcal{A}\)）是正定的。证明谱 \(\operatorname{Spec}(\mathcal{AB})\) 为实数集。
 
-\BookExerciseNumber{3.3.8}{\textbf{8.}} 设 \(q(\mathbf{x})\) 是欧几里得向量空间 \(\mathbb{E}\) 上的二次型，该空间的内积记作 \((*\mid *)\)。在单位球面 \((\mathbf{x}\mid\mathbf{x})=1\) 上的哪些点，\(q\) 取得最大值或最小值？更一般地，在单位球面上的哪些点，\(q\) 取得\Term{驻值}{stationary value}，即在这些点沿单位球面任一切向的导数都为零？证明下述结论。
+\BookExerciseStart{8}{}{book:statement:3:3:exercise:8}设 \(q(\mathbf{x})\) 是欧几里得向量空间 \(\mathbb{E}\) 上的二次型，该空间的内积记作 \((*\mid *)\)。在单位球面 \((\mathbf{x}\mid\mathbf{x})=1\) 上的哪些点，\(q\) 取得最大值或最小值？更一般地，在单位球面上的哪些点，\(q\) 取得\Term{驻值}{stationary value}，即在这些点沿单位球面任一切向的导数都为零？\BookMarginHint{32}证明下述结论。
 
 \emph{二次型 \(q(\mathbf{x})\) 恰好在单位球面上与对称算子 \(\mathcal{F}\) 的特征向量相对应的点取得驻值，其中该算子由 \(q(\mathbf{x})=(\mathcal{F}\mathbf{x}\mid\mathbf{x})\) 确定。}
 
 \emph{特别地，\(q(\mathbf{x})\) 在单位球面上的最大值等于它最大的典范系数，最小值等于它最小的典范系数。这两个值就是二次型的极值。}
 
-\BookExerciseNumber{3.3.9}{\textbf{9.}} 证明引理 \ref{book:statement:3:3:lemma:6} 的下述推广。
+\BookExerciseStart{9}{}{book:statement:3:3:exercise:9}证明引理 \ref{book:statement:3:3:lemma:6} 的下述推广。
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:3:theorem:16}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{有限维复向量空间上任意一族可交换的线性算子都有一个共同特征向量。}
 
-\BookExerciseNumber{3.3.10}{\textbf{10.}} 证明，若
+\BookExerciseStart{10}{}{book:statement:3:3:exercise:10}证明，若
 \begin{equation*}
 \mathfrak{S}=\{A_i\in M_n(\mathbb{C})\mid A_iA_j=A_jA_i;\ i,j\in J\}
 \end{equation*}
@@ -1558,25 +1561,25 @@ C^{-1}\mathfrak{S}C=\{C^{-1}A_jC\mid j\in J\}
 \end{equation*}
 由可交换的上三角矩阵组成。
 
-\OriginalAnchor{147}
-\BookExerciseNumber{3.3.11}{\textbf{11.}} 照例，令 \(E\) 为单位矩阵，其阶数为 \(n\)。令 \(E_{ij}\)（\(1\leqslant i,j\leqslant n\)）为\Term{矩阵单位}{matrix unit}。验证下列矩阵族\footnote{译者注。 原书将两个分界指标中的 \([n/2]\) 误作 \([n^2/2]\)。设 \(k=\lfloor n/2\rfloor\)，则非对角块中有 \(k(n-k)=\lfloor n^2/4\rfloor\) 个矩阵单位。}
+\OriginalAnchor{147}%
+\BookExerciseStart{11}{}{book:statement:3:3:exercise:11}照例，令 \(E\) 为单位矩阵，其阶数为 \(n\)。令 \(E_{ij}\)（\(1\leqslant i,j\leqslant n\)）为矩阵单位。验证下列矩阵族\footnote{译者注。 原书将两个分界指标中的 \([n/2]\) 误作 \([n^2/2]\)。设 \(k=\lfloor n/2\rfloor\)，则非对角块中有 \(k(n-k)=\lfloor n^2/4\rfloor\) 个矩阵单位。}
 \begin{equation*}
 \mathfrak{E}=\{E_{ij}\mid 1\leqslant i\leqslant[n/2],\ [n/2]+1\leqslant j\leqslant n\}\cup\{E\}
 \end{equation*}
 的基数为 \([n^2/4]+1\)，且由线性无关、可交换的上三角矩阵组成。这里 \([p/q]\) 表示分数 \(p/q\) 的整数部分。
 
-\BookExerciseNumber{3.3.12}{\textbf{12.}} \textbf{定理}［I. 舒尔（Issai Schur），1905］。\emph{\(M_n(\mathbb{C})\) 中交换子代数的最大维数等于 \([n^2/4]+1\)。}
+\BookExerciseStart{12}{}{book:statement:3:3:exercise:12}\textbf{定理}［I. 舒尔（Issai Schur），1905］。\emph{\(M_n(\mathbb{C})\) 中交换子代数的最大维数等于 \([n^2/4]+1\)。}
 
 换言之，要证明两两可交换且线性无关的 \(n\) 阶矩阵在 \(\mathbb{C}\) 上最多有 \([n^2/4]+1\) 个。
 
 实际上，\(\mathbb{C}\) 可以换成任意域 \(\mathfrak{K}\)。
 
-\BookExerciseNumber{3.3.13}{\textbf{13.}} 证明下述结论。\emph{设 \((V,(*\mid *))\) 是欧几里得向量空间，具有偶数维数 \(n=2m\)，\(f(\mathbf{x},\mathbf{y})\) 是 \(V\) 上的非退化反对称型。则可以将 \(V\) 分解为直和 \(V=V_1\oplus V_2\)，其中两个向量子空间均为 \(m\) 维，并存在一个非奇异、关于 \((*\mid *)\) 对称的线性算子 \(\mathcal{A}:V\to V\)，使得}
+\BookExerciseStart{13}{}{book:statement:3:3:exercise:13}证明下述结论。\emph{设 \((V,(*\mid *))\) 是欧几里得向量空间，具有偶数维数 \(n=2m\)，\(f(\mathbf{x},\mathbf{y})\) 是 \(V\) 上的非退化反对称型。则可以将 \(V\) 分解为直和 \(V=V_1\oplus V_2\)，其中两个向量子空间均为 \(m\) 维，并存在一个非奇异、关于 \((*\mid *)\) 对称的线性算子 \(\mathcal{A}:V\to V\)，使得}
 \begin{equation*}
 f(\mathbf{x},\mathbf{y})=(\mathbf{x}_1\mid\mathcal{A}\mathbf{y}_2)-(\mathbf{x}_2\mid\mathcal{A}\mathbf{y}_1).
 \end{equation*}
 \emph{这里 \(\mathbf{x}=\mathbf{x}_1+\mathbf{x}_2\)，\(\mathbf{y}=\mathbf{y}_1+\mathbf{y}_2\)，\(\mathbf{x}_i,\mathbf{y}_i\in V_i\)，\(i=1,2\)。}
-
+\end{BookExercises}
 \section[\BookHeading{复化与实化}{复化与实化}]{复化与实化}
 \BookSectionLabel{book:section:3:4}
 我们已多次看到，将线性算子 \(\mathcal{A}:V\to V\) 的矩阵化为典范形的方法，随基域 \(\mathfrak{K}\) 的代数闭性而异，两个情形分别为 \(\mathfrak{K}=\mathbb{C}\) 和 \(\mathfrak{K}=\mathbb{R}\)。这尤其适用于等距映射，也就是酉算子和正交算子。在复数情形下，代数关系更简单，但会失去一部分几何直观。因此，常对实空间和实算子施行复化运算（也称复化函子），再用实化函子把分析转回实数情形。原空间可视为所得实空间的一个子空间。下面详细讨论。
@@ -1585,7 +1588,7 @@ f(\mathbf{x},\mathbf{y})=(\mathbf{x}_1\mid\mathcal{A}\mathbf{y}_2)-(\mathbf{x}_2
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 复结构}{1 复结构}}
 \textbf{\thesubsection\quad 复结构}\quad 设 \(V\) 是 \(\mathbb{R}\) 上的有限维向量空间，其维数为 \(n\)。
 
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:3:4:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 若在 \(V\) 上给定一个线性算子 \(\mathcal{J}:V\to V\)，且其平方满足 \(\mathcal{J}^2=-\mathcal{E}\)，就称在该空间上定义了一个复结构。
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:3:4:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 若在 \(V\) 上给定一个线性算子 \(\mathcal{J}:V\to V\)，且其平方满足 \(\mathcal{J}^2=-\mathcal{E}\)，就称在该空间上定义了一个\Term{复结构}{complex structure}。
 
 \BookStatementStart\BookNumberedStatement{example}{book:statement:3:4:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。} 设 \(n=2m\)，算子 \(\mathcal{J}\) 的矩阵为
 \begin{equation}\label{book:equation:3:4:1:1}
@@ -1664,7 +1667,7 @@ V=V_m=\langle\mathbf{e}_1,\mathcal{J}\mathbf{e}_1,\ldots,\mathbf{e}_m,\mathcal{J
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 实化}{2 实化}}
 \textbf{\thesubsection\quad 实化}\quad 现在设 \(U\) 是 \(\mathbb{C}\) 上任意一个维数为 \(n\) 的向量空间。
 
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:3:4:definition:3}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 实化 \(U\) 所得的是实向量空间 \(U_{\mathbb{R}}\)。它与 \(U\) 有相同的底层集合及加法群结构。数乘只保留实数与向量相乘的情形，仍采用 \(U\) 中的运算。
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:3:4:definition:3}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} \Term{实化}{realification} \(U\) 所得的是实向量空间 \(U_{\mathbb{R}}\)。它与 \(U\) 有相同的底层集合及加法群结构。数乘只保留实数与向量相乘的情形，仍采用 \(U\) 中的运算。
 
 将 \(U\) 实化时，\(U\) 的一部分结构会被舍去。由 \(n\) 维空间
 \begin{equation*}
@@ -1718,7 +1721,7 @@ J_0=\begin{pmatrix}0&-E\\E&0\end{pmatrix},\qquad E=E_n.
 \begin{pmatrix}A_1&A_3\\A_2&A_4\end{pmatrix}\cdot\begin{pmatrix}0&-E\\E&0\end{pmatrix}
 =\begin{pmatrix}0&-E\\E&0\end{pmatrix}\cdot\begin{pmatrix}A_1&A_3\\A_2&A_4\end{pmatrix},
 \end{equation*}
-在将\Term{分块矩阵}{block matrix}相乘之后可写为
+在将分块矩阵相乘之后可写为
 \begin{equation*}
 \begin{pmatrix}A_3&-A_1\\A_4&-A_2\end{pmatrix}=\begin{pmatrix}-A_2&-A_4\\A_1&A_3\end{pmatrix},
 \end{equation*}
@@ -1728,7 +1731,7 @@ J_0=\begin{pmatrix}0&-E\\E&0\end{pmatrix},\qquad E=E_n.
 
 \BookStatementStart\BookNumberedStatement{proposition}{book:statement:3:4:proposition:2}\textbf{\BookStatementHead{result}{命题 \BookStatementValue}。} \emph{子代数 \(\mathcal{L}(U)_{\mathbb{R}}\subset\mathcal{L}(U_{\mathbb{R}})\) 由关于结构 \(\mathcal{J}\) 的实化算子组成，恰好包含所有与 \(\mathcal{J}\) 可交换的算子。}
 
-我们还可以反过来问。设 \(V\) 是偶数维实空间（例如 \(\dim_{\mathbb{R}}V=2n\)），\(\mathcal{A}:V\to V\) 是线性算子。\(V\) 上何时存在复结构 \(\mathcal{J}\) 与 \(\mathcal{A}\) 相容，即 \(\mathcal{A}=\mathcal{B}_{\mathbb{R}}\)，其中 \(\mathcal{B}:U\to U\) 是定义在复 \(n\) 维空间 \(U\) 上的算子？\BookMarginHint{20}先来看一个特例。
+我们还可以反过来问。设 \(V\) 是偶数维实空间（例如 \(\dim_{\mathbb{R}}V=2n\)），\(\mathcal{A}:V\to V\) 是线性算子。\(V\) 上何时存在复结构 \(\mathcal{J}\) 与 \(\mathcal{A}\) 相容，即 \(\mathcal{A}=\mathcal{B}_{\mathbb{R}}\)，其中 \(\mathcal{B}:U\to U\) 是定义在复 \(n\) 维空间 \(U\) 上的算子？\BookMarginHint{33}先来看一个特例。
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:4:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设 \(V=\mathbb{R}^{2}\)，且 \(\mathcal{A}:V\to V\) 是一个 \(\mathbb{R}\)-线性算子，没有特征向量。则可以在 \(V\) 上定义与 \(\mathcal{A}\) 相容的复结构（细节见证明）。}
 
@@ -1753,7 +1756,7 @@ J_0=\begin{pmatrix}0&-E\\E&0\end{pmatrix},\qquad E=E_n.
 \begin{equation*}
 \mathcal{J}^2=-\mathcal{E}.
 \end{equation*}
-根据第 \ref{book:subsection:3:4:2} 小节的一般论证，\(V\) 上具有\Term{复直线}{complex line} \(\mathbb{C}^1\) 的结构。由于算子 \(\mathcal{A}\) 与 \(\mathcal{J}\) 可交换，\(\mathcal{A}=\mathcal{B}_{\mathbb{R}}\)，其中 \(\mathcal{B}\colon\mathbb{C}^1\to\mathbb{C}^1\) 是乘以某个复数的算子。这个复数显然是 \(\lambda\)。 \BookProofEnd{}
+根据第 \ref{book:subsection:3:4:2} 小节的一般论证，\(V\) 上具有复直线 \(\mathbb{C}^1\) 的结构。由于算子 \(\mathcal{A}\) 与 \(\mathcal{J}\) 可交换，\(\mathcal{A}=\mathcal{B}_{\mathbb{R}}\)，其中 \(\mathcal{B}\colon\mathbb{C}^1\to\mathbb{C}^1\) 是乘以某个复数的算子。这个复数显然是 \(\lambda\)。 \BookProofEnd{}
 
 下面证明
 
@@ -1782,7 +1785,7 @@ J_0=\begin{pmatrix}0&-E\\E&0\end{pmatrix},\qquad E=E_n.
 是一个线性算子，它在 \(V\oplus V\) 上给出一个复结构。这一复结构称为\Term{典范复结构}{canonical complex structure}。
 
 \OriginalAnchor{152}
-\BookStatementStart\setcounter{bookdefinition}{3}\BookNumberedStatement{definition}{book:statement:3:4:definition:4:p152}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 复向量空间 \(\widetilde{V\oplus V}\) 与 \(V\oplus V\) 相联系，称为空间 \(V\) 的复化（或\emph{复包络}）。它有专用记号
+\BookStatementStart\setcounter{bookdefinition}{3}\BookNumberedStatement{definition}{book:statement:3:4:definition:4:p152}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 复向量空间 \(\widetilde{V\oplus V}\) 与 \(V\oplus V\) 相联系，称为空间 \(V\) 的\textbf{复化}（complexification，又称\emph{复包络}）。它有专用记号
 \begin{equation*}
 V^{\mathbb{C}}:=\widetilde{V\oplus V}.
 \end{equation*}
@@ -1839,7 +1842,7 @@ A^{\mathbb{C}}=A.
 f^{\mathbb{C}}(\mathbf{x}+i\mathbf{y},\mathbf{u}+i\mathbf{v})
 =f(\mathbf{x},\mathbf{u})-f(\mathbf{y},\mathbf{v})+i\bigl(f(\mathbf{x},\mathbf{v})+f(\mathbf{y},\mathbf{u})\bigr).
 \end{equation*}
-作为练习，请验证若 \(f\) 是反对称型，则 \(f^{\mathbb{C}}\) 也是反对称型。\BookMarginHint{21}
+作为练习，请验证若 \(f\) 是反对称型，则 \(f^{\mathbb{C}}\) 也是反对称型。\BookMarginHint{34}
 
 现在设 \(V\) 是带有内积 \((*\mid *)\) 的实向量空间。在 \(V^{\mathbb{C}}\) 上也可以定义内积
 \begin{equation*}
@@ -1921,16 +1924,17 @@ V^{0,1}=\{(\mathbf{x},\mathbf{y})\in(V_{\mathbb{R}})^{\mathbb{C}}\mid\mathcal{J}
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
-\BookExerciseNumber{3.4.1}{\textbf{1.}} 验证正交算子 \(\mathcal{A}\) 若作用在欧几里得向量空间 \(V\) 上且没有特征向量（这只有在 \(\dim V=2m\) 时才有可能），则它是某个酉算子 \(\mathcal{B}\colon U\to U\) 的实化。这里 \(U\) 是维数为 \(m\) 的复向量空间，与 \(V\) 相联系。注意，将酉空间实化得到的欧几里得向量空间，其维数是原来的两倍。
+\begin{BookExercises}
+\BookExerciseStart{1}{}{book:statement:3:4:exercise:1}验证正交算子 \(\mathcal{A}\) 若作用在欧几里得向量空间 \(V\) 上且没有特征向量（这只有在 \(\dim V=2m\) 时才有可能），则它是某个酉算子 \(\mathcal{B}\colon U\to U\) 的实化。这里 \(U\) 是维数为 \(m\) 的复向量空间，与 \(V\) 相联系。注意，将酉空间实化得到的欧几里得向量空间，其维数是原来的两倍。
 
-\BookExerciseNumber{3.4.2}{\textbf{2.}} 证明命题 \ref{book:statement:3:4:proposition:3} 中的公式。选取基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\)（属于复空间 \(U\)），使矩阵 \(A\)（算子 \(\mathcal{A}\colon U\to U\) 在这组基下的矩阵）为上三角矩阵，对角线上的元素为 \(\lambda_1,\ldots,\allowbreak \lambda_n\)。
+\BookExerciseStart{2}{}{book:statement:3:4:exercise:2}证明命题 \ref{book:statement:3:4:proposition:3} 中的公式。选取基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\)（属于复空间 \(U\)），使矩阵 \(A\)（算子 \(\mathcal{A}\colon U\to U\) 在这组基下的矩阵）为上三角矩阵，对角线上的元素为 \(\lambda_1,\ldots,\allowbreak \lambda_n\)。
 
-\BookExerciseNumber{3.4.3}{\textbf{3.}} 设 \(U\) 是 \(\mathbb{C}\) 上的向量空间。它的复化 \(U^{\mathbb{C}}\) 与什么空间同构？
+\BookExerciseStart{3}{}{book:statement:3:4:exercise:3}设 \(U\) 是 \(\mathbb{C}\) 上的向量空间。它的复化 \(U^{\mathbb{C}}\) 与什么空间同构？
 
-\BookExerciseNumber{3.4.4}{\textbf{4.}} 设 \(\bigl(V,(*\mid *)\bigr)\) 是一个欧几里得向量空间，\(V^{\mathbb{C}}\) 是它的复化，\(\mathcal{A}\) 是 \(V^{\mathbb{C}}\) 上的映射，由规则 \(\mathcal{A}(\mathbf{u}+i\mathbf{v})=\mathbf{u}-i\mathbf{v}\) 定义，适用于\footnote{译者注。 原书误称此映射在复空间上线性。它是共轭线性的，实化后是实线性的。}\allowbreak
+\BookExerciseStart{4}{}{book:statement:3:4:exercise:4}设 \(\bigl(V,(*\mid *)\bigr)\) 是一个欧几里得向量空间，\(V^{\mathbb{C}}\) 是它的复化，\(\mathcal{A}\) 是 \(V^{\mathbb{C}}\) 上的映射，由规则 \(\mathcal{A}(\mathbf{u}+i\mathbf{v})=\mathbf{u}-i\mathbf{v}\) 定义，适用于\footnote{译者注。 原书误称此映射在复空间上线性。它是共轭线性的，实化后是实线性的。}\allowbreak
 \OriginalAnchor{156}%
 所有 \(\mathbf{u},\mathbf{v}\in V\)。\(\mathcal{A}\) 是实化 \({}^{\mathbb{R}}V^{\mathbb{C}}\) 上的线性算子吗？若是，\(\mathcal{A}\) 是对称算子、正交算子、幂等算子吗？
-
+\end{BookExercises}
 \section[\BookHeading{正交多项式}{正交多项式}]{正交多项式}
 \BookSectionLabel{book:section:3:5}
 \refstepcounter{subsection}\label{book:subsection:3:5:1}
@@ -2042,7 +2046,7 @@ x_j=(f\mid\varphi_j)=c_j,\qquad 1\leqslant j\leqslant m.
 \lim_{m\to\infty}\int_a^b \left|f(t)-\sum_{j=1}^m c_j\varphi_j(t)\right|^2\,dt=0
 \qquad \forall f\in C_2(a,b).
 \end{equation}
-满足条件 \eqref{book:equation:3:5:5:1} 时，也称函数列 \(\sum_{j=1}^m c_j\varphi_j(t)\) \Term{均方收敛}{convergence in mean square}于函数 \(f(t)\)。一般而言，由均方收敛不能推出 \(f(t)\) 可以按函数 \(\varphi_j(t)\) 展开成级数，即不能推出 \(f(t)=\sum_{j=1}^{\infty}c_j\varphi_j(t)\)。当级数 \(\sum_{j=1}^{\infty}c_j\varphi_j(t)\) 在有限区间上\Term{一致收敛}{uniform convergence}时，可以在完备性条件 \eqref{book:equation:3:5:5:1} 的积分号下取极限，从而得到 \(f(t)\) 的级数展开。
+满足条件 \eqref{book:equation:3:5:5:1} 时，也称函数列 \(\sum_{j=1}^m c_j\varphi_j(t)\) \Term{均方收敛}{convergence in mean square}于函数 \(f(t)\)。一般而言，由均方收敛不能推出 \(f(t)\) 可以按函数 \(\varphi_j(t)\) 展开成级数，即不能推出 \(f(t)=\sum_{j=1}^{\infty}c_j\varphi_j(t)\)。当级数 \(\sum_{j=1}^{\infty}c_j\varphi_j(t)\) 在有限区间上一致收敛时，可以在完备性条件 \eqref{book:equation:3:5:5:1} 的积分号下取极限，从而得到 \(f(t)\) 的级数展开。
 
 均方收敛的概念，以及与之相应的函数系完备性概念，对不一定正交、也不一定归一化的函数系仍然有意义。
 
@@ -2073,7 +2077,7 @@ a_{21}x_1+a_{22}x_2+\ldots+a_{2n}x_n=b_2,\\
 a_{m1}x_1+a_{m2}x_2+\ldots+a_{mn}x_n=b_m
 \end{gathered}
 \end{equation}
-含有较多的方程，\(m>n\)。以下计算假设 \(\operatorname{rank}(a_{ij})=n\)。若秩不足，列空间中距离右端向量最近的向量仍唯一。若该向量为 \(Ax_0\)，则最小二乘解集为 \(x_0+\ker A\)。这样的\Term{超定方程组}{overdetermined system}在实践中会出现，例如在处理大量计算结果时。一般而言，方程组 \eqref{book:equation:3:5:7:1} 不相容，因而无解。不过，可以尝试为未知量选取一些值 \(x_1^0,x_2^0,\ldots,\allowbreak x_n^0\)，使均方误差
+含有较多的方程，\(m>n\)。以下计算假设 \(\operatorname{rank}(a_{ij})=n\)。若秩不足，列空间中距离右端向量最近的向量仍唯一。若该向量为 \(Ax_0\)，则最小二乘解集为 \(x_0+\ker A\)。这样的超定方程组在实践中会出现，例如在处理大量计算结果时。一般而言，方程组 \eqref{book:equation:3:5:7:1} 不相容，因而无解。不过，可以尝试为未知量选取一些值 \(x_1^0,x_2^0,\ldots,\allowbreak x_n^0\)，使均方误差
 \begin{equation*}
 \sum_{k=1}^m\bigl(a_{k1}x_1^0+a_{k2}x_2^0+\ldots+a_{kn}x_n^0-b_k\bigr)^2
 \end{equation*}
@@ -2122,13 +2126,13 @@ a_{m1}x_1+a_{m2}x_2+\ldots+a_{mn}x_n=b_m
 \frac{1}{\sqrt{2\pi}},\quad \frac{1}{\sqrt{\pi}}\cos t,\quad \frac{1}{\sqrt{\pi}}\sin t,\quad\ldots,\quad
 \frac{1}{\sqrt{\pi}}\cos nt,\quad \frac{1}{\sqrt{\pi}}\sin nt
 \end{equation*}
-构成 \((2n+1)\) 维空间 \(V_{2n+1}\) 的一组标准正交基。该空间由形如
+构成 \((2n+1)\) 维空间 \(V_{2n+1}\) 的一组规范正交基。该空间由形如
 \begin{equation}\label{book:equation:3:5:8:1}
 s_n(t)=\frac{a_0}{2}+a_1\cos t+b_1\sin t+\ldots+a_n\cos nt+b_n\sin nt
 \end{equation}
-的 \(n\) 阶\Term{三角多项式}{trigonometric polynomial}组成。
+的 \(n\) 阶三角多项式组成。
 
-关于\Term{函数逼近}{function approximation}的一般论证表明，三角多项式 \(s_n(t)\) 若采用（稍作修改的）傅里叶系数
+关于函数逼近的一般论证表明，三角多项式 \(s_n(t)\) 若采用（稍作修改的）傅里叶系数
 \begin{equation*}
 \begin{gathered}
 a_0=\frac{1}{\pi}\int_{-\pi}^\pi f(t)\,dt,\\
@@ -2165,7 +2169,7 @@ s_n(t)=\sum_{k=-n}^n\alpha_ke^{ikt},
 \end{equation*}
 \refstepcounter{subsection}\label{book:subsection:3:5:5}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 关于自伴算子的一个说明}{5 关于自伴算子的一个说明}}
-\textbf{\thesubsection\quad 关于自伴算子的一个说明}\quad 三角函数（指数函数）所构成的标准正交向量组的完备性，让我们可以从一个稍不寻常的角度考察这组函数。许多完备的标准正交向量组由相应自伴算子的\Term{特征函数}{eigenfunction}（特征向量）组成，这些算子作用在 \(C_2(a,b)\) 或其某些子集 \(\Omega\subset C_2(a,b)\) 上。
+\textbf{\thesubsection\quad 关于自伴算子的一个说明}\quad 三角函数（指数函数）所构成的标准正交向量组的完备性，让我们可以从一个稍不寻常的角度考察这组函数。许多完备的标准正交向量组由相应自伴算子的特征函数（特征向量）组成，这些算子作用在 \(C_2(a,b)\) 或其某些子集 \(\Omega\subset C_2(a,b)\) 上。
 
 一般而言，关于自伴算子 \(\mathcal{A}\colon V\to V\)（\(\dim V<\infty\)）可对角化的定理无法推广到无限维空间。例如，线性算子 \(\mathcal{F}_t\) 将函数乘以 \(t\)。算子 \(\mathcal{F}_t\) 是对称算子。
 \begin{equation*}
@@ -2201,7 +2205,7 @@ s_n(t)=\sum_{k=-n}^n\alpha_ke^{ikt},
 =\int_{-\pi}^\pi f(t)g''(t)\,dt=\bigl(f(t)\mid\mathcal{A} g(t)\bigr).
 \end{aligned}
 \end{equation*}
-这说明在上述假设下，算子 \(\mathcal{A}\) 在 \(\Omega\) 上是对称的。它的特征函数和特征值有什么性质呢？\BookMarginHint{22}设\footnote{译者注。 原书误称所列定义域上的算子自伴。分部积分给出的是对称性。在 \(L^2(-\pi,\pi)\) 中取周期 \(H^2\) 定义域可得到自伴算子，该域在傅里叶坐标中由 \(\sum_k k^4|\widehat f(k)|^2<\infty\) 给出。}
+这说明在上述假设下，算子 \(\mathcal{A}\) 在 \(\Omega\) 上是对称的。它的特征函数和特征值有什么性质呢？\BookMarginHint{35}设\footnote{译者注。 原书误称所列定义域上的算子自伴。分部积分给出的是对称性。在 \(L^2(-\pi,\pi)\) 中取周期 \(H^2\) 定义域可得到自伴算子，该域在傅里叶坐标中由 \(\sum_k k^4|\widehat f(k)|^2<\infty\) 给出。}
 \begin{equation*}
 \frac{d^2f(t)}{dt^2}=\lambda f(t),\qquad f(t)\in\Omega.
 \end{equation*}
@@ -2233,7 +2237,7 @@ f(-\pi)=f(\pi),\qquad f'(-\pi)=f'(\pi),
 \begin{equation*}\label{book:equation:3:5:star:1}
 \mathcal{D}=a_m(t)\frac{d^m}{dt^m}+a_{m-1}(t)\frac{d^{m-1}}{dt^{m-1}}+\ldots+a_1(t)\frac{d}{dt}\tag{*}
 \end{equation*}
-是作用于区间 \([a,b]\) 上充分光滑的实值函数空间的\Term{线性微分算子}{linear differential operator}。假设 \(f(t)\) 属于这一类函数，则 \(f^{(k)}(a)=f^{(k)}(b)\) 对 \(k=0,1,\ldots,\allowbreak m-1\) 成立。反复分部积分并分离边界项，得到如下形式伴随\footnote{译者注。 原书遗漏了边界项消失的条件。例如，在 \([0,1]\) 上取 \(\mathcal D=t\,d/dt\)、\(f=g=1\)，函数满足周期条件，边界项 \([tfg]_0^1\) 却等于 \(1\)。若系数所需阶数的各阶导数在两端也相等，周期函数的边界项便相消。}
+是作用于区间 \([a,b]\) 上充分光滑的实值函数空间的线性微分算子。假设 \(f(t)\) 属于这一类函数，则 \(f^{(k)}(a)=f^{(k)}(b)\) 对 \(k=0,1,\ldots,\allowbreak m-1\) 成立。反复分部积分并分离边界项，得到如下形式伴随\footnote{译者注。 原书遗漏了边界项消失的条件。例如，在 \([0,1]\) 上取 \(\mathcal D=t\,d/dt\)、\(f=g=1\)，函数满足周期条件，边界项 \([tfg]_0^1\) 却等于 \(1\)。若系数所需阶数的各阶导数在两端也相等，周期函数的边界项便相消。}
 \begin{equation*}\label{book:equation:3:5:starstar:1}
 \mathcal{D}^*=\sum_{i=1}^m(-1)^i\frac{d^i}{dt^i}\circ a_i(t),\tag{**}
 \end{equation*}
@@ -2241,7 +2245,7 @@ f(-\pi)=f(\pi),\qquad f'(-\pi)=f'(\pi),
 
 \refstepcounter{subsection}\label{book:subsection:3:5:6}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 勒让德多项式（球面多项式）}{6 勒让德多项式（球面多项式）}}
-\textbf{\thesubsection\quad 勒让德多项式（球面多项式）}\quad 第 \ref{book:subsection:3:5:5} 小节提到的\Term{魏尔斯特拉斯定理}{Weierstrass theorem}断言，\emph{任意函数 \(f(t)\) 若在区间 \(a\leqslant t\leqslant b\) 上连续，就能在该区间上用以 \(t\) 为变量的多项式一致逼近。}换句话说，\allowbreak
+\textbf{\thesubsection\quad 勒让德多项式（球面多项式）}\quad 第 \ref{book:subsection:3:5:5} 小节提到的魏尔斯特拉斯定理断言，\emph{任意函数 \(f(t)\) 若在区间 \(a\leqslant t\leqslant b\) 上连续，就能在该区间上用以 \(t\) 为变量的多项式一致逼近。}换句话说，\allowbreak
 \OriginalAnchor{165}%
 对于任意正数 \(\varepsilon\)，都能找到一个多项式 \(a_0+a_1t+\ldots+a_nt^n\)，其次数 \(n\) 足够高，使得
 \begin{equation*}
@@ -2251,7 +2255,7 @@ f(-\pi)=f(\pi),\qquad f'(-\pi)=f'(\pi),
 
 不过，归一化正交多项式系 \(\{\varphi_n(t)\}\) 时，更常直接规定首项系数或端点值，以代替积分条件 \(\|\varphi_n(t)\|=1\)。
 
-\BookHangingLabel{0}{1)}\(\varphi_n(t)\) 是 \(n\) 次\Term{首一多项式}{monic polynomial}，即 \(\varphi_n^{(n)}=n!\)。
+\BookHangingLabel{0}{1)}\(\varphi_n(t)\) 是 \(n\) 次首一多项式，即 \(\varphi_n^{(n)}=n!\)。
 \BookHangingLabel{0}{2)}\(\varphi_n(1)=1\)。
 
 两种归一化得到的组中，对应的向量（函数）成比例，因为两种情形的正交性条件都写作
@@ -2262,7 +2266,7 @@ f(-\pi)=f(\pi),\qquad f'(-\pi)=f'(\pi),
 \begin{equation}\label{book:equation:3:5:10:1}
 u_0(t)=1,\quad u_1(t)=t,\quad u_2(t)=t^2-\frac{1}{3},\quad u_3(t)=t^3-\frac{3}{5}t,\quad\ldots
 \end{equation}
-两百多年前（1785 年），法国数学家勒让德在研究位势论问题时考察了这组多项式。人们后来得出了它们的一般公式。如今，\Term{勒让德多项式}{Legendre polynomial}指按第二种方式归一化的正交多项式系
+两百多年前（1785 年），法国数学家勒让德在研究位势论问题时考察了这组多项式。人们后来得出了它们的一般公式。如今，\Term{勒让德多项式}{Legendre polynomial}指按第二种方式归一化的正交多项式系\BookMarginHint{36}
 \begin{equation}\label{book:equation:3:5:11:1}
 P_0(t)=1,\qquad P_n(t)=\frac{1}{2^n n!}\frac{d^n(t^2-1)^n}{dt^n},\qquad n=1,2,\ldots,
 \end{equation}
@@ -2270,7 +2274,7 @@ P_0(t)=1,\qquad P_n(t)=\frac{1}{2^n n!}\frac{d^n(t^2-1)^n}{dt^n},\qquad n=1,2,\l
 \begin{equation*}
 P_0(t)=1,\quad P_1(t)=t,\quad P_2(t)=\frac{1}{2}(3t^2-1),\quad P_3(t)=\frac{1}{2}(5t^3-3t),\quad\ldots
 \end{equation*}
-来验证一下式 \eqref{book:equation:3:5:11:1} 中的多项式确实具有所需性质。由\Term{牛顿二项式公式}{Newton\textquoteright{}s binomial formula}可得
+来验证一下式 \eqref{book:equation:3:5:11:1} 中的多项式确实具有所需性质。由牛顿二项式公式可得
 \begin{equation*}
 (t^2-1)^n=\sum_{k=0}^n(-1)^k\binom{n}{k}t^{2(n-k)}=t^{2n}-nt^{2n-2}+\ldots
 \end{equation*}
@@ -2284,7 +2288,7 @@ P_n(t)&=\frac{1}{2^n n!}\bigl[2n(2n-1)\cdots(n+1)t^n+\TermsOfDegree{\leqslant n-
 \end{equation}
 由此可见，\(\deg P_n(t)=n\)，同时也得到了多项式 \(P_n(t)\) 的首项系数。
 
-接下来，对多项式 \((t^2-1)^n=(t-1)^n(t+1)^n\) 应用乘积的 \(n\) 阶\Term{莱布尼茨求导公式}{Leibniz\textquoteright{}s rule}，得
+接下来，对多项式 \((t^2-1)^n=(t-1)^n(t+1)^n\) 应用乘积的 \(n\) 阶莱布尼茨求导公式，得
 \begin{equation*}
 \frac{d^n}{dt^n}\bigl[(t-1)^n(t+1)^n\bigr]
 =\sum_{k=0}^n\binom{n}{k}\frac{d^k}{dt^k}(t-1)^n\cdot\frac{d^{n-k}}{dt^{n-k}}(t+1)^n.
@@ -2327,7 +2331,7 @@ u_n(t)=\frac{2^n(n!)^2}{(2n)!}P_n(t),\qquad n=1,2,\ldots
 \OriginalAnchor{167}
 事实上，由前面的一般论证可知，\(u_n(t)\) 与 \(P_n(t)\) 只相差一个常数因子。利用公式 \eqref{book:equation:3:5:12:1} 比较它们的首项系数，便得到所需的关系。
 
-请验证\BookMarginHint{23}
+请验证\BookMarginHint{37}
 \begin{equation}\label{book:equation:3:5:13:1}
 \|P_n(t)\|^2=\int_{-1}^1P_n^2(t)\,dt=\frac{2}{2n+1}.
 \end{equation}
@@ -2408,7 +2412,7 @@ V\bigl(\sqrt{p(t)}\bigr)=\Bigl\langle\sqrt{p(t)}t^k\;\Bigm|\;k=0,1,2,\ldots\Bigr
 \begin{equation*}
 V_n\bigl(\sqrt{p(t)}\bigr)=\Bigl\langle\sqrt{p(t)}t^k\;\Bigm|\;0\leqslant k\leqslant n-1\Bigr\rangle_{\mathbb{R}}.
 \end{equation*}
-现在要在 \(V\bigl(\sqrt{p(t)}\bigr)\)（或 \(V_n\bigl(\sqrt{p(t)}\bigr)\)）中选取一个标准正交基。通常的格拉姆–施密特正交化给出函数系
+现在要在 \(V\bigl(\sqrt{p(t)}\bigr)\)（或 \(V_n\bigl(\sqrt{p(t)}\bigr)\)）中选取一个规范正交基。通常的格拉姆–施密特正交化给出函数系
 \begin{equation*}
 \bigl\{\sqrt{p(t)}Q_n(t)\bigr\},\qquad Q_n(t)\in\mathbb{R}[t],\quad\deg Q_n=n,\quad n=0,1,\ldots,
 \end{equation*}
@@ -2450,13 +2454,13 @@ T_3(t)=4t^3-3t,\qquad T_4(t)=8t^4-8t^2+1.
 \OriginalAnchor{170}
 联系第 \ref{book:subsection:3:5:6} 小节末尾的注，\Term{切比雪夫多项式}{Chebyshev polynomial}化为首一多项式后具有以下极小性质。\(\left|\frac{1}{2^{n-1}}T_n(t)\right|\) 在区间 \(-1\leqslant t\leqslant1\) 上的最大值，等于所有 \(n\) 次实系数首一多项式各自最大绝对值中的最小值。
 
-\textbf{练习。} 验证表达式 \eqref{book:equation:3:5:16:1}，并证明切比雪夫多项式 \(T_n(t)\) 是下列微分算子的特征向量，其特征值为 \(n^2\)\BookMarginHint{24}
+\textbf{练习。} 验证表达式 \eqref{book:equation:3:5:16:1}，并证明切比雪夫多项式 \(T_n(t)\) 是下列微分算子的特征向量，其特征值为 \(n^2\)\BookMarginHint{38}
 \begin{equation*}
 (t^2-1)\frac{d^2}{dt^2}+t\frac{d}{dt}.
 \end{equation*}
 \refstepcounter{subsection}\label{book:subsection:3:5:9}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 厄米多项式}{9 厄米多项式}}
-\textbf{\thesubsection\quad 厄米多项式}\quad 简要考察\Term{厄米多项式}{Hermite polynomial} \(H_n(t)\)（更完整的名称是拉普拉斯–切比雪夫–厄米多项式）。取 \(a=-\infty\)、\(b=\infty\)、\(p(t)=e^{-t^2}\)，对由单项式 \(1,t,t^2,\ldots\) 组成的基序列施行正交化过程，便得到这些多项式。显式公式为
+\textbf{\thesubsection\quad 厄米多项式}\quad 简要考察\Term{厄米多项式}{Hermite polynomial} \(H_n(t)\)（更完整的名称是拉普拉斯–切比雪夫–厄米多项式）。取 \(a=-\infty\)、\(b=\infty\)、\(p(t)=e^{-t^2}\)，对由单项式 \(1,t,t^2,\ldots\) 组成的基序列施行正交化过程，便得到这些多项式。显式公式为\BookMarginHint{39}
 \begin{equation*}
 H_n(t)=(-1)^n e^{t^2}\frac{d^n}{dt^n}e^{-t^2};
 \end{equation*}
@@ -2471,7 +2475,7 @@ H_0(t)=1,\quad H_1(t)=2t,\quad H_2(t)=4t^2-2,\quad H_3(t)=8t^3-12t,\quad\ldots;
 2^n n!\sqrt{\pi} & \IfLabel\quad m=n.
 \end{cases}
 \end{equation*}
-读者掌握第 \ref{book:subsection:3:5:5} 小节的内容后，可以把这当作一道小练习。\BookMarginHint{25}只需利用反常积分的值
+读者掌握第 \ref{book:subsection:3:5:5} 小节的内容后，可以把这当作一道小练习。\BookMarginHint{40}只需利用反常积分的值
 \begin{equation*}
 \int_{-\infty}^\infty e^{-t^2}\,dt=\sqrt{\pi}
 \end{equation*}
@@ -2498,7 +2502,7 @@ H_0(t)=1,\quad H_1(t)=2t,\quad H_2(t)=4t^2-2,\quad H_3(t)=8t^3-12t,\quad\ldots;
 \begin{equation*}
 \mathcal{M}=\frac{d}{dt}-t.
 \end{equation*}
-容易验证\BookMarginHint{26}
+容易验证\BookMarginHint{41}
 \begin{equation*}
 [\mathcal{H},\mathcal{M}]=\mathcal{HM}-\mathcal{MH}=-2\left(\frac{d}{dt}-t\right)=-2\mathcal{M}.
 \end{equation*}
@@ -2524,22 +2528,23 @@ e^{t^2/2}\frac{d^n}{dt^n}e^{-t^2}=\mathcal{M}^n e^{-t^2/2},
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
-\BookExerciseNumber{3.5.1}{\textbf{1.}} 三角级数 \(\sum_{k=1}^{\infty}\frac{\sin kt}{\sqrt{k}}\) 在 \(\mathbb{R}\) 上收敛。利用贝塞尔不等式说明，它不是任何函数 \(f\in C_2(-\pi,\pi)\) 的傅里叶级数。
+\begin{BookExercises}
+\BookExerciseStart{1}{}{book:statement:3:5:exercise:1}三角级数 \(\sum_{k=1}^{\infty}\frac{\sin kt}{\sqrt{k}}\) 在 \(\mathbb{R}\) 上收敛。利用贝塞尔不等式说明，它不是任何函数 \(f\in C_2(-\pi,\pi)\) 的傅里叶级数。
 
-\BookExerciseNumber{3.5.2}{\textbf{2.}} 推导下列递推公式：
+\BookExerciseStart{2}{}{book:statement:3:5:exercise:2}推导下列递推公式：
 
-\BookHangingLabel{3}{a)}勒让德多项式的递推公式 \(P_{n+1}(t)=\frac{2n+1}{n+1}tP_n(t)-\frac{n}{n+1}P_{n-1}(t)\)；
-\BookHangingLabel{3}{b)}切比雪夫多项式的递推公式 \(T_{n+1}(t)=2tT_n(t)-T_{n-1}(t)\)；
-\BookHangingLabel{3}{c)}厄米多项式的递推公式 \(H_{n+1}(t)=2tH_n(t)-2nH_{n-1}(t)\)。
+\BookExercisePart{a)}勒让德多项式的递推公式 \(P_{n+1}(t)=\frac{2n+1}{n+1}tP_n(t)-\frac{n}{n+1}P_{n-1}(t)\)；
+\BookExercisePart{b)}切比雪夫多项式的递推公式 \(T_{n+1}(t)=2tT_n(t)-T_{n-1}(t)\)；
+\BookExercisePart{c)}厄米多项式的递推公式 \(H_{n+1}(t)=2tH_n(t)-2nH_{n-1}(t)\)。
 
-\BookExerciseNumber{3.5.3}{\textbf{3.}} 不借助第 \ref{book:subsection:3:5:5} 小节的一般公式（\ref{book:equation:3:5:starstar:1}），直接证明第 \ref{book:subsection:3:5:6} 小节的微分算子 \(\mathcal{S}\) 在所给定义域上是对称的。
+\BookExerciseStart{3}{}{book:statement:3:5:exercise:3}不借助第 \ref{book:subsection:3:5:5} 小节的一般公式（\ref{book:equation:3:5:starstar:1}），直接证明第 \ref{book:subsection:3:5:6} 小节的微分算子 \(\mathcal{S}\) 在所给定义域上是对称的。
 
-\BookExerciseNumber{3.5.4}{\textbf{4.}} 证明 \(f(x,t)=\frac{1}{\sqrt{1-2tx+x^2}}\) 是勒让德多项式的\Term{生成函数}{generating function}（将 \(f(x,t)\) 按 \(x\) 的幂展开，\(x^n\) 的系数为 \(P_n(t)\)）。
+\BookExerciseStart{4}{}{book:statement:3:5:exercise:4}证明 \(f(x,t)=\frac{1}{\sqrt{1-2tx+x^2}}\) 是勒让德多项式的生成函数（将 \(f(x,t)\) 按 \(x\) 的幂展开，\(x^n\) 的系数为 \(P_n(t)\)）。
 
-\BookExerciseNumber{3.5.5}{\textbf{5.}} 证明 \(\max_{-1\leqslant t\leqslant1}\left|\frac{1}{2^{n-1}}T_n(t)\right|=\frac{1}{2^{n-1}}\)。
+\BookExerciseStart{5}{}{book:statement:3:5:exercise:5}证明 \(\max_{-1\leqslant t\leqslant1}\left|\frac{1}{2^{n-1}}T_n(t)\right|=\frac{1}{2^{n-1}}\)。
 
-\OriginalAnchor{172}
-\BookExerciseNumber{3.5.6}{\textbf{6.}} 证明第二类切比雪夫多项式
+\OriginalAnchor{172}%
+\BookExerciseStart{6}{}{book:statement:3:5:exercise:6}证明第二类切比雪夫多项式
 \begin{equation*}
 U_n(t):=\frac{1}{n+1}\frac{dT_{n+1}(t)}{dt}=\sum_{m=0}^{[n/2]}\binom{n+1}{2m+1}t^{n-2m}(t^2-1)^m
 \end{equation*}
@@ -2551,5 +2556,5 @@ U_n(t):=\frac{1}{n+1}\frac{dT_{n+1}(t)}{dt}=\sum_{m=0}^{[n/2]}\binom{n+1}{2m+1}t
 \pi/2,&m=n.
 \end{cases}
 \end{equation*}
-\BookExerciseNumber{3.5.7}{\textbf{7.}} 证明多项式 \(T_n(t)\)、\(U_n(t)\) 的所有零点都是实数，两两不同，且都在区间 \([-1,1]\) 的内部。明确写出这些零点。
-
+\BookExerciseStart{7}{}{book:statement:3:5:exercise:7}证明多项式 \(T_n(t)\)、\(U_n(t)\) 的所有零点都是实数，两两不同，且都在区间 \([-1,1]\) 的内部。明确写出这些零点。
+\end{BookExercises}

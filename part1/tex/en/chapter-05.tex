@@ -1,4 +1,3 @@
-\setcounter{chapter}{4}
 \chapter[\BookHeading{Complex Numbers and Polynomials}{Complex Numbers and Polynomials}]{Complex Numbers and Polynomials}
 \label{book:chapter:5}
 \OriginalAnchor{167}
@@ -462,6 +461,7 @@ A subfield \(F \subset CS\) is called a constructible number field. We have \(Q 
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:5:1:exercise:1}Find all complex numbers \(z\) of modulus 1 for which \(z^{2} + (1 + i)z\) is purely imaginary. Draw the corresponding locus in the complex plane.
 
 \BookExerciseStart{2}{}{book:statement:5:1:exercise:2}What can be said about the field \(\mathbb{R}(\delta)\) obtained by adjoining to \(\mathbb{R}\) a complex number \(\delta\) satisfying \(\delta^{4} = -1\)?
@@ -484,7 +484,7 @@ C = \left(\begin{array}{c c} A & B \\ - B & A \end{array}\right) \in M _ {2 n} (
 \begin{array}{l} d _ {1 1} z _ {1} + \ldots + d _ {1 n} z _ {n} = 0, \\ \ldots \\ d _ {n 1} z _ {1} + \ldots + d _ {n n} z _ {n} = 0 \end{array}\tag{*}
 \end{equation*}
 \BookExerciseContinue{}with complex coefficients \(d_{kl} = a_{kl} + ib_{kl}\) and unknowns \(z_{i} = x_{i} + iy_{i}\) has a nontrivial solution \((z_{1}, \ldots, z_{n})\) precisely when \(\det(d_{kl})\)
-\OriginalAnchor{180}
+\OriginalAnchor{180}%
 \(= a + ib = 0\). See the general discussion in Subsection \ref{book:subsection:4:3:6} of § \ref{book:section:4:3} in Chapter \ref{book:chapter:4}. This condition gives two equations \(a = 0\), \(b = 0\) among the \(2n^{2}\) real quantities \(a_{kl}, b_{kl}\). On the other hand, the system \eqref{book:equation:5:1:star:1} can be written as \(2n\) homogeneous linear equations in the \(2n\) real unknowns \(x_{i}, y_{i}\). The condition for a nontrivial solution now says that a single real determinant of size \(2n \times 2n\) vanishes. This gives only one equation among \(a_{kl}, b_{kl}\). How can the two results be reconciled?
 
 \BookExerciseStart{6}{}{book:statement:5:1:exercise:6}The automorphisms of a quadratic field \(\mathbb{Q}(\sqrt{d})\) must fix the rational numbers. Use this fact to find all automorphisms of the field.
@@ -510,7 +510,7 @@ C = \left(\begin{array}{c c} A & B \\ - B & A \end{array}\right) \in M _ {2 n} (
 \left| \begin{array}{ccccc} x _ {0} & x _ {1} & x _ {2} & \dots & x _ {n - 1} \\ x _ {n - 1} & x _ {0} & x _ {1} & \dots & x _ {n - 2} \\ x _ {n - 2} & x _ {n - 1} & x _ {0} & \dots & x _ {n - 3} \\ \dots\dots\\ x _ {1} & x _ {2} & x _ {3} & \dots & x _ {0} \end{array} \right| = \prod_ {k = 0} ^ {n - 1} (x _ {0} + \zeta^ {k} x _ {1} + \zeta^ {2 k} x _ {2} + \dots + \zeta^ {(n - 1) k} x _ {n - 1}),
 \end{equation*}
 \BookExerciseContinue{}where \(\zeta\) is a primitive \(n\)th root of unity.
-
+\end{BookExercises}
 \setcounter{section}{1}
 \section[\BookHeading{The Polynomial Ring}{The Polynomial Ring}]{The Polynomial Ring}
 \BookSectionLabel{book:section:5:2}
@@ -765,6 +765,7 @@ The argument also shows that the coefficients of the quotient \(q\) and remainde
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:5:2:exercise:1}The polynomials \(f(X) = X^{5} + 3X^{4} + X^{3} + 4X^{2} - 3X - 1\) and \(g(X) = X^{2} + X + 1\) can be regarded as elements of \(\mathbb{Z}[X]\) or, for example, of \(\mathbb{Z}_{5}[X]\), depending on how we interpret their coefficients. Use the division algorithm to show that in the first ring \(f(X)\) is not divisible by \(g(X)\), whereas in the second ring it is. Can the reverse occur?
 
 \BookExerciseStart{2}{}{book:statement:5:2:exercise:2}Use Theorem \ref{book:statement:5:2:theorem:3} to show that, for a field \(F\), the group of all automorphisms of the ring \(F[X]\) that fix \(F\) pointwise is isomorphic to the group of transformations \(X \mapsto aX + b\) with \(a, b \in F\) and \(a \neq 0\).
@@ -792,9 +793,9 @@ The argument also shows that the coefficients of the quotient \(q\) and remainde
 
 \BookExerciseContinue{}Show that the following hold.
 
-\BookHangingLabel{2}{i)}\(\omega(f-g)\geqslant\min\{\omega(f),\omega(g)\};\)
+\BookExercisePart{i)}\(\omega(f-g)\geqslant\min\{\omega(f),\omega(g)\};\)
 
-\BookHangingLabel{2}{ii)}\(\omega(fg) \geqslant \omega(f) + \omega(g).\)
+\BookExercisePart{ii)}\(\omega(fg) \geqslant \omega(f) + \omega(g).\)
 
 \BookExerciseContinue{ii)}If \(A\) is an integral domain, then \(\omega(fg) = \omega(f) + \omega(g)\). In particular, \(A[[X]]\) is an integral domain whenever \(A\) is.
 
@@ -802,13 +803,13 @@ The argument also shows that the coefficients of the quotient \(q\) and remainde
 
 \BookExerciseStart{6}{}{book:statement:5:2:exercise:6}Polynomials and power series are often used as generating functions for various numerical quantities. Two simple examples illustrate how this works.
 
-\BookHangingLabel{2}{a)}Establish the identity
+\BookExercisePart{a)}Establish the identity
 \begin{equation*}
 \sum_ {i = 0} ^ {k} \binom {m} {i} \binom {n} {k - i} = \binom {m + n} {k},
 \end{equation*}
 \BookExerciseContinue{a)}using the binomial formula \(\sum\binom{n}{i}X^{i}=(1+X)^{n}\) in \(\mathbb{Z}[X]\) and the identity \((1+X)^{m}(1+X)^{n}=(1+X)^{m+n}\).
 
-\BookHangingLabel{2}{b)}Find the number \(l_{n}\) of ways to parenthesize a product of \(n\) elements of a set with a binary operation. It is convenient to introduce a generating function, the formal power series
+\BookExercisePart{b)}Find the number \(l_{n}\) of ways to parenthesize a product of \(n\) elements of a set with a binary operation. It is convenient to introduce a generating function, the formal power series
 \begin{equation*}
 l (X) = \sum_ {n \geqslant 1} l _ {n} X ^ {n} = X + X ^ {2} + 2 X ^ {3} + \dots ,
 \end{equation*}
@@ -835,7 +836,7 @@ l _ {n} = \frac {1}{n} \binom{2 n - 2}{n - 1}
 \BookExerciseContinue{b)}where \(l_{n}=C_{n-1}\) is the classical Catalan number.
 
 \BookExerciseContinue{b)}Carry out the intermediate calculations.
-
+\end{BookExercises}
 \setcounter{section}{2}
 \section[\BookHeading{Factorization in Polynomial Rings}{Factorization in Polynomial Rings}]{Factorization in Polynomial Rings}
 \BookSectionLabel{book:section:5:3}
@@ -1202,6 +1203,7 @@ whose nonleading coefficients are divisible by \(p\), as in Exercise \ref{book:s
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:5:3:exercise:1}Show that
 
 \begin{equation*}
@@ -1230,7 +1232,7 @@ f (X, Y) = a _ {0} X ^ {n} + a _ {1} X ^ {n - 1} Y + \dots + a _ {n - 1} X Y ^ {
 \det (x _ {i j}) = g _ {1} (\dots , x _ {i j}, \dots) \times g _ {2} (\dots , x _ {i j}, \dots).
 \end{equation*}
 \BookExerciseContinue{}Since \(\det(x_{ij})\) is homogeneous of degree one in the variables from any fixed column, one of the factors \(g_{1}, g_{2}\) is homogeneous of degree one in \(x_{ij}, 1 \leqslant i \leqslant n\) for fixed \(j\), while the other is independent of \(x_{ij}, 1 \leqslant i \leqslant n\). The same argument applies to rows. Suppose \(x_{11}\) occurs in \(g_{1}\). Then \(g_{2}\) does not contain \(x_{1j}, 1 \leqslant j \leqslant n\). For every \(j\), the variable \(x_{1j}\) occurs in the determinant and therefore in \(g_1\). Applying the column argument for each such \(j\) shows that \(g_2\) contains none of the variables \(x_{ij}, 1 \leqslant i, j \leqslant n\). Hence \(g_{2}\) is constant.
-
+\end{BookExercises}
 \setcounter{section}{3}
 \section[\BookHeading{The Field of Fractions}{The Field of Fractions}]{The Field of Fractions}
 \BookSectionLabel{book:section:5:4}
@@ -1442,7 +1444,8 @@ Partial fractions occupy a modest place in algebra, where they give some further
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
-\OriginalAnchor{207}
+\begin{BookExercises}
+\OriginalAnchor{207}%
 \BookExerciseStart{1}{}{book:statement:5:4:exercise:1}Construct the field of fractions \(\mathbb{R}((X))\) of the ring \(\mathbb{R}[[X]]\) of formal power series in \(X\) with coefficients in \(\mathbb{R}\). Use Exercise \ref{book:statement:5:3:exercise:6} of § \ref{book:section:5:3} to show that each element of \(\mathbb{R}((X))\) is a formal Laurent series, called a \emph{meromorphic power series} here,
 
 \begin{equation*}
@@ -1465,3 +1468,6 @@ Partial fractions occupy a modest place in algebra, where they give some further
 K = K _ {1} \supset K _ {2} \supset \dots \supset K _ {N} \supset \dots
 \end{equation*}
 \BookExerciseContinue{}of subrings \(K_{N}\) spanned by the fractions \((aX+b)/(X^{2}+1)^{n}, n \geqslant N\).
+
+\setcounter{chapter}{5}
+\end{BookExercises}

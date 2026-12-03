@@ -34,12 +34,13 @@
 \csdef{BookStatementStyle@neutral}#1{{\color{BookStatementNeutral}#1}}
 \csdef{BookStatementStyle@proof}#1{#1}
 
-\newcommand{\BookExerciseAnchor}[1]{%
-  \leavevmode\BookStatementLabel{book:exercise:#1}{#1}}
-\newcommand{\BookExerciseNumber}[2]{%
-  \BookExerciseAnchor{#1}\hyperref[book:solution:#1]{#2}}
-\newcommand{\BookExerciseList}[1]{%
-  \renewcommand{\labelenumi}{\hyperref[book:solution:#1.\arabic{enumi}]{\theenumi.}}}
+\makeatletter
+\def\BookExerciseKey book:statement:#1:#2:exercise:#3\@nil{#1.#2.#3}
+\renewcommand{\BookExerciseReference}[1]{%
+  \BookStatementLabel{book:exercise:\BookExerciseKey #1\@nil}{\BookExerciseKey #1\@nil}}
+\renewcommand{\BookExerciseNumber}[2]{%
+  \hyperref[book:solution:\BookExerciseKey #2\@nil]{#1}}
+\makeatother
 \newcommand{\BookSolutionSection}[3]{%
   \par\addvspace{.8\baselineskip}\noindent
   {\heiti\bfseries \S~#2\quad #3}\par\nobreak\smallskip}

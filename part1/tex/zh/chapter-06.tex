@@ -1,4 +1,3 @@
-\setcounter{chapter}{5}
 \chapter[\BookHeading{多项式的根}{多项式的根}]{多项式的根}
 \label{book:chapter:6}
 \OriginalAnchor{208}
@@ -16,7 +15,7 @@
 
 为什么有必要考虑真包含\(A\)的环？例如，实数域\(\mathbb{R}\)上的多项式\(f(X) = X^{2} + 1\)在\(\mathbb{R}\)中没有零点，却有\(f(i) = 0\)，其中\(i \in \mathbb{C} = \mathbb{R}[i]\)。下面先考虑\(K = A\)的情形。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:1:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}（贝祖定理，Étienne Bézout）。}元素\(c \in A\)是多项式\(f \in A[X]\)的根，当且仅当\(X - c\)整除\(f\)，这里的整除在环\(A[X]\)中进行。
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:1:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}贝祖（Étienne Bézout）定理断言，元素\(c \in A\)是多项式\(f \in A[X]\)的根，当且仅当\(X - c\)整除\(f\)，这里的整除在环\(A[X]\)中进行。
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}用前面的带余除法可以得到一个更一般的结论。按带余除法，即第 \ref{book:chapter:5} 章第 \ref{book:section:5:2} 节定理 \ref{book:statement:5:2:theorem:5}，有\(f(X) = (X - c)q(X) + r(X)\)，其中\(\deg r(X) < \deg(X - c) = 1\)。因此，\(r(X)\)是常数。用\(c\)代入\(X\)，也就是应用第 \ref{book:chapter:5} 章第 \ref{book:section:5:2} 节定理 \ref{book:statement:5:2:theorem:2} 中的映射\(\Pi_c\)，得到\(f(c) = r\)。所以恒有
 \begin{equation}\label{book:equation:6:1:1:1}
@@ -24,7 +23,7 @@ f (X) = (X - c) q (X) + f (c).
 \end{equation}
 特别地，\(f(c) = 0 \Longleftrightarrow f(X) = (X - c)q(X)\)。 \BookProofEnd{}
 
-用一次多项式\(X - c\)除整环\(A\)上的多项式\(f(X)\)时，霍纳法（William George Horner）比一般的带余除法简便。若被除式是常数多项式，商就是零。现设\(n\ge1\)，且
+用一次多项式\(X - c\)除整环\(A\)上的多项式\(f(X)\)时，霍纳（William George Horner）法比一般的带余除法简便。若被除式是常数多项式，商就是零。现设\(n\ge1\)，且
 \begin{equation*}
 f(X)=\sum_{i=0}^{n} a_i X^{n-i},\qquad a_i\in A.
 \end{equation*}
@@ -41,7 +40,7 @@ q(X)=\sum_{j=0}^{n-1} b_j X^{n-1-j},\qquad b_j\in A.
 
 由定理 \ref{book:statement:6:1:theorem:1}，自然可以给出以下更一般的定义。
 
-\BookStatementStart\BookStatementLabel{book:statement:6:1:definition:unnumbered:p209}{定义}\textbf{\BookStatementHead{definition}{定义}。}若元素\(c \in A\)使多项式\(f \in A[X]\)能被\((X - c)^{k}\)整除，而不能被\((X - c)^{k+1}\)整除，就称\(c\)为\(f\)的\(k\)重根，也称\(k\)重零点。重数为 1 的根称为\Term{单根}{simple root}，\(k = 2\)和\(k = 3\)时分别称为二重根和三重根。
+\BookStatementStart\BookStatementLabel{book:statement:6:1:definition:unnumbered:p209}{定义}\textbf{\BookStatementHead{definition}{定义}。}若元素\(c \in A\)使多项式\(f \in A[X]\)能被\((X - c)^{k}\)整除，而不能被\((X - c)^{k+1}\)整除，就称\(c\)为\(f\)的\(k\)\Term{重根}{multiple root}，也称\(k\)重零点。重数为 1 的根称为\Term{单根}{simple root}，\(k = 2\)和\(k = 3\)时分别称为二重根和三重根。
 
 因此，\(c \in A\)是重数为\(k\)的根，当且仅当多项式\(f \in A[X]\)满足\(f(X) = (X - c)^{k} g(X)\)，且\(\gcd(X-c,g(X)) = 1\)。由式 \eqref{book:equation:6:1:1:1}，后一个条件也可写成\(g(c) \neq 0\)。此外，由第 \ref{book:chapter:5} 章第 \ref{book:section:5:2} 节定理 \ref{book:statement:5:2:theorem:1} 可知\(\deg f = k + \deg g\)，所以\(k \leqslant \deg f\)。
 
@@ -117,7 +116,7 @@ f (X) = u _ {0} + u _ {1} \left(X - c _ {0}\right) + \dots + u _ {n} \left(X - c
 
 插值节点如何选取、函数怎样作一般性的近似，都是已有专门数学分支研究的问题。值得一提的是，插值法对超越数理论的发展起过重要作用。关于代数数和超越数的定义，见第 \ref{book:chapter:5} 章第 \ref{book:section:5:2} 节。这里牵涉函数论、数论和代数等多个领域。
 
-最后指出，对每个既约有理分式\(f/g \in P(X)\)，见第 \ref{book:chapter:5} 章第 \ref{book:section:5:4} 节，以及每个无穷扩域\(F \supset P\)，都可以对应一个有理函数\(\widetilde{f/g}: F_{(f/g)} \to F\)。定义域\(F_{(f/g)}\)是从\(F\)中删去分母多项式\(g\)在\(F\)中的零点后所得的集合。在这些条件下，可以证明对应\(f/g \mapsto \widetilde{f/g}\)给出有理分式与它们定义的有理函数之间的双射。这里用不到这个结论，它的道理直观上是清楚的。\BookMarginHint{39}在这个对应中，仍应区分有理函数与有理分式。有理函数\(x \mapsto 1/x\)的定义域不含\(x = 0\)。有理分式\(1/X\)本身是域中的一个元素，不涉及自变量在哪些点可取值。
+最后指出，对每个既约有理分式\(f/g \in P(X)\)，见第 \ref{book:chapter:5} 章第 \ref{book:section:5:4} 节，以及每个无穷扩域\(F \supset P\)，都可以对应一个有理函数\(\widetilde{f/g}: F_{(f/g)} \to F\)。定义域\(F_{(f/g)}\)是从\(F\)中删去分母多项式\(g\)在\(F\)中的零点后所得的集合。在这些条件下，可以证明对应\(f/g \mapsto \widetilde{f/g}\)给出有理分式与它们定义的有理函数之间的双射。这里用不到这个结论，它的道理直观上是清楚的。\BookMarginHint{53}在这个对应中，仍应区分有理函数与有理分式。有理函数\(x \mapsto 1/x\)的定义域不含\(x = 0\)。有理分式\(1/X\)本身是域中的一个元素，不涉及自变量在哪些点可取值。
 
 \setcounter{subsection}{2}
 \par\noindent\refstepcounter{subsection}\label{book:subsection:6:1:3}
@@ -205,7 +204,7 @@ f (X) = (X - c) ^ {2} t (X) + (X - c) f ^ {\prime} (c) + f (c).
 \end{equation*}
 于是得到以下结论。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:1:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设\(P\)是任意域，\(F\)是它的任一扩域。非零多项式\(f\in P[X]\)以\(c \in F\)为\Term{重根}{multiple root}，当且仅当\(f(c) = f'(c) = 0\)。
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:1:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设\(P\)是任意域，\(F\)是它的任一扩域。非零多项式\(f\in P[X]\)以\(c \in F\)为重根，当且仅当\(f(c) = f'(c) = 0\)。
 
 \BookStatementStart\BookNumberedStatement{example}{book:statement:6:1:example:1}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}在任一特征为\(p>0\)的域上，若\(n\)不被\(p\)整除，则多项式\(X^{n}-1\)的根都是单根。事实上，导数\(nX^{n-1}\)的根不可能是\(X^{n}-1\)的根。
 
@@ -307,10 +306,11 @@ X ^ {p - 1} - 1 = (X - 1) (X - 2) \dots (X - (p - 1)).
 \begin{equation}\label{book:equation:6:1:15:1}
 (p - 1)! + 1 \equiv 0 (\mathrm{mod} p)
 \end{equation}
-这就是威尔逊定理（John Wilson）。式 \eqref{book:equation:6:1:15:1} 实际上是大于 1 的整数\(p\)为素数的充要条件。确实，刚才已经证明了式 \eqref{book:equation:6:1:15:1} 对素数\(p>2\)成立，对\(p=2\)则可直接验证。若\(p\)是合数，把它写成两个大于 1 的整数之积，便有\(p = p_1 p_2 \Longrightarrow (p - 1)! = p_1 t \Longrightarrow (p - 1)! + 1 \not\equiv 0 (\bmod p_1) \Longrightarrow (p - 1)! + 1 \not\equiv 0 (\bmod p)\)。
+这就是威尔逊（John Wilson）定理。式 \eqref{book:equation:6:1:15:1} 实际上是大于 1 的整数\(p\)为素数的充要条件。确实，刚才已经证明了式 \eqref{book:equation:6:1:15:1} 对素数\(p>2\)成立，对\(p=2\)则可直接验证。若\(p\)是合数，把它写成两个大于 1 的整数之积，便有\(p = p_1 p_2 \Longrightarrow (p - 1)! = p_1 t \Longrightarrow (p - 1)! + 1 \not\equiv 0 (\bmod p_1) \Longrightarrow (p - 1)! + 1 \not\equiv 0 (\bmod p)\)。
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:6:1:exercise:1}在含\(p\)个元素的域上，多项式函数环是整环吗？
 
 \BookExerciseStart{2}{}{book:statement:6:1:exercise:2}设\(P\)是无穷域，\(f\)是\(P[X_1, \ldots, X_n]\)中的非零多项式。应用定理 \ref{book:statement:6:1:theorem:3}，对\(n\)归纳，证明存在\(a_1, \ldots, a_n \in P\)使\(f(a_1, \ldots, a_n) \neq 0\)。由此可见，\(P[X_1, \ldots, X_n]\)同构于\(n\)元多项式函数环，其中系数取自\(P\)。
@@ -335,7 +335,7 @@ f (X _ {1}, \dots , X _ {n}) = \sum_ {i = 1} ^ {n} g _ {i} (X _ {1}, \dots , X _
 \begin{equation*}
 f (x _ {1}, \dots , x _ {n}) \equiv 0 (\mathrm{mod} p)
 \end{equation*}
-\OriginalAnchor{219}
+\OriginalAnchor{219}%
 \BookExerciseContinue{}有一个模\(p\)的非零解。验证同余式\(x^{2} - 2y^{2} \equiv 0 (\bmod 5)\)的所有解都是平凡的，从而条件\(r < n\)确实不可少。
 
 \BookExerciseStart{6}{}{book:statement:6:1:exercise:6}证明\(\gcd(f',f)=1\)，其中\(\operatorname{char}P=0\)，\(f\)是域\(P\)上的不可约多项式，\(f'\)是它的导数。
@@ -348,19 +348,19 @@ T _ {u} \colon f \mapsto u f ^ {\prime}, \quad u \in P [ X ].
 \end{equation*}
 \BookExerciseContinue{}证明下列结论。
 
-\BookHangingLabel{3}{i)}常数的集合，即被所有导子映为零的元素的集合，是\(P[X]\)的子环。
+\BookExercisePart{i)}常数的集合，即被所有导子映为零的元素的集合，是\(P[X]\)的子环。
 
-\BookHangingLabel{3}{ii)}复合\(T_{u}T_{v}\)一般不再是导子。若\(\operatorname{char} P = p > 0\)，则幂\((T_{u})^{p}\)是导子。
+\BookExercisePart{ii)}复合\(T_{u}T_{v}\)一般不再是导子。若\(\operatorname{char} P = p > 0\)，则幂\((T_{u})^{p}\)是导子。
 
-\BookHangingLabel{3}{iii)}交换子\([T_{u}, T_{v}] = T_{u} T_{v} - T_{v} T_{u}\)总是一个形如\(T_{w}\)的导子，其中\(w = uv' - u'v\)。
+\BookExercisePart{iii)}交换子\([T_{u}, T_{v}] = T_{u} T_{v} - T_{v} T_{u}\)总是一个形如\(T_{w}\)的导子，其中\(w = uv' - u'v\)。
 
 \BookExerciseStart{9}{}{book:statement:6:1:exercise:9}对于\(n\)元多项式环\(P[X_{1},\ldots,\allowbreak X_{n}]\)，自然可以引入关于第\(k\)个变量的偏微分算子
 \begin{equation*}
 \frac {\partial}{\partial X _ {k}}: X _ {1} ^ {i _ {1}} \dots X _ {k} ^ {i _ {k}} \dots X _ {n} ^ {i _ {n}} \mapsto i _ {k} X _ {1} ^ {i _ {1}} \dots X _ {k} ^ {i _ {k} - 1} \dots X _ {n} ^ {i _ {n}}.
 \end{equation*}
-\BookHangingLabel{3}{i)}设\(\operatorname{char} P = 0\)。证明偏微分算子\(\frac{\partial}{\partial X_{k}}\)的常数环是\(P[X_{1},\ldots,\allowbreak \hat{X}_{k},\ldots,\allowbreak X_{n}]\)，其中有\(n - 1\)个变量。
+\BookExercisePart{i)}设\(\operatorname{char} P = 0\)。证明偏微分算子\(\frac{\partial}{\partial X_{k}}\)的常数环是\(P[X_{1},\ldots,\allowbreak \hat{X}_{k},\ldots,\allowbreak X_{n}]\)，其中有\(n - 1\)个变量。
 
-\BookHangingLabel{3}{ii)}设\(f(X_{1},\ldots,\allowbreak X_{n})\)是\(m\)次型，即齐次多项式。验证欧拉恒等式
+\BookExercisePart{ii)}设\(f(X_{1},\ldots,\allowbreak X_{n})\)是\(m\)次型，即齐次多项式。验证欧拉恒等式
 \begin{equation*}
 \sum_ {k = 1} ^ {n} X _ {k} \frac {\partial f}{\partial X _ {k}} = m \cdot f (X _ {1}, \ldots , X _ {n}).
 \end{equation*}
@@ -389,7 +389,7 @@ X ^ {5} - X - 1 \equiv (X ^ {3} + X ^ {2} + 1) (X ^ {2} + X + 1) (\mathrm{mod} 2
 \BookExerciseContinue{}提示。应用第 \ref{book:chapter:5} 章第 \ref{book:section:5:3} 节\hyperref[book:statement:5:3:corollary:unnumbered:p199]{高斯引理的推论}和上一题，并用到环\(\mathbb{Z}_{2}[X]\)的唯一分解性。
 
 \BookExerciseContinue{}类似地，改在模 3 下进行同余运算，证明\(X^{5}-X-1\)在\(\mathbb{Q}\)上不可约。这样做要容易得多。
-
+\end{BookExercises}
 \setcounter{section}{1}
 \section[\BookHeading{对称多项式}{对称多项式}]{对称多项式}
 \BookSectionLabel{book:section:6:2}
@@ -761,6 +761,7 @@ f ^ {\prime} (X) = a _ {0} \sum_ {i = 1} ^ {n} \prod_ {j \neq i} (X - \alpha_ {j
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:6:2:exercise:1}设\(p\)为素数。利用牛顿公式 \eqref{book:equation:6:2:8:1} 与 \eqref{book:equation:6:2:9:1} 证明
 \begin{equation*}
 \sum_ {i = 1} ^ {p - 1} i ^ {m} = \left\{ \begin{array}{c l} - 1 (\mathrm{mod} p), & \IfLabel\; m \equiv 0\pmod{p-1}, \\ 0 (\mathrm{mod} p), & \IfLabel\; m \not\equiv 0\pmod{p-1}. \end{array} \right.
@@ -775,7 +776,7 @@ f ^ {\prime} (X) = a _ {0} \sum_ {i = 1} ^ {n} \prod_ {j \neq i} (X - \alpha_ {j
 
 \BookExerciseContinue{}提示。把\(f\)看作关于\(X_{n}\)的多项式，系数取自\(P[X_{1},\ldots,\allowbreak X_{n-1}]\)。注意，由反对称性可知，在\(X_{n}=X_{n-1}\)时\(f = 0\)，因此\(f\)可被\(X_{n}-X_{n-1}\)整除。
 
-\BookExerciseStart{5}{}{book:statement:6:2:exercise:5}利用性质 R2 以及多项式的\Term{分裂域}{splitting field}存在这一事实，见第 \ref{book:section:6:3} 节，证明
+\BookExerciseStart{5}{}{book:statement:6:2:exercise:5}利用性质 R2 以及多项式的分裂域存在这一事实，见第 \ref{book:section:6:3} 节，证明
 \begin{equation*}
 \operatorname{Res} (f g, h) = \operatorname{Res} (f, h) \cdot \operatorname{Res} (g, h).
 \end{equation*}
@@ -788,7 +789,7 @@ D (f g) = D (f) D (g) [ \operatorname{Res} (f, g) ] ^ {2}.
 \BookExerciseStart{8}{}{book:statement:6:2:exercise:8}证明\(D(X^n + a) = (-1)^{n(n-1)/2} n^n a^{n-1}\)。
 
 \BookExerciseStart{9}{}{book:statement:6:2:exercise:9}设\(f(X) = X^{n-1} + X^{n-2} + \ldots + 1\)。利用关系式\(X^n - 1 = (X-1)f(X)\)和前面的习题，证明\(D(f) = (-1)^{(n-1)(n-2)/2} \times n^{n-2}\)。
-
+\end{BookExercises}
 \setcounter{section}{2}
 \section[\BookHeading{复数域的代数闭性}{复数域的代数闭性}]{复数域的代数闭性}
 \BookSectionLabel{book:section:6:3}
@@ -907,7 +908,7 @@ h (z) = b _ {k} + b _ {k + 1} z + \dots + b _ {n} z ^ {n - k}, \quad h (0) \neq 
 
 暂且不评述上述证明。先给出一个与引理 \ref{book:statement:6:3:lemma:1} 相仿的引理。
 
-\BookStatementStart\BookNumberedStatement{lemma}{book:statement:6:3:lemma:3}\textbf{\BookStatementHead{result}{引理 \BookStatementValue}（首项模的引理）。}设\(f(z)\)是形如 \eqref{book:equation:6:3:1:1} 的多项式，其系数\(a_0,a_1,\ldots,\allowbreak a_n\)可以是任意复数，其中\(a_0\ne0\)，\(n\geqslant1\)。令\(A = \max(|a_{1}|, \ldots, |a_{n}|)\)，\(r = \frac{A}{|a_{0}|} + 1\)。
+\BookStatementStart\BookNumberedStatement{lemma}{book:statement:6:3:lemma:3}\textbf{\BookStatementHead{result}{引理 \BookStatementValue}（首项模的引理）。}设\(f(z)\)是形如 \eqref{book:equation:6:3:1:1} 的多项式，其系数\(a_0,a_1,\ldots,\allowbreak a_n\)可以是任意复数，其中\(a_0\ne0\)，\(n\geqslant1\)。令\(A = \max(|a_{1}|, \ldots, |a_{n}|)\)，\(r = \frac{A}{|a_{0}|} + 1\)。\BookMarginHint{54}
 
 那么，当\(|z| > r\)时，有
 \begin{equation*}
@@ -935,7 +936,7 @@ h (z) = b _ {k} + b _ {k + 1} z + \dots + b _ {n} z ^ {n - k}, \quad h (0) \neq 
 \begin{enumerate}
 \renewcommand{\labelenumi}{\theenumi)}
 \item 
-对任一多项式\(f \in P[z]\)，若其次数为\(n \geqslant 1\)，则它有一个分裂域，即域\(P\)的扩张\(F\)，由\(f\)的全部根生成。在\(F\)上，\(f\)完全分解为一次因子的乘积，其中各因子按重数列出。具体地，\(F = P(u_{1}, \ldots, u_{n})\)，且\(f(z) = a_{0}(z - u_{1})(z - u_{2}) \ldots (z - u_{n})\)。
+对任一多项式\(f \in P[z]\)，若其次数为\(n \geqslant 1\)，则它有一个\Term{分裂域}{splitting field}，即域\(P\)的扩张\(F\)，由\(f\)的全部根生成。在\(F\)上，\(f\)完全分解为一次因子的乘积，其中各因子按重数列出。具体地，\(F = P(u_{1}, \ldots, u_{n})\)，且\(f(z) = a_{0}(z - u_{1})(z - u_{2}) \ldots (z - u_{n})\)。
 
 \end{enumerate}
 为方便起见，以下设\(f\)为首一多项式，即\(a_0 = 1\)。分裂域\(F \supset P\)对每个多项式\(f \in P[z]\)都存在，且在\(P\)上的同构意义下唯一。这是一个一般代数构造的结果，将在《代数学引论》第三部分介绍。这个构造类似于第 \ref{book:chapter:4} 章第 \ref{book:section:4:3} 节第 \ref{book:subsection:4:3:2} 小节构造剩余类环\(\mathbb{Z}_m\)的方法，无须借助基域\(P\)的特殊性质。这里用不到唯一性。例如，多项式\(z^2 + 1\)在\(\mathbb{R}\)上的分裂域是\(\mathbb{C}\)。
@@ -1084,7 +1085,7 @@ g (X) = (X - c) (X - \bar {c}) = X ^ {2} - (c + \bar {c}) X + c \bar {c} = X ^ {
 f (X) = g (X) ^ {l} q (X).
 \end{equation*}
 \OriginalParagraphAnchor{242}%
-商\(q(X)\)是\(\mathbb{R}[X]\)中的这两个多项式在复数域作除法所得，余式为零。在实数域对同一个首一除式作带余除法，结果相同，故商属于\(\mathbb{R}[X]\)。若\(k > l\)，则\(c \in \mathbb{C}\)是它的根，重数为\(k - l\)，而\(\bar{c}\)不是它的根。但前面已经证明这种情况不可能。因此\(k = l\)（若假设\(l \geqslant k\)，可作类似论证）。也就是说，\(\mathbb R[X]\)中非零多项式的非实根成共轭对出现，且每对根有相同的重数。于是得到关于唯一分解整环\(\mathbb{R}[X]\)中元素的如下结论。
+商\(q(X)\)是\(\mathbb{R}[X]\)中的这两个多项式在复数域作除法所得，余式为零。在实数域对同一个首一除式作带余除法，结果相同，故商属于\(\mathbb{R}[X]\)。若\(k > l\)，则\(c \in \mathbb{C}\)是它的根，重数为\(k - l\)，而\(\bar{c}\)不是它的根。但前面已经证明这种情况不可能。因此\(k = l\)（若假设\(l \geqslant k\)，可作类似论证）。也就是说，\(\mathbb R[X]\)中非零多项式的非实根成共轭对出现，且每对根有相同的重数。于是得到关于唯一因子分解整环\(\mathbb{R}[X]\)中元素的如下结论。
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:4:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}任一首一多项式\(f \in \mathbb{R}[X]\)，若次数为\(n\)，都能唯一分解为以下因子的乘积，因子的次序任意。一次因子共有\(m \leqslant n\)个，形如\(X - c_i\)，对应实根\(c_1, \ldots, c_m\)。首一二次因子共有\((n - m)/2\)个，在\(\mathbb{R}\)上不可约，各对应一对共轭复根。两类因子均按重数计。
 
@@ -1292,7 +1293,7 @@ f _ {0} (x) = f (x), \quad f _ {1} (x) = f ^ {\prime} (x), \quad f _ {2} (x), \q
 
 \BookStatementStart\BookNumberedStatement{example}{book:statement:6:4:example:6}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}。}设\(f(x) = 1 + x + \frac{x^{2}}{2!} + \ldots + \frac{x^{n}}{n!}\)，即指数函数的截断多项式。任取足够小的正实数\(\delta\)和足够大的正实数\(M\)。显然，这个多项式的实根如果存在，都落在区间\((-M, -\delta)\)内。在闭区间 \([-M,-\delta]\) 上，可以用以下三个多项式组成一个非标准施图姆序列。取\(f_{0}(x) = f(x)\)、\(f_{1}(x) = f'(x) = 1 + x + \frac{x^{2}}{2!} + \ldots + \frac{x^{n-1}}{(n-1)!}\)以及\(-\frac{x^{n}}{n!} = -f(x) + f'(x)\)。请验证条件 i)–iv)\CJKecglue
 \OriginalAnchor{249}%
-全部成立。\BookMarginHint{40}列出符号表
+全部成立。\BookMarginHint{55}列出符号表
 \begingroup\widowpenalty=10000\par\endgroup
 \begingroup\setlength{\tabcolsep}{3pt}\small\renewcommand{\arraystretch}{1.13}
 \par\nopagebreak[4]\smallskip\noindent\makebox[\linewidth][c]{%
@@ -1329,7 +1330,7 @@ f _ {0} (x) = f (x), \quad f _ {1} (x) = f ^ {\prime} (x), \quad f _ {2} (x), \q
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:4:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设\(f \in \mathbb{R}[X]\)的所有根都是实数。则\(m(f) = W(f)\)。
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}\(n=0\)与\(n=1\)时，定理显然成立。先从直观的想法出发。由分析学中的罗尔定理（Michel Rolle），也就是中值定理的特例，在根\(a'\)与\(b'\)之间，对于多项式\(f(X)\)，必存在某个\(c \in \mathbb{R}\)，其中\(a' < c < b'\)，使\(f'(c) = 0\)。由此可知，\allowbreak
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}\(n=0\)与\(n=1\)时，定理显然成立。先从直观的想法出发。由分析学中的罗尔（Michel Rolle）定理，也就是中值定理的特例，在根\(a'\)与\(b'\)之间，对于多项式\(f(X)\)，必存在某个\(c \in \mathbb{R}\)，其中\(a' < c < b'\)，使\(f'(c) = 0\)。由此可知，\allowbreak
 \OriginalAnchor{250}%
 导数\(f'(X)\)的所有根都是实数，并且\(m(f') = m(f)\)或\(m(f') = m(f) - 1\)。
 
@@ -1462,9 +1463,9 @@ f (z) = (a _ {0} + \delta_ {0}) z ^ {n} + (a _ {1} + \delta_ {1}) z ^ {n - 1} + 
 \OriginalParagraphAnchor{254}%
 \textbf{\thesubsection\quad 多项式根的计算}\quad 完整解决根的定位问题需要相当多的工作，尤其是连复根也一并考虑时，区间就得换成复平面上的区域。这里只简述已定位的根怎样计算到指定的精度。
 
-设已知一个足够窄的区间\((a,b)\)，其中恰有一个实根\(c\)，且它是多项式\(f(x)\)的单根。设两个端点都不是根，则\(f(a)f(b)<0\)。\BookMarginHint{41}把这个区间等分成 10 份。若某个内部分点是根，便已找到\(c\)。否则恰有一段\((a_1,b_1)\)满足\(f(a_1)f(b_1)<0\)，因此\(c\in(a_1,b_1)\)。重复这一步。每次若找到根就停止，否则保留两端符号相反的那一段。经过\(k\)步，剩余区间的两个端点对根的近似误差均小于\((b-a)10^{-k}\)。这种试探法在精度要求不高、计算工具有限时很方便。每次分成 10 份是十进试探法，每次对半分是二分法。\footnote{译者注。若根正好落在内部的分点上，就不会有两端符号相反的一小段，此时计算已经结束。绝对误差取决于初始区间的长度。}
+设已知一个足够窄的区间\((a,b)\)，其中恰有一个实根\(c\)，且它是多项式\(f(x)\)的单根。设两个端点都不是根，则\(f(a)f(b)<0\)。\BookMarginHint{56}把这个区间等分成 10 份。若某个内部分点是根，便已找到\(c\)。否则恰有一段\((a_1,b_1)\)满足\(f(a_1)f(b_1)<0\)，因此\(c\in(a_1,b_1)\)。重复这一步。每次若找到根就停止，否则保留两端符号相反的那一段。经过\(k\)步，剩余区间的两个端点对根的近似误差均小于\((b-a)10^{-k}\)。这种试探法在精度要求不高、计算工具有限时很方便。每次分成 10 份是十进试探法，每次对半分是二分法。\footnote{译者注。若根正好落在内部的分点上，就不会有两端符号相反的一小段，此时计算已经结束。绝对误差取决于初始区间的长度。}
 
-罗巴切夫斯基法适用范围广，计算却颇为费力。它可以同时逼近所有根，包括复根，而且无需先把根逐个分隔开来。反复平方主要给出根的模，区分等模根还需其他步骤。
+罗巴切夫斯基法适用范围广，计算却颇为费力。它可以同时逼近所有根，包括复根，而且无需先把根逐个分隔开来。反复平方主要给出根的模，区分等模根还需其他步骤。\BookMarginHint{57}
 
 广泛使用的另一种方法是线性插值法，也叫试位法。用\(c_{(1)}\)作为根的近似值，它把区间\((a, b)\)分成两段，两段的长度分别与\(|f(a)|\)和\(|f(b)|\)成正比。换言之，
 \begin{equation*}
@@ -1487,7 +1488,7 @@ L(x)=f(c_0)+f^{\prime}(c_0)(x-c_0).
 \begin{equation}\label{book:equation:6:4:12:1}
 c _ {k + 1} = c _ {k} - \frac {f (c _ {k})}{f ^ {\prime} (c _ {k})}, \quad k = 0, 1, 2, \dots
 \end{equation}
-假定递推式 \eqref{book:equation:6:4:12:1} 的各项都定义明确，并且\(c_k\to\bar c\)（\(k\to\infty\)）。把式 \eqref{book:equation:6:4:12:1} 改写为\((c_k-c_{k+1})f'(c_k)=f(c_k)\)。两边取极限，由连续性得\(f(\bar c)=0\)。若起始点\(c_0\)选得合适，各项都会留在\(c\)的某个闭邻域内。这个邻域包含在\((a,b)\)中，因此\(\bar c=c\)。图 \ref{book:figure:28} 画出了一阶导数\(f'(x)\)和二阶导数\(f''(x)\)在区间\((a,b)\)上的符号组合所对应的四种典型情形之一。其余情形留给读者自行分析。\BookMarginHint{42}
+假定递推式 \eqref{book:equation:6:4:12:1} 的各项都定义明确，并且\(c_k\to\bar c\)（\(k\to\infty\)）。把式 \eqref{book:equation:6:4:12:1} 改写为\((c_k-c_{k+1})f'(c_k)=f(c_k)\)。两边取极限，由连续性得\(f(\bar c)=0\)。若起始点\(c_0\)选得合适，各项都会留在\(c\)的某个闭邻域内。这个邻域包含在\((a,b)\)中，因此\(\bar c=c\)。图 \ref{book:figure:28} 画出了一阶导数\(f'(x)\)和二阶导数\(f''(x)\)在区间\((a,b)\)上的符号组合所对应的四种典型情形之一。其余情形留给读者自行分析。\BookMarginHint{58}
 
 刚才描述的\Term{牛顿法}{Newton's method}是最常用、收敛最快的方法之一。用分析学的初等方法可以证明，若
 \begin{equation*}
@@ -1507,7 +1508,7 @@ c _ {k + 1} = c _ {k} - \frac {f (c _ {k})}{f ^ {\prime} (c _ {k})}, \quad k = 0
 \OriginalParagraphAnchor{256}%
 \textbf{\thesubsection\quad 整系数多项式的有理根}\quad 第 \ref{book:chapter:5} 章第 \ref{book:section:5:3} 节第 \ref{book:subsection:5:3:4} 小节曾讨论\(\mathbb{Q}\)与\(\mathbb{Z}\)上的多项式，研究如何把给定多项式分解为\(\mathbb{Q}\)上的不可约因子的乘积。现在只考虑一个简单得多的问题，怎样找出多项式\(f \in \mathbb{Q}[X]\)的有理线性因子，实质上就是寻找它的有理根。把\(f\)乘以各系数的公分母，就得到\(\mathbb{Z}[X]\)中的多项式，因此不妨从一开始就只考虑整系数多项式。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:4:theorem:6}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设既约分数\(p/q\)是多项式\(f(X)=a_{0}X^{n}+a_{1}X^{n-1}+\ldots+a_{n}\in\mathbb{Z}[X], a_{0}a_{n}\neq0\)的一个根。
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:4:theorem:6}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设既约分数\(p/q\)是多项式\(f(X)=a_{0}X^{n}+a_{1}X^{n-1}+\ldots+a_{n}\in\mathbb{Z}[X], a_{0}a_{n}\neq0\)的一个根。\BookMarginHint{59}
 
 那么\(p\mid a_n\)且\(q\mid a_0\)。
 
@@ -1543,6 +1544,7 @@ a_n q^n = p(-a_0p^{n-1}-a_1p^{n-2}q-\cdots-a_{n-1}q^{n-1})
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:6:4:exercise:1}设\(f(X) = a_{0}X^{n} + a_{1}X^{n-1} + \ldots + a_{n}\)是\(n\)次实系数多项式。证明，用多项式\(f(X)\)、\(X^{n}f(1/X)\)、\(f(-X)\)、\(X^{n}f(-1/X)\)的正根的上界，可以给出多项式\(f(X)\)的正根和负根各自的上下界。
 
 \BookExerciseStart{2}{}{book:statement:6:4:exercise:2}沿用习题 \ref{book:statement:6:4:exercise:1} 的记号，设\(a_{0} > 0\)，\(m\)是满足\(a_{m} < 0\)的最小指标，\(B\)是所有负系数的绝对值中的最大值。证明
@@ -1615,16 +1617,17 @@ a _ {1} > 0, \quad a _ {4} > 0, \quad a _ {1} a _ {2} > 0, \quad a _ {3} (a _ {1
 
 \BookExerciseStart{13}{}{book:statement:6:4:exercise:13}多项式\(z^{4} + 12z^{2} + 5z - 9\)有几个实根？
 
-\BookExerciseStart{14}{}{book:statement:6:4:exercise:14}勒让德多项式（Adrien-Marie Legendre）\(P_{0}(X)=1\)、\(P_{1}(X)=X,\ldots,\allowbreak P_{n}(X),\ldots\)在\(m\geqslant2\)时由递推式定义
+\BookExerciseStart{14}{}{book:statement:6:4:exercise:14}勒让德（Adrien-Marie Legendre）多项式\(P_{0}(X)=1\)、\(P_{1}(X)=X,\ldots,\allowbreak P_{n}(X),\ldots\)在\(m\geqslant2\)时由递推式定义
 \begingroup\BookCompactExerciseSpacing
 \begin{equation*}
 m P _ {m} (X) - (2 m - 1) X P _ {m - 1} (X) + (m - 1) P _ {m - 2} (X) = 0.
 \end{equation*}
 \endgroup
 \BookExerciseContinue{}证明以下结论。
-\BookLabelledDisplay{3}{a)}{%
+\BookExercisePartDisplay{a)}{%
 P _ {n} (1) = 1, P _ {n} (- 1) = (- 1) ^ {n};
 }
-\BookHangingLabel{3}{b)}\(\{P_n, P_{n-1}, \ldots, P_0\}\)是\(P_n(X)\)在区间\([-1, 1]\)上的施图姆序列。
+\BookExercisePart{b)}\(\{P_n, P_{n-1}, \ldots, P_0\}\)是\(P_n(X)\)在区间\([-1, 1]\)上的施图姆序列。
 
-\BookHangingLabel{3}{c)}\(P_{n}(X)\)有\(n\)个不同的根，均位于区间\((-1, 1)\)内。
+\BookExercisePart{c)}\(P_{n}(X)\)有\(n\)个不同的根，均位于区间\((-1, 1)\)内。
+\end{BookExercises}

@@ -164,18 +164,19 @@ The subspace \(\Pi_{n}\) consists of points \((\varepsilon_{1},\varepsilon_{2},\
 \OriginalAnchor{018}
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:1:1:exercise:1}Do the following sets form vector spaces over the field \(\mathbb{R}\)?
 
-\BookHangingLabel{2}{a)}matrices in \(M_n(\mathbb{R})\) of a fixed rank \(r\);
-\BookHangingLabel{2}{b)}symmetric matrices (\({}^tA=A\)) in \(M_n(\mathbb{R})\);
-\BookHangingLabel{2}{c)}skew-symmetric matrices (\({}^tA=-A\)) in \(M_n(\mathbb{R})\);
-\BookHangingLabel{2}{d)}matrices in \(M_n(\mathbb{R})\) with zero determinant;
-\BookHangingLabel{2}{e)}matrices in \(M_n(\mathbb{R})\) with zero trace, \(\operatorname{tr}A=0\) (the \emph{trace} of the matrix \(A=(a_{ij})\) is defined by \(\operatorname{tr}A=a_{11}+a_{22}+\ldots+a_{nn}\));
-\BookHangingLabel{2}{f)}matrices in \(M_n(\mathbb{R})\) with positive trace;
-\BookHangingLabel{2}{g)}polynomials of the form \(f(t)=(a_1+\ldots+a_n)-a_1t-\ldots-a_nt^n\) for a fixed \(n\) (\(a_i\in\mathbb{R}\)).
+\BookExercisePart{a)}matrices in \(M_n(\mathbb{R})\) of a fixed rank \(r\);
+\BookExercisePart{b)}symmetric matrices (\({}^tA=A\)) in \(M_n(\mathbb{R})\);
+\BookExercisePart{c)}skew-symmetric matrices (\({}^tA=-A\)) in \(M_n(\mathbb{R})\);
+\BookExercisePart{d)}matrices in \(M_n(\mathbb{R})\) with zero determinant;
+\BookExercisePart{e)}matrices in \(M_n(\mathbb{R})\) with zero trace, \(\operatorname{tr}A=0\) (the \emph{trace} of the matrix \(A=(a_{ij})\) is defined by \(\operatorname{tr}A=a_{11}+a_{22}+\ldots+a_{nn}\));
+\BookExercisePart{f)}matrices in \(M_n(\mathbb{R})\) with positive trace;
+\BookExercisePart{g)}polynomials of the form \(f(t)=(a_1+\ldots+a_n)-a_1t-\ldots-a_nt^n\) for a fixed \(n\) (\(a_i\in\mathbb{R}\)).
 
 \BookExerciseStart{2}{}{book:statement:1:1:exercise:2}How many elements are in the coordinate space \(\mathbb{F}_p^n\) of row vectors \((x_1,\ldots,\allowbreak x_n)\) of length \(n\) over the finite field \(\mathbb{F}_p\) with \(p\) elements? How many solutions in \(\mathbb{F}_p^n\) does the equation \(\alpha_1x_1+\alpha_2x_2+\ldots+\alpha_nx_n=0\) have when the coefficients \(\alpha_i\in\mathbb{F}_p\) are not all zero?
-
+\end{BookExercises}
 \section[\BookHeading{Dimension and Basis}{Dimension and Basis}]{Dimension and Basis}
 \BookSectionLabel{book:section:1:2}
 \subsection[\BookHeading{Linear Dependence}{Linear Dependence}]{Linear Dependence}
@@ -738,6 +739,7 @@ Let \(\mathbf{v}+L\) be any element of \(V/L\). By hypothesis \(\mathbf{v}=\math
 \OriginalAnchor{032}
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:1:2:exercise:1}How many \(k\)-dimensional subspaces, with \(1\leqslant k\leqslant n\), does an \(n\)-dimensional vector space \(V\) over the field \(\mathbb{F}_q\) with \(q\) elements have?
 
 \BookExerciseStart{2}{}{book:statement:1:2:exercise:2}Determine the dimension of the space of real square matrices of order \(n\) that are (a) symmetric, (b) skew-symmetric, or (c) of trace zero, in each case separately.
@@ -757,9 +759,9 @@ Let \(\mathbf{v}+L\) be any element of \(V/L\). By hypothesis \(\mathbf{v}=\math
 
 \BookExerciseStart{8}{}{book:statement:1:2:exercise:8}Determine whether the quotient space \(\mathfrak{K}[t]/L\) is finite-dimensional in each of the following cases:
 
-\BookHangingLabel{2}{a)}\(L\) is the subspace \(P_n\) of polynomials in \(t\) of degree \(\leqslant n-1\).
-\BookHangingLabel{2}{b)}\(L\) is the subspace of polynomials divisible by \(t^n\).
-\BookHangingLabel{2}{c)}\(L\) is the subspace of polynomials in \(t^2\).
+\BookExercisePart{a)}\(L\) is the subspace \(P_n\) of polynomials in \(t\) of degree \(\leqslant n-1\).
+\BookExercisePart{b)}\(L\) is the subspace of polynomials divisible by \(t^n\).
+\BookExercisePart{c)}\(L\) is the subspace of polynomials in \(t^2\).
 
 \BookExerciseStart{9}{}{book:statement:1:2:exercise:9}Prove the following analogue of Grassmann's formula:
 
@@ -771,7 +773,10 @@ Let \(\mathbf{v}+L\) be any element of \(V/L\). By hypothesis \(\mathbf{v}=\math
 \BookExerciseStart{10}{}{book:statement:1:2:exercise:10}Using the terminology of Example \ref{book:statement:1:1:example:8} in § \ref{book:section:1:1}, consider the trivial semimagic matrices
 
 \begin{equation*}
-0,\qquad E=\begin{pmatrix}1&&&\\&1&&\\&&\ddots&\\&&&1\end{pmatrix},\qquad D=\begin{pmatrix}&&&1\\&&1&\\&\reflectbox{\(\ddots\)}&&\\1&&&\end{pmatrix},\qquad S=\begin{pmatrix}1&1&\ldots&1\\1&1&\ldots&1\\\multicolumn{4}{c}{\ldots\ldots\ldots}\\1&1&\ldots&1\end{pmatrix}.
+\begin{gathered}
+0,\qquad E=\begin{pmatrix}1&&&\\&1&&\\&&\ddots&\\&&&1\end{pmatrix},\\
+D=\begin{pmatrix}&&&1\\&&1&\\&\reflectbox{\(\ddots\)}&&\\1&&&\end{pmatrix},\qquad S=\begin{pmatrix}1&1&\ldots&1\\1&1&\ldots&1\\\multicolumn{4}{c}{\ldots\ldots\ldots}\\1&1&\ldots&1\end{pmatrix}.
+\end{gathered}
 \end{equation*}
 \BookExerciseContinue{}Find \(\dim\operatorname{SMag}_n(\mathbb{Q})\) and \(\dim\operatorname{Mag}_n(\mathbb{Q})\)? Clearly, \(\operatorname{SMag}_2(\mathbb{Q})=\langle E,D\rangle_{\mathbb{Q}}\). In this case \(S=E+D\) is the only magic matrix, up to a rational factor. For \(n=3\) we can give a less obvious magic matrix,
 
@@ -787,7 +792,8 @@ A=\begin{pmatrix}1&2&0\\0&1&2\\2&0&1\end{pmatrix}.
 \end{equation*}
 \BookExerciseStart{12}{}{book:statement:1:2:exercise:12}Let \(V_1,\ldots,\allowbreak V_k\) be subspaces of an \(n\)-dimensional vector space \(V\). Prove that if \(\dim V_1+\ldots+\dim V_k>n(k-1)\), then \(\bigcap_{i=1}^k V_i\ne\mathbf{0}\). This directly generalizes the consequences of formula \eqref{book:equation:1:2:7:1}.
 
-\OriginalAnchor{033}
+\OriginalAnchor{033}%
+\end{BookExercises}
 \section[\BookHeading{The dual space}{The dual space}]{The dual space}
 \BookSectionLabel{book:section:1:3}
 \subsection[\BookHeading{Linear functionals}{Linear functionals}]{Linear functionals}
@@ -1045,21 +1051,22 @@ Extend \(f_1,\ldots,\allowbreak f_r\) to a basis \((e^1,\ldots,\allowbreak e^n)\
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:1:3:exercise:1}It follows readily from the definition (see Exercise \ref{book:statement:1:1:exercise:1} in § \ref{book:section:1:1}) that the trace function \(\operatorname{tr}\colon X\mapsto\operatorname{tr}X\) is linear on the space \(V=M_n(\mathfrak{K})\) of all square matrices of order \(n\) over the field \(\mathfrak{K}\). Prove that every linear functional \(f\) on \(V\) has the form \(f(X)=\operatorname{tr}AX\), and that the matrix \(A=A_f\) is uniquely determined.
 
 \BookExerciseStart{2}{}{book:statement:1:3:exercise:2}Let \(a(t)\) be a fixed polynomial in \(\mathbb{R}[t]\), and let \(P_n\) be the subspace of real polynomials of degree \(\leqslant n-1\). Consider the following functions on \(P_n\):
 
-\BookLabelledDisplay{2}{a)}{%
+\BookExercisePartDisplay{a)}{%
 f(u)=\int_{-1}^1 a(t)u(t)\,dt,\qquad u(t)\in P_n;
 }
-\OriginalAnchor{040}
-\BookLabelledDisplay{2}{b)}{%
+\OriginalAnchor{040}%
+\BookExercisePartDisplay{b)}{%
 f(u)=\int_0^1 a(t)u(t^2)\,dt;
 }
-\BookLabelledDisplay{2}{c)}{%
+\BookExercisePartDisplay{c)}{%
 f(u)=\int_0^1 a(t)[u(t)]^2\,dt;
 }
-\BookLabelledDisplay{2}{d)}{%
+\BookExercisePartDisplay{d)}{%
 f(u)=\left.\frac{d^3u}{dt^3}\right|_{t=-1}.
 }
 \BookExerciseContinue{}Which of these functions are linear on \(P_n\)?\footnote{Translator’s note. In part (c), \(f(2u)=4f(u)\), so linearity over \(\mathbb R\) holds exactly when this map is identically zero. This can occur even for nonzero \(a\), for example with \(n=1\) and \(a(t)=t-\tfrac12\).}
@@ -1073,6 +1080,7 @@ f(u)=\left.\frac{d^3u}{dt^3}\right|_{t=-1}.
 \begin{equation*}
 \forall\alpha_1,\ldots,\alpha_n\in\mathfrak{K}\qquad f(\alpha_1\mathbf{e}_1+\ldots+\alpha_n\mathbf{e}_n)=\alpha_i.
 \end{equation*}
+\end{BookExercises}
 \section[\BookHeading{Bilinear and Quadratic Forms}{Bilinear and Quadratic Forms}]{Bilinear and Quadratic Forms}
 \BookSectionLabel{book:section:1:4}
 \subsection[\BookHeading{Multilinear Maps}{Multilinear Maps}]{Multilinear Maps}
@@ -1907,13 +1915,14 @@ It remains to note that the Pfaffian \(\operatorname{Pf}(T)\) for a matrix \(T=(
 
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
+\begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:1:4:exercise:1}Let \(\Delta_1,\ldots,\allowbreak \Delta_n=\det F\) be the leading principal minors of the real quadratic form \(q\) with matrix \(F\). Show that \(q\) and \(F\) are negative definite if and only if \((-1)^k\Delta_k>0\) for \(k=1,2,\ldots,\allowbreak n\).
 
 \BookExerciseStart{2}{}{book:statement:1:4:exercise:2}Give an example of each:
 
-\BookHangingLabel{2}{a)}a positive definite matrix \(A=(a_{ij})\) with \(a_{ij}<0\) for some pairs \((i,j)\).
+\BookExercisePart{a)}a positive definite matrix \(A=(a_{ij})\) with \(a_{ij}<0\) for some pairs \((i,j)\).
 
-\BookHangingLabel{2}{b)}a matrix \(A=(a_{ij})\) that has \(a_{ij}>0\) for all indices \(i,j\) and fails to be positive definite.
+\BookExercisePart{b)}a matrix \(A=(a_{ij})\) that has \(a_{ij}>0\) for all indices \(i,j\) and fails to be positive definite.
 
 \BookExerciseStart{3}{}{book:statement:1:4:exercise:3}Find \(\lambda,\mu\in\mathbb{R}\) for which the matrices
 
@@ -1931,7 +1940,7 @@ It remains to note that the Pfaffian \(\operatorname{Pf}(T)\) for a matrix \(T=(
 \end{equation*}
 \BookExerciseContinue{}are positive definite.
 
-\OriginalAnchor{059}
+\OriginalAnchor{059}%
 \BookExerciseStart{4}{}{book:statement:1:4:exercise:4}Let \(\mathbf{x}=[x_1,x_2,x_3]\in\mathbb{C}^3\), \(Q(\mathbf{x})=x_1^3+x_2^3+x_3^3-3x_1x_2x_3\), and let \(\varepsilon\) be a primitive cube root of unity. Using the expression
 
 \begin{equation*}
@@ -1940,4 +1949,4 @@ Q(\mathbf{x})=(x_1+x_2+x_3)(x_1+\varepsilon x_2+\varepsilon^2 x_3)(x_1+\varepsil
 \BookExerciseContinue{}verify that \(Q(\mathbf{x})Q(\mathbf{y})=Q(\mathbf{z})\), where \(\mathbf{z}=[z_1,z_2,z_3]\) and each \(z_i=z_i(\mathbf{x},\mathbf{y})=\sum_{j,k}a_{jk}^{(i)}x_jy_k\) is a symmetric bilinear form. Find these forms explicitly.
 
 \BookExerciseStart{5}{}{book:statement:1:4:exercise:5}Let \(A\) be an arbitrary real symmetric matrix and let \(\varepsilon=\varepsilon(A)\) be a sufficiently small real number. Prove that the matrix \(B=E+\varepsilon A\) is positive definite.
-
+\end{BookExercises}

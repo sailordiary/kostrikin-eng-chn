@@ -1,0 +1,18 @@
+% The first-coordinate projection, drawn for the note to §1.5, Exercise 5.
+\begin{tikzpicture}[x=1mm,y=1mm,
+  every node/.style={inner sep=0pt,font=\normalfont\scriptsize}]
+  \fill[black!4] (3,9) rectangle (31,23);
+  \foreach \u in {7,11,21,25,28}
+    \draw[black!35,line width=.35pt] (\u,9)--(\u,23);
+  \draw[black!60,line width=.4pt] (3,9) rectangle (31,23);
+  \node[anchor=south west] at (3,24) {\(X\)};
+
+  \draw[black!85,line width=.5pt] (3,2)--(31,2);
+  \node[anchor=west] at (32,2) {\(Y\)};
+  \draw[BookLinkBlue,line width=.95pt] (16,9)--(16,23);
+  \node[BookLinkBlue,anchor=south] at (16,24) {\(f^{-1}(b)\)};
+  \draw[BookLinkBlue,book arrow] (16,8.5)--(16,2.8);
+  \node[BookLinkBlue,anchor=west] at (18,5.5) {\(f\)};
+  \fill[BookLinkBlue] (16,2) circle (.65mm);
+  \node[anchor=north] at (16,.5) {\(b\)};
+\end{tikzpicture}%

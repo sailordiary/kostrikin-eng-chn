@@ -192,6 +192,37 @@
 \newcommand{\BookExerciseContinue}[1]{%
   \par\noindent\ifstrempty{#1}{}{\BookExercisePartShape{1}}\ignorespaces
 }
+% A fixed number column keeps every paragraph of an answer in the text column.
+\newenvironment{BookExerciseAnswers}{%
+  \begin{list}{}{%
+    \settowidth{\labelwidth}{\textbf{7.7.77.}}%
+    \setlength{\labelsep}{.55em}%
+    \setlength{\leftmargin}{\dimexpr\labelwidth+\labelsep\relax}%
+    \setlength{\rightmargin}{0pt}%
+    \setlength{\itemindent}{0pt}%
+    \setlength{\listparindent}{0pt}%
+    \setlength{\topsep}{.35\baselineskip}%
+    \setlength{\itemsep}{.25\baselineskip}%
+    \setlength{\parsep}{.15\baselineskip}%
+    \setlength{\partopsep}{0pt}%
+    \renewcommand*{\makelabel}[1]{##1\hfil}}%
+}{\end{list}}
+\newenvironment{BookExerciseAnswerParts}{%
+  \begin{list}{}{%
+    \settowidth{\labelwidth}{(m)}%
+    \setlength{\labelsep}{.4em}%
+    \setlength{\leftmargin}{\dimexpr\labelwidth+\labelsep\relax}%
+    \setlength{\rightmargin}{0pt}%
+    \setlength{\itemindent}{0pt}%
+    \setlength{\listparindent}{0pt}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\itemsep}{.1\baselineskip}%
+    \setlength{\parsep}{.15\baselineskip}%
+    \setlength{\partopsep}{0pt}%
+    \renewcommand*{\makelabel}[1]{##1\hfil}}%
+}{\end{list}}
+\newcommand{\BookExerciseAnswer}[1]{\item[\textbf{#1}]}
+
 \newcommand{\BookHangingLabel}[2]{%
   \par\noindent\BookMeasureLabel{#2}%
   \hangindent=\dimexpr #1em+\BookLabelWidth+.38em\relax\hangafter=1\relax

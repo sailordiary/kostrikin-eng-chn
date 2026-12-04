@@ -2,6 +2,7 @@
 \OriginalAnchor{254}
 The number \textbf{p.q.r} refers to exercise \textbf{r} in section \textbf{q} of chapter \textbf{p}.
 
+\begin{BookExerciseAnswers}
 \BookExerciseAnswer{book:statement:1:1:exercise:3}{1.1.3.} \(Q_8\) is isomorphic to this matrix group.
 
 \BookExerciseAnswer{book:statement:1:1:exercise:4}{1.1.4.} No.
@@ -36,16 +37,13 @@ For any cycle \((i_1,i_2,\ldots,\allowbreak i_k)\) of length \(k\).
 \begin{equation*}
 (G:\operatorname{St}(x))\times|\operatorname{St}(x)|=|G|.
 \end{equation*}
-\noindent \BookExerciseAnswer{book:statement:1:3:exercise:9}{1.3.9.}\par\nopagebreak
-\BookHangingLabel{0}{1)}If \(D(a)\) is a group, then \(e\in D(a)\), so \(ea=a^{-1}e\), i.e., \(a^2=e\) and \(D(a)=C(a)\).
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{1}
-\item 
-If \(D(a)\) is empty, then \(E(a)=C(a)\cup D(a)\) is a group, so we consider \(D(a)\) to be a nonempty set. We note that \(xa=a^{-1}x\Longrightarrow a^{-1}x^{-1}=x^{-1}a\). Therefore
+\BookExerciseAnswer{book:statement:1:3:exercise:9}{1.3.9.}
+\begin{BookExerciseAnswerParts}
+\item[1)] If \(D(a)\) is a group, then \(e\in D(a)\), so \(ea=a^{-1}e\), i.e., \(a^2=e\) and \(D(a)=C(a)\).
 
-\end{enumerate}
+\item[2)] If \(D(a)\) is empty, then \(E(a)=C(a)\cup D(a)\) is a group, so we consider \(D(a)\) to be a nonempty set. We note that \(xa=a^{-1}x\Longrightarrow a^{-1}x^{-1}=x^{-1}a\). Therefore
+
 \begin{equation*}
 x\in D(a)\Longleftrightarrow x^{-1}\in D(a),\qquad xa=a^{-1}x\Longleftrightarrow ax=xa^{-1}.
 \end{equation*}
@@ -63,6 +61,7 @@ axy=xa^{-1}y=xya^{-1},
 \end{equation*}
 \OriginalParagraphAnchor{255}%
 So \(xy\in D(a)\subset E(a)\). It remains to note that \(e\in C(a)\subset E(a)\).
+\end{BookExerciseAnswerParts}
 
 \BookExerciseAnswer{book:statement:1:4:exercise:9}{1.4.9.} Count the number of elements of order 2, or use the result of exercise \ref{book:statement:1:4:exercise:8}.
 
@@ -102,6 +101,7 @@ e&\mapsto\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix},&
 (132)&\mapsto\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}.
 \end{aligned}
 \end{equation*}
+
 \BookExerciseAnswer{book:statement:2:2:exercise:3}{2.2.3.} The group \(S_4\) has trivial center, whereas \(\mathrm{SL}(2,3)\) has center of order 2. The groups \(A_4\) and \(\mathrm{PSL}(2,3)\) are isomorphic.
 
 \BookExerciseAnswer{book:statement:2:2:exercise:4}{2.2.4.} A group \(G\) of order \(pq\), with \(p<q\), has a normal Sylow \(q\)-subgroup, since \(N_q=1+kq\) must divide the order of \(G\).
@@ -215,6 +215,7 @@ a \(|\widehat{\widehat A}|=|\widehat A|=|A|\Longrightarrow\tau\) — isomorphism
 \begin{equation*}
 P_m=H_m\oplus(x^2+y^2+z^2)H_{m-2}\oplus(x^2+y^2+z^2)^2H_{m-4}\oplus\ldots
 \end{equation*}
+
 \BookExerciseAnswer{book:statement:3:6:exercise:4}{3.6.4.} Given the simplicity of \(\mathrm{SO}(3)\), non-triviality of \(\tau\) would imply that \(\tau\) is a faithful representation of degree 2. However, \(\mathbf O\cong S_4\) has several elements of order \(2\), whereas \(-E\) is the only element of order \(2\) in \(\mathrm{SU}(2)\). Thus the restriction \(\tau|_{\mathbf O}\) cannot be faithful.
 
 \BookExerciseAnswer{book:statement:4:1:exercise:1}{4.1.1.} It is obvious that \(J\) is a proper ideal in \(Q_M(\mathbb Z)\). If \(c/d\in L\setminus J\), then \(c\notin p\mathbb Z\), and therefore \(d/c\in Q_M(\mathbb Z)\). Any ideal \(L\) containing an element \(c/d\) outside \(J\) contains \(1=(c/d)\odot(d/c)\) and hence equals \(Q_M(\mathbb Z)\). Thus every proper ideal is contained in \(J\), making \(J\) the unique maximal ideal.\footnote{\label{trnote:localization-answer-unique-maximal}Translator’s note. The invertibility argument applies to every element outside \(J\), so it excludes every proper ideal not contained in \(J\).}
@@ -236,6 +237,7 @@ p\equiv\pm5\pmod8&\Longrightarrow\beta^p=\alpha^p+\alpha^{-p}=\alpha^5+\alpha^{-
 &\Longrightarrow\left(\frac2p\right)=-1.
 \end{aligned}
 \end{equation*}
+
 \OriginalAnchor{259}
 \BookExerciseAnswer{book:statement:4:2:exercise:9}{4.2.9.} If \(n=1\) and \(f(x)=\sum_{i=0}^m a_ix^i\), \(a_m\ne0\), then\footnote{\label{trnote:multiplicative-polynomial-hint-constant-case}Translator’s note. The sum starts at \(i=0\) to include the constant solution \(f=1\). Multiplicativity and \(f\ne0\) give \(f(E)=1\), so the restriction \(g\) to scalar matrices is also nonzero. Use a formal polynomial identity, or a pointwise identity over an infinite field, as in the note to this exercise based on Li Wenwei's hints.}
 
@@ -297,7 +299,15 @@ and therefore \(N=4p-3\equiv0\pmod p\Longrightarrow p=3\). If \(a^2+1=0\) for so
 
 \BookExerciseAnswer{book:statement:5:2:exercise:8}{5.2.8.} In general, no. Take \(u^2=-1\) so that \(\mathbb F_9=\mathbb F_3(u)\), since \(X^2+1\) has no root in \(\mathbb F_3\). Yet \(u\) has multiplicative order \(4\), less than \(|\mathbb F_9^*|=8\).
 
-\BookExerciseAnswer{book:statement:5:3:exercise:2}{5.3.2.} a) \(A_3\); b) \(S_3\); c) \(S_3\); d) \(Z_4\); e) \(D_4\).
+\BookExerciseAnswer{book:statement:5:3:exercise:2}{5.3.2.}
+\begin{BookExerciseAnswerParts}
+\samepage
+\item[(a)] \(A_3\);
+\item[(b)] \(S_3\);
+\item[(c)] \(S_3\);
+\item[(d)] \(Z_4\);
+\item[(e)] \(D_4\).
+\end{BookExerciseAnswerParts}
 
 \BookExerciseAnswer{book:statement:5:3:exercise:1}{5.3.1.} Put \(K=P(\zeta)\), where \(\zeta\) is a primitive \(p\)th root of unity. For any root \(u\) of \(X^p-a\), the field \(K(u)\) is its splitting field over \(K\). Each automorphism is determined by the image \(u\zeta^j\) of \(u\), so the extension has degree \(1\) or \(p\). Thus \(X^p-a\) either is irreducible or splits into linear factors over \(K\). Suppose it splits. For any root \(u\), we then have \(P\subset P(u)\subset K\). By Theorem \ref{book:statement:5:3:theorem:4}, \(K/P\) has abelian Galois group, so \(P(u)/P\) is Galois. Since \(u\notin P\), its minimal polynomial has a second root \(v\ne u\) in \(P(u)\). The quotient \(u/v\) is a primitive \(p\)th root of unity, giving \(P(u)=K\). Every irreducible factor over \(P\) would therefore have degree \([K:P]\), so \([K:P]\mid p\). Since \([K:P]\leqslant p-1\), this forces \(K=P\). But complete splitting gives \(u\in K\), contrary to the assumption that there is no root in \(P\).
 
@@ -305,23 +315,26 @@ and therefore \(N=4p-3\equiv0\pmod p\Longrightarrow p=3\). If \(a^2+1=0\) for so
 
 \BookExerciseAnswer{book:statement:5:5:exercise:3}{5.5.3.} Assuming that one of the roots \(\alpha\) can be expressed using real radicals, we must conclude that this is also true for the other two real roots \(\beta,\gamma\), since they satisfy a quadratic equation with coefficients in the field \(P(\alpha)\). According to Theorem \ref{book:statement:5:5:theorem:13}, the order of the Galois group of the splitting field of our polynomial must be a power of two. But this is not the case: the order of the Galois group of an irreducible polynomial of degree 3 is divisible by 3.
 
-\noindent\OriginalAnchor{261} \BookExerciseAnswer{book:statement:5:5:exercise:4}{5.5.4.}\par\nopagebreak
-\BookHangingLabel{0}{a)}It is obvious.
+\BookExerciseAnswer{book:statement:5:5:exercise:4}{5.5.4.}
+\begin{BookExerciseAnswerParts}
+\item[(a)] \OriginalParagraphAnchor{261}%
+It is obvious.
 
-\BookHangingLabel{0}{b)}\(\sigma((\mathcal L(v))^n)=(\sigma(\mathcal L(v)))^n=(\zeta\mathcal L(v))^n=\mathcal L(v)^n\Longrightarrow\mathcal L(v)^n\in P\).
+\item[(b)] \(\sigma((\mathcal L(v))^n)=(\sigma(\mathcal L(v)))^n=(\zeta\mathcal L(v))^n=\mathcal L(v)^n\Longrightarrow\mathcal L(v)^n\in P\).
 
-\BookHangingLabel{0}{c)}As a basis for the field \(F\) over \(P\), one may take \((1,u,u^2,\ldots,\allowbreak u^{n-1})\). Let \(u_j=\sigma^j(u)\) and assume for the time being that
+\item[(c)] As a basis for the field \(F\) over \(P\), one may take \((1,u,u^2,\ldots,\allowbreak u^{n-1})\). Let \(u_j=\sigma^j(u)\) and assume for the time being that
 \begin{equation*}
 \mathcal L(u^i)=u_0^i+\zeta^{-1}u_1^i+\ldots+\zeta^{-(n-1)}u_{n-1}^i=0
 \end{equation*}
 For \(i=0,1,\ldots,\allowbreak n-1\), if the rows of the matrix \((u_j^i)\), \(0\leqslant i,j\leqslant n-1\), were linearly dependent, then its determinant \(\det(u_j^i)=\prod_{k>l}(u_k-u_l)\) would be zero. However, this is not the case, since all elements \(u_0,u_1,\ldots,\allowbreak u_{n-1}\) are pairwise distinct.
+\end{BookExerciseAnswerParts}
 
 \BookExerciseAnswer{book:statement:5:6:exercise:2}{5.6.2.} Indeed, suppose the contrary. Then \((g_1,\ldots,\allowbreak g_m)\in S\Longrightarrow(\sigma g_1,\ldots,\allowbreak \sigma g_m)\in S\). Since \(G\) acts transitively on \(S\) by inner conjugation, there exists \(g\in G\) such that \(\sigma g_i=gg_ig^{-1}\quad\forall i\). But \(\langle g_1,\ldots,\allowbreak g_m\rangle=G\) and, hence, \(\sigma\) are inner automorphisms, contrary to the assumption.
 
 \BookExerciseAnswer{book:statement:5:6:exercise:3}{5.6.3.} To prove the strong rigidity of the given triples, it is simplest to compute the size of \(|\widetilde S|\) in each case using formula (5) and the known table of irreducible complex characters.
 
-\begingroup\setlength{\tabcolsep}{3pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}>{\raggedright\arraybackslash}p{0.14500\linewidth}}
+\par\smallskip\noindent
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
 \textbf{\(\cdot\)} & \textbf{\(1A\)} & \textbf{\(2A\)} & \textbf{\(3A\)} & \textbf{\(5A\)} & \textbf{\(5B\)}\\
 \hline
 \(\chi_1\) & 1 & 1 & 1 & 1 & 1\\
@@ -329,7 +342,7 @@ For \(i=0,1,\ldots,\allowbreak n-1\), if the rows of the matrix \((u_j^i)\), \(0
 \(\chi_3\) & 3 & \(-1\) & 0 & \(\lambda'\) & \(\lambda\)\\
 \(\chi_4\) & 4 & 0 & 1 & \(-1\) & \(-1\)\\
 \(\chi_5\) & 5 & 1 & \(-1\) & 0 & 0\\
-\end{longtable}\endgroup
+\end{tabular*}\par\smallskip
 Here \(\lambda=(1+\sqrt5)/2\), \(\lambda'=(1-\sqrt5)/2\). The result of the calculations:
 
 \begin{equation*}
@@ -371,3 +384,4 @@ However, on the left-hand side of the equation stands \(K_1(z)\), since \(\sum_{
 K_1(z)=\overline{K_1(z)}=|G|\sum_i\frac{\chi_i(z)}{\chi_i(e)}.
 \end{equation*}
 Let \(T=\sum_{z\in G}K_1(z)z\in\mathbb C[G]\). The preceding orthogonality calculation gives \(\operatorname{tr}\Psi_i(T)=|G|^2/\chi_i(e)\). Thus the central element \(T\) acts on \(\Psi_i\) by the scalar \(|G|^2/\chi_i(e)^2\). Since \(K_m(z)\) is the coefficient of \(z\) in \(T^m\), take the \(m\)th power of this scalar and use column orthogonality as above to obtain the formula in the exercise.
+\end{BookExerciseAnswers}

@@ -129,7 +129,7 @@
     {
       "id": "alternating-bilinear-form",
       "source": "знакопеременная билинейная форма",
-      "zh": "交替双线性型",
+      "zh": "交错双线性型",
       "en": "alternating bilinear form",
       "aliases": [],
       "category": "term"
@@ -137,7 +137,7 @@
     {
       "id": "alternating-form",
       "source": "знакопеременная форма",
-      "zh": "交替型",
+      "zh": "交错型",
       "en": "alternating form",
       "aliases": [
         "знакопеременные формы"
@@ -147,7 +147,7 @@
     {
       "id": "alternation",
       "source": "альтернирование",
-      "zh": "交替化",
+      "zh": "交错化",
       "en": "alternation",
       "aliases": [
         "альтернирования"
@@ -5857,7 +5857,7 @@
     {
       "id": "alternating-multilinear-map",
       "source": "знакопеременное полилинейное отображение",
-      "zh": "交替多线性映射",
+      "zh": "交错多线性映射",
       "en": "alternating multilinear map",
       "aliases": [],
       "category": "term"

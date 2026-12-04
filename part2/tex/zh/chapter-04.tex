@@ -765,13 +765,13 @@ h(\dot{p}+\mathbf{v})&=f\bigl(g(\dot{p}+\mathbf{v})\bigr)=f\bigl(g(\dot{p})+\mat
 \end{equation*}
 全体仿射自同构的集合 \(\operatorname{Aff}(\mathbb{A})=A_n(\mathfrak{K})\) 上的乘法满足结合律，因为映射的复合在任意映射 \(\mathbb{A}\to\mathbb{A}\) 的集合上满足结合律（见［IA~I］）。因此 \(\operatorname{Aff}(\mathbb{A})\) 是一个群，称为 \emph{\(n\) 维仿射群}，对应的（仿射）空间是 \(\mathbb{A}\)。我们已经证明了下述结论的一部分。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{集合 \(A_n(\mathfrak{K})\) 由 \(n\) 维空间 \((\mathbb{A},V)\) 在域 \(\mathfrak{K}\) 上的全体仿射自同构组成。这个集合构成一个群。固定给定点 \(\dot{o}\in\mathbb{A}\) 的全体仿射自同构构成子群 \(A_n(\mathfrak{K})_{\dot{o}}\subset A_n(\mathfrak{K})\)，它同构于一般线性群 \(GL(V)=GL_n(\mathfrak{K})\)。子群 \(T=\{t_{\mathbf{v}}\mid\mathbf{v}\in V\}\) 由空间 \(\mathbb{A}\) 的平移组成，是 \(A_n(\mathfrak{K})\) 的正规子群，也是下列\Term{正合列}{exact sequence}中满同态 \(D\) 的核}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{集合 \(A_n(\mathfrak{K})\) 由 \(n\) 维空间 \((\mathbb{A},V)\) 在域 \(\mathfrak{K}\) 上的全体仿射自同构组成。这个集合构成一个群。固定给定点 \(\dot{o}\in\mathbb{A}\) 的全体仿射自同构构成子群 \(A_n(\mathfrak{K})_{\dot{o}}\subset A_n(\mathfrak{K})\)，它同构于一般线性群 \(\mathrm{GL}(V)=\mathrm{GL}_n(\mathfrak{K})\)。子群 \(T=\{t_{\mathbf{v}}\mid\mathbf{v}\in V\}\) 由空间 \(\mathbb{A}\) 的平移组成，是 \(A_n(\mathfrak{K})\) 的正规子群，也是下列\Term{正合列}{exact sequence}中满同态 \(D\) 的核}
 \begin{equation*}
-e\to T\xrightarrow{\varphi} A_n(\mathfrak{K})\xrightarrow{D} GL_n(\mathfrak{K})\to\bar{e}.
+e\to T\xrightarrow{\varphi} A_n(\mathfrak{K})\xrightarrow{D} \mathrm{GL}_n(\mathfrak{K})\to\bar{e}.
 \end{equation*}
 （正合是指 \(\operatorname{Im}\varphi=\operatorname{Ker}D\)。）
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 考察仿射自同构 \(f,g\in A_n(\mathfrak{K})_{\dot{o}}\)。由于 \(f(\dot{o}+\mathbf{x})=\dot{o}+\mathcal{F}\mathbf{x}\) 和 \(g(\dot{o}+\mathbf{x})=\dot{o}+\mathcal{G}\mathbf{x}\)，所以 \((f\circ g)(\dot{o}+\mathbf{x})=f(g(\dot{o}+\mathbf{x}))=f(\dot{o}+\mathcal{G}\mathbf{x})=\dot{o}+\mathcal{F}\mathcal{G}\mathbf{x}\)，即 \(f\circ g\in A_n(\mathfrak{K})_{\dot{o}}\)。类似可证 \(f^{-1}\in A_n(\mathfrak{K})_{\dot{o}}\)。\(A_n(\mathfrak{K})_{\dot{o}}\) 也包含恒等映射。因此 \(A_n(\mathfrak{K})_{\dot{o}}\) 是 \(A_n(\mathfrak{K})\) 的子群。按 \(D\colon f\mapsto Df=\mathcal{F}\) 把 \(f\in A_n(\mathfrak{K})_{\dot{o}}\) 映到它的线性算子，显然给出了从 \(A_n(\mathfrak{K})_{\dot{o}}\) 到全体非奇异线性算子所成的群 \(GL(V)\) 的同构。
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 考察仿射自同构 \(f,g\in A_n(\mathfrak{K})_{\dot{o}}\)。由于 \(f(\dot{o}+\mathbf{x})=\dot{o}+\mathcal{F}\mathbf{x}\) 和 \(g(\dot{o}+\mathbf{x})=\dot{o}+\mathcal{G}\mathbf{x}\)，所以 \((f\circ g)(\dot{o}+\mathbf{x})=f(g(\dot{o}+\mathbf{x}))=f(\dot{o}+\mathcal{G}\mathbf{x})=\dot{o}+\mathcal{F}\mathcal{G}\mathbf{x}\)，即 \(f\circ g\in A_n(\mathfrak{K})_{\dot{o}}\)。类似可证 \(f^{-1}\in A_n(\mathfrak{K})_{\dot{o}}\)。\(A_n(\mathfrak{K})_{\dot{o}}\) 也包含恒等映射。因此 \(A_n(\mathfrak{K})_{\dot{o}}\) 是 \(A_n(\mathfrak{K})\) 的子群。按 \(D\colon f\mapsto Df=\mathcal{F}\) 把 \(f\in A_n(\mathfrak{K})_{\dot{o}}\) 映到它的线性算子，显然给出了从 \(A_n(\mathfrak{K})_{\dot{o}}\) 到全体非奇异线性算子所成的群 \(\mathrm{GL}(V)\) 的同构。
 
 前面已指出，平移构成子群 \(T\subset A_n(\mathfrak{K})\)，它与空间 \(V\) 的加法群同构。设 \(t_{\mathbf{v}}\) 是一个平移，\(f\) 是任意一个仿射自同构，其线性部分为 \(\mathcal{F}\)。于是
 \begin{equation*}
@@ -793,7 +793,7 @@ f^{-1}t_{\mathbf{v}}f=t_{\mathcal{F}^{-1}\mathbf{v}}.
 \begin{equation*}
 f\in\operatorname{Ker}D\implies f(\dot{p}+\mathbf{v})=f(\dot{p})+\mathbf{v}.
 \end{equation*}
-此时向量 \(\mathbf{u}=\overrightarrow{(p+\mathbf{v})f(p+\mathbf{v})}=\overrightarrow{(p+\mathbf{v})(f(p)+\mathbf{v})}=\overrightarrow{pf(p)}\) 与点 \(\dot{p}\) 无关，且 \(f(\dot{p}+\mathbf{v})=(\dot{p}+\mathbf{u})+\mathbf{v}=(\dot{p}+\mathbf{v})+\mathbf{u}\)。故 \(f=t_{\mathbf{u}}\) 是沿向量 \(\mathbf{u}\) 的平移。因此 \(\operatorname{Ker}D=T\)。另一方面，任选一个原点 \(\dot{o}\) 后，对每个 \(\mathcal{F}\in GL(V)\) 构造映射 \(\dot{o}+\mathbf{v}\mapsto\dot{o}+\mathcal{F}\mathbf{v}\)，便可看出 \(\operatorname{Im}D=GL(V)\)，所以 \(D\) 是满同态。\BookProofEnd{}
+此时向量 \(\mathbf{u}=\overrightarrow{(p+\mathbf{v})f(p+\mathbf{v})}=\overrightarrow{(p+\mathbf{v})(f(p)+\mathbf{v})}=\overrightarrow{pf(p)}\) 与点 \(\dot{p}\) 无关，且 \(f(\dot{p}+\mathbf{v})=(\dot{p}+\mathbf{u})+\mathbf{v}=(\dot{p}+\mathbf{v})+\mathbf{u}\)。故 \(f=t_{\mathbf{u}}\) 是沿向量 \(\mathbf{u}\) 的平移。因此 \(\operatorname{Ker}D=T\)。另一方面，任选一个原点 \(\dot{o}\) 后，对每个 \(\mathcal{F}\in \mathrm{GL}(V)\) 构造映射 \(\dot{o}+\mathbf{v}\mapsto\dot{o}+\mathcal{F}\mathbf{v}\)，便可看出 \(\operatorname{Im}D=\mathrm{GL}(V)\)，所以 \(D\) 是满同态。\BookProofEnd{}
 
 再来证明下述结论。
 
@@ -805,7 +805,7 @@ f\in\operatorname{Ker}D\implies f(\dot{p}+\mathbf{v})=f(\dot{p})+\mathbf{v}.
 \begin{equation*}
 \mathbf{a}'=\mathcal{F}\mathbf{b}-\mathbf{b}+\mathbf{a}=\mathbf{a}+(\mathcal{F}-\mathcal{E})\mathbf{b}.\qquad\square
 \end{equation*}
-固定原点 \(\dot{o}\in\mathbb{A}\) 后，可以把群 \(\operatorname{Aff}(\mathbb{A})\) 看作集合 \((GL(V),V)\)，其中的元素是有序对 \((\mathcal{F},\mathbf{v})\)。其作用为
+固定原点 \(\dot{o}\in\mathbb{A}\) 后，可以把群 \(\operatorname{Aff}(\mathbb{A})\) 看作集合 \((\mathrm{GL}(V),V)\)，其中的元素是有序对 \((\mathcal{F},\mathbf{v})\)。其作用为
 \begin{equation}\label{book:equation:4:3:4:1}
 (\mathcal{F},\mathbf{v})(\dot{o}+\mathbf{x})=\dot{o}+\mathcal{F}\mathbf{x}+\mathbf{v}
 \end{equation}
@@ -948,7 +948,7 @@ V=L\oplus L^\perp,
 \end{equation*}
 \refstepcounter{subsection}\label{book:subsection:4:3:3}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 等距群}{3 等距群}}
-\textbf{\thesubsection\quad 等距群}\quad 仿射变换构成一个群（定理 \ref{book:statement:4:3:theorem:1}），正交算子也构成一个群（第 \ref{book:chapter:3} 章 § \ref{book:section:3:2} 的定理 \ref{book:statement:3:2:theorem:2}）。再由定理 \ref{book:statement:4:3:theorem:3} 可知，欧几里得空间 \(\mathbb{E}\) 的全体运动也构成一个群。称它为空间 \(\mathbb{E}\) 的\Term{等距群}{isometry group}，记作 \(\operatorname{Iso}(\mathbb{E})\)。由于维数相同的两个欧几里得空间彼此同构（§ \ref{book:section:4:2} 的定理 \ref{book:statement:4:2:theorem:1}），所以在同构意义下，每个维数只有一个等距群。显然，\(\operatorname{Iso}(\mathbb{E})\) 是仿射群 \(\operatorname{Aff}(\mathbb{E})\) 的子群。\(\operatorname{Iso}(\mathbb{E})\) 含有由平移组成的子群 \(T\)，它与向量空间 \(V\) 的加法群同构。使某一固定点 \(\dot{o}\in\mathbb{E}\) 保持不动的全体运动所成的子群，与正交群 \(O(n)\) 同构，其中 \(n=\dim\mathbb{E}\)。如果 \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) 是 \(\mathbb{E}\) 中的直角坐标系，则运动 \(f\) 可写成
+\textbf{\thesubsection\quad 等距群}\quad 仿射变换构成一个群（定理 \ref{book:statement:4:3:theorem:1}），正交算子也构成一个群（第 \ref{book:chapter:3} 章 § \ref{book:section:3:2} 的定理 \ref{book:statement:3:2:theorem:2}）。再由定理 \ref{book:statement:4:3:theorem:3} 可知，欧几里得空间 \(\mathbb{E}\) 的全体运动也构成一个群。称它为空间 \(\mathbb{E}\) 的\Term{等距群}{isometry group}，记作 \(\operatorname{Iso}(\mathbb{E})\)。由于维数相同的两个欧几里得空间彼此同构（§ \ref{book:section:4:2} 的定理 \ref{book:statement:4:2:theorem:1}），所以在同构意义下，每个维数只有一个等距群。显然，\(\operatorname{Iso}(\mathbb{E})\) 是仿射群 \(\operatorname{Aff}(\mathbb{E})\) 的子群。\(\operatorname{Iso}(\mathbb{E})\) 含有由平移组成的子群 \(T\)，它与向量空间 \(V\) 的加法群同构。使某一固定点 \(\dot{o}\in\mathbb{E}\) 保持不动的全体运动所成的子群，与正交群 \(\mathrm{O}(n)\) 同构，其中 \(n=\dim\mathbb{E}\)。如果 \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) 是 \(\mathbb{E}\) 中的直角坐标系，则运动 \(f\) 可写成
 \begin{equation}\label{book:equation:4:3:13:1}
 Y=FX+A,
 \end{equation}
@@ -956,7 +956,7 @@ Y=FX+A,
 \OriginalAnchor{199}%
 和 \(f(\dot{p})\) 的坐标列。\(A=[a_1\ldots,a_n]\) 是平移所对应的向量 \(\mathbf{a}\in V\) 的坐标列，该平移记作 \(t_{\mathbf{a}}\)。\(F\) 是正交矩阵。
 
-如果 \(F\in SO(n)\)，即 \(\det F=1\)，则称 \(f\) 为\Term{保向运动}{proper motion}。空间 \(\mathbb{E}\) 的所有保向运动所成的群记为 \(\operatorname{Iso}_+(\mathbb{E})\)（后面用不到这个记号）。
+如果 \(F\in \mathrm{SO}(n)\)，即 \(\det F=1\)，则称 \(f\) 为\Term{保向运动}{proper motion}。空间 \(\mathbb{E}\) 的所有保向运动所成的群记为 \(\operatorname{Iso}_+(\mathbb{E})\)（后面用不到这个记号）。
 
 等距群的元素，也就是运动，在几何学和力学中经常出现。我们来看看 \(n\) 较小时，这些运动在几何上有何含义。
 
@@ -1078,18 +1078,14 @@ z=\mu+c/2; & z'=\mu'+c/2,
 
 所有图形都按 \(G\)-\Term{全等}{congruence}分成若干类。具体地说，称图形 \(\Phi_1\) 与图形 \(\Phi_2\) 全等（或相等），记作 \(\Phi_1\stackrel{G}{\sim}\Phi_2\)，当且仅当 \(\Phi_2=g(\Phi_1)\) 对至少一个元素 \(g\in G\) 成立。由群公理直接可知，全等是一个等价关系，因此具有以下性质。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-自反性（因为 \(\Phi_1\stackrel{G}{\sim}\Phi_1\Longleftrightarrow\Phi_1=e(\Phi_1)\)，其中 \(e\) 是群 \(G\) 的单位元）。
+\begin{BookBodyList}
+\item 自反性（因为 \(\Phi_1\stackrel{G}{\sim}\Phi_1\Longleftrightarrow\Phi_1=e(\Phi_1)\)，其中 \(e\) 是群 \(G\) 的单位元）。
 
-\item 
-对称性（因为 \(\Phi_2=g(\Phi_1)\Longrightarrow\Phi_1=g^{-1}(\Phi_2)\)，且 \(g^{-1}\in G\)，从而 \(\Phi_1\stackrel{G}{\sim}\Phi_2\Leftrightarrow\Phi_2\stackrel{G}{\sim}\Phi_1\)）。
+\item 对称性（因为 \(\Phi_2=g(\Phi_1)\Longrightarrow\Phi_1=g^{-1}(\Phi_2)\)，且 \(g^{-1}\in G\)，从而 \(\Phi_1\stackrel{G}{\sim}\Phi_2\Leftrightarrow\Phi_2\stackrel{G}{\sim}\Phi_1\)）。
 
-\item 
-传递性（因为 \(\Phi_1=g(\Phi_2)\)，\(\Phi_2=h(\Phi_3)\Longrightarrow\Phi_1=(gh)(\Phi_3)\)）。
+\item 传递性（因为 \(\Phi_1=g(\Phi_2)\)，\(\Phi_2=h(\Phi_3)\Longrightarrow\Phi_1=(gh)(\Phi_3)\)）。
+\end{BookBodyList}
 
-\end{enumerate}
 因此，全等图形的各个类互不相交。线性几何所讨论的空间 \(\Gamma\) 或者是线性空间（向量空间），或者是由线性空间导出的空间。我们最熟悉的例子是欧几里得几何（\(\Gamma=\mathbb{E},\ G=\mathrm{Iso}(\mathbb{E})\)）和仿射几何（\(\Gamma=\mathbb{A},\ G=\mathrm{Aff}(\mathbb{A})\)）。这两种几何所研究的图形也各有不同。初等平面欧几里得几何研究直线、角、三角形、圆等，以及各种图形的线性要素与角度要素之间的关系。在仿射几何中，凡是依赖于点间距离的内容都得舍去。下面来看仿射几何和欧几里得几何中图形的一些最简单的性质。
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:7}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设 \((\mathbb{E},V,\rho)\) 是一个欧几里得点空间。任意两个平面 \(\Pi,\ \Pi'\in\mathbb{E}\) 关于 \(G\) 全等（\(G=\mathrm{Iso}(\mathbb{E})\)），当且仅当 \(\dim\Pi=\dim\Pi'\)。特别地，所有点彼此全等。对于仿射空间 \((\mathbb{A},V)\) 和仿射群 \(G=\mathrm{Aff}(\mathbb{A})\)，同样的结论也成立。}
@@ -1176,18 +1172,13 @@ v_n'=|\det(b_{jk})|=|\det G|\cdot v_n=|\det g|\cdot v_n.
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:11}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设 \(f\) 是 \(n\) 维欧几里得点空间 \((\mathbb{E},V)\) 的任一非退化仿射变换。它是以下三种变换的乘积。}
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-\emph{沿某个向量的平移。}
+\begin{BookBodyList}
+\item \emph{沿某个向量的平移。}
 
-\item 
-\emph{使某点 \(\dot{o}\) 保持不动的运动。}
+\item \emph{使某点 \(\dot{o}\) 保持不动的运动。}
 
-\item 
-\emph{仿射变换 \(h\)，是 \(n\) 次压缩（拉伸）的映射的复合。这些变换各沿一条轴，所有轴两两垂直并交于点 \(\dot{o}\)。}
-
-\end{enumerate}
+\item \emph{仿射变换 \(h\)，是 \(n\) 次压缩（拉伸）的映射的复合。这些变换各沿一条轴，所有轴两两垂直并交于点 \(\dot{o}\)。}
+\end{BookBodyList}
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 由定理 \ref{book:statement:4:3:theorem:2}，\(f=t_{\mathbf{a}}\cdot g\)，其中 \(g(\dot{o})=\dot{o}\) 对某点 \(\dot{o}\) 成立。设 \(\mathcal{G}\) 是变换 \(g\) 的线性部分，则由第 \ref{book:chapter:3} 章第 \ref{book:section:3:3} 节定理 \ref{book:statement:3:3:theorem:15}，\(\mathcal{G}=\mathcal{D}\mathcal{H}\)，其中 \(\mathcal{D}\) 是 \(V\) 上的正交算子，\(\mathcal{H}\) 是对称算子，也是正定算子。由第 \ref{book:chapter:3} 章第 \ref{book:section:3:3} 节定理 \ref{book:statement:3:3:theorem:6}，可在 \(\mathbb{E}\) 中选取直角坐标系 \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\)，使算子 \(\mathcal{H}\) 具有如下典范形。\BookMarginHint{45}
 \begin{equation*}
 \mathcal{H}\mathbf{e}_i=\lambda_i\mathbf{e}_i,\qquad \lambda_i>0,\qquad i=1,\ldots,n.
@@ -1338,13 +1329,13 @@ q(\mathbf{x})=x_1^2+\ldots+x_s^2-x_{s+1}^2-\ldots-x_n^2
 
 \refstepcounter{subsection}\label{book:subsection:4:4:2}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 伪欧几里得运动}{2 伪欧几里得运动}}
-\textbf{\thesubsection\quad 伪欧几里得运动}\quad 按照第 \ref{book:section:4:3} 节第 \ref{book:subsection:4:3:4} 小节阐述的一般观点，伪欧几里得空间的几何由伪欧几里得运动群 \(G\) 决定。它由平移子群 \(T\) 和某个固定点的稳定子群 \(O(s,n-s)\) 生成。设这个固定点为 \(\dot{o}\in\mathbb{E}\)，则稳定子群中的元素使 \(\dot{o}\) 保持不动。当 \(s=n\) 时，得到正交群 \(O(n)=O(n,0)\)。一般地，“伪正交”群 \(O(s,n-s)\) 由保持型 (1) 的线性算子 \(\mathcal{F}\colon V\to V\) 组成。我们也称 \(O(s,n-s)\) 为\emph{型 \(q\) 的自同构群}。
+\textbf{\thesubsection\quad 伪欧几里得运动}\quad 按照第 \ref{book:section:4:3} 节第 \ref{book:subsection:4:3:4} 小节阐述的一般观点，伪欧几里得空间的几何由伪欧几里得运动群 \(G\) 决定。它由平移子群 \(T\) 和某个固定点的稳定子群 \(\mathrm{O}(s,n-s)\) 生成。设这个固定点为 \(\dot{o}\in\mathbb{E}\)，则稳定子群中的元素使 \(\dot{o}\) 保持不动。当 \(s=n\) 时，得到正交群 \(\mathrm{O}(n)=\mathrm{O}(n,0)\)。一般地，“伪正交”群 \(\mathrm{O}(s,n-s)\) 由保持型 (1) 的线性算子 \(\mathcal{F}\colon V\to V\) 组成。我们也称 \(\mathrm{O}(s,n-s)\) 为\emph{型 \(q\) 的自同构群}。
 
 在所选的典范基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 下，空间 \(V\) 上的型 (1) 的矩阵为
 \begin{equation*}
 I_s=\begin{pmatrix}E_s&0\\0&-E_{n-s}\end{pmatrix},
 \end{equation*}
-而算子 \(\mathcal{F}\in O(s,n-s)\) 的矩阵 \(F\) 满足
+而算子 \(\mathcal{F}\in \mathrm{O}(s,n-s)\) 的矩阵 \(F\) 满足
 \begin{equation*}
 {}^tF\cdot I_s\cdot F=I_s.
 \end{equation*}
@@ -1356,7 +1347,7 @@ I_s=\begin{pmatrix}E_s&0\\0&-E_{n-s}\end{pmatrix},
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 洛伦兹群}{3 洛伦兹群}}
 \textbf{\thesubsection\quad 洛伦兹群}\quad 如前所述，带有非退化对称度量的四维实空间，在惯性指数对为 \((1,3)\) 时具有特殊地位。
 
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:4:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 群 \(O(1,3)\) 称为\Term{洛伦兹群}{Lorentz group}，记作 \(\mathbf{L}\)。
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:4:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 群 \(\mathrm{O}(1,3)\) 称为\Term{洛伦兹群}{Lorentz group}，记作 \(\mathbf{L}\)。
 
 在这种情形下，通常采用如下记法。
 \begin{equation*}
@@ -1536,18 +1527,13 @@ t>0,\qquad t^2-x_1^2-x_2^2-x_3^2>0
 
 归纳 \(\Gamma_A\) 的性质如下：
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-\(\Gamma_A\) 是二次型 \eqref{book:equation:4:4:4:1} 的自同构。
+\begin{BookBodyList}
+\item \(\Gamma_A\) 是二次型 \eqref{book:equation:4:4:4:1} 的自同构。
 
-\item 
-\(\det\Gamma_A=1\)。
+\item \(\det\Gamma_A=1\)。
 
-\item 
-\(\Gamma_A\) 保持锥面 \eqref{book:equation:4:4:6:1} 的上半叶。
-
-\end{enumerate}
+\item \(\Gamma_A\) 保持锥面 \eqref{book:equation:4:4:6:1} 的上半叶。
+\end{BookBodyList}
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:4:4:definition:2}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 满足条件 1)–3) 的任意线性算子 \(\mathbb{R}^4\to\mathbb{R}^4\) 称为\Term{保向洛伦兹变换}{proper Lorentz transformation}。所有这种变换组成的群 \(\mathbf{L}^+\) 称为\emph{保向洛伦兹群}。
 
 事实上，同态 \(\Gamma\) 是满同态（见习题 3）。下面求它的核 \(\operatorname{Ker}\Gamma\)。设
@@ -1578,7 +1564,7 @@ t^2-x_1^2-x_2^2-x_3^2=c,\qquad c\in\mathbb{R}.
 \begin{equation*}
 t^2-x_1^2-x_2^2-x_3^2=1,\qquad t>0,
 \end{equation*}
-连同在其上定义的运动群 \(\mathbf{L}^+\)（或 \(\mathrm{SL}_2(\mathbb{C})\)），构成了\Term{罗巴切夫斯基空间}{Lobachevsky space} \(\Lambda^3\) 的一种模型。我们暂且不详述罗巴切夫斯基空间本身的概念，只指出一点。设运动群 \(G\) 作用于空间 \(S\)。若对任意两点 \(\dot{p}\in S\) 和 \(\dot{q}\in S\)，总有一个运动 \(g\in G\) 使 \(g(\dot{p})=\dot{q}\)，就称这个作用是传递的。等价地，任意一点 \(\dot{q}\in S\) 都是某个 \(g\in G\) 作用于固定点 \(\dot{p}_0\in S\) 所得的像。我们在 § \ref{book:section:4:3} 已指出，群 \(\operatorname{Aff}(\mathbb{A})\) 在仿射空间 \(\mathbb{A}\) 上的作用是传递的，而 \(\operatorname{Iso}(\mathbb{E})\) 在欧几里得空间 \(\mathbb{E}\) 上的作用也是传递的。显然，群 \(O(n)\) 在球面 \(S^{n-1}\subset\mathbb{R}^n\) 上的作用是传递的（怎样说明最简单？）。\BookMarginHint{49}
+连同在其上定义的运动群 \(\mathbf{L}^+\)（或 \(\mathrm{SL}_2(\mathbb{C})\)），构成了\Term{罗巴切夫斯基空间}{Lobachevsky space} \(\Lambda^3\) 的一种模型。我们暂且不详述罗巴切夫斯基空间本身的概念，只指出一点。设运动群 \(G\) 作用于空间 \(S\)。若对任意两点 \(\dot{p}\in S\) 和 \(\dot{q}\in S\)，总有一个运动 \(g\in G\) 使 \(g(\dot{p})=\dot{q}\)，就称这个作用是传递的。等价地，任意一点 \(\dot{q}\in S\) 都是某个 \(g\in G\) 作用于固定点 \(\dot{p}_0\in S\) 所得的像。我们在 § \ref{book:section:4:3} 已指出，群 \(\operatorname{Aff}(\mathbb{A})\) 在仿射空间 \(\mathbb{A}\) 上的作用是传递的，而 \(\operatorname{Iso}(\mathbb{E})\) 在欧几里得空间 \(\mathbb{E}\) 上的作用也是传递的。显然，群 \(\mathrm{O}(n)\) 在球面 \(S^{n-1}\subset\mathbb{R}^n\) 上的作用是传递的（怎样说明最简单？）。\BookMarginHint{49}
 
 现在证明保向洛伦兹群 \(\mathbf{L}^+\) 在 \(\Lambda^3\) 上的作用是传递的。为此，仍像前面一样，对点 \(\mathbf{x}=(t,x_1,x_2,x_3)\in\Lambda^3\) 配上厄米矩阵 \(P_{\mathbf{x}}\)，见式 \eqref{book:equation:4:4:5:1}。这是一个行列式为 1 的正定矩阵。我们知道，任意这样的矩阵都可以表示为
 \begin{equation*}
@@ -1592,7 +1578,7 @@ A\begin{pmatrix}1&0\\0&1\end{pmatrix}A^*=\begin{pmatrix}1&0\\0&1\end{pmatrix}.
 \end{equation*}
 换言之，\(A\cdot A^*=E\)。又因为 \(\det A=1\)，我们得出
 \begin{equation*}
-\mathbf{L}_{\mathbf{x}_0}^+\cong SU(2)/\{\pm E\}\cong SO(3)
+\mathbf{L}_{\mathbf{x}_0}^+\cong \mathrm{SU}(2)/\{\pm E\}\cong \mathrm{SO}(3)
 \end{equation*}
 （最后一个同构将在 [IA~III] 中证明，目前还用不到。）空间 \(\Lambda^3\) 的运动又称为\Term{双曲旋转}{hyperbolic rotation}。
 
@@ -1608,7 +1594,7 @@ A\begin{pmatrix}1&0\\0&1\end{pmatrix}A^*=\begin{pmatrix}1&0\\0&1\end{pmatrix}.
 \begin{equation*}
 \Gamma\colon \mathrm{SL}_2(\mathbb{C})\to\mathbf{L}^+
 \end{equation*}
-是到整个群 \(\mathbf{L}^+\) 上的满同态。\footnote{译者注。 任取 \(T\in\mathbf L^+\)，令 \(e=(1,0,0,0)\)。由于 \(e\) 是两个未来指向的类光向量的平均，\(T(e)\) 是未来指向的单位类时向量。于是 \(H=P_{T(e)}^{1/2}\) 正定，且行列式为一。\(\Gamma_H^{-1}T\) 固定 \(e\)，在 \(e^\perp\) 上是一个旋转。\(SU(2)\) 的对角矩阵给出绕第三条空间坐标轴的旋转。任一单位空间向量的无迹厄米矩阵都与该轴的矩阵酉相似，相似矩阵可乘以单位复数使其行列式为一。因此，经共轭可得到绕任意轴的旋转。于是 \(\Gamma_H^{-1}T=\Gamma_U\) 对某个 \(U\in SU(2)\) 成立，从而 \(T=\Gamma_{HU}\)。}
+是到整个群 \(\mathbf{L}^+\) 上的满同态。\footnote{译者注。 任取 \(T\in\mathbf L^+\)，令 \(e=(1,0,0,0)\)。由于 \(e\) 是两个未来指向的类光向量的平均，\(T(e)\) 是未来指向的单位类时向量。于是 \(H=P_{T(e)}^{1/2}\) 正定，且行列式为一。\(\Gamma_H^{-1}T\) 固定 \(e\)，在 \(e^\perp\) 上是一个旋转。\(\mathrm{SU}(2)\) 的对角矩阵给出绕第三条空间坐标轴的旋转。任一单位空间向量的无迹厄米矩阵都与该轴的矩阵酉相似，相似矩阵可乘以单位复数使其行列式为一。因此，经共轭可得到绕任意轴的旋转。于是 \(\Gamma_H^{-1}T=\Gamma_U\) 对某个 \(U\in \mathrm{SU}(2)\) 成立，从而 \(T=\Gamma_{HU}\)。}
 
 \BookExerciseStart{4}{}{book:statement:4:4:exercise:4}参照教材 [2] 第 2 部分第 12 节，进一步研究闵可夫斯基空间和洛伦兹群的物理意义。
 \end{BookExercises}

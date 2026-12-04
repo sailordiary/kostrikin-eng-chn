@@ -464,7 +464,7 @@ a\sim b\Longleftrightarrow a^{-1}b\in H.
 
 右陪集也有相应的结论。
 
-陪集分解自然出现在置换群中。例如，设 \(G=S_n\) 是作用在集合 \(\Omega=\{1,2,\ldots,\allowbreak n\}\) 上的对称群。令 \(H\) 由所有满足下述条件的元素 \(\pi\in S_n\) 组成：\(\pi(n)=n\)。不难看出，\(H\) 是 \(S_n\) 的子群，可以把它与 \(S_{n-1}\) 等同起来。设 \(\tau_0=e\)，令 \(\tau_i=(i,n)\) 为将 \(n\) 送到 \(i\) 的对换（\(i=1,2,\ldots,\allowbreak n-1\)）。显然，
+陪集分解自然出现在置换群中。例如，设 \(G=S_n\) 是作用在集合 \(\Omega=\{1,2,\ldots,\allowbreak n\}\) 上的对称群。令 \(H\) 由所有满足下述条件的元素 \(\pi\in S_n\) 组成：\(\pi(n)=n\)。不难看出，\(H\) 是 \(S_n\) 的子群，可以把它与 \(S_{n-1}\) 等同起来。设 \(\tau_0=e\)，令 \(\tau_i=(i,n)\) 为将 \(n\) 映到 \(i\) 的对换（\(i=1,2,\ldots,\allowbreak n-1\)）。显然，
 \begin{equation*}
 S_n=\bigcup_{k=0}^{n-1}\tau_kS_{n-1}.
 \end{equation*}
@@ -482,7 +482,7 @@ x=gh\in gH\Longleftrightarrow x^{-1}=h^{-1}g^{-1}\in Hg^{-1}.
 \end{equation*}
 事实上，例如若 \(h_1g_1^{-1}=h_2g_2^{-1}\)，则 \(g_1=g_2h_2^{-1}h_1\)，故 \(g_1H=g_2H\)。特别地，\emph{若 \(\{e,x,y,z,\ldots\}\) 是各左（相应地，右）陪集的代表元集合，则 \(\{e,x^{-1},y^{-1},z^{-1},\ldots\}\) 是各右（相应地，左）陪集的代表元集合。这两个集合的基数相等。} \BookProofEnd{}
 
-我们把 \(G\) 关于 \(H\) 的全体左陪集记作 \(G/H\)。若须区分左、右陪集，左陪集集合可写作 \((G/H)_l\)，右陪集集合写作 \((G/H)_r\)，其中收录 \(G\) 关于 \(H\) 的全体右陪集。这个集合的基数 \(\operatorname{Card}G/H\) 称为*“子群 \(H\) 在 \(G\) 中的指数”*，专门记作 \((G:H)\)。这一记号也便于把 \((G:e)\) 用来表示阶 \(|G|\)，即群 \(G\) 关于单位子群的陪集个数。映射 \(H\longrightarrow gH\) 是双射（回想凯莱定理的证明及映射 \(L_g\)），因此 \(\operatorname{Card}gH=(H:e)\)。于是得到容易记住的公式
+我们把 \(G\) 关于 \(H\) 的全体左陪集记作 \(G/H\)。若须区分左、右陪集，左陪集集合可写作 \((G/H)_l\)，右陪集集合写作 \((G/H)_r\)，其中收录 \(G\) 关于 \(H\) 的全体右陪集。这个集合的基数 \(\operatorname{Card}G/H\) 称为\emph{子群 \(H\) 在 \(G\) 中的指数}，专门记作 \((G:H)\)。这一记号也便于把 \((G:e)\) 用来表示阶 \(|G|\)，即群 \(G\) 关于单位子群的陪集个数。映射 \(H\longrightarrow gH\) 是双射（回想凯莱定理的证明及映射 \(L_g\)），因此 \(\operatorname{Card}gH=(H:e)\)。于是得到容易记住的公式
 \begin{equation*}
 (G:e)=(G:H)(H:e),
 \end{equation*}
@@ -541,7 +541,7 @@ B=\{0,ma,2ma,\ldots,(d-1)ma\}=mA
 \setcounter{subsection}{0}
 \subsection[\BookHeading{同态 \(G\longrightarrow S(\Omega)\)}{同态 G \texorpdfstring{\ensuremath{\to}}{→} S(\textbackslash{}Omega)}]{同态 \(G\longrightarrow S(\Omega)\)}
 \label{book:subsection:1:3:1}
-我们在 [IA I, 第 4 章] 从变换群的例子开始学习群论。所谓变换群，是群 \(S(\Omega)\) 的子群，后者由集合 \(\Omega\) 到自身的所有双射组成。这种入手方式既符合群论发展的历史，也反映了变换群在数学其他领域中的重要性。所谓抽象群论产生得较晚，兴起于 20 世纪上半叶。它已远远超出了变换群的范围，许多概念却仍留着早期的印记。这些概念往往源于这样一个想法：在 \(G\) 给定时，把它*实现（表示）*在 \(S(\Omega)\) 中，这里 \(\Omega\) 是一个适当选取的集合。可以把 \(G\) 在 \(S(\Omega)\) 中的实现理解为任意一个同态 \(\Phi:G\longrightarrow S(\Omega)\)。设 \(\Phi_g\) 是 \(S(\Omega)\) 中与元素 \(g\in G\) 对应的变换，则 \(\Phi_e=e_{\Omega}\) 是恒等变换 \(\Omega\longrightarrow\Omega\)，并且 \(\Phi_{gh}=\Phi_g\circ\Phi_h\)，其中 \(g,h\in G\)。把 \(\Phi_g(x)\)，也就是点 \(x\in\Omega\) 在变换 \(\Phi_g\) 下的像，简单记为 \(gx\)。这样我们便得到映射 \((g,x)\mapsto gx\)，它从笛卡尔积 \(G\times\Omega\) 映到 \(\Omega\)。严格些可以写成 \(g\circ x\) 或 \(g*x\)，以免与 \(G\) 中的乘法混淆，不过通常没有这个必要。上述变换 \(\Phi_g\) 的性质可写成：
+我们在 [IA I, 第 4 章] 从变换群的例子开始学习群论。所谓变换群，是群 \(S(\Omega)\) 的子群，后者由集合 \(\Omega\) 到自身的所有双射组成。这种入手方式既符合群论发展的历史，也反映了变换群在数学其他领域中的重要性。所谓抽象群论产生得较晚，兴起于 20 世纪上半叶。它已远远超出了变换群的范围，许多概念却仍留着早期的印记。这些概念往往源于这样一个想法：在 \(G\) 给定时，把它\emph{实现（表示）}在 \(S(\Omega)\) 中，这里 \(\Omega\) 是一个适当选取的集合。可以把 \(G\) 在 \(S(\Omega)\) 中的实现理解为任意一个同态 \(\Phi:G\longrightarrow S(\Omega)\)。设 \(\Phi_g\) 是 \(S(\Omega)\) 中与元素 \(g\in G\) 对应的变换，则 \(\Phi_e=e_{\Omega}\) 是恒等变换 \(\Omega\longrightarrow\Omega\)，并且 \(\Phi_{gh}=\Phi_g\circ\Phi_h\)，其中 \(g,h\in G\)。把 \(\Phi_g(x)\)，也就是点 \(x\in\Omega\) 在变换 \(\Phi_g\) 下的像，简单记为 \(gx\)。这样我们便得到映射 \((g,x)\mapsto gx\)，它从笛卡尔积 \(G\times\Omega\) 映到 \(\Omega\)。严格些可以写成 \(g\circ x\) 或 \(g*x\)，以免与 \(G\) 中的乘法混淆，不过通常没有这个必要。上述变换 \(\Phi_g\) 的性质可写成：
 
 \BookHangingLabel{0}{i)}\(ex=x\)，\(x\in\Omega\)。
 
@@ -560,7 +560,7 @@ B=\{0,ma,2ma,\ldots,(d-1)ma\}=mA
 \setcounter{subsection}{1}
 \subsection[\BookHeading{轨道与点的稳定子}{轨道与点的稳定子}]{轨道与点的稳定子}
 \label{book:subsection:1:3:2}
-若两点 \(x,x'\in\Omega\) 在群 \(G\) 于 \(\Omega\) 上的作用下满足 \(x'=gx\)，其中 \(g\in G\)，就称这两点是\emph{等价的}。利用 i)、ii)（见第 \ref{book:subsection:1:3:1} 小节），容易推出自反性、对称性和传递性。于是这确实是一个等价关系，它将 \(\Omega\) 划分成两两不相交的等价类。这些等价类通常称为*\(G\)-\Term{轨道}{orbit}*。包含元素 \(x_0\in\Omega\) 的轨道自然可以记作 \(G(x_0)\)，也就是说，\(G(x_0)=\{gx_0\mid g\in G\}\)。有时也用别的记号，以突出 \(G\) 在 \(\Omega\) 上某个作用的特点。轨道的概念来自几何。例如，若 \(G=\mathrm{SO}(2)\) 是平面上绕原点 \(O\) 的旋转群，则点 \(P\) 的轨道是以 \(O\) 为圆心、通过 \(P\) 的圆，而集合 \(\Omega=\mathbb R^2\) 是这些同心圆的并，其中包括半径为零的圆，即点 \(O\)。我们此前也用过轨道的概念。在 [IA I, 第 4 章]，我们借助它将置换 \(\pi\in S_n\) 写成不相交轮换的乘积。当时所取的 \(G\) 就是循环群 \(\langle\pi\rangle\)。
+若两点 \(x,x'\in\Omega\) 在群 \(G\) 于 \(\Omega\) 上的作用下满足 \(x'=gx\)，其中 \(g\in G\)，就称这两点是\emph{等价的}。利用 i)、ii)（见第 \ref{book:subsection:1:3:1} 小节），容易推出自反性、对称性和传递性。于是这确实是一个等价关系，它将 \(\Omega\) 划分成两两不相交的等价类。这些等价类通常称为\(G\)-\Term{轨道}{orbit}。包含元素 \(x_0\in\Omega\) 的轨道自然可以记作 \(G(x_0)\)，也就是说，\(G(x_0)=\{gx_0\mid g\in G\}\)。有时也用别的记号，以突出 \(G\) 在 \(\Omega\) 上某个作用的特点。轨道的概念来自几何。例如，若 \(G=\mathrm{SO}(2)\) 是平面上绕原点 \(O\) 的旋转群，则点 \(P\) 的轨道是以 \(O\) 为圆心、通过 \(P\) 的圆，而集合 \(\Omega=\mathbb R^2\) 是这些同心圆的并，其中包括半径为零的圆，即点 \(O\)。我们此前也用过轨道的概念。在 [IA I, 第 4 章]，我们借助它将置换 \(\pi\in S_n\) 写成不相交轮换的乘积。当时所取的 \(G\) 就是循环群 \(\langle\pi\rangle\)。
 
 固定一点 \(x_0\)，设它属于 \(\Omega\)。考察集合
 \begin{equation*}
@@ -701,9 +701,9 @@ P=\left\{\begin{pmatrix}1&a&c\\0&1&b\\0&0&1\end{pmatrix}\ \middle|\ a,b,c\in Z_p
 
 \BookStatementStart\BookNumberedStatement{example}{book:statement:1:3:example:3}\textbf{\BookStatementHead{neutral}{例 \BookStatementValue}}（\emph{传递群}）。设置换群 \(G\subset S_n\) 作用在集合 \(\Omega=\{1,2,\ldots,\allowbreak n\}\) 上。若某一点的轨道 \(G(i)\) 等于整个集合（于是任意一点 \(i\in\Omega\) 的轨道也都等于 \(\Omega\)），就称这个群是\emph{传递的}。换言之，\emph{作用 \(G\times\Omega\longrightarrow\Omega\) 在 \(\Omega\) 上传递，是指对每一对点 \(i,j\in\Omega\)，至少有一个元素 \(g\in G\) 满足 \(g(i)=j\)}。
 
-设 \(\Omega^{[k]}\) 为所有按次序列出的 \(k\) 元子集所成的集合，子集取自 \(\Omega\)。群 \(G\) 在 \(\Omega\) 上的作用在 \(\Omega^{[k]}\) 上诱导出一个作用。如果在 \(\Omega^{[k]}\) 上的作用是传递的，就称 \(G\) 的作用是*\(k\)-重传递的*，这里指它在 \(\Omega\) 上的原作用。例如，对称群 \(S_n\) \(n\)-重传递地作用在 \(\Omega\) 上，而交错群 \(A_n\) 是 \((n-2)\)-重传递的。
+设 \(\Omega^{[k]}\) 为所有按次序列出的 \(k\) 元子集所成的集合，子集取自 \(\Omega\)。群 \(G\) 在 \(\Omega\) 上的作用在 \(\Omega^{[k]}\) 上诱导出一个作用。如果在 \(\Omega^{[k]}\) 上的作用是传递的，就称 \(G\) 的作用是\emph{\(k\)-重传递的}，这里指它在 \(\Omega\) 上的原作用。例如，对称群 \(S_n\) 以 \(n\)-重传递的方式作用在 \(\Omega\) 上，交错群 \(A_n\) 则是 \((n-2)\)-重传递的。
 
-任意群 \(G\) 都传递地作用在集合 \(G/H\) 上，后者由 \(G\) 关于 \(H\) 的左陪集组成（见例 \ref{book:statement:1:3:example:2}）。事实上，若 \(g_iH\)、\(g_jH\) 是两个陪集，则 \(g_jg_i^{-1}(g_iH)=g_jH\)。令人意外的是，若想用\emph{直接方法}了解 \(k\)-重传递群，而它的置换次数固定为 \(n\)，则在 \(k>5\) 时十分困难。直到 20 世纪 80 年代初，人们才通过非常迂回的方法证明了卡米尔·若尔当\BookOriginalName{Camille Jordan}的猜想：这样的群只能是 \(S_n\) 或 \(A_n\)。
+任意群 \(G\) 都传递地作用在集合 \(G/H\) 上，后者由 \(G\) 关于 \(H\) 的左陪集组成（见例 \ref{book:statement:1:3:example:2}）。事实上，若 \(g_iH\)、\(g_jH\) 是两个陪集，则 \(g_jg_i^{-1}(g_iH)=g_jH\)。令人意外的是，若想用\emph{直接方法}了解 \(k\)-重传递群，而它的置换次数固定为 \(n\)，则在 \(k>5\) 时十分困难。直到 20 世纪 80 年代初，人们才通过非常迂回的方法证明了卡米尔·若尔当\BookOriginalName{Camille Jordan}的猜想：这样的群只能是 \(S_n\) 或 \(A_n\)。\BookMarginHint{81}
 
 接下来要导出一些关于传递群的计数结果，以备后用。设 \(G\) 是 \(\Omega\) 上的传递群。用 \(\operatorname{St}(i)\) 表示点 \(i\in\Omega\) 的稳定子群，下文简记作 \(G_i\)。由定理 \ref{book:statement:1:3:theorem:1} 知，若 \(i=g_i(1)\)，则 \(G_i=g_iG_1g_i^{-1}\)，其中 \(i=1,2,\ldots,\allowbreak n\)（\(g_1=e\)）。此外，可以取元素 \(g_i\) 为 \(G\) 关于 \(G_1\) 的左陪集的代表元：
 \begin{equation}\label{book:equation:1:3:3:1}
@@ -711,11 +711,11 @@ G=G_1\cup g_2G_1\cup\ldots\cup g_nG_1.
 \end{equation}
 特别地，\(|G|=n|G_1|\)，这与轨道长度的一般结论一致（见第 \ref{book:subsection:1:3:2} 小节）。
 
-\BookStatementStart\OriginalAnchor{029}\BookNumberedStatement{theorem}{book:statement:1:3:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设有限置换群 \(G\) 在非空集合 \(\Omega\) 上传递。对任意 \(g\in G\)，令 \(N(g)\) 为 \(\Omega\) 中由 \(g\) 固定的点数。}
+\BookStatementStart\OriginalAnchor{029}\BookNumberedStatement{theorem}{book:statement:1:3:theorem:3}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{设有限置换群 \(G\) 在非空集合 \(\Omega\) 上传递。对任意 \(g\in G\)，令 \(N(g)\) 为 \(g\) 在 \(\Omega\) 上的不动点个数。}
 
 \emph{则有以下结论。}
 
-\BookHangingLabel{0}{i)}\(\sum_{g\in G}N(g)=|G|\)（\emph{等式 i) 两边同除以} \(|G|\)，\emph{可见平均而言，每个元素恰固定一个点}）。
+\BookHangingLabel{0}{i)}\(\sum_{g\in G}N(g)=|G|\)（\emph{等式 i) 两边同除以} \(|G|\)，\emph{可见平均每个元素恰有一个不动点}）。
 
 \BookHangingLabel{0}{ii)}\emph{若 \(G\) 是 2-传递群，则} \(\sum_{g\in G}N(g)^2=2|G|\)。
 
@@ -724,7 +724,7 @@ G=G_1\cup g_2G_1\cup\ldots\cup g_nG_1.
 \begin{equation*}
 \sum_{g\in G}N(g)=\sum_{j=1}^n\Gamma(j),
 \end{equation*}
-其中 \(\Gamma(j)\) 是 \(G\) 中固定点 \(j\) 的元素个数。换言之，\(\Gamma(j)=|G_j|\)。由传递性可知
+其中 \(\Gamma(j)\) 是 \(G\) 中使点 \(j\) 保持不动的元素个数。换言之，\(\Gamma(j)=|G_j|\)。由传递性可知
 \begin{equation*}
 |G_j|=|g_jG_1g_j^{-1}|=|G_1|,
 \end{equation*}
@@ -732,7 +732,7 @@ G=G_1\cup g_2G_1\cup\ldots\cup g_nG_1.
 \begin{equation*}
 \sum_{g\in G}N(g)=\sum_{j=1}^n|G_j|=\sum_{j=1}^n|G_1|=n|G_1|=|G|.
 \end{equation*}
-\BookHangingLabel{0}{ii)}\(G\) 的 2-传递性意味着，在集合 \(\Omega_1=\Omega\setminus\{1\}\) 上，稳定子群 \(G_1\) 的作用是传递的。因此 \(G_1\) 的轨道为 \(\{1\}\) 和 \(\Omega_1\)。令 \(N'(x)\) 为 \(\Omega_1\) 中被 \(x\in G\) 固定的点数。将等式 i) 用于 \((G_1,\Omega_1)\)，得到
+\BookHangingLabel{0}{ii)}\(G\) 的 2-传递性意味着，在集合 \(\Omega_1=\Omega\setminus\{1\}\) 上，稳定子群 \(G_1\) 的作用是传递的。因此 \(G_1\) 的轨道为 \(\{1\}\) 和 \(\Omega_1\)。令 \(N'(x)\) 为 \(x\in G\) 在 \(\Omega_1\) 中的不动点个数。将等式 i) 用于 \((G_1,\Omega_1)\)，得到
 \begin{equation*}
 \sum_{x\in G_1}N'(x)=|G_1|.
 \end{equation*}
@@ -765,7 +765,7 @@ G=G_1\cup g_2G_1\cup\ldots\cup g_nG_1.
 
 由第 \ref{book:subsection:1:3:1}、\ref{book:subsection:1:3:2} 小节的一般结论可知，齐性空间 \(\Omega\) 的点与 \(G\) 关于某一个稳定子群 \(H\) 的陪集一一对应。此时，\(g\in G\) 在空间 \(\Omega\) 上的运动对应于映射 \(g'H\mapsto gg'H\)，它作用在集合 \(G/H\) 上。
 
-从这个角度重新考察第 \ref{book:section:1:1} 节中熟悉的例子，即群 \(\mathrm{SO}(3)\)。可以把群 \(\mathrm{SO}(3)\) 看成作用在二维单位球面 \(S^2\) 上。显然，对任意两点 \(P,Q\in S^2\)，总有一个运动（旋转）把 \(P\) 送到 \(Q\)。因此，\(S^2\) 是以 \(\mathrm{SO}(3)\) 为运动群的齐性空间。稳定子群 \(\operatorname{St}(P)\)，即任意点 \(P\in S^2\) 的稳定子群，固定经过 \(P\) 和球心 \(O\) 的整条轴，故 \(\operatorname{St}(P)\cong\mathrm{SO}(2)\) 是垂直于轴 \(OP\) 的平面上的旋转群。由于群 \(\mathrm{SO}(2)\) 的元素可以与单位圆 \(S^1\) 上的点等同起来，便可把群 \(\mathrm{SO}(3)\) 看成一层层单位圆，每层由二维球面上的一个点标记：\(\mathrm{SO}(3)/S^1\approx S^2\)。这称为\emph{纤维化}（投影 \(p:\mathrm{SO}(3)\longrightarrow S^2\)），\emph{底空间}为 \(S^2\)，\emph{纤维}为 \(p^{-1}(P)\approx S^1\)，其中 \(P\in S^2\)。这些概念的准确含义在几何和拓扑课程中说明，这里就讨论到此为止。
+从这个角度重新考察第 \ref{book:section:1:1} 节中熟悉的例子，即群 \(\mathrm{SO}(3)\)。可以把群 \(\mathrm{SO}(3)\) 看成作用在二维单位球面 \(S^2\) 上。显然，对任意两点 \(P,Q\in S^2\)，总有一个运动（旋转）把 \(P\) 映到 \(Q\)。因此，\(S^2\) 是以 \(\mathrm{SO}(3)\) 为运动群的齐性空间。稳定子群 \(\operatorname{St}(P)\)，即任意点 \(P\in S^2\) 的稳定子群，固定经过 \(P\) 和球心 \(O\) 的整条轴，故 \(\operatorname{St}(P)\cong\mathrm{SO}(2)\) 是垂直于轴 \(OP\) 的平面上的旋转群。由于群 \(\mathrm{SO}(2)\) 的元素可以与单位圆 \(S^1\) 上的点等同起来，便可把群 \(\mathrm{SO}(3)\) 看成一层层单位圆，每层由二维球面上的一个点标记：\(\mathrm{SO}(3)/S^1\approx S^2\)。这称为\emph{纤维化}（投影 \(p:\mathrm{SO}(3)\longrightarrow S^2\)），\emph{底空间}为 \(S^2\)，\emph{纤维}为 \(p^{-1}(P)\approx S^1\)，其中 \(P\in S^2\)。这些概念的准确含义在几何和拓扑课程中说明，这里就讨论到此为止。
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
@@ -802,7 +802,7 @@ Z(P)=\left\{\begin{pmatrix}1&0&c\\0&1&0\\0&0&1\end{pmatrix}\ \middle|\ c\in Z_p\
 
 \BookExerciseStart{7}{}{book:statement:1:3:exercise:7}证明，若群 \(G\) 有子群 \(H\)，则作用 \(H\times G\longrightarrow G\)（由平移 \((h,g)\mapsto hg\) 定义）将 \(G\) 分成 \(G\) 关于 \(H\) 的右陪集。
 
-\BookExerciseStart{8}{}{book:statement:1:3:exercise:8}设有限群 \(G\) 作用在有限集 \(\Omega\) 上。修改定理 \ref{book:statement:1:3:theorem:3} 第 i) 项的证明，得出等式\footnote{\label{trnote:burnside-counting-exercise-hypotheses}译者注。底本误指定理 \ref{book:statement:1:3:theorem:1}，它讨论的是稳定子群的共轭。定理 \ref{book:statement:1:3:theorem:3} 第 i) 项按固定点对计数，逐条轨道应用同一论证即可。此式中的除法按有限计数理解。}
+\BookExerciseStart{8}{}{book:statement:1:3:exercise:8}设有限群 \(G\) 作用在有限集 \(\Omega\) 上。修改定理 \ref{book:statement:1:3:theorem:3} 第 i) 项的证明，得出等式\footnote{\label{trnote:burnside-counting-exercise-hypotheses}译者注。底本误指定理 \ref{book:statement:1:3:theorem:1}，它讨论的是稳定子群的共轭。定理 \ref{book:statement:1:3:theorem:3} 第 i) 项的证明对满足 \(g(j)=j\) 的 \((g,j)\) 作双重计数，在每条轨道上应用同一论证即可。此式中的除法按有限计数理解。}
 \begin{equation*}
 r(G:\Omega)=\frac{1}{|G|}\sum_{g\in G}N(g),
 \end{equation*}
@@ -1082,7 +1082,7 @@ G_1\times G_2\times\ldots\times G_n=\prod_{i=1}^n G_i,
 
 下面定义映射 \(\varphi:G\longrightarrow A\times B\)：定义 \(\varphi(g)=(a,b)\)，其中 \(g=ab\) 为上面所述的唯一分解。根据以上论证，\(\varphi(gg')=\varphi(aba'b')=\varphi(aa'bb')=(aa',bb')=(a,b)(a',b')=\varphi(ab)\varphi(a'b')=\varphi(g)\varphi(g')\)。此外，\(\varphi(ab)=(e,e)\Longleftrightarrow a=e,b=e\)，即 \(\operatorname{Ker}\varphi=e\)。\(\varphi\) 显然是满射。所以 \(\varphi\) 是群同构。\BookProofEnd{}
 
-满足定理 \ref{book:statement:1:4:theorem:6} 条件的群 \(G\) 称为它的子群 \(A,B\) 的*（内）直积*。它与外直积的区别在于，\(G\) 的直因子就是群 \(A,B\) 本身，而不只是它们的同构副本 \(A\times e\)、\(e\times B\)。当然，外直积 \(G=A\times B\) 同时是子群 \(A\times e\)、\(e\times B\) 的内直积。熟悉这一点之后，可以统称为“直积”。
+满足定理 \ref{book:statement:1:4:theorem:6} 条件的群 \(G\) 称为它的子群 \(A,B\) 的\emph{（内）直积}。它与外直积的区别在于，\(G\) 的直因子就是群 \(A,B\) 本身，而不只是它们的同构副本 \(A\times e\)、\(e\times B\)。当然，外直积 \(G=A\times B\) 同时是子群 \(A\times e\)、\(e\times B\) 的内直积。熟悉这一点之后，可以统称为“直积”。
 
 直积的同态具有以下性质。
 

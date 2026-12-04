@@ -3,7 +3,7 @@
 \BookMarginNoteText{3}{可先取三阶元生成指数为 \(2\) 的正规子群。任一二阶元均在其外。若这个二阶元的共轭作用平凡，所得群将是阿贝尔群。}
 \BookMarginNoteText{4}{这就是\textbf{柯西–弗罗贝尼乌斯引理}（Cauchy–Frobenius lemma），英语教材也常称为伯恩赛德引理（\emph{Burnside\textquoteright{}s orbit-counting lemma}）。}
 \BookMarginNoteText{5}{只需比较左上角。\(W_k\) 的这一项有非零的 \(t^{2k}\) 项，而 \(B^{-\beta}A^{-\alpha}\) 的左上角恒等于 \(1\)。}
-\BookMarginNoteText{6}{看列向量 \((x,y)\)。\(A\) 的任意非零次幂把 \(|x|<|y|\) 送入 \(|x|>|y|\)，\(B\) 的非零次幂反向作用。把交替字共轭成首尾同类的字，再跟踪向量所在的区域，就能排除单位矩阵。}
+\BookMarginNoteText{6}{看列向量 \((x,y)\)。\(A\) 的任意非零次幂把 \(|x|<|y|\) 映入 \(|x|>|y|\)，\(B\) 的非零次幂反向作用。把交替字共轭成首尾同类的字，再跟踪向量所在的区域，就能排除单位矩阵。}
 \BookMarginNoteText{7}{若商群中有非平凡的可解正规子群，其逆像就正规且严格包含 \(F(G)\)。逆像是两个可解群的扩张，按定理 \ref{book:statement:2:1:theorem:1} 也可解，与极大性矛盾。}
 \BookMarginNoteText{8}{\(B\) 是直线 \(Fe^1\) 的稳定子，各共轭子群固定各条直线。逐条保持直线的矩阵必须是标量矩阵。只需检查 \(Fe^1\)、\(Fe^2\)、\(F(e^1+e^2)\)。}
 \BookMarginNoteText{9}{先在存在性假设下证明共轭性。再数等大小子集的轨道，与同阶循环群比较，独立证明同余式并推出存在性。正规化子指数公式则由共轭性得到。}
@@ -13,7 +13,7 @@
 \BookMarginNoteText{13}{整数矩阵经可逆的整数行、列变换化为对角形，并使非零对角项为正且依次整除，所得即\textbf{史密斯标准形}（Smith normal form）。}
 \BookMarginNoteText{14}{映射 \(X\mapsto XX^*\) 在 \(E\) 处的微分是 \(H\mapsto H+H^*\)。它满射到厄米矩阵空间，因为任一厄米矩阵 \(K\) 可取 \(H=K/2\)。}
 \BookMarginNoteText{15}{沿 \(\operatorname{diag}(e^{it},1,\ldots,\allowbreak 1)\) 取行列式，得到 \(e^{it}\)。因此行列式在单位元处对圆周方向的微分满射，单位行列式的水平集余维为 \(1\)。}
-\BookMarginNoteText{16}{同态把 \(\exp_G(tX)\) 送到 \(\exp_H(t\,d\Phi(X))\)，因为两条单参数子群的初速度相同。指数映射覆盖单位元的一个邻域，而这个邻域生成整个连通群。}
+\BookMarginNoteText{16}{同态把 \(\exp_G(tX)\) 映到 \(\exp_H(t\,d\Phi(X))\)，因为两条单参数子群的初速度相同。指数映射覆盖单位元的一个邻域，而这个邻域生成整个连通群。}
 \BookMarginNoteText{17}{两种复合都只涉及同一个矩阵的幂。取足够小的邻域后，相关幂级数绝对收敛，可按幂次重排，系数便与标量恒等式中的相同。}
 \BookMarginNoteText{18}{当 \(m\geqslant1\) 时，\(u_m\) 的 \(x^m\) 系数为 \(1\)，\(v_m\) 的 \(x^m\) 系数为 \(0\)、\(x^{m-1}y\) 系数为 \(m\)，故二者线性无关。}
 \BookMarginNoteText{19}{先分出厄米部分 \(H=(X+X^*)/2\) 和反厄米部分，再从 \(H\) 中减去 \((\operatorname{tr}H/n)E\)，得到零迹部分。}
@@ -78,3 +78,4 @@
 \BookMarginNoteText{78}{奥尔尚斯基构造的这类无限群称为\textbf{塔斯基怪兽群}（Tarski monster）。它是本题中奇异李代数的群论类比。}
 \BookMarginNoteText{79}{设 \(m_{ij}^k\) 为重数，两端同除以 \(|G|\)。列正交关系把右端写成 \(\sum (m_{ij}^k)^2\)。平方根计数的弗罗贝尼乌斯–舒尔展开给出左端至多为 \(\sum m_{ij}^k\)，故每个重数至多为 \(1\)。}
 \BookMarginNoteText{80}{由于 \(a,b\) 为可交换的对合，共轭 \(ab\) 给出 \(c(ab)c^{-1}=b(ab)=a\)。故 \(c\) 循环置换 \(a,b,ab\)。}
+\BookMarginNoteText{81}{六重传递必然蕴含二重传递。卡梅伦借助有限单群分类，列出有限二重传递群的可能作用，再逐一检查其传递度。除 \(S_n\) 和 \(A_n\) 的自然作用外，传递度最高为五，由马蒂厄群 \(M_{12}\) 和 \(M_{24}\) 达到。见 P.\ J.\ Cameron，\emph{Bull. London Math. Soc.} 13 (1981)，1--22，推论 5.4。}

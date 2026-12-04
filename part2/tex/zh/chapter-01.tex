@@ -236,24 +236,18 @@ x_1\mathbf{e}_1+\ldots+x_s\mathbf{e}_s
 
 \BookStatementStart\BookStatementLabel{book:statement:1:2:example:unnumbered}{例}\textbf{\BookStatementHead{neutral}{例}。}
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-坐标空间 \(\mathfrak{K}^n\) 的维数为 \(n\)（参见 [IA~I，第 2 章]）。倘若并非如此，我们就不得不承认这个维数定义不完善。
+\begin{BookBodyList}
+\item 坐标空间 \(\mathfrak{K}^n\) 的维数为 \(n\)（参见 [IA~I，第 2 章]）。倘若并非如此，我们就不得不承认这个维数定义不完善。
 
-\item 
-大小为 \(m\times n\) 的矩阵空间的维数为 \(mn\)。只要把矩阵的各个元素排成长度为 \(mn\) 的一行，并将 \(m\times n\) 矩阵的空间与坐标空间 \(\mathfrak{K}^{mn}\) 等同起来，就容易看出这一点。
+\item 大小为 \(m\times n\) 的矩阵空间的维数为 \(mn\)。只要把矩阵的各个元素排成长度为 \(mn\) 的一行，并将 \(m\times n\) 矩阵的空间与坐标空间 \(\mathfrak{K}^{mn}\) 等同起来，就容易看出这一点。
 
-\item 
-第 \ref{book:section:1:1} 节例 \ref{book:statement:1:1:example:4} 的函数空间 \(\mathbb{R}^{(a,b)}\) 是无限维的。
+\item 第 \ref{book:section:1:1} 节例 \ref{book:statement:1:1:example:4} 的函数空间 \(\mathbb{R}^{(a,b)}\) 是无限维的。
 
-\item 
-空间 \(P_n\) 由次数 \(\leqslant n-1\) 的一元多项式组成，显然是 \(n\) 维的。譬如，向量 \(1,t,\ldots,\allowbreak t^{n-1}\) 就具有线性无关性。
+\item 空间 \(P_n\) 由次数 \(\leqslant n-1\) 的一元多项式组成，显然是 \(n\) 维的。譬如，向量 \(1,t,\ldots,\allowbreak t^{n-1}\) 就具有线性无关性。
 
-\item 
-次数为 \(k\)、含 \(m\) 个变量的齐次型所成空间的维数为 \(n=\binom{k+m-1}{k}\)（请验证）。\BookMarginHint{3}
+\item 次数为 \(k\)、含 \(m\) 个变量的齐次型所成空间的维数为 \(n=\binom{k+m-1}{k}\)（请验证）。\BookMarginHint{3}
+\end{BookBodyList}
 
-\end{enumerate}
 在最后两个例子中，很容易找出 \(n\) 个线性无关的向量。不过，要确定维数，还必须验证这些空间中没有秩更大的向量组。不难想到，应用定理 \ref{book:statement:1:2:theorem:2} 或其推论，就可以免去逐个考察所有向量组。
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:1:2:definition:4}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 设 \(V\) 是 \(n\) 维向量空间，其基域为 \(\mathfrak{K}\)。任取 \(n\) 个具有线性无关性的向量 \(\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\in V\)，它们组成的向量组称为该空间 \(V\) 的（有限线性）基。
@@ -1026,7 +1020,7 @@ f(\mathbf{v}_{\pi(1)},\mathbf{v}_{\pi(2)},\ldots,\mathbf{v}_{\pi(p)})=f(\mathbf{
 \begin{equation*}
 f(\mathbf{v}_{\pi(1)},\mathbf{v}_{\pi(2)},\ldots,\mathbf{v}_{\pi(p)})=\varepsilon_\pi f(\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_p),
 \end{equation*}
-其中 \(\varepsilon_\pi\) 是置换的符号，则称 \(f\) 为\Term{反对称型}{skew-symmetric form}。若 \(\operatorname{char}\mathfrak K\ne 2\)，也称\Term{交替型}{alternating form}。当 \(\dim V=p\) 时，就有一个熟悉的反对称型的例子，即矩阵 \(A\) 的行列式，把它看作各行或各列的函数。\footnote{译者注。 特征为 2 时，交替性要求任意两个自变量相等时型的取值为零。置换符号条件只给出对称性。例如 \(\mathbb F_2\) 上的双线性型 \((x,y)\mapsto xy\) 是对称的，但在 \((1,1)\) 处取值为 \(1\)。}
+其中 \(\varepsilon_\pi\) 是置换的符号，则称 \(f\) 为\Term{反对称型}{skew-symmetric form}。若 \(\operatorname{char}\mathfrak K\ne 2\)，也称\Term{交错型}{alternating form}。当 \(\dim V=p\) 时，就有一个熟悉的反对称型的例子，即矩阵 \(A\) 的行列式，把它看作各行或各列的函数。\footnote{译者注。 特征为 2 时，交错性要求任意两个自变量相等时型的取值为零。置换符号条件只给出对称性。例如 \(\mathbb F_2\) 上的双线性型 \((x,y)\mapsto xy\) 是对称的，但在 \((1,1)\) 处取值为 \(1\)。}
 
 这些一般定义把前面遇到的概念和后面将要研究的具体概念统一起来。第 \ref{book:chapter:6} 章才会普遍使用张量记法。
 
@@ -1156,7 +1150,7 @@ F=\frac{1}{2}(F+{}^tF)+\frac{1}{2}(F-{}^tF)
 \end{equation*}
 表明任何双线性型 \(f\) 都可以写成一个对称型与一个反对称型的和。\BookProofEnd{}
 
-在 \(\mathfrak{K}=\mathbb{Z}_2\) 上，每个反对称矩阵都是对称矩阵，因而这个定理的结论不再成立，例如矩阵 \(\begin{pmatrix}0&1\\0&1\end{pmatrix}\) 就不是对称矩阵。另有一种概念，即交替双线性型 \(f\)，其条件为 \(f(\mathbf{u},\mathbf{u})=0\quad\forall\mathbf{u}\in V\)。不过，在 \(\operatorname{char}\mathfrak{K}\ne2\) 时，这一概念与反对称型的概念等价（请自行验证）。\BookMarginHint{7}下文一律假设 \(\operatorname{char}\mathfrak{K}\ne2\)。
+在 \(\mathfrak{K}=\mathbb{Z}_2\) 上，每个反对称矩阵都是对称矩阵，因而这个定理的结论不再成立，例如矩阵 \(\begin{pmatrix}0&1\\0&1\end{pmatrix}\) 就不是对称矩阵。另有一种概念，即交错双线性型 \(f\)，其条件为 \(f(\mathbf{u},\mathbf{u})=0\quad\forall\mathbf{u}\in V\)。不过，在 \(\operatorname{char}\mathfrak{K}\ne2\) 时，这一概念与反对称型的概念等价（请自行验证）。\BookMarginHint{7}下文一律假设 \(\operatorname{char}\mathfrak{K}\ne2\)。
 
 \OriginalAnchor{045}
 \subsection[\BookHeading{二次型}{二次型}]{二次型}

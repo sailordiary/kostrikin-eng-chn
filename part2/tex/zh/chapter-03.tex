@@ -336,9 +336,9 @@ a_{i1}a_{j1}+a_{i2}a_{j2}+\ldots+a_{in}a_{jn}=
 1 & \IfLabel\quad i=j.
 \end{cases}\tag{15'}
 \end{equation*}
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:3:1:definition:7}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 满足等价条件 \eqref{book:equation:3:1:15:1}、\eqref{book:equation:3:1:15-prime:1}、\eqref{book:equation:3:1:16:1}、\eqref{book:equation:3:1:16-prime:1} 中任意一个的方阵 \(A=(a_{ij})\) 称为\Term{正交矩阵}{orthogonal matrix}。所有 \(n\) 阶正交矩阵组成的集合记作 \(O(n)\)。
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:3:1:definition:7}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 满足等价条件 \eqref{book:equation:3:1:15:1}、\eqref{book:equation:3:1:15-prime:1}、\eqref{book:equation:3:1:16:1}、\eqref{book:equation:3:1:16-prime:1} 中任意一个的方阵 \(A=(a_{ij})\) 称为\Term{正交矩阵}{orthogonal matrix}。所有 \(n\) 阶正交矩阵组成的集合记作 \(\mathrm{O}(n)\)。
 
-直接验证可知（后文还会讨论），\(O(n)\) 是一个群，称为\Term{正交群}{orthogonal group}。若 \(A\) 是任意正交矩阵，则向量组 \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\) 由规范正交基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 按公式 \eqref{book:equation:3:1:14:1} 得到时，也构成规范正交基。
+直接验证可知（后文还会讨论），\(\mathrm{O}(n)\) 是一个群，称为\Term{正交群}{orthogonal group}。若 \(A\) 是任意正交矩阵，则向量组 \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\) 由规范正交基 \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) 按公式 \eqref{book:equation:3:1:14:1} 得到时，也构成规范正交基。
 
 于是得到以下结论。
 
@@ -460,22 +460,22 @@ x'_i=\sum_j a_{ji}x_j,\qquad i=1,2,\ldots,n.
 
 \BookExerciseStart{3}{}{book:statement:3:1:exercise:3}利用格拉姆–施密特正交化证明，任意非奇异矩阵 \(A=(a_{ij})\in M_n(\mathbb{R})\) 都能写成乘积 \(A=BC\)\BookMarginHint{28}，其中 \(B\) 是正交矩阵，\(C\) 是上三角矩阵，且 \(\det C=\pm\det A\)。\footnote{译者注。 原书将 \(\det C\) 误作 \(\det B\)。}
 
-\BookExerciseStart{4}{}{book:statement:3:1:exercise:4}将集合 \(M_n(\mathbb{R})\) 看成带有标准内积的 \(n^2\) 维欧几里得向量空间。它包含由正交矩阵构成的群 \(O(n)\)，这些矩阵由 \(n(n+1)/2\) 个关系式 \eqref{book:equation:3:1:15:1} 或 \eqref{book:equation:3:1:15-prime:1} 确定（\(O(n)\) 即正交群）。因此，\(O(n)\) 可看成维数为 \(n^2-n(n+1)/2=n(n-1)/2=\dim\mathfrak{o}(n)\) 的“代数簇”，其中 \(\mathfrak{o}(n)\) 是所有 \(n\) 阶反对称矩阵构成的向量空间。我们自然会期待集合 \(O(n)\) 和 \(\mathfrak{o}(n)\) 之间存在某种良好的对应关系。\Term{凯莱变换}{Cayley transform}就是这样的一个例子。\footnote{译者注。 原书误列式 \eqref{book:equation:3:1:18:1} 的逆变换，并写反了 \eqref{book:equation:3:1:19:1} 后的排除条件。由 \eqref{book:equation:3:1:18:1} 解得 \(A=-(E+K)^{-1}(E-K)\)。式 \eqref{book:equation:3:1:19:1} 排除有特征值 \(-1\) 的矩阵。}
+\BookExerciseStart{4}{}{book:statement:3:1:exercise:4}将集合 \(M_n(\mathbb{R})\) 看成带有标准内积的 \(n^2\) 维欧几里得向量空间。它包含由正交矩阵构成的群 \(\mathrm{O}(n)\)，这些矩阵由 \(n(n+1)/2\) 个关系式 \eqref{book:equation:3:1:15:1} 或 \eqref{book:equation:3:1:15-prime:1} 确定（\(\mathrm{O}(n)\) 即正交群）。因此，\(\mathrm{O}(n)\) 可看成维数为 \(n^2-n(n+1)/2=n(n-1)/2=\dim\mathfrak{o}(n)\) 的“代数簇”，其中 \(\mathfrak{o}(n)\) 是所有 \(n\) 阶反对称矩阵构成的向量空间。我们自然会期待集合 \(\mathrm{O}(n)\) 和 \(\mathfrak{o}(n)\) 之间存在某种良好的对应关系。\Term{凯莱变换}{Cayley transform}就是这样的一个例子。\footnote{译者注。 原书误列式 \eqref{book:equation:3:1:18:1} 的逆变换，并写反了 \eqref{book:equation:3:1:19:1} 后的排除条件。由 \eqref{book:equation:3:1:18:1} 解得 \(A=-(E+K)^{-1}(E-K)\)。式 \eqref{book:equation:3:1:19:1} 排除有特征值 \(-1\) 的矩阵。}
 \begin{equation}\label{book:equation:3:1:18:1}
 K=(E-A)^{-1}(E+A),\qquad A=-(E+K)^{-1}(E-K).
 \end{equation}
-证明若 \(A\in O(n)\) 且 \(\det(E-A)\ne 0\)，则 \(K\in\mathfrak{o}(n)\)。反过来也成立。每个矩阵 \(K\in\mathfrak{o}(n)\) 都对应一个 \(A\in O(n)\)，满足 \(1\notin\operatorname{Spec}(A)\)。为得到上述对应关系，须从“代数簇” \(O(n)\) 中除去由方程 \(\det(E-A)=0\) 定义的“超曲面”。
+证明若 \(A\in \mathrm{O}(n)\) 且 \(\det(E-A)\ne 0\)，则 \(K\in\mathfrak{o}(n)\)。反过来也成立。每个矩阵 \(K\in\mathfrak{o}(n)\) 都对应一个 \(A\in \mathrm{O}(n)\)，满足 \(1\notin\operatorname{Spec}(A)\)。为得到上述对应关系，须从“代数簇” \(\mathrm{O}(n)\) 中除去由方程 \(\det(E-A)=0\) 定义的“超曲面”。
 
 也可给出另一种凯莱变换
 \begin{equation}\label{book:equation:3:1:19:1}
 K=(E+A)^{-1}(E-A),\qquad A=(E+K)^{-1}(E-K),
 \end{equation}
-此时须从 \(O(n)\) 中除去由方程 \(\det(A+E)=0\) 定义的“超曲面”，也就是除去满足 \(-1\in\operatorname{Spec}(A)\) 的正交矩阵。
+此时须从 \(\mathrm{O}(n)\) 中除去由方程 \(\det(A+E)=0\) 定义的“超曲面”，也就是除去满足 \(-1\in\operatorname{Spec}(A)\) 的正交矩阵。
 
 \OriginalAnchor{117}%
 验证对应关系 \eqref{book:equation:3:1:19:1} 成立。
 
-\BookExerciseStart{5}{}{book:statement:3:1:exercise:5}验证由反对称矩阵通过 \eqref{book:equation:3:1:18:1} 和 \eqref{book:equation:3:1:19:1} 中的凯莱变换得到的正交矩阵，其行列式分别为 \((-1)^n\) 和 \(1\)。所有行列式为 \(1\) 的正交矩阵组成的群记作 \(SO(n)\)。\footnote{译者注。 原书误作两式的行列式均为 \(1\)。由转置得 \(\det(E-K)=\det(E+K)\)，式 \eqref{book:equation:3:1:18:1} 的整体负号带来因子 \((-1)^n\)。式 \eqref{book:equation:3:1:19:1} 的像是 \(SO(n)\) 中没有特征值 \(-1\) 的元素。}
+\BookExerciseStart{5}{}{book:statement:3:1:exercise:5}验证由反对称矩阵通过 \eqref{book:equation:3:1:18:1} 和 \eqref{book:equation:3:1:19:1} 中的凯莱变换得到的正交矩阵，其行列式分别为 \((-1)^n\) 和 \(1\)。所有行列式为 \(1\) 的正交矩阵组成的群记作 \(\mathrm{SO}(n)\)。\footnote{译者注。 原书误作两式的行列式均为 \(1\)。由转置得 \(\det(E-K)=\det(E+K)\)，式 \eqref{book:equation:3:1:18:1} 的整体负号带来因子 \((-1)^n\)。式 \eqref{book:equation:3:1:19:1} 的像是 \(\mathrm{SO}(n)\) 中没有特征值 \(-1\) 的元素。}
 
 \BookExerciseStart{6}{}{book:statement:3:1:exercise:6}证明下式，其中特征多项式 \(\chi_A(t)\) 对应于 \(n\times n\) 正交矩阵 \(A\)。
 \begin{equation*}
@@ -701,18 +701,18 @@ A\cdot A^*=E=A^*\cdot A,
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:2:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{下列断言成立。}
 
-\BookHangingLabel{0}{i)}\emph{全体 \(n\) 阶酉矩阵构成酉群 \(U(n)\)。}
+\BookHangingLabel{0}{i)}\emph{全体 \(n\) 阶酉矩阵构成酉群 \(\mathrm{U}(n)\)。}
 
-\BookHangingLabel{0}{ii)}\emph{酉群 \(U(n)\) 包含（正交）群 \(O(n)\) 作为子群，后者由所有 \(n\) 阶实正交矩阵组成。}
+\BookHangingLabel{0}{ii)}\emph{酉群 \(\mathrm{U}(n)\) 包含（正交）群 \(\mathrm{O}(n)\) 作为子群，后者由所有 \(n\) 阶实正交矩阵组成。}
 
-\BookHangingLabel{0}{iii)}\emph{行列式为 \(1\) 的正交矩阵（相应地，酉矩阵）构成\Term{特殊正交群}{special orthogonal group} \(SO(n)\)（相应地，\textbf{特殊酉群}，special unitary group \(SU(n)\)）。}
+\BookHangingLabel{0}{iii)}\emph{行列式为 \(1\) 的正交矩阵（相应地，酉矩阵）构成\Term{特殊正交群}{special orthogonal group} \(\mathrm{SO}(n)\)（相应地，\textbf{特殊酉群}，special unitary group \(\mathrm{SU}(n)\)）。}
 
 \emph{因此}
 \begin{equation*}
-SO(n)=O(n)\cap\mathrm{SL}(n,\mathbb{R})\subset SU(n)=U(n)\cap\mathrm{SL}(n,\mathbb{C}).
+\mathrm{SO}(n)=\mathrm{O}(n)\cap\mathrm{SL}(n,\mathbb{R})\subset \mathrm{SU}(n)=\mathrm{U}(n)\cap\mathrm{SL}(n,\mathbb{C}).
 \end{equation*}
 \OriginalAnchor{123}
-更一般地说，不难定义正交群 \(O(n,\mathfrak{K})\)，其底域可以是任意域 \(\mathfrak{K}\)。同样也可以定义酉群 \(U(n,\mathfrak{K})\)，所用的域 \(\mathfrak{K}\) 只需允许类似于复共轭 \(\alpha\mapsto\overline{\alpha}\) 的运算。
+更一般地说，不难定义正交群 \(\mathrm{O}(n,\mathfrak{K})\)，其底域可以是任意域 \(\mathfrak{K}\)。同样也可以定义酉群 \(\mathrm{U}(n,\mathfrak{K})\)，所用的域 \(\mathfrak{K}\) 只需允许类似于复共轭 \(\alpha\mapsto\overline{\alpha}\) 的运算。
 
 \refstepcounter{subsection}\label{book:subsection:3:2:5}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 赋范向量空间}{5 赋范向量空间}}
@@ -813,7 +813,7 @@ d_1(\mathbf{x},\mathbf{y})=\max(|x_i-y_i|),\qquad d_2(\mathbf{x},\mathbf{y})=\su
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
 \begin{BookExercises}
-\BookExerciseStart{1}{}{book:statement:3:2:exercise:1}\(\mathbb{C}O(n)=\{A\in M_n(\mathbb{C})\mid{}^{t}A\cdot A=E\}\) 定义了\Term{复正交群}{complex orthogonal group}。显然，\(O(n)\subset\mathbb{C}O(n)\) 且 \(SO(n)\subset S\mathbb{C}O(n)\)（即 \(O(n)\) 和 \(\mathbb{C}O(n)\) 中由行列式为 \(1\) 的元素构成的子群）。仿照定理 \ref{book:statement:3:2:theorem:2}，能否说有包含关系 \(\mathbb{C}O(n)\subset U(n)\) 和 \(S\mathbb{C}O(n)\subset U(n)\)？
+\BookExerciseStart{1}{}{book:statement:3:2:exercise:1}\(\mathbb{C}\mathrm{O}(n)=\{A\in M_n(\mathbb{C})\mid{}^{t}A\cdot A=E\}\) 定义了\Term{复正交群}{complex orthogonal group}。显然，\(\mathrm{O}(n)\subset\mathbb{C}\mathrm{O}(n)\) 且 \(\mathrm{SO}(n)\subset \mathrm{S}\mathbb{C}\mathrm{O}(n)\)（即 \(\mathrm{O}(n)\) 和 \(\mathbb{C}\mathrm{O}(n)\) 中由行列式为 \(1\) 的元素构成的子群）。仿照定理 \ref{book:statement:3:2:theorem:2}，能否说有包含关系 \(\mathbb{C}\mathrm{O}(n)\subset \mathrm{U}(n)\) 和 \(\mathrm{S}\mathbb{C}\mathrm{O}(n)\subset \mathrm{U}(n)\)？
 
 \BookExerciseStart{2}{}{book:statement:3:2:exercise:2}设 \(n\geqslant2\)。证明度量 \(d_1\) 和 \(d_2\)（见第 \ref{book:subsection:3:2:5} 小节）均无法由 \(\mathbb{R}^n\) 上的任何内积诱导（\(\mathbb{C}^n\) 上同理）。\footnote{译者注。 原书遗漏了维数限制。在一维情形，两种度量都等于通常的距离。}
 
@@ -1013,7 +1013,7 @@ f_{\mathcal{A}}(\mathbf{x},\mathbf{y})=(\mathcal{A}\mathbf{x}\mid\mathbf{y}),\qq
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:3:theorem:5}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{带有内积所诱导度量的有限维向量空间 \(V\) 上的线性算子是 \(V\) 上的等距映射，当且仅当它是酉算子。}\footnote{译者注。 原书遗漏了有限维及度量由内积诱导这两个条件。例如，\(\ell^2\) 上的单侧右移算子保范，但并非满射。}
 
-酉算子，也就是 \(V\) 上的等距算子，构成一个群，即酉群 \(U(n)\)（当 \(\mathfrak{K}=\mathbb{C}\) 时）或正交群 \(O(n)\)（当 \(\mathfrak{K}=\mathbb{R}\) 时）。我们已经用矩阵的语言认识了这一事实（第 \ref{book:section:3:2} 节定理 \ref{book:statement:3:2:theorem:2}）。这里的情形同群 \(GL(n,\mathfrak{K})\) 一样。既可以谈矩阵构成的群，也可以谈自同构群 \(\operatorname{Aut}(V)\)，即空间 \(V\) 的自同构构成的群。等距映射就是保持度量的自同构。
+酉算子，也就是 \(V\) 上的等距算子，构成一个群，即酉群 \(\mathrm{U}(n)\)（当 \(\mathfrak{K}=\mathbb{C}\) 时）或正交群 \(\mathrm{O}(n)\)（当 \(\mathfrak{K}=\mathbb{R}\) 时）。我们已经用矩阵的语言认识了这一事实（第 \ref{book:section:3:2} 节定理 \ref{book:statement:3:2:theorem:2}）。这里的情形同群 \(\mathrm{GL}(n,\mathfrak{K})\) 一样。既可以谈矩阵构成的群，也可以谈自同构群 \(\operatorname{Aut}(V)\)，即空间 \(V\) 的自同构构成的群。等距映射就是保持度量的自同构。
 
 \refstepcounter{subsection}\label{book:subsection:3:3:3}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 厄米算子的典范形}{3 厄米算子的典范形}}
@@ -1263,7 +1263,7 @@ A=\begin{pmatrix}
 \OriginalAnchor{139}
 \refstepcounter{subsection}\label{book:subsection:3:3:7}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 正规算子}{7 正规算子}}
-\textbf{\thesubsection\quad 正规算子}\quad 两个\Term{谱定理}{spectral theorem}（定理 \ref{book:statement:3:3:theorem:6} 和定理 \ref{book:statement:3:3:theorem:9}）的证明有许多共同点，因为厄米算子和酉算子都属于一个自然形成的、更广泛的可对角化算子类。
+\textbf{\thesubsection\quad 正规算子}\quad 两个\Term{谱定理}{spectral theorem}（定理 \ref{book:statement:3:3:theorem:6} 和定理 \ref{book:statement:3:3:theorem:9}）的证明有许多共同点，因为厄米算子和酉算子都属于一类自然出现的、更一般的可对角化算子。
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:3:3:definition:5}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 设 \(V\) 是厄米向量空间。若线性算子 \(\mathcal{A}\colon V\to V\) 满足
 \begin{equation}\label{book:equation:3:3:12:1}
@@ -1516,7 +1516,7 @@ A=\begin{pmatrix}
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
 \begin{BookExercises}
-\BookExerciseStart{1}{}{book:statement:3:3:exercise:1}何时能将 \(n\times n\) 酉矩阵 \(A\) 写成换位子 \(A=XYX^{-1}Y^{-1}\)，其中 \(X\)、\(Y\) 都是酉矩阵？条件 \(\det A=1\) 显然是必要的。证明它也是充分的。换言之，群 \(SU(n)\) 的每个元素都是换位子。\BookMarginHint{33}
+\BookExerciseStart{1}{}{book:statement:3:3:exercise:1}何时能将 \(n\times n\) 酉矩阵 \(A\) 写成换位子 \(A=XYX^{-1}Y^{-1}\)，其中 \(X\)、\(Y\) 都是酉矩阵？条件 \(\det A=1\) 显然是必要的。证明它也是充分的。换言之，群 \(\mathrm{SU}(n)\) 的每个元素都是换位子。\BookMarginHint{33}
 
 \BookExerciseStart{2}{}{book:statement:3:3:exercise:2}\Term{雅可比矩阵}{Jacobi matrix}是指如下形式的实矩阵
 \begin{equation*}
@@ -2378,7 +2378,7 @@ u_n(t)=\frac{2^n(n!)^2}{(2n)!}P_n(t),\qquad n=1,2,\ldots
 \end{equation*}
 \emph{在区间 \(-1\leqslant t\leqslant1\) 上的二阶连续可微函数类中，仅当 \(\lambda=n(n+1)\)，其中 \(n=0,1,2,\ldots\) 时有非零解。每个 \(n\) 对应的解 \(x(t)=P_n(t)\) 在相差一个常数因子的意义下唯一。所有这些解在 \(C_2(-1,1)\) 中组成一个完备正交组。}\footnote{译者注。 零解对任意 \(\lambda\) 都存在。对非零解，分部积分给出 \((\lambda-j(j+1))(x\mid P_j)=0\)，因为边界系数 \(t^2-1\) 在两端为零。由多项式的稠密性，必有某个 \(n\) 使 \(\lambda=n(n+1)\)，再用同一等式可知 \(x\) 与 \(P_n\) 成比例。}
 
-上面简要考察的微分算子 \(\frac{d^2}{dt^2}\) 和 \(\frac{d}{dt}\left[(t^2-1)\frac{d}{dt}\right]\) 属于一类更广泛的算子，称为\Term{斯图姆–刘维尔算子}{Sturm–Liouville operator}。这类算子在数学物理中发挥着重要作用。
+上面简要考察的微分算子 \(\frac{d^2}{dt^2}\) 和 \(\frac{d}{dt}\left[(t^2-1)\frac{d}{dt}\right]\) 都是一类更一般的算子的特例，这类算子称为\Term{斯图姆–刘维尔算子}{Sturm–Liouville operator}。这类算子在数学物理中发挥着重要作用。
 
 \BookStatementStart\BookStatementLabel{book:statement:3:5:remark:unnumbered}{注}\textbf{\BookStatementHead{neutral}{注}。} 多项式
 \begin{equation*}

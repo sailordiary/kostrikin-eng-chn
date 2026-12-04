@@ -175,8 +175,37 @@
 \newcommand{\BookExerciseNumber}[2]{%
   \ifcsname r@#2:solution\endcsname\hyperref[#2:solution]{#1}%
   \else\ifcsname r@#2:answer\endcsname\hyperref[#2:answer]{#1}\else#1\fi\fi}
+% A fixed number column keeps every paragraph of an answer in the text column.
+\newenvironment{BookExerciseAnswers}{%
+  \begin{list}{}{%
+    \settowidth{\labelwidth}{\textbf{7.7.77.}}%
+    \setlength{\labelsep}{.55em}%
+    \setlength{\leftmargin}{\dimexpr\labelwidth+\labelsep\relax}%
+    \setlength{\rightmargin}{0pt}%
+    \setlength{\itemindent}{0pt}%
+    \setlength{\listparindent}{0pt}%
+    \setlength{\topsep}{.35\baselineskip}%
+    \setlength{\itemsep}{.25\baselineskip}%
+    \setlength{\parsep}{.15\baselineskip}%
+    \setlength{\partopsep}{0pt}%
+    \renewcommand*{\makelabel}[1]{##1\hfil}}%
+}{\end{list}}
+\newenvironment{BookExerciseAnswerParts}{%
+  \begin{list}{}{%
+    \settowidth{\labelwidth}{(m)}%
+    \setlength{\labelsep}{.4em}%
+    \setlength{\leftmargin}{\dimexpr\labelwidth+\labelsep\relax}%
+    \setlength{\rightmargin}{0pt}%
+    \setlength{\itemindent}{0pt}%
+    \setlength{\listparindent}{0pt}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\itemsep}{.1\baselineskip}%
+    \setlength{\parsep}{.15\baselineskip}%
+    \setlength{\partopsep}{0pt}%
+    \renewcommand*{\makelabel}[1]{##1\hfil}}%
+}{\end{list}}
 \newcommand{\BookExerciseAnswer}[2]{%
-  \leavevmode\BookStatementLabel{#1:answer}{#2}\textbf{\hyperref[#1]{#2}}}
+  \item[\BookStatementLabel{#1:answer}{#2}\textbf{\hyperref[#1]{#2}}]}
 \newcommand{\BookExerciseStart}[3]{%
   \par\noindent\BookStatementLabel{#3}{#1}%
   \setlength{\BookLabelWidth}{1.5em}\BookLabelBox{0}{\textbf{\BookExerciseNumber{#1.}{#3}}}%

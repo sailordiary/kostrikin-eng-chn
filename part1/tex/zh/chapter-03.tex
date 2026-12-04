@@ -49,19 +49,14 @@ A ^ {(j)} = \varphi_ {A} (E ^ {(j)})
 
 平行四边形的定向面积有下列容易验证的性质。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-\(v(\Pi(A^{(1)},A^{(2)})) = -v(\Pi(A^{(2)},A^{(1)}));\)
+\begin{BookBodyList}
+\item \(v(\Pi(A^{(1)},A^{(2)})) = -v(\Pi(A^{(2)},A^{(1)}));\)
 
-\item 
-\(v\big(\Pi(A^{(1)} + \lambda A^{(2)},A^{(2)})\big) = v\big(\Pi(A^{(1)},A^{(2)})\big);\)
+\item \(v\big(\Pi(A^{(1)} + \lambda A^{(2)},A^{(2)})\big) = v\big(\Pi(A^{(1)},A^{(2)})\big);\)
 
-\item 
-\OriginalParagraphAnchor{104}%
+\item \OriginalParagraphAnchor{104}%
 \(v(\Pi (E)) = 1.\)
-
-\end{enumerate}
+\end{BookBodyList}
 \begin{figure}[H]\centering\begin{minipage}{.95\linewidth}\centering
 \BookNumberedDiagram{14}{}
 \end{minipage}\end{figure}
@@ -383,7 +378,8 @@ A = \left(\begin{array}{c c c c} a _ {1 1} & a _ {1 2} & \ldots & a _ {1 n} \\ 0
 
 也就是说，矩阵 \(A\) 的行列式等于某一列或某一行的各元素与相应代数余子式的乘积之和。
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}1) 先对列、再对行应用行列式的基本性质 D1 和 D2，得到以下一连串等式。
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}\par\nopagebreak
+\BookHangingLabel{0}{1)}先对列、再对行应用行列式的基本性质 D1 和 D2，得到以下一连串等式。
 \begin{equation*}
 \begin{aligned}
 \det A &= \left| \begin{array}{c c c c c} a _ {1 1} & \dots & a _ {1 j} & \dots & a _ {1 n} \\ a _ {2 1} & \dots & a _ {2 j} & \dots & a _ {2 n} \\ \dots & \dots & \dots & \dots & \dots \\ a _ {n 1} & \dots & a _ {n j} & \dots & a _ {n n} \end{array} \right|\\
@@ -407,13 +403,9 @@ A ^ {\prime} = \left(\begin{array}{c c c c} a _ {1 1} ^ {\prime} & a _ {1 2} ^ {
 \end{equation*}
 其中 \(a_{11}^{\prime}=a_{ij}\)，\(M_{11}^{\prime}=M_{ij}\)。第一行的首项之后，依次填入原矩阵第 \(i\) 行中除第 \(j\) 列元素外的各项，顺序不变。\footnote{译者注。原书列出了第一行第二个与最后一个元素的等式，需要 \(1<j<n\)。对最左列与最右列也采用同一规则，先放所选元素，余下各元素仍按原有顺序排列。} 根据定义，\(A_{ij}=(-1)^{i+j}M_{ij}\)，故式 \eqref{book:equation:3:2:1:1} 得证。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{1}
-\item 
-设 \(^{t}A = (a_{ji}')\)，其中 \(a_{ji}' = a_{ij}\)。取元素 \(a_{ji}'\) 在行列式 \(\det {}^{t}A\) 中对应的子式，得到 \(M_{ji}' = M_{ij}\)。由 1) 可得
-
-\end{enumerate}
+\begin{BookBodyList}[2]
+\item 设 \(^{t}A = (a_{ji}')\)，其中 \(a_{ji}' = a_{ij}\)。取元素 \(a_{ji}'\) 在行列式 \(\det {}^{t}A\) 中对应的子式，得到 \(M_{ji}' = M_{ij}\)。由 1) 可得
+\end{BookBodyList}
 \begin{equation*}
 \begin{aligned}
 \det A&=\det {}^t A=\sum_{j=1}^{n}(-1)^{j+i}a_{ji}'M_{ji}'\\
@@ -949,11 +941,11 @@ M \left( \begin{array}{c c c} i _ {1} & \dots & i _ {k} \\ j _ {1} & \dots & j _
 \addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}第一种公理化构造}{第一种公理化构造}}
 \textbf{\thesubsection\quad 第一种公理化构造}\quad 将满足以下三个条件的函数 \(\mathcal{D}: M_{n}(\mathbb{R}) \to \mathbb{R}\) 称为行列式。
 
-1.1) \(\mathcal{D}(A)\) 是矩阵 \(A\) 各行的反对称函数。
+\BookHangingLabel{0}{1.1)}\(\mathcal{D}(A)\) 是矩阵 \(A\) 各行的反对称函数。
 
-1.2) \(\mathcal{D}(A)\) 是矩阵 \(A\) 各行的多线性函数。
+\BookHangingLabel{0}{1.2)}\(\mathcal{D}(A)\) 是矩阵 \(A\) 各行的多线性函数。
 
-1.3) \(\mathcal{D}(E) = 1\)。
+\BookHangingLabel{0}{1.3)}\(\mathcal{D}(E) = 1\)。
 
 我们已经看到，条件 1.1)–1.3) 唯一确定了函数 \(D\)，它就是第 \ref{book:section:3:1} 节的完全展开公式 \eqref{book:equation:3:1:3:1} 所定义的函数 \(\det\)。现在只需给出 \(\mathcal{D}({}^{t}A)=\mathcal{D}(A)\) 的独立证明。若有兴趣，第 \ref{book:section:3:1} 节的公式 \eqref{book:equation:3:1:3:1} 本身也可以从这些条件推出。\BookMarginHint{35}
 
@@ -963,11 +955,11 @@ M \left( \begin{array}{c c c} i _ {1} & \dots & i _ {k} \\ j _ {1} & \dots & j _
 \OriginalParagraphAnchor{131}%
 \textbf{\thesubsection\quad 第二种公理化构造}\quad 将满足以下三个条件的函数 \(\mathcal{D}\colon M_{n}(\mathbb{R})\to\mathbb{R}\) 称为行列式。
 
-2.1) \(\mathcal{D}(\ldots,\lambda A_{(i)},\ldots)=\lambda\mathcal{D}(\ldots,A_{(i)},\ldots)\)，即把矩阵 \(A\) 的某一行 \(A_{(i)}\) 乘以 \(\lambda\)，\(\mathcal{D}(A)\) 也乘以 \(\lambda\)。
+\BookHangingLabel{0}{2.1)}\(\mathcal{D}(\ldots,\lambda A_{(i)},\ldots)=\lambda\mathcal{D}(\ldots,A_{(i)},\ldots)\)，即把矩阵 \(A\) 的某一行 \(A_{(i)}\) 乘以 \(\lambda\)，\(\mathcal{D}(A)\) 也乘以 \(\lambda\)。
 
-2.2) \(\mathcal{D}(\dots, A_{(i)}, \dots, A_{(j)}, \dots) = \mathcal{D}(\dots, A_{(i)} + A_{(j)}, \dots, A_{(j)}, \dots)\)，其中 \(i\ne j;\)
+\BookHangingLabel{0}{2.2)}\(\mathcal{D}(\dots, A_{(i)}, \dots, A_{(j)}, \dots) = \mathcal{D}(\dots, A_{(i)} + A_{(j)}, \dots, A_{(j)}, \dots)\)，其中 \(i\ne j;\)
 
-2.3) \(\mathcal{D}(E) = 1\)。
+\BookHangingLabel{0}{2.3)}\(\mathcal{D}(E) = 1\)。
 
 依次验证以下结论。\BookMarginHint{36}
 

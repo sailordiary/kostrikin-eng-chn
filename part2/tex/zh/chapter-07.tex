@@ -331,9 +331,9 @@ A=\begin{pmatrix}x&-y\\y&x\end{pmatrix}.
 \varphi_A\colon t\mapsto\exp(tA),\qquad t\in\mathbb{R},
 \end{equation*}
 \OriginalAnchor{306}
-\emph{对任意矩阵 \(A\in M_n(\mathfrak{K})\)（\(\mathfrak{K}=\mathbb{R}\) 或 \(\mathfrak{K}=\mathbb{C}\)）均有定义，是从实数加法群 \(\mathbb{R}^+\) 到 \(GL_n(\mathfrak{K})\) 的连续同态。}
+\emph{对任意矩阵 \(A\in M_n(\mathfrak{K})\)（\(\mathfrak{K}=\mathbb{R}\) 或 \(\mathfrak{K}=\mathbb{C}\)）均有定义，是从实数加法群 \(\mathbb{R}^+\) 到 \(\mathrm{GL}_n(\mathfrak{K})\) 的连续同态。}
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}实际上，定理 \ref{book:statement:7:1:theorem:4} 的\hyperref[book:statement:7:1:corollary:unnumbered:p305]{推论}换一种说法就是 \(\varphi_A(t)\in GL_n(\mathfrak{K})\)，且
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}实际上，定理 \ref{book:statement:7:1:theorem:4} 的\hyperref[book:statement:7:1:corollary:unnumbered:p305]{推论}换一种说法就是 \(\varphi_A(t)\in \mathrm{GL}_n(\mathfrak{K})\)，且
 \begin{equation*}
 (\varphi_A(t))^{-1}=\varphi_A(-t).
 \end{equation*}
@@ -345,7 +345,7 @@ A=\begin{pmatrix}x&-y\\y&x\end{pmatrix}.
 &\hfill=\varphi_A(s+t),
 \end{aligned}
 \end{equation*}
-也就是说，\(\varphi_A\) 是一个同态 \(\mathbb{R}^+\to GL_n(\mathfrak{K})\)。它的连续性由矩阵指数映射的定义给出。\BookProofEnd{}
+也就是说，\(\varphi_A\) 是一个同态 \(\mathbb{R}^+\to \mathrm{GL}_n(\mathfrak{K})\)。它的连续性由矩阵指数映射的定义给出。\BookProofEnd{}
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:7:1:definition:4}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。}通常把集合 \(\{\exp(tA)\mid t\in\mathbb{R}\}\) 称为\Term{单参数线性算子群}{one-parameter group of linear operators}，其算子作用在 \(V\) 上（固定基后，称为单参数矩阵群）。
 
@@ -417,24 +417,18 @@ T^k=\begin{pmatrix}
 \end{equation}
 下面对几个矩阵空间采用通行的记号。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-\(\mathfrak{gl}(n,\mathfrak{K})=\mathfrak{gl}_n(\mathfrak{K})=M_n(\mathfrak{K})\) 是所有 \(n\) 阶矩阵构成的空间，所取的域为 \(\mathfrak{K}=\mathbb{R}\) 或 \(\mathfrak{K}=\mathbb{C}\)。
+\begin{BookBodyList}
+\item \(\mathfrak{gl}(n,\mathfrak{K})=\mathfrak{gl}_n(\mathfrak{K})=M_n(\mathfrak{K})\) 是所有 \(n\) 阶矩阵构成的空间，所取的域为 \(\mathfrak{K}=\mathbb{R}\) 或 \(\mathfrak{K}=\mathbb{C}\)。
 
-\item 
-\(\mathfrak{sl}(n,\mathfrak{K})=\mathfrak{sl}_n(\mathfrak{K})\) 是由 \(n\times n\) 矩阵构成的空间，其中每个矩阵的矩阵的迹均为零。
+\item \(\mathfrak{sl}(n,\mathfrak{K})=\mathfrak{sl}_n(\mathfrak{K})\) 是由 \(n\times n\) 矩阵构成的空间，其中每个矩阵的矩阵的迹均为零。
 
-\item 
-\(\mathfrak{so}(n,\mathfrak{K})=\mathfrak{so}_n(\mathfrak{K})\) 是由 \(n\times n\) 反对称矩阵 \(X\)（实或复）构成的空间，其中 \(^tX+X=0\)。
+\item \(\mathfrak{so}(n,\mathfrak{K})=\mathfrak{so}_n(\mathfrak{K})\) 是由 \(n\times n\) 反对称矩阵 \(X\)（实或复）构成的空间，其中 \(^tX+X=0\)。
 
-\item 
-\(\mathfrak{u}(n)=\mathfrak{u}_n\) 是在 \(\mathbb{R}\) 上（而非在 \(\mathbb{C}\) 上）由反厄米矩阵 \(X\in M_n(\mathbb{C})\) 构成的空间，其中 \(X^*+X=0\)（\(X^*:={}^{t}\overline{X}\)）。
+\item \(\mathfrak{u}(n)=\mathfrak{u}_n\) 是在 \(\mathbb{R}\) 上（而非在 \(\mathbb{C}\) 上）由反厄米矩阵 \(X\in M_n(\mathbb{C})\) 构成的空间，其中 \(X^*+X=0\)（\(X^*:={}^{t}\overline{X}\)）。
 
-\item 
-\(\mathfrak{su}(n)=\mathfrak{su}_n\) 是由反厄米矩阵构成的 \(\mathbb{R}\) 上的空间，其中每个矩阵的迹均为零。
+\item \(\mathfrak{su}(n)=\mathfrak{su}_n\) 是由反厄米矩阵构成的 \(\mathbb{R}\) 上的空间，其中每个矩阵的迹均为零。
+\end{BookBodyList}
 
-\end{enumerate}
 第 \ref{book:chapter:2} 章第 \ref{book:section:2:2} 节例 \ref{book:statement:2:2:example:6} 引入了李代数的概念（另见第 \ref{book:chapter:3} 章第 \ref{book:section:3:3} 节例 \ref{book:statement:3:3:example:2}）。有如下结论。
 
 \BookStatementStart\BookStatementLabel{book:statement:7:1:proposition:unnumbered}{命题}\textbf{\BookStatementHead{result}{命题}。}\emph{对于通常的矩阵括号运算 \([A,B]=AB-BA\)，空间 1) 至 5) 中的每一个都具有（经典）李代数的结构。}
@@ -457,41 +451,35 @@ X\mapsto{}^tX,\qquad X\mapsto X^*,\qquad X\mapsto\operatorname{tr}X,
 \end{equation*}
 再列出几类常见的经典群及其记号。
 
-\BookHangingLabel{0}{1\ensuremath{{}^{\prime}})}\(GL(n,\mathfrak{K})=GL_n(\mathfrak{K})\) 表示次数为 \(n\) 的一般线性群，定义在 \(\mathfrak{K}=\mathbb{R}\) 或 \(\mathfrak{K}=\mathbb{C}\) 上。
+\BookHangingLabel{0}{1\ensuremath{{}^{\prime}})}\(\mathrm{GL}(n,\mathfrak{K})=\mathrm{GL}_n(\mathfrak{K})\) 表示次数为 \(n\) 的一般线性群，定义在 \(\mathfrak{K}=\mathbb{R}\) 或 \(\mathfrak{K}=\mathbb{C}\) 上。
 \BookHangingLabel{0}{2\ensuremath{{}^{\prime}})}\(\mathrm{SL}(n,\mathfrak{K})=\mathrm{SL}_n(\mathfrak{K})\) 表示由 \(M_n(\mathfrak{K})\) 中行列式为 \(1\) 的矩阵构成的特殊线性群。
-\BookHangingLabel{0}{3\ensuremath{{}^{\prime}})}\(SO(n)=SO(n,\mathbb{R})=SO_n(\mathbb{R})\)（或 \(SO(n,\mathbb{C})\)）表示由行列式为 \(1\) 的实或复正交矩阵构成的群。
-\BookHangingLabel{0}{4\ensuremath{{}^{\prime}})}\(U(n)=U_n\) 表示由 \(n\) 阶酉矩阵构成的酉群。
+\BookHangingLabel{0}{3\ensuremath{{}^{\prime}})}\(\mathrm{SO}(n)=\mathrm{SO}(n,\mathbb{R})=\mathrm{SO}_n(\mathbb{R})\)（或 \(\mathrm{SO}(n,\mathbb{C})\)）表示由行列式为 \(1\) 的实或复正交矩阵构成的群。
+\BookHangingLabel{0}{4\ensuremath{{}^{\prime}})}\(\mathrm{U}(n)=\mathrm{U}_n\) 表示由 \(n\) 阶酉矩阵构成的酉群。
 
 \OriginalAnchor{309}
-\BookHangingLabel{0}{5\ensuremath{{}^{\prime}})}\(SU(n)=SU_n\) 表示特殊酉群（由行列式为 \(1\) 的酉矩阵构成的群）。
+\BookHangingLabel{0}{5\ensuremath{{}^{\prime}})}\(\mathrm{SU}(n)=\mathrm{SU}_n\) 表示特殊酉群（由行列式为 \(1\) 的酉矩阵构成的群）。
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:1:theorem:7}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{映射 \(X\mapsto\exp X\) 将上述各类李代数映入相应的群，配对为 \(i)\to i')\)，其中 \(1\leqslant i\leqslant 5\)。}
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}\par\nopagebreak
 \BookHangingLabel{0}{1)}见定理 \ref{book:statement:7:1:theorem:4} 的\hyperref[book:statement:7:1:corollary:unnumbered:p305]{推论}。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{1}
-\item 
-此断言见 1) 和式 \eqref{book:equation:7:1:6:1}。
+\begin{BookBodyList}[2]
+\item 此断言见 1) 和式 \eqref{book:equation:7:1:6:1}。
 
-\item 
-若 \(^tX+X=0\)，则应用定理 \ref{book:statement:7:1:theorem:4} 的\hyperref[book:statement:7:1:corollary:unnumbered:p305]{推论}和式 \eqref{book:equation:7:1:6:1}，得到
+\item 若 \(^tX+X=0\)，则应用定理 \ref{book:statement:7:1:theorem:4} 的\hyperref[book:statement:7:1:corollary:unnumbered:p305]{推论}和式 \eqref{book:equation:7:1:6:1}，得到
 \begin{equation*}
 {}^t(\exp X)=\exp{}^tX=\exp(-X)=(\exp X)^{-1},
 \end{equation*}
 即
 \begin{equation*}
-{}^t(\exp X)\cdot\exp X=E\Longrightarrow\exp X\in SO(n).
+{}^t(\exp X)\cdot\exp X=E\Longrightarrow\exp X\in \mathrm{SO}(n).
 \end{equation*}
-\item 
-\(X^*+X=0\Longrightarrow(\exp X)^*=\exp X^*=\exp(-X)=(\exp X)^{-1}\Longrightarrow\exp X\in U(n)\)。
+\item \(X^*+X=0\Longrightarrow(\exp X)^*=\exp X^*=\exp(-X)=(\exp X)^{-1}\Longrightarrow\exp X\in \mathrm{U}(n)\)。
 
-\item 
-若 \(X\in\mathfrak{su}(n)\)，则 \(\det\exp X=1\) 且 \(\exp X\in SU(n)\)。\BookProofEnd{}
+\item 若 \(X\in\mathfrak{su}(n)\)，则 \(\det\exp X=1\) 且 \(\exp X\in \mathrm{SU}(n)\)。\BookProofEnd{}
+\end{BookBodyList}
 
-\end{enumerate}
 可以证明，存在如下形式的双射
 \begin{equation*}
 A\in\ldots\Longleftrightarrow\exp A\in\ldots,
@@ -549,15 +537,12 @@ J_n(\lambda)^k=\lambda^k\sum_{j=0}^{\min(k,n-1)}\binom{k}{j}\lambda^{-j}N^j.
 \end{equation*}
 因此，当 \(k\geqslant1\) 时，\(\|J_n(\lambda)^k\|\leqslant Ck^{n-1}|\lambda|^k\)，其中 \(C\) 与 \(k\) 无关。对一般的 \(n\) 维复算子，若 \(r=r(\mathcal A)>0\)，对各若尔当块应用此估计。特征值为零的块的高次幂为零，换基及有限维范数的等价性只影响估计中的常数。因此对充分大的 \(k\)，有 \(r^k\leqslant\|\mathcal A^k\|\leqslant C'k^{n-1}r^k\)。取 \(k\) 次方根即得下文的 1)。若 \(r=0\)，算子本身幂零。结合谱半径给出的下界及算子范数的次乘性，得到 2)。综上，
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-\(r(\mathcal{A})=\lim_{k\to\infty}\|\mathcal{A}^k\|^{1/k}\)。\BookMarginHint{64}
+\begin{BookBodyList}
+\item \(r(\mathcal{A})=\lim_{k\to\infty}\|\mathcal{A}^k\|^{1/k}\)。\BookMarginHint{64}
 
-\item 
-\(r(\mathcal{A})\leqslant\|\mathcal{A}^k\|^{1/k}\leqslant\|\mathcal{A}\|\)（见定理 \ref{book:statement:7:1:theorem:3} 的\hyperref[book:statement:7:1:corollary:unnumbered:p301]{推论}）。
+\item \(r(\mathcal{A})\leqslant\|\mathcal{A}^k\|^{1/k}\leqslant\|\mathcal{A}\|\)（见定理 \ref{book:statement:7:1:theorem:3} 的\hyperref[book:statement:7:1:corollary:unnumbered:p301]{推论}）。
+\end{BookBodyList}
 
-\end{enumerate}
 \OriginalAnchor{311}
 利用 [2，第 1 部分，第 10 节] 中关于有限维空间上范数等价性的定理 \ref{book:statement:7:1:theorem:7}，我们还可以得到下面的不等式。这里的有限维空间必为巴拿赫空间。
 
@@ -574,7 +559,7 @@ J_n(\lambda)^k=\lambda^k\sum_{j=0}^{\min(k,n-1)}\binom{k}{j}\lambda^{-j}N^j.
 \dim\mathfrak{so}(n,\mathfrak{K})=n(n-1)/2,\quad
 \dim\mathfrak{su}(n)=n^2-1.
 \end{equation*}
-\BookExerciseStart{2}{}{book:statement:7:1:exercise:2}构造群 \(U(1)\) 与 \(SO(2,\mathbb{R})\) 的同构。
+\BookExerciseStart{2}{}{book:statement:7:1:exercise:2}构造群 \(\mathrm{U}(1)\) 与 \(\mathrm{SO}(2,\mathbb{R})\) 的同构。
 
 \BookExerciseStart{3}{}{book:statement:7:1:exercise:3}在 \(\mathbb{C}\) 上的下列矩阵称为\Term{泡利矩阵}{Pauli matrix}。
 \begin{equation*}
@@ -1185,13 +1170,13 @@ V_{\mathbf{e}}=\{\mathbf{x}\in V\mid f(\mathbf{e},\mathbf{x})=0\},
 
 \refstepcounter{subsection}\label{book:subsection:7:5:2}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 罗巴切夫斯基空间的运动}{2 罗巴切夫斯基空间的运动}}
-\textbf{\thesubsection\quad 罗巴切夫斯基空间的运动}\quad \Term{伪正交群}{pseudo-orthogonal group} \(O(q)=O(n,1)\subset GL(V)\) 也就是二次型 \(q\) 的自同构群，由满足下式的线性算子 \(\mathcal{A}\in GL(V)\) 组成
+\textbf{\thesubsection\quad 罗巴切夫斯基空间的运动}\quad \Term{伪正交群}{pseudo-orthogonal group} \(\mathrm{O}(q)=\mathrm{O}(n,1)\subset \mathrm{GL}(V)\) 也就是二次型 \(q\) 的自同构群，由满足下式的线性算子 \(\mathcal{A}\in \mathrm{GL}(V)\) 组成
 \begin{equation}\label{book:equation:7:5:4:1}
 q(\mathcal{A}\mathbf{x})=q(\mathbf{x})\qquad\forall\mathbf{x}\in V.
 \end{equation}
-比较定义 (\ref{book:statement:7:5:definition:2}) 和 \eqref{book:equation:7:5:4:1}，可知 \(\mathcal{A}(\Lambda)=\Lambda\)。考虑像 \(\widetilde{O(q)}\)，即群 \(O(q)\) 在满同态 \(\pi\colon GL(V)\to PGL(V)\) 下的像（见第 \ref{book:chapter:5} 章第 \ref{book:section:5:3} 节第 \ref{book:subsection:5:3:6} 小节）
+比较定义 (\ref{book:statement:7:5:definition:2}) 和 \eqref{book:equation:7:5:4:1}，可知 \(\mathcal{A}(\Lambda)=\Lambda\)。考虑像 \(\widetilde{\mathrm{O}(q)}\)，即群 \(\mathrm{O}(q)\) 在满同态 \(\pi\colon \mathrm{GL}(V)\to \mathrm{PGL}(V)\) 下的像（见第 \ref{book:chapter:5} 章第 \ref{book:section:5:3} 节第 \ref{book:subsection:5:3:6} 小节）
 \begin{equation*}
-\widetilde{O(q)}=\{\widetilde{\mathcal{A}}=\pi(\mathcal{A})\mid\mathcal{A}\in O(q)\}.
+\widetilde{\mathrm{O}(q)}=\{\widetilde{\mathcal{A}}=\pi(\mathcal{A})\mid\mathcal{A}\in \mathrm{O}(q)\}.
 \end{equation*}
 由于 \(\mathcal{A}(\Lambda)=\Lambda\) 且 \(\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{x}}=\widetilde{\mathcal{A}\mathbf{x}}\)，所以
 \begin{equation*}
@@ -1200,25 +1185,25 @@ q(\mathcal{A}\mathbf{x})=q(\mathbf{x})\qquad\forall\mathbf{x}\in V.
 \Longrightarrow\mathcal{A}\mathbf{x}\in\Lambda
 \Longrightarrow\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{x}}\in\widetilde{\Lambda}.
 \end{equation*}
-因此 \(\widetilde{O(q)}\) 是射影群 \(PGL(V)\) 中保持 \(\widetilde{\Lambda}\) 的子群。
+因此 \(\widetilde{\mathrm{O}(q)}\) 是射影群 \(\mathrm{PGL}(V)\) 中保持 \(\widetilde{\Lambda}\) 的子群。
 
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:5:definition:2}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 群 \(\widetilde{O(q)}\) 的元素称为\emph{运动}，群 \(\widetilde{O(q)}\) 本身称为 \(n\) 维罗巴切夫斯基空间 \(\widetilde{\Lambda}\) 的\emph{运动群}。群 \(\widetilde{O(q)}\) 在 \(\widetilde{\Lambda}\) 上的作用所对应的几何称为\Term{双曲几何}{hyperbolic geometry}或\Term{罗巴切夫斯基几何}{Lobachevskian geometry}\footnote{为纪念俄国杰出的几何学家尼古拉·伊万诺维奇·罗巴切夫斯基（\BookOriginalScript{Николай Иванович Лобачевский}，1792–1856）而命名。他发现了这一新的几何，并于 1829 年首次阐述其基础。他的著作《论几何学原理》和后来提出的罗巴切夫斯基平面模型证明了欧几里得（\BookOriginalScript{Εὐκλείδης}）的第五公设的独立性。}。
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:5:definition:2}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 群 \(\widetilde{\mathrm{O}(q)}\) 的元素称为\emph{运动}，群 \(\widetilde{\mathrm{O}(q)}\) 本身称为 \(n\) 维罗巴切夫斯基空间 \(\widetilde{\Lambda}\) 的\emph{运动群}。群 \(\widetilde{\mathrm{O}(q)}\) 在 \(\widetilde{\Lambda}\) 上的作用所对应的几何称为\Term{双曲几何}{hyperbolic geometry}或\Term{罗巴切夫斯基几何}{Lobachevskian geometry}\footnote{为纪念俄国杰出的几何学家尼古拉·伊万诺维奇·罗巴切夫斯基（\BookOriginalScript{Николай Иванович Лобачевский}，1792–1856）而命名。他发现了这一新的几何，并于 1829 年首次阐述其基础。他的著作《论几何学原理》和后来提出的罗巴切夫斯基平面模型证明了欧几里得（\BookOriginalScript{Εὐκλείδης}）的第五公设的独立性。}。
 
-这里的「运动」是先通过群作用定义的。通常所说的运动，是保持集合上某种度量的变换。我们的主要任务是在 \(\widetilde{\Lambda}\) 上引入一个度量，使群 \(\widetilde{O(q)}\) 中的变换确实是这种意义下的运动。先来考察群 \(\widetilde{O(q)}\) 的另一个性质，它是建立这一几何的另一条基本性质。
+这里的「运动」是先通过群作用定义的。通常所说的运动，是保持集合上某种度量的变换。我们的主要任务是在 \(\widetilde{\Lambda}\) 上引入一个度量，使群 \(\widetilde{\mathrm{O}(q)}\) 中的变换确实是这种意义下的运动。先来考察群 \(\widetilde{\mathrm{O}(q)}\) 的另一个性质，它是建立这一几何的另一条基本性质。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:5:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{群 \(\widetilde{O(q)}\) 在 \(\widetilde{\Lambda}\) 上的作用是传递的。也就是说，在罗巴切夫斯基几何中，任意两点在 \(\widetilde{O(q)}\) 的作用下都全等。}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:5:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{群 \(\widetilde{\mathrm{O}(q)}\) 在 \(\widetilde{\Lambda}\) 上的作用是传递的。也就是说，在罗巴切夫斯基几何中，任意两点在 \(\widetilde{\mathrm{O}(q)}\) 的作用下都全等。}
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(\widetilde{\mathbf{c}}\)、\(\widetilde{\mathbf{e}}\) 是空间 \(\widetilde{\Lambda}\) 中任意两点。由前面的讨论，不妨设 \(q(\mathbf{c})=q(\mathbf{e})=-1\)。在向量超平面 \(V_{\mathbf{c}}\) 和 \(V_{\mathbf{e}}\) 中\CJKglue
 \OriginalAnchor{330}%
-根据式 \eqref{book:equation:7:5:3:1} 分别选取规范正交基 \((\mathbf{c}'_i)\)、\((\mathbf{e}'_i)\)，其中 \(1\leqslant i\leqslant n\)（分别关于内积 \((*\mid*)_{\mathbf{c}}\) 和 \((*\mid*)_{\mathbf{e}}\) 正交归一）。矩阵 \(F\) 是与 \(q\) 极化对应的双线性型的矩阵，在基 \((\mathbf{c},\mathbf{c}'_i)\)、\((\mathbf{e},\mathbf{e}'_i)\)（均为空间 \(V\) 的基）中具有同一形式 \(\operatorname{diag}(-1,1,1,\ldots,\allowbreak 1)\)。因此，线性算子 \(\mathcal{A}\) 若由等式 \(\mathcal{A}\mathbf{c}=\mathbf{e}\)、\(\mathcal{A}\mathbf{c}'_i=\mathbf{e}'_i\)（\(1\leqslant i\leqslant n\)）定义，显然是型 \(q\)（或 \(f\)）的自同构，即 \(\mathcal{A}\in O(q)\)。此时 \(\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{c}}=\widetilde{\mathcal{A}\mathbf{c}}=\widetilde{\mathbf{e}}\)，所以 \(\widetilde{\mathcal{A}}\) 是罗巴切夫斯基空间中把点 \(\widetilde{\mathbf{c}}\) 变为点 \(\widetilde{\mathbf{e}}\) 的运动。\BookProofEnd{}
+根据式 \eqref{book:equation:7:5:3:1} 分别选取规范正交基 \((\mathbf{c}'_i)\)、\((\mathbf{e}'_i)\)，其中 \(1\leqslant i\leqslant n\)（分别关于内积 \((*\mid*)_{\mathbf{c}}\) 和 \((*\mid*)_{\mathbf{e}}\) 正交归一）。矩阵 \(F\) 是与 \(q\) 极化对应的双线性型的矩阵，在基 \((\mathbf{c},\mathbf{c}'_i)\)、\((\mathbf{e},\mathbf{e}'_i)\)（均为空间 \(V\) 的基）中具有同一形式 \(\operatorname{diag}(-1,1,1,\ldots,\allowbreak 1)\)。因此，线性算子 \(\mathcal{A}\) 若由等式 \(\mathcal{A}\mathbf{c}=\mathbf{e}\)、\(\mathcal{A}\mathbf{c}'_i=\mathbf{e}'_i\)（\(1\leqslant i\leqslant n\)）定义，显然是型 \(q\)（或 \(f\)）的自同构，即 \(\mathcal{A}\in \mathrm{O}(q)\)。此时 \(\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{c}}=\widetilde{\mathcal{A}\mathbf{c}}=\widetilde{\mathbf{e}}\)，所以 \(\widetilde{\mathcal{A}}\) 是罗巴切夫斯基空间中把点 \(\widetilde{\mathbf{c}}\) 变为点 \(\widetilde{\mathbf{e}}\) 的运动。\BookProofEnd{}
 
-下述定理给出了群 \(\widetilde{O(q)}\) 的一些信息。
+下述定理给出了群 \(\widetilde{\mathrm{O}(q)}\) 的一些信息。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:5:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{任一点的稳定子群 \(\widetilde{O(q)}_{\widetilde{\mathbf{e}}}\)（该点为 \(\widetilde{\mathbf{e}}\in\widetilde{\Lambda}\)）与群 \(O(n)\) 同构，后者由仿射坐标卡中固定点 \(\dot{e}=\Phi_{\mathbf{e}}(\widetilde{\mathbf{e}})\) 的欧几里得等距变换组成，所用坐标卡为 \((\mathbb{E}_{\mathbf{e}},\Phi_{\mathbf{e}})\)。}\footnote{译者注。 原书将 \(O(n)\) 误作 \(SO(n)\)。反射也固定该点。每个射影类中恰有一个固定 \(e\) 的代表，其在 \(e^\perp\) 上的限制是正交变换。限制的行列式为正时，恰得到保定向子群 \(SO(n)\)。}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:5:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{任一点的稳定子群 \(\widetilde{\mathrm{O}(q)}_{\widetilde{\mathbf{e}}}\)（该点为 \(\widetilde{\mathbf{e}}\in\widetilde{\Lambda}\)）与群 \(\mathrm{O}(n)\) 同构，后者由仿射坐标卡中固定点 \(\dot{e}=\Phi_{\mathbf{e}}(\widetilde{\mathbf{e}})\) 的欧几里得等距变换组成，所用坐标卡为 \((\mathbb{E}_{\mathbf{e}},\Phi_{\mathbf{e}})\)。}\footnote{译者注。 原书将 \(\mathrm{O}(n)\) 误作 \(\mathrm{SO}(n)\)。反射也固定该点。每个射影类中恰有一个固定 \(e\) 的代表，其在 \(e^\perp\) 上的限制是正交变换。限制的行列式为正时，恰得到保定向子群 \(\mathrm{SO}(n)\)。}
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}我们要证明，罗巴切夫斯基空间的一个运动 \(\widetilde{\mathcal{A}}\)（空间记为 \(\widetilde{\Lambda}\)）若保持点 \(\widetilde{\mathbf{e}}\in\widetilde{\Lambda}\) 不动，就对应于 \(\mathbb{E}_{\mathbf{e}}\) 中固定点 \(\dot{e}\) 的欧几里得等距变换。反过来也成立。
 
-设 \(\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{e}}=\widetilde{\mathbf{e}}\)，即 \(\mathcal{A}\mathbf{e}=\lambda\mathbf{e}\)。根据假设，\(q(\mathbf{e})=-1\)。由于 \(\mathcal{A}\in O(q)\)，所以
+设 \(\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{e}}=\widetilde{\mathbf{e}}\)，即 \(\mathcal{A}\mathbf{e}=\lambda\mathbf{e}\)。根据假设，\(q(\mathbf{e})=-1\)。由于 \(\mathcal{A}\in \mathrm{O}(q)\)，所以
 \begin{equation*}
 q(\lambda\mathbf{e})=q(\mathbf{e})\Longrightarrow\lambda=\pm1.
 \end{equation*}
@@ -1245,7 +1230,7 @@ q(\lambda\mathbf{e})=q(\mathbf{e})\Longrightarrow\lambda=\pm1.
 \end{equation*}
 也就是说，等距变换 \(\mathcal{A}_{\dot{e}}\) 正是作用 \(\widetilde{\mathcal{A}}\colon\widetilde{\Lambda}\to\widetilde{\Lambda}\) 在仿射坐标卡 \((\mathbb{E}_{\mathbf{e}},\Phi_{\mathbf{e}})\) 上的表示。
 
-反过来，若 \(\mathcal{A}_{\dot{e}}\) 是空间 \(\mathbb{E}_{\mathbf{e}}\) 中固定点 \(\dot{e}\) 的等距变换，其线性部分为 \(\mathcal{A}_{\mathbf{e}}'\)，则定义线性算子 \(\mathcal{A}\colon V\to V\)，使其满足 \(\mathcal{A}\mathbf{e}=\mathbf{e}\) 和 \(\mathcal{A}\mathbf{x}'=\mathcal{A}_{\mathbf{e}}'\mathbf{x}'\)。这个算子显然是型 \(q\) 的自同构，并保持仿射超平面 \(\mathbb{E}_{\mathbf{e}}\subset V\) 不变。此时 \(\widetilde{\mathcal{A}}\in\widetilde{O(q)}\) 在 \(\widetilde{\Lambda}\) 上的作用，恰与 \(\mathcal{A}_{\dot{e}}\) 在 \(\mathbb{E}_{\mathbf{e}}\) 上的作用相对应。\BookProofEnd{}
+反过来，若 \(\mathcal{A}_{\dot{e}}\) 是空间 \(\mathbb{E}_{\mathbf{e}}\) 中固定点 \(\dot{e}\) 的等距变换，其线性部分为 \(\mathcal{A}_{\mathbf{e}}'\)，则定义线性算子 \(\mathcal{A}\colon V\to V\)，使其满足 \(\mathcal{A}\mathbf{e}=\mathbf{e}\) 和 \(\mathcal{A}\mathbf{x}'=\mathcal{A}_{\mathbf{e}}'\mathbf{x}'\)。这个算子显然是型 \(q\) 的自同构，并保持仿射超平面 \(\mathbb{E}_{\mathbf{e}}\subset V\) 不变。此时 \(\widetilde{\mathcal{A}}\in\widetilde{\mathrm{O}(q)}\) 在 \(\widetilde{\Lambda}\) 上的作用，恰与 \(\mathcal{A}_{\dot{e}}\) 在 \(\mathbb{E}_{\mathbf{e}}\) 上的作用相对应。\BookProofEnd{}
 
 \OriginalAnchor{331}
 \refstepcounter{subsection}\label{book:subsection:7:5:3}
@@ -1298,9 +1283,9 @@ S^{n-1}\colon y_1^2+y_2^2+\cdots+y_n^2=1
 \begin{equation*}
 \Delta(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2)
 =\Delta(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)\quad
-\forall\,\widetilde{\mathcal{A}}\in\widetilde{O(q)}.
+\forall\,\widetilde{\mathcal{A}}\in\widetilde{\mathrm{O}(q)}.
 \end{equation*}
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(\widetilde{\mathcal{A}}\in\widetilde{O(q)}\)。若 \(\widetilde{\mathbf{a}}_1=\widetilde{\mathbf{a}}_2\)，则 \(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1=\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2\) 且 \(\Delta(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)=\Delta(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2)\)。
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(\widetilde{\mathcal{A}}\in\widetilde{\mathrm{O}(q)}\)。若 \(\widetilde{\mathbf{a}}_1=\widetilde{\mathbf{a}}_2\)，则 \(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1=\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2\) 且 \(\Delta(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)=\Delta(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2)\)。
 
 设 \(\widetilde{\mathbf{a}}_1\neq\widetilde{\mathbf{a}}_2\)。由于 \(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{b}}_2,\widetilde{\mathbf{b}}_1\) 同在一条射影直线 \(\mathbb{P}^1\) 上，而 \(\mathbb{P}(V)\supset\widetilde{\Lambda}\)，所以 \(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2,\widetilde{\mathcal{A}}\widetilde{\mathbf{b}}_2,\widetilde{\mathcal{A}}\widetilde{\mathbf{b}}_1\) 也同在一条直线 \(\widetilde{\mathcal{A}}(\mathbb{P}^1)\) 上。此外，\(\Phi_0(\widetilde{\mathbf{b}}_1),\Phi_0(\widetilde{\mathbf{b}}_2)\in S^{n-1}\)，其中 \(S^{n-1}\) 是由方程 \eqref{book:equation:7:5:6:1} 定义的球面。根据 \(\mathcal{A}\) 的定义，它将 \(S^{n-1}\) 映到自身。因此 \(\Phi_0(\widetilde{\mathcal{A}}\widetilde{\mathbf{b}}_1),\allowbreak \Phi_0(\widetilde{\mathcal{A}}\widetilde{\mathbf{b}}_2)\) 是 \(S^{n-1}\) 与通过 \(\Phi_0(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1),\allowbreak \Phi_0(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2)\) 的直线的交点。
 
@@ -1325,7 +1310,7 @@ S^{n-1}\colon y_1^2+y_2^2+\cdots+y_n^2=1
 
 对数的底可取任意大于 \(1\) 的数，因为这只改变距离的尺度。根据已经证明的 \(\Delta\) 的性质，可得罗巴切夫斯基度量 \(\rho\) 的下列性质。
 
-\BookHangingLabel{0}{1)}\(\rho(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2)=\rho(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)\quad\forall\,\widetilde{\mathcal{A}}\in\widetilde{O(q)}\)。
+\BookHangingLabel{0}{1)}\(\rho(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2)=\rho(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)\quad\forall\,\widetilde{\mathcal{A}}\in\widetilde{\mathrm{O}(q)}\)。
 
 \BookHangingLabel{0}{2)}\(\rho(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)=\rho(\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_1)\)。
 
@@ -1341,16 +1326,13 @@ S^{n-1}\colon y_1^2+y_2^2+\cdots+y_n^2=1
 \end{equation*}
 这由交比的定义直接得出。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{4}
-\item 
-对任意三点 \(a,b,c\)，均有三角不等式 \(\rho(a,c)\leqslant\rho(a,b)+\rho(b,c)\)。\footnote{译者注。 原书此处遗漏了一般的三角不等式。取自然对数，令 \(d=\rho/2\)。选双曲面同一支 \(q(u)=-1\)、\(u_0>0\) 上的代表，则 \(\cosh d(u,v)=-f(u,v)\)。事实上，可把 \(v\) 移到 \(e_0\)，此时 \(u=(1,x)/\sqrt{1-t^2}\)，其中 \(t=\|x\|<1\)。这一径向交比为 \((1+t)/(1-t)\)，而 \(-f(u,e_0)=1/\sqrt{1-t^2}\)。对第三点 \(w\)，令 \(a=d(u,v)\)、\(b=d(v,w)\)。分别取平行于 \(v\) 和垂直于 \(v\) 的分量，得 \(u=\cosh(a)v+u'\)、\(w=\cosh(b)v+w'\)，其中 \(u',w'\in v^\perp\)。两向量在 \(v^\perp\) 上正定型诱导的范数分别为 \(\sinh(a)\)、\(\sinh(b)\)。由柯西–施瓦茨不等式，\(-f(u,w)\leqslant\cosh(a)\cosh(b)+\sinh(a)\sinh(b)=\cosh(a+b)\)。双曲余弦在 \([0,\infty)\) 上递增，故三角不等式成立。}
+\begin{BookBodyList}[5]
+\item 对任意三点 \(a,b,c\)，均有三角不等式 \(\rho(a,c)\leqslant\rho(a,b)+\rho(b,c)\)。\footnote{译者注。 原书此处遗漏了一般的三角不等式。取自然对数，令 \(d=\rho/2\)。选双曲面同一支 \(q(u)=-1\)、\(u_0>0\) 上的代表，则 \(\cosh d(u,v)=-f(u,v)\)。事实上，可把 \(v\) 移到 \(e_0\)，此时 \(u=(1,x)/\sqrt{1-t^2}\)，其中 \(t=\|x\|<1\)。这一径向交比为 \((1+t)/(1-t)\)，而 \(-f(u,e_0)=1/\sqrt{1-t^2}\)。对第三点 \(w\)，令 \(a=d(u,v)\)、\(b=d(v,w)\)。分别取平行于 \(v\) 和垂直于 \(v\) 的分量，得 \(u=\cosh(a)v+u'\)、\(w=\cosh(b)v+w'\)，其中 \(u',w'\in v^\perp\)。两向量在 \(v^\perp\) 上正定型诱导的范数分别为 \(\sinh(a)\)、\(\sinh(b)\)。由柯西–施瓦茨不等式，\(-f(u,w)\leqslant\cosh(a)\cosh(b)+\sinh(a)\sinh(b)=\cosh(a+b)\)。双曲余弦在 \([0,\infty)\) 上递增，故三角不等式成立。}
+\end{BookBodyList}
 
-\end{enumerate}
 值得注意的是，罗巴切夫斯基空间虽然「容纳」于一个球内，本身却是无界的。
 
-罗巴切夫斯基度量让我们可以在空间 \(\widetilde{\Lambda}\) 中引入\emph{角}的概念。考虑以 \(\dot{\mathbf{e}}_0\) 为顶点的角，其中 \(\dot{e}_0\) 是球面 \eqref{book:equation:7:5:6:1} 的球心。这种角可直接在仿射坐标卡中按欧几里得方式量出。为了度量角 \(\text{\BookOriginalScript{У}}\)，它的顶点可以是任意另一点 \(\widetilde{\mathbf{e}}\)，考虑运动 \(\widetilde{\mathcal{A}}\in\widetilde{O(q)}\)，它把 \(\widetilde{\mathbf{e}}\) 映到 \(\widetilde{\mathbf{e}}_0\)。规定 \(\text{\BookOriginalScript{У}}\) 的大小等于 \(\widetilde{\mathcal{A}}(\text{\BookOriginalScript{У}})\) 的大小。由于后者的顶点是 \(\widetilde{\mathbf{e}}_0\)，它在罗巴切夫斯基几何和仿射坐标卡中的大小相同。这个定义与运动 \(\widetilde{\mathcal{A}}\) 的选取无关。事实上，若对某个其他运动有 \(\widetilde{\mathcal{B}}\widetilde{\mathbf{e}}=\widetilde{\mathbf{e}}_0\)，将其记作 \(\widetilde{\mathcal{B}}\)，则 \(\widetilde{\mathcal{C}}=\widetilde{\mathcal{B}}\widetilde{\mathcal{A}}^{-1}\) 也是运动，且 \(\widetilde{\mathcal{C}}\widetilde{\mathbf{e}}_0=\widetilde{\mathbf{e}}_0\)。因此 \(\widetilde{\mathcal{B}}=\widetilde{\mathcal{C}}\widetilde{\mathcal{A}}\) 且 \(\widetilde{\mathcal{B}}(\text{\BookOriginalScript{У}})=\widetilde{\mathcal{C}}(\widetilde{\mathcal{A}}(\text{\BookOriginalScript{У}}))\)。由定理 \ref{book:statement:7:5:theorem:2}，\(\widetilde{\mathcal{C}}\) 在仿射坐标卡 \((\mathbb{E}_0,\Phi_0)\) 上可以表示为欧几里得运动，所以 \(\widetilde{\mathcal{B}}(\text{\BookOriginalScript{У}})\) 与 \(\widetilde{\mathcal{A}}(\text{\BookOriginalScript{У}})\) 在这张仿射坐标卡中的角度相等。
+罗巴切夫斯基度量让我们可以在空间 \(\widetilde{\Lambda}\) 中引入\emph{角}的概念。考虑以 \(\dot{\mathbf{e}}_0\) 为顶点的角，其中 \(\dot{e}_0\) 是球面 \eqref{book:equation:7:5:6:1} 的球心。这种角可直接在仿射坐标卡中按欧几里得方式量出。为了度量角 \(\text{\BookOriginalScript{У}}\)，它的顶点可以是任意另一点 \(\widetilde{\mathbf{e}}\)，考虑运动 \(\widetilde{\mathcal{A}}\in\widetilde{\mathrm{O}(q)}\)，它把 \(\widetilde{\mathbf{e}}\) 映到 \(\widetilde{\mathbf{e}}_0\)。规定 \(\text{\BookOriginalScript{У}}\) 的大小等于 \(\widetilde{\mathcal{A}}(\text{\BookOriginalScript{У}})\) 的大小。由于后者的顶点是 \(\widetilde{\mathbf{e}}_0\)，它在罗巴切夫斯基几何和仿射坐标卡中的大小相同。这个定义与运动 \(\widetilde{\mathcal{A}}\) 的选取无关。事实上，若对某个其他运动有 \(\widetilde{\mathcal{B}}\widetilde{\mathbf{e}}=\widetilde{\mathbf{e}}_0\)，将其记作 \(\widetilde{\mathcal{B}}\)，则 \(\widetilde{\mathcal{C}}=\widetilde{\mathcal{B}}\widetilde{\mathcal{A}}^{-1}\) 也是运动，且 \(\widetilde{\mathcal{C}}\widetilde{\mathbf{e}}_0=\widetilde{\mathbf{e}}_0\)。因此 \(\widetilde{\mathcal{B}}=\widetilde{\mathcal{C}}\widetilde{\mathcal{A}}\) 且 \(\widetilde{\mathcal{B}}(\text{\BookOriginalScript{У}})=\widetilde{\mathcal{C}}(\widetilde{\mathcal{A}}(\text{\BookOriginalScript{У}}))\)。由定理 \ref{book:statement:7:5:theorem:2}，\(\widetilde{\mathcal{C}}\) 在仿射坐标卡 \((\mathbb{E}_0,\Phi_0)\) 上可以表示为欧几里得运动，所以 \(\widetilde{\mathcal{B}}(\text{\BookOriginalScript{У}})\) 与 \(\widetilde{\mathcal{A}}(\text{\BookOriginalScript{У}})\) 在这张仿射坐标卡中的角度相等。
 
 仍设 \(\text{\BookOriginalScript{У}}\) 是顶点为 \(\widetilde{\mathbf{e}}\) 的角，\(\widetilde{\mathcal{A}}\) 是任意罗巴切夫斯基运动，并令 \(\text{\BookOriginalScript{У}}'=\widetilde{\mathcal{A}}(\text{\BookOriginalScript{У}})\)。按定义，\(\widetilde{\Lambda}\) 中角 \(\text{\BookOriginalScript{У}}'\) 的大小就是 \(\mathbb{E}\) 中的大小，即在仿射坐标卡中量得的 \(\widetilde{\mathcal{A}}'(\text{\BookOriginalScript{У}}')\) 的欧几里得角度。其中 \(\widetilde{\mathcal{A}}'\) 是一个 \(\widetilde{\Lambda}\) 的运动，把顶点 \(\widetilde{\mathcal{A}}\widetilde{\mathbf{e}}\)（角 \(\text{\BookOriginalScript{У}}'\) 的顶点）映到 \(\widetilde{\mathbf{e}}_0\)。因此运动 \(\widetilde{\mathcal{A}}'\widetilde{\mathcal{A}}\) 把 \(\widetilde{\mathbf{e}}\) 映到 \(\widetilde{\mathbf{e}}_0\)，角 \(\text{\BookOriginalScript{У}}\) 的大小等于在仿射坐标卡中测得的 \((\widetilde{\mathcal{A}}'\widetilde{\mathcal{A}})(\text{\BookOriginalScript{У}})\) 的大小。因为 \((\widetilde{\mathcal{A}}'\widetilde{\mathcal{A}})(\text{\BookOriginalScript{У}})=\widetilde{\mathcal{A}}'(\widetilde{\mathcal{A}}(\text{\BookOriginalScript{У}}))=\widetilde{\mathcal{A}}'(\text{\BookOriginalScript{У}}')\)，所以角的大小在罗巴切夫斯基运动下不变。\footnote{译者注。 原书将变换后角的顶点仍写为 \(\widetilde e\)，遗漏了 \(\widetilde{\mathcal A}\) 的作用。}
 

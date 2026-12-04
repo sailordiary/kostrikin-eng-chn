@@ -855,14 +855,14 @@ h(\dot{p}+\mathbf{v})&=f\bigl(g(\dot{p}+\mathbf{v})\bigr)=f\bigl(g(\dot{p})+\mat
 \end{equation*}
 Associativity of multiplication on the set \(\operatorname{Aff}(\mathbb{A})=A_n(\mathfrak{K})\) of all affine automorphisms follows from associativity of composition on the set of arbitrary maps \(\mathbb{A}\to\mathbb{A}\) (see [IA~I]). Thus \(\operatorname{Aff}(\mathbb{A})\) is a group, called the \emph{\(n\)-dimensional affine group} of the affine space \(\mathbb{A}\). We have proved part of the following statement.
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The set \(A_n(\mathfrak{K})\) of all affine automorphisms of an \(n\)-dimensional space \((\mathbb{A},V)\) over the field \(\mathfrak{K}\) forms a group. The affine automorphisms that fix a given point \(\dot{o}\in\mathbb{A}\) form a subgroup \(A_n(\mathfrak{K})_{\dot{o}}\subset A_n(\mathfrak{K})\) isomorphic to the general linear group \(GL(V)=GL_n(\mathfrak{K})\). The subgroup \(T=\{t_{\mathbf{v}}\mid\mathbf{v}\in V\}\) of translations of the space \(\mathbb{A}\) is normal in \(A_n(\mathfrak{K})\) and is the kernel of the epimorphism \(D\) in the exact sequence}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The set \(A_n(\mathfrak{K})\) of all affine automorphisms of an \(n\)-dimensional space \((\mathbb{A},V)\) over the field \(\mathfrak{K}\) forms a group. The affine automorphisms that fix a given point \(\dot{o}\in\mathbb{A}\) form a subgroup \(A_n(\mathfrak{K})_{\dot{o}}\subset A_n(\mathfrak{K})\) isomorphic to the general linear group \(\mathrm{GL}(V)=\mathrm{GL}_n(\mathfrak{K})\). The subgroup \(T=\{t_{\mathbf{v}}\mid\mathbf{v}\in V\}\) of translations of the space \(\mathbb{A}\) is normal in \(A_n(\mathfrak{K})\) and is the kernel of the epimorphism \(D\) in the exact sequence}
 
 \begin{equation*}
-e\to T\xrightarrow{\varphi} A_n(\mathfrak{K})\xrightarrow{D} GL_n(\mathfrak{K})\to\bar{e}.
+e\to T\xrightarrow{\varphi} A_n(\mathfrak{K})\xrightarrow{D} \mathrm{GL}_n(\mathfrak{K})\to\bar{e}.
 \end{equation*}
 (Exactness means that \(\operatorname{Im}\varphi=\operatorname{Ker}D\).)
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Consider affine automorphisms \(f,g\in A_n(\mathfrak{K})_{\dot{o}}\). Since \(f(\dot{o}+\mathbf{x})=\dot{o}+\mathcal{F}\mathbf{x}\) and \(g(\dot{o}+\mathbf{x})=\dot{o}+\mathcal{G}\mathbf{x}\), we have \((f\circ g)(\dot{o}+\mathbf{x})=f(g(\dot{o}+\mathbf{x}))=f(\dot{o}+\mathcal{G}\mathbf{x})=\dot{o}+\mathcal{F}\mathcal{G}\mathbf{x}\), so \(f\circ g\in A_n(\mathfrak{K})_{\dot{o}}\). Similarly, \(f^{-1}\in A_n(\mathfrak{K})_{\dot{o}}\). The identity map also belongs to \(A_n(\mathfrak{K})_{\dot{o}}\). Hence \(A_n(\mathfrak{K})_{\dot{o}}\) is a subgroup of \(A_n(\mathfrak{K})\). The correspondence \(D\colon f\mapsto Df=\mathcal{F}\) for \(f\in A_n(\mathfrak{K})_{\dot{o}}\) is clearly an isomorphism from \(A_n(\mathfrak{K})_{\dot{o}}\) onto the group of all nonsingular linear operators, namely \(GL(V)\).
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Consider affine automorphisms \(f,g\in A_n(\mathfrak{K})_{\dot{o}}\). Since \(f(\dot{o}+\mathbf{x})=\dot{o}+\mathcal{F}\mathbf{x}\) and \(g(\dot{o}+\mathbf{x})=\dot{o}+\mathcal{G}\mathbf{x}\), we have \((f\circ g)(\dot{o}+\mathbf{x})=f(g(\dot{o}+\mathbf{x}))=f(\dot{o}+\mathcal{G}\mathbf{x})=\dot{o}+\mathcal{F}\mathcal{G}\mathbf{x}\), so \(f\circ g\in A_n(\mathfrak{K})_{\dot{o}}\). Similarly, \(f^{-1}\in A_n(\mathfrak{K})_{\dot{o}}\). The identity map also belongs to \(A_n(\mathfrak{K})_{\dot{o}}\). Hence \(A_n(\mathfrak{K})_{\dot{o}}\) is a subgroup of \(A_n(\mathfrak{K})\). The correspondence \(D\colon f\mapsto Df=\mathcal{F}\) for \(f\in A_n(\mathfrak{K})_{\dot{o}}\) is clearly an isomorphism from \(A_n(\mathfrak{K})_{\dot{o}}\) onto the group of all nonsingular linear operators, namely \(\mathrm{GL}(V)\).
 
 We noted earlier that translations form a subgroup \(T\subset A_n(\mathfrak{K})\) isomorphic to the additive group of the space \(V\). Let \(t_{\mathbf{v}}\) be a translation and \(f\) an arbitrary affine automorphism with linear part \(\mathcal{F}\). Then
 
@@ -887,7 +887,7 @@ The familiar map \(D\colon f\mapsto Df=\mathcal{F}\) has kernel \(\operatorname{
 \begin{equation*}
 f\in\operatorname{Ker}D\implies f(\dot{p}+\mathbf{v})=f(\dot{p})+\mathbf{v}.
 \end{equation*}
-In this case, the vector \(\mathbf{u}=\overrightarrow{(p+\mathbf{v})f(p+\mathbf{v})}=\overrightarrow{(p+\mathbf{v})(f(p)+\mathbf{v})}=\overrightarrow{pf(p)}\) is independent of the point \(\dot{p}\) and \(f(\dot{p}+\mathbf{v})=(\dot{p}+\mathbf{u})+\mathbf{v}=(\dot{p}+\mathbf{v})+\mathbf{u}\), so \(f=t_{\mathbf{u}}\) is translation by the vector \(\mathbf{u}\). Thus \(\operatorname{Ker}D=T\). On the other hand, choosing an origin \(\dot{o}\) and constructing, for any \(\mathcal{F}\in GL(V)\), the map \(\dot{o}+\mathbf{v}\mapsto\dot{o}+\mathcal{F}\mathbf{v}\), we see that \(\operatorname{Im}D=GL(V)\), so \(D\) is an epimorphism. \BookProofEnd{}
+In this case, the vector \(\mathbf{u}=\overrightarrow{(p+\mathbf{v})f(p+\mathbf{v})}=\overrightarrow{(p+\mathbf{v})(f(p)+\mathbf{v})}=\overrightarrow{pf(p)}\) is independent of the point \(\dot{p}\) and \(f(\dot{p}+\mathbf{v})=(\dot{p}+\mathbf{u})+\mathbf{v}=(\dot{p}+\mathbf{v})+\mathbf{u}\), so \(f=t_{\mathbf{u}}\) is translation by the vector \(\mathbf{u}\). Thus \(\operatorname{Ker}D=T\). On the other hand, choosing an origin \(\dot{o}\) and constructing, for any \(\mathcal{F}\in \mathrm{GL}(V)\), the map \(\dot{o}+\mathbf{v}\mapsto\dot{o}+\mathcal{F}\mathbf{v}\), we see that \(\operatorname{Im}D=\mathrm{GL}(V)\), so \(D\) is an epimorphism. \BookProofEnd{}
 
 We now prove the following statement.
 
@@ -900,7 +900,7 @@ Replacing \(\dot{o}\) with another point \(\dot{o}'\) gives the vector \(\mathbf
 \begin{equation*}
 \mathbf{a}'=\mathcal{F}\mathbf{b}-\mathbf{b}+\mathbf{a}=\mathbf{a}+(\mathcal{F}-\mathcal{E})\mathbf{b}.\qquad\square
 \end{equation*}
-With an origin \(\dot{o}\in\mathbb{A}\) fixed, we may regard the group \(\operatorname{Aff}(\mathbb{A})\) as the set \((GL(V),V)\) of pairs \((\mathcal{F},\mathbf{v})\), with action
+With an origin \(\dot{o}\in\mathbb{A}\) fixed, we may regard the group \(\operatorname{Aff}(\mathbb{A})\) as the set \((\mathrm{GL}(V),V)\) of pairs \((\mathcal{F},\mathbf{v})\), with action
 
 \begin{equation}\label{book:equation:4:3:4:1}
 (\mathcal{F},\mathbf{v})(\dot{o}+\mathbf{x})=\dot{o}+\mathcal{F}\mathbf{x}+\mathbf{v}
@@ -1063,7 +1063,7 @@ Let \(\mathbf{a}'=\mathbf{b}+\mathbf{c},\mathbf{x}=\mathbf{y}+\mathbf{z}\), wher
 \end{equation*}
 \refstepcounter{subsection}\label{book:subsection:4:3:3}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. The isometry group.}{3. The isometry group.}}
-\textbf{\thesubsection. The isometry group.} Affine transformations form a group (Theorem \ref{book:statement:4:3:theorem:1}), and orthogonal linear operators form a group (Chapter \ref{book:chapter:3}, § \ref{book:section:3:2}, Theorem \ref{book:statement:3:2:theorem:2}). By Theorem \ref{book:statement:4:3:theorem:3}, all motions of the Euclidean space \(\mathbb{E}\) therefore form a group as well. We call it the \emph{isometry group} of \(\mathbb{E}\) and denote it by \(\operatorname{Iso}(\mathbb{E})\). Since any two Euclidean spaces of the same dimension are isomorphic (§ \ref{book:section:4:2}, Theorem \ref{book:statement:4:2:theorem:1}), there is only one isometry group in each dimension up to isomorphism. Clearly, \(\operatorname{Iso}(\mathbb{E})\) is a subgroup of the affine group \(\operatorname{Aff}(\mathbb{E})\). The group \(\operatorname{Iso}(\mathbb{E})\) contains the translation subgroup \(T\), which is isomorphic to the additive group of the vector space \(V\). The subgroup of motions that fix a given point \(\dot{o}\in\mathbb{E}\) is isomorphic to the orthogonal group \(O(n)\), where \(n=\dim\mathbb{E}\). If \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) is a rectangular coordinate system in \(\mathbb{E}\), then the motion \(f\) can be written as
+\textbf{\thesubsection. The isometry group.} Affine transformations form a group (Theorem \ref{book:statement:4:3:theorem:1}), and orthogonal linear operators form a group (Chapter \ref{book:chapter:3}, § \ref{book:section:3:2}, Theorem \ref{book:statement:3:2:theorem:2}). By Theorem \ref{book:statement:4:3:theorem:3}, all motions of the Euclidean space \(\mathbb{E}\) therefore form a group as well. We call it the \emph{isometry group} of \(\mathbb{E}\) and denote it by \(\operatorname{Iso}(\mathbb{E})\). Since any two Euclidean spaces of the same dimension are isomorphic (§ \ref{book:section:4:2}, Theorem \ref{book:statement:4:2:theorem:1}), there is only one isometry group in each dimension up to isomorphism. Clearly, \(\operatorname{Iso}(\mathbb{E})\) is a subgroup of the affine group \(\operatorname{Aff}(\mathbb{E})\). The group \(\operatorname{Iso}(\mathbb{E})\) contains the translation subgroup \(T\), which is isomorphic to the additive group of the vector space \(V\). The subgroup of motions that fix a given point \(\dot{o}\in\mathbb{E}\) is isomorphic to the orthogonal group \(\mathrm{O}(n)\), where \(n=\dim\mathbb{E}\). If \(\{\dot{o};\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n\}\) is a rectangular coordinate system in \(\mathbb{E}\), then the motion \(f\) can be written as
 
 \begin{equation}\label{book:equation:4:3:13:1}
 Y=FX+A,
@@ -1072,7 +1072,7 @@ where \(X=[x_1,\ldots,\allowbreak x_n]\) and \(Y=[y_1,\ldots,\allowbreak y_n]\) 
 \OriginalAnchor{199}
 and \(f(\dot{p})\), respectively. \(A=[a_1\ldots,a_n]\) is the coordinate column of the vector \(\mathbf{a}\in V\) corresponding to the translation \(t_{\mathbf{a}}\). The matrix \(F\) is an orthogonal matrix.
 
-If \(F\in SO(n)\), that is, \(\det F=1\), then \(f\) is called a \emph{proper motion}. Denote the group of all proper motions of the space \(\mathbb{E}\) by \(\operatorname{Iso}_+(\mathbb{E})\) (we will have no occasion to use this notation).
+If \(F\in \mathrm{SO}(n)\), that is, \(\det F=1\), then \(f\) is called a \emph{proper motion}. Denote the group of all proper motions of the space \(\mathbb{E}\) by \(\operatorname{Iso}_+(\mathbb{E})\) (we will have no occasion to use this notation).
 
 The elements of the isometry group, the motions, occur frequently in geometry and mechanics. It is worth examining their geometric meaning for small values of \(n\).
 
@@ -1493,14 +1493,14 @@ The quadratic form \((\mathbf{x}\mid\mathbf{x})\) is also called the \emph{metri
 
 \refstepcounter{subsection}\label{book:subsection:4:4:2}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Pseudo-Euclidean motions.}{2. Pseudo-Euclidean motions.}}
-\textbf{\thesubsection. Pseudo-Euclidean motions.} In the general framework described in § \ref{book:section:4:3}, item \ref{book:subsection:4:3:4}, the geometry of a pseudo-Euclidean space is determined by its group \(G\) of pseudo-Euclidean motions. This group is generated by the translation subgroup \(T\) and the stabilizer \(O(s,n-s)\) of a fixed point \(\dot{o}\in\mathbb{E}\) (the subgroup that leaves \(\dot{o}\) fixed). For \(s=n\), we have the orthogonal group \(O(n)=O(n,0)\). In general the “pseudo-orthogonal” group \(O(s,n-s)\) consists of the linear operators \(\mathcal{F}\colon V\to V\) that preserve the form \eqref{book:equation:4:4:1:1}. We also call \(O(s,n-s)\) the \emph{automorphism group of the form \(q\)}.
+\textbf{\thesubsection. Pseudo-Euclidean motions.} In the general framework described in § \ref{book:section:4:3}, item \ref{book:subsection:4:3:4}, the geometry of a pseudo-Euclidean space is determined by its group \(G\) of pseudo-Euclidean motions. This group is generated by the translation subgroup \(T\) and the stabilizer \(\mathrm{O}(s,n-s)\) of a fixed point \(\dot{o}\in\mathbb{E}\) (the subgroup that leaves \(\dot{o}\) fixed). For \(s=n\), we have the orthogonal group \(\mathrm{O}(n)=\mathrm{O}(n,0)\). In general the “pseudo-orthogonal” group \(\mathrm{O}(s,n-s)\) consists of the linear operators \(\mathcal{F}\colon V\to V\) that preserve the form \eqref{book:equation:4:4:1:1}. We also call \(\mathrm{O}(s,n-s)\) the \emph{automorphism group of the form \(q\)}.
 
 In the chosen canonical basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) of the space \(V\), the form \eqref{book:equation:4:4:1:1} has matrix
 
 \begin{equation*}
 I_s=\begin{pmatrix}E_s&0\\0&-E_{n-s}\end{pmatrix},
 \end{equation*}
-and the operator \(\mathcal{F}\in O(s,n-s)\) has a matrix \(F\) satisfying
+and the operator \(\mathcal{F}\in \mathrm{O}(s,n-s)\) has a matrix \(F\) satisfying
 
 \begin{equation*}
 {}^tF\cdot I_s\cdot F=I_s.
@@ -1513,7 +1513,7 @@ To see this, recall how the matrix of a quadratic form changes when we pass to a
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. The Lorentz group.}{3. The Lorentz group.}}
 \textbf{\thesubsection. The Lorentz group.} As noted above, four-dimensional real space with a nondegenerate symmetric metric of signature \((1,3)\) occupies a special place.
 
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:4:definition:1}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The group \(O(1,3)\) is called the \emph{Lorentz group} and denoted by \(\mathbf{L}\).
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:4:4:definition:1}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The group \(\mathrm{O}(1,3)\) is called the \emph{Lorentz group} and denoted by \(\mathbf{L}\).
 
 The standard notation in this case is
 
@@ -1770,7 +1770,7 @@ The upper sheet of the two-sheeted hyperboloid
 \begin{equation*}
 t^2-x_1^2-x_2^2-x_3^2=1,\qquad t>0,
 \end{equation*}
-with its group of motions \(\mathbf{L}^+\) (or \(\mathrm{SL}_2(\mathbb{C})\)), is one model of Lobachevsky space \(\Lambda^3\). For now we leave the notion of Lobachevsky space aside and make one observation. A group of motions \(G\) of a space \(S\) is of interest only if, for any two points \(\dot{p}\in S\) and \(\dot{q}\in S\), there is a motion \(g\in G\) such that \(g(\dot{p})=\dot{q}\). Equivalently, every point \(\dot{q}\in S\) is the image under some \(g\in G\) of a fixed point \(\dot{p}_0\in S\). As we noted in § \ref{book:section:4:3}, the group \(\operatorname{Aff}(\mathbb{A})\) acts transitively on the affine space \(\mathbb{A}\), and \(\operatorname{Iso}(\mathbb{E})\) does so on the Euclidean space \(\mathbb{E}\). The group \(O(n)\) clearly acts transitively on the sphere \(S^{n-1}\subset\mathbb{R}^n\) (what is the simplest proof?).
+with its group of motions \(\mathbf{L}^+\) (or \(\mathrm{SL}_2(\mathbb{C})\)), is one model of Lobachevsky space \(\Lambda^3\). For now we leave the notion of Lobachevsky space aside and make one observation. A group of motions \(G\) of a space \(S\) is of interest only if, for any two points \(\dot{p}\in S\) and \(\dot{q}\in S\), there is a motion \(g\in G\) such that \(g(\dot{p})=\dot{q}\). Equivalently, every point \(\dot{q}\in S\) is the image under some \(g\in G\) of a fixed point \(\dot{p}_0\in S\). As we noted in § \ref{book:section:4:3}, the group \(\operatorname{Aff}(\mathbb{A})\) acts transitively on the affine space \(\mathbb{A}\), and \(\operatorname{Iso}(\mathbb{E})\) does so on the Euclidean space \(\mathbb{E}\). The group \(\mathrm{O}(n)\) clearly acts transitively on the sphere \(S^{n-1}\subset\mathbb{R}^n\) (what is the simplest proof?).
 
 Let us now show that the proper Lorentz group \(\mathbf{L}^+\) acts transitively on \(\Lambda^3\). As before, associate to each point \(\mathbf{x}=(t,x_1,x_2,x_3)\in\Lambda^3\) the Hermitian matrix \(P_{\mathbf{x}}\) given by equation \eqref{book:equation:4:4:5:1}. This matrix is positive definite and has determinant 1. As we know, any such matrix can be written in the form
 
@@ -1787,7 +1787,7 @@ A\begin{pmatrix}1&0\\0&1\end{pmatrix}A^*=\begin{pmatrix}1&0\\0&1\end{pmatrix}.
 In other words, \(A\cdot A^*=E\). Since we also have \(\det A=1\), we conclude that
 
 \begin{equation*}
-\mathbf{L}_{\mathbf{x}_0}^+\cong SU(2)/\{\pm E\}\cong SO(3)
+\mathbf{L}_{\mathbf{x}_0}^+\cong \mathrm{SU}(2)/\{\pm E\}\cong \mathrm{SO}(3)
 \end{equation*}
 (the last isomorphism will be established in [IA~III] and will not be needed for now). The motions of the space \(\Lambda^3\) are also called \emph{hyperbolic rotations}.
 
@@ -1804,7 +1804,7 @@ In other words, \(A\cdot A^*=E\). Since we also have \(\det A=1\), we conclude t
 \begin{equation*}
 \Gamma\colon \mathrm{SL}_2(\mathbb{C})\to\mathbf{L}^+
 \end{equation*}
-\BookExerciseContinue{}is in fact an epimorphism, that is, a map onto the entire group \(\mathbf{L}^+\).\footnote{Translator’s note. Let \(T\in\mathbf L^+\) and \(e=(1,0,0,0)\). The vector \(T(e)\) is future unit timelike, since \(e\) is the mean of two future null vectors. Thus \(H=P_{T(e)}^{1/2}\) is positive definite with determinant one. The map \(\Gamma_H^{-1}T\) fixes \(e\) and restricts to a rotation on \(e^\perp\). Diagonal matrices in \(SU(2)\) induce rotations about the third spatial axis. Conjugating them gives rotations about any axis: the traceless Hermitian matrix of a unit spatial vector is unitarily conjugate to that of the third axis, with the conjugator rescaled to determinant one. Hence \(\Gamma_H^{-1}T=\Gamma_U\) for some \(U\in SU(2)\), and \(T=\Gamma_{HU}\).}
+\BookExerciseContinue{}is in fact an epimorphism, that is, a map onto the entire group \(\mathbf{L}^+\).\footnote{Translator’s note. Let \(T\in\mathbf L^+\) and \(e=(1,0,0,0)\). The vector \(T(e)\) is future unit timelike, since \(e\) is the mean of two future null vectors. Thus \(H=P_{T(e)}^{1/2}\) is positive definite with determinant one. The map \(\Gamma_H^{-1}T\) fixes \(e\) and restricts to a rotation on \(e^\perp\). Diagonal matrices in \(\mathrm{SU}(2)\) induce rotations about the third spatial axis. Conjugating them gives rotations about any axis: the traceless Hermitian matrix of a unit spatial vector is unitarily conjugate to that of the third axis, with the conjugator rescaled to determinant one. Hence \(\Gamma_H^{-1}T=\Gamma_U\) for some \(U\in \mathrm{SU}(2)\), and \(T=\Gamma_{HU}\).}
 
 \BookExerciseStart{4}{}{book:statement:4:4:exercise:4}Study the physical significance of Minkowski space and the Lorentz group in more detail using § 12 of Part 2 of the textbook [2].
 \end{BookExercises}

@@ -375,9 +375,9 @@ This yields the following corollary.
 \varphi_A\colon t\mapsto\exp(tA),\qquad t\in\mathbb{R},
 \end{equation*}
 \OriginalAnchor{306}
-\emph{defined for any matrix \(A\in M_n(\mathfrak{K})\), \(\mathfrak{K}=\mathbb{R}\) or \(\mathfrak{K}=\mathbb{C}\), is a continuous homomorphism from the additive group of real numbers \(\mathbb{R}^+\) to \(GL_n(\mathfrak{K})\).}
+\emph{defined for any matrix \(A\in M_n(\mathfrak{K})\), \(\mathfrak{K}=\mathbb{R}\) or \(\mathfrak{K}=\mathbb{C}\), is a continuous homomorphism from the additive group of real numbers \(\mathbb{R}^+\) to \(\mathrm{GL}_n(\mathfrak{K})\).}
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Restating the \hyperref[book:statement:7:1:corollary:unnumbered:p305]{corollary} to Theorem \ref{book:statement:7:1:theorem:4}, we have \(\varphi_A(t)\in GL_n(\mathfrak{K})\) with
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Restating the \hyperref[book:statement:7:1:corollary:unnumbered:p305]{corollary} to Theorem \ref{book:statement:7:1:theorem:4}, we have \(\varphi_A(t)\in \mathrm{GL}_n(\mathfrak{K})\) with
 
 \begin{equation*}
 (\varphi_A(t))^{-1}=\varphi_A(-t).
@@ -391,7 +391,7 @@ Moreover,\footnote{Translator’s note. The original printed \(\varphi(t)\) with
 &\hfill=\varphi_A(s+t),
 \end{aligned}
 \end{equation*}
-so \(\varphi_A\) is indeed a homomorphism \(\mathbb{R}^+\to GL_n(\mathfrak{K})\). Continuity follows from the definition of the exponential. \BookProofEnd{}
+so \(\varphi_A\) is indeed a homomorphism \(\mathbb{R}^+\to \mathrm{GL}_n(\mathfrak{K})\). Continuity follows from the definition of the exponential. \BookProofEnd{}
 
 \BookStatementStart\BookNumberedStatement{definition}{book:statement:7:1:definition:4}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The set \(\{\exp(tA)\mid t\in\mathbb{R}\}\) is usually called a \emph{one-parameter group of linear operators} on \(V\) (or a one-parameter group of matrices once a basis is fixed).
 
@@ -515,13 +515,13 @@ In case 5) the additional condition \(\operatorname{tr}X=0\) is preserved by tak
 \end{equation*}
 We also recall the notation for the classical groups we have encountered several times.
 
-\BookHangingLabel{0}{1′)}\(GL(n,\mathfrak{K})=GL_n(\mathfrak{K})\) is the general linear group of degree \(n\) over \(\mathfrak{K}=\mathbb{R}\) or \(\mathfrak{K}=\mathbb{C}\).
+\BookHangingLabel{0}{1′)}\(\mathrm{GL}(n,\mathfrak{K})=\mathrm{GL}_n(\mathfrak{K})\) is the general linear group of degree \(n\) over \(\mathfrak{K}=\mathbb{R}\) or \(\mathfrak{K}=\mathbb{C}\).
 \BookHangingLabel{0}{2′)}\(\mathrm{SL}(n,\mathfrak{K})=\mathrm{SL}_n(\mathfrak{K})\) is the special linear group of matrices in \(M_n(\mathfrak{K})\) with determinant \(1\).
-\BookHangingLabel{0}{3′)}\(SO(n)=SO(n,\mathbb{R})=SO_n(\mathbb{R})\) (or \(SO(n,\mathbb{C})\)) is the group of real (or complex) orthogonal matrices with determinant \(1\).
-\BookHangingLabel{0}{4′)}\(U(n)=U_n\) is the unitary group of matrices of order \(n\).
+\BookHangingLabel{0}{3′)}\(\mathrm{SO}(n)=\mathrm{SO}(n,\mathbb{R})=\mathrm{SO}_n(\mathbb{R})\) (or \(\mathrm{SO}(n,\mathbb{C})\)) is the group of real (or complex) orthogonal matrices with determinant \(1\).
+\BookHangingLabel{0}{4′)}\(\mathrm{U}(n)=\mathrm{U}_n\) is the unitary group of matrices of order \(n\).
 
 \OriginalAnchor{309}
-\BookHangingLabel{0}{5′)}\(SU(n)=SU_n\) is the special unitary group (the group of unitary matrices with determinant \(1\)).
+\BookHangingLabel{0}{5′)}\(\mathrm{SU}(n)=\mathrm{SU}_n\) is the special unitary group (the group of unitary matrices with determinant \(1\)).
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:1:theorem:7}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The map \(X\mapsto\exp X\) maps each indicated Lie algebra into its corresponding group, as specified by \(i)\to i')\) for \(1\leqslant i\leqslant 5\).}
 
@@ -543,13 +543,13 @@ If \(^tX+X=0\), the \hyperref[book:statement:7:1:corollary:unnumbered:p305]{coro
 so
 
 \begin{equation*}
-{}^t(\exp X)\cdot\exp X=E\Longrightarrow\exp X\in SO(n).
+{}^t(\exp X)\cdot\exp X=E\Longrightarrow\exp X\in \mathrm{SO}(n).
 \end{equation*}
 \item 
-\(X^*+X=0\Longrightarrow(\exp X)^*=\exp X^*=\exp(-X)=(\exp X)^{-1}\Longrightarrow\exp X\in U(n)\).
+\(X^*+X=0\Longrightarrow(\exp X)^*=\exp X^*=\exp(-X)=(\exp X)^{-1}\Longrightarrow\exp X\in \mathrm{U}(n)\).
 
 \item 
-If \(X\in\mathfrak{su}(n)\), then \(\det\exp X=1\) and \(\exp X\in SU(n)\). \BookProofEnd{}
+If \(X\in\mathfrak{su}(n)\), then \(\det\exp X=1\) and \(\exp X\in \mathrm{SU}(n)\). \BookProofEnd{}
 
 \end{enumerate}
 One can prove that there is a one-to-one correspondence of the form
@@ -644,7 +644,7 @@ Theorem 7 of [2, Part 1, § 10] on the equivalence of norms in a finite-dimensio
 \dim\mathfrak{so}(n,\mathfrak{K})=n(n-1)/2,\quad
 \dim\mathfrak{su}(n)=n^2-1.
 \end{equation*}
-\BookExerciseStart{2}{}{book:statement:7:1:exercise:2}Construct an isomorphism between the groups \(U(1)\) and \(SO(2,\mathbb{R})\).
+\BookExerciseStart{2}{}{book:statement:7:1:exercise:2}Construct an isomorphism between the groups \(\mathrm{U}(1)\) and \(\mathrm{SO}(2,\mathbb{R})\).
 
 \BookExerciseStart{3}{}{book:statement:7:1:exercise:3}The following matrices over \(\mathbb{C}\) are called \emph{Pauli matrices}.
 
@@ -1332,15 +1332,15 @@ The vector \(\mathbf{x}=\mathbf{e}+\mathbf{x}'\), with \(\mathbf{x}'\in V_{\math
 
 \refstepcounter{subsection}\label{book:subsection:7:5:2}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Motions of Lobachevsky space.}{2. Motions of Lobachevsky space.}}
-\textbf{\thesubsection. Motions of Lobachevsky space.} The pseudo-orthogonal group \(O(q)=O(n,1)\subset GL(V)\), or equivalently the group of automorphisms of the quadratic form \(q\), consists of linear operators \(\mathcal{A}\in GL(V)\) for which
+\textbf{\thesubsection. Motions of Lobachevsky space.} The pseudo-orthogonal group \(\mathrm{O}(q)=\mathrm{O}(n,1)\subset \mathrm{GL}(V)\), or equivalently the group of automorphisms of the quadratic form \(q\), consists of linear operators \(\mathcal{A}\in \mathrm{GL}(V)\) for which
 
 \begin{equation}\label{book:equation:7:5:4:1}
 q(\mathcal{A}\mathbf{x})=q(\mathbf{x})\qquad\forall\mathbf{x}\in V.
 \end{equation}
-Comparing definitions (\ref{book:statement:7:5:definition:2}) and (4), we see that \(\mathcal{A}(\Lambda)=\Lambda\). Consider the image \(\widetilde{O(q)}\) of the group \(O(q)\) under the epimorphism \(\pi\colon GL(V)\to PGL(V)\) (see Chapter \ref{book:chapter:5}, § \ref{book:section:5:3}, no. \ref{book:subsection:5:3:6})
+Comparing definitions (\ref{book:statement:7:5:definition:2}) and (4), we see that \(\mathcal{A}(\Lambda)=\Lambda\). Consider the image \(\widetilde{\mathrm{O}(q)}\) of the group \(\mathrm{O}(q)\) under the epimorphism \(\pi\colon \mathrm{GL}(V)\to \mathrm{PGL}(V)\) (see Chapter \ref{book:chapter:5}, § \ref{book:section:5:3}, no. \ref{book:subsection:5:3:6})
 
 \begin{equation*}
-\widetilde{O(q)}=\{\widetilde{\mathcal{A}}=\pi(\mathcal{A})\mid\mathcal{A}\in O(q)\}.
+\widetilde{\mathrm{O}(q)}=\{\widetilde{\mathcal{A}}=\pi(\mathcal{A})\mid\mathcal{A}\in \mathrm{O}(q)\}.
 \end{equation*}
 Since \(\mathcal{A}(\Lambda)=\Lambda\) and \(\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{x}}=\widetilde{\mathcal{A}\mathbf{x}}\), we have
 
@@ -1350,25 +1350,25 @@ Since \(\mathcal{A}(\Lambda)=\Lambda\) and \(\widetilde{\mathcal{A}}\cdot\wideti
 \Longrightarrow\mathcal{A}\mathbf{x}\in\Lambda
 \Longrightarrow\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{x}}\in\widetilde{\Lambda}.
 \end{equation*}
-Thus \(\widetilde{O(q)}\) is a subgroup of the projective group \(PGL(V)\) that preserves \(\widetilde{\Lambda}\).
+Thus \(\widetilde{\mathrm{O}(q)}\) is a subgroup of the projective group \(\mathrm{PGL}(V)\) that preserves \(\widetilde{\Lambda}\).
 
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:5:definition:2}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The elements of the group \(\widetilde{O(q)}\) are called \emph{motions}, and \(\widetilde{O(q)}\) itself is the \emph{group of motions} of the \(n\)-dimensional Lobachevsky space \(\widetilde{\Lambda}\). The geometry corresponding to the action of \(\widetilde{O(q)}\) on \(\widetilde{\Lambda}\) is called \emph{hyperbolic geometry} or \emph{Lobachevskian geometry}\footnote{Named in honor of Nikolai Ivanovich Lobachevsky (1792–1856), the great Russian geometer who discovered the foundations of the new geometry and first presented them in 1829. His work \emph{On the Principles of Geometry} and subsequent models of the Lobachevsky plane established, in particular, the independence of Euclid’s fifth postulate.}.
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:7:5:definition:2}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} The elements of the group \(\widetilde{\mathrm{O}(q)}\) are called \emph{motions}, and \(\widetilde{\mathrm{O}(q)}\) itself is the \emph{group of motions} of the \(n\)-dimensional Lobachevsky space \(\widetilde{\Lambda}\). The geometry corresponding to the action of \(\widetilde{\mathrm{O}(q)}\) on \(\widetilde{\Lambda}\) is called \emph{hyperbolic geometry} or \emph{Lobachevskian geometry}\footnote{Named in honor of Nikolai Ivanovich Lobachevsky (1792–1856), the great Russian geometer who discovered the foundations of the new geometry and first presented them in 1829. His work \emph{On the Principles of Geometry} and subsequent models of the Lobachevsky plane established, in particular, the independence of Euclid’s fifth postulate.}.
 
-The word “motion” is used somewhat unusually in this definition. It usually refers to a transformation of a set that preserves some metric on it. Our main task is to introduce a metric on \(\widetilde{\Lambda}\) so that the elements of \(\widetilde{O(q)}\) are indeed motions in this sense. First, however, we consider another property of \(\widetilde{O(q)}\) that is equally necessary for a substantive definition of the geometry.
+The word “motion” is used somewhat unusually in this definition. It usually refers to a transformation of a set that preserves some metric on it. Our main task is to introduce a metric on \(\widetilde{\Lambda}\) so that the elements of \(\widetilde{\mathrm{O}(q)}\) are indeed motions in this sense. First, however, we consider another property of \(\widetilde{\mathrm{O}(q)}\) that is equally necessary for a substantive definition of the geometry.
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:5:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The group \(\widetilde{O(q)}\) acts transitively on \(\widetilde{\Lambda}\). That is, in Lobachevskian geometry all points are congruent under \(\widetilde{O(q)}\).}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:5:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The group \(\widetilde{\mathrm{O}(q)}\) acts transitively on \(\widetilde{\Lambda}\). That is, in Lobachevskian geometry all points are congruent under \(\widetilde{\mathrm{O}(q)}\).}
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Let \(\widetilde{\mathbf{c}}\) and \(\widetilde{\mathbf{e}}\) be any two points of the space \(\widetilde{\Lambda}\). As we have seen, we may assume without loss of generality that \(q(\mathbf{c})=q(\mathbf{e})=-1\). In the vector hyperplanes \(V_{\mathbf{c}}\) and \(V_{\mathbf{e}}\)
 \OriginalAnchor{330}
-using equation \eqref{book:equation:7:5:3:1}, choose orthonormal bases \((\mathbf{c}'_i)\) and \((\mathbf{e}'_i)\), with \(1\leqslant i\leqslant n\), orthonormal with respect to the inner products \((*\mid*)_{\mathbf{c}}\) and \((*\mid*)_{\mathbf{e}}\), respectively. The matrix \(F\) of the bilinear form polar to \(q\), with respect to each of the bases \((\mathbf{c},\mathbf{c}'_i)\) and \((\mathbf{e},\mathbf{e}'_i)\) of the space \(V\), has the same form \(\operatorname{diag}(-1,1,1,\ldots,\allowbreak 1)\). Therefore the linear operator \(\mathcal{A}\) defined by \(\mathcal{A}\mathbf{c}=\mathbf{e}\) and \(\mathcal{A}\mathbf{c}'_i=\mathbf{e}'_i\), with \(1\leqslant i\leqslant n\), is clearly an automorphism of the form \(q\) (or \(f\)), so \(\mathcal{A}\in O(q)\). Here \(\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{c}}=\widetilde{\mathcal{A}\mathbf{c}}=\widetilde{\mathbf{e}}\), so \(\widetilde{\mathcal{A}}\) is a motion of Lobachevsky space carrying \(\widetilde{\mathbf{c}}\) to \(\widetilde{\mathbf{e}}\). \BookProofEnd{}
+using equation \eqref{book:equation:7:5:3:1}, choose orthonormal bases \((\mathbf{c}'_i)\) and \((\mathbf{e}'_i)\), with \(1\leqslant i\leqslant n\), orthonormal with respect to the inner products \((*\mid*)_{\mathbf{c}}\) and \((*\mid*)_{\mathbf{e}}\), respectively. The matrix \(F\) of the bilinear form polar to \(q\), with respect to each of the bases \((\mathbf{c},\mathbf{c}'_i)\) and \((\mathbf{e},\mathbf{e}'_i)\) of the space \(V\), has the same form \(\operatorname{diag}(-1,1,1,\ldots,\allowbreak 1)\). Therefore the linear operator \(\mathcal{A}\) defined by \(\mathcal{A}\mathbf{c}=\mathbf{e}\) and \(\mathcal{A}\mathbf{c}'_i=\mathbf{e}'_i\), with \(1\leqslant i\leqslant n\), is clearly an automorphism of the form \(q\) (or \(f\)), so \(\mathcal{A}\in \mathrm{O}(q)\). Here \(\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{c}}=\widetilde{\mathcal{A}\mathbf{c}}=\widetilde{\mathbf{e}}\), so \(\widetilde{\mathcal{A}}\) is a motion of Lobachevsky space carrying \(\widetilde{\mathbf{c}}\) to \(\widetilde{\mathbf{e}}\). \BookProofEnd{}
 
-The following theorem gives some information about the group \(\widetilde{O(q)}\).
+The following theorem gives some information about the group \(\widetilde{\mathrm{O}(q)}\).
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:5:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The stabilizer subgroup \(\widetilde{O(q)}_{\widetilde{\mathbf{e}}}\) of any point \(\widetilde{\mathbf{e}}\in\widetilde{\Lambda}\) is isomorphic to the group \(O(n)\) of Euclidean isometries fixing the point \(\dot{e}=\Phi_{\mathbf{e}}(\widetilde{\mathbf{e}})\) in the affine chart \((\mathbb{E}_{\mathbf{e}},\Phi_{\mathbf{e}})\).}\footnote{Translator’s note. The original printed \(SO(n)\) in place of \(O(n)\). Reflections also fix the point. The unique representative of each projective class that fixes \(e\) restricts to an orthogonal map of \(e^\perp\). Its determinant is positive precisely in the orientation-preserving subgroup \(SO(n)\).}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:5:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The stabilizer subgroup \(\widetilde{\mathrm{O}(q)}_{\widetilde{\mathbf{e}}}\) of any point \(\widetilde{\mathbf{e}}\in\widetilde{\Lambda}\) is isomorphic to the group \(\mathrm{O}(n)\) of Euclidean isometries fixing the point \(\dot{e}=\Phi_{\mathbf{e}}(\widetilde{\mathbf{e}})\) in the affine chart \((\mathbb{E}_{\mathbf{e}},\Phi_{\mathbf{e}})\).}\footnote{Translator’s note. The original printed \(\mathrm{SO}(n)\) in place of \(\mathrm{O}(n)\). Reflections also fix the point. The unique representative of each projective class that fixes \(e\) restricts to an orthogonal map of \(e^\perp\). Its determinant is positive precisely in the orientation-preserving subgroup \(\mathrm{SO}(n)\).}
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} We aim to show that a motion \(\widetilde{\mathcal{A}}\) of the Lobachevsky space \(\widetilde{\Lambda}\) that fixes the point \(\widetilde{\mathbf{e}}\in\widetilde{\Lambda}\) corresponds to a Euclidean isometry in \(\mathbb{E}_{\mathbf{e}}\) fixing \(\dot{e}\). The converse also holds.
 
-Let \(\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{e}}=\widetilde{\mathbf{e}}\), that is, \(\mathcal{A}\mathbf{e}=\lambda\mathbf{e}\). By hypothesis, \(q(\mathbf{e})=-1\). Since \(\mathcal{A}\in O(q)\),
+Let \(\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{e}}=\widetilde{\mathbf{e}}\), that is, \(\mathcal{A}\mathbf{e}=\lambda\mathbf{e}\). By hypothesis, \(q(\mathbf{e})=-1\). Since \(\mathcal{A}\in \mathrm{O}(q)\),
 
 \begin{equation*}
 q(\lambda\mathbf{e})=q(\mathbf{e})\Longrightarrow\lambda=\pm1.
@@ -1399,7 +1399,7 @@ by \eqref{book:equation:7:5:5:1} we obtain
 \end{equation*}
 that is, the isometry \(\mathcal{A}_{\dot{e}}\) represents the action \(\widetilde{\mathcal{A}}\colon\widetilde{\Lambda}\to\widetilde{\Lambda}\) in the affine chart \((\mathbb{E}_{\mathbf{e}},\Phi_{\mathbf{e}})\).
 
-Conversely, suppose \(\mathcal{A}_{\dot{e}}\) is a Euclidean isometry of \(\mathbb{E}_{\mathbf{e}}\) fixing \(\dot{e}\) with linear part \(\mathcal{A}_{\mathbf{e}}'\). The linear operator \(\mathcal{A}\colon V\to V\) defined by \(\mathcal{A}\mathbf{e}=\mathbf{e}\) and \(\mathcal{A}\mathbf{x}'=\mathcal{A}_{\mathbf{e}}'\mathbf{x}'\) is clearly an automorphism of the form \(q\) that leaves the affine hyperplane \(\mathbb{E}_{\mathbf{e}}\subset V\) invariant. The action of \(\widetilde{\mathcal{A}}\in\widetilde{O(q)}\) on \(\widetilde{\Lambda}\) then corresponds exactly to the action of \(\mathcal{A}_{\dot{e}}\) on \(\mathbb{E}_{\mathbf{e}}\). \BookProofEnd{}
+Conversely, suppose \(\mathcal{A}_{\dot{e}}\) is a Euclidean isometry of \(\mathbb{E}_{\mathbf{e}}\) fixing \(\dot{e}\) with linear part \(\mathcal{A}_{\mathbf{e}}'\). The linear operator \(\mathcal{A}\colon V\to V\) defined by \(\mathcal{A}\mathbf{e}=\mathbf{e}\) and \(\mathcal{A}\mathbf{x}'=\mathcal{A}_{\mathbf{e}}'\mathbf{x}'\) is clearly an automorphism of the form \(q\) that leaves the affine hyperplane \(\mathbb{E}_{\mathbf{e}}\subset V\) invariant. The action of \(\widetilde{\mathcal{A}}\in\widetilde{\mathrm{O}(q)}\) on \(\widetilde{\Lambda}\) then corresponds exactly to the action of \(\mathcal{A}_{\dot{e}}\) on \(\mathbb{E}_{\mathbf{e}}\). \BookProofEnd{}
 
 \OriginalAnchor{331}
 \refstepcounter{subsection}\label{book:subsection:7:5:3}
@@ -1458,9 +1458,9 @@ and hence \(x>1\). It remains to note that the cross-ratio is independent of the
 \begin{equation*}
 \Delta(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2)
 =\Delta(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)\quad
-\forall\,\widetilde{\mathcal{A}}\in\widetilde{O(q)}.
+\forall\,\widetilde{\mathcal{A}}\in\widetilde{\mathrm{O}(q)}.
 \end{equation*}
-\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Let \(\widetilde{\mathcal{A}}\in\widetilde{O(q)}\). If \(\widetilde{\mathbf{a}}_1=\widetilde{\mathbf{a}}_2\), then \(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1=\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2\) and \(\Delta(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)=\Delta(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2)\).
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Let \(\widetilde{\mathcal{A}}\in\widetilde{\mathrm{O}(q)}\). If \(\widetilde{\mathbf{a}}_1=\widetilde{\mathbf{a}}_2\), then \(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1=\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2\) and \(\Delta(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)=\Delta(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2)\).
 
 Suppose \(\widetilde{\mathbf{a}}_1\neq\widetilde{\mathbf{a}}_2\). Since \(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{b}}_2,\widetilde{\mathbf{b}}_1\) lie on a single line \(\mathbb{P}^1\) of the space \(\mathbb{P}(V)\supset\widetilde{\Lambda}\), their images \(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2,\widetilde{\mathcal{A}}\widetilde{\mathbf{b}}_2,\widetilde{\mathcal{A}}\widetilde{\mathbf{b}}_1\) also lie on a single line \(\widetilde{\mathcal{A}}(\mathbb{P}^1)\). Further, \(\Phi_0(\widetilde{\mathbf{b}}_1),\Phi_0(\widetilde{\mathbf{b}}_2)\in S^{n-1}\), where \(S^{n-1}\) is the sphere defined by equation \eqref{book:equation:7:5:6:1}. By its definition, \(\mathcal{A}\) maps \(S^{n-1}\) onto itself, so \(\Phi_0(\widetilde{\mathcal{A}}\widetilde{\mathbf{b}}_1),\allowbreak \Phi_0(\widetilde{\mathcal{A}}\widetilde{\mathbf{b}}_2)\) are the intersections of \(S^{n-1}\) with the line through \(\Phi_0(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1),\allowbreak \Phi_0(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2)\).
 
@@ -1487,7 +1487,7 @@ where \(\Delta\) is the function given by \eqref{book:equation:7:5:7:1}.
 
 The logarithm may be taken to any base greater than \(1\), since this changes only the distance scale. What we have proved about \(\Delta\) gives the following \emph{properties of the Lobachevsky metric} \(\rho\).
 
-\BookHangingLabel{0}{1)}\(\rho(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2)=\rho(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)\quad\forall\,\widetilde{\mathcal{A}}\in\widetilde{O(q)}\).
+\BookHangingLabel{0}{1)}\(\rho(\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2)=\rho(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)\quad\forall\,\widetilde{\mathcal{A}}\in\widetilde{\mathrm{O}(q)}\).
 
 \BookHangingLabel{0}{2)}\(\rho(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2)=\rho(\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_1)\).
 
@@ -1513,7 +1513,7 @@ For any three points \(a,b,c\), the triangle inequality \(\rho(a,c)\leqslant\rho
 \end{enumerate}
 Observe that Lobachevsky space is unbounded even though it “fits” inside a ball.
 
-The Lobachevsky metric allows us to introduce the notion of an \emph{angle} in the space \(\widetilde{\Lambda}\). Consider angles with vertex \(\dot{\mathbf{e}}_0\), where \(\dot{e}_0\) is the center of the sphere \eqref{book:equation:7:5:6:1}. Such angles are measured just as in the affine chart. To measure an angle \(\text{У}\) with vertex at any other point \(\widetilde{\mathbf{e}}\), consider a motion \(\widetilde{\mathcal{A}}\in\widetilde{O(q)}\) that takes \(\widetilde{\mathbf{e}}\) to \(\widetilde{\mathbf{e}}_0\), and take the measure of \(\text{У}\) to be the measure of \(\widetilde{\mathcal{A}}(\text{У})\). The measure of the latter angle is the same in Lobachevskian geometry and in the affine chart, since its vertex is \(\widetilde{\mathbf{e}}_0\). This definition does not depend on the choice of motion \(\widetilde{\mathcal{A}}\). Indeed, if \(\widetilde{\mathcal{B}}\widetilde{\mathbf{e}}=\widetilde{\mathbf{e}}_0\) for some other motion \(\widetilde{\mathcal{B}}\), then \(\widetilde{\mathcal{C}}=\widetilde{\mathcal{B}}\widetilde{\mathcal{A}}^{-1}\) is a motion and \(\widetilde{\mathcal{C}}\widetilde{\mathbf{e}}_0=\widetilde{\mathbf{e}}_0\). We have \(\widetilde{\mathcal{B}}=\widetilde{\mathcal{C}}\widetilde{\mathcal{A}}\) and \(\widetilde{\mathcal{B}}(\text{У})=\widetilde{\mathcal{C}}(\widetilde{\mathcal{A}}(\text{У}))\). By Theorem \ref{book:statement:7:5:theorem:2}, \(\widetilde{\mathcal{C}}\) is represented by a Euclidean motion in the affine chart \((\mathbb{E}_0,\Phi_0)\). Hence the measures of \(\widetilde{\mathcal{B}}(\text{У})\) and \(\widetilde{\mathcal{A}}(\text{У})\) in that chart are equal.
+The Lobachevsky metric allows us to introduce the notion of an \emph{angle} in the space \(\widetilde{\Lambda}\). Consider angles with vertex \(\dot{\mathbf{e}}_0\), where \(\dot{e}_0\) is the center of the sphere \eqref{book:equation:7:5:6:1}. Such angles are measured just as in the affine chart. To measure an angle \(\text{У}\) with vertex at any other point \(\widetilde{\mathbf{e}}\), consider a motion \(\widetilde{\mathcal{A}}\in\widetilde{\mathrm{O}(q)}\) that takes \(\widetilde{\mathbf{e}}\) to \(\widetilde{\mathbf{e}}_0\), and take the measure of \(\text{У}\) to be the measure of \(\widetilde{\mathcal{A}}(\text{У})\). The measure of the latter angle is the same in Lobachevskian geometry and in the affine chart, since its vertex is \(\widetilde{\mathbf{e}}_0\). This definition does not depend on the choice of motion \(\widetilde{\mathcal{A}}\). Indeed, if \(\widetilde{\mathcal{B}}\widetilde{\mathbf{e}}=\widetilde{\mathbf{e}}_0\) for some other motion \(\widetilde{\mathcal{B}}\), then \(\widetilde{\mathcal{C}}=\widetilde{\mathcal{B}}\widetilde{\mathcal{A}}^{-1}\) is a motion and \(\widetilde{\mathcal{C}}\widetilde{\mathbf{e}}_0=\widetilde{\mathbf{e}}_0\). We have \(\widetilde{\mathcal{B}}=\widetilde{\mathcal{C}}\widetilde{\mathcal{A}}\) and \(\widetilde{\mathcal{B}}(\text{У})=\widetilde{\mathcal{C}}(\widetilde{\mathcal{A}}(\text{У}))\). By Theorem \ref{book:statement:7:5:theorem:2}, \(\widetilde{\mathcal{C}}\) is represented by a Euclidean motion in the affine chart \((\mathbb{E}_0,\Phi_0)\). Hence the measures of \(\widetilde{\mathcal{B}}(\text{У})\) and \(\widetilde{\mathcal{A}}(\text{У})\) in that chart are equal.
 
 Again let \(\text{У}\) be an angle with vertex \(\widetilde{\mathbf{e}}\), let \(\widetilde{\mathcal{A}}\) be any Lobachevsky motion, and let \(\text{У}'=\widetilde{\mathcal{A}}(\text{У})\). By definition, the \(\widetilde{\Lambda}\)-measure of \(\text{У}'\) is the \(\mathbb{E}\)-measure (Euclidean measure) of \(\widetilde{\mathcal{A}}'(\text{У}')\) in the affine chart, where \(\widetilde{\mathcal{A}}'\) is a \(\widetilde{\Lambda}\)-motion that takes the vertex \(\widetilde{\mathcal{A}}\widetilde{\mathbf{e}}\) of \(\text{У}'\) to \(\widetilde{\mathbf{e}}_0\). But then the motion \(\widetilde{\mathcal{A}}'\widetilde{\mathcal{A}}\) takes \(\widetilde{\mathbf{e}}\) to \(\widetilde{\mathbf{e}}_0\), and the measure of \(\text{У}\) equals the measure of \((\widetilde{\mathcal{A}}'\widetilde{\mathcal{A}})(\text{У})\) in the affine chart. Since \((\widetilde{\mathcal{A}}'\widetilde{\mathcal{A}})(\text{У})=\widetilde{\mathcal{A}}'(\widetilde{\mathcal{A}}(\text{У}))=\widetilde{\mathcal{A}}'(\text{У}')\), angle measures are unchanged by Lobachevsky motions.\footnote{Translator’s note. The original labeled the vertex of the transformed angle as \(\widetilde e\), omitting the action of \(\widetilde{\mathcal A}\).}
 

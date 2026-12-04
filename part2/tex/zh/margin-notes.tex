@@ -4,7 +4,7 @@
 \BookMarginNoteText{4}{查群的乘法表，取满足 \(x_k=x_i x_j\) 的唯一指标 \(k\)。改换编号只会改写乘法表，乘积所对应的群元素不变。}
 \BookMarginNoteText{5}{固定一个同构，所有其他同构由它与 \(V\) 的自同构复合得到。零空间只有恒等自同构，一维时自同构对应非零标量。维数至少为二时，把一个基向量加上另一个并固定其余基向量，即得非恒等自同构。}
 \BookMarginNoteText{6}{更换陪集代表元，改变的量都在 \(L\) 中。这些改变量的和与数乘仍在 \(L\) 中，故两种运算都定义明确，向量空间公理随即由 \(V\) 传到 \(V/L\)。}
-\BookMarginNoteText{7}{将 \(f(x+y,x+y)=0\) 展开，交替性使两个对角项消失，故 \(f(x,y)=-f(y,x)\)。反过来令 \(y=x\)，得 \(2f(x,x)=0\)，在特征异于 \(2\) 时可除以 \(2\)。}
+\BookMarginNoteText{7}{将 \(f(x+y,x+y)=0\) 展开，交错性使两个对角项消失，故 \(f(x,y)=-f(y,x)\)。反过来令 \(y=x\)，得 \(2f(x,x)=0\)，在特征异于 \(2\) 时可除以 \(2\)。}
 \BookMarginNoteText{8}{\textbf{乔列斯基分解}（Cholesky factorization）。若 \(F\) 实对称正定，雅可比法给出 \(A^{\mathsf T}FA=D\)，其中 \(A\) 上三角、\(D\) 为正对角矩阵。取 \(R=D^{1/2}A^{-1}\)，则 \(F=R^{\mathsf T}R\)。调整 \(R\) 的行符号可使其对角元全为正。}
 \BookMarginNoteText{9}{\textbf{线性达布定理}（linear Darboux theorem）。每个双曲平面贡献一对基向量，合在一起得到辛基。}
 \BookMarginNoteText{10}{这就是秩–零化度定理。 Axler 在 \emph{Linear Algebra Done Right} 中称之为线性映射基本定理。}
@@ -30,7 +30,7 @@
 \BookMarginNoteText{30}{这是\textbf{里斯表示定理}的有限维复情形。书中约定内积对第二个变量共轭线性，因此这里的对应为共轭线性。}
 \BookMarginNoteText{31}{坐标差的绝对值非负且对称，全部为零时两向量相等。把每个坐标的三角不等式分别取最大值或求和，便得到 \(d_1\)、\(d_2\) 的三角不等式。}
 \BookMarginNoteText{32}{与 \(\mathcal A\) 作若尔当乘积，就是左乘 \(\mathcal A\) 和右乘 \(\mathcal A\) 再取平均。左乘与右乘可交换，同侧乘以 \(\mathcal A\) 或 \(\mathcal A^2\) 也可交换，故先与哪一个作若尔当乘积都一样。}
-\BookMarginNoteText{33}{\textbf{后藤换位子定理}（\mbox{Gotô\textquoteright{}s} commutator theorem）的 \(SU(n)\) 情形。见 M. Gotô，\emph{J. Math. Soc. Japan} 1（1949），270–272。}
+\BookMarginNoteText{33}{\textbf{后藤换位子定理}（\mbox{Gotô\textquoteright{}s} commutator theorem）的 \(\mathrm{SU}(n)\) 情形。见 M. Gotô，\emph{J. Math. Soc. Japan} 1（1949），270–272。}
 \BookMarginNoteText{34}{\textbf{瑞利商}（Rayleigh quotient）。二次型在单位球面取值，等价于考察非零向量上的 \(q(\mathbf{x})/\|\mathbf{x}\|^2\)。其驻值是特征值。}
 \BookMarginNoteText{35}{同一实特征值、同一尺寸的块须成对出现，令复结构将每对块互相交换，其中一个方向带负号。非实共轭的块可直接用复坐标。必要性来自 \(\mathcal A-\lambda\mathcal E\) 的各次幂的核均为偶数维，核维数的差分给出各尺寸的块数。}
 \BookMarginNoteText{36}{对 \(f^{\mathbb C}\) 交换两个变量并取负号，所得复双线性型在实向量上仍等于 \(f\)。实向量在复化后仍张成全空间，故两个延拓相同。}
@@ -44,9 +44,9 @@
 \BookMarginNoteText{44}{取直线 \((s,0,0,0)\) 和平面 \((0,u,v,1)\)。它们的方向合起来张成前三个坐标方向，两者之间的位移添上第四个方向，故任何包含二者的仿射子空间都是四维的。}
 \BookMarginNoteText{45}{\textbf{奇异值分解}（singular value decomposition，SVD）。在证明中将正定因子写成 \(H=V\Sigma V^{\mathsf T}\)，则 \(G=U\Sigma V^{\mathsf T}\)，其中 \(U=DV\)。正的轴向伸缩因子就是可逆实方阵 \(G\) 的奇异值。}
 \BookMarginNoteText{46}{把矩阵写成 \(P=tI+H\)。无迹部分 \(H\) 的两个特征值是空间向量的长度及其相反数，所以 \(\det P\) 就是洛伦兹二次型。用 \(\det A=1\) 的矩阵作 \(P\mapsto APA^*\)，便保持厄米性与这个行列式。}
-\BookMarginNoteText{47}{作极分解 \(A=UP\)，则 \(U\in SU(2)\)、\(\det P=1\)。沿 \(UP^s\) 可将 \(A\) 连到 \(U\)，而 \(SU(2)\) 的第一列恰好参数化单位球面 \(S^3\)，故 \(U\) 又能连到单位矩阵。}
+\BookMarginNoteText{47}{作极分解 \(A=UP\)，则 \(U\in \mathrm{SU}(2)\)、\(\det P=1\)。沿 \(UP^s\) 可将 \(A\) 连到 \(U\)，而 \(\mathrm{SU}(2)\) 的第一列恰好参数化单位球面 \(S^3\)，故 \(U\) 又能连到单位矩阵。}
 \BookMarginNoteText{48}{任意复矩阵都可写成一个厄米矩阵加 \(i\) 倍的另一个厄米矩阵。与矩阵单位 \(E_{11}\) 可交换迫使 \(A\) 为对角矩阵，再与 \(E_{12}\) 可交换便迫使两个对角元相等。}
-\BookMarginNoteText{49}{把球面上的两点看作单位向量，各自扩充成一组规范正交基。将前一组基逐一映到后一组基得到正交变换，它恰将第一个单位向量送到第二个。}
+\BookMarginNoteText{49}{把球面上的两点看作单位向量，各自扩充成一组规范正交基。将前一组基逐一映到后一组基得到正交变换，它恰将第一个单位向量映到第二个。}
 \BookMarginNoteText{50}{在式 \eqref{book:equation:5:1:7:1} 中逐一取 \(\mathbf y=\mathbf e_i\)，得到线性方程组 \(Fx=-\varphi\)。有一解 \(x_0\) 时，全部中心由 \(x_0+\ker F\) 给出，坐标原点为 \(\dot o\)。}
 \BookMarginNoteText{51}{配方只能消去二次型非退化方向的线性项。核空间上的线性项平移后仍在。把核空间的第一根坐标轴沿其系数向量取，剩余线性项便只含一个坐标。}
 \BookMarginNoteText{52}{将 \(Q_1\) 限制到这条直线，得到次数至多为二的非零多项式。它已有两个不同的根，故这两个点就是全部交点。}

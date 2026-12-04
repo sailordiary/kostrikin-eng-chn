@@ -174,7 +174,7 @@ a = (a _ {1}, a _ {2}, \dots , a _ {n})
 \setcounter{subsection}{0}
 \subsection[\BookHeading{术语}{术语}]{术语}
 \label{book:subsection:1:3:1}
-\BookHangingLabel{0}{(2)}的系数记号既简明又方便。系数 \(a_{ij}\) 读作“\(a\) 下标 \(i\)、\(j\)”，例如 \(a_{12}\) 的两个下标要分别读作“一、二”，不能读作“十二”。这是第 \(i\) 个方程中第 \(j\) 个未知量 \(x_{j}\) 的系数。数 \(b_{i}\) 称为第 \(i\) 个方程的常数项。若 \(b_{i} = 0\) 对 \(i = 1, 2, \ldots, m\) 都成立，就称 (2) 为\Term{齐次线性方程组}{homogeneous linear system}。无论 \(b_{i}\) 取什么值，都把下列线性方程组
+式 \eqref{book:equation:1:3:2:1} 的系数记号既简明又方便。系数 \(a_{ij}\) 读作“\(a\) 下标 \(i\)、\(j\)”，例如 \(a_{12}\) 的两个下标要分别读作“一、二”，不能读作“十二”。这是第 \(i\) 个方程中第 \(j\) 个未知量 \(x_{j}\) 的系数。数 \(b_{i}\) 称为第 \(i\) 个方程的常数项。若 \(b_{i} = 0\) 对 \(i = 1, 2, \ldots, m\) 都成立，就称 (2) 为\Term{齐次线性方程组}{homogeneous linear system}。无论 \(b_{i}\) 取什么值，都把下列线性方程组
 \begin{equation*}\label{book:equation:1:3:2-sup-0:1}
 \begin{array}{l} a _ {1 1} x _ {1} + a _ {1 2} x _ {2} + \ldots + a _ {1 n} x _ {n} = 0, \\ a _ {2 1} x _ {1} + a _ {2 2} x _ {2} + \ldots + a _ {2 n} x _ {n} = 0, \\ \ldots \\ a _ {m 1} x _ {1} + a _ {m 2} x _ {2} + \ldots + a _ {m n} x _ {n} = 0 \end{array}\tag{\ensuremath{2^{0}}}
 \end{equation*}
@@ -677,7 +677,7 @@ f \colon \mathbb {R} \to \mathbb {R}, \qquad g \colon \mathbb {R} \to \mathbb {R
 \end{equation*}
 都按同一规则 \(x \rightarrow x^{2}\) 定义，却彼此不同。\(f\) 既非满射也非单射，\(g\) 是满射但非单射，\(h\) 则是双射。可见，指定定义域和陪域是定义映射或函数不可缺少的一步。
 
-\Term{恒等映射}{identity map} \(e_{X}: X \to X\) 把每个元素 \(x \in X\) 映为它自身。如果 \(X\) 是 \(Y\) 的子集，即 \(X \subset Y\)，有时要用到一种特别的映射，称作\Term{嵌入}{embedding} \(I: X \to Y\)。它把每个 \(x \in X\) 映为自身，只是把这个元素看作 \(Y\) 中的元素。若 \(f: X \to Y\) 与 \(g: X' \to Y'\) 满足 \(X \subset X'\)、\(Y \subset Y'\) 以及 \(\forall x \in X f(x) = g(x)\)，就把 \(f\) 称为 \(g\) 的限制，也把 \(g\) 称为 \(f\) 的延拓。例如，嵌入 \(I: X \to Y\) 就是恒等映射 \(e_{Y}: Y \to Y\) 的限制。
+\Term{恒等映射}{identity map} \(e_{X}: X \to X\) 把每个元素 \(x \in X\) 映为它自身。\footnote{译者注。中文数学口语里有时说「\(f\) 把 \(x\) 打到 \(y\)」，意思是 \(f(x)=y\)。英文常用 \emph{\(f\) sends \(x\) to \(y\)}。}如果 \(X\) 是 \(Y\) 的子集，即 \(X \subset Y\)，有时要用到一种特别的映射，称作\Term{嵌入}{embedding} \(I: X \to Y\)。它把每个 \(x \in X\) 映为自身，只是把这个元素看作 \(Y\) 中的元素。若 \(f: X \to Y\) 与 \(g: X' \to Y'\) 满足 \(X \subset X'\)、\(Y \subset Y'\) 以及 \(\forall x \in X f(x) = g(x)\)，就把 \(f\) 称为 \(g\) 的限制，也把 \(g\) 称为 \(f\) 的延拓。例如，嵌入 \(I: X \to Y\) 就是恒等映射 \(e_{Y}: Y \to Y\) 的限制。
 
 后面还会讨论多元函数。借助前面定义的集合 \(X\) 的笛卡尔幂 \(X^{n}\)，我们可以把\CJKglue
 \OriginalAnchor{037}%
@@ -1212,7 +1212,7 @@ s (n) = \frac {\sin (n \varphi / 2) \sin ((n + 1) \varphi / 2)}{\sin (\varphi / 
 
 若还需要理由，至少可以在相关学术文献和亚历山德罗夫（\BookOriginalScript{П. С. Александров}）的教材《解析几何讲义》（科学出版社，1968 年，第 767 页）中找到。
 
-下面求阶 \(|S_n|\)，也就是群 \(S_n\) 的元素数。可选取适当的置换 \(\sigma\)，把符号 1 送到任意一个像 \(\sigma(1)\)，恰有 \(n\) 种可能。固定 \(\sigma(1)\) 后，\(\sigma(2)\) 只能取剩下的 \(n - 1\) 个符号中的一个，因此不同的有序对 \(\sigma(1), \sigma(2)\) 共有 \((n - 1) + (n - 1) + \ldots + (n - 1) = n(n - 1)\) 个。相应地，\(\sigma(3)\) 有 \(n - 2\) 种选择，依此类推。给出 \(\sigma(1), \sigma(2), \ldots, \sigma(n)\) 的所有选法，也就是所有不同置换，恰有 \(n(n - 1) \ldots 2 \cdot 1 = n!\) 种。因此，
+下面求阶 \(|S_n|\)，也就是群 \(S_n\) 的元素数。符号 1 的像 \(\sigma(1)\) 可以是任意一个符号，共有 \(n\) 种可能。固定 \(\sigma(1)\) 后，\(\sigma(2)\) 只能取剩下的 \(n - 1\) 个符号中的一个，因此不同的有序对 \(\sigma(1), \sigma(2)\) 共有 \((n - 1) + (n - 1) + \ldots + (n - 1) = n(n - 1)\) 个。相应地，\(\sigma(3)\) 有 \(n - 2\) 种选择，依此类推。给出 \(\sigma(1), \sigma(2), \ldots, \sigma(n)\) 的所有选法，也就是所有不同置换，恰有 \(n(n - 1) \ldots 2 \cdot 1 = n!\) 种。因此，
 \begin{equation*}
 \operatorname{Card} S _ {n} = | S _ {n} | = n!.
 \end{equation*}
@@ -1301,7 +1301,7 @@ i & \pi(i) & \ldots & \pi^{l_k-2}(i) & \pi^{l_k-1}(i)\\
 \begin{equation}\label{book:equation:1:8:4:1}
 \pi = (1\,2\,3\,4\,5)(6\,7)(8) = (1\,2\,3\,4\,5)(6\,7).
 \end{equation}
-这种简写省去了关于固定点的信息。(1 2 3 4 5)(6 7) 可以看作\(S_{n}\)中的置换，其中\(n \geqslant 7\)可以任取。不过，一旦固定\(n\)，这个写法便没有歧义。
+这种简写省去了关于不动点的信息。(1 2 3 4 5)(6 7) 可以看作\(S_{n}\)中的置换，其中\(n \geqslant 7\)可以任取。不过，一旦固定\(n\)，这个写法便没有歧义。
 
 下面说明分解 \eqref{book:equation:1:8:3:1} 的唯一性。假设还有一个不相交轮换的乘积分解\(\pi = \alpha_{1}\alpha_{2}\ldots\alpha_{r}\)，并取一个符号\(i\)，使它在\(\pi\)作用下移动。那么\(\pi_{s}(i)\neq i\)和\(\alpha_{t}(i)\neq i\)分别只对\(\pi_{1},\ldots,\allowbreak \pi_{m}\)中的一个轮换和\(\alpha_{1},\ldots,\allowbreak \alpha_{r}\)中的一个轮换成立。于是\(\pi_{s}(i)=\pi(i)=\alpha_{t}(i)\)。假设已经知道
 \begin{equation}\label{book:equation:1:8:5:1}
@@ -1316,7 +1316,7 @@ i & \pi(i) & \ldots & \pi^{l_k-2}(i) & \pi^{l_k-1}(i)\\
 \pi_ {s} ^ {k + 1} (i) = \pi^ {k + 1} (i) = \alpha_ {t} ^ {k + 1} (i).
 \end{equation*}
 \OriginalParagraphAnchor{055}%
-因此，等式 \eqref{book:equation:1:8:5:1} 对所有\(k = 0, 1, 2, \ldots\)成立。只要知道轮换的各次幂把任意一个被移动的符号分别送到哪里，就能唯一确定这个轮换。故\(\pi_{s} = \alpha_{t}\)。接着对 \(m\) 或 \(r\) 作归纳。
+因此，等式 \eqref{book:equation:1:8:5:1} 对所有\(k = 0, 1, 2, \ldots\)成立。只要知道一个被移动的符号在轮换的各次幂下的像，就能唯一确定这个轮换。故\(\pi_{s} = \alpha_{t}\)。接着对 \(m\) 或 \(r\) 作归纳。
 
 我们由此证明了下面的定理。
 
@@ -1372,7 +1372,8 @@ j \mapsto j, \quad j \in \Omega \setminus \left\{i _ {1}, i _ {2}, \dots , i _ {
 \end{equation}
 对任意\(\alpha, \beta \in S_{n}\)成立。
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}1) 假设除 (6) 外，还有一个分解
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}\par\nopagebreak
+\BookHangingLabel{0}{1)}假设除 (6) 外，还有一个分解
 \begin{equation*}\label{book:equation:1:8:6-prime:1}
 \pi = \tau_1^{\prime}\tau_2^{\prime}\dots\tau_{k^{\prime}}^{\prime},\tag{\ensuremath{6^{\prime}}}
 \end{equation*}
@@ -1384,13 +1385,9 @@ e = \sigma_ {1} \sigma_ {2} \dots \sigma_ {m - 1} \sigma_ {m}, \quad m > 0,
 
 为此，只要说明怎样从 \eqref{book:equation:1:8:9:1} 出发，把 \(e\) 改写成 \(m-2\) 个对换的乘积。若 \(m\) 为奇数，反复这样做，最终只剩下一个对换\(\tau\)。但显然\(e \neq \tau\)。所以，关键是证明能把 \eqref{book:equation:1:8:9:1} 的因子数从 \(m\) 减到 \(m-2\)。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{1}
-\item 
-固定任意一个自然数\(s\)，满足\(1 \leqslant s \leqslant n\)，并且出现在\(\sigma_{2}, \ldots, \sigma_{m}\)中的某个对换里。具体地，设
-
-\end{enumerate}
+\begin{BookBodyList}[2]
+\item 固定任意一个自然数\(s\)，满足\(1 \leqslant s \leqslant n\)，并且出现在\(\sigma_{2}, \ldots, \sigma_{m}\)中的某个对换里。具体地，设
+\end{BookBodyList}
 \begin{equation*}
 e = \sigma_ {1} \dots \sigma_ {p - 1} \sigma_ {p} \sigma_ {p + 1} \dots \sigma_ {m},
 \end{equation*}
@@ -1416,13 +1413,9 @@ e = \sigma_ {1} \dots \sigma_ {p - 1} \sigma_ {p} \sigma_ {p + 1} \dots \sigma_ 
 \end{equation*}
 在情形 a) 下，目的已经达到。在情形 b) 至 d) 下，重复上述过程，将\(s\)的这次出现每次向左移一个位置。最终，或者落入情形 a)，或者到达最左端，成为\(e = \sigma_{1}^{\prime}\sigma_{2}^{\prime}\ldots\sigma_{m}^{\prime}\)，其中\(\sigma_{1}^{\prime} = (st^{\prime})\)，而\(s\)没有出现在\(\sigma_{2}^{\prime},\ldots,\allowbreak \sigma_{m}^{\prime}\)中。于是\(\sigma_{k}^{\prime}(s)=s\)对\(k>1\)成立，并且有\(s=e(s)=\sigma_{1}^{\prime}(s)=t^{\prime}\neq s\)。这个矛盾说明，在找到可以抵消的两个因子之前，向左移的过程不可能结束。因此\(\varepsilon_{\pi}\)与所选的分解无关。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{2}
-\item 
-若\(\alpha = \tau_1 \ldots \tau_k\)，\(\beta = \tau_{k+1} \ldots \tau_{k+l}\)，则\(\alpha\beta = \tau_1 \ldots \tau_k \tau_{k+1} \ldots \tau_{k+l}\)，因而\(\varepsilon_\alpha = (-1)^k\)，\(\varepsilon_\beta = (-1)^l\)，\(\varepsilon_{\alpha\beta} = (-1)^{k+l} = (-1)^k(-1)^l = \varepsilon_\alpha\varepsilon_\beta\)。\BookProofEnd{}
-
-\end{enumerate}
+\begin{BookBodyList}[3]
+\item 若\(\alpha = \tau_1 \ldots \tau_k\)，\(\beta = \tau_{k+1} \ldots \tau_{k+l}\)，则\(\alpha\beta = \tau_1 \ldots \tau_k \tau_{k+1} \ldots \tau_{k+l}\)，因而\(\varepsilon_\alpha = (-1)^k\)，\(\varepsilon_\beta = (-1)^l\)，\(\varepsilon_{\alpha\beta} = (-1)^{k+l} = (-1)^k(-1)^l = \varepsilon_\alpha\varepsilon_\beta\)。\BookProofEnd{}
+\end{BookBodyList}
 \BookStatementStart\BookStatementLabel{book:statement:1:8:definition:unnumbered:p57}{定义}\textbf{\BookStatementHead{definition}{定义}。}置换\(\pi \in S_{n}\)在\(\varepsilon_{\pi} = 1\)时称为偶置换，在\(\varepsilon_{\pi} = -1\)时称为奇置换。
 
 由定义可知，所有对换都是奇置换，而且\(\varepsilon_{e}=1\)。

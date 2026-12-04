@@ -829,19 +829,16 @@ A A ^ {- 1} = E = A ^ {- 1} A.
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:5}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}矩阵 \(A \in M_{n}(\mathbb{R})\) 可逆，当且仅当它非奇异。
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}1) 若 \(AB=E\)，则由定理 \ref{book:statement:2:3:theorem:3} 可得
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}\par\nopagebreak
+\BookHangingLabel{0}{1)}若 \(AB=E\)，则由定理 \ref{book:statement:2:3:theorem:3} 可得
 \begin{equation*}
 n = \operatorname{rank} E = \operatorname{rank} A B \leqslant \min \left\{\operatorname{rank} A, \operatorname{rank} B \right\} \leqslant n,
 \end{equation*}
 所以 \(A\) 的秩为 \(n\)。若 \(BA=E\)，按此顺序对乘积的秩作同样的估计即可。\footnote{译者注。原书的表述涵盖两种情形，但只写出了 \(AB=E\) 时的秩估计。若 \(BA=E\)，证明中只需用 \(BA\) 的秩替代 \(AB\) 的秩。}
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{1}
-\item 
-若 \(A\) 的秩为 \(n\)，则
-
-\end{enumerate}
+\begin{BookBodyList}[2]
+\item 若 \(A\) 的秩为 \(n\)，则
+\end{BookBodyList}
 \begin{equation*}
 \langle E ^ {(1)}, \dots , E ^ {(n)} \rangle = \mathbb {R} ^ {n} = \langle A ^ {(1)}, \dots , A ^ {(n)} \rangle ,
 \end{equation*}

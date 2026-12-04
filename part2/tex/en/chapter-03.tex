@@ -382,9 +382,9 @@ a_{i1}a_{j1}+a_{i2}a_{j2}+\ldots+a_{in}a_{jn}=
 1 & \IfLabel\quad i=j.
 \end{cases}\tag{15'}
 \end{equation*}
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:3:1:definition:7}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A square matrix \(A=(a_{ij})\) satisfying any one of the equivalent conditions \eqref{book:equation:3:1:15:1}, \eqref{book:equation:3:1:15-prime:1}, \eqref{book:equation:3:1:16:1}, and \eqref{book:equation:3:1:16-prime:1} is called \emph{orthogonal}. The set of all orthogonal matrices of order \(n\) is denoted by \(O(n)\).
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:3:1:definition:7}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} A square matrix \(A=(a_{ij})\) satisfying any one of the equivalent conditions \eqref{book:equation:3:1:15:1}, \eqref{book:equation:3:1:15-prime:1}, \eqref{book:equation:3:1:16:1}, and \eqref{book:equation:3:1:16-prime:1} is called \emph{orthogonal}. The set of all orthogonal matrices of order \(n\) is denoted by \(\mathrm{O}(n)\).
 
-It is easy to check directly (and we will return to this) that \(O(n)\) is a group. It is called the \emph{orthogonal group}. Now if \(A\) is any orthogonal matrix, the family of vectors \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\) obtained from the orthonormal basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) by formulas \eqref{book:equation:3:1:14:1} is also an orthonormal basis.
+It is easy to check directly (and we will return to this) that \(\mathrm{O}(n)\) is a group. It is called the \emph{orthogonal group}. Now if \(A\) is any orthogonal matrix, the family of vectors \((\mathbf{e}'_1,\ldots,\allowbreak \mathbf{e}'_n)\) obtained from the orthonormal basis \((\mathbf{e}_1,\ldots,\allowbreak \mathbf{e}_n)\) by formulas \eqref{book:equation:3:1:14:1} is also an orthonormal basis.
 
 This gives the following conclusion.
 
@@ -518,24 +518,24 @@ The operator \(\mathcal{J}\), which satisfies \(\mathcal{J}^2=-\mathcal{E}\), al
 
 \BookExerciseStart{3}{}{book:statement:3:1:exercise:3}Use Gram–Schmidt orthogonalization to prove that every nonsingular matrix \(A=(a_{ij})\in M_n(\mathbb{R})\) can be written as a product \(A=BC\) of an orthogonal matrix \(B\) and an upper triangular matrix \(C\) with \(\det C=\pm\det A\).\footnote{Translator’s note. The original printed \(\det B\) in place of \(\det C\).}
 
-\BookExerciseStart{4}{}{book:statement:3:1:exercise:4}The set \(M_n(\mathbb{R})\), viewed as an \(n^2\)-dimensional Euclidean space with the standard inner product, contains the group \(O(n)\) of orthogonal matrices defined by the \(n(n+1)/2\) relations \eqref{book:equation:3:1:15:1} or \eqref{book:equation:3:1:15-prime:1}. The group \(O(n)\) is the orthogonal group. Thus \(O(n)\) can be regarded as an “algebraic variety” of dimension \(n^2-n(n+1)/2=n(n-1)/2=\dim\mathfrak{o}(n)\), where \(\mathfrak{o}(n)\) is the vector space of skew-symmetric matrices of order \(n\). It is natural to expect a useful correspondence between the sets \(O(n)\) and \(\mathfrak{o}(n)\). The Cayley transform is an example of such a correspondence.\footnote{Translator’s note. The original gave the wrong inverse in \eqref{book:equation:3:1:18:1} and reversed the exclusion in \eqref{book:equation:3:1:19:1}. Solving \eqref{book:equation:3:1:18:1} gives \(A=-(E+K)^{-1}(E-K)\). The excluded matrices in \eqref{book:equation:3:1:19:1} have eigenvalue \(-1\).}
+\BookExerciseStart{4}{}{book:statement:3:1:exercise:4}The set \(M_n(\mathbb{R})\), viewed as an \(n^2\)-dimensional Euclidean space with the standard inner product, contains the group \(\mathrm{O}(n)\) of orthogonal matrices defined by the \(n(n+1)/2\) relations \eqref{book:equation:3:1:15:1} or \eqref{book:equation:3:1:15-prime:1}. The group \(\mathrm{O}(n)\) is the orthogonal group. Thus \(\mathrm{O}(n)\) can be regarded as an “algebraic variety” of dimension \(n^2-n(n+1)/2=n(n-1)/2=\dim\mathfrak{o}(n)\), where \(\mathfrak{o}(n)\) is the vector space of skew-symmetric matrices of order \(n\). It is natural to expect a useful correspondence between the sets \(\mathrm{O}(n)\) and \(\mathfrak{o}(n)\). The Cayley transform is an example of such a correspondence.\footnote{Translator’s note. The original gave the wrong inverse in \eqref{book:equation:3:1:18:1} and reversed the exclusion in \eqref{book:equation:3:1:19:1}. Solving \eqref{book:equation:3:1:18:1} gives \(A=-(E+K)^{-1}(E-K)\). The excluded matrices in \eqref{book:equation:3:1:19:1} have eigenvalue \(-1\).}
 
 \begin{equation}\label{book:equation:3:1:18:1}
 K=(E-A)^{-1}(E+A),\qquad A=-(E+K)^{-1}(E-K).
 \end{equation}
-\BookExerciseContinue{}Prove that if \(A\in O(n)\) and \(\det(E-A)\ne 0\), then \(K\in\mathfrak{o}(n)\). Conversely, each matrix \(K\in\mathfrak{o}(n)\) corresponds to an \(A\in O(n)\) with \(1\notin\operatorname{Spec}(A)\). This correspondence requires removing from the “algebraic variety” \(O(n)\) the “hypersurface” defined by \(\det(E-A)=0\).
+\BookExerciseContinue{}Prove that if \(A\in \mathrm{O}(n)\) and \(\det(E-A)\ne 0\), then \(K\in\mathfrak{o}(n)\). Conversely, each matrix \(K\in\mathfrak{o}(n)\) corresponds to an \(A\in \mathrm{O}(n)\) with \(1\notin\operatorname{Spec}(A)\). This correspondence requires removing from the “algebraic variety” \(\mathrm{O}(n)\) the “hypersurface” defined by \(\det(E-A)=0\).
 
 \BookExerciseContinue{}Another \emph{Cayley transform} is given by
 
 \begin{equation}\label{book:equation:3:1:19:1}
 K=(E+A)^{-1}(E-A),\qquad A=(E+K)^{-1}(E-K),
 \end{equation}
-\BookExerciseContinue{}where we must remove from \(O(n)\) the “hypersurface” given by \(\det(A+E)=0\), or equivalently the orthogonal matrices with \(-1\in\operatorname{Spec}(A)\).
+\BookExerciseContinue{}where we must remove from \(\mathrm{O}(n)\) the “hypersurface” given by \(\det(A+E)=0\), or equivalently the orthogonal matrices with \(-1\in\operatorname{Spec}(A)\).
 
 \OriginalAnchor{117}%
 \BookExerciseContinue{}Verify that the correspondence \eqref{book:equation:3:1:19:1} holds.
 
-\BookExerciseStart{5}{}{book:statement:3:1:exercise:5}Verify that the orthogonal matrices obtained from skew-symmetric matrices by the Cayley transforms \eqref{book:equation:3:1:18:1} and \eqref{book:equation:3:1:19:1} have determinants \((-1)^n\) and \(1\), respectively. The group of all determinant-one orthogonal matrices is denoted by \(SO(n)\).\footnote{Translator’s note. The original gave determinant \(1\) for both transforms. Transposition gives \(\det(E-K)=\det(E+K)\), and the minus sign in \eqref{book:equation:3:1:18:1} gives the factor \((-1)^n\). The image of \eqref{book:equation:3:1:19:1} consists of the elements of \(SO(n)\) without eigenvalue \(-1\).}
+\BookExerciseStart{5}{}{book:statement:3:1:exercise:5}Verify that the orthogonal matrices obtained from skew-symmetric matrices by the Cayley transforms \eqref{book:equation:3:1:18:1} and \eqref{book:equation:3:1:19:1} have determinants \((-1)^n\) and \(1\), respectively. The group of all determinant-one orthogonal matrices is denoted by \(\mathrm{SO}(n)\).\footnote{Translator’s note. The original gave determinant \(1\) for both transforms. Transposition gives \(\det(E-K)=\det(E+K)\), and the minus sign in \eqref{book:equation:3:1:18:1} gives the factor \((-1)^n\). The image of \eqref{book:equation:3:1:19:1} consists of the elements of \(\mathrm{SO}(n)\) without eigenvalue \(-1\).}
 
 \BookExerciseStart{6}{}{book:statement:3:1:exercise:6}Prove that the characteristic polynomial \(\chi_A(t)\) of an orthogonal \(n\times n\) matrix \(A\) has the following property.
 
@@ -794,19 +794,19 @@ The general definition of a group now gives the following theorem.
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:2:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{The following statements hold.}
 
-\BookHangingLabel{0}{i)}\emph{All unitary matrices of order \(n\) are elements of the (unitary) group \(U(n)\).}
+\BookHangingLabel{0}{i)}\emph{All unitary matrices of order \(n\) are elements of the (unitary) group \(\mathrm{U}(n)\).}
 
-\BookHangingLabel{0}{ii)}\emph{The unitary group \(U(n)\) contains as a subgroup the (orthogonal) group \(O(n)\), which consists of the real orthogonal matrices of order \(n\).}
+\BookHangingLabel{0}{ii)}\emph{The unitary group \(\mathrm{U}(n)\) contains as a subgroup the (orthogonal) group \(\mathrm{O}(n)\), which consists of the real orthogonal matrices of order \(n\).}
 
-\BookHangingLabel{0}{iii)}\emph{The orthogonal (respectively, unitary) matrices with determinant \(1\) form the special orthogonal group \(SO(n)\) (respectively, the special unitary group \(SU(n)\)).}
+\BookHangingLabel{0}{iii)}\emph{The orthogonal (respectively, unitary) matrices with determinant \(1\) form the special orthogonal group \(\mathrm{SO}(n)\) (respectively, the special unitary group \(\mathrm{SU}(n)\)).}
 
 \emph{Thus}
 
 \begin{equation*}
-SO(n)=O(n)\cap\mathrm{SL}(n,\mathbb{R})\subset SU(n)=U(n)\cap\mathrm{SL}(n,\mathbb{C}).
+\mathrm{SO}(n)=\mathrm{O}(n)\cap\mathrm{SL}(n,\mathbb{R})\subset \mathrm{SU}(n)=\mathrm{U}(n)\cap\mathrm{SL}(n,\mathbb{C}).
 \end{equation*}
 \OriginalAnchor{123}
-More generally, one could readily define the orthogonal group \(O(n,\mathfrak{K})\) over an arbitrary field \(\mathfrak{K}\), as well as the unitary group \(U(n,\mathfrak{K})\) over any field \(\mathfrak{K}\) that admits an analogue of complex conjugation \(\alpha\mapsto\overline{\alpha}\).
+More generally, one could readily define the orthogonal group \(\mathrm{O}(n,\mathfrak{K})\) over an arbitrary field \(\mathfrak{K}\), as well as the unitary group \(\mathrm{U}(n,\mathfrak{K})\) over any field \(\mathfrak{K}\) that admits an analogue of complex conjugation \(\alpha\mapsto\overline{\alpha}\).
 
 \refstepcounter{subsection}\label{book:subsection:3:2:5}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Normed vector spaces.}{5. Normed vector spaces.}}
@@ -913,7 +913,7 @@ The linear structure makes it possible to define a notion of convergence for a s
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
 \begin{BookExercises}
-\BookExerciseStart{1}{}{book:statement:3:2:exercise:1}The formula \(\mathbb{C}O(n)=\{A\in M_n(\mathbb{C})\mid{}^{t}A\cdot A=E\}\) defines the complex orthogonal group. Clearly \(O(n)\subset\mathbb{C}O(n)\) and \(SO(n)\subset S\mathbb{C}O(n)\) (the subgroups of \(O(n)\) and \(\mathbb{C}O(n)\) consisting of elements with determinant \(1\)). Can we assert the inclusions \(\mathbb{C}O(n)\subset U(n)\) and \(S\mathbb{C}O(n)\subset U(n)\) by analogy with Theorem \ref{book:statement:3:2:theorem:2}?
+\BookExerciseStart{1}{}{book:statement:3:2:exercise:1}The formula \(\mathbb{C}\mathrm{O}(n)=\{A\in M_n(\mathbb{C})\mid{}^{t}A\cdot A=E\}\) defines the complex orthogonal group. Clearly \(\mathrm{O}(n)\subset\mathbb{C}\mathrm{O}(n)\) and \(\mathrm{SO}(n)\subset \mathrm{S}\mathbb{C}\mathrm{O}(n)\) (the subgroups of \(\mathrm{O}(n)\) and \(\mathbb{C}\mathrm{O}(n)\) consisting of elements with determinant \(1\)). Can we assert the inclusions \(\mathbb{C}\mathrm{O}(n)\subset \mathrm{U}(n)\) and \(\mathrm{S}\mathbb{C}\mathrm{O}(n)\subset \mathrm{U}(n)\) by analogy with Theorem \ref{book:statement:3:2:theorem:2}?
 
 \BookExerciseStart{2}{}{book:statement:3:2:exercise:2}For \(n\geqslant2\), show that the metrics \(d_1\) and \(d_2\) of subsection \ref{book:subsection:3:2:5} cannot be induced by any inner product on \(\mathbb{R}^n\) (and likewise on \(\mathbb{C}^n\)).\footnote{Translator’s note. The original omitted the restriction on dimension. In dimension one both metrics are the usual distance.}
 
@@ -1135,7 +1135,7 @@ This proves the following theorem.
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:3:3:theorem:5}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{A linear operator on a finite-dimensional vector space \(V\) with the metric induced by its inner product is an isometry on \(V\) if and only if it is unitary.}\footnote{Translator’s note. The original omitted both the finite-dimensional hypothesis and the requirement that the metric come from the inner product. The unilateral shift on \(\ell^2\) preserves the norm but is not surjective.}
 
-The unitary operators on \(V\), or equivalently the isometries, form a group, the \emph{unitary group} \(U(n)\) when \(\mathfrak{K}=\mathbb{C}\) and the \emph{orthogonal group} \(O(n)\) when \(\mathfrak{K}=\mathbb{R}\). We already know this fact in matrix terms (Theorem \ref{book:statement:3:2:theorem:2} of § \ref{book:section:3:2}). The situation is the same as for the group \(GL(n,\mathfrak{K})\). We can speak of a group of matrices or of the group \(\operatorname{Aut}(V)\) of automorphisms of \(V\). Isometries are automorphisms that preserve the metric.
+The unitary operators on \(V\), or equivalently the isometries, form a group, the \emph{unitary group} \(\mathrm{U}(n)\) when \(\mathfrak{K}=\mathbb{C}\) and the \emph{orthogonal group} \(\mathrm{O}(n)\) when \(\mathfrak{K}=\mathbb{R}\). We already know this fact in matrix terms (Theorem \ref{book:statement:3:2:theorem:2} of § \ref{book:section:3:2}). The situation is the same as for the group \(\mathrm{GL}(n,\mathfrak{K})\). We can speak of a group of matrices or of the group \(\operatorname{Aut}(V)\) of automorphisms of \(V\). Isometries are automorphisms that preserve the metric.
 
 \refstepcounter{subsection}\label{book:subsection:3:3:3}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Canonical form of Hermitian operators.}{3. Canonical form of Hermitian operators.}}
@@ -1700,7 +1700,7 @@ But if \(\mathcal{Q}\) commutes with \(\mathcal{P}^2\), then \(\mathcal{Q}\) com
 \subsubsection*{Exercises}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{Exercises}{Exercises}}
 \begin{BookExercises}
-\BookExerciseStart{1}{}{book:statement:3:3:exercise:1}When can a unitary \(n\times n\) matrix \(A\) be written as a (multiplicative) commutator \(A=XYX^{-1}Y^{-1}\) with unitary matrices \(X\) and \(Y\)? The condition \(\det A=1\) is clearly necessary. Prove that it is also sufficient. In other words, every element of the group \(SU(n)\) is a commutator.
+\BookExerciseStart{1}{}{book:statement:3:3:exercise:1}When can a unitary \(n\times n\) matrix \(A\) be written as a (multiplicative) commutator \(A=XYX^{-1}Y^{-1}\) with unitary matrices \(X\) and \(Y\)? The condition \(\det A=1\) is clearly necessary. Prove that it is also sufficient. In other words, every element of the group \(\mathrm{SU}(n)\) is a commutator.
 
 \BookExerciseStart{2}{}{book:statement:3:3:exercise:2}A \emph{Jacobi matrix} is a real matrix of the form
 

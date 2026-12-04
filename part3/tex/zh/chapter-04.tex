@@ -130,29 +130,22 @@ f (X) = (X - c _ {1}) \dots (X - c _ {k}) g _ {1} (X) \dots g _ {s} (X)
 
 定理 \ref{book:statement:4:1:theorem:3} 的证明中有多处可以任意选择，因而它并未说明多项式 \(f\) 的分裂域是否唯一。分裂域实际上在同构意义下唯一，这将在下一章证明。现在先来看几个分裂域的例子。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-二次域 \(\mathbb{Q}(\sqrt{d})\) 是多项式 \(X^{2}-d\) 的分裂域。
+\begin{BookBodyList}
+\item 二次域 \(\mathbb{Q}(\sqrt{d})\) 是多项式 \(X^{2}-d\) 的分裂域。
 
-\item 
-在 \(Z_{2}\) 上添入 \(\theta\)，即不可约多项式 \(X^{2} + X + 1\) 的一个根，就得到域 \(Z_{2}(\theta) = \{0, 1, \theta, 1 + \theta\}\)，它有四个\CJKglue
+\item 在 \(Z_{2}\) 上添入 \(\theta\)，即不可约多项式 \(X^{2} + X + 1\) 的一个根，就得到域 \(Z_{2}(\theta) = \{0, 1, \theta, 1 + \theta\}\)，它有四个\CJKglue
 \OriginalAnchor{147}%
 元素，既同构于域 \(Z_{2}[X]/(X^{2} + X + 1)\)，也同构于 [IA I，第 4 章第 3 节第 5 小节] 中的域 \(GF(4)\)。注意，
-
-\end{enumerate}
+\end{BookBodyList}
 \begin{equation*}
 X ^ {2} + X + 1 = (X - \theta) (X - \theta^ {2}),
 \end{equation*}
 即 \(Z_{2}(\theta)\) 是多项式 \(X^{2} + X + 1\) 的分裂域。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{2}
-\item 
-多项式 \(X^{2}+1\) 在 \(\mathbb{R}\) 上不可约，此时分裂域为 \(\mathbb{C}\)。它在其他一些域上也不可约，例如 \(Z_{3}\)。设 \(\theta^{2}=-1\)，也可以把 \(\theta=X+(X^{2}+1)Z_{3}[X]\) 看成剩余类域 \(Z_{3}[X]/(X^{2}+1)\) 中的元素。因为 \(X^{2}+1=(X-\theta)(X-\theta^{3})\)，所以 \(Z_{3}(\theta)=\{a+b\theta\mid a,b\in Z_{3}\}\) 是 \(X^{2}+1\) 在 \(Z_{3}\) 上的分裂域。
+\begin{BookBodyList}[3]
+\item 多项式 \(X^{2}+1\) 在 \(\mathbb{R}\) 上不可约，此时分裂域为 \(\mathbb{C}\)。它在其他一些域上也不可约，例如 \(Z_{3}\)。设 \(\theta^{2}=-1\)，也可以把 \(\theta=X+(X^{2}+1)Z_{3}[X]\) 看成剩余类域 \(Z_{3}[X]/(X^{2}+1)\) 中的元素。因为 \(X^{2}+1=(X-\theta)(X-\theta^{3})\)，所以 \(Z_{3}(\theta)=\{a+b\theta\mid a,b\in Z_{3}\}\) 是 \(X^{2}+1\) 在 \(Z_{3}\) 上的分裂域。
+\end{BookBodyList}
 
-\end{enumerate}
 顺带一提，\(Z_{3}(\theta)\) 与下列矩阵所组成的域同构。矩阵形如 \(\begin{pmatrix}a&b\\-b&a\end{pmatrix}\)，其中 \(a,b\in Z_3\)，见 [IA I，第 4 章第 3 节习题 11]。相应的映射为
 \begin{equation*}
 a + b \theta \mapsto a \left(\begin{array}{c c} 1 & 0 \\ 0 & 1 \end{array}\right) + b \left(\begin{array}{c c} 0 & 1 \\ - 1 & 0 \end{array}\right).
@@ -163,13 +156,9 @@ a + b \theta \mapsto a \left(\begin{array}{c c} 1 & 0 \\ 0 & 1 \end{array}\right
 \end{equation*}
 即域 \(Z_{3}(\theta)\) 的乘法群是循环群，自然也是阿贝尔群。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{3}
-\item 
-由艾森斯坦判别法，多项式 \(X^{3}-2\) 在 \(\mathbb Q\) 上不可约。因为它含有非实根，所以 \(\mathbb{Q}(\sqrt[3]{2})\) 无法成为分裂域。\(X^{3}-2\) 的分裂域是 \(\mathbb{Q}(\sqrt[3]{2},\varepsilon)\)，其中 \(\varepsilon\) 是本原三次单位根。
-
-\end{enumerate}
+\begin{BookBodyList}[4]
+\item 由艾森斯坦判别法，多项式 \(X^{3}-2\) 在 \(\mathbb Q\) 上不可约。因为它含有非实根，所以 \(\mathbb{Q}(\sqrt[3]{2})\) 无法成为分裂域。\(X^{3}-2\) 的分裂域是 \(\mathbb{Q}(\sqrt[3]{2},\varepsilon)\)，其中 \(\varepsilon\) 是本原三次单位根。
+\end{BookBodyList}
 \begin{equation*}
 X ^ {3} - 2 = \left(X - \sqrt [ 3 ]{2}\right) \left(X - \varepsilon \sqrt [ 3 ]{2}\right) \left(X - \varepsilon^ {2} \sqrt [ 3 ]{2}\right).
 \end{equation*}
@@ -629,27 +618,19 @@ x (v + U) = x v + U.
 
 第 \ref{book:chapter:1} 章已经讨论过形如 M3) 和 M4) 的公理，第 \ref{book:chapter:3} 章关于群表示的讨论也涉及 M1)、M3) 和 M4)。因此下面的 \(K\)-模例子读者或许并不陌生，但不妨把它们放在一起比较。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-每个阿贝尔群 \(A\) 都是 \(Z\)-模。具体来说，映射 \((n,a)\mapsto na\) 从 \(Z\times A\) 到 \(A\)，满足公理 M1)–M4)。把阿贝尔群视为 \(Z\) 上的模很有用。第 \ref{book:chapter:2} 章描述有限生成阿贝尔群时，事实上已经借用了模的整套术语。
+\begin{BookBodyList}
+\item 每个阿贝尔群 \(A\) 都是 \(Z\)-模。具体来说，映射 \((n,a)\mapsto na\) 从 \(Z\times A\) 到 \(A\)，满足公理 M1)–M4)。把阿贝尔群视为 \(Z\) 上的模很有用。第 \ref{book:chapter:2} 章描述有限生成阿贝尔群时，事实上已经借用了模的整套术语。
 
-\item 
-每个阿贝尔群 \(A\) 都是其自同态环 \(\operatorname{End}A\) 上的模。按定义，\(\operatorname{End}A\) 由满足加法条件的映射 \(\varphi: A \longrightarrow A\) 组成，即要求 \(\varphi(a + a') = \varphi(a) + \varphi(a')\)。\(\operatorname{End}A\) 上的加法和乘法自然定义如下。
-
-\end{enumerate}
+\item 每个阿贝尔群 \(A\) 都是其自同态环 \(\operatorname{End}A\) 上的模。按定义，\(\operatorname{End}A\) 由满足加法条件的映射 \(\varphi: A \longrightarrow A\) 组成，即要求 \(\varphi(a + a') = \varphi(a) + \varphi(a')\)。\(\operatorname{End}A\) 上的加法和乘法自然定义如下。
+\end{BookBodyList}
 \begin{equation*}
 \begin{array}{c} (\varphi + \psi) (a) = \varphi (a) + \psi (a), \qquad (\varphi \psi) (a) = \varphi (\psi (a)), \\ 1 (x) = x, \quad 0 (x) = 0. \end{array}
 \end{equation*}
 显然，映射 \((\varphi, a) \mapsto \varphi(a)\) 从 \(\operatorname{End}(A)\times A\) 到 \(A\)，使 \(A\) 成为 \(\operatorname{End}A\)-模。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{2}
-\item 
-向量空间 \(V\) 若以 \(P\) 为底域，自然是 \(P\)-模。若还给定线性算子 \(\mathcal{A}: V \longrightarrow V\)，就可以把 \(V\) 变成模 \(V_{\mathcal{A}}\)，底环为多项式环 \(P[X]\)。作用规定如下。
-
-\end{enumerate}
+\begin{BookBodyList}[3]
+\item 向量空间 \(V\) 若以 \(P\) 为底域，自然是 \(P\)-模。若还给定线性算子 \(\mathcal{A}: V \longrightarrow V\)，就可以把 \(V\) 变成模 \(V_{\mathcal{A}}\)，底环为多项式环 \(P[X]\)。作用规定如下。
+\end{BookBodyList}
 \begin{equation*}
 f (X) v = f (\mathcal {A}) v = \alpha_ {0} v + \alpha_ {1} \mathcal {A} v + \dots + \alpha_ {k} \mathcal {A} ^ {k} v
 \end{equation*}
@@ -660,16 +641,12 @@ f (X) v = f (\mathcal {A}) v = \alpha_ {0} v + \alpha_ {1} \mathcal {A} v + \dot
 \end{equation*}
 这就是多项式环的泛性质。\(V_{\mathcal A}\) 的子模就是 \(A\)-不变子空间。同一个向量空间 \(V\) 上的不同线性算子，一般会给出不同构的 \(P[X]\)-模。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{3}
-\item 
-左理想 \(J\) 若属于环 \(K\)，自然是一个 \(K\)-模。作用是 \((x,y)\mapsto xy\)，其中 \(x\in K\)、\(y\in J\)，由 \(K\) 的乘法给出。若 \(J=K\)，则把环 \(K\) 视为它自身上的模 \({}_K K\)。把 \(K\) 看成模，能得到不少结果。
+\begin{BookBodyList}[4]
+\item 左理想 \(J\) 若属于环 \(K\)，自然是一个 \(K\)-模。作用是 \((x,y)\mapsto xy\)，其中 \(x\in K\)、\(y\in J\)，由 \(K\) 的乘法给出。若 \(J=K\)，则把环 \(K\) 视为它自身上的模 \({}_K K\)。把 \(K\) 看成模，能得到不少结果。
 
-\item 
-回到上例，构造商模 \(K/J = \{y + J \mid y \in K\}\)。按一般定义，\((x, y + J) \mapsto xy + J\) 给出 \(K\) 在 \(K/J\) 上的作用。注意，自然满同态 \(\pi : K \longrightarrow K/J\) 作为 \(K\)-模同态，满足 \(\pi(xy) = xy + J = x(y + J) = x\pi(y)\)。若 \(J\) 为双边理想，则 \(K/J\) 是环，\(\pi\) 是环同态，且 \(\pi(xy) = \pi(x)\pi(y)\)。
+\item 回到上例，构造商模 \(K/J = \{y + J \mid y \in K\}\)。按一般定义，\((x, y + J) \mapsto xy + J\) 给出 \(K\) 在 \(K/J\) 上的作用。注意，自然满同态 \(\pi : K \longrightarrow K/J\) 作为 \(K\)-模同态，满足 \(\pi(xy) = xy + J = x(y + J) = x\pi(y)\)。若 \(J\) 为双边理想，则 \(K/J\) 是环，\(\pi\) 是环同态，且 \(\pi(xy) = \pi(x)\pi(y)\)。
+\end{BookBodyList}
 
-\end{enumerate}
 任意交集 \(\bigcap_{i} V_{i}\)，其中 \(V_{i} \subset V\) 都是 \(K\)-子模，仍是 \(V\) 的子模。特别地，所有含有给定集合 \(T \subset V\) 的子模之交，是子模 \(\langle T \rangle\)。它由 \(T\) 生成，由所有形如 \(x_{1}t_{1} + \ldots + x_{s}t_{s}\) 的元素组成，其中 \(x_{i} \in K\)、\(t_{i} \in T\)。顺便指出，若非零元素 \(t_{1}, \ldots, t_{s} \in V\) 在 \(K\) 上线性相关，是指存在关系式 \(x_{1}t_{1} + \ldots + x_{s}t_{s} = 0\)，且各 \(x_{i}\) 不全为零。由一族 \(\{V_{1}, \ldots, V_{m}\}\) 生成的子模称为各子模 \(V_{i}\) 的和，照常记作 \(\sum_{i} V_{i} = V_{1} + \ldots + V_{m}\)。
 
 模 \(V\) 若在 \(K\) 上由一个元素 \(v\) 生成，就称为\emph{循环模}。它形如 \(V = Kv = \{xv \mid x \in K\}\)，其中 \(v \in V\)，与群论中的循环群类似。尤其是循环模 \({}_K K = K \cdot 1\)（见例 4），相当于群 \((\mathbb{Z}, +)\)。
@@ -754,7 +731,7 @@ V = V _ {1} + \dots + V _ {n} \quad \text{ 且 } \quad V _ {i} \cap \sum_ {j \ne
 
 \BookHangingLabel{0}{iv)}\(V = K v_{1} \oplus \ldots \oplus K v_{n}\) 是直和，且 \(\operatorname{Ann}(v_i)=0\)。
 
-\BookHangingLabel{0}{v)}\(V \cong_{K} K \oplus \ldots \oplus_{K} K\) 是 \(n\) 个 \({}_K K\) 的直和，且同构将给定的生成元依次送到各分量的标准生成元。因此，秩 \(n\) 的自由 \(K\)-模选取基 \(\{v_1, \ldots, v_n\}\)，同构于模 \(K^n\)。它的元素是长度为 \(n\) 的行 \((x_1, \ldots, x_n)\)，其中 \(x_i \in K\)。\footnote{\label{trnote:free-module-isomorphism-respects-specified-basis}译者注。条件 v) 须说明同构与给定生成元相容。只有抽象同构，无法推出这组元素是基。}
+\BookHangingLabel{0}{v)}\(V \cong_{K} K \oplus \ldots \oplus_{K} K\) 是 \(n\) 个 \({}_K K\) 的直和，且同构将给定的生成元依次映到各分量的标准生成元。因此，秩 \(n\) 的自由 \(K\)-模选取基 \(\{v_1, \ldots, v_n\}\)，同构于模 \(K^n\)。它的元素是长度为 \(n\) 的行 \((x_1, \ldots, x_n)\)，其中 \(x_i \in K\)。\footnote{\label{trnote:free-module-isomorphism-respects-specified-basis}译者注。条件 v) 须说明同构与给定生成元相容。只有抽象同构，无法推出这组元素是基。}
 
 证明与 \mbox{[IA II]} 对域上向量空间所作的论证类似，只须注意 \(K\) 可能不交换，或含有不可逆元素。\BookProofEnd{}
 
@@ -890,30 +867,22 @@ u _ {1} f _ {1} + u _ {2} f _ {2} + \dots + u _ {r} f _ {r} = 1\tag{*}
 
 下面给出几个结合代数的例子。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-域扩张 \(F \supset P\) 若在 \(P\) 上的次数 \([F : P]\) 有限，就是 \(P\) 上的有限维含幺交换结合代数，且 \(\dim_{P} F = [F : P]\)。
+\begin{BookBodyList}
+\item 域扩张 \(F \supset P\) 若在 \(P\) 上的次数 \([F : P]\) 有限，就是 \(P\) 上的有限维含幺交换结合代数，且 \(\dim_{P} F = [F : P]\)。
 
-\item 
-多项式环 \(K = P[X_{1}, \ldots, X_{n}]\)，其中系数来自域 \(P\)，自然成为 \(P\) 上的无限维交换结合代数。注意，
-
-\end{enumerate}
+\item 多项式环 \(K = P[X_{1}, \ldots, X_{n}]\)，其中系数来自域 \(P\)，自然成为 \(P\) 上的无限维交换结合代数。注意，
+\end{BookBodyList}
 \begin{equation*}
 K = K _ {0} \oplus K _ {1} \oplus K _ {2} \oplus \dots
 \end{equation*}
 是有限维向量子空间 \(K_{m}\) 的直和，每个子空间由次数为 \(m(K_{0}=P)\) 的齐次多项式组成，而且 \(K_{i}K_{j}\subset K_{i+j}\)。这样的代数称为\emph{分次代数}。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{2}
-\item 
-交换代数 \(X_{\mathbb{C}}(G)\) 的单位元为 \(\chi_{1}\)，它由有限群 \(G\) 的全部特征标在 \(C\) 上生成，维数 \(r\) 等于 \(G\) 的共轭类数。
+\begin{BookBodyList}[3]
+\item 交换代数 \(X_{\mathbb{C}}(G)\) 的单位元为 \(\chi_{1}\)，它由有限群 \(G\) 的全部特征标在 \(C\) 上生成，维数 \(r\) 等于 \(G\) 的共轭类数。
 
-\item 
-环 \(M_{n}(P)\) 由 \(n\) 阶方阵组成，矩阵元素都在域 \(P\) 中。这个代数的维数为 \(n^{2}\)，这是在底域 \(P\) 上计算的。基元素 \(\{E_{ij} \mid i, j = 1, 2, \ldots, n\}\)（属于代数 \(M_{n}(P)\)）按规则 \(E_{ik}E_{lj} = \delta_{kl}E_{ij}\) 相乘。由 [IA I，第 2 章第 3 节定理 4]，中心为 \(Z(M_{n}(P)) = \{\lambda E\} \cong P\)。
+\item 环 \(M_{n}(P)\) 由 \(n\) 阶方阵组成，矩阵元素都在域 \(P\) 中。这个代数的维数为 \(n^{2}\)，这是在底域 \(P\) 上计算的。基元素 \(\{E_{ij} \mid i, j = 1, 2, \ldots, n\}\)（属于代数 \(M_{n}(P)\)）按规则 \(E_{ik}E_{lj} = \delta_{kl}E_{ij}\) 相乘。由 [IA I，第 2 章第 3 节定理 4]，中心为 \(Z(M_{n}(P)) = \{\lambda E\} \cong P\)。
+\end{BookBodyList}
 
-\end{enumerate}
 若 \(P\) 上含幺结合代数 \(A\) 满足 \(Z(A) \cong P\)，并且它的双边理想只有 0 与 \(A\)，则称 \(A\) 为 \(P\) 上的\emph{中心单代数}。
 
 \BookStatementStart\BookNumberedStatement{proposition}{book:statement:4:4:proposition:1}\textbf{\BookStatementHead{result}{命题 \BookStatementValue}。} \(M_{n}(P)\) 是中心单代数。
@@ -1324,18 +1293,14 @@ N _ {s} = \frac {\prod_ {i} | \mathcal {K} _ {i} |}{| G |} \sum_ {\chi} \frac {\
 
 \BookStatementStart\BookStatementLabel{book:statement:4:4:remark:unnumbered:p182}{注}\textbf{\BookStatementHead{neutral}{注}。}设 \(A\) 是域 \(P\) 上任意维数的代数，允许它非结合。对任意三个元素 \(x, y, z \in A\)，定义它们的\emph{结合子}为 \((x, y, z) = (xy)z - x(yz)\)。给结合子或其他表达式指定不同的恒等式，就得到不同种类的代数。这样的代数类也称原始类或簇。例如，
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-结合代数满足 \((x,y,z) = 0\)。
+\begin{BookBodyList}
+\item 结合代数满足 \((x,y,z) = 0\)。
 
-\item 
-交错代数满足 \((x, x, y) = 0 = (y, x, x)\)。
+\item 交错代数满足 \((x, x, y) = 0 = (y, x, x)\)。
 
-\item 
-若尔当代数满足 \((x, y, x^{2}) = 0\)，且 \(xy - yx = 0\)。
+\item 若尔当代数满足 \((x, y, x^{2}) = 0\)，且 \(xy - yx = 0\)。
+\end{BookBodyList}
 
-\end{enumerate}
 用这种公理化的方法，还能得到许多别的代数类。不过，许多非结合代数是从代数学以外的实际问题中自然产生的。若尔当代数与李代数就是突出的例子。如 \mbox{[IA II]} 所述，前者经物理学家帕斯夸尔·约当\BookOriginalName{Pascual Jordan}的研究，从量子力学进入数学。后者最初用于在一定条件下描述拓扑群的局部结构，创立者索菲斯·李是十九世纪最杰出的数学家之一。本书已经提到李代数，下一节还会继续讨论。
 
 \subsubsection*{习题}

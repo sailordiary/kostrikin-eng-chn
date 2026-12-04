@@ -10,7 +10,7 @@
  M^{-1}K\longrightarrow\operatorname{Frac}(K/\mathfrak p),\qquad
  a/b\longmapsto \bar a/\bar b.
 \]
-若两分式在局部化中相等，则有 \(u(ab'-a'b)=0\) 对某个 \(u\in M\) 成立；模 \(\mathfrak p\) 后 \(\bar u\ne0\)，故两像相等。此同态的核由分子属于 \(\mathfrak p\) 的分式构成，是极大理想 \(\mathfrak m_{\mathfrak p}\)。核外分式满足 \(a\in M\)，所以有逆元 \(b/a\)。这证明极大理想唯一。自然映射将 \(a\) 送到 \(a/1\)，故 \(\iota^{-1}(\mathfrak m_{\mathfrak p})=\mathfrak p\)，无须假设 \(\iota\) 为单射。
+若两分式在局部化中相等，则有 \(u(ab'-a'b)=0\) 对某个 \(u\in M\) 成立；模 \(\mathfrak p\) 后 \(\bar u\ne0\)，故两像相等。此同态的核由分子属于 \(\mathfrak p\) 的分式构成，是极大理想 \(\mathfrak m_{\mathfrak p}\)。核外分式满足 \(a\in M\)，所以有逆元 \(b/a\)。这证明极大理想唯一。自然映射将 \(a\) 映到 \(a/1\)，故 \(\iota^{-1}(\mathfrak m_{\mathfrak p})=\mathfrak p\)，无须假设 \(\iota\) 为单射。
 
 \BookWorkedSolution{4.2.1}
 若 \(p\) 不可约，由唯一分解性，\(p\mid ab\) 蕴涵 \(p\mid a\) 或 \(p\mid b\)。又 \(p\) 非单位，所以 \(K/pK\) 非零，且无非零零因子，是整环。反过来，若 \(K/pK\) 是整环，则 \(p\) 非单位，且从 \(p=ab\) 得 \(a\in pK\) 或 \(b\in pK\)。例如 \(a=pc\) 时，由 \(p=pcb\) 与 \(p\ne0\) 可消去 \(p\)，得到 \(cb=1\)。这正是不可约性。
@@ -111,7 +111,7 @@
 \(\left(\begin{smallmatrix}f_1&f_2\\-v&u\end{smallmatrix}\right)\)；若 \(n=1\)，在欧几里得整环 \(P[X_1]\) 上以带余除法作列变换，可把具有单位最大公因子的行化为 \((1,0,\ldots,0)\)，由逆变换恢复补全。
 
 \BookWorkedSolution{4.4.1}
-取包含相容的平方根 \(a=\sqrt n,b=\sqrt m\) 的域。题中的矩阵把 \(e_1,e_2,e_3\) 分别送到
+取包含相容的平方根 \(a=\sqrt n,b=\sqrt m\) 的域。题中的矩阵把 \(e_1,e_2,e_3\) 分别映到
 \[
  D=\begin{pmatrix}a&0\\0&-a\end{pmatrix},\quad
  S=\begin{pmatrix}0&b\\b&0\end{pmatrix},\quad DS.
@@ -151,7 +151,7 @@
 \textbf{b)} 对 \(a\ne0\)，开平方等式等价于 \(ax=b^2\)，唯一解为 \(a^{-1}b^2\)。
 
 \textbf{c)} 任取 \(c\ne0\)，域标量乘法 \(T_c:x\mapsto cx\) 为 \(\mathbb F_2\)-线性双射。由 \(s(c^2)=c\) 得
-\(T_c(x)\circ T_c(y)=s(c^2xy)=c(x\circ y)\)，故它是代数自同构。用 \(c=y/x\) 可将任一非零 \(x\) 送到任一非零 \(y\)。
+\(T_c(x)\circ T_c(y)=s(c^2xy)=c(x\circ y)\)，故它是代数自同构。用 \(c=y/x\) 可将任一非零 \(x\) 映到任一非零 \(y\)。
 
 \BookWorkedSolution{4.4.4}
 按 \((x,y,z)=(xy)z-x(yz)\) 展开右侧：
@@ -186,7 +186,7 @@
 这些算子分别为 \((E_{-1}+E_1)/2\)、\(i(E_{-1}-E_1)/2\)、\(-iE_0/2\)，所以它们保持 \(\mathfrak{su}(2)\) 的括号表。
 
 \BookWorkedSolution{4.5.2}
-以 \(v_0,\ldots,v_{p-1}\) 表示坐标基。\(E_1\) 将 \(v_k\) 送到 \(v_{k+1}\)，末项送到 \(\beta v_0\)。\(E_{-1}\) 将 \(v_k\) 送到 \(\gamma_k v_{k-1}\)（\(k>0\)），首项送到 \(\gamma_0v_{p-1}\)。所以两者的交换子 \([E_{-1},E_1]\) 的对角元依次是
+以 \(v_0,\ldots,v_{p-1}\) 表示坐标基。\(E_1\) 将 \(v_k\) 映到 \(v_{k+1}\)，末项映到 \(\beta v_0\)。\(E_{-1}\) 将 \(v_k\) 映到 \(\gamma_k v_{k-1}\)（\(k>0\)），首项映到 \(\gamma_0v_{p-1}\)。所以两者的交换子 \([E_{-1},E_1]\) 的对角元依次是
 \[
  \gamma_1-\beta\gamma_0,quad \gamma_{k+1}-\gamma_k\ (1\le k\le p-2),
  \quad \beta\gamma_0-\gamma_{p-1}.

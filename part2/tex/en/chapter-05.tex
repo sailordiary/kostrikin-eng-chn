@@ -1208,31 +1208,31 @@ For any vector \(\mathbf{y}\ne\mathbf{0}\) in \(V\), the nonsingularity of \(\ma
 
 Thus every projective transformation is a bijection.
 
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:3:definition:5}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} In the group of all bijections \(\mathbb{P}(V)\to\mathbb{P}(V)\), the projective transformations form a subgroup denoted by \(PGL(V)\) and called the \emph{projective group}.
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:3:definition:5}\textbf{\BookStatementHead{definition}{Definition \BookStatementValue}.} In the group of all bijections \(\mathbb{P}(V)\to\mathbb{P}(V)\), the projective transformations form a subgroup denoted by \(\mathrm{PGL}(V)\) and called the \emph{projective group}.
 
-The notation \(PGL(V)\) reflects the fact that this group is a homomorphic image of the general linear group \(GL(V)=GL_{n+1}(\mathfrak{K})\). Indeed, the map \(\pi\colon\mathcal{A}\mapsto\widetilde{\mathcal{A}}\) satisfies the homomorphism condition \(\pi(\mathcal{AB})=\pi(\mathcal{A})\pi(\mathcal{B})\), since
+The notation \(\mathrm{PGL}(V)\) reflects the fact that this group is a homomorphic image of the general linear group \(\mathrm{GL}(V)=\mathrm{GL}_{n+1}(\mathfrak{K})\). Indeed, the map \(\pi\colon\mathcal{A}\mapsto\widetilde{\mathcal{A}}\) satisfies the homomorphism condition \(\pi(\mathcal{AB})=\pi(\mathcal{A})\pi(\mathcal{B})\), since
 
 \begin{equation*}
 \widetilde{\mathcal{AB}}\widetilde{\mathbf{x}}=\widetilde{\mathcal{AB}\mathbf{x}}=\widetilde{\mathcal{A}}\widetilde{\mathcal{B}\mathbf{x}}=\widetilde{\mathcal{A}}(\widetilde{\mathcal{B}}\widetilde{\mathbf{x}})=(\widetilde{\mathcal{A}}\widetilde{\mathcal{B}})\widetilde{\mathbf{x}}.
 \end{equation*}
 By Theorem \ref{book:statement:5:3:theorem:1} the kernel \(\operatorname{Ker}\pi\) consists of scaling operators \(\lambda\mathcal{E}\), since \(\widetilde{\mathcal{A}}=\widetilde{\mathcal{E}}\Longrightarrow\mathcal{A}=\lambda\mathcal{E}\). The map \(\Psi\colon\lambda\mapsto\lambda\mathcal{E}\) is evidently an isomorphism between the groups \(\mathfrak{K}^*\) and \(\operatorname{Ker}\pi=\{\lambda\mathcal{E}\mid\lambda\in\mathfrak{K}^*\}\). These observations give the following result.\footnote{Translator’s note. The original applied the composite projective transformation in the preceding display to the vector \(\mathbf{x}\) instead of the point \(\widetilde{\mathbf{x}}\).}
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{All projective transformations of the space \(\mathbb{P}(V)\) form the projective group \(PGL(V)\), which is a homomorphic image of the general linear group \(GL(V)\). The kernel of the homomorphism \(\pi\) is isomorphic to the multiplicative group \(\mathfrak{K}^*\) of the field \(\mathfrak{K}\), and we have the “short exact sequence”}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:2}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{All projective transformations of the space \(\mathbb{P}(V)\) form the projective group \(\mathrm{PGL}(V)\), which is a homomorphic image of the general linear group \(\mathrm{GL}(V)\). The kernel of the homomorphism \(\pi\) is isomorphic to the multiplicative group \(\mathfrak{K}^*\) of the field \(\mathfrak{K}\), and we have the “short exact sequence”}
 
 \begin{equation}\label{book:equation:5:3:9:1}
-1\to\mathfrak{K}^*\xrightarrow{\Psi}GL(V)\xrightarrow{\pi}PGL(V)\to1.
+1\to\mathfrak{K}^*\xrightarrow{\Psi}\mathrm{GL}(V)\xrightarrow{\pi}\mathrm{PGL}(V)\to1.
 \end{equation}
 \OriginalAnchor{247}
 In this case we could have dispensed with the exact sequence \eqref{book:equation:5:3:9:1}. It simply says that \(\Psi\) is an isomorphic embedding, that \(\operatorname{Im}\Psi=\operatorname{Ker}\pi\), and that \(\pi\) is an epimorphism. We have used this opportunity to bring up the concept of an exact sequence again, as it is widely used in modern mathematics.
 
 \refstepcounter{subsection}\label{book:subsection:5:3:7}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection. Projective geometry.}{7. Projective geometry.}}
-\textbf{\thesubsection. Projective geometry.} We know that the projective group \(PGL(V)\) acts transitively on \(\mathbb{P}(V)\), meaning that it takes any point to any other point. According to the general viewpoint (see Chapter \ref{book:chapter:4}, § \ref{book:section:4:3}, subsection \ref{book:subsection:4:3:4}), a geometry corresponds to the group \(PGL(V)\). This geometry is called \emph{projective}. Projective geometry studies those properties of figures in \(\mathbb{P}(V)\) that are invariant under the transformations of \(PGL(V)\). Such properties are also called \emph{projective}. Parallelism of lines or planes is clearly outside this class. The Pythagorean theorem likewise fails to be projective, since it involves lengths and angles. The requirement of projective invariance rules out many theorems of Euclidean and affine geometry alike. Even so, projective geometry is a rich and essential geometry. We will soon examine an important projective property of four collinear points. For now, let us note \emph{several properties} of the projective group \(PGL(V)\).
+\textbf{\thesubsection. Projective geometry.} We know that the projective group \(\mathrm{PGL}(V)\) acts transitively on \(\mathbb{P}(V)\), meaning that it takes any point to any other point. According to the general viewpoint (see Chapter \ref{book:chapter:4}, § \ref{book:section:4:3}, subsection \ref{book:subsection:4:3:4}), a geometry corresponds to the group \(\mathrm{PGL}(V)\). This geometry is called \emph{projective}. Projective geometry studies those properties of figures in \(\mathbb{P}(V)\) that are invariant under the transformations of \(\mathrm{PGL}(V)\). Such properties are also called \emph{projective}. Parallelism of lines or planes is clearly outside this class. The Pythagorean theorem likewise fails to be projective, since it involves lengths and angles. The requirement of projective invariance rules out many theorems of Euclidean and affine geometry alike. Even so, projective geometry is a rich and essential geometry. We will soon examine an important projective property of four collinear points. For now, let us note \emph{several properties} of the projective group \(\mathrm{PGL}(V)\).
 
 \begin{enumerate}
 \renewcommand{\labelenumi}{\theenumi)}
 \item 
-By the remark following formulas \eqref{book:equation:5:3:8:1}, \emph{the group \(PGL(V)\) contains as a subgroup the affine group \(\operatorname{Aff}(\mathbb{E}_0)\) acting on the affine chart \(\mathbb{E}_0\) (and also the groups \(\operatorname{Aff}(\mathbb{E}_i)\), \(i=1,2,\ldots,\allowbreak n\)).}
+By the remark following formulas \eqref{book:equation:5:3:8:1}, \emph{the group \(\mathrm{PGL}(V)\) contains as a subgroup the affine group \(\operatorname{Aff}(\mathbb{E}_0)\) acting on the affine chart \(\mathbb{E}_0\) (and also the groups \(\operatorname{Aff}(\mathbb{E}_i)\), \(i=1,2,\ldots,\allowbreak n\)).}
 
 \item 
 We say that the points \(\widetilde{\mathbf{x}}_0,\widetilde{\mathbf{x}}_1,\ldots,\allowbreak \widetilde{\mathbf{x}}_{n+1}\) of the \(n\)-dimensional projective space \(\mathbb{P}(V)\) are in \emph{general position} if no \(n+1\) of them lie in the same hyperplane. In other words, any \(n+1\) vectors of the form
@@ -1243,7 +1243,7 @@ We say that the points \(\widetilde{\mathbf{x}}_0,\widetilde{\mathbf{x}}_1,\ldot
 are linearly independent.
 
 \end{enumerate}
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \(\widetilde{\mathbf{x}}_0,\widetilde{\mathbf{x}}_1,\ldots,\allowbreak \widetilde{\mathbf{x}}_{n+1}\) and \(\widetilde{\mathbf{y}}_0,\widetilde{\mathbf{y}}_1,\ldots,\allowbreak \widetilde{\mathbf{y}}_{n+1}\) be two sets of points in \(\mathbb{P}(V)\), each in general position. Then there is a unique projective transformation \(\widetilde{\mathcal{A}}\in PGL(V)\) such that \(\widetilde{\mathcal{A}}\widetilde{\mathbf{x}}_i=\widetilde{\mathbf{y}}_i\), \(i=0,1,\ldots,\allowbreak n+1\).}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:3}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Let \(\widetilde{\mathbf{x}}_0,\widetilde{\mathbf{x}}_1,\ldots,\allowbreak \widetilde{\mathbf{x}}_{n+1}\) and \(\widetilde{\mathbf{y}}_0,\widetilde{\mathbf{y}}_1,\ldots,\allowbreak \widetilde{\mathbf{y}}_{n+1}\) be two sets of points in \(\mathbb{P}(V)\), each in general position. Then there is a unique projective transformation \(\widetilde{\mathcal{A}}\in \mathrm{PGL}(V)\) such that \(\widetilde{\mathcal{A}}\widetilde{\mathbf{x}}_i=\widetilde{\mathbf{y}}_i\), \(i=0,1,\ldots,\allowbreak n+1\).}
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} By definition,
 
@@ -1306,7 +1306,7 @@ This implies, in particular, that betweenness of points is not a projective prop
 \renewcommand{\labelenumi}{\theenumi)}
 \setcounter{enumi}{2}
 \item 
-\emph{Let \(\mathbb{P}(U)\) and \(\mathbb{P}(W)\) be two \(m\)-dimensional planes in \(\mathbb{P}(V)\). Then they are \(PGL(V)\)-congruent, that is, a projective transformation can take one to the other.}
+\emph{Let \(\mathbb{P}(U)\) and \(\mathbb{P}(W)\) be two \(m\)-dimensional planes in \(\mathbb{P}(V)\). Then they are \(\mathrm{PGL}(V)\)-congruent, that is, a projective transformation can take one to the other.}
 
 \end{enumerate}
 Indeed, let
@@ -1439,9 +1439,9 @@ The ratio on the right-hand side of \eqref{book:equation:5:3:15:1} stays the sam
 [\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_1,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_2,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_3,\widetilde{\mathcal{A}}\widetilde{\mathbf{a}}_4]
 =[\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
 \end{equation}
-\emph{for every \(\widetilde{\mathcal{A}}\in PGL(V)\).}
+\emph{for every \(\widetilde{\mathcal{A}}\in \mathrm{PGL}(V)\).}
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Let \(\mathcal{A}\in GL(V)\), let \(U\) be a two-dimensional vector subspace of \(V\), and let \(U'=\mathcal{A}(U)\). Since \(\mathcal{A}\) is nonsingular, any two linearly independent vectors remain linearly independent under \(\mathcal{A}\). Now if
+\BookStatementStart\textbf{\BookStatementHead{proof}{Proof}.} Let \(\mathcal{A}\in \mathrm{GL}(V)\), let \(U\) be a two-dimensional vector subspace of \(V\), and let \(U'=\mathcal{A}(U)\). Since \(\mathcal{A}\) is nonsingular, any two linearly independent vectors remain linearly independent under \(\mathcal{A}\). Now if
 
 \begin{equation*}
 \langle\mathbf{a},\mathbf{b}\rangle=U=\langle\mathbf{c},\mathbf{d}\rangle,
@@ -1591,7 +1591,7 @@ We see that the ratio of the homogeneous coordinates \(\alpha\) and \(\beta\) de
 
 We are now ready to prove a result that substantially sharpens the \hyperref[book:statement:5:3:corollary:unnumbered]{corollary} to Theorem \ref{book:statement:5:3:theorem:3}.
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:6}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Two quadruples \(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4\) and \(\widetilde{\mathbf{b}}_1,\widetilde{\mathbf{b}}_2,\widetilde{\mathbf{b}}_3,\widetilde{\mathbf{b}}_4\) of collinear points in \(n\)-dimensional projective space, with four pairwise distinct points in each quadruple, are \(PGL(V)\)-congruent (equivalent in projective geometry) if and only if}\footnote{Translator’s note. The original omitted a distinctness hypothesis. Formula \eqref{book:equation:5:3:15:1} allows \((\infty,\infty,0,1)\) and \((\infty,1,0,0)\), both with cross-ratio \(1\). The first two entries coincide in the first quadruple and are distinct in the second, so no projectivity maps one ordered quadruple to the other.}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:6}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Two quadruples \(\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4\) and \(\widetilde{\mathbf{b}}_1,\widetilde{\mathbf{b}}_2,\widetilde{\mathbf{b}}_3,\widetilde{\mathbf{b}}_4\) of collinear points in \(n\)-dimensional projective space, with four pairwise distinct points in each quadruple, are \(\mathrm{PGL}(V)\)-congruent (equivalent in projective geometry) if and only if}\footnote{Translator’s note. The original omitted a distinctness hypothesis. Formula \eqref{book:equation:5:3:15:1} allows \((\infty,\infty,0,1)\) and \((\infty,1,0,0)\), both with cross-ratio \(1\). The first two entries coincide in the first quadruple and are distinct in the second, so no projectivity maps one ordered quadruple to the other.}
 
 \begin{equation}\label{book:equation:5:3:22:1}
 [\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]
@@ -1660,11 +1660,11 @@ x_1+x_3+x_4+x_5=0,\qquad x_1+x_2+x_3+x_6=0,\qquad x_2+x_3+x_4+x_7=0
 \end{equation*}
 \BookExerciseContinue{a)}(In each equation, the variables are those in one of the three circles in Fig. \ref{book:figure:22}.)
 
-\BookExercisePart{b)}Prove that \(PGL(\mathbb{F}_2\mathbb{P}^2)\) is a nonabelian group of order 168 and can be realized by permutations of degree 7 acting on the set of points of the projective plane.
+\BookExercisePart{b)}Prove that \(\mathrm{PGL}(\mathbb{F}_2\mathbb{P}^2)\) is a nonabelian group of order 168 and can be realized by permutations of degree 7 acting on the set of points of the projective plane.
 
 \BookExercisePart{c)}Prove that
 \begin{equation*}
-PGL(\mathbb{F}_2\mathbb{P}^2)=\operatorname{Aut}(H):=\{\sigma\in S_7\mid\sigma(H)=H\}.
+\mathrm{PGL}(\mathbb{F}_2\mathbb{P}^2)=\operatorname{Aut}(H):=\{\sigma\in S_7\mid\sigma(H)=H\}.
 \end{equation*}
 \BookExerciseStart{2}{}{book:statement:5:3:exercise:2}Let \(\Pi=\mathbb{F}_2\mathbb{P}^2\) be the projective plane with seven points, and let \(\widetilde{p}\) and \(\widetilde{q}\) be two distinct points of \(\Pi\). How many automorphisms take \(\widetilde{p}\) to \(\widetilde{q}\)?
 
@@ -1683,7 +1683,7 @@ Choose any basis of \(V\), say \((\mathbf{e}_0,\mathbf{e}_1,\ldots,\allowbreak \
 \begin{equation}\label{book:equation:5:4:1:1}
 q(\mathbf{x})=\sum_{i,j=0}^{n}\varphi_{ij}x_ix_j=0.
 \end{equation}
-Equation \eqref{book:equation:5:4:1:1} is also the equation of the quadric \(\widetilde{C}\) in homogeneous coordinates. As we know, the basis \((\mathbf{e}_i)\) can be chosen so that the form \(q\) takes its normal form. A change of basis is effected by a linear operator \(\mathcal{A}\in GL(V)\), which corresponds to a projective transformation \(\widetilde{\mathcal{A}}\in PGL(V)\) (see § \ref{book:section:5:3}). Since we can also multiply both sides of \eqref{book:equation:5:4:1:1} by \(-1\), we may assume that at least half the squares in the normal form of \(q\) have positive coefficients. Recalling the law of inertia for real quadratic forms then gives the following result.
+Equation \eqref{book:equation:5:4:1:1} is also the equation of the quadric \(\widetilde{C}\) in homogeneous coordinates. As we know, the basis \((\mathbf{e}_i)\) can be chosen so that the form \(q\) takes its normal form. A change of basis is effected by a linear operator \(\mathcal{A}\in \mathrm{GL}(V)\), which corresponds to a projective transformation \(\widetilde{\mathcal{A}}\in \mathrm{PGL}(V)\) (see § \ref{book:section:5:3}). Since we can also multiply both sides of \eqref{book:equation:5:4:1:1} by \(-1\), we may assume that at least half the squares in the normal form of \(q\) have positive coefficients. Recalling the law of inertia for real quadratic forms then gives the following result.
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:4:theorem:1}\textbf{\BookStatementHead{result}{Theorem \BookStatementValue}.} \emph{Every quadric \(\widetilde{C}\) in \(n\)-dimensional projective space \(\mathbb{P}(V)\) other than a double subspace is (projectively) equivalent to a quadric with canonical equation}
 

@@ -281,16 +281,13 @@ a ^ {m} a ^ {n} = (a ^ {- 1}) ^ {m ^ {\prime}} a ^ {n} = (\underbrace {a ^ {- 1}
 
 再设 \(G\) 为任意群，\(a\) 为其中一个元素。讨论\Term{元素的阶}{order of an element}时，有两种情形。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-\OriginalParagraphAnchor{143}%
+\begin{BookBodyList}
+\item \OriginalParagraphAnchor{143}%
 元素\(a\)的各次幂互不相同，即\(m \neq n \Longrightarrow a^m \neq a^n\)。这时称\(a \in G\)的阶为无限。
 
-\item 
-有两次幂相等，即\(a^{m} = a^{n}\)，其中\(m\ne n\)。例如，若 \(m > n\)，则\(a^{m-n} = e\)，所以\(a \in G\)的某个正整数次幂等于单位元。设 \(q\) 为使\(a^{q} = e\)成立的最小正整数。此时称 \(a\) 的阶为 \(q\)，是有限的。
+\item 有两次幂相等，即\(a^{m} = a^{n}\)，其中\(m\ne n\)。例如，若 \(m > n\)，则\(a^{m-n} = e\)，所以\(a \in G\)的某个正整数次幂等于单位元。设 \(q\) 为使\(a^{q} = e\)成立的最小正整数。此时称 \(a\) 的阶为 \(q\)，是有限的。
+\end{BookBodyList}
 
-\end{enumerate}
 若 \(G\) 为有限群，即 \(\operatorname{Card} G < \infty\)，则其中每个元素的阶自然都是有限的。
 
 注意。「阶」在数学中有多种含义。我们先前把大小为\(n \times n\)的方阵称为 \(n\) 阶方阵。现在把非奇异矩阵 \(A\) 看成群\(\mathrm{GL}_{n}(\mathbb{R})\)中的元素，它也有刚定义的阶，这个阶还可能是无限的。具体指哪一种含义，可由上下文判断。
@@ -356,26 +353,18 @@ g_n&g_ng_1&g_ng_2&\cdots&g_ng_n&\cdots\\
 
 下面列出同构的三个基本性质。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-\OriginalParagraphAnchor{145}%
+\begin{BookBodyList}
+\item \OriginalParagraphAnchor{145}%
 单位元映到单位元。事实上，若 \(e\) 是群 \(G\) 的单位元，则\(e * a = a * e = a\)，从而\(f(e) \circ f(a) = f(a) \circ f(e) = f(a)\)。由此可知\(f(e) = e'\)，即\(G'\)的单位元。此处用到了 \(f\) 的两个性质。 i) 给出上述等式，ii) 保证 \(f\) 是满射，因而\(f(g)\)遍历整个群\(G'\)。
 
-\item 
-\(f(a^{-1}) = f(a)^{-1}\)。事实上，由 1) 可知\(f(a) \circ f(a^{-1}) = f(a * a^{-1}) = f(e) = e'\)，即\(G'\)的单位元。于是
-
-\end{enumerate}
+\item \(f(a^{-1}) = f(a)^{-1}\)。事实上，由 1) 可知\(f(a) \circ f(a^{-1}) = f(a * a^{-1}) = f(e) = e'\)，即\(G'\)的单位元。于是
+\end{BookBodyList}
 \begin{equation*}
 \begin{array}{c} f (a) ^ {- 1} = f (a) ^ {- 1} \circ e ^ {\prime} = f (a) ^ {- 1} \circ (f (a) \circ f (a ^ {- 1})) = \\ \qquad \qquad \qquad = (f (a) ^ {- 1} \circ f (a)) \circ f (a ^ {- 1}) = e ^ {\prime} \circ f (a ^ {- 1}) = f (a ^ {- 1}). \end{array}
 \end{equation*}
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{2}
-\item 
-由 ii) 知逆映射\(f^{-1} \colon G' \to G\)存在，它也是同构。由第 \ref{book:chapter:1} 章第 \ref{book:section:1:5} 节定理 \ref{book:statement:1:5:theorem:2} 的\hyperref[book:statement:1:5:corollary:unnumbered]{推论}，只需验证 i) 对\(f^{-1}\)成立。设\(a', b' \in G'\)。由于\(f\)是双射，可写成\(a' = f(a), b' = f(b)\)，其中\(a, b \in G\)。由于\(f\)是同构，\(a' \circ b' = f(a) \circ f(b) = f(a * b)\)。所以\(a * b = f^{-1}(a' \circ b')\)。再由\(a = f^{-1}(a'), b = f^{-1}(b')\)，得到\(f^{-1}(a' \circ b') = f^{-1}(a') * f^{-1}(b')\)。
-
-\end{enumerate}
+\begin{BookBodyList}[3]
+\item 由 ii) 知逆映射\(f^{-1} \colon G' \to G\)存在，它也是同构。由第 \ref{book:chapter:1} 章第 \ref{book:section:1:5} 节定理 \ref{book:statement:1:5:theorem:2} 的\hyperref[book:statement:1:5:corollary:unnumbered]{推论}，只需验证 i) 对\(f^{-1}\)成立。设\(a', b' \in G'\)。由于\(f\)是双射，可写成\(a' = f(a), b' = f(b)\)，其中\(a, b \in G\)。由于\(f\)是同构，\(a' \circ b' = f(a) \circ f(b) = f(a * b)\)。所以\(a * b = f^{-1}(a' \circ b')\)。再由\(a = f^{-1}(a'), b = f^{-1}(b')\)，得到\(f^{-1}(a' \circ b') = f^{-1}(a') * f^{-1}(b')\)。
+\end{BookBodyList}
 \BookStatementStart\BookStatementLabel{book:statement:4:2:remark:unnumbered}{注}\textbf{\BookStatementHead{neutral}{注}。}直接验证可知，我们给出的对应\(\sim\)是群\(D_{3}\)到群\(S_{3}\)的同构。\BookMarginHint{39}
 
 映射\(f\)给出了从正实数乘法群\((\mathbb{R}_{+}, \cdot)\)到实数加法群\((\mathbb{R}, +)\)的同构，具体定义为\(f := \ln\)。熟知的对数等式\(\ln ab = \ln a + \ln b\)恰好体现了同构定义的条件 i)。\(f\)的逆映射为\(x \mapsto e^{x}\)。
@@ -510,7 +499,7 @@ a \neq e \Longrightarrow \varphi (a) \neq a.
 
 \BookExerciseStart{5}{}{book:statement:4:2:exercise:5}在幺半群 \(G\) 中，对任意\(a, b \in G\)，若 \(ax = b\) 和 \(ya = b\) 这两类方程均有唯一解，则 \(G\) 是群。反过来也成立。证明这个结论。
 
-\BookExerciseStart{6}{}{book:statement:4:2:exercise:6}证明如下结论。设\(A_{1}(\mathbb{R})\)是所有仿射变换\(\varphi_{a,b}: x \mapsto ax+b\)组成的集合，其中\(a,b\in\mathbb R\)且\(a\neq 0\)，这些变换作用在实直线\(\mathbb{R}\)上。它们按\(\varphi_{a,b} \varphi_{c,d} = \varphi_{ac,ad+b}\)作乘法，构成一个群。群\(A_{1}(\mathbb{R})\)含有子群\(\mathrm{GL}_{1}(\mathbb{R})\)，其元素固定点\(x = 0\)，还含有由平移\(x \mapsto x + b\)组成的子群。
+\BookExerciseStart{6}{}{book:statement:4:2:exercise:6}证明如下结论。设\(A_{1}(\mathbb{R})\)是所有仿射变换\(\varphi_{a,b}: x \mapsto ax+b\)组成的集合，其中\(a,b\in\mathbb R\)且\(a\neq 0\)，这些变换作用在实直线\(\mathbb{R}\)上。它们按\(\varphi_{a,b} \varphi_{c,d} = \varphi_{ac,ad+b}\)作乘法，构成一个群。群\(A_{1}(\mathbb{R})\)含有子群\(\mathrm{GL}_{1}(\mathbb{R})\)，其各元素都以 \(x = 0\) 为不动点，还含有由平移\(x \mapsto x + b\)组成的子群。
 
 \BookExerciseStart{7}{}{book:statement:4:2:exercise:7}群\(\mathrm{SL}_2(\mathbb Z)\)含有元素\(A = \left(\begin{array}{cc} 0 & 1 \\ -1 & 0 \end{array}\right)\)和\(B = \left(\begin{array}{cc} 0 & 1 \\ -1 & -1 \end{array}\right)\)，它们的阶分别为 4 和 3。证明\(\langle AB \rangle\)是\(\mathrm{SL}_2(\mathbb Z)\)的无限循环子群。由此可见，群 \(G\) 中两个有限阶元素的乘积未必有有限阶。在阿贝尔群中情形又怎样？
 
@@ -599,7 +588,7 @@ K3) 加法和乘法满足分配律，即
 
 环的乘法单位元通常记为 1。在环的一些定义中，1 必须存在。本书把它当作一个附加条件。
 
-环论的应用和一般理论也研究更广泛的代数结构。根据具体问题，可以去掉公理 K2)，也可以用别的公理代替它。这时讨论的是非结合环。目前我们只考虑通常的结合环。因此，可以应用第 \ref{book:section:4:1} 节定理 \ref{book:statement:4:1:theorem:1}，不必规定 \(k\) 个环元素的乘积\(a_{1}a_{2}\ldots a_{k}\)应如何加括号。
+环论的应用和一般理论也研究更一般的代数结构。根据具体问题，可以去掉公理 K2)，也可以用别的公理代替它。这时讨论的是非结合环。目前我们只考虑通常的结合环。因此，可以应用第 \ref{book:section:4:1} 节定理 \ref{book:statement:4:1:theorem:1}，不必规定 \(k\) 个环元素的乘积\(a_{1}a_{2}\ldots a_{k}\)应如何加括号。
 
 设 \(L\) 是环 \(K\) 的非空子集。若满足下式，就称 \(L\) 为\Term{子环}{subring}。\footnote{译者注。空集也对减法和乘法封闭，因此须加上非空的要求。等价条件要求\(L\)是加法子群，本身就保证了非空性。}
 \begin{equation*}

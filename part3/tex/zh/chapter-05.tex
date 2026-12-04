@@ -375,12 +375,9 @@ g (n) = \prod_ {d \mid n} f (d) ^ {\mu (n / d)}.
 
 下面给出莫比乌斯反演公式的三个应用。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-欧拉函数 \(\varphi\)。当 \(n > 1\) 时，\(\varphi(n)\) 是 \(n\) 的如下计数：在 \(1,2,\ldots,\allowbreak n-1\) 中，数出与 \(n\) 互素的整数。约定 \(n = 1\) 时欧拉函数的值为 1。等价地，\(\varphi(n)=|U(Z_{n})|\)，即 \(Z_{n}= \mathbb{Z}/n\mathbb{Z}\) 的可逆元群的阶。由第 \ref{book:chapter:3} 章第 \ref{book:section:3:1} 节习题 \ref{book:statement:3:1:exercise:5} 已知
-
-\end{enumerate}
+\begin{BookBodyList}
+\item 欧拉函数 \(\varphi\)。当 \(n > 1\) 时，\(\varphi(n)\) 是 \(n\) 的如下计数：在 \(1,2,\ldots,\allowbreak n-1\) 中，数出与 \(n\) 互素的整数。约定 \(n = 1\) 时欧拉函数的值为 1。等价地，\(\varphi(n)=|U(Z_{n})|\)，即 \(Z_{n}= \mathbb{Z}/n\mathbb{Z}\) 的可逆元群的阶。由第 \ref{book:chapter:3} 章第 \ref{book:section:3:1} 节习题 \ref{book:statement:3:1:exercise:5} 已知
+\end{BookBodyList}
 \begin{equation}\label{book:equation:5:2:6:1}
 n = \sum_ {d \mid n} \varphi (d).
 \end{equation}
@@ -398,14 +395,11 @@ n = \sum_ {d \mid n} \varphi (d).
 \end{equation*}
 这就是 \mbox{[IA I]} 已经给过的公式，它直接说明函数 \(\varphi\) 具有积性。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{1}
-\item 
-\OriginalParagraphAnchor{204}%
+\begin{BookBodyList}[2]
+\item \OriginalParagraphAnchor{204}%
 分圆多项式。把 \(\Gamma_{n}\)（即 \(\mathbb{Q}\) 上多项式 \(X^{n}-1\) 的分裂域）称为\emph{分圆域}。全体 \(n\) 次单位根组成阶为 \(n\) 的循环群，所以分圆域具有形式 \(\Gamma_{n}=\mathbb{Q}(\zeta)\)，其中 \(\zeta\) 是一个本原单位根（\(\zeta\in\mathbb{C}\)）。我们希望求出次数 \([\Gamma_{n}:\mathbb{Q}]\) 及元素 \(\zeta\) 在 \(\mathbb{Q}\) 上的极小多项式。
+\end{BookBodyList}
 
-\end{enumerate}
 用 \(P_{n}\) 表示全体本原 \(n\) 次单位根组成的集合，其中 \(|P_{n}| = \varphi(n)\)。\(n\) 阶循环群的子群与 \(n\) 的因数 \(d\) 一一对应，每个根 \(\zeta^{i}\) 都属于某个集合 \(P_{d}\)。因此有如下不交划分。
 \begin{equation}\label{book:equation:5:2:7:1}
 \{1, \zeta , \zeta^ {2}, \dots , \zeta^ {n - 1} \} = \bigcup_ {d \mid n} P _ {d}
@@ -456,13 +450,9 @@ X ^ {n} - 1 = q (X) g (X) + r (X), \quad \deg r (X) <   \deg g (X).
 \end{equation*}
 不可约，其中 \(p\) 为任意素数。任意 \(n\) 对应的 \(\Phi_{n}(X)\) 是否不可约，留到下一节讨论。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{2}
-\item 
-\(F_{q}\) 上的不可约多项式。设 \(\Psi_{d}(q)\) 为域 \(F_{q}\)（\(q = p^{n}\)）上 \(d\) 次首一不可约多项式的数目，\(f(X)\) 为其中之一。\BookMarginHint{58}它在 \(F_{q}\) 上的分裂域既同构于商环 \(\mathbb{F}_{q}[X]/(f(X))\)，也同构于 \(X^{q^{d}} - X\) 的分裂域（定理 \ref{book:statement:5:2:theorem:1} 的\hyperref[book:statement:5:2:corollary:unnumbered]{推论}）。取公共根 \(\theta\)，也就是 \(X^{q^{d}} - X\) 与 \(f(X)\) 的一个共同的根。由于 \(f(X)\) 不可约，\(X^{q^{d}} - X\) 可被 \(f(X)\) 整除。又因 \(X^{q^{d}} - X\) 整除 \(X^{q^{m}} - X\)（对任意 \(m = rd\)），且 \(X^{q^{d}} - X\) 没有重根，所以 \(X^{q^{m}} - X\) 在 \(F_{q}\) 上的分解包含所有首一不可约多项式，
-
-\end{enumerate}
+\begin{BookBodyList}[3]
+\item \(F_{q}\) 上的不可约多项式。设 \(\Psi_{d}(q)\) 为域 \(F_{q}\)（\(q = p^{n}\)）上 \(d\) 次首一不可约多项式的数目，\(f(X)\) 为其中之一。\BookMarginHint{58}它在 \(F_{q}\) 上的分裂域既同构于商环 \(\mathbb{F}_{q}[X]/(f(X))\)，也同构于 \(X^{q^{d}} - X\) 的分裂域（定理 \ref{book:statement:5:2:theorem:1} 的\hyperref[book:statement:5:2:corollary:unnumbered]{推论}）。取公共根 \(\theta\)，也就是 \(X^{q^{d}} - X\) 与 \(f(X)\) 的一个共同的根。由于 \(f(X)\) 不可约，\(X^{q^{d}} - X\) 可被 \(f(X)\) 整除。又因 \(X^{q^{d}} - X\) 整除 \(X^{q^{m}} - X\)（对任意 \(m = rd\)），且 \(X^{q^{d}} - X\) 没有重根，所以 \(X^{q^{m}} - X\) 在 \(F_{q}\) 上的分解包含所有首一不可约多项式，
+\end{BookBodyList}
 \begin{equation*}
 f _ {d, 1}, f _ {d, 2}, \dots , f _ {d, \Psi_ {d} (q)} (X)
 \end{equation*}
@@ -572,15 +562,12 @@ F ^ {H} = \{a \in F \mid \varphi (a) = a \quad \forall \varphi \in H \}.
 \end{equation*}
 因此，\(F^{H}\) 是 \(F\) 中由 \(H\) 逐点固定的子域，称为该子群的\Term{不动域}{fixed field}。由此定义两个映射。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-\(H \mapsto K = F^{H}\) — 从子群集合 \(H \subset \operatorname{Gal} F / P\) 到子域集合 \(F \supset K \supset P\)；
+\begin{BookBodyList}
+\item \(H \mapsto K = F^{H}\) — 从子群集合 \(H \subset \operatorname{Gal} F / P\) 到子域集合 \(F \supset K \supset P\)；
 
-\item 
-\(K \mapsto H = \operatorname{Gal} F / K\) — 从中间子域 \(F \supset K \supset P\) 的集合到子群 \(H \subset \operatorname{Gal} F / P\) 的集合。
+\item \(K \mapsto H = \operatorname{Gal} F / K\) — 从中间子域 \(F \supset K \supset P\) 的集合到子群 \(H \subset \operatorname{Gal} F / P\) 的集合。
+\end{BookBodyList}
 
-\end{enumerate}
 \OriginalParagraphAnchor{208}%
 以下性质是显然的。
 
@@ -628,35 +615,28 @@ G = \{\varphi_ {1} = e, \varphi_ {2}, \dots , \varphi_ {n} \}, \quad u _ {1}, u 
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}对扩张 \(F/P\)，以下条件等价。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-\(F\) 是某个可分多项式 \(f(X)\) 在 \(P\) 上的分裂域。
+\begin{BookBodyList}
+\item \(F\) 是某个可分多项式 \(f(X)\) 在 \(P\) 上的分裂域。
 
-\item 
-\(P = F^{G}\)，其中 \(G \subseteq \operatorname{Aut} F;\) 是有限群。
+\item \(P = F^{G}\)，其中 \(G \subseteq \operatorname{Aut} F;\) 是有限群。
 
-\item 
-\(F\) 是 \(P\) 的有限次正规可分扩张。
+\item \(F\) 是 \(P\) 的有限次正规可分扩张。
+\end{BookBodyList}
 
-\end{enumerate}
 此外还有下列两条补充结论。
 
 补 1) 若 \(F\) 与 \(P\) 如条件 1) 所述，且 \(G = \mathrm{Gal} F / P\)，则 \(P = F^{G}\)。
 
 补 2) 若 \(F\) 与 \(P\) 如条件 2) 所述，则 \(G = \operatorname{Gal} F / P\)。
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 1) \(\Longrightarrow\) 2)。在条件 1) 下令 \(G = \mathrm{Gal} F / P\)，\(P' = F^G\)。于是 \(P'\) 是 \(F\) 的一个子域，包含 \(P\)。显然，\(F\) 在 \(P'\) 上也是 \(f(X)\) 的分裂域，并且 \(G = \mathrm{Gal} F / P'\)。
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}\par\nopagebreak
+\BookHangingLabel{0}{1)}\(\Longrightarrow\) 2)。在条件 1) 下令 \(G = \mathrm{Gal} F / P\)，\(P' = F^G\)。于是 \(P'\) 是 \(F\) 的一个子域，包含 \(P\)。显然，\(F\) 在 \(P'\) 上也是 \(f(X)\) 的分裂域，并且 \(G = \mathrm{Gal} F / P'\)。
 
 先在 \(P[X]\) 中只保留 \(f\) 的各个互异首一不可约因子。它们的乘积没有重根，在这两个底域上都与原多项式有相同的分裂域。由第 \ref{book:section:5:1} 节定理 \ref{book:statement:5:1:theorem:3}，\(|G| = [F : P']\)，同时 \(|G| = [F : P]\)。再由 \(F \supset P' \supseteq P \implies [F : P] = [F : P'][P' : P] \implies [P' : P] = 1 \implies P' = P\)，得到条件 2)。我们还证明了 \(P = F^G\)，其中 \(G = \text{Gal } F / P\)，即补 1)。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{1}
-\item 
-\(\Longrightarrow\) 3)。由阿廷引理，
-
-\end{enumerate}
+\begin{BookBodyList}[2]
+\item \(\Longrightarrow\) 3)。由阿廷引理，
+\end{BookBodyList}
 \begin{equation*}
 P = F ^ {G} \Longrightarrow [ F: P ] \leqslant | G |
 \end{equation*}
@@ -678,13 +658,10 @@ f (X) = g (X) = \prod_ {i = 1} ^ {m} (X - r _ {i})
 \end{equation*}
 是 \(F[X]\) 中互异一次因式的积，所以 \(F\) 是 \(P\) 的正规可分扩张，即条件 3)。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{2}
-\item 
-\(\Longrightarrow\) 1)。由于 \([F:P] < \infty\)，可写成 \(F = P(r_1, \ldots, r_k)\)，其中 \(r_i\) 在 \(P\) 上代数。令 \(f_i(X)\) 是 \(r_i\) 在 \(P\) 上的极小多项式。按条件，\(f_i(X)\) 在 \(F[X]\) 中分解为互异的一次因式。因此 \(f(X)\) 为这些互异首一多项式的乘积，因而可分，而 \(F\) 是在 \(P\) 上取的 \(f(X)\) 的分裂域。这就是条件 1)。
+\begin{BookBodyList}[3]
+\item \(\Longrightarrow\) 1)。由于 \([F:P] < \infty\)，可写成 \(F = P(r_1, \ldots, r_k)\)，其中 \(r_i\) 在 \(P\) 上代数。令 \(f_i(X)\) 是 \(r_i\) 在 \(P\) 上的极小多项式。按条件，\(f_i(X)\) 在 \(F[X]\) 中分解为互异的一次因式。因此 \(f(X)\) 为这些互异首一多项式的乘积，因而可分，而 \(F\) 是在 \(P\) 上取的 \(f(X)\) 的分裂域。这就是条件 1)。
+\end{BookBodyList}
 
-\end{enumerate}
 还须证明补 2)。在条件 2) 下，阿廷引理给出 \([F : P] \leqslant |G|\)。由刚证的条件 3)，\(|\text{Gal } F / P| = [F : P]\)。因为 \(F^{G} = P \Longrightarrow G \subset \text{Gal } F / P\)，又因 \(|G| \geqslant [F : P] = |\text{Gal } F / P|\)，所以 \(G = \text{Gal } F / P\)。 \BookProofEnd{}
 
 \setcounter{subsection}{1}
@@ -1088,7 +1065,7 @@ f _ {3} (X) = X \left(X ^ {5} + X ^ {4} - X + 1\right),
 \begin{equation*}
 f _ {5} (X) = X (X - 1) (X + 1) (X + 2) (X ^ {2} + 2)
 \end{equation*}
-其中各因子互异，且 \(X^{2} + 2\) 模 5 不可约。因此 \(\operatorname{Gal}(f)\) 含有一个对换。由命题 \ref{book:statement:5:4:proposition:1}，得到 \(\operatorname{Gal}(f)\) \(\cong S_{6}\)。
+其中各因子互异，且 \(X^{2} + 2\) 模 5 不可约。因此 \(\operatorname{Gal}(f)\) 含有一个对换。由命题 \ref{book:statement:5:4:proposition:1}，得到 \(\operatorname{Gal}(f)\cong S_{6}\)。
 
 为用定理 \ref{book:statement:5:4:theorem:5} 构造多项式 \(f \in \mathbb{Z}[X]\)，使其次数为 \(n > 3\) 且 \(\operatorname{Gal}(f) \cong S_n\)，先选 \(u \in \mathbb{Z}[X]\)，使其次数为 \(n\) 且模 2 不可约。接着选 \(v \in \mathbb{Z}[X]\)，它模 3 分解为一个次数 \(n - 1\) 的不可约因子与一个一次因子的乘积。最后选 \(w \in \mathbb{Z}[X]\)，使它模 5 分解为一个二次不可约因子与若干互异的奇数次不可约因子的乘积。若 \(n\) 为奇数，因子次数可取 2 和 \(n-2\)。若 \(n\) 为偶数，可取 2、1 和 \(n-3\)，且 \(n = 4\) 时选两个不同的一次因子。这些选择都能实现，因为对任意素数和任意指定的次数，模该素数总有相应次数的不可约多项式。
 
@@ -1114,15 +1091,11 @@ f=-15u+10v+6w
 
 \BookStatementStart\BookNumberedStatement{proposition}{book:statement:5:4:proposition:3}\textbf{\BookStatementHead{result}{命题 \BookStatementValue}。}设 \(K/P\) 为有限维可分扩张，\(L/P\) 是它的正规闭包。则
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-单同态 \(K/P\) \(\longrightarrow\) \(L/P\) 共有 \(n=[K:P]\) 个。
+\begin{BookBodyList}
+\item 单同态 \(K/P\longrightarrow L/P\) 共有 \(n=[K:P]\) 个。
 
-\item 
-设 \(1 = \eta_{1}, \eta_{2}, \ldots, \eta_{n}\) 是这些单同态。元素组 \((u_{1}, u_{2}, \ldots, u_{n})\)（\(u_{i} \in K\)）是 \(K/P\) 的一组基，当且仅当
-
-\end{enumerate}
+\item 设 \(1 = \eta_{1}, \eta_{2}, \ldots, \eta_{n}\) 是这些单同态。元素组 \((u_{1}, u_{2}, \ldots, u_{n})\)（\(u_{i} \in K\)）是 \(K/P\) 的一组基，当且仅当
+\end{BookBodyList}
 \begin{equation*}
 \left| \begin{array}{c c c c} u _ {1} & u _ {2} & \dots & u _ {n} \\ \eta_ {2} (u _ {1}) & \eta_ {2} (u _ {2}) & \dots & \eta_ {2} (u _ {n}) \\ \multicolumn{4}{c}{\dotfill} \\ \eta_ {n} (u _ {1}) & \eta_ {n} (u _ {2}) & \dots & \eta_ {n} (u _ {n}) \end{array} \right| \neq 0.
 \end{equation*}
@@ -1133,13 +1106,9 @@ f=-15u+10v+6w
 \OriginalAnchor{225}%
 \(\eta: K \longrightarrow \eta(K)\) 可延拓为扩张 \(L/P\) 的自同构 \(\theta\)。换言之，\(\theta \in Gal L/P\)，故可写作 \(\theta = \theta_{i}\mu\)，其中 \(\mu \in H\)。但这样就有 \(\eta = \theta |_{K} = \theta_{i}|_{K} = \eta_{i}\)，可见 \(\eta_{1} = 1, \ldots, \eta_{n}\) 就是所有的嵌入 \(K/P \hookrightarrow L/P\)。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{1}
-\item 
-假设有线性关系 \(\sum_{i} a_{i} u_{i} = 0\)，其中 \(a_{i} \in P\)，所涉及的元素为 \(u_{1}, \ldots, u_{n} \in K\)。应用 \(\eta_{j}\)，得到齐次线性方程组，
-
-\end{enumerate}
+\begin{BookBodyList}[2]
+\item 假设有线性关系 \(\sum_{i} a_{i} u_{i} = 0\)，其中 \(a_{i} \in P\)，所涉及的元素为 \(u_{1}, \ldots, u_{n} \in K\)。应用 \(\eta_{j}\)，得到齐次线性方程组，
+\end{BookBodyList}
 \begin{equation*}
 \sum_ {i = 1} ^ {n} a _ {i} \eta_ {j} (u _ {i}) = 0, \quad 1 \leqslant j \leqslant n,
 \end{equation*}
@@ -1243,15 +1212,11 @@ p \mid \Phi_ {n} (a) \Longleftrightarrow \operatorname{ord}_{Z_p^*}(a\bmod p)=n
 \begin{equation*}\label{book:equation:5:5:star:1}
 X ^ {n} - 1 = \Phi_ {n} (X) \prod_ {d | n, d <   n} \Phi_ {d} (X) \in Z_p[X].\tag{*}
 \end{equation*}
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-若 \(\Phi_{n}(a)=0\) 在 \(Z_{p}\) 中成立，则由 \eqref{book:equation:5:5:star:1} 可知 \(a^{n}-1=0\) 也在 \(Z_{p}\) 中成立。若还有 \(\Phi_{m}(a)=0\)，其中 \(m\mid n\)、\(m<n\)，便得到 \(X^{n}-1=(X-a)^{2}f(X)\)。但导数 \((X^{n}-1)'=nX^{n-1}\) 与 \(X^{n}-1\) 互素，因为 \(n\neq0\) 在 \(Z_{p}\) 中成立。因此 \(X^{n}-1\) 没有重根。这也说明 \(a\) 不能是 \(X^{m}-1\) 的根，其中 \(m<n,m\mid n\)，因为 \(X^{m}-1=\prod_{d\mid m}\Phi_{d}(X)\)。所以 \(a\) 的阶为 \(n\)。
+\begin{BookBodyList}
+\item 若 \(\Phi_{n}(a)=0\) 在 \(Z_{p}\) 中成立，则由 \eqref{book:equation:5:5:star:1} 可知 \(a^{n}-1=0\) 也在 \(Z_{p}\) 中成立。若还有 \(\Phi_{m}(a)=0\)，其中 \(m\mid n\)、\(m<n\)，便得到 \(X^{n}-1=(X-a)^{2}f(X)\)。但导数 \((X^{n}-1)'=nX^{n-1}\) 与 \(X^{n}-1\) 互素，因为 \(n\neq0\) 在 \(Z_{p}\) 中成立。因此 \(X^{n}-1\) 没有重根。这也说明 \(a\) 不能是 \(X^{m}-1\) 的根，其中 \(m<n,m\mid n\)，因为 \(X^{m}-1=\prod_{d\mid m}\Phi_{d}(X)\)。所以 \(a\) 的阶为 \(n\)。
 
-\item 
-反过来，设 \(a\) 的阶为 \(n\)，这里是在乘法群 \(Z_{p}^{*}\) 中计算。若 \(\Phi_{d}(a)=0\)，其中 \(d\mid n\)、\(d<n\)，则如 1) 所示，\(a^{d}=1\) 在 \(Z_{p}^{*}\) 中成立，这与阶的定义矛盾。因而只能有 \(\Phi_{n}(a)=0\)，即 \(p\mid\Phi_{n}(a)\)。\BookProofEnd{}
-
-\end{enumerate}
+\item 反过来，设 \(a\) 的阶为 \(n\)，这里是在乘法群 \(Z_{p}^{*}\) 中计算。若 \(\Phi_{d}(a)=0\)，其中 \(d\mid n\)、\(d<n\)，则如 1) 所示，\(a^{d}=1\) 在 \(Z_{p}^{*}\) 中成立，这与阶的定义矛盾。因而只能有 \(\Phi_{n}(a)=0\)，即 \(p\mid\Phi_{n}(a)\)。\BookProofEnd{}
+\end{BookBodyList}
 \BookStatementStart\BookNumberedStatement{lemma}{book:statement:5:5:lemma:2}\textbf{\BookStatementHead{result}{引理 \BookStatementValue}。}设 \(n\in\mathbb N\)，\(p\) 是不整除 \(n\) 的素数。则 \(p\equiv1\pmod n\) 当且仅当存在 \(a\in\mathbb Z\) 使 \(\Phi_n(a)\equiv0\pmod p\)。
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}由引理 \ref{book:statement:5:5:lemma:1}，\(\Phi_{n}(a) \equiv 0 \pmod{p} \Longrightarrow a^{n} \equiv 1 \pmod{p}\)，而 \(n\) 正是 \(a\) 模 \(p\) 的阶。因此 \(n \leqslant p - 1\)。又由 \(a^{p-1} \equiv 1 \pmod{p}\) 可知 \(n \mid (p - 1)\)，即 \(p \equiv 1 \pmod{n}\)。
@@ -1455,25 +1420,18 @@ d _ {\eta^ {i} \eta^ {j}} = d _ {\eta^ {i + j}} = d + \eta (d) + \dots + \eta^{i
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:5:theorem:7}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}设 \(P\) 包含 \(n\) 个互异的 \(n\) 次单位根。则以下结论成立。\BookMarginHint{67}
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-设 \(F/P\) 是 \(n\) 次循环扩张。则 \(F = P(u)\)，且 \(u^n \in P\)。
+\begin{BookBodyList}
+\item 设 \(F/P\) 是 \(n\) 次循环扩张。则 \(F = P(u)\)，且 \(u^n \in P\)。
 
-\item 
-设 \(X^n - a \in P[X]\)，\(u\) 是 \(X^n - a\) 的一个根。则 \(P(u)/P\) 是次数为 \(m\) 的循环扩张，且 \(m \mid n\)、\(u^m \in P\)。
-
-\end{enumerate}
+\item 设 \(X^n - a \in P[X]\)，\(u\) 是 \(X^n - a\) 的一个根。则 \(P(u)/P\) 是次数为 \(m\) 的循环扩张，且 \(m \mid n\)、\(u^m \in P\)。
+\end{BookBodyList}
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}\par\nopagebreak
 \BookHangingLabel{0}{1)}由假设，\(P\) 的特征为零，或为不整除 \(n\) 的素数。取 \(\zeta \in P\)，满足 \(\zeta^n = 1\)，且 \(\zeta^i\ne1\) 对 \(0<i<n\) 成立。令 \(\eta\) 为伽罗瓦群的生成元。由 \(\eta^i(\zeta) = \zeta\)（\(0 \leqslant i \leqslant n - 1\)），得 \((N_P^F(\zeta)) = \zeta^n = 1\)。由定理 \ref{book:statement:5:5:theorem:3}，存在 \(u \in F\) 使 \(\zeta = u / \eta(u)\)。此时 \(\eta(u) = \zeta^{-1}u\)，并且 \(\eta(u^n) = \eta(u)^n = (\zeta^{-1}u)^n = u^n\)，所以 \(u^n = a \in P\)。再由 \(\eta(u) = \zeta^{-1}u \Longrightarrow \eta^i(u) = \zeta^{-i}u\) 可知，在 Gal \(F / P\) 的作用下，\(u\) 的轨道含 \(n\) 个元素。因此 \(u\) 在 \(P\) 上的极小多项式次数为 \(n\)，从而 \(F = P(u)\)。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{1}
-\item 
-反过来，设 \(a \in P\)、\(u^n = a\)，取 \(\zeta\) 为本原 \(n\) 次单位根。若 \(a=0\)，所得扩张平凡。以下设 \(a\neq0\)。由于 \((\zeta^i u)^n = a\) 对 \(i = 0, 1, \ldots, n - 1\) 成立，多项式 \(X^n - a\) 的全部根都在 \(P(u)\) 中，故 \(P(u)\) 在 \(P\) 上是正规扩张。由于这些根互异，该扩张还是可分的。
+\begin{BookBodyList}[2]
+\item 反过来，设 \(a \in P\)、\(u^n = a\)，取 \(\zeta\) 为本原 \(n\) 次单位根。若 \(a=0\)，所得扩张平凡。以下设 \(a\neq0\)。由于 \((\zeta^i u)^n = a\) 对 \(i = 0, 1, \ldots, n - 1\) 成立，多项式 \(X^n - a\) 的全部根都在 \(P(u)\) 中，故 \(P(u)\) 在 \(P\) 上是正规扩张。由于这些根互异，该扩张还是可分的。
+\end{BookBodyList}
 
-\end{enumerate}
 设 \(G = \mathrm{Gal}P(u)/P\)。若 \(\eta \in G\)，则 \((\eta(u))^{n} = a\)，所以 \(\eta(u) = \zeta^{i(\eta)}u\)。容易验证，映射 \(\eta \mapsto \zeta^{i(\eta)}\) 是从 \(G\) 到循环群 \(\langle\zeta\rangle\) 的单同态。因为 \(u\) 生成扩张，此映射的核只有恒等自同构。循环群的子群仍是循环群，因此 \(G\) 是循环群。若 \(|G| = m\)，则 \(m \mid n\)。取 \(G = \langle\sigma\rangle\)，则 \(\zeta^{i(\sigma)}\) 是本原 \(m\) 次单位根。最后，
 \begin{equation*}
 \sigma (u ^ {m}) = (\sigma (u)) ^ {m} = (\zeta^{i(\sigma)}u)^m = u ^ {m},
@@ -1498,15 +1456,11 @@ d _ {\eta^ {i} \eta^ {j}} = d _ {\eta^ {i + j}} = d + \eta (d) + \dots + \eta^{i
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:5:theorem:9}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}（阿廷–施赖尔\textnormal{，Emil Artin、Otto Schreier}）。}设 \(P\) 的特征为 \(p > 0\)。则以下结论成立。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-若 \(F/P\) 是 \(p\) 次循环扩张，则 \(F = P(c)\)，其中 \(c\) 满足方程 \(X^p-X-a=0\)，系数 \(a \in P\)。
+\begin{BookBodyList}
+\item 若 \(F/P\) 是 \(p\) 次循环扩张，则 \(F = P(c)\)，其中 \(c\) 满足方程 \(X^p-X-a=0\)，系数 \(a \in P\)。
 
-\item 
-反之，给定 \(a \in P\)，多项式 \(f(X) = X^{p} - X - a\) 若在 \(P\) 中有一个根，则全部根都在 \(P\) 中，否则它不可约。在后一情形下，\(F = P(c)\) 是次数为 \(p\) 的循环扩张，底域为 \(P\)，其中 \(c\) 可取任意满足 \(f(c) = 0\) 的元素。
-
-\end{enumerate}
+\item 反之，给定 \(a \in P\)，多项式 \(f(X) = X^{p} - X - a\) 若在 \(P\) 中有一个根，则全部根都在 \(P\) 中，否则它不可约。在后一情形下，\(F = P(c)\) 是次数为 \(p\) 的循环扩张，底域为 \(P\)，其中 \(c\) 可取任意满足 \(f(c) = 0\) 的元素。
+\end{BookBodyList}
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}\par\nopagebreak
 \BookHangingLabel{0}{1)}这就是定理 \ref{book:statement:5:5:theorem:8}。
 
@@ -1564,7 +1518,7 @@ P \subset P (\zeta) \subset P _ {1} (\zeta) \subset \dots \subset P _ {r - 1} (\
 \begin{equation*}
 G \triangleright G _ {0} \triangleright G _ {1} \triangleright \dots \triangleright G _ {r - 1} \triangleright \{e \},
 \end{equation*}
-其中商群 \(G/G_{0}\) 是阿贝尔群，其余相邻两项的商群 \(G_{i}/G_{i+1}\) 是循环群。反复应用第 \ref{book:chapter:2} 章第 \ref{book:section:2:1} 节定理 \ref{book:statement:2:1:theorem:1}，便知 \(G\) 可解。令 \(H = \operatorname{Gal} F(\zeta)/F\)，因 \(F/P\) 正规，故 \(H \triangleleft G\)。所以 \(\operatorname{Gal}F/P\) \(\cong G/H\) 也可解。\BookProofEnd{}
+其中商群 \(G/G_{0}\) 是阿贝尔群，其余相邻两项的商群 \(G_{i}/G_{i+1}\) 是循环群。反复应用第 \ref{book:chapter:2} 章第 \ref{book:section:2:1} 节定理 \ref{book:statement:2:1:theorem:1}，便知 \(G\) 可解。令 \(H = \operatorname{Gal} F(\zeta)/F\)，因 \(F/P\) 正规，故 \(H \triangleleft G\)。所以 \(\operatorname{Gal}F/P\cong G/H\) 也可解。\BookProofEnd{}
 
 下面便是埃瓦里斯特·伽罗瓦的主要成果。
 
@@ -1577,13 +1531,9 @@ P \subset P (\lambda_ {1}, \dots , \lambda_ {m}) \subset F
 \end{equation*}
 因此方程 \(f(x) = 0\) 的伽罗瓦群是 \(\operatorname{Gal}F/P\) 的商群，而后者由定理 \ref{book:statement:5:5:theorem:11} 可解。因此，所求的伽罗瓦群也可解。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{1}
-\item 
-设 \(F\) 为多项式 \(f \in P[X]\) 的分裂域。假设群 \(G = \text{Gal } F / P\) 是可解的且
-
-\end{enumerate}
+\begin{BookBodyList}[2]
+\item 设 \(F\) 为多项式 \(f \in P[X]\) 的分裂域。假设群 \(G = \text{Gal } F / P\) 是可解的且
+\end{BookBodyList}
 \begin{equation*}
 G \triangleright G _ {1} \triangleright G _ {2} \triangleright \dots \triangleright G _ {k - 1} \triangleright G _ {k} = \{e \}
 \end{equation*}
@@ -1628,13 +1578,10 @@ L _ {i + 1} = L _ {i} \left(\sqrt {a _ {i}}\right), \quad a _ {i} \in L _ {i}.
 \end{equation*}
 这意味着 \(L/P\) 是一个实根式扩张。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{1}
-\item 
-反之，设 \(L/P\) 为正规实根式扩张，\(P \subset L \subset F \subset \mathbb{R}\)，域 \(F\) 有形如 \eqref{book:equation:5:5:3:1} 的子域塔。把每个根指数分解为素因数，再依次添入所选实根的适当幂，就可假定 \(p_i\) 是素数。
+\begin{BookBodyList}[2]
+\item 反之，设 \(L/P\) 为正规实根式扩张，\(P \subset L \subset F \subset \mathbb{R}\)，域 \(F\) 有形如 \eqref{book:equation:5:5:3:1} 的子域塔。把每个根指数分解为素因数，再依次添入所选实根的适当幂，就可假定 \(p_i\) 是素数。
+\end{BookBodyList}
 
-\end{enumerate}
 伽罗瓦群 \(G = \mathrm{Gal}L / P\) 可解。因此，对 \(G\) 取一个合成列，得到形如 \eqref{book:equation:5:5:4:1} 的子域塔，其中每步扩张 \(L_{i+1} / L_i\) 都是素数次循环扩张。把原实根式塔的各层与每步的底域取复合，得到含该步上层域的实根式塔。因此只须证明：若 \(L / P\) 是素数 \(q\) 次循环扩张，则该素数只能是 2。把实根式塔截在第一个包含 \(L\) 的域处。于是 \(L \not\subset F_{m-1}\)，这里仍以 \(F\) 记截断后的顶层，以 \(F_{m-1}\) 记它的前一层。限制映射将复合域 \(L \cdot F_{m-1}\) 的相对伽罗瓦群嵌入原循环群，且像非平凡。故它是次数为 \(q\) 的循环扩张，底域为 \(F_{m-1}\)。现在把底域 \(P\) 换成 \(F_{m-1}\)，并把 \(L\) 换成 \(L \cdot F_{m-1}\)，\allowbreak
 \OriginalAnchor{238}%
 并沿用原来的记号，便归结为下列情形。
@@ -1710,15 +1657,12 @@ g _ {1} g _ {2} \dots g _ {m} = e, \quad g _ {i} \in \mathcal {K} _ {i}.
 
 \BookStatementStart\BookStatementLabel{book:statement:5:6:definition:unnumbered:p239:2}{定义}\textbf{\BookStatementHead{definition}{定义}。}下列两个条件等价。满足它们的共轭类 \(\mathcal{K} \in \mathrm{Cl}(G)\) 称为 \(\mathbb Q\)-\emph{有理的}，简称\emph{有理的}。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-\(\mathcal K\) 在 \(U(Z_{n})\) 的作用下保持不变。
+\begin{BookBodyList}
+\item \(\mathcal K\) 在 \(U(Z_{n})\) 的作用下保持不变。
 
-\item 
-每个特征标 \(\chi\in\mathrm{Irr}(G)\) 在 \(\mathcal{K}\) 上的值都在 \(\mathbb{Q}\) 中（实际上这些值都在 \(\mathbb{Z}\) 中）。这两个条件的等价性来自上式，以及不可约复特征标可以区分不同共轭类。
+\item 每个特征标 \(\chi\in\mathrm{Irr}(G)\) 在 \(\mathcal{K}\) 上的值都在 \(\mathbb{Q}\) 中（实际上这些值都在 \(\mathbb{Z}\) 中）。这两个条件的等价性来自上式，以及不可约复特征标可以区分不同共轭类。
+\end{BookBodyList}
 
-\end{enumerate}
 \OriginalParagraphAnchor{240}%
 若 \(G\) 的共轭类族 \(\{\mathcal K_i\mid 1\leqslant i\leqslant m\}\) 中每个类 \(\mathcal K_i\) 都是有理的，就称该族有理。
 
@@ -1845,7 +1789,7 @@ A _ {5} = \langle x, y, z | x^2=y^3=z^5=xyz=e\rangle .
 \label{book:subsection:5:6:3}
 \BookHangingLabel{0}{a)}对称群 \(S_{n}\)。显然，\(S_{n}(n \geqslant 3)\) 含有分别对应长度为 \(n\)、2、\(n - 1\) 的轮换的共轭类 \(\mathrm{nA}\)、\(\mathrm{2A}\)、\(K\)。我们断言三元组 \((\mathrm{nA},\mathrm{2A},K)\) 是强刚性的。
 
-事实上，给定 \(n\)-轮换 \(x \in nA\)，就给集合 \(\{1, 2, \ldots, n\}\) 指定了一个循环次序，即一个定向 \(n\) 边形。将此 \(n\) 轮换与一个对换复合，所得恰在被交换的两顶点相邻时是 \((n - 1)\)-轮换。因此，\(xyz = e\) 的解中，\(x\)、\(y\)、\(z\) 分别为长度 \(n\)、2、\(n - 1\) 的轮换时，与标出一条边的定向 \(n\) 边形一一对应。任意两个这样的构形都可以用 \(S_{n}\) 中的一个置换互相变换。因此 \(|\widetilde{\mathcal S}| = |G| = n!\)。\BookMarginHint{73}又有 \(\widetilde{S} = S\)，因为 \(\langle x, y, z \rangle = S_{n}\)：用 \(x\) 的各次幂共轭 \(y\) 可得所有边上的对换，而这些对换生成整个对称群。前面已指出，\(S_{n}\) 的每个共轭类都是有理的。因此由定理 \ref{book:statement:5:6:theorem:1} 得到一个伽罗瓦扩张 \(F/Q\)，且 \(\operatorname{Gal}F/Q\) \(\cong S_{n}\)。第 \ref{book:section:5:4} 节已得过同一结果，这里用它说明如何应用强刚性。
+事实上，给定 \(n\)-轮换 \(x \in nA\)，就给集合 \(\{1, 2, \ldots, n\}\) 指定了一个循环次序，即一个定向 \(n\) 边形。将此 \(n\) 轮换与一个对换复合，所得恰在被交换的两顶点相邻时是 \((n - 1)\)-轮换。因此，\(xyz = e\) 的解中，\(x\)、\(y\)、\(z\) 分别为长度 \(n\)、2、\(n - 1\) 的轮换时，与标出一条边的定向 \(n\) 边形一一对应。任意两个这样的构形都可以用 \(S_{n}\) 中的一个置换互相变换。因此 \(|\widetilde{\mathcal S}| = |G| = n!\)。\BookMarginHint{73}又有 \(\widetilde{S} = S\)，因为 \(\langle x, y, z \rangle = S_{n}\)：用 \(x\) 的各次幂共轭 \(y\) 可得所有边上的对换，而这些对换生成整个对称群。前面已指出，\(S_{n}\) 的每个共轭类都是有理的。因此由定理 \ref{book:statement:5:6:theorem:1} 得到一个伽罗瓦扩张 \(F/Q\)，且 \(\operatorname{Gal}F/Q\cong S_{n}\)。第 \ref{book:section:5:4} 节已得过同一结果，这里用它说明如何应用强刚性。
 
 \BookHangingLabel{0}{b)}群 \(\mathrm{PSL}(2,\mathbb F_p)\)。当 \(p > 3\) 时，这个群是单群（第 \ref{book:chapter:2} 章第 \ref{book:section:2:2} 节定理 \ref{book:statement:2:2:theorem:4}）。它的全部复特征标都已知。这里只需指出，\(\mathrm{PSL}(2,\mathbb F_p)\) 中 2 阶和 3 阶元素各组成一个共轭类，记为 \(\mathrm{2A}\) 和 \(\mathrm{3A}\)。另有 \(pA, pB\) 两个共轭类，其中元素的阶为 \(p\)，可分别取代表元为幺幂矩阵 \(\left(\begin{array}{cc}1&1\\0&1\end{array}\right)\) 和 \(\left(\begin{array}{cc}1&\alpha\\0&1\end{array}\right)\)，其中勒让德符号 \(\left(\frac{\alpha}{p}\right) = -1\)。可以直接验证三元组（\(\mathrm{2A}\)、\(\mathrm{3A}\)、\(pA\)）的强刚性。三元组（\(\mathrm{2A}\)、\(pA, pB\)）在 \(\left(\frac{2}{p}\right) = -1\) 时，以及（\(\mathrm{3A}\)、\(pA, pB\)）在 \(\left(\frac{3}{p}\right) = -1\) 时，也可直接验证其强刚性。这些共轭类未必有理，前面考察的群就是一例。
 \OriginalAnchor{244}

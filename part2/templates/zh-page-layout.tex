@@ -16,6 +16,28 @@
 \newcommand{\BookUseChineseFullStops}{\catcode`\。=12\relax}
 \BookUseWesternFullStops
 
+% Align numbered prose lists with standalone \BookHangingLabel paragraphs.
+\newcounter{bookbodyitem}
+\newenvironment{BookBodyList}[1][1]{%
+  \BookMeasureLabel{1)}%
+  \begin{list}{\arabic{bookbodyitem})}{%
+    \usecounter{bookbodyitem}%
+    \setcounter{bookbodyitem}{\numexpr#1-1\relax}%
+    \setlength{\labelwidth}{\BookLabelWidth}%
+    \setlength{\labelsep}{.38em}%
+    \setlength{\leftmargin}{\dimexpr\labelwidth+\labelsep\relax}%
+    \setlength{\rightmargin}{0pt}%
+    \setlength{\itemindent}{0pt}%
+    \setlength{\listparindent}{\parindent}%
+    \setlength{\topsep}{0pt}%
+    \setlength{\partopsep}{0pt}%
+    \setlength{\itemsep}{\parskip}%
+    \setlength{\parsep}{\parskip}%
+    \renewcommand{\makelabel}[1]{\hfil##1}}%
+  \clubpenalties 2 10000 0\relax
+  \widowpenalties 2 10000 0\relax
+}{\end{list}}
+
 \definecolor{BookCoverInk}{HTML}{203448}
 \definecolor{BookCoverAccent}{HTML}{21625E}
 \definecolor{BookCoverMuted}{HTML}{506475}

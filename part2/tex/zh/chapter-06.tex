@@ -133,18 +133,13 @@ h\otimes(\alpha f+\beta g)&=\alpha h\otimes f+\beta h\otimes g.
 \end{equation}
 以上各点可归纳如下。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-乘法运算 \(\otimes\) 对任意类型的张量都有定义。
+\begin{BookBodyList}
+\item 乘法运算 \(\otimes\) 对任意类型的张量都有定义。
 
-\item 
-就张量的阶数而言，乘积的阶数等于各因子的阶数之和。
+\item 就张量的阶数而言，乘积的阶数等于各因子的阶数之和。
 
-\item 
-张量积满足结合律和分配律，但不满足交换律。
-
-\end{enumerate}
+\item 张量积满足结合律和分配律，但不满足交换律。
+\end{BookBodyList}
 \refstepcounter{subsection}\label{book:subsection:6:1:3}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 张量的坐标}{3 张量的坐标}}
 \textbf{\thesubsection\quad 张量的坐标}\quad 这里须区分 \(V\) 与 \(V^*\) 的元素。经典意义上的张量分析始于在空间 \(\mathbb{T}_p^q(V)\) 中选定一组基，并用坐标来描述张量。通常在 \(V\) 和 \(V^*\) 中选取彼此对偶的对偶基
@@ -508,7 +503,7 @@ a(b\otimes\mathbf{x})=(ab)\otimes\mathbf{x},\qquad a,b\in\mathfrak{L},\qquad\mat
 
 \BookExerciseStart{7}{}{book:statement:6:1:exercise:7}设 \(A\)、\(B\) 分别是 \(n\) 阶和 \(m\) 阶复方阵，利用它们均可化为三角矩阵的事实证明公式 \eqref{book:equation:6:1:22:1}。
 \end{BookExercises}
-\section[\BookHeading{张量的缩并、对称化与交替化}{张量的缩并、对称化与交替化}]{张量的缩并、对称化与交替化}
+\section[\BookHeading{张量的缩并、对称化与交错化}{张量的缩并、对称化与交错化}]{张量的缩并、对称化与交错化}
 \BookSectionLabel{book:section:6:2}
 \refstepcounter{subsection}\label{book:subsection:6:2:1}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 张量缩并}{1 张量缩并}}
@@ -737,7 +732,7 @@ f_V(\mathbf{a},\mathbf{b})=-2(\alpha^1\beta^1+\alpha^2\beta^2+\alpha^3\beta^3)
 \begin{equation*}
 (L_{\mathbf{a}}\mathbf{x}\mid\mathbf{y})+(\mathbf{x}\mid L_{\mathbf{a}}\mathbf{y})=0
 \end{equation*}
-这就是说，算子 \(L_{\mathbf{a}}\) 关于这个内积是反自伴的，因此它在规范正交基下的矩阵是反对称的。这与算子 \(\mathcal{A}\in O_3(\mathbb{R})=\operatorname{Aut}\bigl((\mathbf{x}\mid\mathbf{y})\bigr)\) 的正交性条件有些相似：\footnote{译者注。 原书遗漏了规范正交基的条件。在任意基下，若格拉姆矩阵为 \(G\)，则 \(L_{\mathbf a}\) 的矩阵 \(M\) 满足 \(M^tG+GM=0\)。}
+这就是说，算子 \(L_{\mathbf{a}}\) 关于这个内积是反自伴的，因此它在规范正交基下的矩阵是反对称的。这与算子 \(\mathcal{A}\in \mathrm{O}_3(\mathbb{R})=\operatorname{Aut}\bigl((\mathbf{x}\mid\mathbf{y})\bigr)\) 的正交性条件有些相似：\footnote{译者注。 原书遗漏了规范正交基的条件。在任意基下，若格拉姆矩阵为 \(G\)，则 \(L_{\mathbf a}\) 的矩阵 \(M\) 满足 \(M^tG+GM=0\)。}
 \begin{equation*}
 (\mathcal{A}\mathbf{x}\mid\mathcal{A}\mathbf{y})=(\mathbf{x}\mid\mathbf{y}).
 \end{equation*}
@@ -947,7 +942,7 @@ T(\ldots,\mathbf{z},\ldots,\mathbf{z},\ldots)=0.\tag{17'}
 这就说明 (17') 蕴含 (17)。因此条件 \eqref{book:equation:6:2:17:1} 与 \eqref{book:equation:6:2:17-prime:1} 等价。
 
 \OriginalAnchor{282}
-张量 \(T\) 的反对称性很容易用它的坐标 \(T_{i_1\ldots i_p}\) 表示。例如，当 \(p=2\) 时，反对称性意味着 \(T_{ij}=-T_{ji}\)，这是交替双线性型的矩阵满足的条件。正如所料，这个性质与基的选取无关。一般地有\footnote{译者注。 原书在括注中误将线性算子也列入这里的结论。此处的矩阵表示双线性型，换基时按合同变换。}
+张量 \(T\) 的反对称性很容易用它的坐标 \(T_{i_1\ldots i_p}\) 表示。例如，当 \(p=2\) 时，反对称性意味着 \(T_{ij}=-T_{ji}\)，这是交错双线性型的矩阵满足的条件。正如所料，这个性质与基的选取无关。一般地有\footnote{译者注。 原书在括注中误将线性算子也列入这里的结论。此处的矩阵表示双线性型，换基时按合同变换。}
 \begin{equation*}
 T_{i_{\pi 1}\ldots i_{\pi p}}=\varepsilon_\pi T_{i_1\ldots i_p}.
 \end{equation*}
@@ -962,7 +957,7 @@ T_{i_1 i_2\ldots i_p},\qquad 1\leqslant i_1<i_2<\ldots<i_p\leqslant n.
 A=\frac{1}{p!}\sum_{\pi\in S_p}\varepsilon_\pi f_\pi:
 \mathbb{T}_p^0(V)\to\mathbb{T}_p^0(V)
 \end{equation}
-称为\Term{交替化}{alternation}。
+称为\Term{交错化}{alternation}。
 
 自然也可以引入集合 \(\Lambda^p(V^*)\)，它由 \(\mathbb{T}_p^0(V)\) 中的反对称张量组成（相应地还有 \(\Lambda^q(V)\subset\mathbb{T}_0^q\)）。这些集合实际上都是向量子空间，例如由下列蕴含关系即可看出。
 \begin{equation*}
@@ -973,24 +968,19 @@ A=\frac{1}{p!}\sum_{\pi\in S_p}\varepsilon_\pi f_\pi:
 =\varepsilon_\pi(\alpha P+\beta R)\qquad\forall\alpha,\beta\in\mathfrak{K}.
 \end{aligned}
 \end{equation*}
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:2:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{交替化映射 \eqref{book:equation:6:2:19:1} 是一个线性算子}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:6:2:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{交错化映射 \eqref{book:equation:6:2:19:1} 是一个线性算子}
 \begin{equation*}
 A(\alpha T+\beta R)=\alpha A(T)+\beta A(R),
 \end{equation*}
 \emph{并具有以下性质。}
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-\(A^2=A\)；
+\begin{BookBodyList}
+\item \(A^2=A\)；
 
-\item 
-\(\operatorname{Im}A=\Lambda^p(V^*)\)；
+\item \(\operatorname{Im}A=\Lambda^p(V^*)\)；
 
-\item 
-\(A\bigl(f_\sigma(T)\bigr)=\varepsilon_\sigma A(T)\)。
-
-\end{enumerate}
+\item \(A\bigl(f_\sigma(T)\bigr)=\varepsilon_\sigma A(T)\)。
+\end{BookBodyList}
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}\par\nopagebreak
 \BookHangingLabel{0}{1)}由 \eqref{book:equation:6:2:19:1} 得
 \begin{equation*}
@@ -1076,9 +1066,9 @@ T_1T_2=S(T_1\otimes T_2),\qquad T_1\in T_+^p(V),\qquad T_2\in T_+^q(V).
 \Lambda(V)&=\mathfrak{K}\oplus\Lambda^1(V)\oplus\Lambda^2(V)\oplus\ldots\subset\mathbb{T}(V).
 \end{aligned}
 \end{equation}
-通常，式 \eqref{book:equation:6:2:8:2} 定义的两个子空间对 \(\mathbb{T}(V^*)\)、\(\mathbb{T}(V)\) 中的张量乘法都不封闭。对称张量也需要使用上面定义的对称化乘法。下一节将对张量积作交替化，由此在 \(\Lambda(V^*)\) 和 \(\Lambda(V)\) 上定义结合乘法。\footnote{译者注。 原书把对称张量误当作对通常张量乘法封闭的子代数。线性无关的 \(e_1,e_2\) 都是一次对称张量，其张量积 \(e_1\otimes e_2\) 却不对称。}
+通常，式 \eqref{book:equation:6:2:8:2} 定义的两个子空间对 \(\mathbb{T}(V^*)\)、\(\mathbb{T}(V)\) 中的张量乘法都不封闭。对称张量也需要使用上面定义的对称化乘法。下一节将对张量积作交错化，由此在 \(\Lambda(V^*)\) 和 \(\Lambda(V)\) 上定义结合乘法。\footnote{译者注。 原书把对称张量误当作对通常张量乘法封闭的子代数。线性无关的 \(e_1,e_2\) 都是一次对称张量，其张量积 \(e_1\otimes e_2\) 却不对称。}
 
-\BookStatementStart\BookStatementLabel{book:statement:6:2:remark:unnumbered}{注}\textbf{\BookStatementHead{neutral}{注}。}在固定次数 \(p\) 上，对称化和交替化的平均公式要求 \(p!\) 在 \(\mathfrak{K}\) 中可逆。特征为零时，公式适用于所有次数。任意域上的对称代数和外代数也可定义为张量代数的商代数，见文献 [2]。
+\BookStatementStart\BookStatementLabel{book:statement:6:2:remark:unnumbered}{注}\textbf{\BookStatementHead{neutral}{注}。}在固定次数 \(p\) 上，对称化和交错化的平均公式要求 \(p!\) 在 \(\mathfrak{K}\) 中可逆。特征为零时，公式适用于所有次数。任意域上的对称代数和外代数也可定义为张量代数的商代数，见文献 [2]。
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
@@ -1135,7 +1125,7 @@ g^{ik}g^{jl}g_{kl}=g^{ij},\qquad g_{ik}g_{jl}g^{kl}=g_{ij}.
 \begin{equation}\label{book:equation:6:3:1:1}
 Q\wedge R=A(Q\otimes R)
 \end{equation}
-其中 \(q\)-向量 \(Q\) 和 \(r\)-向量 \(R\) 可任意选取（约定 \(\lambda\wedge R=R\wedge\lambda=\lambda R\qquad\forall\lambda\in\mathfrak{K}\)）。这里 \(A(Q\otimes R)\) 表示对张量 \(Q\otimes R\) 作交替化所得的结果。由于 \(Q\otimes R\in\mathbb{T}_0^{q+r}(V)\)，且按第 \ref{book:section:6:2} 节的定理 \ref{book:statement:6:2:theorem:4}，张量 \(A(Q\otimes R)\) 是反对称的，故公式 \eqref{book:equation:6:3:1:1} 定义了映射
+其中 \(q\)-向量 \(Q\) 和 \(r\)-向量 \(R\) 可任意选取（约定 \(\lambda\wedge R=R\wedge\lambda=\lambda R\qquad\forall\lambda\in\mathfrak{K}\)）。这里 \(A(Q\otimes R)\) 表示对张量 \(Q\otimes R\) 作交错化所得的结果。由于 \(Q\otimes R\in\mathbb{T}_0^{q+r}(V)\)，且按第 \ref{book:section:6:2} 节的定理 \ref{book:statement:6:2:theorem:4}，张量 \(A(Q\otimes R)\) 是反对称的，故公式 \eqref{book:equation:6:3:1:1} 定义了映射
 \begin{equation*}
 \wedge:\Lambda^q(V)\times\Lambda^r(V)\to\Lambda^{q+r}(V).
 \end{equation*}
@@ -1183,7 +1173,7 @@ A\bigl(A(Q)\otimes R\bigr)
 =\frac{1}{(q+r)!}\sum_{\sigma\in S_{q+r}}\varepsilon_\sigma
  f_\sigma\bigl(A(Q)\otimes R\bigr).
 \end{equation*}
-由交替化映射的线性，得到
+由交错化映射的线性，得到
 \begin{equation}\label{book:equation:6:3:2:1}
 A\bigl(A(Q)\otimes R\bigr)=\frac{1}{q!}\sum_{\pi\in S_q}
 \varepsilon_\pi A\bigl(f_\pi(Q)\otimes R\bigr).
@@ -1276,7 +1266,7 @@ A\bigl(A(P\otimes Q)\otimes R\bigr)=A\bigl((P\otimes Q)\otimes R\bigr).
 P=\sum_{j_1\ldots j_p}P^{j_1\ldots j_p}
 \mathbf{e}_{j_1}\otimes\ldots\otimes\mathbf{e}_{j_p}.
 \end{equation*}
-利用交替化映射的线性、第 \ref{book:section:6:2} 节的定理 \ref{book:statement:6:2:theorem:4} 以及式 \eqref{book:equation:6:3:6:1}，得到
+利用交错化映射的线性、第 \ref{book:section:6:2} 节的定理 \ref{book:statement:6:2:theorem:4} 以及式 \eqref{book:equation:6:3:6:1}，得到
 \begin{equation*}
 P=A(P)=\sum_{j_1\ldots j_p}P^{j_1\ldots j_p}
  A(\mathbf{e}_{j_1}\otimes\ldots\otimes\mathbf{e}_{j_p})
@@ -1400,7 +1390,7 @@ P\wedge P=0
 \mathbf{x}_1\wedge\ldots\wedge\mathbf{x}_n
 =\Delta\cdot\mathbf{e}_1\wedge\ldots\wedge\mathbf{e}_n,
 \end{equation*}
-其中 \(\Delta=\Delta(x_j^i)\) 是向量 \(\mathbf{x}_1,\ldots,\allowbreak \mathbf{x}_n\) 的某个标量函数，也就是矩阵 \((x_j^i)\) 的各列的函数。由外积的性质立即可知，该函数对每一列分别线性，且是交替的，并且 \(\Delta=1\) 当 \(\mathbf{x}_j=\mathbf{e}_j,\ j=1,\ldots,\allowbreak n\) 时成立。由行列式的唯一性定理 [IA~I，第 3 章第 1 节定理 \ref{book:statement:6:3:theorem:3}] 可知 \(\Delta=\det(x_j^i)\)。因此，\footnote{译者注。 原书只说行列式是线性的，遗漏了对每一列分别线性的限定。}
+其中 \(\Delta=\Delta(x_j^i)\) 是向量 \(\mathbf{x}_1,\ldots,\allowbreak \mathbf{x}_n\) 的某个标量函数，也就是矩阵 \((x_j^i)\) 的各列的函数。由外积的性质立即可知，该函数对每一列分别线性，且是交错的，并且 \(\Delta=1\) 当 \(\mathbf{x}_j=\mathbf{e}_j,\ j=1,\ldots,\allowbreak n\) 时成立。由行列式的唯一性定理 [IA~I，第 3 章第 1 节定理 \ref{book:statement:6:3:theorem:3}] 可知 \(\Delta=\det(x_j^i)\)。因此，\footnote{译者注。 原书只说行列式是线性的，遗漏了对每一列分别线性的限定。}
 \begin{equation}\label{book:equation:6:3:12:1}
 \mathbf{x}_1\wedge\ldots\wedge\mathbf{x}_n
 =\det(x_j^i)\,\mathbf{e}_1\wedge\ldots\wedge\mathbf{e}_n.
@@ -1665,7 +1655,7 @@ Z_{2i-1}=0\ \ForLabel\ i=1,\ldots,m-1,\ \IfLabel\ n=2m-1.
 (\wedge^p\mathcal{A})(\mathbf{x}_1\wedge\ldots\wedge\mathbf{x}_p)
 =\mathcal{A}(\mathbf{x}_1)\wedge\ldots\wedge\mathcal{A}(\mathbf{x}_p).
 \end{equation*}
-右端是关于 \(p\) 个输入向量的交替多线性映射。由于 \(\mathcal{A}^{\otimes p}\) 与交替化投影可交换，它可限制到 \(\Lambda^p(V)\)，故上述线性映射确有定义。固定空间 \(V\) 的基后，就可以讨论矩阵 \(A\)（它表示算子 \(\mathcal{A}\)）及其 \(p\) 次外幂 \(\wedge^p A\)。证明
+右端是关于 \(p\) 个输入向量的交错多线性映射。由于 \(\mathcal{A}^{\otimes p}\) 与交错化投影可交换，它可限制到 \(\Lambda^p(V)\)，故上述线性映射确有定义。固定空间 \(V\) 的基后，就可以讨论矩阵 \(A\)（它表示算子 \(\mathcal{A}\)）及其 \(p\) 次外幂 \(\wedge^p A\)。证明
 \begin{equation*}
 \det\wedge^p A\cdot\det\wedge^{n-p}A=(\det A)^{\binom{n}{p}}.
 \end{equation*}
@@ -1676,7 +1666,7 @@ B_p(\mathbf{x}_1\wedge\ldots\wedge\mathbf{x}_p,\,
 \mathbf{y}_1\wedge\ldots\wedge\mathbf{y}_p)
 =\det\bigl[f(\mathbf{x}_i,\mathbf{y}_j)\bigr]_{i,j=1}^{p}.
 \end{equation*}
-说明行列式公式可以按双线性延拓定义 \(B_p\)。令 \(q^{\wedge p}(P)=B_p(P,P)\)，并规定 \(\Lambda(V)\) 的不同次数部分彼此正交。证明 \(\Lambda(V)\) 上由此得到的二次型非退化。\footnote{译者注。 原书只给出了可分解向量上的格拉姆行列式，遗漏了双线性延拓。例如，\(\Lambda^2(\mathbb R^4)\) 上的普吕克多项式 \(C=P^{12}P^{34}-P^{13}P^{24}+P^{14}P^{23}\) 在一切可分解双向量上都为零。给该外幂的欧氏二次型加上 \(2C\)，在可分解双向量上的值相同，但所得二次型退化。两组向量构成的行列式可以按多线性延拓为张量幂上的双线性配对。任一因子作交替化后，置换符号在每项中出现两次，故配对值不变。将配对限制到外幂便得到 \(B_p\)。在使 \(f\) 对角化的基下，\(B_p\) 在相应外积基下也是对角的，各对角元为 \(f\) 的 \(p\) 个对角元的乘积，均非零。}
+说明行列式公式可以按双线性延拓定义 \(B_p\)。令 \(q^{\wedge p}(P)=B_p(P,P)\)，并规定 \(\Lambda(V)\) 的不同次数部分彼此正交。证明 \(\Lambda(V)\) 上由此得到的二次型非退化。\footnote{译者注。 原书只给出了可分解向量上的格拉姆行列式，遗漏了双线性延拓。例如，\(\Lambda^2(\mathbb R^4)\) 上的普吕克多项式 \(C=P^{12}P^{34}-P^{13}P^{24}+P^{14}P^{23}\) 在一切可分解双向量上都为零。给该外幂的欧氏二次型加上 \(2C\)，在可分解双向量上的值相同，但所得二次型退化。两组向量构成的行列式可以按多线性延拓为张量幂上的双线性配对。任一因子作交错化后，置换符号在每项中出现两次，故配对值不变。将配对限制到外幂便得到 \(B_p\)。在使 \(f\) 对角化的基下，\(B_p\) 在相应外积基下也是对角的，各对角元为 \(f\) 的 \(p\) 个对角元的乘积，均非零。}
 
 \BookExerciseStart{5}{}{book:statement:6:3:exercise:5}设 \(n\geqslant1\)。对于 \(n\) 维欧几里得向量空间 \((V,(*\mid *))\)，称元素 \(d\in\Lambda^n(V)\) 为该空间的\Term{定向}{orientation}，如果 \((d\mid d)^{\wedge n}=1\)。
 

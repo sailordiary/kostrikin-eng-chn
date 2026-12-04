@@ -154,50 +154,37 @@ d(\lambda)=u(\lambda-1)\overline u(1)u(\lambda^{-1}-1)\overline u(-\lambda),
 \begin{equation*}
 w=u(1)\overline u(-1)u(1)=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
 \end{equation*}
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{1}
-\item 
-群 \(G=\mathrm{SL}(2,F)\) 有如下分解。
-
-\end{enumerate}
+\begin{BookBodyList}[2]
+\item 群 \(G=\mathrm{SL}(2,F)\) 有如下分解。
+\end{BookBodyList}
 \begin{equation}\label{book:equation:2:1:4:1}
 G=B\cup BwB,\qquad B\cap BwB=\varnothing.
 \end{equation}
 为验证这一点，考察 \(G\) 在列向量上的自然左作用。列向量 \(e^1=[1,0]\) 的稳定子群显然恰好是 \(U\)。轨道 \(Be^1\) 由所有列向量 \([\lambda,0]\)（\(\lambda\ne0\)）组成。另一方面，\(we^1=[0,-1]\)，因此轨道 \(Bwe^1\) 由所有形如 \([\beta,\lambda^{-1}]\) 的列向量组成，它们的第二个分量均 \(\ne0\)。因为这两个轨道覆盖了轨道 \(Ge^1\)，所以 \(B\cup BwB=G\)，这里用到了稳定子群 \(U\) 包含于 \(B\)。
 
 \OriginalParagraphAnchor{053}%
-分解 \eqref{book:equation:2:1:4:1} 称为\Term{布吕阿分解}{Bruhat decomposition}。它还有更广泛的推广，这里从略。
+分解 \eqref{book:equation:2:1:4:1} 称为\Term{布吕阿分解}{Bruhat decomposition}。这个分解还能推广到更一般的情形，这里从略。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{2}
-\item 
-博雷尔子群 \(B\) 是 \(G\) 的极大子群。
+\begin{BookBodyList}[3]
+\item 博雷尔子群 \(B\) 是 \(G\) 的极大子群。
+\end{BookBodyList}
 
-\end{enumerate}
 事实上，设 \(G\supset H\supset B\)，且 \(H\ne B\)。由分解 \eqref{book:equation:2:1:4:1} 可知，任意元素 \(h\in H\) 若不在 \(B\) 中，就一定在 \(BwB\) 中，即 \(h=b_1wb_2\)。由此得到 \(w\in H\)，从而 \(H=G\)。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{3}
-\item 
-若 \(|F|\geqslant4\)，则 \(G=\mathrm{SL}(2,F)=G'\)。
+\begin{BookBodyList}[4]
+\item 若 \(|F|\geqslant4\)，则 \(G=\mathrm{SL}(2,F)=G'\)。
+\end{BookBodyList}
 
-\end{enumerate}
 取 \(0\ne\lambda\in F\)，使 \(\lambda^2\ne1\)。当 \(|F|>3\) 时可以做到。由交换关系
 \begin{equation*}
 d(\lambda)u(\alpha)d(\lambda)^{-1}u(\alpha)^{-1}=u(\alpha(\lambda^2-1))
 \end{equation*}
 可知 \(B'=U\) 且 \(G'\supset U\)。又因 \(G'\triangleleft G\)，得到 \(G'\supset wUw^{-1}=\overline U\)。由 1) 和 2) 可知，\(U\) 与 \(\overline U\) 生成 \(G\)。因此 \(G'=G\)。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{4}
-\item 
-当 \(|F|\geqslant4\) 时，群 \(\mathrm{PSL}(2,F)=\mathrm{SL}(2,F)/Z\) 是单群（\(Z=\{\pm E\}\) 为中心）。
+\begin{BookBodyList}[5]
+\item 当 \(|F|\geqslant4\) 时，群 \(\mathrm{PSL}(2,F)=\mathrm{SL}(2,F)/Z\) 是单群（\(Z=\{\pm E\}\) 为中心）。
+\end{BookBodyList}
 
-\end{enumerate}
 利用下列易于验证的等式，\BookMarginHint{8}
 \begin{equation*}
 \bigcap_{x\in G}xBx^{-1}=Z.
@@ -250,11 +237,11 @@ G=G_0\supset G_1\supset\dots\supset G_n\supset G_{n+1}=e,
 
 \BookExerciseStart{3}{}{book:statement:2:1:exercise:3}依照下面的思路证明，交错群 \(A_n\) 在 \(n\geqslant5\) 时是单群。
 
-\BookHangingLabel{3}{a)}在正规子群 \(K\triangleleft A_n\)（\(K\ne e\)）中，取一个置换 \(\pi\ne e\)，使它固定的点数 \(m\) 尽可能大，所有点组成集合 \(\Omega=\{1,2,\ldots,\allowbreak n\}\)。若 \(m=n-3\)，则 \(\pi=(i\,j\,k)\) 且 \(K=A_n\)（见 [IA I，第 4 章第 2 节习题 11]），所以只须考虑 \(m<n-3\) 的情形。
+\BookHangingLabel{3}{a)}在正规子群 \(K\triangleleft A_n\)（\(K\ne e\)）中，取一个置换 \(\pi\ne e\)，使其不动点数 \(m\) 尽可能大，所有点组成集合 \(\Omega=\{1,2,\ldots,\allowbreak n\}\)。若 \(m=n-3\)，则 \(\pi=(i\,j\,k)\) 且 \(K=A_n\)（见 [IA I，第 4 章第 2 节习题 11]），所以只须考虑 \(m<n-3\) 的情形。
 
 \BookHangingLabel{3}{b)}将 \(\pi\) 分解为不相交轮换，按最长轮换的长度分三种情形。若长度至少为 4，则 \(m\leqslant n-5\)；若长度为 3，则 \(m\leqslant n-6\)；若长度为 2，则 \(\pi\) 是偶数个互不相交的对换的乘积。请用 \(\pi\) 的奇偶性和 \(m<n-3\) 验证这些断言。\footnote{\label{trnote:alternating-group-exercise-bound}译者注。底本的严格不等号漏掉了五轮换，两种情形的划分也没有单独处理最长轮换长度为 3 时的估计。}
 
-\BookHangingLabel{3}{c)}在每种情形下，按 \(\pi\) 的轮换分解选取一个三轮换 \(\sigma\)，使换位子 \((\pi,\sigma)=\pi\sigma\pi^{-1}\sigma^{-1}\) 不等于 \(e\)，且固定的点数超过 \(m\)。这与 \(m\) 的选取矛盾，命题得证。
+\BookHangingLabel{3}{c)}在每种情形下，按 \(\pi\) 的轮换分解选取一个三轮换 \(\sigma\)，使换位子 \((\pi,\sigma)=\pi\sigma\pi^{-1}\sigma^{-1}\) 不等于 \(e\)，且其不动点数超过 \(m\)。这与 \(m\) 的选取矛盾，命题得证。
 
 \BookExerciseStart{4}{}{book:statement:2:1:exercise:4}证明交错群 \(A_5\) 没有阶为 15 或 20 的子群。
 
@@ -471,21 +458,16 @@ e=(x_1'x_2'\ldots x_k')(x_1x_2\ldots x_k)^{-1}=x_1'x_1^{-1}\cdot x_2'x_2^{-1}\ld
 \label{book:subsection:2:3:1}
 前面多次提到，阿贝尔群有时用加法记号表示更方便，这时以 \(+\) 表示群运算。设 \((A,+)\) 是用加法记号表示的阿贝尔群，则有以下规则。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-\(a+a'=a'+a\) 对任意元素 \(a,a'\in A\) 成立。
+\begin{BookBodyList}
+\item \(a+a'=a'+a\) 对任意元素 \(a,a'\in A\) 成立。
 
-\item 
-\(na:=\underbrace{a+a+\ldots+a}_{n}\)，其中 \(n>0\)，\(n\in\mathbb Z\)。
+\item \(na:=\underbrace{a+a+\ldots+a}_{n}\)，其中 \(n>0\)，\(n\in\mathbb Z\)。
 
-\item 
-\(0\cdot a=0\)（左边的 \(0\in\mathbb Z\)，右边的 \(0\) 是群的单位元）。
+\item \(0\cdot a=0\)（左边的 \(0\in\mathbb Z\)，右边的 \(0\) 是群的单位元）。
 
-\item 
-\((-n)a=\underbrace{(-a)+(-a)+\ldots+(-a)}_{n}\)，其中 \(n>0\)，\(n\in\mathbb Z\)。
+\item \((-n)a=\underbrace{(-a)+(-a)+\ldots+(-a)}_{n}\)，其中 \(n>0\)，\(n\in\mathbb Z\)。
+\end{BookBodyList}
 
-\end{enumerate}
 显然，这样定义的运算满足
 \begin{equation*}
 m(na)=(mn)a,\qquad (m+n)a=ma+na,\qquad n(a+a')=na+na'.
@@ -548,15 +530,11 @@ A=A_1\oplus\ldots\oplus A_n
 \OriginalParagraphAnchor{062}%
 若一组元素 \(a_1,\ldots,\allowbreak a_n\in A\) 满足下列两个条件，就称它为一个\emph{基}。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-这组元素线性无关。
+\begin{BookBodyList}
+\item 这组元素线性无关。
 
-\item 
-这组元素是群 \(A\) 的生成集。
-
-\end{enumerate}
+\item 这组元素是群 \(A\) 的生成集。
+\end{BookBodyList}
 \BookStatementStart\BookNumberedStatement{lemma}{book:statement:2:3:lemma:1}\textbf{\BookStatementHead{result}{引理 \BookStatementValue}。}\emph{若 \(A=\langle a_1,\ldots,\allowbreak a_m\rangle\)，且一组元素 \(b_1,\ldots,\allowbreak b_n\in A\) 线性无关，则 \(n\leqslant m\)。}
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}将 \(b_i\) 写成 \(a_1,\ldots,\allowbreak a_m\) 的整数线性组合，
@@ -584,15 +562,11 @@ s_1\beta_{1j}+s_2\beta_{2j}+\ldots+s_n\beta_{nj}=0,\qquad 1\leqslant j\leqslant 
 
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\emph{以下结论成立。}
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-\emph{任意有限生成阿贝尔群 \(A\) 若无挠，就有一个基。}
+\begin{BookBodyList}
+\item \emph{任意有限生成阿贝尔群 \(A\) 若无挠，就有一个基。}
 
-\item 
-\emph{群 \(A\) 的所有基所含的元素个数都相同。}
-
-\end{enumerate}
+\item \emph{群 \(A\) 的所有基所含的元素个数都相同。}
+\end{BookBodyList}
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}\par\nopagebreak
 \BookHangingLabel{0}{1)}基本思路是逐步减少生成元，直到剩下的生成元线性无关。设 \(\{a_1,\ldots,\allowbreak a_m\}\) 是群 \(A\) 的一个生成集。把形如 \(s_1a_1+\ldots+s_ma_m=0\) 的等式称为 \(a_1,\ldots,\allowbreak a_m\) 之间的一个\emph{关系式}。称数 \(\min_{i:\,s_i\ne0}|s_i|\) 为这个\emph{关系式的高度}，并将 \(a_1,\ldots,\allowbreak a_m\) 之间高度最小的关系式称为\emph{最小关系式}。若生成元线性相关，高度最小的关系式一定存在，但未必唯一。下面把证明分成几个简单的步骤。\footnote{\label{trnote:relation-height}译者注。这里的关系要求至少一个系数非零，且高度只在非零系数中取最小值。若生成元独立，它们已经是一组基；若有依赖关系，则所有高度都是正整数，最小值必存在。}
 
@@ -620,13 +594,9 @@ ha_1'+ra_2'+s_3a_3'+\ldots+s_ma_m'=0,
 
 若 \(h=1\)，则由 b) 可将生成元的个数减至 \(n-1\) 或更少，与选取矛盾。若 \(h>1\)，则由 c) 可知，\(\{a_1,\ldots,\allowbreak a_n\}\) 的最小关系式并未达到所有含 \(n\) 个元素的生成集中的最小高度。因此，\(\{a_1,\ldots,\allowbreak a_n\}\) 必线性无关，即为群 \(A\) 的一个基。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{1}
-\item 
-设 \(\{a_1,\ldots,\allowbreak a_m\}\)、\(\{b_1,\ldots,\allowbreak b_n\}\) 是群 \(A\) 的任意两个基。应用引理 \ref{book:statement:2:3:lemma:1} 两次，得到 \(n\leqslant m\) 和 \(m\leqslant n\)，故 \(m=n\)。 \BookProofEnd{}
-
-\end{enumerate}
+\begin{BookBodyList}[2]
+\item 设 \(\{a_1,\ldots,\allowbreak a_m\}\)、\(\{b_1,\ldots,\allowbreak b_n\}\) 是群 \(A\) 的任意两个基。应用引理 \ref{book:statement:2:3:lemma:1} 两次，得到 \(n\leqslant m\) 和 \(m\leqslant n\)，故 \(m=n\)。 \BookProofEnd{}
+\end{BookBodyList}
 \BookStatementStart\OriginalAnchor{064}\BookStatementLabel{book:statement:2:3:definition:unnumbered:p64}{定义}\textbf{\BookStatementHead{definition}{定义}。}有限生成阿贝尔群 \(A\) 称为秩为 \(n\) 的\Term{自由阿贝尔群}{free abelian group}，记作 \(F_n^{ab}\)，如果
 \begin{equation*}
 A=F_n^{ab}\cong\mathbb Z^n=\mathbb Z\oplus\ldots\oplus\mathbb Z.
@@ -763,13 +733,9 @@ A/B &\cong A_1/B_1\oplus\ldots\oplus A_k/B_k\oplus A_{k+1}/B_{k+1}\oplus\ldots\o
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:2:3:theorem:4}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}\par\nopagebreak
 \BookHangingLabel{0}{1)}\emph{任一有限生成阿贝尔群 \(A\) 都可分解为自由阿贝尔群 \(F_r^{ab}\) 与一个有限阿贝尔群的直和，其中自由阿贝尔群的秩为 \(r\geqslant0\)。}
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{1}
-\item 
-\emph{任一有限阿贝尔群都可写成 \(k\) 个循环群的直和，各循环群的阶为 \(m_1,\ldots,\allowbreak m_k\)，其中 \(m_{i-1}\mid m_i\)，\(1<i\leqslant k\)。}
-
-\end{enumerate}
+\begin{BookBodyList}[2]
+\item \emph{任一有限阿贝尔群都可写成 \(k\) 个循环群的直和，各循环群的阶为 \(m_1,\ldots,\allowbreak m_k\)，其中 \(m_{i-1}\mid m_i\)，\(1<i\leqslant k\)。}
+\end{BookBodyList}
 \setcounter{subsection}{4}
 \subsection[\BookHeading{分类问题的其他方法}{分类问题的其他方法}]{分类问题的其他方法}
 \label{book:subsection:2:3:5}
@@ -1276,15 +1242,12 @@ q_t'=\left.\frac{\partial}{\partial s}f(t,s)\right|_{s=0}\in L(G)
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}\par\nopagebreak
 \BookHangingLabel{0}{i)}的证明与数的情形相同。\BookMarginHint{17}对于 ii)，\(\log A\) 和 \(\log B\) 分别是可交换矩阵 \(A-E\) 和 \(B-E\) 的幂级数，因而可交换。把 \(A,B\) 取在 \(E\) 的充分小邻域内，有 \(\exp(\log(AB))=AB=(\exp(\log A))(\exp(\log B))=\exp(\log A+\log B)\)。最后只需利用 \(\exp\) 在 0 附近为双射。 \BookProofEnd{}
 
-\BookStatementStart\BookStatementLabel{book:statement:2:4:remark:unnumbered}{注记}\textbf{\BookStatementHead{neutral}{注记}。} 1) 线性李群 \(G\) 的单参数子群是光滑同态 \(\sigma:\mathbb R\to G\)。由于 \(\sigma(t)=(\sigma(t/n))^n\)，所以 \(\sigma\) 由它在 \(0\in\mathbb R\) 附近的值确定。[IA II，第 7 章] 介绍的单参数群 \(\sigma:t\mapsto\exp(tA)\) 由方阵 \(A\) 定义。这个例子在一定意义下具有一般性，因为在局部，\(G\) 由曲线 \(\exp(tA)\) 生成，其中 \(A\in L(G)\)。
+\BookStatementStart\BookStatementLabel{book:statement:2:4:remark:unnumbered}{注记}\textbf{\BookStatementHead{neutral}{注记}。}\par\nopagebreak
+\BookHangingLabel{0}{1)}线性李群 \(G\) 的单参数子群是光滑同态 \(\sigma:\mathbb R\to G\)。由于 \(\sigma(t)=(\sigma(t/n))^n\)，所以 \(\sigma\) 由它在 \(0\in\mathbb R\) 附近的值确定。[IA II，第 7 章] 介绍的单参数群 \(\sigma:t\mapsto\exp(tA)\) 由方阵 \(A\) 定义。这个例子在一定意义下具有一般性，因为在局部，\(G\) 由曲线 \(\exp(tA)\) 生成，其中 \(A\in L(G)\)。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{1}
-\item 
-李群 \(G\) 的线性表示是可微同态 \(\Phi:G\to\mathrm{GL}(V)\)，其中 \(V\) 是定义在 \(\mathbb R\) 或 \(\mathbb C\) 上的向量空间。按定义，矩阵 \(\Phi_g\) 的各个系数是 \(g\in G\) 的可微函数。根据 \(G\) 与 \(V\) 上的结构是实的还是复的，可得到几种不同的情形（例如见 [1]）。连通紧李群的线性表示由其微分唯一确定。第 \ref{book:chapter:3} 章对群 \(\mathrm{SU}(2)\) 的不可约表示的描述，以及第 \ref{book:chapter:4} 章对它的李代数 \(\mathfrak{su}(2)\) 的不可约表示的描述，就是这一结论的例证。\footnote{\label{trnote:connected-lie-representation-differential}译者注。连通性是定理 \ref{book:statement:2:4:theorem:4} 的前提。例如 \(C_2\) 的平凡表示和符号表示不同，微分却同为零。唯一性也不保证李代数表示都能积分为给定群的表示。}
-
-\end{enumerate}
+\begin{BookBodyList}[2]
+\item 李群 \(G\) 的线性表示是可微同态 \(\Phi:G\to\mathrm{GL}(V)\)，其中 \(V\) 是定义在 \(\mathbb R\) 或 \(\mathbb C\) 上的向量空间。按定义，矩阵 \(\Phi_g\) 的各个系数是 \(g\in G\) 的可微函数。根据 \(G\) 与 \(V\) 上的结构是实的还是复的，可得到几种不同的情形（例如见 [1]）。连通紧李群的线性表示由其微分唯一确定。第 \ref{book:chapter:3} 章对群 \(\mathrm{SU}(2)\) 的不可约表示的描述，以及第 \ref{book:chapter:4} 章对它的李代数 \(\mathfrak{su}(2)\) 的不可约表示的描述，就是这一结论的例证。\footnote{\label{trnote:connected-lie-representation-differential}译者注。连通性是定理 \ref{book:statement:2:4:theorem:4} 的前提。例如 \(C_2\) 的平凡表示和符号表示不同，微分却同为零。唯一性也不保证李代数表示都能积分为给定群的表示。}
+\end{BookBodyList}
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}
 \OriginalAnchor{082}

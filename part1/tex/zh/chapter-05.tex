@@ -396,15 +396,13 @@ w = u + (v - u) t, \quad t \in \mathbb {R}.
 \end{equation*}
 只需作出形如\(\gamma\)与\(\delta\)的量，所以乘积\(zz'\)可作，\(z\)非零时倒数\(1/z\)也可作。由此证明了集合\(CS\)对\(\mathbb{C}\)中的各项域运算封闭。 \BookProofEnd{}
 
-\BookStatementStart\BookStatementLabel{book:statement:5:1:remark:unnumbered:p179}{注}\textbf{\BookStatementHead{neutral}{注}。}1) \(CS\)在共轭自同构\(z \mapsto \bar{z}\)下不变。
+\BookStatementStart\BookStatementLabel{book:statement:5:1:remark:unnumbered:p179}{注}\textbf{\BookStatementHead{neutral}{注}。}\par\nopagebreak
+\BookHangingLabel{0}{1)}\(CS\)在共轭自同构\(z \mapsto \bar{z}\)下不变。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{1}
-\item 
-图 \ref{book:figure:23}(c) 表明，平方根\(\sqrt{\alpha}\)是可作的，只要\(\alpha > 0\)是可作实数。事实上，任意可作复数\(z\)的平方根都可作。
+\begin{BookBodyList}[2]
+\item 图 \ref{book:figure:23}(c) 表明，平方根\(\sqrt{\alpha}\)是可作的，只要\(\alpha > 0\)是可作实数。事实上，任意可作复数\(z\)的平方根都可作。
+\end{BookBodyList}
 
-\end{enumerate}
 任一子域\(F \subset CS\)都称为\Term{可作数域}{constructible number field}。显然，\(Q \subset CS\)，且每个可作数域的特征都是零。由注 2) 可知，每个二次域都是可作数域，见第 \ref{book:subsection:5:1:5} 小节的例子。
 
 \subsubsection*{习题}
@@ -750,7 +748,7 @@ l _ {n} = \frac {1}{n} \binom{2 n - 2}{n - 1}
 \setcounter{subsection}{0}
 \par\noindent\refstepcounter{subsection}\label{book:subsection:5:3:1}
 \addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}整除的基本性质}{整除的基本性质}}
-\textbf{\thesubsection\quad 整除的基本性质}\quad 从第 \ref{book:chapter:1} 章起，我们在几处讨论过整数环\(\mathbb{Z}\)中的整除问题，但一直没有证明\hyperref[book:statement:1:9:theorem:unnumbered]{算术基本定理}。现在不仅要补上这一证明，还要把相应结论推广到更广的一类环。本节首先关心的是域\(P\)上的多项式环\(P[X]\)。
+\textbf{\thesubsection\quad 整除的基本性质}\quad 从第 \ref{book:chapter:1} 章起，我们在几处讨论过整数环\(\mathbb{Z}\)中的整除问题，但一直没有证明\hyperref[book:statement:1:9:theorem:unnumbered]{算术基本定理}。现在不仅要补上这一证明，还要把相应结论推广到一类更一般的环。本节首先关心的是域\(P\)上的多项式环\(P[X]\)。
 
 先考虑一个任意的整环\(K\)。前面已经把\(K\)中的可逆元称为单位。本书在这里也用「正则元」指可逆元。多项式\(f \in K[X]\)可逆，当且仅当\(\deg f = 0\)且\(f = f_0\)是环\(K\)的可逆元，因为\(fg = 1 \implies \deg f + \deg g = \deg 1 = 0\)。
 
@@ -760,27 +758,19 @@ l _ {n} = \frac {1}{n} \binom{2 n - 2}{n - 1}
 
 整环\(K\)中的整除关系具有以下基本性质。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-若\(a|b\)且\(b|c\)，则\(a|c\)。事实上，设\(b = ab'\)、\(c = bc'\)，其中\(b'\)、\(c' \in K\)，就有\(c = (ab')c' = a(b'c')\)。
+\begin{BookBodyList}
+\item 若\(a|b\)且\(b|c\)，则\(a|c\)。事实上，设\(b = ab'\)、\(c = bc'\)，其中\(b'\)、\(c' \in K\)，就有\(c = (ab')c' = a(b'c')\)。
 
-\item 
-若\(c|a\)且\(c|b\)，则\(c|(a \pm b)\)。事实上，按假设可以写出\(a = ca'\)和\(b = cb'\)，其中\(a'\)、\(b' \in K\)。由分配律可得\(a \pm b = c(a' \pm b')\)。
+\item 若\(c|a\)且\(c|b\)，则\(c|(a \pm b)\)。事实上，按假设可以写出\(a = ca'\)和\(b = cb'\)，其中\(a'\)、\(b' \in K\)。由分配律可得\(a \pm b = c(a' \pm b')\)。
 
-\item 
-若\(a|b\)，则\(a|bc\)。只需注意\(b = ab' \Longrightarrow bc = (ab')c = a(b'c)\)。
+\item 若\(a|b\)，则\(a|bc\)。只需注意\(b = ab' \Longrightarrow bc = (ab')c = a(b'c)\)。
+\end{BookBodyList}
 
-\end{enumerate}
 综合 2) 与 3)，可得
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{3}
-\item 
-若各个元素\(b_{1}, b_{2}, \ldots, b_{m} \in K\)都能被\(a \in K\)整除，那么\(b_{1}c_{1} + b_{2}c_{2} + \ldots + b_{m}c_{m}\)也能被\(a\)整除，其中\(c_{1}, c_{2}, \ldots, c_{m}\)为任意元素。
-
-\end{enumerate}
+\begin{BookBodyList}[4]
+\item 若各个元素\(b_{1}, b_{2}, \ldots, b_{m} \in K\)都能被\(a \in K\)整除，那么\(b_{1}c_{1} + b_{2}c_{2} + \ldots + b_{m}c_{m}\)也能被\(a\)整除，其中\(c_{1}, c_{2}, \ldots, c_{m}\)为任意元素。
+\end{BookBodyList}
 \BookStatementStart\BookStatementLabel{book:statement:5:3:definition:unnumbered:p190}{定义}\textbf{\BookStatementHead{definition}{定义}。}若整环\(K\)中每个元素\(a \neq 0\)都可以写成
 \begin{equation}\label{book:equation:5:3:1:1}
 a = u p _ {1} p _ {2} \dots p _ {r},
@@ -883,18 +873,14 @@ a,b\ne0,\quad m=\operatorname{lcm}(a,b),\quad ab=dm\quad\Longrightarrow\quad d=\
 
 有下列结论。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-\(a|b\)当且仅当\(k_i\leqslant l_i\)对所有\(i=1,2,\ldots,\allowbreak r\)都成立。
+\begin{BookBodyList}
+\item \(a|b\)当且仅当\(k_i\leqslant l_i\)对所有\(i=1,2,\ldots,\allowbreak r\)都成立。
 
-\item 
-\(\gcd(a,b)=p_1^{s_1}\cdots p_r^{s_r}\)，其中\(s_i=\min\{k_i,l_i\}\)，\(i=1,2,\ldots,\allowbreak r\)。
+\item \(\gcd(a,b)=p_1^{s_1}\cdots p_r^{s_r}\)，其中\(s_i=\min\{k_i,l_i\}\)，\(i=1,2,\ldots,\allowbreak r\)。
 
-\item 
-\(\operatorname{lcm}(a,b)=p_1^{t_1}\cdots p_r^{t_r}\)，其中\(t_i=\max\{k_i,l_i\}\)，\(i=1,2,\ldots,\allowbreak r\)。
+\item \(\operatorname{lcm}(a,b)=p_1^{t_1}\cdots p_r^{t_r}\)，其中\(t_i=\max\{k_i,l_i\}\)，\(i=1,2,\ldots,\allowbreak r\)。
+\end{BookBodyList}
 
-\end{enumerate}
 也就是说，\(s_{i}\)取两个指数\(k_{i}, l_{i}\)中较小的，而\(t_{i}\)取较大的。特别地，元素\(a, b \in K\)互素，当且仅当一个元素分解中出现的不可约因子都不出现在另一个元素的分解中。
 
 这个整除判据的不足在于，实际求出式 \eqref{book:equation:5:3:3:1} 所示的分解往往十分困难。即使在\(K=\mathbb Z\)中，用不超过给定数\(n\)的素数逐一试除也可能很费工夫。这里还没有用到\(\mathbb Z\)的唯一分解性。好在对于下面要讨论的那些唯一因子分解整环，可以有效地计算\(\gcd(a,b)\)与\(\operatorname{lcm}(a,b)\)。

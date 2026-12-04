@@ -450,6 +450,7 @@ f (X _ {1}, \dots , X _ {n}) = g (\mathbf {s} _ {1}, \dots , \mathbf {s} _ {n}).
 约定把\(f\)中的单项式按字典序排列。也就是说，单项式\(u = aX_{1}^{i_{1}}X_{2}^{i_{2}}\ldots X_{n}^{i_{n}}\)排在单项式\(v = bX_{1}^{j_{1}}X_{2}^{j_{2}}\ldots X_{n}^{j_{n}}\)之前，也就是大于单项式\(v: u > v\)，当且仅当差的序列\(i_{1} - j_{1}, i_{2} - j_{2}, \ldots, i_{n} - j_{n}\)形如\(0, \ldots, 0, t, \ldots\)，其中\(t > 0\)。
 
 \end{enumerate}
+
 \OriginalParagraphAnchor{222}%
 \(t\)右边的差\(i_{l}-j_{l}\)也可能为负。多项式\(f\)中按字典序排在最前面的项称为\(f\)的首项，记为\(\operatorname{LT}(f)\)。
 
@@ -510,6 +511,7 @@ f _ {(k)} = f - a \mathbf {s} _ {1} ^ {i _ {1} - i _ {2}} \dots \mathbf {s} _ {n
 唯一性。假设存在两种不同的表示\(f = g_1(\mathbf{s}_1, \ldots, \mathbf{s}_n) = g_2(\mathbf{s}_1, \ldots, \mathbf{s}_n)\)。那么，非零多项式\(g(Y_1, \ldots, Y_n) = g_1(Y_1, \ldots, Y_n) - g_2(Y_1, \ldots, Y_n)\)的权不超过\(\deg f\)，且\(g(\mathbf{s}_1, \ldots, \mathbf{s}_n) = 0\)。若\(aY_1^{k_1}Y_2^{k_2} \ldots Y_n^{k_n}\)是\(g\)中的一个单项式，则由前面可知\(\operatorname{LT}(a\mathbf{s}_1^{k_1} \ldots \mathbf{s}_n^{k_n}) = aX_1^{k_1}(X_1X_2)^{k_2} \ldots (X_1 \ldots X_n)^{k_n} = aX_1^{k_1 + k_2 + \ldots + k_n}X_2^{k_2 + \ldots + k_n} \ldots X_n^{k_n}\)。因此，\(g\)中的不同单项式对应不同的首项。最大的首项无法相消，所以\(\operatorname{LT}(g(\mathbf{s}_1, \ldots, \mathbf{s}_n)) \neq 0\)，与假设矛盾。 \BookProofEnd{}
 
 \end{enumerate}
+
 换一种说法，唯一性意味着\(s_{1},\ldots,\allowbreak s_{n}\)在\(A\)上代数无关，环\(A[s_{1},\ldots,\allowbreak s_{n}]\)与\(A[X_{1},\ldots,\allowbreak X_{n}]\)同构。其中\(A[s_{1}(X_{1},\ldots,\allowbreak X_{n}),\ldots,\allowbreak s_{n}(X_{1},\ldots,\allowbreak X_{n})]\)在\(n\ge2\)时是\(A[X_{1},\ldots,\allowbreak X_{n}]\)的真子环。顺便指出，若\(A = \mathbb{Z}\)，则多项式\(f\)与\(g\)的系数都是整数。由定理 \ref{book:statement:6:2:theorem:1} 还可得到下列推论。
 
 \BookStatementStart\BookStatementLabel{book:statement:6:2:corollary:unnumbered}{推论}\textbf{\BookStatementHead{result}{推论}。}设\(f(X) = X^{n} + a_{1}X^{n-1} + \ldots +a_{n-1}X + a_{n}\)是次数为\(n\)、变量为\(X\)、系数在域\(P\)中的首一多项式。设它在某个扩域中有\(n\)个计重数的根\(c_{1},\ldots,\allowbreak c_{n}\)，其中\(F \supset P\)是该扩域。再设\(h(X_{1},\ldots,\allowbreak X_{n})\)是\(P[X_{1},\ldots,\allowbreak X_{n}]\)中的任意对称多项式。\allowbreak
@@ -823,24 +825,18 @@ D (f g) = D (f) D (g) [ \operatorname{Res} (f, g) ] ^ {2}.
 \OriginalParagraphAnchor{234}%
 \textbf{\thesubsection\quad 基本定理的证明}\quad 证明从两条数学分析中的辅助结论开始。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-每个复系数多项式
-
-\end{enumerate}
+\begin{BookBodyList}
+\item 每个复系数多项式
+\end{BookBodyList}
 \begin{equation}\label{book:equation:6:3:1:1}
 f (z) = a _ {0} z ^ {n} + a _ {1} z ^ {n - 1} + \dots + a _ {n - 1} z + a _ {n}, \quad n \geqslant 1,
 \end{equation}
 在平面\(\mathbb{C}\)的每一点都是连续的。函数\(f:\mathbb{C}\to\mathbb{C}\)在点\(z_{0}\in\mathbb{C}\)处连续，是指\(\lim_{z\to z_{0}}f(z)=f(z_{0})\)。换言之，对任一邻域\(V(f(z_{0}))\)，都存在邻域\(U(z_{0})\)，使得对任意\(z\in U(z_{0})\)都有\(f(z)\in V(f(z_{0}))\)。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{1}
-\item 
-连续函数\(f: K \to \mathbb{R}\)若定义在非空紧集\(K \subset \mathbb{R}^{2}\)上，就在\(K\)中取得最小值。在这里，紧集就是闭且有界的集合。
+\begin{BookBodyList}[2]
+\item 连续函数\(f: K \to \mathbb{R}\)若定义在非空紧集\(K \subset \mathbb{R}^{2}\)上，就在\(K\)中取得最小值。在这里，紧集就是闭且有界的集合。
+\end{BookBodyList}
 
-\end{enumerate}
 严格说来，这里讨论的是多项式函数\(\widetilde{f}: \mathbb{C} \to \mathbb{C}\)的连续性。我们沿用分析中习惯的简便说法。我们将取圆盘\(|z| \leqslant r\)作为紧集，其中\(r\)是下面选定的、足够大的半径。若多项式\(f\)的常数项\(a_{n} = 0\)，则\(f\)已有根\(z_{0} = 0\)，所以可以略去这一简单情形。
 
 为说明证明的几何想法，设想\(\mathbb{R}^{3}\)中由方程\(w = |f(z)|\)给出的曲面。把\(z\)的值放在水平面\(\mathbb{R}^{2}\)上，并把\(|f(z)|\)沿垂直于\(\mathbb{R}^{2}\)的\(w\)轴向上标出。由\(f(z)\)的连续性可知，\(|f(z)|\)在整个平面\(\mathbb{C}\)上连续。我们要证明，这个曲面至少有一点落在水平面\(\mathbb{R}^{2}\)上，也就是\(w = 0\)。下面分几步说明。
@@ -933,21 +929,16 @@ h (z) = b _ {k} + b _ {k + 1} z + \dots + b _ {n} z ^ {n - k}, \quad h (0) \neq 
 \addcontentsline{toc}{subsection}{\BookHeading{\protect\numberline{\thesubsection}基本定理的另一种证明}{基本定理的另一种证明}}
 \textbf{\thesubsection\quad 基本定理的另一种证明}\quad 定理 \ref{book:statement:6:3:theorem:1} 的几何证明见第 \ref{book:subsection:6:3:2} 小节，论证很直观，却仍会让偏爱代数的读者感到意犹未尽。以往的数学家也有同样的感受，高斯就曾多次回到这个问题，给出了整整四种证明。一个自然的想法是尽量少借助数学分析，尽可能用代数来推理。这个「代数」证明可以追溯到欧拉、拉格朗日、高斯和拉普拉斯，后来逐渐形成与伽罗瓦理论相吻合的标准形式。这里暂且不涉及伽罗瓦理论，只借这个证明体会已经学过的方法。整个证明分成两部分。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\item 
-对任一多项式\(f \in P[z]\)，若其次数为\(n \geqslant 1\)，则它有一个\Term{分裂域}{splitting field}，即域\(P\)的扩张\(F\)，由\(f\)的全部根生成。在\(F\)上，\(f\)完全分解为一次因子的乘积，其中各因子按重数列出。具体地，\(F = P(u_{1}, \ldots, u_{n})\)，且\(f(z) = a_{0}(z - u_{1})(z - u_{2}) \ldots (z - u_{n})\)。
+\begin{BookBodyList}
+\item 对任一多项式\(f \in P[z]\)，若其次数为\(n \geqslant 1\)，则它有一个\Term{分裂域}{splitting field}，即域\(P\)的扩张\(F\)，由\(f\)的全部根生成。在\(F\)上，\(f\)完全分解为一次因子的乘积，其中各因子按重数列出。具体地，\(F = P(u_{1}, \ldots, u_{n})\)，且\(f(z) = a_{0}(z - u_{1})(z - u_{2}) \ldots (z - u_{n})\)。
+\end{BookBodyList}
 
-\end{enumerate}
 为方便起见，以下设\(f\)为首一多项式，即\(a_0 = 1\)。分裂域\(F \supset P\)对每个多项式\(f \in P[z]\)都存在，且在\(P\)上的同构意义下唯一。这是一个一般代数构造的结果，将在《代数学引论》第三部分介绍。这个构造类似于第 \ref{book:chapter:4} 章第 \ref{book:section:4:3} 节第 \ref{book:subsection:4:3:2} 小节构造剩余类环\(\mathbb{Z}_m\)的方法，无须借助基域\(P\)的特殊性质。这里用不到唯一性。例如，多项式\(z^2 + 1\)在\(\mathbb{R}\)上的分裂域是\(\mathbb{C}\)。
 
-\begin{enumerate}
-\renewcommand{\labelenumi}{\theenumi)}
-\setcounter{enumi}{1}
-\item 
-为免打断论述，第一部分暂且作为已知结论。第二部分会详细证明，以展示两个已经学过的一般方法如何配合使用，即数学归纳法和转用对称函数的方法。
+\begin{BookBodyList}[2]
+\item 为免打断论述，第一部分暂且作为已知结论。第二部分会详细证明，以展示两个已经学过的一般方法如何配合使用，即数学归纳法和转用对称函数的方法。
+\end{BookBodyList}
 
-\end{enumerate}
 按代数闭域定义之后的说明，只须证明多项式 \eqref{book:equation:6:3:1:1} 至少有一个复根。
 
 \OriginalParagraphAnchor{238}%
@@ -1093,7 +1084,7 @@ f (X) = g (X) ^ {l} q (X).
 
 \BookHangingLabel{0}{1)}\(\mathbb{R}[X]\)中的不可约多项式或为一次，或为判别式为负的二次多项式。
 
-2)沿用定理 \ref{book:statement:6:4:theorem:1} 的记号，有
+\BookHangingLabel{0}{2)}沿用定理 \ref{book:statement:6:4:theorem:1} 的记号，有
 \begin{equation*}
 D (f) = (- 1) ^ {(n - m) / 2} | D (f) |,
 \end{equation*}
@@ -1259,7 +1250,7 @@ f _ {0} (x) = f (x), \quad f _ {1} (x) = f ^ {\prime} (x), \quad f _ {2} (x), \q
 \OriginalAnchor{248}%
 称它为几乎标准施图姆序列。实际计算时这个结论很有用。
 
-\BookStatementStart\BookNumberedStatement{remark}{book:statement:6:4:remark:2}\textbf{\BookStatementHead{neutral}{注 \BookStatementValue}。}为了计算多项式\(f(x)\)的不同实根个数，并不要求它没有重根。遇到重根时，只需把\(f\)换成它的无平方因子部分\(f/\gcd(f,f^{\prime})\)，再对所得多项式构造标准施图姆序列。这样保留了原多项式的全部不同实根。也可以把已经构造出的序列的各项都除以\(f_s\)。在\(f_s\)的零点之外，公共因子不会改变符号变化次数。\footnote{译者注。把序列各项除以最后一个非零项，只有在该项不取零值的点上，才会保持符号变化次数。特别地，只要区间端点不是原多项式的根，结论就适用于端点。}
+\BookStatementStart\BookNumberedStatement{remark}{book:statement:6:4:remark:2}\textbf{\BookStatementHead{neutral}{注 \BookStatementValue}。}即使多项式 \(f(x)\) 有重根，仍可用施图姆方法求出它有多少个不同的实根。此时只需把\(f\)换成它的无平方因子部分\(f/\gcd(f,f^{\prime})\)，再对所得多项式构造标准施图姆序列。这样保留了原多项式的全部不同实根。也可以把已经构造出的序列的各项都除以\(f_s\)。在\(f_s\)的零点之外，公共因子不会改变符号变化次数。\footnote{译者注。把序列各项除以最后一个非零项，只有在该项不取零值的点上，才会保持符号变化次数。特别地，只要区间端点不是原多项式的根，结论就适用于端点。}
 
 \BookStatementStart\BookNumberedStatement{remark}{book:statement:6:4:remark:3}\textbf{\BookStatementHead{neutral}{注 \BookStatementValue}。}由第 \ref{book:section:6:3} 节引理 \ref{book:statement:6:3:lemma:3}，施图姆序列中每个多项式\(f_{i}(x)\)都有一个数\(r_{i}\)，使它的实根都在\(-r_{i}\)与\(r_{i}\)之间。取任意足够大的数\(M\)，例如取\(M>\max_{0\leqslant i\leqslant s}r_i\)。于是各个多项式\(f_{i}(x) = a_{(i)} x^{k_{i}} + \ldots\)的实根都在\(-M\)与\(M\)之间。更进一步，若\(M\)取得足够大，在\(x = M\)处，\(f_{i}(M)\)的符号与其最高次项\(a_{(i)} M^{k_{i}}\)的符号相同。负端也同理。\(M\)的具体值不影响计数过程。所以求多项式\(f(x)\)的不同实根的总数时，只需把两端记为\(x = -M\)和\(x = M\)。
 
@@ -1394,7 +1385,7 @@ f (\lambda) = 0, \lambda = \alpha + i \beta \Longrightarrow \alpha <   0.
 \BookNumberedDiagram{27}{}
 \end{minipage}\end{figure}
 
-这个名称来自微分方程理论。要判定物理系统，或者更广义的机械、工程乃至经济系统，在平衡位置附近的行为是否渐近稳定，微分方程理论给出的判据要求
+这个名称来自微分方程理论。判定物理系统在平衡位置附近是否渐近稳定的判据，同样适用于更一般的系统，例如机械、工程乃至经济系统。这个判据要求
 \begin{equation}\label{book:equation:6:4:9:1}
 \lim _ {t \to + \infty} e ^ {\lambda t} = 0,
 \end{equation}

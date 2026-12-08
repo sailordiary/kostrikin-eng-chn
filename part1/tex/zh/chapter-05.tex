@@ -92,7 +92,7 @@ z = x + i y, \quad x, y \in \mathbb {R},
 \OriginalAnchor{170}%
 其共轭复数\(\bar{z}=x-iy\)。这个运算称为\Term{复共轭}{complex conjugation}，在几何上相当于把复平面关于实轴作镜面反射，见图 \ref{book:figure:18}。这个运算有以下性质。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:1:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}映射\(z \mapsto \bar{z}\)是复数域的一个阶为 2 的自同构，它固定每个实数。一个复数与其共轭复数的和与积都是实数。
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:1:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。}映射\(z \mapsto \bar{z}\)是复数域的一个阶为 2 的自同构，它保持每个实数不变。一个复数与其共轭复数的和与积都是实数。
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}按共轭复数的定义，\(\bar{x}=x,\ x\in\mathbb R\)显然成立。特别地，\(\bar{0} = 0\)且\(\bar{1} = 1\)。连续两次取共轭得到\(\overline{\bar z}=z\)，而取共轭会改变虚数单位的符号，所以这个映射的阶为 2。还需验证以下等式
 \begin{equation}\label{book:equation:5:1:8:1}
@@ -104,7 +104,7 @@ z = x + i y, \quad x, y \in \mathbb {R},
 \end{equation}
 取\(z = x + iy\)及其共轭复数\(\bar{z}\)代入式 \eqref{book:equation:5:1:9:1}，就得到\(z + \bar{z} = 2x\)和\(z\bar{z} = x^{2} + y^{2}\)。 \BookProofEnd{}
 
-\BookStatementStart\BookStatementLabel{book:statement:5:1:remark:unnumbered:p170}{注}\textbf{\BookStatementHead{neutral}{注}。}在复数域的许多自同构中，\(z \mapsto \bar{z}\)是唯一连续的非恒等自同构。这里连续是说，复平面上彼此靠近的点经映射后仍彼此靠近。\footnote{译者注。恒等映射也是连续的。连续的域自同构固定\(\mathbb Q\)，由稠密性可知它也固定\(\mathbb R\)。它必将\(i\)映为\(i\)或\(-i\)，因此只有恒等映射和复共轭这两种可能。}这里不再进一步讨论或证明这个结论。
+\BookStatementStart\BookStatementLabel{book:statement:5:1:remark:unnumbered:p170}{注}\textbf{\BookStatementHead{neutral}{注}。}在复数域的许多自同构中，\(z \mapsto \bar{z}\)是唯一连续的非恒等自同构。这里连续是说，复平面上彼此靠近的点经映射后仍彼此靠近。\footnote{译者注。恒等映射也是连续的。连续的域自同构在 \(\mathbb Q\) 上是恒等映射，由稠密性可知它在 \(\mathbb R\) 上也是恒等映射。它必将\(i\)映为\(i\)或\(-i\)，因此只有恒等映射和复共轭这两种可能。}这里不再进一步讨论或证明这个结论。
 
 复数\(z = x + iy\)的\Term{模}{modulus}是非负实数\(|z| = \sqrt{z\bar{z}} = \sqrt{x^2 + y^2}\)。如我们所知，给定极坐标就能确定点\(z\)在平面上的位置。其中\(r = |z|\)是原点到\(z\)的距离，而\(\varphi\)是从横轴正方向到原点指向\(z\)的射线所成的有向角，见图 \ref{book:figure:18}。角\(\varphi\)称为\(z\)的一个\Term{辐角}{argument}，记作\(\arg z = \varphi\)。辐角\(\arg z\)可以取正值、负值或零。在\(r\)固定时，相差\(2\pi\)整数倍的角对应于同一个数。数 0 的模\(|0| = 0\)，它的辐角没有定义。
 
@@ -430,7 +430,7 @@ C = \left(\begin{array}{c c} A & B \\ - B & A \end{array}\right) \in M _ {2 n} (
 \OriginalAnchor{180}%
 \(= a + ib = 0\)，一般性的讨论见第 \ref{book:chapter:4} 章第 \ref{book:section:4:3} 节第 \ref{book:subsection:4:3:6} 小节。这个条件给出两个方程\(a = 0\)、\(b = 0\)，把\(2n^{2}\)个实量\(a_{kl}, b_{kl}\)联系起来。另一方面，方程组 \eqref{book:equation:5:1:star:1} 可以写成\(2n\)个齐次线性方程，其中有\(2n\)个实未知量\(x_{i}, y_{i}\)。此时，存在非平凡解的条件是一个\(2n \times 2n\)的实矩阵的行列式为零，因而只得到关于\(a_{kl}, b_{kl}\)的一个方程。怎样解释这两种结果？
 
-\BookExerciseStart{6}{}{book:statement:5:1:exercise:6}二次域\(\mathbb{Q}(\sqrt{d})\)的自同构固定每个有理数。利用这一点求这个域的所有自同构。
+\BookExerciseStart{6}{}{book:statement:5:1:exercise:6}二次域\(\mathbb{Q}(\sqrt{d})\)的自同构保持每个有理数不变。利用这一点求这个域的所有自同构。
 
 \BookExerciseContinue{}答。恒等映射与\(a + b\sqrt{d} \mapsto a - b\sqrt{d}\)。
 
@@ -678,7 +678,7 @@ q g + r = f = q ^ {\prime} g + r ^ {\prime}.
 \begin{BookExercises}
 \BookExerciseStart{1}{}{book:statement:5:2:exercise:1}多项式\(f(X) = X^{5} + 3X^{4} + X^{3} + 4X^{2} - 3X - 1\)和\(g(X) = X^{2} + X + 1\)既可看作\(\mathbb{Z}[X]\)中的多项式，也可将系数模 \(5\) 化简，看作\(\mathbb{Z}_{5}[X]\)中的多项式。用带余除法证明，在前一种情况下，\(f(X)\)不能被\(g(X)\)整除，而在后一种情况下可以整除。有没有可能出现相反的情形？
 
-\BookExerciseStart{2}{}{book:statement:5:2:exercise:2}用定理 \ref{book:statement:5:2:theorem:3} 证明，若\(F\)是域，则环\(F[X]\)的所有逐点固定\(F\)的自同构组成的群，同构于由变换\(X \mapsto aX + b\)组成的群，其中\(a, b \in F\)且\(a \neq 0\)。
+\BookExerciseStart{2}{}{book:statement:5:2:exercise:2}用定理 \ref{book:statement:5:2:theorem:3} 证明，若 \(F\) 是域，则环 \(F[X]\) 的自同构中，那些在 \(F\) 上为恒等映射的自同构所成的群，同构于由变换\(X \mapsto aX + b\)组成的群，其中\(a, b \in F\)且\(a \neq 0\)。
 
 \BookExerciseStart{3}{}{book:statement:5:2:exercise:3}证明多项式\(f \in F[X_{1}, \ldots, X_{n}]\)是\(m\)次型，当且仅当\(f(tX_{1}, \ldots, tX_{n}) = t^{m}f(X_{1}, \ldots, X_{n})\)，其中\(t\)是一个新的变量。\(m\)次型的定义见定理 \ref{book:statement:5:2:theorem:4} 的证明。
 

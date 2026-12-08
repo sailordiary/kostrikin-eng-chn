@@ -101,7 +101,7 @@ F = \mathbb {Q} (\theta^ {(1)}, \theta^ {(2)}, \theta^ {(3)}, \theta^ {(4)}) = \
 \end{equation*}
 即 \(\Phi \approx (12)(34) = \sigma\)。同样可得自同构 \((13)(24) = \tau\) 和 \((14)(23) = \sigma\tau\)。
 
-还应指出，循环子群 \(\langle\sigma\rangle\) 逐点固定中间子域 \(\mathbb{Q}(\sqrt{2})\)。而 \(\langle\sigma\rangle\) 就是群 \(G(F/\mathbb Q(\sqrt{2}))\)，即 \(F\) 在下列子域上的伽罗瓦群，也就是逐点固定该子域的自同构群。\allowbreak
+还应指出，循环子群 \(\langle\sigma\rangle\) 的每个元素在中间子域 \(\mathbb{Q}(\sqrt{2})\) 上都是恒等映射。而 \(\langle\sigma\rangle\) 就是群 \(G(F/\mathbb Q(\sqrt{2}))\)，即 \(F\) 在下列子域上的伽罗瓦群，也就是在该子域上为恒等映射的自同构所成的群。\allowbreak
 \OriginalAnchor{194}%
 这个子域是 \(\mathbb{Q}(\sqrt{2})\)。同样，\(\langle\tau\rangle\) 和 \(\langle\sigma\tau\rangle\) 的不动域分别为 \(\mathbb{Q}(\sqrt{3})\) 与 \(\mathbb{Q}(\sqrt{6})\)；伽罗瓦群 \(G(F/\mathbb Q(\sqrt{3}))\)、\(G(F/\mathbb Q(\sqrt{6}))\) 则分别为 \(\langle\tau\rangle\) 和 \(\langle\sigma\tau\rangle\)。这个具体例子验证了正规域 \(F\) 的子域与其自同构群的子群之间的伽罗瓦对应。
 
@@ -285,7 +285,7 @@ x, y \in K _ {f} \Longrightarrow (x \pm y) ^ {q ^ {n}} = x ^ {q ^ {n}} \pm y ^ {
 \begin{equation*}
 \operatorname{Aut} \mathbb {F} _ {q} = \langle \Phi | \quad \Phi (t) = t ^ {p} \quad \forall t \in \mathbb {F} _ {q} \rangle .
 \end{equation*}
-\BookHangingLabel{0}{iii)}若 \(F_{p^{d}}\) 是 \(F_{p^{n}}\) 的子域，则 \(d\mid n\)。反过来，\(n\) 的每个因数 \(d\) 恰对应一个子域 \(\{t \in F_{p^{n}} \mid \Phi^{d}(t) = t\} = F_{p^{d}}\)。逐点固定这个子域的自同构组成群 \(\operatorname{Aut}(F_{p^{n}}/F_{p^{d}})=\langle\Phi^{d}\rangle\)。所以，有限域 \(F_{q}\) 的子域与其自同构群的子群一一对应，这就是伽罗瓦对应。
+\BookHangingLabel{0}{iii)}若 \(F_{p^{d}}\) 是 \(F_{p^{n}}\) 的子域，则 \(d\mid n\)。反过来，\(n\) 的每个因数 \(d\) 恰对应一个子域 \(\{t \in F_{p^{n}} \mid \Phi^{d}(t) = t\} = F_{p^{d}}\)。在这个子域上为恒等映射的自同构组成群 \(\operatorname{Aut}(F_{p^{n}}/F_{p^{d}})=\langle\Phi^{d}\rangle\)。所以，有限域 \(F_{q}\) 的子域与其自同构群的子群一一对应，这就是伽罗瓦对应。
 
 \BookHangingLabel{0}{iv)}若 \(q = p^{n}\) 且 \(F_{q}^{*} = \langle \theta \rangle\)，则 \(\theta\) 是本原元，其极小多项式 \(h(X)\) 的次数为 \(n\)，而 \(F_{q}\) 是 \(F_{p}\) 上多项式 \(h(X)\) 的分裂域。
 
@@ -308,9 +308,9 @@ x, y \in K _ {f} \Longrightarrow (x \pm y) ^ {q ^ {n}} = x ^ {q ^ {n}} \pm y ^ {
 \begin{equation*}
 \mathbb {F} _ {p ^ {d}} = \left\{t \in \mathbb {F} _ {p ^ {n}} \mid \Phi^ {d} (t) = t \right\}
 \end{equation*}
-恰由 \(\langle\Phi^{d}\rangle\) 逐点固定的元素组成。由于群 \(\operatorname{Aut}(\mathbb{F}_{p^{n}}/\mathbb{F}_{p})=\langle\Phi\rangle\) 是循环群，自同构 \(\Phi^{l}\) 若不属于 \(\langle\Phi^{d}\rangle\)，在 \(F_{p^{d}}\) 上就不可能是恒等映射。事实上，其限制是该域 Frobenius 自同构的 \(l\) 次幂，而后者的阶为 \(d\)。也可直接计算 \(\Phi^{l}\) 在群 \(F_{p^{d}}^{*}\) 的一个生成元上的作用。因此，相对自同构群 \(\operatorname{Aut}(\mathbb{F}_{p^{n}}/\mathbb{F}_{p^{d}})\) 就是 \(\langle\Phi^{d}\rangle\)。断言 iii) 的最后一句与上一节第 \ref{book:subsection:5:2:1} 小节例中的含义相同。
+恰由在 \(\langle\Phi^{d}\rangle\) 的作用下保持不变的元素组成。由于群 \(\operatorname{Aut}(\mathbb{F}_{p^{n}}/\mathbb{F}_{p})=\langle\Phi\rangle\) 是循环群，自同构 \(\Phi^{l}\) 若不属于 \(\langle\Phi^{d}\rangle\)，在 \(F_{p^{d}}\) 上就不可能是恒等映射。事实上，其限制是该域 Frobenius 自同构的 \(l\) 次幂，而后者的阶为 \(d\)。也可直接计算 \(\Phi^{l}\) 在群 \(F_{p^{d}}^{*}\) 的一个生成元上的作用。因此，相对自同构群 \(\operatorname{Aut}(\mathbb{F}_{p^{n}}/\mathbb{F}_{p^{d}})\) 就是 \(\langle\Phi^{d}\rangle\)。断言 iii) 的最后一句与上一节第 \ref{book:subsection:5:2:1} 小节例中的含义相同。
 
-\BookHangingLabel{0}{iv)}显然，\(\mathbb{F}_{q} = \mathbb{F}_{p}(\theta)\)，且 \(q = p^{n}\)。设 \(h(X) = X^{n} + a_{1}X^{n-1} + \ldots + a_{n}\) 是本原元 \(\theta\) 的极小多项式。因为素子域 \(F_{p}\) 的元素被所有自同构固定，而且 \(a_{i} \in F_{p}\)，故 \(h(X)\) 有如下 \(n\) 个根：\(\theta\)、\(\theta^{p}\)、\(\theta^{p^{2}}\)、\(\ldots\)、\(\theta^{p^{n-1}}\)。它们两两不同，因为固定乘法群生成元的自同构必为恒等。这些根都在所给的有限域内，所以
+\BookHangingLabel{0}{iv)}显然，\(\mathbb{F}_{q} = \mathbb{F}_{p}(\theta)\)，且 \(q = p^{n}\)。设 \(h(X) = X^{n} + a_{1}X^{n-1} + \ldots + a_{n}\) 是本原元 \(\theta\) 的极小多项式。因为所有自同构在素子域 \(F_{p}\) 上都是恒等映射，而且 \(a_{i} \in F_{p}\)，故 \(h(X)\) 有如下 \(n\) 个根：\(\theta\)、\(\theta^{p}\)、\(\theta^{p^{2}}\)、\(\ldots\)、\(\theta^{p^{n-1}}\)。它们两两不同，因为保持乘法群生成元不变的自同构必为恒等。这些根都在所给的有限域内，所以
 \begin{equation*}
 \mathbb {F} _ {p} (\theta , \dots , \theta^ {p ^ {n - 1}}) = \mathbb {F} _ {p} (\theta) = \mathbb {F} _ {p ^ {n}}
 \end{equation*}
@@ -560,7 +560,7 @@ L _ {3} (q) = \langle [ [ X _ {i}, X _ {j} ], X _ {k} ] \rangle , \quad i <   j,
 \begin{equation*}
 F ^ {H} = \{a \in F \mid \varphi (a) = a \quad \forall \varphi \in H \}.
 \end{equation*}
-因此，\(F^{H}\) 是 \(F\) 中由 \(H\) 逐点固定的子域，称为该子群的\Term{不动域}{fixed field}。由此定义两个映射。
+因此，\(F^{H}\) 是由 \(F\) 中在 \(H\) 作用下保持不变的元素组成的子域，称为该子群的\Term{不动域}{fixed field}。由此定义两个映射。
 
 \begin{BookBodyList}
 \item \(H \mapsto K = F^{H}\) — 从子群集合 \(H \subset \operatorname{Gal} F / P\) 到子域集合 \(F \supset K \supset P\)；
@@ -701,7 +701,7 @@ f (X) = g (X) = \prod_ {i = 1} ^ {m} (X - r _ {i})
 \begin{equation*}
 H \triangleleft G \Longleftrightarrow \psi (K) = K = F ^ {H} \quad \forall \psi \in G.
 \end{equation*}
-若 \(\psi(K) = K\) 对每个 \(\psi \in G\) 都成立，则限制 \(\overline{\psi} = \psi|_{K}\) 是 \(K\) 上逐点固定 \(P\) 的自同构。限制同态 \(\psi \mapsto \overline{\psi}\) 把 \(G = \mathrm{Gal} F / P\) 映到 \(\mathrm{Gal} K / P\)。像 \(\overline{G}\) 是 \(K\) 的一个自同构群，且 \(K^{\overline{G}}=P\)。由定理 \ref{book:statement:5:3:theorem:1} 的补 2)，\(\overline{G} = \mathrm{Gal} K / P\)。
+若 \(\psi(K) = K\) 对每个 \(\psi \in G\) 都成立，则限制 \(\overline{\psi} = \psi|_{K}\) 是 \(K\) 的自同构，且在 \(P\) 上为恒等映射。限制同态 \(\psi \mapsto \overline{\psi}\) 把 \(G = \mathrm{Gal} F / P\) 映到 \(\mathrm{Gal} K / P\)。像 \(\overline{G}\) 是 \(K\) 的一个自同构群，且 \(K^{\overline{G}}=P\)。由定理 \ref{book:statement:5:3:theorem:1} 的补 2)，\(\overline{G} = \mathrm{Gal} K / P\)。
 
 同态 \(\psi \mapsto \overline{\psi}\) 的核中的元素 \(\psi \in G\) 恰是在 \(K\) 上限制为恒等的自同构，即 \(\psi|_{K} = 1_{K}\)。伽罗瓦对应表明，该集合为 \(\operatorname{Gal} F / K = H\)。因此，\(\overline{G} = \operatorname{Gal} K / P \cong G / H\)。
 
@@ -827,11 +827,11 @@ F = P (u) \Longleftrightarrow u = \frac {a t + b}{c t + d}, \quad a, b, c, d \in
 \end{equation*}
 则 \(F\) 中与 \(\mathrm{Gal}(f) \cap A_n\) 对应的子域是 \(P(\Delta(f))\)。
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(\pi \in S_n\)。先看环 \(P[X_1, \ldots, X_n]\)。该环的自同构 \(\Phi_\pi : X_i \mapsto X_{\pi(i)}\) 逐点固定 \(P\)。把它延拓到分式域，仍记作 \(\Phi_\pi\)，其中分式域是 \(P(X_1, \ldots, X_n)\)。显然，全体这样的自同构组成群 \(G\)，同构于 \(S_n\)。由伽罗瓦对应不难看出 \(P(X_1,\ldots,\allowbreak X_n)^G=P(\mathbf{s}_1,\ldots,\allowbreak \mathbf{s}_n)\)，其中 \(\mathbf{s}_k\) 为 \(X_1, \ldots, X_n\) 的第 \(k\) 个初等对称函数。此外，\(\mathrm{Gal}P(X_1, \ldots, X_n)/P(\mathbf{s}_1, \ldots, \mathbf{s}_n) \cong S_n\)。
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}设 \(\pi \in S_n\)。先看环 \(P[X_1, \ldots, X_n]\)。该环的自同构 \(\Phi_\pi : X_i \mapsto X_{\pi(i)}\) 在 \(P\) 上为恒等映射。把它延拓到分式域，仍记作 \(\Phi_\pi\)，其中分式域是 \(P(X_1, \ldots, X_n)\)。显然，全体这样的自同构组成群 \(G\)，同构于 \(S_n\)。由伽罗瓦对应不难看出 \(P(X_1,\ldots,\allowbreak X_n)^G=P(\mathbf{s}_1,\ldots,\allowbreak \mathbf{s}_n)\)，其中 \(\mathbf{s}_k\) 为 \(X_1, \ldots, X_n\) 的第 \(k\) 个初等对称函数。此外，\(\mathrm{Gal}P(X_1, \ldots, X_n)/P(\mathbf{s}_1, \ldots, \mathbf{s}_n) \cong S_n\)。
 
 令 \(\Delta_{n}=\prod_{i<j}(X_{i}-X_{j})\)。已知 \(\Phi_{\pi}(\Delta_{n})=\varepsilon_{\pi}\Delta_{n}\)，也易于验证。\BookMarginHint{62}若 \(\psi:X_{i}\mapsto\theta_{i}\) 是从 \(P[X_{1},\ldots,\allowbreak X_{n}]\) 到 \(F\) 的同态，则 \(\psi(\Phi_{\pi}(\Delta_{n}))=\pi(\Delta(f))=\pm\Delta(f)\)，其中现在 \(\pi\in\mathrm{Gal}(f)\cap S_{n}\)。
 
-因此，\(\mathrm{Gal}(f) \cong \mathrm{Gal} F/P\) 中固定子域 \(P(\Delta(f)) \subset F\) 的每个元素的子群，就是其中偶置换组成的子群。\allowbreak
+因此，\(\mathrm{Gal}(f) \cong \mathrm{Gal} F/P\) 中由在子域 \(P(\Delta(f)) \subset F\) 上为恒等映射的元素所成的子群，就是其中偶置换组成的子群。\allowbreak
 \OriginalAnchor{216}%
 由伽罗瓦对应，在扩张 \(F/P\) 中，与 \(\operatorname{Gal}(f) \cap A_n\) 对应的子域为 \(P(\Delta(f)) = F^{\operatorname{Gal}(f) \cap A_n}\)。\BookProofEnd{}
 
@@ -843,7 +843,7 @@ F = P (u) \Longleftrightarrow u = \frac {a t + b}{c t + d}, \quad a, b, c, d \in
 \end{equation*}
 \BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:4:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}（不可约性判据）。}设 \(\theta_{i}\)（\(i = 1, \ldots, n\)）是多项式 \(f \in P[X]\) 的全部根，且两两互异。则 \(f\) 在 \(P\) 上不可约，当且仅当 \(\mathrm{Gal}(f)\) 在 \(\{\theta_1,\ldots,\allowbreak \theta_n\}\) 上的作用是传递的。
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}传递性的定义见第 \ref{book:chapter:1} 章。先假定 \(f\) 不可约。由第 \ref{book:section:5:1} 节定理 \ref{book:statement:5:1:theorem:3} 可知存在同构 \(P(\theta_i)/P \longrightarrow P(\theta_j)/P\)，其中 \(i \neq j\) 可任取。因为 \(F = P(\theta_1, \ldots, \theta_n)\) 同时是 \(P(\theta_i)\) 与 \(P(\theta_j)\) 上多项式 \(f(X) = \prod_k (X - \theta_k)\) 的分裂域，按分裂域的构造，这个同构可以延拓为自同构 \(\sigma\)，且它固定扩张 \(F \supset P\) 的底域。于是 \(\sigma \in \mathrm{Gal} F/P = \mathrm{Gal}(f)\) 且 \(\sigma(\theta_i) = \theta_j\)，即 \(\mathrm{Gal}(f)\) 的作用是传递的。
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}传递性的定义见第 \ref{book:chapter:1} 章。先假定 \(f\) 不可约。由第 \ref{book:section:5:1} 节定理 \ref{book:statement:5:1:theorem:3} 可知存在同构 \(P(\theta_i)/P \longrightarrow P(\theta_j)/P\)，其中 \(i \neq j\) 可任取。因为 \(F = P(\theta_1, \ldots, \theta_n)\) 同时是 \(P(\theta_i)\) 与 \(P(\theta_j)\) 上多项式 \(f(X) = \prod_k (X - \theta_k)\) 的分裂域，按分裂域的构造，这个同构可以延拓为自同构 \(\sigma\)，且它在底域 \(P\) 上为恒等映射。于是 \(\sigma \in \mathrm{Gal} F/P = \mathrm{Gal}(f)\) 且 \(\sigma(\theta_i) = \theta_j\)，即 \(\mathrm{Gal}(f)\) 的作用是传递的。
 
 反过来，设 \(\operatorname{Gal}(f)\) 在根上的作用传递。取分解 \(f(X) = g(X)h(X)\)，其中 \(g(X)\) 是正次数不可约因子。若 \(g(\theta_i) = 0\) 对某个 \(i\) 成立，且 \(\theta_j\) 是 \(f\) 的任一其他根，就可取一个使 \(\sigma(\theta_i) = \theta_j\) 的自同构。这里 \(\sigma \in \mathrm{Gal}(f)\)，因而 \(g(\theta_i) = 0 \Longrightarrow 0 = \sigma(g(\theta_i)) = g(\theta_j)\)。这表明 \(f\) 的每个根也是其因子 \(g\) 的根。所以 \(f\) 与 \(g\) 只相差一个常数因子，因而不可约。\BookProofEnd{}
 
@@ -905,7 +905,7 @@ f (X) = \prod_ {i = 1} ^ {p} (X - \theta_ {i}), \qquad F = \mathbb {Q} (\theta_ 
 \begin{equation*}
 F \supset \mathbb {Q} (\theta_ {1}), \quad [ \mathbb {Q} (\theta_ {1}): \mathbb {Q} ] = \deg f = p,
 \end{equation*}
-故群的阶 \(|\mathrm{Gal}(f)| = [F : \mathbb{Q}]\) 被 \(p\) 整除。由西洛定理（见第 \ref{book:chapter:2} 章第 \ref{book:section:2:2} 节），\(\mathrm{Gal}(f)\) 含有 \(p\) 阶元素。将复共轭 \(z \mapsto \overline{z}\) 从 \(\mathbb{C}\) 逐系数延拓到 \(\mathbb{C}[X]\) 后，它固定 \(f\)。因此它置换根 \(\theta_i\)，即多项式 \(f\) 的根。
+故群的阶 \(|\mathrm{Gal}(f)| = [F : \mathbb{Q}]\) 被 \(p\) 整除。由西洛定理（见第 \ref{book:chapter:2} 章第 \ref{book:section:2:2} 节），\(\mathrm{Gal}(f)\) 含有 \(p\) 阶元素。将复共轭 \(z \mapsto \overline{z}\) 从 \(\mathbb{C}\) 逐系数延拓到 \(\mathbb{C}[X]\) 后，\(f\) 保持不变。因此它置换根 \(\theta_i\)，即多项式 \(f\) 的根。
 
 设 \(\theta_{1},\theta_{2}\) 为非实根。由题设，\(\theta_{2}=\overline{\theta}_{1}\)，且 \(\overline{\theta}_{i}=\theta_{i}\) 在 \(i>2\) 时成立。可见共轭自同构限制到 \(F\) 后，是 \(\mathrm{Gal}(f)\) 的一个元素，并且是对换。所以 \(\mathrm{Gal}(f)\) 含有一个 \(p\) 阶元素和一个对换。应用命题 \ref{book:statement:5:4:proposition:2} 即可。\BookProofEnd{}
 
@@ -981,7 +981,7 @@ a _ {i} ^ {\prime} = a _ {i} (\chi_ {i} (h ^ {\prime}) - \chi_ {1} (h ^ {\prime}
 
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}将 \(\eta_{i}\) 限制到 \(K_{1}^{*}\)，并取 \(H = K_{1}^{*}\)，应用引理。\BookProofEnd{}
 
-\BookStatementStart\BookNumberedStatement{corollary}{book:statement:5:4:corollary:2}\textbf{\BookStatementHead{result}{推论 \BookStatementValue}（阿廷定理）。}设 \(G\) 是域 \(F\) 的有限自同构群，\(P\) 是 \(F\) 中被 \(G\) 固定的元素所成的子域。则 \(F\) 是 \(P\) 的伽罗瓦扩张，且 Gal \(F/P = G\)。\BookProofEnd{}
+\BookStatementStart\BookNumberedStatement{corollary}{book:statement:5:4:corollary:2}\textbf{\BookStatementHead{result}{推论 \BookStatementValue}（阿廷定理）。}设 \(G\) 是域 \(F\) 的有限自同构群，\(P\) 是 \(G\) 在 \(F\) 中的不动域。则 \(F\) 是 \(P\) 的伽罗瓦扩张，且 Gal \(F/P = G\)。\BookProofEnd{}
 
 定理 \ref{book:statement:5:4:theorem:5} 的证明基于以下引理。
 
@@ -1100,7 +1100,7 @@ f=-15u+10v+6w
 \left| \begin{array}{c c c c} u _ {1} & u _ {2} & \dots & u _ {n} \\ \eta_ {2} (u _ {1}) & \eta_ {2} (u _ {2}) & \dots & \eta_ {2} (u _ {n}) \\ \multicolumn{4}{c}{\dotfill} \\ \eta_ {n} (u _ {1}) & \eta_ {n} (u _ {2}) & \dots & \eta_ {n} (u _ {n}) \end{array} \right| \neq 0.
 \end{equation*}
 \BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}\par\nopagebreak
-\BookHangingLabel{0}{1)}设 \(G = \operatorname{Gal} L / P\)，\(H \subset G\) 是逐点固定 \(K\) 的子群。于是 \(n = [K : P] = (G : H)\)，且可以写出 \(G = \theta_1 H \cup \ldots \cup \theta_n H\)，其中取 \(\theta_1 = 1\)。这是 \(G\) 的左陪集分解。令 \(\eta_i = \theta_i |_K\)。则 \(\eta_i\) 是嵌入 \(K / P \hookrightarrow L / P\)，且 \(\eta_i \neq \eta_j\) 当 \(i \neq j\)。事实上，若 \(\eta_i = \eta_j\)，则 \(\theta_i^{-1}(\theta_j(u)) = u \forall u \in K\)。这就给出 \(\theta_i^{-1} \theta_j \in H\)，与假设矛盾。
+\BookHangingLabel{0}{1)}设 \(G = \operatorname{Gal} L / P\)，\(H \subset G\) 由在 \(K\) 上为恒等映射的元素组成。于是 \(n = [K : P] = (G : H)\)，且可以写出 \(G = \theta_1 H \cup \ldots \cup \theta_n H\)，其中取 \(\theta_1 = 1\)。这是 \(G\) 的左陪集分解。令 \(\eta_i = \theta_i |_K\)。则 \(\eta_i\) 是嵌入 \(K / P \hookrightarrow L / P\)，且 \(\eta_i \neq \eta_j\) 当 \(i \neq j\)。事实上，若 \(\eta_i = \eta_j\)，则 \(\theta_i^{-1}(\theta_j(u)) = u \forall u \in K\)。这就给出 \(\theta_i^{-1} \theta_j \in H\)，与假设矛盾。
 
 反过来，任取一个嵌入 \(\eta\)，即 \(K/P \hookrightarrow L/P\)。由于 \(L\) 是 \(P\) 上某个多项式 \(f \in P[X]\) 的分裂域，所以 \(L\) 同时是这个多项式在 \(K\) 和 \(\eta(K)\) 上的分裂域。于是，由分裂域同构定理，同构\CJKecglue
 \OriginalAnchor{225}%
@@ -1635,7 +1635,7 @@ x ^ {5} - 5 a x ^ {3} + 5 a ^ {2} x - 2 b = 0.
 \begin{equation*}
 \mathcal {S} = \mathcal {S} (\mathcal {K} _ {1}, \dots , \mathcal {K} _ {m}) = \{(g _ {1}, \dots , g _ {m}) \in \widetilde{\mathcal S} | \langle g _ {1}, \dots , g _ {m} \rangle = G \}.
 \end{equation*}
-显然，\(G\) 通过同时共轭作用于 \(\tilde{\mathcal{S}}\) 和 \(\mathcal{S}\)。以下假定 \(Z(G) = e\)。此时 \(G\) 在 \(\mathcal{S}\) 上的作用是自由的。事实上，若 \(g \in G\) 固定 \((g_1, \ldots, g_m)\)，则 \(g\) 与每个 \(g_i\) 交换，从而与 \(G\) 的每个元素交换，因为 \(\langle g_1, \ldots, g_m \rangle = G\)。因此 \(g = e\)，因为 \(Z(G) = e\)。
+显然，\(G\) 通过同时共轭作用于 \(\tilde{\mathcal{S}}\) 和 \(\mathcal{S}\)。以下假定 \(Z(G) = e\)。此时 \(G\) 在 \(\mathcal{S}\) 上的作用是自由的。事实上，若 \(g \in G\) 的共轭作用使 \((g_1, \ldots, g_m)\) 保持不变，则 \(g\) 与每个 \(g_i\) 交换，从而与 \(G\) 的每个元素交换，因为 \(\langle g_1, \ldots, g_m \rangle = G\)。因此 \(g = e\)，因为 \(Z(G) = e\)。
 
 \BookStatementStart\BookStatementLabel{book:statement:5:6:definition:unnumbered:p239}{定义}\textbf{\BookStatementHead{definition}{定义}。}共轭类元组 \((\mathcal{K}_{1},\ldots,\allowbreak \mathcal{K}_{m})\) 若满足下列条件，就称它具有\Term{刚性}{rigidity}： \(\mathcal{S}(\mathcal{K}_{1},\ldots,\allowbreak \mathcal{K}_{m})\neq\varnothing\)，且 \(G\) 在 \(\mathcal S\) 上的作用是传递的。由于作用自由，非空且传递等价于 \(|\mathcal S|=|G|\)。
 

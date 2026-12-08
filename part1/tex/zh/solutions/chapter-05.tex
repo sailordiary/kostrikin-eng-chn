@@ -25,7 +25,7 @@
 由 \((\delta^2)^2=-1\) 可知 \(\delta^2=i\) 或 \(\delta^2=-i\)。因此 \(\mathbb R(\delta)\) 总含有 \(i\)，从而也含有所有 \(a+bi\)（\(a,b\in\mathbb R\)）。另一方面，\(\delta\in\mathbb C\)，所以 \(\mathbb R(\delta)=\mathbb C\)。这个结论适用于四个可能的根 \((\pm1\pm i)/\sqrt2\)，两个符号独立选取。
 
 \BookSolution{5.1.3}
-由定理 \ref{book:statement:5:1:theorem:1}，复共轭是固定实数的域自同构，故共轭可以逐项移入行列式的置换展开。每项的符号 \(\pm1\) 不变，每个因子 \(a_{jk}+ib_{jk}\) 换成 \(a_{jk}-ib_{jk}\)，即
+由定理 \ref{book:statement:5:1:theorem:1}，复共轭是保持每个实数不变的域自同构，故共轭可以逐项移入行列式的置换展开。每项的符号 \(\pm1\) 不变，每个因子 \(a_{jk}+ib_{jk}\) 换成 \(a_{jk}-ib_{jk}\)，即
 \[
  \overline{\det(A+iB)}=\det(\overline{A+iB})=\det(A-iB).
 \]
@@ -50,7 +50,7 @@
 实数的平方非负，故单个方程 \(a^2+b^2=0\) 恰好等价于 \(a=b=0\)。同时，\(x+iy\ne0\) 恰等价于实列 \((x,y)\ne0\)，所以两种写法给出完全相同的非平凡解判据。
 
 \BookSolution{5.1.6}
-由于 \(\mathbb Q(\sqrt d)\) 是二次域，\(d\in\mathbb Q\) 且 \(d\) 不是有理数的平方。若 \(\sigma\) 是域自同构，则 \(\sigma(\sqrt d)^2=\sigma(d)=d\)，所以 \(\sigma(\sqrt d)=\sqrt d\) 或 \(-\sqrt d\)。再用 \(\sigma\) 固定 \(\mathbb Q\)，便知它必为
+由于 \(\mathbb Q(\sqrt d)\) 是二次域，\(d\in\mathbb Q\) 且 \(d\) 不是有理数的平方。若 \(\sigma\) 是域自同构，则 \(\sigma(\sqrt d)^2=\sigma(d)=d\)，所以 \(\sigma(\sqrt d)=\sqrt d\) 或 \(-\sqrt d\)。再由 \(\sigma\) 在 \(\mathbb Q\) 上是恒等映射，便知它必为
 \[
  a+b\sqrt d\longmapsto a+b\sqrt d
  \quad\text{或}\quad
@@ -108,7 +108,7 @@
 余式次数小于 \(2\) 且非零，故 \(g\nmid f\)。把系数模 \(5\) 化简，余式变为零，因而 \(\bar g\mid\bar f\)。相反的情况对这两种系数环不可能出现，因为一旦 \(f=gq\) 在 \(\mathbb Z[X]\) 中成立，将各系数模 \(5\) 化简就得到 \(\bar f=\bar g\bar q\)。这里 \(g\) 首一，化简后仍是二次多项式。
 
 \BookSolution{5.2.2}
-由定理 \ref{book:statement:5:2:theorem:3}，固定 \(F\) 的同态由 \(X\) 的像 \(p(X)\) 唯一确定，其作用为代入 \(h(X)\mapsto h(p(X))\)。若此同态有逆，设逆同态把 \(X\) 映成 \(q(X)\)，则 \(q(p(X))=X\)。因此 \(p,q\) 都不是常数，并且 \((\deg p)(\deg q)=1\)，所以 \(p(X)=aX+b\)、\(a\ne0\)。反过来，对这样的 \(p\)，用 \(q(X)=a^{-1}(X-b)\) 作代入即得逆同态。
+由定理 \ref{book:statement:5:2:theorem:3}，在 \(F\) 上为恒等映射的同态由 \(X\) 的像 \(p(X)\) 唯一确定，其作用为代入 \(h(X)\mapsto h(p(X))\)。若此同态有逆，设逆同态把 \(X\) 映成 \(q(X)\)，则 \(q(p(X))=X\)。因此 \(p,q\) 都不是常数，并且 \((\deg p)(\deg q)=1\)，所以 \(p(X)=aX+b\)、\(a\ne0\)。反过来，对这样的 \(p\)，用 \(q(X)=a^{-1}(X-b)\) 作代入即得逆同态。
 
 若仿射变换按自变量上的通常函数复合来乘，设 \(T_\sigma(t)=at+b\) 对应 \(\sigma(X)=aX+b\)，则
 \[

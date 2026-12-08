@@ -765,7 +765,7 @@ h(\dot{p}+\mathbf{v})&=f\bigl(g(\dot{p}+\mathbf{v})\bigr)=f\bigl(g(\dot{p})+\mat
 \end{equation*}
 全体仿射自同构的集合 \(\operatorname{Aff}(\mathbb{A})=A_n(\mathfrak{K})\) 上的乘法满足结合律，因为映射的复合在任意映射 \(\mathbb{A}\to\mathbb{A}\) 的集合上满足结合律（见［IA~I］）。因此 \(\operatorname{Aff}(\mathbb{A})\) 是一个群，称为 \emph{\(n\) 维仿射群}，对应的（仿射）空间是 \(\mathbb{A}\)。我们已经证明了下述结论的一部分。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{集合 \(A_n(\mathfrak{K})\) 由 \(n\) 维空间 \((\mathbb{A},V)\) 在域 \(\mathfrak{K}\) 上的全体仿射自同构组成。这个集合构成一个群。固定给定点 \(\dot{o}\in\mathbb{A}\) 的全体仿射自同构构成子群 \(A_n(\mathfrak{K})_{\dot{o}}\subset A_n(\mathfrak{K})\)，它同构于一般线性群 \(\mathrm{GL}(V)=\mathrm{GL}_n(\mathfrak{K})\)。子群 \(T=\{t_{\mathbf{v}}\mid\mathbf{v}\in V\}\) 由空间 \(\mathbb{A}\) 的平移组成，是 \(A_n(\mathfrak{K})\) 的正规子群，也是下列\Term{正合列}{exact sequence}中满同态 \(D\) 的核}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:1}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{集合 \(A_n(\mathfrak{K})\) 由 \(n\) 维空间 \((\mathbb{A},V)\) 在域 \(\mathfrak{K}\) 上的全体仿射自同构组成。这个集合构成一个群。使给定点 \(\dot{o}\in\mathbb{A}\) 保持不动的全体仿射自同构构成子群 \(A_n(\mathfrak{K})_{\dot{o}}\subset A_n(\mathfrak{K})\)，它同构于一般线性群 \(\mathrm{GL}(V)=\mathrm{GL}_n(\mathfrak{K})\)。子群 \(T=\{t_{\mathbf{v}}\mid\mathbf{v}\in V\}\) 由空间 \(\mathbb{A}\) 的平移组成，是 \(A_n(\mathfrak{K})\) 的正规子群，也是下列\Term{正合列}{exact sequence}中满同态 \(D\) 的核}
 \begin{equation*}
 e\to T\xrightarrow{\varphi} A_n(\mathfrak{K})\xrightarrow{D} \mathrm{GL}_n(\mathfrak{K})\to\bar{e}.
 \end{equation*}
@@ -797,9 +797,9 @@ f\in\operatorname{Ker}D\implies f(\dot{p}+\mathbf{v})=f(\dot{p})+\mathbf{v}.
 
 再来证明下述结论。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{每个仿射变换 \(f\colon\mathbb{E}\to\mathbb{E}\) 若以 \(\mathcal{F}\) 为线性部分，都可以写成 \(f=t_{\mathbf{a}}g\)，其中 \(t_{\mathbf{a}}\) 是沿向量 \(\mathbf{a}=\overrightarrow{of(o)}\) 的平移，\(g\) 是固定给定点 \(\dot{o}\) 的仿射变换。这个分解依赖于点 \(\dot{o}\)。若把 \(\dot{o}\) 换成 \(\dot{o}'\)，就须把向量 \(\mathbf{a}\) 换成 \(\mathbf{a}'=\mathbf{a}+(\mathcal{F}-\mathcal{E})\mathbf{b}\)。}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:4:3:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{每个仿射变换 \(f\colon\mathbb{E}\to\mathbb{E}\) 若以 \(\mathcal{F}\) 为线性部分，都可以写成 \(f=t_{\mathbf{a}}g\)，其中 \(t_{\mathbf{a}}\) 是沿向量 \(\mathbf{a}=\overrightarrow{of(o)}\) 的平移，\(g\) 是以给定点 \(\dot{o}\) 为不动点的仿射变换。这个分解依赖于点 \(\dot{o}\)。若把 \(\dot{o}\) 换成 \(\dot{o}'\)，就须把向量 \(\mathbf{a}\) 换成 \(\mathbf{a}'=\mathbf{a}+(\mathcal{F}-\mathcal{E})\mathbf{b}\)。}
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 令 \(\mathbf{a}=\overrightarrow{of(o)}\) 且 \(g=t_{\mathbf{a}}^{-1}f\)。我们已经知道 \(g\) 是仿射变换，并且 \(g(\dot{o})=t_{\mathbf{a}}^{-1}\cdot f(\dot{o})=t_{-\mathbf{a}}\cdot f(\dot{o})=f(\dot{o})-\overrightarrow{of(o)}=\dot{o}\)。所以 \(g\) 固定 \(\dot{o}\)。
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。} 令 \(\mathbf{a}=\overrightarrow{of(o)}\) 且 \(g=t_{\mathbf{a}}^{-1}f\)。我们已经知道 \(g\) 是仿射变换，并且 \(g(\dot{o})=t_{\mathbf{a}}^{-1}\cdot f(\dot{o})=t_{-\mathbf{a}}\cdot f(\dot{o})=f(\dot{o})-\overrightarrow{of(o)}=\dot{o}\)。所以 \(\dot{o}\) 是 \(g\) 的不动点。
 
 如果把 \(\dot{o}\) 换成另一点 \(\dot{o}'\)，就会得到向量 \(\mathbf{a}'=\overrightarrow{o'f(o')}\)。若 \(\dot{o}'=\dot{o}+\mathbf{b}\)，则 \(f(\dot{o}')=f(\dot{o})+\mathcal{F}\mathbf{b}\)，也就是 \(\dot{o}'+\overrightarrow{o'f(o')}=\dot{o}+\overrightarrow{of(o)}+\mathcal{F}\mathbf{b}\)。由此得到
 \begin{equation*}
@@ -877,7 +877,7 @@ Y=FX+B,
 \begin{equation*}
 g(\dot{o})=t_{\mathbf{a}}^{-1}\bigl(f(\dot{o})\bigr)=t_{\mathbf{a}}^{-1}(\dot{o}')=\dot{o},
 \end{equation*}
-所以 \(f=t_{\mathbf{a}}g\)，其中 \(g(\dot{o})=\dot{o}\)。也就是说，任意运动都是一个平移（平行移动）与一个运动 \(g\) 的复合，后者固定点 \(\dot{o}\)。只须证明 \(g\) 是线性部分为正交算子的仿射变换。
+所以 \(f=t_{\mathbf{a}}g\)，其中 \(g(\dot{o})=\dot{o}\)。也就是说，任意运动都是一个平移（平行移动）与一个运动 \(g\) 的复合，后者使点 \(\dot{o}\) 保持不动。只须证明 \(g\) 是线性部分为正交算子的仿射变换。
 
 2. 现在 \(g\) 是运动，且 \(g(\dot{o})=\dot{o}\)。定义映射 \(\mathcal{G}\colon V\to V\)，令 \(\mathcal{G}\mathbf{x}=\overrightarrow{\dot{o}g(\dot{o}+\mathbf{x})}\)，即
 \begin{equation}\label{book:equation:4:3:8:1}
@@ -1068,7 +1068,7 @@ z=\mu+c/2; & z'=\mu'+c/2,
 
 \emph{反向运动是关于某个平面 \(\Pi\) 的反射，再与以下两种变换之一复合：沿与该平面 \(\Pi\) 共面的向量作平移，或旋转角 \(\varphi\)，旋转轴为垂直于平面 \(\Pi\) 的直线（当 \(\varphi=\pi\) 时，得到关于一点的中心对称）。}
 
-定理 \ref{book:statement:4:3:theorem:6} 有两个特例。一个是\emph{欧拉定理}（1776 年），它指出，固定一点 \(\dot{o}\) 的刚体的任何位移，都是绕某条轴（经过点 \(\dot{o}\)）的旋转。另一个是 1830 年的\emph{沙勒}（Michel Chasles）\emph{定理}，它指出，刚体的任何位移都可通过沿某个方向的平移与绕同一方向的轴的旋转来实现。
+定理 \ref{book:statement:4:3:theorem:6} 有两个特例。一个是\emph{欧拉定理}（1776 年），它指出，刚体的任何位移，只要使一点 \(\dot{o}\) 保持不动，就是绕过该点的某条轴的旋转。另一个是 1830 年的\emph{沙勒}（Michel Chasles）\emph{定理}，它指出，刚体的任何位移都可通过沿某个方向的平移与绕同一方向的轴的旋转来实现。
 
 \refstepcounter{subsection}\label{book:subsection:4:3:4}
 \addcontentsline{toc}{subsection}{\BookHeading{\thesubsection\quad 与群对应的线性几何}{4 与群对应的线性几何}}
@@ -1594,7 +1594,7 @@ A\begin{pmatrix}1&0\\0&1\end{pmatrix}A^*=\begin{pmatrix}1&0\\0&1\end{pmatrix}.
 \begin{equation*}
 \Gamma\colon \mathrm{SL}_2(\mathbb{C})\to\mathbf{L}^+
 \end{equation*}
-是到整个群 \(\mathbf{L}^+\) 上的满同态。\footnote{译者注。 任取 \(T\in\mathbf L^+\)，令 \(e=(1,0,0,0)\)。由于 \(e\) 是两个未来指向的类光向量的平均，\(T(e)\) 是未来指向的单位类时向量。于是 \(H=P_{T(e)}^{1/2}\) 正定，且行列式为一。\(\Gamma_H^{-1}T\) 固定 \(e\)，在 \(e^\perp\) 上是一个旋转。\(\mathrm{SU}(2)\) 的对角矩阵给出绕第三条空间坐标轴的旋转。任一单位空间向量的无迹厄米矩阵都与该轴的矩阵酉相似，相似矩阵可乘以单位复数使其行列式为一。因此，经共轭可得到绕任意轴的旋转。于是 \(\Gamma_H^{-1}T=\Gamma_U\) 对某个 \(U\in \mathrm{SU}(2)\) 成立，从而 \(T=\Gamma_{HU}\)。}
+是到整个群 \(\mathbf{L}^+\) 上的满同态。\footnote{译者注。 任取 \(T\in\mathbf L^+\)，令 \(e=(1,0,0,0)\)。由于 \(e\) 是两个未来指向的类光向量的平均，\(T(e)\) 是未来指向的单位类时向量。于是 \(H=P_{T(e)}^{1/2}\) 正定，且行列式为一。\(\Gamma_H^{-1}T\) 保持 \(e\) 不变，在 \(e^\perp\) 上是一个旋转。\(\mathrm{SU}(2)\) 的对角矩阵给出绕第三条空间坐标轴的旋转。任一单位空间向量的无迹厄米矩阵都与该轴的矩阵酉相似，相似矩阵可乘以单位复数使其行列式为一。因此，经共轭可得到绕任意轴的旋转。于是 \(\Gamma_H^{-1}T=\Gamma_U\) 对某个 \(U\in \mathrm{SU}(2)\) 成立，从而 \(T=\Gamma_{HU}\)。}
 
 \BookExerciseStart{4}{}{book:statement:4:4:exercise:4}参照教材 [2] 第 2 部分第 12 节，进一步研究闵可夫斯基空间和洛伦兹群的物理意义。
 \end{BookExercises}

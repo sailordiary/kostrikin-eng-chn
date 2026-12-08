@@ -11,7 +11,7 @@
 
 仿照双线性型 \(f\colon V\times V\to\mathfrak{K}\)，可以定义\Term{双仿射函数}{biaffine function}。
 
-\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:1:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 如果函数 \(\Phi\colon\mathbb{A}\times\mathbb{A}\to\mathfrak{K}\) 的值 \(\Phi(\dot{p},\dot{q})\) 在固定点 \(\dot{p}\in\mathbb{A}\) 或固定点 \(\dot{q}\) 后，分别给出仿射映射 \(\dot{q}\mapsto\alpha\in\mathfrak{K}_a\) 或 \(\dot{p}\mapsto\alpha\in\mathfrak{K}_a\)，就称该函数为\emph{双仿射的}。满足下式的双仿射函数称为\emph{对称的}。
+\BookStatementStart\BookNumberedStatement{definition}{book:statement:5:1:definition:1}\textbf{\BookStatementHead{definition}{定义 \BookStatementValue}。} 如果函数 \(\Phi\colon\mathbb{A}\times\mathbb{A}\to\mathfrak{K}\) 的值 \(\Phi(\dot{p},\dot{q})\) 在固定 \(\dot{p}\) 或 \(\dot{q}\) 时，分别给出仿射映射 \(\dot{q}\mapsto\alpha\in\mathfrak{K}_a\) 或 \(\dot{p}\mapsto\alpha\in\mathfrak{K}_a\)，就称该函数为\emph{双仿射的}。满足下式的双仿射函数称为\emph{对称的}。
 \begin{equation*}
 \Phi(\dot{p},\dot{q})=\Phi(\dot{q},\dot{p})\quad\forall\dot{p},\dot{q}\in\mathbb{A}.
 \end{equation*}
@@ -1384,7 +1384,7 @@ W=\langle\mathbf{w}_0,\mathbf{w}_1,\ldots,\mathbf{w}_m\rangle.
 可见，齐次坐标 \(\alpha\) 与 \(\beta\) 的比值确定了点 \(\widetilde{\mathbf{a}}_4\)，而这个比值本身由交比 \([\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]\) 唯一确定。由此得到下述定理。
 
 \OriginalAnchor{253}
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:5}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{给定三个两两不同的固定点 \(\widetilde{\mathbf{a}}_1\)、\(\widetilde{\mathbf{a}}_2\)、\(\widetilde{\mathbf{a}}_3\)，都在射影直线 \(\mathbb{P}^1\) 上，则异于前两点的第四个点 \(\widetilde{\mathbf{a}}_4\in\mathbb{P}^1\) 由交比 \([\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]\) 唯一确定。}\footnote{译者注。 原书遗漏了式 \eqref{book:equation:5:3:15:1} 对第四点的限制。若把交比扩充为射影值 \([\alpha:\beta]\)，第四点与第一点、第二点重合时分别取 \(\infty\)、\(0\)。}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:5:3:theorem:5}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{给定三个两两不同的点 \(\widetilde{\mathbf{a}}_1\)、\(\widetilde{\mathbf{a}}_2\)、\(\widetilde{\mathbf{a}}_3\)，都在射影直线 \(\mathbb{P}^1\) 上，则异于前两点的第四个点 \(\widetilde{\mathbf{a}}_4\in\mathbb{P}^1\) 由交比 \([\widetilde{\mathbf{a}}_1,\widetilde{\mathbf{a}}_2,\widetilde{\mathbf{a}}_3,\widetilde{\mathbf{a}}_4]\) 唯一确定。}\footnote{译者注。 原书遗漏了式 \eqref{book:equation:5:3:15:1} 对第四点的限制。若把交比扩充为射影值 \([\alpha:\beta]\)，第四点与第一点、第二点重合时分别取 \(\infty\)、\(0\)。}
 
 下面的定理进一步说明定理 \ref{book:statement:5:3:theorem:3} 的\hyperref[book:statement:5:3:corollary:unnumbered]{推论}怎样推广到四个点。
 
@@ -1569,7 +1569,7 @@ f(\mathbf{a},\mathbf{x})=\sum_{i,j=0}^{n}\varphi_{ij}a_ix_j=0,
 \varphi_{0n}a_0+\varphi_{1n}a_1+\ldots+\varphi_{nn}a_n=0,
 \end{array}
 \end{equation}
-对所给点 \([a]\)，方程组 \eqref{book:equation:5:4:8:1} 就是条件 \(Fa=0\)，其中 \(F=(\varphi_{ij})_{i,j=0}^n\)。此时 \(q(a)=0\)，且 \([a]\) 是奇点。奇点集为 \(\mathbb P(\ker F)\)，它非空当且仅当 \(\det F=0\)。\footnote{译者注。 原书误将固定点满足式 \eqref{book:equation:5:4:8:1} 与 \(\det F=0\) 等同。行列式条件只表示存在一个非零代表满足式 \eqref{book:equation:5:4:8:1}。}
+对所给点 \([a]\)，方程组 \eqref{book:equation:5:4:8:1} 就是条件 \(Fa=0\)，其中 \(F=(\varphi_{ij})_{i,j=0}^n\)。此时 \(q(a)=0\)，且 \([a]\) 是奇点。奇点集为 \(\mathbb P(\ker F)\)，它非空当且仅当 \(\det F=0\)。\footnote{译者注。 原书误将给定点满足式 \eqref{book:equation:5:4:8:1} 与 \(\det F=0\) 等同。行列式条件只表示存在一个非零代表满足式 \eqref{book:equation:5:4:8:1}。}
 
 在其余情形下，方程 \eqref{book:equation:5:4:7:1} 在 \(\mathbb{P}(V)\) 中确定一个超平面 \(\Pi\)，称为点 \(\widetilde{a}\) 关于二次超曲面 \(\widetilde{C}\) 的\Term{极超平面}{polar}。点 \(\widetilde{a}\) 称为其极超平面 \(\Pi\) 的\Term{极点}{pole}。显然，极超平面 \(\Pi\) 以 \(\widetilde{a}\) 为极点，它经过 \(\widetilde{a}\) 当且仅当 \(\widetilde{a}\in\widetilde{C}\)。
 

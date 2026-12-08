@@ -1199,9 +1199,9 @@ q(\mathcal{A}\mathbf{x})=q(\mathbf{x})\qquad\forall\mathbf{x}\in V.
 
 下述定理给出了群 \(\widetilde{\mathrm{O}(q)}\) 的一些信息。
 
-\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:5:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{任一点的稳定子群 \(\widetilde{\mathrm{O}(q)}_{\widetilde{\mathbf{e}}}\)（该点为 \(\widetilde{\mathbf{e}}\in\widetilde{\Lambda}\)）与群 \(\mathrm{O}(n)\) 同构，后者由仿射坐标卡中固定点 \(\dot{e}=\Phi_{\mathbf{e}}(\widetilde{\mathbf{e}})\) 的欧几里得等距变换组成，所用坐标卡为 \((\mathbb{E}_{\mathbf{e}},\Phi_{\mathbf{e}})\)。}\footnote{译者注。 原书将 \(\mathrm{O}(n)\) 误作 \(\mathrm{SO}(n)\)。反射也固定该点。每个射影类中恰有一个固定 \(e\) 的代表，其在 \(e^\perp\) 上的限制是正交变换。限制的行列式为正时，恰得到保定向子群 \(\mathrm{SO}(n)\)。}
+\BookStatementStart\BookNumberedStatement{theorem}{book:statement:7:5:theorem:2}\textbf{\BookStatementHead{result}{定理 \BookStatementValue}。} \emph{任一点的稳定子群 \(\widetilde{\mathrm{O}(q)}_{\widetilde{\mathbf{e}}}\)（该点为 \(\widetilde{\mathbf{e}}\in\widetilde{\Lambda}\)）与群 \(\mathrm{O}(n)\) 同构，后者由仿射坐标卡中以 \(\dot{e}=\Phi_{\mathbf{e}}(\widetilde{\mathbf{e}})\) 为不动点的欧几里得等距变换组成，所用坐标卡为 \((\mathbb{E}_{\mathbf{e}},\Phi_{\mathbf{e}})\)。}\footnote{译者注。 原书将 \(\mathrm{O}(n)\) 误作 \(\mathrm{SO}(n)\)。反射也使该点保持不动。每个射影类中恰有一个保持 \(e\) 不变的代表，其在 \(e^\perp\) 上的限制是正交变换。限制的行列式为正时，恰得到保定向子群 \(\mathrm{SO}(n)\)。}
 
-\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}我们要证明，罗巴切夫斯基空间的一个运动 \(\widetilde{\mathcal{A}}\)（空间记为 \(\widetilde{\Lambda}\)）若保持点 \(\widetilde{\mathbf{e}}\in\widetilde{\Lambda}\) 不动，就对应于 \(\mathbb{E}_{\mathbf{e}}\) 中固定点 \(\dot{e}\) 的欧几里得等距变换。反过来也成立。
+\BookStatementStart\textbf{\BookStatementHead{proof}{证明}。}我们要证明，罗巴切夫斯基空间的一个运动 \(\widetilde{\mathcal{A}}\)（空间记为 \(\widetilde{\Lambda}\)）若保持点 \(\widetilde{\mathbf{e}}\in\widetilde{\Lambda}\) 不动，就对应于 \(\mathbb{E}_{\mathbf{e}}\) 中以 \(\dot{e}\) 为不动点的欧几里得等距变换。反过来也成立。
 
 设 \(\widetilde{\mathcal{A}}\cdot\widetilde{\mathbf{e}}=\widetilde{\mathbf{e}}\)，即 \(\mathcal{A}\mathbf{e}=\lambda\mathbf{e}\)。根据假设，\(q(\mathbf{e})=-1\)。由于 \(\mathcal{A}\in \mathrm{O}(q)\)，所以
 \begin{equation*}
@@ -1213,7 +1213,7 @@ q(\lambda\mathbf{e})=q(\mathbf{e})\Longrightarrow\lambda=\pm1.
 \end{equation}
 对任意点 \(\dot{x}:=\mathbf{x}=\dot{e}+\mathbf{x}'\in\mathbb{E}_{\mathbf{e}}\) 成立，其中 \(\mathbf{x}'\in V_{\mathbf{e}}\)。
 
-因此，\(\mathcal{A}_{\mathbf{e}}'\) 是 \(V_{\mathbf{e}}\) 上的正交算子，而 \(\mathcal{A}_{\dot{e}}\) 是空间 \(\mathbb{E}_{\mathbf{e}}\) 中固定点 \(\dot{e}:=\mathbf{e}\) 的欧几里得等距变换。由于
+因此，\(\mathcal{A}_{\mathbf{e}}'\) 是 \(V_{\mathbf{e}}\) 上的正交算子，而 \(\mathcal{A}_{\dot{e}}\) 是空间 \(\mathbb{E}_{\mathbf{e}}\) 中以 \(\dot{e}:=\mathbf{e}\) 为不动点的欧几里得等距变换。由于
 \begin{equation*}
 \widetilde{\mathbf{x}}\in\widetilde{\Lambda}\Longrightarrow\mathbf{x}=\mu(\mathbf{e}+\mathbf{x}'),\quad\mu\neq0,
 \end{equation*}
@@ -1230,7 +1230,7 @@ q(\lambda\mathbf{e})=q(\mathbf{e})\Longrightarrow\lambda=\pm1.
 \end{equation*}
 也就是说，等距变换 \(\mathcal{A}_{\dot{e}}\) 正是作用 \(\widetilde{\mathcal{A}}\colon\widetilde{\Lambda}\to\widetilde{\Lambda}\) 在仿射坐标卡 \((\mathbb{E}_{\mathbf{e}},\Phi_{\mathbf{e}})\) 上的表示。
 
-反过来，若 \(\mathcal{A}_{\dot{e}}\) 是空间 \(\mathbb{E}_{\mathbf{e}}\) 中固定点 \(\dot{e}\) 的等距变换，其线性部分为 \(\mathcal{A}_{\mathbf{e}}'\)，则定义线性算子 \(\mathcal{A}\colon V\to V\)，使其满足 \(\mathcal{A}\mathbf{e}=\mathbf{e}\) 和 \(\mathcal{A}\mathbf{x}'=\mathcal{A}_{\mathbf{e}}'\mathbf{x}'\)。这个算子显然是型 \(q\) 的自同构，并保持仿射超平面 \(\mathbb{E}_{\mathbf{e}}\subset V\) 不变。此时 \(\widetilde{\mathcal{A}}\in\widetilde{\mathrm{O}(q)}\) 在 \(\widetilde{\Lambda}\) 上的作用，恰与 \(\mathcal{A}_{\dot{e}}\) 在 \(\mathbb{E}_{\mathbf{e}}\) 上的作用相对应。\BookProofEnd{}
+反过来，若 \(\mathcal{A}_{\dot{e}}\) 是空间 \(\mathbb{E}_{\mathbf{e}}\) 中以 \(\dot{e}\) 为不动点的等距变换，其线性部分为 \(\mathcal{A}_{\mathbf{e}}'\)，则定义线性算子 \(\mathcal{A}\colon V\to V\)，使其满足 \(\mathcal{A}\mathbf{e}=\mathbf{e}\) 和 \(\mathcal{A}\mathbf{x}'=\mathcal{A}_{\mathbf{e}}'\mathbf{x}'\)。这个算子显然是型 \(q\) 的自同构，并保持仿射超平面 \(\mathbb{E}_{\mathbf{e}}\subset V\) 不变。此时 \(\widetilde{\mathcal{A}}\in\widetilde{\mathrm{O}(q)}\) 在 \(\widetilde{\Lambda}\) 上的作用，恰与 \(\mathcal{A}_{\dot{e}}\) 在 \(\mathbb{E}_{\mathbf{e}}\) 上的作用相对应。\BookProofEnd{}
 
 \OriginalAnchor{331}
 \refstepcounter{subsection}\label{book:subsection:7:5:3}
@@ -1428,7 +1428,7 @@ O\varphi(O)=AO,
 \begin{equation*}
 \rho(O,B)=\rho\bigl(\varphi(O),\varphi(B)\bigr).
 \end{equation*}
-如图 \ref{book:figure:27}，记欧几里得长度为 \(OB=x\)、\(\varphi(O)\varphi(B)=y\)、\(\varphi(O)C_2=r\)。还要注意 \(OD_i=1\)，其中 \(i=1,2\)。按罗巴切夫斯基距离的定义，\footnote{译者注。 弦 \(C_1C_2\) 在欧几里得坐标卡中垂直于过 \(O\) 和 \(\varphi(O)\) 的直径。关于这条直径的反射固定 \(\varphi(O)\)，并保持经过该点的双曲垂线，因此这条弦在欧几里得意义下也垂直于直径，两半长度均为 \(r\)。同页稍后的分式 \((1+x)/(1-x)\) 中，原书将分母 \(1-x\) 误作 \(1-y\)。}
+如图 \ref{book:figure:27}，记欧几里得长度为 \(OB=x\)、\(\varphi(O)\varphi(B)=y\)、\(\varphi(O)C_2=r\)。还要注意 \(OD_i=1\)，其中 \(i=1,2\)。按罗巴切夫斯基距离的定义，\footnote{译者注。 弦 \(C_1C_2\) 在欧几里得坐标卡中垂直于过 \(O\) 和 \(\varphi(O)\) 的直径。关于这条直径的反射使 \(\varphi(O)\) 保持不动，并保持经过该点的双曲垂线，因此这条弦在欧几里得意义下也垂直于直径，两半长度均为 \(r\)。同页稍后的分式 \((1+x)/(1-x)\) 中，原书将分母 \(1-x\) 误作 \(1-y\)。}
 \begin{equation*}
 \begin{aligned}
 \rho(O,B)&=\log[O,B,D_2,D_1]={}\\

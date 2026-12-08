@@ -43,7 +43,7 @@ X _ {1} ^ {\prime} = X _ {1} + t _ {1} (X _ {2}, X _ {3}), \quad X _ {2} ^ {\pri
 \begin{equation*}
 \begin{array}{c} X _ {1} = X _ {1} ^ {\prime} - t _ {1} (X _ {2} ^ {\prime} - t _ {2} (X _ {3} ^ {\prime}), X _ {3} ^ {\prime}), \\ X _ {2} = X _ {2} ^ {\prime} - t _ {2} (X _ {3} ^ {\prime}), \qquad X _ {3} = X _ {3} ^ {\prime}. \end{array}
 \end{equation*}
-每个固定标量的自同构都能由\(GL_{n}\)和\(B_{n}\)中的元素复合而成吗？有人猜想，当\(n \geqslant 3\)时答案是否定的。永田雅宜（Masayoshi Nagata）的猜想进一步断言，即便对下面这个具体的自同构\(F: X_{i} \mapsto X_{i}'\)，答案也是否定的。
+每个保持所有标量不变的自同构都能由\(GL_{n}\)和\(B_{n}\)中的元素复合而成吗？有人猜想，当\(n \geqslant 3\)时答案是否定的。永田雅宜（Masayoshi Nagata）的猜想进一步断言，即便对下面这个具体的自同构\(F: X_{i} \mapsto X_{i}'\)，答案也是否定的。
 \begin{equation*}
 \begin{array}{c} {X _ {1} ^ {\prime} = X _ {1} - 2 X _ {2} (X _ {1} X _ {3} + X _ {2} ^ {2}) - X _ {3} (X _ {1} X _ {3} + X _ {2} ^ {2}) ^ {2},} \\ {X _ {2} ^ {\prime} = X _ {2} + X _ {3} (X _ {1} X _ {3} + X _ {2} ^ {2}), \qquad X _ {3} ^ {\prime} = X _ {3}.} \end{array}
 \end{equation*}
@@ -123,7 +123,7 @@ Abhyankar–Moh 的次数整除结论对实系数且满足 \(\mathbb R[f,g]=\mat
 \end{equation*}
 这给出了所求形式的一个界，只是常数更大。次数\(n \leqslant 4\)时，这个问题早已解决。常数\((n - 1)/n\)无法再减小，例子\(f(z) = z^{n} - \frac{n - 1}{n}z\)表明了这一点。
 
-（c）用\(C_n\)表示满足下列条件的\Term{保守多项式}{conservative polynomial}\(f(z) = z^n + a_1 z^{n-1} + \ldots + a_{n-1}z\)的集合：\(f'(\theta) = 0 \Longrightarrow f(\theta) = \theta\)。因此，将保守多项式看成映射\(f: \mathbb{C} \to \mathbb{C}\)时，它固定原点以及自己的每个临界点。
+（c）用\(C_n\)表示满足下列条件的\Term{保守多项式}{conservative polynomial}\(f(z) = z^n + a_1 z^{n-1} + \ldots + a_{n-1}z\)的集合：\(f'(\theta) = 0 \Longrightarrow f(\theta) = \theta\)。因此，将保守多项式看成映射\(f: \mathbb{C} \to \mathbb{C}\)时，原点和 \(f\) 的每个临界点都是不动点。
 
 Tischler 证明了\(|C_n| = \binom{2n - 2}{n - 1}\)，见 1989 年的 \emph{Journal of Complexity}。所以对于次数为\(n\)且在原点的导数非零的保守多项式，斯梅尔问题化为证明不等式\(|f'(0)| \geqslant \frac{n}{n - 1}\)，原则上可以通过有限枚举解决。为此需要明确描述\(C_n\)中的多项式。当时只有\(n \leqslant 6\)的情形已有这样的描述。在同样的导数非零假设下，较弱的不等式\(|f'(0)| > 1\)对所有\(f \in C_n\)都成立。
 

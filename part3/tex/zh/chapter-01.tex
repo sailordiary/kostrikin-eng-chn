@@ -10,7 +10,7 @@
 \setcounter{subsection}{0}
 \subsection[\BookHeading{一般定义}{一般定义}]{一般定义}
 \label{book:subsection:1:1:1}
-线性代数和几何课程为我们提供了一些值得仔细考察的群。从仿射空间、欧几里得空间、厄米向量空间和辛空间的变换群中，取固定某一点（如坐标原点）的子群，便得到所谓的\Term{经典群}{classical group} \(\mathrm{GL}(n)\)、\(\mathrm{SL}(n)\)、\(\mathrm O(n)\)、\(\mathrm{SO}(n)\)、\(\mathrm U(n)\)、\(\mathrm{SU}(n)\)、\(\mathrm{Sp}(n)\)。这些群宜放在李群的框架中考察。\mbox{[IA II]} 已经提过李群，第 \ref{book:chapter:2} 章还将简要介绍。
+线性代数和几何课程为我们提供了一些值得仔细考察的群。从仿射空间、欧几里得空间、厄米向量空间和辛空间的变换群中，取使某个给定点（如坐标原点）保持不动的子群，便得到所谓的\Term{经典群}{classical group} \(\mathrm{GL}(n)\)、\(\mathrm{SL}(n)\)、\(\mathrm O(n)\)、\(\mathrm{SO}(n)\)、\(\mathrm U(n)\)、\(\mathrm{SU}(n)\)、\(\mathrm{Sp}(n)\)。这些群宜放在李群的框架中考察。\mbox{[IA II]} 已经提过李群，第 \ref{book:chapter:2} 章还将简要介绍。
 
 其他著作已经比较全面地讨论了经典群的性质，本书只介绍其中一部分。当 \(n\) 较小时，我们称之为低维经典群。此前已经遇到过群 \(\mathrm{GL}(n)\)、\(\mathrm{SL}(n)\)（见 \mbox{[IA I]}）。为了尽量少借助几何，先回顾一下相应的矩阵定义。在空间中选定一组规范正交基（又称标准正交基），就得到正交群和酉群的等价矩阵定义。
 \begin{equation*}
@@ -344,7 +344,7 @@ y_\mu=\sum_{\nu=1}^3 a_{\mu\nu}x_\nu.
 
 只须再验证 \(\Psi\) 是满射。为此，只需找出式 \eqref{book:equation:1:1:1:1} 中那些矩阵的原像。
 
-\BookHangingLabel{0}{a)}\(\mathbf q=\cos\dfrac{\theta}{2}\mathbf 1+\sin\dfrac{\theta}{2}\mathbf i\Longrightarrow\Psi_{\mathbf q}(\mathbf i)=\mathbf i\)。也就是说，此变换固定 \(\mathbf i\) 轴，在 \(\mathbb R^3\) 中该轴上的各点都不动。由于
+\BookHangingLabel{0}{a)}\(\mathbf q=\cos\dfrac{\theta}{2}\mathbf 1+\sin\dfrac{\theta}{2}\mathbf i\Longrightarrow\Psi_{\mathbf q}(\mathbf i)=\mathbf i\)。也就是说，此变换使 \(\mathbb R^3\) 中 \(\mathbf i\) 轴上的每一点都保持不动。由于
 \begin{equation*}
 \begin{aligned}
 \Psi_{\mathbf q}(\mathbf j)=
@@ -748,9 +748,9 @@ G=G_1\cup g_2G_1\cup\ldots\cup g_nG_1.
 \begin{equation*}
 \sum_{j=1}^n\sum_{x\in G_j}N(x)=2n|G_1|=2|G|.
 \end{equation*}
-在等式左端，\(N(x)\) 对每个子群 \(G_j\) 各计一次，只计那些含有 \(x\) 的子群。而 \(x\) 固定 \(N(x)\) 个点，因此恰属于 \(N(x)\) 个子群 \(G_j\)。这意味着\CJKglue
+在等式左端，\(N(x)\) 对每个子群 \(G_j\) 各计一次，只计那些含有 \(x\) 的子群。而 \(x\) 有 \(N(x)\) 个不动点，因此恰属于 \(N(x)\) 个子群 \(G_j\)。这意味着\CJKglue
 \OriginalAnchor{030}%
-每个元素 \(x\) 对总和贡献一项 \(N(x)^2\)。另一方面，任一元素 \(y\in G\) 若不在并集 \(\bigcup_jG_j\) 中，就不固定任何点，故 \(N(y)=0\)。于是可写为
+每个元素 \(x\) 对总和贡献一项 \(N(x)^2\)。另一方面，任一元素 \(y\in G\) 若不在并集 \(\bigcup_jG_j\) 中，就没有不动点，故 \(N(y)=0\)。于是可写为
 \begin{equation*}
 \sum_{g\in G}N(g)^2=\sum_{j=1}^n\sum_{x\in G_j}N(x)=2|G|.\hspace{.3em}\square
 \end{equation*}
@@ -765,7 +765,7 @@ G=G_1\cup g_2G_1\cup\ldots\cup g_nG_1.
 
 由第 \ref{book:subsection:1:3:1}、\ref{book:subsection:1:3:2} 小节的一般结论可知，齐性空间 \(\Omega\) 的点与 \(G\) 关于某一个稳定子群 \(H\) 的陪集一一对应。此时，\(g\in G\) 在空间 \(\Omega\) 上的运动对应于映射 \(g'H\mapsto gg'H\)，它作用在集合 \(G/H\) 上。
 
-从这个角度重新考察第 \ref{book:section:1:1} 节中熟悉的例子，即群 \(\mathrm{SO}(3)\)。可以把群 \(\mathrm{SO}(3)\) 看成作用在二维单位球面 \(S^2\) 上。显然，对任意两点 \(P,Q\in S^2\)，总有一个运动（旋转）把 \(P\) 映到 \(Q\)。因此，\(S^2\) 是以 \(\mathrm{SO}(3)\) 为运动群的齐性空间。稳定子群 \(\operatorname{St}(P)\)，即任意点 \(P\in S^2\) 的稳定子群，固定经过 \(P\) 和球心 \(O\) 的整条轴，故 \(\operatorname{St}(P)\cong\mathrm{SO}(2)\) 是垂直于轴 \(OP\) 的平面上的旋转群。由于群 \(\mathrm{SO}(2)\) 的元素可以与单位圆 \(S^1\) 上的点等同起来，便可把群 \(\mathrm{SO}(3)\) 看成一层层单位圆，每层由二维球面上的一个点标记：\(\mathrm{SO}(3)/S^1\approx S^2\)。这称为\emph{纤维化}（投影 \(p:\mathrm{SO}(3)\longrightarrow S^2\)），\emph{底空间}为 \(S^2\)，\emph{纤维}为 \(p^{-1}(P)\approx S^1\)，其中 \(P\in S^2\)。这些概念的准确含义在几何和拓扑课程中说明，这里就讨论到此为止。
+从这个角度重新考察第 \ref{book:section:1:1} 节中熟悉的例子，即群 \(\mathrm{SO}(3)\)。可以把群 \(\mathrm{SO}(3)\) 看成作用在二维单位球面 \(S^2\) 上。显然，对任意两点 \(P,Q\in S^2\)，总有一个运动（旋转）把 \(P\) 映到 \(Q\)。因此，\(S^2\) 是以 \(\mathrm{SO}(3)\) 为运动群的齐性空间。稳定子群 \(\operatorname{St}(P)\)，即任意点 \(P\in S^2\) 的稳定子群，使经过 \(P\) 和球心 \(O\) 的轴上各点保持不动，故 \(\operatorname{St}(P)\cong\mathrm{SO}(2)\) 是垂直于轴 \(OP\) 的平面上的旋转群。由于群 \(\mathrm{SO}(2)\) 的元素可以与单位圆 \(S^1\) 上的点等同起来，便可把群 \(\mathrm{SO}(3)\) 看成一层层单位圆，每层由二维球面上的一个点标记：\(\mathrm{SO}(3)/S^1\approx S^2\)。这称为\emph{纤维化}（投影 \(p:\mathrm{SO}(3)\longrightarrow S^2\)），\emph{底空间}为 \(S^2\)，\emph{纤维}为 \(p^{-1}(P)\approx S^1\)，其中 \(P\in S^2\)。这些概念的准确含义在几何和拓扑课程中说明，这里就讨论到此为止。
 
 \subsubsection*{习题}
 \phantomsection\addcontentsline{toc}{subsection}{\BookHeading{习题}{习题}}

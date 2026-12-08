@@ -86,7 +86,7 @@ x ^ {n} + a _ {1} x ^ {n - 1} + \dots + a _ {n} = 0
 \end{equation*}
 在 \(n > 4\) 时不能用根式求解。\BookMarginHint{2}\footnote{\label{trnote:ruffini-abel}译者注。鲁菲尼于 1799 年首次发表关于一般五次方程不能以根式求解的论证，1813 年发表的是后续版本。阿贝尔于 1824 年发表了关于五次方程的严格证明，1826 年又发表了更详尽的论证。鲁菲尼的论证可参见 F. Brunk，\emph{The Development of Galois Theory}，第 \ref{book:chapter:2} 章。阿贝尔的详证刊于 \emph{Journal für die reine und angewandte Mathematik} 1（1826），第 65–84 页，DOI 10.1515/crll.1826.1.65。}
 
-1831 年，年仅二十岁的埃瓦里斯特·伽罗瓦在这个领域做出了奠基性的发现，到 1846 年才为人所知。他给出了判断任意 \(n\) 次方程能否用根式求解的通用判据，例如可以考察任意有理系数方程，因而适用范围不限于一般方程。他给每个 \(n\) 次多项式或方程配备一个分裂域，并考虑分裂域中保持系数域各元素不动的全体自同构，其数目至多为 \(n!\) 个。这就是今天所谓的该域或原多项式的伽罗瓦群。\footnote{\label{trnote:galois-base-field}译者注。这里讨论在系数域上的伽罗瓦群。分裂域的自同构逐点固定系数域，后文对应关系中的子域是包含系数域的中间域。}
+1831 年，年仅二十岁的埃瓦里斯特·伽罗瓦在这个领域做出了奠基性的发现，到 1846 年才为人所知。他给出了判断任意 \(n\) 次方程能否用根式求解的通用判据，例如可以考察任意有理系数方程，因而适用范围不限于一般方程。他给每个 \(n\) 次多项式或方程配备一个分裂域，并考虑分裂域中保持系数域各元素不动的全体自同构，其数目至多为 \(n!\) 个。这就是今天所谓的该域或原多项式的伽罗瓦群。\footnote{\label{trnote:galois-base-field}译者注。这里讨论在系数域上的伽罗瓦群。所考虑的自同构在系数域上是恒等映射，后文对应关系中的子域是包含系数域的中间域。}
 
 我们将在 \mbox{[IA III]} 更详细地讨论伽罗瓦理论，并用群的内在性质刻画一类特殊的群，即可解群。一个有理系数 \(n\) 次方程能用根式求解，当且仅当相应的伽罗瓦群可解。例如，考虑五次方程
 \begin{equation*}
@@ -1281,7 +1281,7 @@ i & \pi(i) & \ldots & \pi^{l_k-2}(i) & \pi^{l_k-1}(i)\\
 \end{equation*}
 便得到一个长度为\(l_{k}\)的轮换。
 
-采用\((1\ 2\ 3\ \ldots\ l)\)或\((1,2,3,\ldots,\allowbreak l)\)的写法，只是习惯和方便的问题。轮换\(\pi_{k}\)固定集合\(\Omega\setminus\Omega_{k}\)中的所有点，而且\(\pi(j)=\pi_{k}(j)\)对每个点\(j\in\Omega_{k}\)都成立。由此可见，\(\pi_{s},\pi_{t},s\neq t\) 所移动的点分属不同轨道，故称为不相交轮换，也称独立轮换。由于\(\pi^{l_{k}}(i)=i\)对每个\(i\in\Omega_{k}\)成立，所以\(\pi_{k}^{l_{k}}=e\)。
+采用\((1\ 2\ 3\ \ldots\ l)\)或\((1,2,3,\ldots,\allowbreak l)\)的写法，只是习惯和方便的问题。轮换 \(\pi_{k}\) 使 \(\Omega\setminus\Omega_{k}\) 中的所有点保持不动，而且\(\pi(j)=\pi_{k}(j)\)对每个点\(j\in\Omega_{k}\)都成立。由此可见，\(\pi_{s},\pi_{t},s\neq t\) 所移动的点分属不同轨道，故称为不相交轮换，也称独立轮换。由于\(\pi^{l_{k}}(i)=i\)对每个\(i\in\Omega_{k}\)成立，所以\(\pi_{k}^{l_{k}}=e\)。
 
 划分 (1) 因而给出置换 \(\pi\) 的乘积分解
 \begin{equation}\label{book:equation:1:8:2:1}
@@ -1326,7 +1326,7 @@ i & \pi(i) & \ldots & \pi^{l_k-2}(i) & \pi^{l_k-1}(i)\\
 
 \BookStatementStart\BookStatementLabel{book:statement:1:8:definition:unnumbered:p55}{定义}\textbf{\BookStatementHead{definition}{定义}。}长度为 2 的轮换称为\Term{对换}{transposition}。
 
-任一对换均形如\(\tau = (ij)\)，并固定 \(i\)、\(j\) 以外的所有符号。由定理 \ref{book:statement:1:8:theorem:1} 可得下面的推论。
+任一对换都形如 \(\tau = (ij)\)，除 \(i\)、\(j\) 互换外，其余符号均保持不动。由定理 \ref{book:statement:1:8:theorem:1} 可得下面的推论。
 
 \BookStatementStart\BookStatementLabel{book:statement:1:8:corollary:unnumbered:p55}{推论}\textbf{\BookStatementHead{result}{推论}。}每个置换\(\pi \in S_{n}\)都是若干对换的乘积。
 
@@ -1569,7 +1569,7 @@ n! \sim \sqrt {2 \pi n} n ^ {n} e ^ {- n},
 \begin{equation*}
 \pi = \left( \begin{array}{c c c c c c c c} 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ 3 & 6 & 8 & 2 & 1 & 4 & 5 & 7 \end{array} \right).
 \end{equation*}
-\BookExerciseStart{3}{}{book:statement:1:8:exercise:3}设置换 \(\pi\) 具有 \eqref{book:equation:1:8:3:1} 的形式，由 \(m\) 个互不相交的轮换组成。它固定的符号数（点数）为
+\BookExerciseStart{3}{}{book:statement:1:8:exercise:3}设置换 \(\pi\) 具有 \eqref{book:equation:1:8:3:1} 的形式，由 \(m\) 个互不相交的轮换组成。它的不动点个数为
 \begin{equation*}
 m ^ {\prime} = n - \sum_ {k = 1} ^ {m} l _ {k}
 \end{equation*}
